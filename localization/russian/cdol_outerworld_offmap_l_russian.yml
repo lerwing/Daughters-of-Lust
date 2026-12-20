@@ -286,7 +286,7 @@
   cdol_send_gift_interaction_desc: "Отправьте золото в мир $outerworld_name$ в обмен на [dol_grace_i] [dol_outerworld_grace|E].\n\n#emp Это действие предназначено только для вызова из окна «$outerworld_name$».#!"
   outerworld_send_gift_value: "Отправить подарок в размере [gold_i] [GetPlayer.MakeScope.ScriptValue('outerworld_gold_value_gift')|N0] для $outerworld_name$."
   cdol_send_debutante_interaction: "Отправить Дебютантку в $outerworld_name$"
-  cdol_send_debutante_interaction_desc: "Отправить красивую придворную даму присоединиться к $outerworld_name$ в качестве члена гарема Регента.\n\n#emp Это существует только для того, чтобы вы могли вызвать это из интерфейса $outerworld_name$ GUI.#!"
+  cdol_send_debutante_interaction_desc: "Отправьте красавицу из своей свиты в мир $outerworld_name$, где она пополнит гарем регента.\n\n#emp Это действие доступно только из окна «$outerworld_name$».#!"
   outerworld_send_debutante_tooltip: "[secondary_actor.GetFirstName] навсегда покинет ваш двор и присоединится к гарему $outerworld_current_regent_name$ в $outerworld_name$."
   cdol_send_strategist_interaction: "Отправить стратега в $outerworld_name$"
   cdol_send_strategist_interaction_desc: "Отправьте стратега в мир $outerworld_name$.\n\n#emp Это действие предназначено только для вызова из окна «$outerworld_name$».#!"

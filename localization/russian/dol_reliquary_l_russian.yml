@@ -33,7 +33,7 @@
   buy_reliquary_piety_tooltip: "Благочестие принесет удачу."
   dol_reliquary.buy_reliquary_grace: "[dol_outerworld_grace|E]"
   buy_reliquary_grace_cost: "У вас [dol_grace_i] [Multiply_CFixedPoint(GetPlayer.MakeScope.Var('current_reliquary_order').GetValue, '(CFixedPoint)250')|+0] [dol_outerworld_grace|E]"
-  buy_reliquary_grace_tooltip: "The $outerworld_name$ поможет нам добыть их."
+  buy_reliquary_grace_tooltip: "Мир $outerworld_name$ поможет нам их добыть."
   dol_reliquary.buy_reliquary_domicile: "Провизия / Стадо"
   dol_reliquary_buy_reliquary_fail_tt: "Вы не решили купить никаких @reliquary_icon! Реликвариев"
   open_reliquary_one_tooltip: "Отложенное удовлетворение важно."
