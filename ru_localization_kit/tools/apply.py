@@ -14,7 +14,7 @@ import argparse, collections, glob, json, os, re
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import LINE, source, target, toks
+from common import expected_tokens, LINE, source, target, toks
 
 
 def main():
@@ -39,9 +39,9 @@ def main():
             raise SystemExit('Stale or invalid item: ' + k)
         if '"' in t or not t.strip():
             raise SystemExit('Invalid quotes or empty value: ' + k)
-        if toks(e) != toks(t):
+        if expected_tokens(k, e) != toks(t):
             bad += 1
-            print('MISMATCH', i, items[i][1], '\n  missing:', dict(toks(e) - toks(t)), '\n  extra:  ', dict(toks(t) - toks(e)))
+            print('MISMATCH', i, items[i][1], '\n  missing:', dict(expected_tokens(k, e) - toks(t)), '\n  extra:  ', dict(toks(t) - expected_tokens(k, e)))
     print('translated', len(tr), 'of', len(items), '- bad', bad)
     if bad:
         raise SystemExit(1)

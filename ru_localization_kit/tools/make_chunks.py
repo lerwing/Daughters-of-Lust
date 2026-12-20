@@ -15,7 +15,7 @@ import argparse, json, os, re
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import source, target
+from common import source, target, expected_tokens, toks
 KEEP = {'dol_bloodline_desc_invisible'}
 ONLY_LINKS = re.compile(r'(\s*(\[[^\]]*\]|\$[^$]*\$|\\n)\s*)*')
 
@@ -34,7 +34,7 @@ def main():
         p, _, v = en[k]
         if str(target(p)) != rf:
             raise SystemExit('Stale todo: ' + k)
-        if k in KEEP or ONLY_LINKS.fullmatch(v):
+        if k in KEEP or (ONLY_LINKS.fullmatch(v) and expected_tokens(k, v) == toks(v)):
             continue
         items.append([rf, k, v, why])
     json.dump(items, open(os.path.join(a.out, 'items.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=0)

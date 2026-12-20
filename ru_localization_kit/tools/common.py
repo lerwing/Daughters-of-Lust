@@ -91,3 +91,19 @@ def protected_names(en):
 def keep_original(key, text, protected):
     return key in protected or (key == 'COA_DESIGNER_CATEGORY_carnd'
                                 and text == 'Cheri - Carnalitas Dei')
+
+
+def expected_tokens(key, english):
+    """The generic fox patron takes an English article but no Russian article."""
+    if key in {
+        'dol_ntls_fox_spirit_patron_article', 'dol_ntls_awaken_fox_ancestry_decision_desc',
+        'dol_ntls.0004.desc.start', 'dol_ntls.0004.desc.start.exposed',
+        'dol_ntls.0004.desc.standard', 'dol_ntls.0004.desc.succubus',
+    }:
+        def localize_article(match):
+            token = match[0]
+            if "Custom('CdolFoxSpiritPatron')" in token and 'dol_ntls_fox_spirit_patron' in token:
+                return token.replace(",'the ')]", ",'')]")
+            return token
+        english = re.sub(r"\[AddLocalizationIf\([^\]]+,'the '\)\]", localize_article, english)
+    return toks(english)

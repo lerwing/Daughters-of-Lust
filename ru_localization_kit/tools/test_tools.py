@@ -76,6 +76,22 @@ class KitTest(unittest.TestCase):
             self.ru.write_text(bad, encoding='utf-8-sig')
             self.tool('check', '--strict', fail=True)
 
+    def test_fox_article(self):
+        key = 'dol_ntls_fox_spirit_patron_article'
+        token = ("[AddLocalizationIf(EqualTo_string( GetPlayer.Custom('CdolFoxSpiritPatron'), "
+                 "'$dol_ntls_fox_spirit_patron|q$' ),'the ')]")
+        self.en.write_text(f'l_english:\n  {key}: "{token}"\n', encoding='utf-8-sig')
+        self.tool('rebuild', '--write')
+        self.tool('make_chunks')
+        tr = self.root / 'work/tr00.txt'
+        ru = token.replace("'the '", "''")
+        for bad in (token, ru.replace('GetPlayer', 'Other'), 'Богиня-лиса'):
+            tr.write_text('0 ' + bad, encoding='utf8')
+            self.tool('apply', '--write', fail=True)
+        tr.write_text('0 ' + ru, encoding='utf8')
+        self.tool('apply', '--write')
+        self.tool('check', '--strict')
+
     def test_format(self):
         self.tool('rebuild', '--write')
         original = self.ru.read_bytes()

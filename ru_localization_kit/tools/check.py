@@ -6,7 +6,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import keep_original, protected_names, CYR, EXTRA, TOK, files, parse, source, target, toks
+from common import expected_tokens, keep_original, protected_names, CYR, EXTRA, TOK, files, parse, source, target, toks
 
 
 def main():
@@ -38,7 +38,7 @@ def main():
         if k not in en:
             continue
         e = en[k][2]
-        if toks(v) != toks(e):
+        if toks(v) != expected_tokens(k, e):
             report('TAGS', where, k)
         if keep_original(k, e, protected):
             if v == e:
