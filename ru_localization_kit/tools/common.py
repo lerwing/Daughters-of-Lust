@@ -68,3 +68,26 @@ def choose(k, rows, en):
         return (bool(CYR.search(v)), toks(v) == toks(en),
                 'сушан' in v.lower(), 'untranslated' not in p.name)
     return max(rows, key=score)
+
+
+def protected_names(en):
+    """Get exact DOL native-name pairs from English selectors, never by suffix alone."""
+    keys = set()
+    for key, (path, _, text) in en.items():
+        if path.name != 'cdol_pantheon_l_english.yml' or not text.startswith('SelectLocalization('):
+            continue
+        args = re.findall("'([^']+)'", text)
+        if len(args) != 3:
+            continue
+        toggle, native, latin = args
+        for switch, suffix in [('futhark', 'runic'), ('hanyu', 'hanyu'),
+                               ('kanji', 'kanji'), ('hangul', 'hangul')]:
+            if (toggle == f'cdol_pantheon_{switch}_toggle' and native == key + '_' + suffix
+                    and latin == key + '_latin' and native in en and latin in en):
+                keys.update((key, native))
+    return keys
+
+
+def keep_original(key, text, protected):
+    return key in protected or (key == 'COA_DESIGNER_CATEGORY_carnd'
+                                and text == 'Cheri - Carnalitas Dei')

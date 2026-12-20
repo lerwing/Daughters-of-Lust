@@ -6,7 +6,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import CYR, EXTRA, TOK, files, parse, source, target, toks
+from common import keep_original, protected_names, CYR, EXTRA, TOK, files, parse, source, target, toks
 
 
 def main():
@@ -15,6 +15,7 @@ def main():
     ap.add_argument('--summary', action='store_true')
     args = ap.parse_args()
     en, ru = source(), parse('russian')
+    protected = protected_names(en)
     hits = Counter()
 
     def report(code, *info):
@@ -39,6 +40,11 @@ def main():
         e = en[k][2]
         if toks(v) != toks(e):
             report('TAGS', where, k)
+        if keep_original(k, e, protected):
+            if v == e:
+                continue
+            if k in protected:
+                report('NAME_SWITCH', where, k)
         s = TOK.sub(' ', v)
         if re.search('[a-zA-Z]{3,}', s):
             report('LATIN' if CYR.search(s) else 'ENGLISH', where, k)
@@ -49,7 +55,7 @@ def main():
         if re.search('опечатк|поправляю|перевод:|примечание переводчика', s, re.I):
             report('NOTE', where, k)
     print(len(en), 'source keys,', len(ru), 'Russian keys,', dict(hits))
-    if any(hits[x] for x in ('FILE', 'MISSING', 'DUP', 'PATH')) or (args.strict and hits['TAGS']):
+    if any(hits[x] for x in ('FILE', 'MISSING', 'DUP', 'PATH', 'NAME_SWITCH')) or (args.strict and hits['TAGS']):
         raise SystemExit(1)
 
 

@@ -46,6 +46,25 @@ class KitTest(unittest.TestCase):
         self.assertIn('$X$ проверка', self.ru.read_text(encoding='utf8'))
         self.tool('check', '--strict')
 
+    def test_name_switch(self):
+        path = self.en.parent / 'cdol_pantheon_l_english.yml'
+        selector = "SelectLocalization( GetVariableSystem.Exists('cdol_pantheon_futhark_toggle'), 'odin_runic', 'odin_latin')"
+        path.write_text(f'l_english:\n  odin: "{selector}"\n  odin_runic: "ᚮᚦᛂᚾ"\n  odin_latin: "Odin"\n',
+                        encoding='utf-8-sig')
+        self.tool('rebuild', '--write')
+        self.tool('rebuild')
+        todo = (self.root / 'todo.json').read_text(encoding='utf8')
+        self.assertIn('"odin_latin"', todo)
+        self.assertNotIn('"odin_runic"', todo)
+        self.assertNotIn('"odin"', todo)
+        self.tool('check')
+        ru = self.ru.parent / 'cdol_pantheon_l_russian.yml'
+        ru.write_text(ru.read_text(encoding='utf-8-sig').replace(selector, 'Один'),
+                      encoding='utf-8-sig')
+        self.tool('check', fail=True)
+        self.tool('rebuild')
+        self.assertIn('restore_original', (self.root / 'todo.json').read_text(encoding='utf8'))
+
     def test_format(self):
         self.tool('rebuild', '--write')
         original = self.ru.read_bytes()
