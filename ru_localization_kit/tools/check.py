@@ -45,7 +45,10 @@ def main():
                 continue
             if k in protected:
                 report('NAME_SWITCH', where, k)
-        s = TOK.sub(' ', v)
+        # Include visible Concept captions and ignore style flags when checking prose.
+        captions = re.findall(r"\[Concept\('[^']+', *'([^']+)'\)", v)
+        visible = ' '.join(c for c in captions if not c.startswith(('$', '@')))
+        s = TOK.sub(' ', re.sub(r'#\w+(?:;\w+)+(?= )', ' ', v)) + ' ' + visible
         if re.search('[a-zA-Z]{3,}', s):
             report('LATIN' if CYR.search(s) else 'ENGLISH', where, k)
         if re.search(r'[а-яё][a-z]|[a-z][а-яё]', s, re.I):

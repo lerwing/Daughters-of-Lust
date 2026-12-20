@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import keep_original, protected_names, EXTRA, LINE, TOK, choose, files, parse, source, target
+from common import expected_tokens, toks, keep_original, protected_names, EXTRA, LINE, TOK, choose, files, parse, source, target
 
 
 def main():
@@ -68,6 +68,8 @@ def main():
                 todo.append([str(dest), k, 'changed'])
             elif k in protected and result != v:
                 todo.append([str(dest), k, 'restore_original'])
+            elif result == v and expected_tokens(k, v) != toks(v):
+                todo.append([str(dest), k, 'localize_token'])
             elif result == v and not keep_original(k, v, protected) and any(c.isalpha() for c in TOK.sub('', v)):
                 todo.append([str(dest), k, 'review'])
             lines.append((m[1] + result + m[4]).rstrip())

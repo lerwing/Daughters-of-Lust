@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 from pathlib import Path
 import re
+import json
 
 ROOT = Path('localization')
 EXTRA = ROOT / 'russian/dol_legacy_l_russian.yml'
@@ -88,13 +89,19 @@ def protected_names(en):
     return keys
 
 
+REVIEWED = json.loads(Path(__file__).with_name('reviewed_originals.json').read_text(encoding='utf8'))
+
+
 def keep_original(key, text, protected):
-    return key in protected or (key == 'COA_DESIGNER_CATEGORY_carnd'
+    return key in protected or REVIEWED.get(key) == text or (key == 'COA_DESIGNER_CATEGORY_carnd'
                                 and text == 'Cheri - Carnalitas Dei')
 
 
 def expected_tokens(key, english):
-    """The generic fox patron takes an English article but no Russian article."""
+    """Derive required Russian tokens from the English baseline."""
+    if key == 'cdol_major_decisions.0063.opening' and english == 'cdol_major_decisions.0083.opening':
+        return toks('$cdol_major_decisions.0083.opening$')
+    english = localize_labels(english)
     if key in {
         'dol_ntls_fox_spirit_patron_article', 'dol_ntls_awaken_fox_ancestry_decision_desc',
         'dol_ntls.0004.desc.start', 'dol_ntls.0004.desc.start.exposed',
@@ -107,3 +114,29 @@ def expected_tokens(key, english):
             return token
         english = re.sub(r"\[AddLocalizationIf\([^\]]+,'the '\)\]", localize_article, english)
     return toks(english)
+
+
+# Literal display text only. Keep the concept ID, scope and formatting intact.
+CONCEPT_LABELS = {
+    ('dol_colonization', 'Colony'): 'Колония',
+    ('dol_colonization_success', 'Success'): 'Успех',
+    ('dol_colonization_failure', 'Failure'): 'Провал',
+    ('dol_expedition', 'Expedition Site'): 'Место экспедиции',
+    ('dol_expedition', 'Expedition Sites'): 'Места экспедиций',
+    ('dol_expedition', 'List of Expedition Sites'): 'Список мест экспедиций',
+    ('dol_expedition_risk', 'Terrain Risk'): 'Риск местности',
+    ('dol_expedition_risk', 'Base Risk'): 'Базовый риск',
+    ('dol_expedition_risk', 'Risk'): 'Риск',
+    ('dol_expedition_turns', 'Turns'): 'Ходы',
+    ('dol_augment', 'Augmented'): 'усилить',
+    ('dol_augment_refactoring', 'Refactoring'): 'Переработка',
+    ('dol_kokbori_upgrades', 'Feats'): 'Подвиги',
+    ('cdol_cambion', 'Cambions'): 'Камбионы',
+}
+
+
+def localize_labels(text):
+    def translate(m):
+        label = CONCEPT_LABELS.get((m[1], m[3]), m[3])
+        return f"[Concept('{m[1]}',{m[2]}'{label}')"
+    return re.sub(r"\[Concept\('(\w+)',( *)'([^']+)'\)", translate, text)

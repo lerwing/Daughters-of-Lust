@@ -92,6 +92,28 @@ class KitTest(unittest.TestCase):
         self.tool('apply', '--write')
         self.tool('check', '--strict')
 
+    def test_reviewed_original_and_concept(self):
+        title = 'setting_cdol_expedition_site_locs_setting_ate'
+        token = "[Concept('dol_expedition','Expedition Sites')|E]"
+        self.en.write_text(f'l_english:\n  {title}: "After The End"\n  sites: "{token}"\n',
+                           encoding='utf-8-sig')
+        self.tool('rebuild', '--write')
+        self.tool('rebuild')
+        todo = self.root / 'todo.json'
+        self.assertNotIn(title, todo.read_text(encoding='utf8'))
+        self.tool('check', '--strict', fail=True)
+        text = self.ru.read_text(encoding='utf-8-sig').replace('Expedition Sites', 'Места экспедиций')
+        self.ru.write_text(text, encoding='utf-8-sig')
+        self.tool('check', '--strict')
+        for bad in (text.replace('dol_expedition', 'other'), text.replace('|E', '|N')):
+            self.ru.write_text(bad, encoding='utf-8-sig')
+            self.tool('check', '--strict', fail=True)
+        for file in (self.en, self.ru):
+            file.write_text(file.read_text(encoding='utf-8-sig').replace('After The End', 'New title'),
+                            encoding='utf-8-sig')
+        self.tool('rebuild')
+        self.assertIn(title, todo.read_text(encoding='utf8'))
+
     def test_format(self):
         self.tool('rebuild', '--write')
         original = self.ru.read_bytes()
