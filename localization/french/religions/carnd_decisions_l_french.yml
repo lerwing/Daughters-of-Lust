@@ -1,0 +1,20 @@
+﻿# Translated with Gemini
+l_french:
+
+  carnd_youthful_rulership_abdicate_decision: "Abdiquer"
+  carnd_youthful_rulership_abdicate_decision_desc: "Il est temps de confier mes devoirs à mon héritier, qui continuera à régner avec le feu de la jeunesse à ma place."
+  carnd_youthful_rulership_abdicate_decision_tooltip: "Abdiquez en faveur de votre [player_heir|E]"
+  carnd_youthful_rulership_abdicate_decision_confirm: "Abdiquer"
+
+  carnd_xuansu_immortality_decision: "Atteindre l'immortalité"
+  carnd_xuansu_immortality_decision_desc: "Par l'art sacré du sexe, nous raffinons l'essence vitale qui parcourt nos corps. On dit qu'en cultivant les humeurs, nous pouvons transcender nos limitations physiques et atteindre l'immortalité."
+  carnd_xuansu_immortality_decision_tooltip: "Cultivez votre essence sexuelle et atteignez l'illumination"
+  carnd_xuansu_immortality_decision_confirm: "Je vivrai dix mille ans !"
+  carnd_had_sex_108_times: "Vous avez couché avec d'autres personnages 108 fois"
+  carnd_had_sex_times_counter_tooltip: "#faible (Nombre de fois où vous avez couché avec d'autres personnages : [THIS.Var('carnd_times_had_sex').GetValue|0])#!"
+  carnd_restore_sodom_and_gomorrah_decision: "Restaurez Sodome et Gomorrhe"
+  carnd_restore_sodom_and_gomorrah_decision_desc: "Il y a plus de deux mille ans, les villes sacrées de la plaine furent détruites par le feu et le soufre. Refonder Sodome et Gomorrhe mettrait fin à des millénaires d'oppression jéhovite et servirait de cri de ralliement pour toute la [ROOT.Char.GetFaith.GetReligion.GetNameNoTooltip]."
+  carnd_restore_sodom_and_gomorrah_decision_tooltip: "Reconstruire les villes sacrées de la plaine"
+  carnd_negev_becomes_sodom_tooltip: "$c_negev$ devient $carnd_sodom$"
+  carnd_kerak_becomes_gomorrah_tooltip: "$c_kerak$ devient $carnd_gomorrah$"
+  carnd_restore_sodom_and_gomorrah_decision_confirm: "La vallée d'Eden renaît"

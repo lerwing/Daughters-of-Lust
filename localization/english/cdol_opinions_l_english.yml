@@ -1,0 +1,25 @@
+﻿l_english:
+  cdol_succubus_crime: "Known [GetTrait('cdol_succubus').GetName( GetNullCharacter )]"
+  cdol_succubus_intolerant: "Known [GetTrait('cdol_succubus').GetName( GetNullCharacter )]"
+  cdol_fascinated_opinion: "Fascinated"
+  # 0.11 ADDITIONS
+  cdol_restorer_of_eden_opinion: "Restorer of Paradise"
+  cdol_vanquisher_of_darkness_opinion: "Vanquisher of Darkness"
+  cdol_inheritor_of_dunscaith: "Inheritor of Dún Scáith"
+  # 0.13
+  cdol_succubus_culturally_tolerated: "[GetTrait('cdol_succubus').GetName( GetPlayer )|U] Acceptance"
+  cdol_white_tsaritsa: "White Tsaritsa"
+  cdol_daughter_of_evening: "Nymph of the West"
+  cdol_succubus_marriage_heretical: "Consorting With Demons"
+  accused_of_harlotry_opinion: "Accused of Harlotry"
+  succubus_rapport_opinion: "Sistren Rapport"
+  # 0.14
+  cdol_ruler_of_lust: "Ruler of Lust"
+  # 0.16
+  attempted_transition_important_person: "Attempted to Supernaturally Transition Close Relationship"
+  attempted_transition_me: "Attempted to Supernaturally Transition Me"
+  transition_important_person: "Supernaturally Transitioned Close Relationship"
+  transition_me: "Supernaturally Transitioned Me"
+  mystical_attraction: "Mystical Affinity"
+  dol_heavy_handedness: "Heavyhandedness"
+  dol_solicited_help: "Solicited Help"

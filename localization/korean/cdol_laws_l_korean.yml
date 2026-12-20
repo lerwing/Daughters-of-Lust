@@ -1,0 +1,12 @@
+﻿l_korean:
+  dol_succubus_lords_ius_carnalis: "육욕의 조공"
+  no_ius_carnalis: "육욕의 조공 없음"
+  ius_carnalis: "육욕의 조공"
+  ius_carnalis_effects: "[AddLocalizationIf( GetScriptedGui('outerworld_enabled_check').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'outerworld_grace_bonus')]\n[cdol_succubus|E] 주군은 [vassals|E]에게 자신의 수도로 이동하여 성적으로 복종할 것을 요구할 수 있습니다. 이 절차를 거치지 않은 봉신은 정통성 패널티를 받습니다."
+
+  dol_succubus_exact_tribute_interaction: "육욕의 조공 요구"
+  dol_succubus_exact_tribute_interaction_desc: "[recipient.GetNameNoTooltip]에게 귀하의 수도로 [recipient.GetHerHim] 자신을 바치고 성교에 응할 것을 요구합니다."
+  dol_succubus_exact_tribute_interaction_for_subject: "육욕의 조공 바치기"
+  dol_succubus_exact_tribute_interaction_for_subject_desc: "자신의 몸으로 육욕의 조공을 바치라는 [recipient.GetNamePossessiveNoTooltip] 요구에 복종합니다."
+
+  outerworld_grace_bonus: "$EFFECT_LIST_BULLET$월간 [dol_outerworld_grace|E]: [dol_grace_i] #P +2#!"

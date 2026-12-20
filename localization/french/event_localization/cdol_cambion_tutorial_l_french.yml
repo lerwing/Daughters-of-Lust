@@ -1,0 +1,16 @@
+﻿# Translated with Gemini 2.5
+l_french:
+  cdol_cambion.0005.t: "[ROOT.Char.Custom('CdolCambionName')|U] Né"
+  cdol_cambion.0005.desc: "La semence corrompue que j'ai implantée au sein de [mother.GetFirstName] a porté ses fruits, donnant naissance à [child.GetFirstName]."
+  cdol_cambion.0005.a: "Bien!"
+  cdol_cambion.0100.t: "Une Étrange Proposition"
+  cdol_cambion.0100.desc: "I was approached by a strange woman one night, after having performed my [ROOT.Char.Custom('CdolSuccubusName')] transformation ritual. She claimed to be a witch, and that she \"came at once after sensing a spike in magical energy\".\n\n\"[ROOT.Char.GetFirstName], you must be a [ROOT.Char.Custom('CdolSuccubusName')], are you not?\" she inquired. She knows?\n\n\"Worry not, your secret is safe with me. In fact, I have a proposal for you,\" she paused. \"Right, the name's [cambion_witch.GetFirstName].\"\n\nI waited expectantly for her \"proposal\".\n\n\"Should you help me procure a changeling with your powers, I am willing to provide compensation. I have provided a fine peasant for you to collect semen from, and I want you to implant that corrupted seed into me.\""
+  cdol_cambion.0100.a: "Pourquoi pas ?"
+  cdol_cambion.0100.b: "Je ne peux pas accepter cette proposition."
+  cdol_cambion.0101.t: "$cdol_cambion.0100.t$: Coucher la sorcière"
+  cdol_cambion.0101.desc: "After a quick session with the peasant, I felt as though my insides grew hotter. The witch looked at me, having disrobed in the meantime.\n\n\"It is not an issue since we are doing it right after, but if you are to implant demonkin into others, do understand that your core can only hold on to the corrupted semen for so long.\"\n\nHow in [ROOT.Char.Custom('CdolSuccubusPatron')]'s name does she know this?\n\nThe witch laid on the bed, gesturing at me invitingly, \"Now, [ROOT.Char.GetFirstName], show me how a [ROOT.Char.Custom('CdolSuccubusName')] does it."
+  cdol_cambion.0101.a: "Bien sûr."
+  cdol_cambion.0101.a.tt: "#italic En tant que [GetTrait('cdol_succubus').GetName( GetNullCharacter )], vous pouvez implanter du sperme d'un amant masculin, corrompu par votre nature, dans une amante féminine ultérieure pour la rendre enceinte d'un [GetTrait('cdol_cambion').GetName( GetNullCharacter )]. Pour ce faire, vous devez faire l'amour avec un amant masculin, puis, dans un délai de 30 jours, faire l'amour avec une amante féminine. Ladite amante féminine sera alors imprégnée d'une semence corrompue et donnera naissance à un cambion. Vous acquerrez une emprise sur le cambion résultant.#!"
+  cdol_cambion.0102.t: "$cdol_cambion.0100.t$: L'Union"
+  cdol_cambion.0102.desc: "Après un certain temps, [cambion_witch.GetFirstName] la sorcière revint, un nouveau-né dans ses bras. « Comme promis, je vous offrirai une compensation pour vos efforts. »\n\nElle me tendit un sac d'or.\n\n« Mon travail avec vous ici est terminé, mais si vous trouvez ma compagnie nécessaire... je ne verrais pas d'inconvénient à rester quelque temps. »\n\nJe regarde le bébé. Est-ce vraiment un enfant démon ? Et est-ce le résultat de notre union cette nuit-là ?"
+  cdol_cambion.0102.a: "D'accord"

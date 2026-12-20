@@ -1,0 +1,13 @@
+﻿l_russian: 
+
+ trait_carnm_decadent_court: "Придворные-декаденты"
+
+ trait_carnm_decadent_court_1: "Придворный-декадент"
+ trait_carnm_decadent_court_1_desc: "Этот персонаж провел не менее [EmptyScope.ScriptValue('years_to_gain_court_type_trait')|0] лет в чувственной атмосфере типа двора «[GetCourtType('carnm_court_decadent').GetName]» среди куртизанок и праздных дворян."
+ trait_carnm_decadent_court_1_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] провел(а) не менее [EmptyScope.ScriptValue('years_to_gain_court_type_trait')|0] лет в чувственной атмосфере типа двора «[GetCourtType('carnm_court_decadent').GetName]» среди куртизанок и праздных дворян."
+ multiple_courtiers_gained_carnm_decadent_1_trait_desc: "[courtier_1.GetShortUIName], [courtier_2.GetShortUIName] и еще [THIS.Var('num_other_relevant_courtiers').GetValue|V0] придворных получили [trait|E] «[GetTrait('carnm_decadent_court_1').GetName( GetNullCharacter )]»"
+
+ trait_carnm_decadent_court_2: "Уважаемый придворный-декадент"
+ trait_carnm_decadent_court_2_desc: "Этот персонаж провел не менее [EmptyScope.ScriptValue('years_to_gain_court_type_trait')|0] лет в чувственной атмосфере типа двора «[GetCourtType('carnm_court_decadent').GetName]», находясь в близких отношениях с распутными куртизанками и ищущими скандальных удовольствий дворянами."
+ trait_carnm_decadent_court_2_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] провел(а) не менее [EmptyScope.ScriptValue('years_to_gain_court_type_trait')|0] лет в чувственной атмосфере типа двора «[GetCourtType('carmn_court_decadent').GetName]», находясь в близких отношениях с распутными куртизанками и ищущими скандальных удовольствий дворянами."
+ multiple_courtiers_gained_carnm_decadent_2_trait_desc: "[courtier_1.GetShortUIName], [courtier_2.GetShortUIName] и еще [THIS.Var('num_other_relevant_courtiers').GetValue|V0] придворных получили [trait|E] «[GetTrait('carnm_decadent_court_2').GetName( GetNullCharacter )]»"

@@ -1,0 +1,13 @@
+﻿# Translated with Gemini 2.5
+l_french:
+  cdol_start_scenario.0100.t: "Fille de la Luxure"
+  cdol_start_scenario.0100.intro: "En recherchant l'ascendance de ma noble maison, j'ai découvert une révélation troublante.\n\nLes contes populaires de [ROOT.Char.GetPrimaryTitle.GetNameNoTierNoTooltip] parlent d'une séduisante [ROOT.Char.Custom( 'CdolSuccubusName' )] qui piège les hommes avec ses charmes féminins. Dans certains récits, elle a de nombreux enfants demi-sang avant que ses ruses ne soient découvertes.\n\nCe n'est que maintenant que j'ai réalisé qu'un de ses descendants dans ces contes partage un nom avec un fondateur de la dynastie [ROOT.Char.GetDynasty.GetBaseNameNoTooltip] !"
+  cdol_start_scenario.0100.negative: "Se pourrait-il que la sombre influence de [ROOT.Char.Custom( 'CdolSuccubusPatron' )] coule dans notre sang, après toutes ces années ?"
+  cdol_start_scenario.0100.positive: "Se pourrait-il que le pouvoir de [ROOT.Char.Custom( 'CdolSuccubusPatron' )] coule dans notre sang, après toutes ces années ?"
+  cdol_start_scenario.0100.a: "Que [ROOT.Char.GetFaith.HighGodName] ait pitié de nous !"
+  cdol_start_scenario.0100.b: "Ma lignée a été bénie par [ROOT.Char.Custom( 'CdolSuccubusPatron' )]!"
+  cdol_start_scenario.0100.a.t: "Vous découvrez votre ascendance [THIS.Char.Custom( 'CdolSuccubusNameGameConcept' )]"
+  cdol_start_scenario.0100.c: "Ce doit être une coïncidence, rien de plus."
+  cdol_start_scenario.0100.c.t: "Vous décidez de ne pas vous plonger dans le passé de votre famille"
+  cdol_start_scenario.0100.d: "Je suis comme Lilith renaissante !"
+  cdol_start_scenario.0100.d.t: "Se transformer instantanément en une succube.#!"

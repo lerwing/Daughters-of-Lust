@@ -1,0 +1,16 @@
+﻿l_french:
+
+carnm_ethos_erotic_name:1 "Érotique"
+carnm_ethos_erotic_desc:1 "Au sein de cette culture, la sexualité imprègne tous les aspects de la vie quotidienne. La luxure est non seulement célébrée par ses habitants, mais est aussi considérée comme la racine du plaisir ainsi que le cœur et l'âme de l'existence."
+
+carnm_tradition_courtesans_name:1 "Courtisans"
+carnm_tradition_courtesans_desc:1 "La prostitution est une profession vénérable et respectable dans notre culture. Nos courtisans ne sont pas seulement des amants habiles, mais aussi des artistes talentueux et d'excellents conversationnistes."
+
+carnm_tradition_polyamorous_name:1 "Polyamoureux"
+carnm_tradition_polyamorous_desc:1 "L'ouverture sexuelle est la norme dans cette culture, et il est non seulement courant mais attendu d'avoir plusieurs amants."
+
+carnm_not_communal_or_erotic_desc:1 "La [culture|El] n'a pas la [ethos|El] $ethos_communal_name$ ou $carnm_ethos_erotic_name$"
+carnm_not_courtly_or_erotic_desc:1 "La [culture|El] n'a pas la [ethos|El] $ethos_courtly_name$ ou $carnm_ethos_erotic_name$"
+
+culture_parameter_carnm_lewd_trait_bonuses:1 "Les [traits|El] [GetTrait('lustful').GetName( GetNullCharacter )] et [GetTrait('rakish').GetName( GetNullCharacter )] accordent des bonus"
+culture_parameter_carnm_prostitution_grants_lifestyle_experience:1 "La [prostitution|El] accorde de l'[experience|El] en [diplomacy_lifestyle|El] et en [intrigue_lifestyle|El] "

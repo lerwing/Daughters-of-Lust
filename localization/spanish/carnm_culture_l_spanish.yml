@@ -1,0 +1,16 @@
+﻿l_spanish: 
+
+ carnm_ethos_erotic_name: "Erótico"
+ carnm_ethos_erotic_desc: "In esta cultura, la sexualidad impregna cada aspecto de la vida diaria. La lujuria no solo se celebra entre su gente, sino que se considera la raíz del placer y el corazón y alma de la existencia."
+
+ carnm_tradition_courtesans_name: "Cortesanas"
+ carnm_tradition_courtesans_desc: "La prostitución es una profesión venerable y respetable en nuestra cultura. Nuestras cortesanas no solo son amantes expertas, sino también artistas talentosas y excelentes conversadoras."
+
+ carnm_tradition_polyamorous_name: "Poliamorosa"
+ carnm_tradition_polyamorous_desc: "La apertura sexual es la norma en esta cultura, y no solo es común sino que se espera tener múltiples amantes."
+
+ carnm_not_communal_or_erotic_desc: "La [culture|E] no tiene el [ethos|E] $ethos_communal_name$ o $carnm_ethos_erotic_name$"
+ carnm_not_courtly_or_erotic_desc: "La [culture|E] no tiene el [ethos|E] $ethos_courtly_name$ o $carnm_ethos_erotic_name$"
+
+ culture_parameter_carnm_lewd_trait_bonuses: "Los [traits|E] [GetTrait('lustful').GetName( GetNullCharacter )] y [GetTrait('rakish').GetName( GetNullCharacter )] otorgan bonificaciones"
+ culture_parameter_carnm_prostitution_grants_lifestyle_experience: La [prostitution|E] otorga [experience|E] de [diplomacy_lifestyle|E] y [intrigue_lifestyle|E]"

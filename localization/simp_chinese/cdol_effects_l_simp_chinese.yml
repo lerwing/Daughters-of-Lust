@@ -1,0 +1,51 @@
+﻿l_simp_chinese:
+
+  cdol_gain_sexual_power_effect_first: "你得到了$VALUE|V0$[cdol_sexual_power_i][cdol_sexual_power|E]$cdol_current_sexual_power_note$"
+  cdol_gain_sexual_power_effect_first_past: "你得到了$VALUE|V0$[cdol_sexual_power_i][cdol_sexual_power|E]$cdol_current_sexual_power_note$"
+  cdol_gain_sexual_power_effect_third: "[CHARACTER.GetShortUIName|U]得到了$VALUE|V0$[cdol_sexual_power_i][cdol_sexual_power|E]$cdol_current_sexual_power_note$"
+  cdol_gain_sexual_power_effect_third_past: "[CHARACTER.GetShortUIName|U]得到了$VALUE|V0$[cdol_sexual_power_i][cdol_sexual_power|E]$cdol_current_sexual_power_note$"
+  cdol_gain_sexual_power_effect: "得到了$VALUE|V0$[cdol_sexual_power_i][cdol_sexual_power|E]$cdol_current_sexual_power_note$"
+  cdol_gain_sexual_power_effect_past: "得到了$VALUE|V0$[cdol_sexual_power_i][cdol_sexual_power|E]$cdol_current_sexual_power_note$"
+
+  cdol_max_out_sexual_power_effect_first: "你达到了[CHARACTER.Custom('CdolSexualPowerMaximumDescription')][cdol_sexual_power_i][cdol_sexual_power|E]的最大值"
+  cdol_max_out_sexual_power_effect_first_past: "你达到了[CHARACTER.Custom('CdolSexualPowerMaximumDescription')][cdol_sexual_power_i][cdol_sexual_power|E]的最大值"
+  cdol_max_out_sexual_power_effect_third: "[CHARACTER.GetShortUIName|U]达到了[CHARACTER.Custom('CdolSexualPowerMaximumDescription')][cdol_sexual_power_i][cdol_sexual_power|E]的最大值"
+  cdol_max_out_sexual_power_effect_third_past: "[CHARACTER.GetShortUIName|U]达到了[CHARACTER.Custom('CdolSexualPowerMaximumDescription')][cdol_sexual_power_i][cdol_sexual_power|E]的最大值"
+  cdol_max_out_sexual_power_effect: "达到了[CHARACTER.Custom('CdolSexualPowerMaximumDescription')][cdol_sexual_power_i][cdol_sexual_power|E]的最大值"
+  cdol_max_out_sexual_power_effect_past: "达到了[CHARACTER.Custom('CdolSexualPowerMaximumDescription')][cdol_sexual_power_i][cdol_sexual_power|E]的最大值"
+
+  cdol_lose_sexual_power_effect_first: "你失去了$VALUE|V0$[cdol_sexual_power_i][cdol_sexual_power|E]$cdol_current_sexual_power_note$"
+  cdol_lose_sexual_power_effect_first_past: "你失去了$VALUE|V0$[cdol_sexual_power_i][cdol_sexual_power|E]$cdol_current_sexual_power_note$"
+  cdol_lose_sexual_power_effect_third: "[CHARACTER.GetShortUIName|U]失去了$VALUE|V0$[cdol_sexual_power_i][cdol_sexual_power|E]$cdol_current_sexual_power_note$"
+  cdol_lose_sexual_power_effect_third_past: "[CHARACTER.GetShortUIName|U]失去了$VALUE|V0$[cdol_sexual_power_i][cdol_sexual_power|E]$cdol_current_sexual_power_note$"
+  cdol_lose_sexual_power_effect: "失去了$VALUE|V0$[cdol_sexual_power_i][cdol_sexual_power|E]$cdol_current_sexual_power_note$"
+  cdol_lose_sexual_power_effect_past: "失去了$VALUE|V0$[cdol_sexual_power_i][cdol_sexual_power|E]$cdol_current_sexual_power_note$"
+
+  cdol_lose_all_sexual_power_effect_first: "你失去了所有[cdol_sexual_power_i][cdol_sexual_power|E]"
+  cdol_lose_all_sexual_power_effect_first_past: "你失去了所有[cdol_sexual_power_i][cdol_sexual_power|E]"
+  cdol_lose_all_sexual_power_effect_third: "[CHARACTER.GetShortUIName|U]失去了所有[cdol_sexual_power_i][cdol_sexual_power|E]"
+  cdol_lose_all_sexual_power_effect_third_past: "[CHARACTER.GetShortUIName|U]失去了所有[cdol_sexual_power_i][cdol_sexual_power|E]"
+  cdol_lose_all_sexual_power_effect: "失去了所有[cdol_sexual_power_i][cdol_sexual_power|E]"
+  cdol_lose_all_sexual_power_effect_past: "失去了所有[cdol_sexual_power_i][cdol_sexual_power|E]"
+
+  cdol_current_sexual_power_description: "[cdol_sexual_power_i][cdol_sexual_power|E]：#high [CHARACTER.MakeScope.Var('cdol_sexual_power').GetValue|V0]/[CHARACTER.Custom('CdolSexualPowerMaximumDescription')]#!"
+
+  cdol_current_succubus_mastery_level_description: "[cdol_succubus_mastery_level|E]：#high [CHARACTER.MakeScope.Var('cdol_succubus_mastery_level').GetValue|V0]#!"
+
+  cdol_unlocked_abilities_text: "已解锁的能力："
+
+  # ADDED IN 0.10
+
+  carn_change_milk_production_effect_first: "你的[milk_production|E]变化了$VALUE|V0$$carn_current_lactation_note$"
+  carn_change_milk_production_effect_first_past: "你的[milk_production|E]已变化$VALUE|V0$$carn_current_lactation_note$"
+  carn_change_milk_production_effect_third: "[CHARACTER.GetShortUINamePossessive|U][milk_production|E]变化了$VALUE|V0$$carn_current_lactation_note$"
+  carn_change_milk_production_effect_third_past: "[CHARACTER.GetShortUINamePossessive|U][milk_production|E]已变化$VALUE|V0$$carn_current_lactation_note$"
+  carn_change_milk_production_effect: "[milk_production|E]变化了$VALUE|V0$$carn_current_lactation_note$"
+  carn_change_milk_production_past: "[milk_production|E]已变化$VALUE|V0$$carn_current_lactation_note$"
+  # 0.16 新增内容
+  carn_change_milk_production_effect_first_neg: "你的[泌乳量|E]减少了$VALUE|V0$$carn_current_lactation_note$"
+  carn_change_milk_production_effect_first_past_neg: "你的[泌乳量|E]已减少$VALUE|V0$$carn_current_lactation_note$"
+  carn_change_milk_production_effect_third_neg: "[CHARACTER.GetShortUINamePossessive|U]的[泌乳量|E]减少了$VALUE|V0$$carn_current_lactation_note$"
+  carn_change_milk_production_effect_third_past_neg: "[CHARACTER.GetShortUINamePossessive|U]的[泌乳量|E]已减少$VALUE|V0$$carn_current_lactation_note$"
+  carn_change_milk_production_effect_neg: "[泌乳量|E]减少了$VALUE|V0$$carn_current_lactation_note$"
+  carn_change_milk_production_past_neg: "[泌乳量|E]已减少$VALUE|V0$$carn_current_lactation_note$"

@@ -1,0 +1,16 @@
+﻿l_russian: 
+
+ carnd_doctrine_lust_name: "Сексуальность"
+ carnd_doctrine_lust_shunned_name: "Сексуальные репресии"
+ carnd_doctrine_lust_shunned_desc: "Желания плоти - самые грубые и низменные побуждения. Чтобы быть по-настоящему добродетельными, мы должны сначала очистить себя от таких нечистых мыслей."
+ carnd_doctrine_lust_accepted_name: "Естественное желание"
+ carnd_doctrine_lust_accepted_desc: "Это часть естественного порядка вещей, когда люди должны желать друг друга. Хорошо это или плохо, но наша сексуальность является частью того, кто мы есть."
+ carnd_doctrine_lust_exalted_name: "$tenet_carnal_exaltation_name$"
+ carnd_doctrine_lust_exalted_desc: "$tenet_carnal_exaltation_desc$"
+ # New
+ carnd_doctrine_lust_mystical_name: "Сексуальное мистицизм"
+ carnd_doctrine_lust_mystical_desc: "$carnd_tenet_tantric_sex_desc$"
+
+ carnd_tenet_tantric_sex_name: "Тантрический секс"
+ carnd_tenet_tantric_sex_desc: "Секс - это не только акт страсти, но и ритуал глубокой духовности и силы. Овладев своим телом и совершенствуя свои сексуальные навыки, мы тоже можем проникнуться сущностью божественного."
+ doctrine_parameter_carnd_tantric_sex_active: "Секс дает [Concept('piety', 'балгочестие')|E], опыт [Concept('learning_lifestyle', 'учености')|E] и временный бонус к [Concept('health', 'здоровью')|E]"

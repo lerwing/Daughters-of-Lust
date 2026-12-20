@@ -1,0 +1,10 @@
+﻿# Translated with Gemini 2.5
+l_spanish:
+  cdol_conceal_succubus_identity_decision: "Templar los Poderes Propios"
+  cdol_conceal_succubus_identity_decision_desc: "El aire de sospecha a mi alrededor es demasiado grande. Debo atenuar mis poderes para evitar sospechas."
+  cdol_conceal_succubus_identity_decision_tooltip: "Pausar temporalmente el uso de tus poderes de [GetPlayer.Custom('CdolSuccubusName')]"
+  cdol_conceal_succubus_identity_decision_confirm: "Si debo..."
+  cdol_restore_succubus_identity_decision: "Restaurar Poderes Propios"
+  cdol_restore_succubus_identity_decision_desc: "Ya sea que las sospechas hayan amainado, o que el poder de [GetPlayer.Custom('CdolSuccubusPatron')] me esté tentando, es hora de restaurar mis poderes."
+  cdol_restore_succubus_identity_decision_tooltip: "Reanuda el uso de tus [GetPlayer.Custom('CdolSuccubusName')] poderes."
+  cdol_restore_succubus_identity_decision_confirm: "¡Por fin!"

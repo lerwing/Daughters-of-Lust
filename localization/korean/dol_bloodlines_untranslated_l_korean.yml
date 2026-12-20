@@ -1,0 +1,63 @@
+﻿l_korean:
+  # Compatibility with the Bloodlines mod by Saltfish, zswzxc and 放生莲 (https://steamcommunity.com/sharedfiles/filedetails/?id=3121464709)
+  dol_bloodline_desc_invisible: "血脉" # Do not change/translate - breaks scripted gui otherwise
+  dol_bloodline_desc_no: ""  
+  # DOL's localization starts here
+  ## Additional localization so that these "traits" show up with desc if Bloodlines are not loaded.
+  ### The scripted GUI here is necessary to parse the condition to check for the global var of Historical Bloodlines - parsing it directly in traits cause CTD
+  trait_cdol_lilith_bloodline: "릴리스의 신성한 혈통"
+  trait_cdol_lilith_bloodline_desc: "릴리스는 최초의 여성이자 서큐버스였으며, 색욕의 원초적 화신이었습니다. 아담과 아브라함계 하느님에게 불복종한 대가로 그녀는 에덴동산에서 추방당했습니다. 수많은 여성들이 시대를 거치며 희석된 그녀의 피를 이어받았으나, 대개는 그 진실을 부정하곤 합니다."
+  trait_cdol_lilith_bloodline_desc_switch: "[GetTitleByKey('d_dol_lilith_bloodline').GetNameNoTierNoTooltip]"
+  trait_cdol_lust_sovereign_bloodline: "색욕 주권자의 혈통"
+  trait_cdol_lust_sovereign_bloodline_desc: "색욕의 영토를 개창한 [GetPlayer.Custom('CdolSuccubusName')] 설립자 [GetGlobalVariable('cdol_lust_sovereign_bloodline').GetCharacter.GetCharacterViewNameNicknumberedNoTooltip] 제하는 강력한 [GetPlayer.Custom('CdolSuccubusName')](이)었으며, 그 권능과 기량은 [GetGlobalVariable('cdol_lust_sovereign_bloodline').GetCharacter.GetHerHis] 동족들에게 널리 알려졌고 적들에게는 공포의 대상이 되었습니다."
+  trait_cdol_lust_sovereign_bloodline_desc_switch: "[GetTitleByKey('d_dol_lust_sovereign_bloodline').GetNameNoTierNoTooltip]"
+  trait_cdol_helen_bloodline: "헬레네의 자손들"
+  trait_cdol_helen_bloodline_desc: "DESC"
+  trait_cdol_helen_bloodline_desc_switch: "[GetTitleByKey('d_dol_helen_bloodline').GetNameNoTierNoTooltip]"
+  Helen_of_Troy: "트로이의 헬레네"
+  # Queen of Sheba doesn't really have a name outside of Arabic and Ethiopic traditions
+  Queen_of_Sheba: "마케다 시바"
+  trait_cdol_sheba_bloodline: "시바의 왕가 혈통"
+  trait_cdol_sheba_bloodline_desc: "DESC"
+  trait_cdol_sheba_bloodline_desc_switch: "[GetTitleByKey('d_dol_sheba_bloodline').GetNameNoTierNoTooltip]"
+
+  trojan_opinion: "트로이인 [opinion|E]"
+  macedonian_opinion: "마케도니아인 [opinion|E]"
+  carnd_lilith_religion_opinion: "릴리스교도 [opinion|E]"
+  carnd_lilith_pagan_religion_opinion: "이교도 릴리스교도 [opinion|E]"
+  bedouin_opinion: "베두인인 [opinion|E]"
+  yemeni_opinion: "예멘인 [opinion|E]"
+  ethiopian_opinion: "에티오피아인 [opinion|E]"
+  TRAIT_FLAG_DESC_cdol_has_succubus_ancestry: "[GetDecisionWithKey('cdol_awaken_succubus_ancestry_decision').GetName] 결단 가능"
+
+  # Jank nonsense
+  d_dol_lilith_bloodline: "$trait_cdol_lilith_bloodline_desc$"
+  d_dol_lilith_bloodline_adj: ""
+  d_dol_lust_sovereign_bloodline: "$trait_cdol_lust_sovereign_bloodline_desc$"
+  d_dol_lust_sovereign_bloodline_adj: ""
+  d_dol_helen_bloodline: "$trait_cdol_helen_bloodline_desc$"
+  d_dol_helen_bloodline_adj: ""
+  d_dol_sheba_bloodline: "$trait_cdol_sheba_bloodline_desc$"
+  d_dol_sheba_bloodline_adj: ""
+
+  # 0.18
+  pecheneg_opinion: "$pecheneg$ [opinion|E]"
+  cuman_opinion: "$cuman$ [opinion|E]"
+  khazar_opinion: "$khazar$ [opinion|E]"
+  bolghar_opinion: "$bolghar$ [opinion|E]"
+  bashkir_opinion: "$bashkir$ [opinion|E]"
+  avar_opinion: "$avar$ [opinion|E]"
+  karluk_opinion: "$karluk$ [opinion|E]"
+  kimek_opinion: "$kimek$ [opinion|E]"
+  kipchak_opinion: "$kipchak$ [opinion|E]"
+  laktan_opinion: "$laktan$ [opinion|E]"
+  kirghiz_opinion: "$kirghiz$ [opinion|E]"
+  uyghur_opinion: "$uyghur$ [opinion|E]"
+  yughur_opinion: "$yughur$ [opinion|E]"
+  uriankhai_opinion: "$uriankhai$ [opinion|E]"
+  chuvash_opinion: "$chuvash$ [opinion|E]"
+  shatuo_opinion: "$shatuo$ [opinion|E]"
+  ongud_opinion: "$ongud$ [opinion|E]"
+  turkmen_opinion: "$turkmen$ [opinion|E]"
+  carnd_lilith_sinitic_religion_opinion: "$carnd_lilith_sinitic_religion$ [opinion|E]"
+  dol_lilith_dharmic_religion_opinion: "$dol_lilith_dharmic_religion$ [opinion|E]"

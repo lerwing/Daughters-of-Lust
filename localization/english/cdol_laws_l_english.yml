@@ -1,0 +1,12 @@
+﻿l_english:
+  dol_succubus_lords_ius_carnalis: "Carnal Tributary"
+  no_ius_carnalis: "No Carnal Tributary"
+  ius_carnalis: "Carnal Tributary"
+  ius_carnalis_effects: "[AddLocalizationIf( GetScriptedGui('outerworld_enabled_check').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'outerworld_grace_bonus')]\nA [cdol_succubus|E] liege can demand [vassals|E] travel to their capital and submit sexually. Vassals who have not undergone this process suffers a legitimacy penalty."
+
+  dol_succubus_exact_tribute_interaction: "Demand Carnal Tribute"
+  dol_succubus_exact_tribute_interaction_desc: "Demand [recipient.GetNameNoTooltip] to present [recipient.GetHerHim]self to your capital and engage in coitus with you."
+  dol_succubus_exact_tribute_interaction_for_subject: "Submit to Carnal Tribute"
+  dol_succubus_exact_tribute_interaction_for_subject_desc: "Submit to [recipient.GetNamePossessiveNoTooltip] demands to present carnal tribute with your body."
+
+  outerworld_grace_bonus: "$EFFECT_LIST_BULLET$Monthly [dol_outerworld_grace|E]: [dol_grace_i] #P +2#!"

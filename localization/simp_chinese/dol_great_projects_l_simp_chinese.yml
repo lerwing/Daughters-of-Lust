@@ -1,0 +1,72 @@
+﻿l_simp_chinese:
+  # introduced in v0.18.3, 31-Jan-2026
+  # GPs
+  great_project_type_babylon_hanging_gardens: "筹建空中花园"
+  great_project_type_babylon_hanging_gardens_desc: "空中花园是古代世界的一大奇迹，也是巴比伦奢华与颓废的象征。一位倡导纵欲美德的统治者应当寻求重建这座古老城市的象征。"
+
+  # GP contributions
+  great_project_type_babylon_hanging_gardens_contribution_stone_foundations: "石质地基"
+  great_project_type_babylon_hanging_gardens_contribution_stone_foundations_desc: "没有稳固的地基，任何[great_project|E]都经不起时间的考验——这些石质基座和柱子将承受我们花园的重量。"
+  great_project_type_babylon_hanging_gardens_contribution_brick_walls: "砖墙"
+  great_project_type_babylon_hanging_gardens_contribution_brick_walls_desc: "对于梯田式的花园而言，墙壁是结构中不可或缺的一部分。"
+  great_project_type_babylon_hanging_gardens_contribution_aqueducts_and_canals: "渡槽与运河"
+  great_project_type_babylon_hanging_gardens_contribution_aqueducts_and_canals_desc: "花园巨大的用水需求将需要复杂精细的水利工程。"
+  great_project_type_babylon_hanging_gardens_contribution_walkways_and_pathways: "步道与小径"
+  great_project_type_babylon_hanging_gardens_contribution_walkways_and_pathways_desc: "以便前往并游览我们伟大的花园。"
+  great_project_type_babylon_hanging_gardens_contribution_fruit_trees: "果树"
+  great_project_type_babylon_hanging_gardens_contribution_fruit_trees_desc: "大自然的果实。"
+  great_project_type_babylon_hanging_gardens_contribution_woody_trees: "木本树木"
+  great_project_type_babylon_hanging_gardens_contribution_woody_trees_desc: "建造我们城市的木材。"
+  great_project_type_babylon_hanging_gardens_contribution_floral_gardens: "花卉花园"
+  great_project_type_babylon_hanging_gardens_contribution_floral_gardens_desc: "我们赞美的小曲（鲜花）。"
+  great_project_type_babylon_hanging_gardens_contribution_automatic_sluice_gates: "自动水闸"
+  great_project_type_babylon_hanging_gardens_contribution_automatic_sluice_gates_desc: "先进的水利技术将能够把水更好地输送到我们伟大的花园。"
+  great_project_type_babylon_hanging_gardens_contribution_bountiful_orchards: "丰茂的水果园"
+  great_project_type_babylon_hanging_gardens_contribution_bountiful_orchards_desc: "$great_project_type_babylon_hanging_gardens_contribution_fruit_trees_desc$"
+  great_project_type_babylon_hanging_gardens_contribution_abundant_woody_trees: "常绿树林"
+  great_project_type_babylon_hanging_gardens_contribution_abundant_woody_trees_desc: "$great_project_type_babylon_hanging_gardens_contribution_woody_trees_desc$"
+  great_project_type_babylon_hanging_gardens_contribution_exotic_flowers: "异域奇花"
+  great_project_type_babylon_hanging_gardens_contribution_exotic_flowers_desc: "$great_project_type_babylon_hanging_gardens_contribution_floral_gardens_desc$"
+  great_project_type_babylon_hanging_gardens_contribution_work_force: "$great_project_type_mandala_capital_01_contribution_work_force$"
+  great_project_type_babylon_hanging_gardens_contribution_work_force_desc: "$great_project_type_mandala_capital_01_contribution_work_force_desc$"
+  great_project_type_babylon_hanging_gardens_contribution_ornate_reliefs: "$great_project_type_mandala_capital_01_contribution_ornate_reliefs$"
+  great_project_type_babylon_hanging_gardens_contribution_ornate_reliefs_desc: "$great_project_type_mandala_capital_01_contribution_ornate_reliefs_desc$"
+
+  # Modifiers
+  dol_hanging_gardens_paved_roads: "道路测量员"
+  dol_hanging_gardens_paved_roads_desc: "为大型建设项目建造道路和步道的经验，使该角色在快速且安全的旅行方面获得了全新的心得。"
+  dol_renowned_builder: "著名建造者"
+  dol_renowned_builder_desc: "参与大型项目建设的经验赋予了该角色全新的专业知识，并获得了可重新投入到当地建设中的多余材料。"
+  dol_floral_connoisseur: "花卉鉴赏家"
+  dol_floral_connoisseur_desc: "该角色因其对花卉的赏识以及其独具的浪漫气息而闻名。"
+
+  # Effect loc
+  contributed_stone_foundations: "你资助了#high $great_project_type_babylon_hanging_gardens_contribution_stone_foundations$#!的建设。"
+  contributed_brick_walls: "你资助了#high $great_project_type_babylon_hanging_gardens_contribution_brick_walls$#!的建设。"
+  contributed_aqueducts_and_canals: "你资助了#high $great_project_type_babylon_hanging_gardens_contribution_aqueducts_and_canals$#!的建设。"
+  contributed_walkways_and_pathways: "你资助了#high $great_project_type_babylon_hanging_gardens_contribution_walkways_and_pathways$#!的建设。"
+  contributed_fruit_trees: "你资助了#high $great_project_type_babylon_hanging_gardens_contribution_fruit_trees$#!的建设。"
+  contributed_woody_trees: "你资助了#high $great_project_type_babylon_hanging_gardens_contribution_woody_trees$#!的建设。"
+  contributed_floral_gardens: "你资助了#high $great_project_type_babylon_hanging_gardens_contribution_floral_gardens$#!的建设。"
+  contributed_automatic_sluice_gates: "你资助了#high $great_project_type_babylon_hanging_gardens_contribution_automatic_sluice_gates$#!的建设。"
+  contributed_bountiful_orchards: "你资助了#high $great_project_type_babylon_hanging_gardens_contribution_bountiful_orchards$#!的建设。"
+  contributed_abundant_woody_trees: "你资助了#high $great_project_type_babylon_hanging_gardens_contribution_abundant_woody_trees$#!的建设。"
+  contributed_exotic_flowers: "你资助了#high $great_project_type_babylon_hanging_gardens_contribution_exotic_flowers$#!的建设。"
+
+  # Points of Interest
+  TRAVEL_POINT_OF_INTEREST_TT_poi_dol_hanging_gardens: "[GetDistrictType('cdol_hanging_gardens_great_project_01_district').GetName|V]"
+  poi_dol_hanging_gardens: "[GetDistrictType('cdol_hanging_gardens_great_project_01_district').GetName|V]"
+  poi_dol_hanging_gardens.visit: "游览了 $poi_dol_hanging_gardens$"
+
+  # in eden_struggle actually.
+  cdol_hanging_gardens_great_project: "$cdol_hanging_gardens_02$"
+  building_type_cdol_hanging_gardens_great_project: "$building_type_cdol_hanging_gardens_01$"
+  cdol_hanging_gardens_great_project_desc: "$cdol_hanging_gardens_02_desc$"
+
+  # Events
+  cdol_building.0100.t: "世界奇迹"
+  cdol_building.0100.desc: "令古代人民惊叹不已的著名空中花园已被重新带回了它原本所属的城市，来自世界四面八方的猎奇目光纷纷涌来，一睹这座丰碑的风采。随着它的完工，伟大的巴比伦城真正获得了新生。"
+  cdol_building.0100.a: "而赛米拉米斯露出了微笑。"
+  cdol_building.0110.t: "$cdol_building.0100.t$"
+  cdol_building.0110.desc: "$cdol_building.0110.desc$"
+  cdol_building.0110.a: "极其辉煌。"

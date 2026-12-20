@@ -1,0 +1,12 @@
+﻿l_french:
+  dol_succubus_lords_ius_carnalis: "Tribut charnel"
+  no_ius_carnalis: "Pas de tribut charnel"
+  ius_carnalis: "Tribut charnel"
+  ius_carnalis_effects: "[AddLocalizationIf( GetScriptedGui('outerworld_enabled_check').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'outerworld_grace_bonus')]\nUn suzerain [cdol_succubus|E] peut exiger de ses [vassals|E] qu'ils se rendent dans sa capitale pour s'y soumettre sexuellement. Les vassaux qui ne se plient pas à ce processus subissent une pénalité de légitimité."
+
+  dol_succubus_exact_tribute_interaction: "Exiger un tribut charnel"
+  dol_succubus_exact_tribute_interaction_desc: "Exiger que [recipient.GetNameNoTooltip] se présente dans votre capitale pour s'accoupler avec vous."
+  dol_succubus_exact_tribute_interaction_for_subject: "Se soumettre au tribut charnel"
+  dol_succubus_exact_tribute_interaction_for_subject_desc: "Se soumettre aux exigences de [recipient.GetNamePossessiveNoTooltip] en offrant un tribut charnel de votre propre corps."
+
+  outerworld_grace_bonus: "$EFFECT_LIST_BULLET$[dol_outerworld_grace|E] mensuelle : [dol_grace_i] #P +2#!"

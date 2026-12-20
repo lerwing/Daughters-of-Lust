@@ -1,0 +1,31 @@
+﻿# Translated with Gemini
+l_japanese:
+  # 0.13
+  tradition_cdol_homosexual_marriage_name: "同類婚"
+  tradition_cdol_homosexual_marriage_desc: "この文化では、同性間の関係は正常と見なされます。同性同士の結婚が許可されます。"
+  tradition_cdol_homosexual_marriage_samesex_lover_req: "同性の[lover|E]または[soulmate|E]がいる、あるいは同性愛を容認する信仰を奉じている。"
+  not_faith_accept_homosexuality_desc: "文化の長は同性愛を許容する信仰を奉じていない"
+  culture_parameter_homosexuality_marriage_tradition_parameter: "同性[結婚|E]が許可されている"
+  tradition_cdol_succubus_acceptance_name: "[GetPlayer.Custom('CdolSuccubusName')|U]の受容"
+  tradition_cdol_succubus_acceptance_desc: "この文化では、[GetPlayer.Custom('CdolSuccubusNamePlural')]は人間社会と共に生きており、その存在は自然なものと見なされている。"
+  tradition_cdol_succubus_acceptance_req: "文化の指導者は[GetPlayer.Custom('CdolSuccubusName')]であるか、近親者または[spouse|E]がそうである必要があります。"
+  tradition_cdol_lustborne_warriors_name: "色欲の戦士"
+  tradition_cdol_lustborne_warriors_desc: "多くの者にとって、色欲は衝動であり、罪である。この文化にとって、色欲は利用すべき力の一形態に過ぎない。"
+  culture_parameter_cdol_succubus_acceptance_tradition_parameter: "[GetPlayer.Custom('CdolSuccubusNamePlural')|U]はこの文化で受け入れられている。"
+  culture_parameter_cdol_succubus_prowess_buff: "[GetTrait('cdol_succubus').GetName( GetPlayer )]の[trait|E]は、追加の@skill_prowess_icon![prowess|E]を与える"
+  culture_adoption_not_succubus_tt: "文化の指導者が[GetTrait('cdol_succubus').GetName( GetPlayer )]ではない。"
+  # Dummy for error-proofing - loc keys originally from Sappho's Daughter and Medieval Matriarchs
+  tradition_cdol_homosexual_marriage_dummy_name: "禁断の知識"
+  tradition_cdol_homosexual_marriage_dummy_desc: "これが見えているはずがない。"
+  culture_parameter_mz_samesex_marriage_tradition_parameter: "同性[結婚|E]が許可されている"
+  culture_parameter_sd_samesex_marriage_tradition_parameter: "同性[結婚|E]が許可されている"
+
+  # 0.17 add
+  tradition_cdol_lust_initiations_name: "好色な秘儀"
+  tradition_cdol_lust_initiations_desc: "この文化圏では、肉欲を受け入れることが人生の核となる部分である。大人たちは、すでにそうでない限り、好色と快楽主義の道へと形作られる。"
+  culture_parameter_adulthood_lust_initiation_rites: "この文化の[characters|E]は、成人時に[GetTrait('lustful').GetName( GetNullCharacter )]の[personality_trait|E]をまだ持っていなければ獲得する。ただし、開始時に他の[personality_trait|E]を最大3つまでしか持っていない場合に限る。"
+  tradition_cdol_lust_initiations_reqs: "文化の指導者が[GetTrait('lustful').GetName( GetPlayer )]であるか、[GetTrait('cdol_succubus').GetName( GetPlayer )]であるか、あるいは他の手段でこの伝統を解放している。"
+  dol_adulthood_lust_initiation_rites: "淫蕩な通過儀礼を受けた"
+  culture_parameter_cdol_succubus_intrigue_buff: "[GetTrait('cdol_succubus').GetName( GetPlayer )]の[trait|E]は、追加の@skill_intrigue_icon! [intrigue|E]を与える"
+  lust_initiation_guardian_reason: "[TARGET_CHARACTER.GetShortUIName|U]は[CHARACTER.GetShortUIName]を淫蕩と快楽主義の道へと導いた"
+  lust_initiation_guardian_reason_corresponding: "[CHARACTER.GetShortUIName|U]は[TARGET_CHARACTER.GetShortUIName]によって、好色と快楽主義の道へと導かれた"

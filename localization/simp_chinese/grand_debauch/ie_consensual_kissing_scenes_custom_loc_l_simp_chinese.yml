@@ -1,0 +1,53 @@
+﻿l_simp_chinese:
+
+  ie_consensual_kissing_scene.first_1_giving: "我与[second.GetFirstNamePossessiveNoTooltip]双唇温柔相触"
+  ie_consensual_kissing_scene.first_2_giving: "我甜蜜地亲吻[second.GetFirstNameNoTooltip]，同时握紧[second.GetHerHis]的手"
+  ie_consensual_kissing_scene.first_3_giving: "我闭眼抬手轻抚[second.GetFirstNamePossessiveNoTooltip]面颊，献上一吻"
+  ie_consensual_kissing_scene.first_4_giving: "我向[second.GetTitleAsNameNoTooltip]微笑，倾身吻上[second.GetHerHis]双唇"
+  ie_consensual_kissing_scene.first_negative_opinion_1_giving: "我强行将嘴唇压在[second.GetHerHis]唇上"
+  ie_consensual_kissing_scene.first_negative_opinion_2_giving: "我粗暴地啃咬着[second.GetHerHis]的嘴唇"
+
+  ie_consensual_kissing_scene.first_1_receiving: "我与[second.GetFirstNamePossessiveNoTooltip]双唇温柔相触"
+  ie_consensual_kissing_scene.first_2_receiving: "[second.GetFirstNameNoTooltip]甜蜜地吻我，同时握住我的手"
+  ie_consensual_kissing_scene.first_3_receiving: "[second.GetFirstNameNoTooltip]闭眼抬手轻抚我的面颊，落下轻吻"
+  ie_consensual_kissing_scene.first_4_receiving: "[second.GetTitleAsNameNoTooltip]向我微笑，倾身吻上我的双唇"
+  ie_consensual_kissing_scene.first_negative_opinion_1_receiving: "[second.GetFirstNameNoTooltip]强行将嘴唇压在我的唇上"
+  ie_consensual_kissing_scene.first_negative_opinion_2_receiving: "[second.GetFirstNameNoTooltip]粗暴地啃咬我的嘴唇"
+
+  ie_consensual_kissing_scene.second_1_giving: "我不断亲吻着[second.GetHerHim]"
+  ie_consensual_kissing_scene.second_2_giving: "[second.GetSheHe|U]在每次亲吻间隙轻声叹息"
+  ie_consensual_kissing_scene.second_3_giving: "[second.GetFirstNameNoTooltip]回吻着我，以[second.GetHerHis]柔情回应我的爱意"
+  ie_consensual_kissing_scene.second_4_giving: "我们的双唇短暂分离，又很快重新贴合"
+  ie_consensual_kissing_scene.second_negative_opinion_1_giving: "我不顾[second.GetFirstNameNoTooltip]的冷淡反应，执意继续亲吻"
+  ie_consensual_kissing_scene.second_chaste_1_giving: "我轻啄着[second.GetFirstNameNoTooltip]的唇，每次触碰都转瞬即逝"
+
+  ie_consensual_kissing_scene.second_1_receiving: "[second.GetSheHe|U]不断亲吻着我"
+  ie_consensual_kissing_scene.second_2_receiving: "我在每次亲吻间隙轻声叹息"
+  ie_consensual_kissing_scene.second_3_receiving: "我回吻着[second.GetFirstNameNoTooltip]，以我的柔情回应[second.GetHerHis]爱意"
+  ie_consensual_kissing_scene.second_4_receiving: "我们的双唇短暂分离，又很快重新贴合"
+  ie_consensual_kissing_scene.second_negative_opinion_1_receiving: "[second.GetSheHe|U]不顾我的不适，执意继续亲吻"
+  ie_consensual_kissing_scene.second_chaste_1_receiving: "[second.GetSheHe|U]轻啄着我的唇，每次触碰都转瞬即逝"
+
+  ie_consensual_kissing_scene.escalation_1_giving: "我的舌尖探入[second.GetHerHis]口中，与[second.GetHerHis]香舌缠绵"
+  ie_consensual_kissing_scene.escalation_2_giving: "简单亲吻逐渐变成激情舌吻，两条舌头在彼此口中交缠"
+  ie_consensual_kissing_scene.escalation_3_giving: "我轻启双唇，将舌头滑入[second.GetHerHis]等待着的口中"
+  ie_consensual_kissing_scene.escalation_4_giving: "我的舌头与[second.GetFirstNamePossessiveNoTooltip]在唇齿间交缠，湿润的接吻声夹杂着轻柔喘息"
+  ie_consensual_kissing_scene.escalation_negative_opinion_1_giving: "我强行将舌头塞入[second.GetHerHis]喉咙，[second.GetHerHis]的舌头抗拒着这入侵"
+
+  ie_consensual_kissing_scene.escalation_1_receiving: "[second.GetHerHis]舌尖探入我的口中，与我的舌头缠绵"
+  ie_consensual_kissing_scene.escalation_2_receiving: "简单亲吻逐渐变成激情舌吻，两条舌头在彼此口中交缠"
+  ie_consensual_kissing_scene.escalation_3_receiving: "我感觉到[second.GetFirstNameNoTooltip]张开双唇，将[second.GetHerHis]舌头滑入我的口中"
+  ie_consensual_kissing_scene.escalation_4_receiving: "我的舌头与[second.GetFirstNamePossessiveNoTooltip]在唇齿间交缠，湿润的接吻声夹杂着轻柔喘息"
+  ie_consensual_kissing_scene.escalation_negative_opinion_1_receiving: "[second.GetSheHe|U]将舌头强行塞入我的喉咙，我不由自主地试图用舌头抵抗"
+
+  ie_consensual_kissing_scene.conclusion_1_giving: "我抽身后退，向[second.GetHerHim]微笑"
+  ie_consensual_kissing_scene.conclusion_2_giving: "我们双唇分离，两人都满足地叹息"
+  ie_consensual_kissing_scene.conclusion_3_giving: "我后仰身体，结束这甜蜜的拥抱"
+  ie_consensual_kissing_scene.conclusion_negative_opinion_1_giving: "我从[second.GetFirstNameNoTooltip]身边退开，[second.GetSheHe]清了清喉咙，用手背擦拭嘴唇"
+  ie_consensual_kissing_scene.conclusion_lustful_1_giving: "我难以自拔地紧贴着[second.GetHerHim]，最终这个吻结束时，我凝视着我的[ROOT.Char.Custom2('RelationToMeShort', second)]，眼中欲望难掩"
+
+  ie_consensual_kissing_scene.conclusion_1_receiving: "[second.GetSheHe|U]抽身后退，向我微笑"
+  ie_consensual_kissing_scene.conclusion_2_receiving: "我们双唇分离，两人都满足地叹息"
+  ie_consensual_kissing_scene.conclusion_3_receiving: "[second.GetSheHe|U]后仰身体，结束这甜蜜的拥抱"
+  ie_consensual_kissing_scene.conclusion_negative_opinion_1_receiving: "[second.GetTitleAsNameNoTooltip]从我身边退开，我清了清喉咙，用手背擦拭嘴唇"
+  ie_consensual_kissing_scene.conclusion_lustful_1_receiving: "情欲驱使下，我的[ROOT.Char.Custom2('RelationToMeShort', second)]难以从我身上离开，最终这个吻结束时，[second.GetSheHe]用充满渴望的眼神凝视着我"

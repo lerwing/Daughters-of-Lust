@@ -1,0 +1,29 @@
+﻿l_simp_chinese:
+  # 数字转字符串功能由CK3维基提供，感谢Agami！
+  number_to_string: "[SCOPE.GetValue('number')|0]"
+  # 逻辑说明：非角色实体的日期格式为全局变量：<bloodline_trait>_date = 年月日（YYYYMMDD），末两位为日，倒数第三四位为月（将按以下规则转译为文本格式），其余数字为年份
+  ## 下列复杂公式实现此功能，并通过绝对值处理确保负年份不会导致错误
+  ### 例如：雅德维加的提议出生日期1374年2月18日，将表示为13740218
+  month_0: "零月"
+  month_1: "一月"
+  month_2: "二月"
+  month_3: "三月"
+  month_4: "四月"
+  month_5: "五月"
+  month_6: "六月"
+  month_7: "七月"
+  month_8: "八月"
+  month_9: "九月"
+  month_10: "十月"
+  month_11: "十一月"
+  month_12: "十二月"
+
+  bloodline_establish_date_nochar: "创立于[Abs_int32(Subtract_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),Multiply_int32(Divide_int32(Subtract_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),Modulo_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),'(int32)100')),'(int32)100'),'(int32)100')))]日[Localize(Concatenate('month_',GetString_int32(Abs_int32(Subtract_int32(Divide_int32(Subtract_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),Modulo_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),'(int32)100')),'(int32)100'),Multiply_int32(Divide_int32(Subtract_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),Modulo_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),'(int32)10000')),'(int32)10000'),'(int32)100'))))))][Abs_int32(Divide_int32(Subtract_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),Modulo_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),'(int32)10000')),'(int32)10000'))]年[AddLocalizationIf(LessThan_int32(Divide_int32(Subtract_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),Modulo_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),'(int32)10000')),'(int32)10000'),'(int32)0'),' 公元前')]"
+  bloodline_establish_date_char: "创立于[Character.GetBirthDate.GetString]"
+
+  # 主模组中缺失的本地化内容
+  abd_rahman_bloodline_73679: "阿卜杜·拉赫曼之血"
+  trait_historical_character_bloodline_206650_desc: "嵬名元昊，即西夏景宗，是党项族西夏王朝的开国皇帝。"
+  # 结束
+
+  Caratacus_Catuvellauni: "卡拉多格·卡图维劳尼"

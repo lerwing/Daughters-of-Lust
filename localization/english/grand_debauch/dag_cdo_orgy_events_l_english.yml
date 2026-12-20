@@ -1,0 +1,110 @@
+﻿l_english:
+  #~Regular sex event
+  cdol_grand_debauch_regular.1001.t: "A Good Time"
+  cdol_grand_debauch_regular.1001.start.desc: "As I walk into the feasting chamber, a choir of sighs and moans greets me — I am not the only one craving company tonight.\n\n"
+  cdol_grand_debauch_regular.1001.new_guest.desc: "I stumble upon my new acquaintance, [sex_partner.GetFirstName]."
+  cdol_grand_debauch_regular.1001.regular.desc: "I find [sex_partner.Custom2('MyCharacterIntroduction', ROOT.Char)]."
+  cdol_grand_debauch_regular.1001.end.desc: "As I look into [sex_partner.GetHerHis] eyes, everything falls into place. [sex_partner.GetSheHe|U] beckons me closer..."
+  cdol_grand_debauch_regular.1001.a: "Let us fuck like animals."
+  cdol_grand_debauch_regular.1001.b: "I... was looking for someone else."
+  cdol_grand_debauch_regular.1001.b.tt: "You spend the night alone"
+  #~Lover/spouse sex event
+  cdol_grand_debauch_regular.1002.t: "The Stars Align"
+  cdol_grand_debauch_regular.1002.end.desc: "As I walk into the feasting chamber, a familiar voice calls out to me — it is [sex_partner.Custom2('MyCharacterIntroductionNoComma', ROOT.Char)]. As I turn around and meet [sex_partner.GetHerHis] gaze, everything falls into place. The two of us... we are meant to be together."
+  cdol_grand_debauch_regular.1002.a: "Forever."
+  cdol_grand_debauch_regular.1002.b: "I... I'm not ready for this."
+  cdol_grand_debauch_regular.1002.b.tt: "You spend the night alone"
+  #~Soulmate sex event
+  cdol_grand_debauch_regular.1003.end.desc: "I did not see where [sex_partner.GetFirstName] went, but I don't need to. I am drawn to [sex_partner.GetHerHim] like a lodestone to iron. When I find [sex_partner.GetHerHim], there is no surprise in [sex_partner.GetHerHis] beautiful eyes — only love and desire."
+  cdol_grand_debauch_regular.1003.a: "How I have longed for you."
+  cdol_grand_debauch_regular.1003.b: "I... forgot something! Sorry!"
+  cdol_grand_debauch_regular.1003.b.tt: "You spend the night alone"
+  #~Threesome
+  cdol_grand_debauch_regular.1006.t: "Threesome"
+  cdol_grand_debauch_regular.1006.desc: "As I am striding through the hall looking for tonights conquest, both [primary_seducee.Custom2('MyCharacterIntroduction', ROOT.Char)] and [secondary_seducee.Custom2('MyCharacterIntroduction', ROOT.Char)] call out my name.\n\n"
+  cdol_grand_debauch_regular.1006.a: "I choose [primary_seducee.GetShortUINameNoTooltip]"
+  cdol_grand_debauch_regular.1006.b: "I choose [secondary_seducee.GetShortUINameNoTooltip]"
+  cdol_grand_debauch_regular.1006.c: "Why should I choose when I can have both?"
+  cdol_grand_debauch_regular.1006.d: "This might have been a mistake..."
+  cdol_grand_debauch_regular.1006.b.tt: "You spend the night alone"
+  #~Blowjob Competition
+  cdol_grand_debauch_regular.2001.t: "Blowjob Competition "
+  cdol_grand_debauch_regular.2001.start.desc: "While sat upon my throne watching the carnal activities taking place throughout the great hall, I am approached by"
+  cdol_grand_debauch_regular.2001.vassals.desc: "my vassals [sex_partner_one.GetTitledFirstName] and [sex_partner_two.GetTitledFirstName]"
+  cdol_grand_debauch_regular.2001.vassalandcourtier.desc: "my vassal [sex_partner_one.GetTitledFirstName] and [sex_partner_two.Custom2('MyCharacterIntroduction', ROOT.Char)]"
+  cdol_grand_debauch_regular.2001.end.desc: ". I appears the two have challenged each other to a contest of their oral skills, and wish me to adjudicate.\n\nI could either treat the situation as an exercise in mediation, or simply unleash my load into the willing mouth of either one..."
+  cdol_grand_debauch_regular.2001.a: "I shall attempt to shower both with my cum..."
+  cdol_grand_debauch_regular.2001.a.success.tt: "I successfully cover the pair of them, resulting to them licking my sperm of each other's faces."
+  cdol_grand_debauch_regular.2001.a.failure.tt: "I only cover the floor" 
+  cdol_grand_debauch_regular.2001.b: "Cum in [sex_partner_one.GetFirstNameNoTooltip]'s mouth."
+  cdol_grand_debauch_regular.2001.c: "Cum in [sex_partner_two.GetFirstNameNoTooltip]'s mouth."
+  cdol_grand_debauch_regular_2001_mediation_success.tt: "[sex_partner_one.GetShortUIName|U] and [sex_partner_two.GetShortUIName] gain [opinion|e] of each other"
+  #~A Disobedient Slave
+  cdol_grand_debauch_regular.2002.t: "A Disobedient Slave"
+  cdol_grand_debauch_regular.2002.desc: "My attention is sought by my [ROOT.Char.Custom2('RelationToMe', SCOPE.sC('powerful_guest'))] [powerful_guest.GetTitledFirstName] who has been attempting to amuse [powerful_guest.GetHerselfHimself] with my slave [disobedient_slave.GetFirstName].\n\n[disobedient_slave.GetFirstNameNoTooltip] has refused [powerful_guest.GetFirstNameNoTooltip]'s advances however, leaving [powerful_guest.GetHerHim] most vexed."
+  cdol_grand_debauch_regular.2002.a: "A tastes of the whip will teach [disobedient_slave.GetFirstNameNoTooltip] to behave."
+  cdol_grand_debauch_regular.2002.b: "[disobedient_slave.GetFirstNameNoTooltip] will agreed to whatever is asked of [disobedient_slave.GetHerHim]"
+  cdol_grand_debauch_regular.2002.d: "[disobedient_slave.GetFirstNameNoTooltip] is clearly ill suited to be here and is excused"
+  #~Demanding Service
+  cdol_grand_debauch_regular.2008.t: "Demanding Service "
+  cdol_grand_debauch_regular.2008.desc: "Caught up in the throes of lust, [rapist_character.Custom2('MyCharacterIntroduction', ROOT.Char )] strides over to me, angrily complaining that my serving staff are refusing to fully participate in the orgy...\n\n"
+  cdol_grand_debauch_regular.2008.a: "Clearly my staff need to be shown their place..."
+  cdol_grand_debauch_regular.2008.a.tt: "You lay with the staff."
+  cdol_grand_debauch_regular.2008.b: "My staff will serve you in any way you desire."
+  cdol_grand_debauch_regular.2008.b.tt: "[rapist_character.GetFirstNameNoTooltip] lays with the staff."
+  cdol_grand_debauch_regular.2008.c: "You may not fuck my servants without my approval!"
+  cdol_grand_debauch_regular.2008.d: "You are doing what to my staff [rapist_character.GetFirstNameNoTooltip]?! I think you had better leave!"
+  cdol_grand_debauch_regular.2008.d.tt: "[rapist_character.GetFirstNameNoTooltip] leaves the $activity_cdol_grand_debauch$."
+  #~Three is a crowd
+  cdol_grand_debauch_regular.2009.t: "Three's A Crowd"
+  cdol_grand_debauch_regular.2009.start.desc: "The great hall is just barely illuminated, and [sex_partner.GetTitledFirstName] and I are pressed close, our lips all but meeting. The night air is cool, but [sex_partner.GetSheHe] feels molten to the touch, and [sex_partner.GetHerHis] breath comes in short, ragged gasps.\n\n"
+  cdol_grand_debauch_regular.2009.regular.desc: "At just about the worst possible moment, [sex_gate_crasher.Custom2('MyCharacterIntroduction', ROOT.Char)] strides towards us, [sex_gate_crasher.GetHerHis] face full of lust.\n\n"
+  cdol_grand_debauch_regular.2009.end.desc: "\"Ah, [actor.GetFirstNameNoTooltip] ... room for one more?\""
+  cdol_grand_debauch_regular.2009.a: "... I suppose that's fine..."
+  cdol_grand_debauch_regular.2009.b: "Ah, we were just leaving. For somewhere more #EMP private#!."
+  cdol_grand_debauch_regular.2009.b.tt_success: "[sex_partner.GetFirstNameNoTooltip] smirks and follows you"
+  cdol_grand_debauch_regular.2009.b.tt_failure: "The mood is ruined"
+  cdol_grand_debauch_regular.2009.c: "Why, [sex_gate_crasher.GetFirstNameNoTooltip], I am aching to spend more time with you!"
+  cdol_grand_debauch_regular.2009.d: "Actually, I think I left something in my room."
+  cdol_grand_debauch_regular.2009.d.tt: "You spend the night alone"
+  #~Marital Troubles — getting involved in a married couple rowing at an orgy, you mad bastard 
+  cdol_grand_debauch_regular.2010.t: "Marital Troubles"
+  cdol_grand_debauch_regular.2010.start.desc: "While most participants in the orgy have been having an excellent time, the constant bickering of"
+  cdol_grand_debauch_regular.2010.vassals.desc: "my vassals [sex_partner.GetTitledFirstName] and [sex_partner_spouse.GetTitledFirstName]"
+  cdol_grand_debauch_regular.2010.vassalandcourtier.desc: "my vassal [sex_partner.GetTitledFirstName] and [sex_partner.GetHerHis] [sex_partner_spouse.Custom('WifeHusband')], [sex_partner_spouse.GetShortUIName]"
+  cdol_grand_debauch_regular.2010.end.desc: "is enough to drive any [ROOT.Char.GetWomanMan] mad — something must be done!\n\nIf only I could decide what..."
+  cdol_grand_debauch_regular.2010.a: "Maybe a threesome would help..."
+  cdol_grand_debauch_regular.2010.a.success.tt: "My mediation is successful"
+  cdol_grand_debauch_regular.2010.a.tt_success.lovers: "[sex_partner.GetShortUIName|U] and [sex_partner_spouse.GetShortUIName] gain [opinion|e] of each other" #~pretty sure this is a lie
+  cdol_grand_debauch_regular.2010.a.failure.tt: "I come across as an insensitive meddler"
+  cdol_grand_debauch_regular.2010.b: "Fuck [sex_partner.GetFirstNameNoTooltip] right in front of [sex_partner.GetHerHis] [sex_partner_spouse.Custom('WifeHusband')]"
+  cdol_grand_debauch_regular.2010.c: "Fuck [sex_partner_spouse.GetFirstNameNoTooltip] right in front of [sex_partner_spouse.GetHerHis] [sex_partner.Custom('WifeHusband')]"
+  cdol_grand_debauch_regular.2010.d: "I am not getting involved in this."
+  cdol_grand_debauch_regular.2010.d.tt: "You spend the night alone"
+  #~generic event for a guest wanting to fuck the player:
+  cdol_grand_debauch_regular.3001.t: "[sex_partner.GetTitledFirstNameNoTooltip]"
+  cdol_grand_debauch_regular.3001.start.desc: "As I walk into the feasting chamber, a choir of sighs and moans greets me — I am not the only one craving company tonight.\n\n"
+  cdol_grand_debauch_regular.3001.middle.desc: "I see [sex_partner.Custom2('MyCharacterIntroduction', ROOT.Char)], who smiles at me as they stride over in my direction.\n\n"
+  cdol_grand_debauch_regular.3001.end.desc: "\"I want you to fuck me, [orgy_player.GetFirstNameNoTooltip]\""
+  cdol_grand_debauch_regular.3001.a: "Certainly."
+  cdol_grand_debauch_regular.3001.b: "I... was looking for someone else."
+  cdol_grand_debauch_regular.3001.b.tt: "You spend the night alone"
+  #~anal (2)
+  cdol_grand_debauch_regular.3002.giving.desc: "\"I want you to fuck me, [orgy_player.GetFirstNameNoTooltip], fuck me in the ass.\""
+  cdol_grand_debauch_regular.3002.receiving.desc: "\"I want to fuck you, [orgy_player.GetFirstNameNoTooltip], fuck you in the ass.\""
+  #~sadism (3)
+  #~masochism (4)
+  #~bestiality (5)
+  #~watersports (6)
+  cdol_grand_debauch_regular.3006.giving.desc: "\"I want you to piss on me, [orgy_player.GetFirstNameNoTooltip], I want to drink your pee.\""
+  cdol_grand_debauch_regular.3006.receiving.desc: "\"I want to piss on you, [orgy_player.GetFirstNameNoTooltip], I want you to drink my pee.\"" 
+  #~scat (7)
+  #~gore (8)
+  #~foot_play (9)
+  #~bondage (10)
+  #~domination (11)
+  #~submission (12)
+  #~raping (13)
+  #~being_raped (14)
+  #~lactation_fetish (15)
+  #~unknown_fetish (16)

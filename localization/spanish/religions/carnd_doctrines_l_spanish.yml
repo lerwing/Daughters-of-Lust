@@ -1,0 +1,16 @@
+﻿l_spanish: 
+
+ carnd_doctrine_lust_name:1 "Sexualidad"
+ carnd_doctrine_lust_shunned_name:1 "Represion Sexual"
+ carnd_doctrine_lust_shunned_desc:1 "Los placeres de la carne son los más crudos y basicos impulsos. Para ser verdaderamente virtuosos, debemos purgarnos de tales pensamientos impuros."
+ carnd_doctrine_lust_accepted_name:1 "Deseo Natural"
+ carnd_doctrine_lust_accepted_desc:1 "Es parte del orden natural de las codas que los humanos se deseen uno al otro. Para bien o para mal, nuestra sexualidad es parte de lo que somos."
+ carnd_doctrine_lust_exalted_name:1 "$tenet_carnal_exaltation_name$"
+ carnd_doctrine_lust_exalted_desc:1 "$tenet_carnal_exaltation_desc$"
+ # New
+ carnd_doctrine_lust_mystical_name: "Misticismo Carnal"
+ carnd_doctrine_lust_mystical_desc: "$carnd_tenet_tantric_sex_desc$"
+
+ carnd_tenet_tantric_sex_name:1 "Sexo Tantrico"
+ carnd_tenet_tantric_sex_desc:1 "El sexo no es solo un acto de pasion, mas un ritual de espirtitualidad plena y poder. Mediante el dominio de nuestro cuerpo y la perfeccion de nuestras habilidades sexuales, tambien podemos imbuirnos con la esencia de lo divino."
+ doctrine_parameter_carnd_tantric_sex_active:1 "Tener relaciones otorga [piety|E], [learning_lifestyle|E] [experience|E], y una bonificacion temporal de [health|E]"

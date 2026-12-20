@@ -1,0 +1,79 @@
+﻿l_simp_chinese:
+  cdol_transformation.0001.t: "血肉觉醒"
+  cdol_transformation.0001.intro: "变革的时刻终于来临。我跪伏于内室，向那萦绕的氤氲之气敞开自我；当我感受到欲望从灵魂黑暗而被遗忘的角落涌出时，我不禁扭动身躯。有生以来第一次，我审视内心，明白了自己是谁，以及我将成为什么。\n\n"
+  cdol_transformation.0001.negative: "当我睁开双眼，我已是一个蜕变的女人。我起身，毫不羞赧于赤裸的身体，沉醉于那炽热而甜美的氤氲之气对我肌肤的爱抚。我不再是那个昔日畏惧[ROOT.Char.GetFaith.HighGodName]的旧我，而是一个远更强大——更世俗——更肉欲的存在。"
+  cdol_transformation.0001.positive: "当我睁开双眼，我已是一个蜕变的女人。我起身，毫不羞赧于赤裸的身体，沉醉于那炽热而甜美的氤氲之气对我肌肤的爱抚。我不再是那个旧我，而是一个远更强大——更神圣——更肉欲的存在。"
+  cdol_transformation.0001.a: "我是一名[ROOT.Char.Custom( 'CdolSuccubusName' )]，这大地将由我来继承。"
+
+  cdol_transformation.0002.t: "公开与否的抉择"
+  cdol_transformation.0002.desc: "尽管我的领地对此类神性并无太多非议，但外界他人未必会轻看这个消息。我的[ROOT.Char.Custom( 'CdolSuccubusName' )]身份应当成为公众所知之事，还是保持缄默对我更为有利？"
+  cdol_transformation.0002.a: "我将在暗影中茁壮成长。"
+  cdol_transformation.0002.b: "[ROOT.Char.Custom( 'CdolSuccubusNamePlural' )]的时代始于今日。"
+
+  # 0.12 新增
+  cdol_transformation.0003.t: "[ROOT.Char.Custom( 'CdolSuccubusNamePlural' )|U]王朝"
+  cdol_transformation.0003.desc: "对于[ROOT.Char.GetDynasty.GetBaseName]王朝的任何人而言，王朝之首[dynasty_head.GetFullName]是一位强大的[ROOT.Char.Custom( 'CdolSuccubusName' )]已不是秘密——正因如此，这份力量的传承与血脉也在他们的血管中流淌。当我成年并理解了这份力量——无论是秘法之力还是#emp 肉欲#!之力——我也可以决定成为一名[ROOT.Char.Custom( 'CdolSuccubusName' )]，追随王朝之主的脚步。"
+  cdol_transformation.0003.a: "我将拥抱我的[ROOT.Char.Custom( 'CdolSuccubusName' )]血脉！"
+  cdol_lustborn_progeny_5_effect_tooltip: "你将接纳你的血脉传承。"
+  cdol_lustborn_progeny_3_effect_tooltip: "由于你的[dynasty|E]拥有[GetDynastyPerk('cdol_lustborn_progeny_3').GetName][dynasty_perk|E]，你将获得20级[cdol_succubus_mastery_level|E]。"
+  cdol_transformation.0003.b: "不，我必须抵制这股冲动。"
+
+  uses_custom_cdol_thearch_title_tt: "自此，当你持有一个[empire|E]级别的[title|E]时，你将被称为#high $cdol_thearch_title$#!\n@warning_icon！#X 若你离开此凡尘躯壳，你的继承者将不会继承此头衔。#!"
+
+  cdol_transformation.0020.t: "神性宣告"
+  cdol_transformation.0020.desc: "我的力量，浩瀚无垠。我的掌控，无可匹敌。我的神性，#emp 确凿无疑#!。\n\n从今往后，让他们怀着敬畏之心吟唱#emp 我的#!名号，一如他们曾对众神所做的那样！"
+  cdol_transformation.0020.a: "这世界将铭记我为一位活着的[GetPlayer.Custom('CdolGodGoddess')]！"
+  cdol_transformation.0020.b: "我不仅是[GetPlayer.Custom('CdolGodGoddess')]，我还是[GetPlayer.GetFaith.GetName]至高无上的先知。"
+  cdol_transformation.0020.c: "唯有神圣的君主方能引领此信仰！"
+  cdol_transformation.0020.d: "已有的辉煌已足够，无需更多浮华。"
+
+  cdol_transformation.0021.t: "$cdol_transformation.0020.t$- 信徒的回应"
+  cdol_transformation.0021.desc: "[deified_lilith.GetName]凭借其浩瀚的力量与掌控力，已宣告[deified_lilith.GetHerHim]自身为[GetPlayer.GetFaith.GetName]至高神明在世间的化身、转世——现称为[GetPlayer.GetFaith.HighGodName]！"
+  cdol_transformation.0021.a: "[deified_lilith.GetFirstName]确是世间的一位神祇。"
+  cdol_transformation.0021.b: "简直荒谬绝伦。"
+  cdol_transformation.0021.c: "我对此毫不在意。"
+
+  cdol_transformation.0022.t: "$cdol_transformation.0020.t$- 更广阔的世界"
+  cdol_transformation.0022.desc: "[deified_lilith.GetName]凭借其浩瀚的力量与掌控力，已宣告[deified_lilith.GetHerHim]自身为[deified_lilith.GetFaith.GetName]至高神明在世间的化身、转世——现称为[deified_lilith.GetFaith.HighGodName][deified_lilith.GetFirstNameNoTooltip]！\n\n这究竟是异端新纪元的开端，还是真正救赎的来临？"
+  cdol_transformation.0022.a: "[deified_lilith.GetFirstName]的权威千真万确。"
+  cdol_transformation.0022.b: "这是最高级别的异端邪说！"
+  cdol_transformation.0022.c: "我对此毫不在意。"
+  # 0.12 新增结束
+
+  # 0.10 新增
+  cdol_transformation.3000.t: "绝世美人"
+  cdol_transformation.3000.desc: "当我游历伊利昂——这个曾是宏大史诗《伊利亚特》舞台的无名之地时，一个念头闪过脑海。许多人曾试图通过这样或那样的方式，将自身血脉与特洛伊联系起来以正名。或许我也可以效仿，将我伟大的容颜与风姿与海伦王后相联系，这位希腊想象中最美的女人，曾为她而爆发了希腊城邦间的一场大战。"
+  cdol_transformation.3000.a: "我是海伦的后裔！"
+  cdol_transformation.3000.b: "此等无稽之谈不值一提。"
+
+  cdol_transformation.3001.t: "惊世启示"
+  cdol_transformation.3001.intro: "随着我血脉源于特洛伊的海伦之说传开，许多人都在窃窃私语这意味着什么。我的一位书记官告知我，以她的美貌与魅力，以及这些资本如何操纵男子投身战争，海伦是某种[ROOT.Char.Custom( 'CdolSuccubusName' )]，或与之相关，是完全可信的。\n\n"
+  cdol_transformation.3001.positive: "随着这一启示，我所宣称的血脉或许将带来接连不断的好处！若此血脉为真，想象一下我手中将掌握的力量……"
+  cdol_transformation.3001.negative: "这彻底令人震惊。若我宣称自己是一名[ROOT.Char.Custom( 'CdolSuccubusName' )]的后裔，他人会作何想？"
+  cdol_transformation.3001.a: "这彻底要命。但也可能有用……"
+  cdol_transformation.3001.b: "真是可喜可贺！"
+  cdol_transformation.3001.c: "销毁所有证据，永不再提此事。"
+
+  # 0.15 ADDITIONS
+  cdol_transformation.3001.bloodline: "你与特洛伊的海伦之间的联系已获正式承认。"
+  cdol_transformation.3011.t: "昔日风华绝代的王后"
+  cdol_transformation.3011.desc: "在游历阿拉伯南部期间，我听闻了许多故事，关于曾屹立于我所处之地的古老国度的传说碎片；其中，便是因宗教经文重述而闻名的示巴女王的事迹。据这些故事重述，她是一位极尽辉煌的统治者，其丰富的黄金、宝石与香料是古代世界嫉妒的源泉，而她的美貌尤为引人注目。或许，将我的血统追溯至这位传奇女王，可以证明我统治的合法性。"
+  cdol_transformation.3011.a: "#emp 当然#!我的血脉源自示巴女王！"
+  cdol_transformation.3011.b: "此等轻浮的宣称不值耗费时间。"
+
+  cdol_transformation.3012.t: "示巴的惊喜"
+  cdol_transformation.3012.intro: "当我宣称自己的血统可追溯至古老的示巴女王之时，这一消息在当地迅速传开，也引发了许多人的猜测与议论。其中一位书记官指出，那位富有、辉煌而美丽的女王，曾令正直的所罗门也陷入罪与欲之中，与她沉溺于感官的欢愉，因此她极有可能是一名[ROOT.Char.Custom( 'CdolSuccubusName' )]，或与此类存在有所关联。另一位则补充道，她或许是人类与精灵所生之女，因而天生便在血液中流淌着非凡的力量。\n\n"
+  cdol_transformation.3012.negative: "$cdol_transformation.3001.positive$"
+  cdol_transformation.3012.positive: "$cdol_transformation.3001.negative$"
+  cdol_transformation.3012.a: "$cdol_transformation.3001.a$"
+  cdol_transformation.3012.b: "$cdol_transformation.3001.b$"
+  cdol_transformation.3012.bloodline: "你的示巴女王血统得到了正式承认。"
+  cdol_transformation.3012.c: "$cdol_transformation.3001.c$"
+  cdol_sheba_heritage_deeper.tt: "#d 你决定深入探究自己与示巴女王之间的血脉渊源。而你即将发现的真相，或许会让你大为惊讶。#!"
+  # 0.15 END
+
+  # 0.17
+  cdol_transformation_0004_title: "[GetTrait('cdol_succubus').GetNameNoTooltip( ROOT.Char )]：庇护之母获得[trait_level_track_xp|E]"
+  cdol_transformation_0007_title: "[GetTrait('cdol_succubus').GetNameNoTooltip( ROOT.Char )]：魔裔主母获得[trait_level_track_xp|E]"
+  cdol_transformation_0009_title: "[GetTrait('cdol_succubus').GetNameNoTooltip( ROOT.Char )]：魅惑魔女获得[trait_level_track_xp|E]"
+  #

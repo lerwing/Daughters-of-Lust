@@ -1,0 +1,10 @@
+﻿# Translated with Gemini
+l_polish:
+  cdol_conceal_succubus_identity_decision: "Umiarkuj własne moce"
+  cdol_conceal_succubus_identity_decision_desc: "Atmosfera podejrzeń wokół mnie jest zbyt duża. Muszę ograniczyć swoje moce, aby uniknąć podejrzeń."
+  cdol_conceal_succubus_identity_decision_tooltip: "Tymczasowo wstrzymaj używanie swoich [GetPlayer.Custom('CdolSuccubusName')] mocy."
+  cdol_conceal_succubus_identity_decision_confirm: "Jeśli muszę..."
+  cdol_restore_succubus_identity_decision: "Przywróć Własne Moce"
+  cdol_restore_succubus_identity_decision_desc: "Czy to dlatego, że podejrzenia ucichły, czy też dlatego, że moc [GetPlayer.Custom('CdolSuccubusPatron')] kusi mnie, nadszedł czas, aby przywrócić moje moce."
+  cdol_restore_succubus_identity_decision_tooltip: "Wznów używanie swoich [GetPlayer.Custom('CdolSuccubusName')] mocy."
+  cdol_restore_succubus_identity_decision_confirm: "Wreszcie..."

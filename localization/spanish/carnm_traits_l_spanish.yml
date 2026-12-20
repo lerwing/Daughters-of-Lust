@@ -1,0 +1,13 @@
+﻿l_spanish: 
+
+ trait_carnm_decadent_court: "Cortesanos decadentes"
+
+ trait_carnm_decadent_court_1: "Cortesano decadente"
+ trait_carnm_decadent_court_1_desc: "Este personaje ha pasado al menos [EmptyScope.ScriptValue('years_to_gain_court_type_trait')|0] años viviendo en una sensual [GetCourtType('carnm_court_decadent').GetName] entre cortesanas y nobles ociosos."
+ trait_carnm_decadent_court_1_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] ha pasado al menos [EmptyScope.ScriptValue('years_to_gain_court_type_trait')|0] años viviendo en una sensual [GetCourtType('carnm_court_decadent').GetName] entre cortesanas y nobles ociosos."
+ multiple_courtiers_gained_carnm_decadent_1_trait_desc: "[courtier_1.GetShortUIName], [courtier_2.GetShortUIName] y otros [THIS.Var('num_other_relevant_courtiers').GetValue|V0] cortesanos ganaron el [trait|E] [GetTrait('carnm_decadent_court_1').GetName( GetNullCharacter )]"
+
+ trait_carnm_decadent_court_2: "Cortesano decadente valioso"
+ trait_carnm_decadent_court_2_desc: "Este personaje ha pasado al menos [EmptyScope.ScriptValue('years_to_gain_court_type_trait')|0] años viviendo en una sensual [GetCourtType('carnm_court_decadent').GetName], íntimamente cerca de cortesanas licenciosas y nobles de escandaloso ocio."
+ trait_carnm_decadent_court_2_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] ha pasado al menos [EmptyScope.ScriptValue('years_to_gain_court_type_trait')|0] años viviendo en una sensual [GetCourtType('carmn_court_decadent').GetName], íntimamente cerca de cortesanas licenciosas y nobles de escandaloso ocio."
+ multiple_courtiers_gained_carnm_decadent_2_trait_desc: "[courtier_1.GetShortUIName], [courtier_2.GetShortUIName] y otros [THIS.Var('num_other_relevant_courtiers').GetValue|V0] cortesanos ganaron el [trait|E] [GetTrait('carnm_decadent_court_2').GetName( GetNullCharacter )]"

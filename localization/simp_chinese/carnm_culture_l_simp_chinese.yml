@@ -1,0 +1,11 @@
+﻿l_simp_chinese:
+  carnm_ethos_erotic_desc: "在这种文化中，性欲渗透生活的每一个角落。淫欲不仅被人民歌颂，更被视为欢愉之源、存在之核心与灵魂。"
+  carnm_ethos_erotic_name: "情色"
+  carnm_not_communal_or_erotic_desc: "[culture|E]不具备$ethos_communal_name$或$carnm_ethos_erotic_name$ [ethos|E]"
+  carnm_not_courtly_or_erotic_desc: "[culture|E]不具备$ethos_courtly_name$或$carnm_ethos_erotic_name$ [ethos|E]"
+  carnm_tradition_courtesans_desc: "卖淫在我们文化中是备受尊崇且高贵的职业。我们的交际花不仅是技艺高超的情人，更是才华横溢的艺术家与谈吐优雅的伴侣。"
+  carnm_tradition_courtesans_name: "交际花"
+  carnm_tradition_polyamorous_desc: "性开放是我们文化的常态，拥有多名情人不仅常见，更是社会所期待与赞许的。"
+  carnm_tradition_polyamorous_name: "多情"
+  culture_parameter_carnm_lewd_trait_bonuses: "[GetTrait('lustful').GetName( GetNullCharacter )]与[GetTrait('rakish').GetName( GetNullCharacter )] [traits|E]获得加成"
+  culture_parameter_carnm_prostitution_grants_lifestyle_experience: "[prostitution|E]提供[diplomacy_lifestyle|E]与[intrigue_lifestyle|E] [experience|E]"

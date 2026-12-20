@@ -1,0 +1,29 @@
+﻿l_japanese:
+  # Num to string courtesy of the CK3 Wiki. Thank you Agami!
+  number_to_string: "[SCOPE.GetValue('number')|0]"
+  # The logic here is that a date for a non-character is global_var:<bloodline_trait>_date = YYYYMMDD, with last two digits being the day, next two last digits being month (which will be encoded into proper text form as below), and everything behind it is year
+  ## The complicated formula below does that, and also Absolutes the values so that negative years don't break it.
+  ### For example, (one of) Jadwiga's (proposed) birthdate(s), 18 February 1374, would be rendered as 13740218.
+  month_0: "0月"
+  month_1: "1月"
+  month_2: "2月"
+  month_3: "3月"
+  month_4: "4月"
+  month_5: "5月"
+  month_6: "6月"
+  month_7: "7月"
+  month_8: "8月"
+  month_9: "9月"
+  month_10: "10月"
+  month_11: "11月"
+  month_12: "12月"
+
+  bloodline_establish_date_nochar: "[AddLocalizationIf(LessThan_int32(Divide_int32(Subtract_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),Modulo_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),'(int32)10000')),'(int32)10000'),'(int32)0'),'紀元前')][Abs_int32(Divide_int32(Subtract_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),Modulo_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),'(int32)10000')),'(int32)10000'))]年 [Localize(Concatenate('month_',GetString_int32(Abs_int32(Subtract_int32(Divide_int32(Subtract_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),Modulo_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),'(int32)100')),'(int32)100'),Multiply_int32(Divide_int32(Subtract_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),Modulo_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),'(int32)10000')),'(int32)10000'),'(int32)100'))))))][Abs_int32(Subtract_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),Multiply_int32(Divide_int32(Subtract_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),Modulo_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),'(int32)100')),'(int32)100'),'(int32)100')))]日 に設置された。"
+  bloodline_establish_date_char: "[Character.GetBirthDate.GetString] に設置された。"
+
+  # Localization missing from the main mod
+  #abd_rahman_bloodline_73679: "Blood of Abd al-Rahman"
+  #trait_historical_character_bloodline_206650_desc: "Weiming Yuanhao, also known posthumously as Emperor Jingzong, was the founding emperor of the Tangut Western Xia dynasty."
+  # end.
+
+  Caratacus_Catuvellauni: "カラドグ・カトゥベラウニ"

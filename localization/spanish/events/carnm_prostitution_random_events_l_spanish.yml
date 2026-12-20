@@ -1,0 +1,10 @@
+﻿l_spanish:
+
+ carnm_prostitution_random_events.0001.t: "Prostitución: Un [ROOT.Char.GetWomanMan|U] del pueblo"
+ carnm_prostitution_random_events.0001.desc: "Todos los ojos están puestos en mí mientras camino seductoramente por la plaza del pueblo. Mis súbditos saben que, por las monedas suficientes, cualquiera de ellos podría pasar una noche de pasión con su [ROOT.Char.GetTitleAsNameNoTooltip]. ¿O acaso podrían?\n\nLa verdad es que soy una fantasía inalcanzable para la mayoría de los [ROOT.Char.Custom('AttractionWomanManMultiple')]. Ya sea por mi clase social o por las tarifas principescas que cobro, mis clientes provienen principalmente de casas nobles y familias mercantiles ricas.\n\nSer una prostituta de tal exclusividad tiene sus ventajas, pero el pueblo llano sin duda agradecería el gesto si les abriera mis puertas..."
+ carnm_prostitution_random_events.0001.a: "El deber de un [ROOT.Char.GetTitleAsNameNoTooltip] es para con #EMP todos#! [ROOT.Char.GetHerHis] súbditos."
+ carnm_prostitution_random_events.0001.b: "Deja que fantaseen con lo que no pueden tener."
+
+ carnm_prostitution_random_events.0003.t: "Prostitución: A puerta cerrada"
+ carnm_prostitution_random_events.0003.desc: "A la cálida luz de las velas, muchos de mis clientes me confían sus problemas. Después de todo, se espera que una cortesana sea una buena compañera además de una buena amante.\n\nEscuchando atentamente a los [ROOT.Char.Custom('AttractionWomanManMultiple')] que van y vienen de mis aposentos, he aliviado sus corazones y he aprendido algunas cosas interesantes sobre [discovered_secret_owner.Custom2('MyCharacterIntroductionNoComma', ROOT.Char)]..."
+ carnm_prostitution_random_events.0003.a: "Esta información será útil de saber."

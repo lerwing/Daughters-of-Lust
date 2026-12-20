@@ -1,0 +1,15 @@
+﻿l_spanish:
+
+ carnd_religion_flavor.0002.t.goddess: "Una diosa entre los hombres"
+ carnd_religion_flavor.0002.t.god: "Un dios entre los hombres"
+ carnd_religion_flavor.0002.desc: "Durante años, he buscado la inmortalidad a través del Arte de la Oscuridad y la Pureza. He compartido mi pasión y placer con mis muchos amantes, y nuestros cuerpos y nuestro jing se han armonizado y se han vuelto uno.\n\nEn mis ciento ocho logros, he perfeccionado mi cuerpo, equilibrado mi qi y purificado mi alma. Aunque no he alcanzado ningún poder de vuelo, invocación o adivinación, siento como si hubiera llegado a comprender íntimamente mi lugar en el universo.\n\nMis hazañas me han convertido en uno de los maestros vivos más respetados de [ROOT.Char.GetFaith.GetName], y no hay duda de que mi nombre resonará en la historia para siempre."
+ carnd_religion_flavor.0002.a: "Mi alma vivirá para siempre en el monte Penglai."
+
+ carnd_religion_flavor.0003.t: "El pueblo de Lot restaurado"
+ carnd_religion_flavor.0003.desc.opening: "Hace más de dos mil años, las ciudades de Sodoma y Gomorra se erigían como las joyas del valle de Siddim, infames en su esplendor, hasta que fueron destruidas por la ira divina y se perdieron en el tiempo."
+ carnd_religion_flavor.0003.desc.restorer: "\n\nPor fin, he derrocado a los tiranos del Libro y he reconstruido las resplandecientes ciudades de los fieles de [restorer.GetFaith.GetReligion.GetAdjectiveNoTooltip]. Hoy marca el fin de nuestra opresión y el amanecer de una nueva era."
+ carnd_religion_flavor.0003.desc.holy: "\n\nPor fin, [restorer.GetTitledFirstNameNoTooltip] ha derrocado a los tiranos del Libro y ha reconstruido las resplandecientes ciudades de nuestro pueblo. Hoy marca el fin de nuestra opresión y el amanecer de una nueva era."
+ carnd_religion_flavor.0003.desc.unholy: "\n\nDesafiando el juicio de [THIS.Char.GetFaith.PantheonTerm], [restorer.GetTitledFirstNameNoTooltip] ha proclamado audazmente la restauración del Segundo Edén y ha refundado las antiguas ciudades del pecado bíblico."
+ carnd_religion_flavor.0003.desc.ending: "\n\nA partir de ahora, las orillas del Mar Muerto volverán a conocer los capiteles de Sodoma y Gomorra."
+ carnd_religion_flavor.0003.a: "¡Por Bela y Birsha!"
+ carnd_religion_flavor.0003.b: "Deben estar tentando al destino..."

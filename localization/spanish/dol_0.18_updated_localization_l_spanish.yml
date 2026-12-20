@@ -1,0 +1,571 @@
+﻿### Lyskorie: This file contains localization added or updated *in already existing files* for Daughters of Lust version 0.18
+### Entirely new files (such as the Ninetails one) will still be its own discrete file.
+
+l_spanish:
+
+  # casus_belli/depose_succubus_l_english.yml
+  # 0.18 addition
+  turkic_invasion_war: "Gran campaña de los Göktürks"
+  TURKIC_INVASION_WAR_NAME: "Gran campaña contra el estado de [TITLE.GetNameNoTier]"
+  TURKIC_INVASION_KINGDOM_CB_NAME: "Gran campaña contra el estado de [TITLE.GetNameNoTier]"
+
+  # cdol_bookmarks_l_english.yml
+  ## 0.18 START
+  cdol_aspiration_restore_gokturk_khanate: "#color_dark_blue;bold Aspiración:#! #color_light_blue Todo bajo el Cielo Infinito#!"
+  cdol_aspiration_restore_gokturk_khanate_desc: "Este personaje aspira a refundar el Jaganato tursco, unificando la vasta estepa bajo el primer estandarte que logró unificar el firmamento infinito.\n\n#bold;P Ventajas:#!\n$EFFECT_LIST_BULLET$ Obtén un ejército especial que no requiere suministros ([supply|E])#!\n$EFFECT_LIST_BULLET$ Desbloquea la interacción $dol_gokturk_culture_interaction$ sin necesidad de poseer títulos turscos.\n\n#color_dark_blue;bold Objetivos:#!\n$EFFECT_LIST_BULLET$ Restaura el título [GetTitleByKey('e_dol_gokturk').GetNameNoTier]\n$EFFECT_LIST_BULLET$ En un plazo de 75 años tras esto, restaura [GetTitleByKey('h_dol_gokturk').GetNameNoTier]\n\n#P;bold Recompensas:#!\n$EFFECT_LIST_BULLET$Obtén renombre ([dynasty_prestige_i] #P 5#! [dynasty_prestige|E]) por cada condado bajo control en el momento de la finalización.\n$EFFECT_LIST_BULLET$Obtén prestigio (@piety_icon! #P 10000#! [prestige|E])\n$EFFECT_LIST_BULLET$El título [GetTitleByKey('h_dol_gokturk').GetNameNoTier] adoptará la ley de sucesión de género ([gender_law|E]): [GetLaw('female_only_law').GetName]"
+  cdol_aspiration_proseltyse_lilit_steppe: "#color_dark_blue;bold Aspiración:#! #color_light_blue Lilit, la Madre Tierra#!"
+  cdol_aspiration_proseltyse_lilit_steppe_desc: "Este personaje aspira a desplazar a Tengri como la deidad suprema de la estepa e introducir a su caprichosa patrona #color_porple Lilit#! como la nueva Umay en su lugar.\n\n#bold;P Ventajas:#!\n$EFFECT_LIST_BULLET$ Otorga #V 3#! ventajas ([perks|E]) del estilo de vida ([lifestyle|E]) de aprendizaje ([learning|E]) y conversión gratuita a la fe [GetFaithByKey('cdol_tengri_umayism').GetName]\n$EFFECT_LIST_BULLET$ Desbloquea una interacción ([character_interaction|E]) que permite exigir a los gobernantes de la estepa que vean la luz que trae #color_porple Lilit#!.\n\n#color_dark_blue;bold Objetivos:#!\n$EFFECT_LIST_BULLET$ Propagar la fe [GetFaithByKey('cdol_tengri_umayism').GetName] por la estepa hasta eclipsar a [GetFaithByKey('tengri_pagan').GetName] ([EmptyScope.ScriptValue('dol_umayist_provinces_counter')|P0] - [EmptyScope.ScriptValue('dol_tengri_provinces_counter')|N0]).\n$EFFECT_LIST_BULLET$ Tomar la decisión ([decision|E]): [GetDecisionWithKey('integrate_lilith_into_faith_visitor_decision').GetName]\n@alert_icon! #alert_trial El cumplimiento de los objetivos de la aspiración ([cdol_aspiration|E]) se comprobará aproximadamente cada seis meses.#!\n\n#P;bold Recompensas:#!\n$EFFECT_LIST_BULLET$Otorga piedad (@piety_icon! #P 10000#! [piety|E])\n$EFFECT_LIST_BULLET$Otorga renombre ([dynasty_prestige_i] #P 5#! [dynasty_prestige|E]) por cada condado de fe [GetFaithByKey('cdol_tengri_umayism').GetName]."
+  cdol_aspiration_mother_of_succubus_steppe: "#color_dark_blue;bold Aspiración:#! #color_light_blue Madre de las Lobas Demonio#!"
+  cdol_aspiration_mother_of_succubus_steppe_desc: "Este personaje anhela convertirse en el origen de una nueva línea de pueblos esteparios dominantes, pero esta vez bendecidos por los antojos caprichosos de la soberana #color_porple Lilit#!.\n\n#bold;P Ventajas:#! Otorga #V 3#! ventajas ([perks|E]) del estilo de vida ([lifestyle|E]) de diplomacia ([diplomacy|E])#!\n\n#color_dark_blue;bold Objetivos:#!\n$EFFECT_LIST_BULLET$ Poseer al menos #V 10#! hijos adultos con estado [cdol_succubus|E] o nacidos de un milagro ([cdol_miracle_birth|E]) de una cultura tursca ([culture|e]/[heritage|E]) que no sea la tuya, que sean gobernantes ([rulers|E]) con tierras ([landed|E]) de rango de ducado ([duchy|E]) o superior. #emp (actualmente: [GetPlayer.MakeScope.ScriptValue('dol_asena_succubus_children_counter')|V0])#!\n@alert_icon! #alert_trial Debido a limitaciones del código, solo se contabilizan las culturas base del juego existentes, así como una cultura híbrida o segregada.#!\n@alert_icon! #alert_trial El cumplimiento de los objetivos de la aspiración ([cdol_aspiration|E]) se comprobará aproximadamente cada seis meses.#!\n\n#P;bold Recompensas:#!\n$EFFECT_LIST_BULLET$ Otorga renombre ([dynasty_prestige_i] #P 100#! [dynasty_prestige|E]) por cada hijo vivo en el momento de la finalización, hasta un máximo de 10000.\n$EFFECT_LIST_BULLET$ Todos los hijos ([children|E]) y los nacidos de un milagro ([cdol_miracle_birth|E]) obtienen #P 50#! de opinión sobre ti, y tú obtienes un gancho fuerte ([strong_hook|E]) sobre ellos, si no dispones ya de uno ([hook|E])."
+  cdol_aspiration_build_up_bohemia: "#color_dark_blue;bold Aspiración:#! #color_light_blue Fundar ciudades#!"
+  cdol_aspiration_build_up_bohemia_desc: "Este personaje aspira a desarrollar los dominios de Bohemia, convirtiendo el ducado en una joya del mundo."
+  cdol_aspiration_bohemian_imperial_ambitions: "#color_dark_blue;bold Aspiración:#! #color_light_blue Bohemia imperial#!"
+  cdol_aspiration_bohemian_imperial_ambitions_desc: "Este personaje anhela elevar la posición de Bohemia en la arena política, pues ¿para qué otra cosa valdría la pena convertirse en Emperador?"
+
+  # 0.18
+  nick_dol_asena_shewolf: "La Loba"
+  nick_dol_asena_shewolf_desc: "[CHARACTER.GetShortUINameNoTooltipNoFormat|U] es la loba y madre del ancestro de los pueblos turscos."
+  cdol_asena_shewolf_modifier: "Loba de las Estepas"
+  cdol_asena_shewolf_modifier_desc: "Asena la Loba es la madre ancestral de todos los pueblos turscos de la estepa."
+  cdol_asena_eternal_rulers_of_steppe_dynn: "Eternos gobernantes de la estepa"
+  cdol_asena_eternal_rulers_of_steppe_dynn_desc: "La dinastía de la Loba Asena, madre de todos los pueblos turscos de la estepa, forjó un imperio que se extiende por todo el firmamento infinito."
+
+  ## Adding strings to previous loc for localization
+  Salmakis: "Salmacis"
+  elegy_for_hermaphroditus: "Elegía para Hermafrodito"
+  d_gokturk_rename_Khanbaliq: "Cambaluc"
+  d_gokturk_rename_Dadu: "Dadu"
+  Asena: "Asena"
+  Yishi_Nishidu: "Yishi Nishidu"
+  Neduliu_Shad: "Neduliu Shad"
+  Ashina_Ashina: "Ashina"
+  Axian_Shad: "Axian Shad"
+  Tuwu: "Tuwu"
+  Muqan: "Muqan"
+  dol_gokturk_culture_interaction: "Mejorar la concordia esteparia"
+  dol_gokturk_culture_interaction_desc: "Nuestras culturas esteparias tienen mucho en común y pueden obtener grandes beneficios al unir fuerzas."
+  dol_asena_lilit_conversion_interaction: "#color_porple Predicar la luz de Lilit#!"
+  dol_asena_lilit_conversion_interaction_desc: "Como emisario proclamado de Lilit (#color_porple Lilit#!) en este mundo, debes hacer que los necios que adoran a Tengri vean la luz de nuestra cambiante Madre Tierra."
+
+  trait_asena_steppe_wolf_trait: "Loba de las Estepas"
+  asena_steppe_wolf_trait_desc: ""
+  asena_steppe_wolf_trait_desc_character: ""
+  trait_track_asena_steppe_wolf_trait: "Fereza"
+  trait_track_asena_steppe_wolf_trait_desc: "La loba emerge de las sombras."
+  culture_acceptance_gain_steppe_concordance: "Concordia esteparia"
+  asena_wolfpack: "Manada de Asena"
+  turkic_wolfpack: "Manada unida por sangre"
+  cdol_start_scenario.1351.t: "Loba de las Estepas"
+  cdol_start_scenario.1351.desc: "Durante siglos he aguardado, observando desde las sombras cómo mi descendencia gobernaba la estepa sin fin. Estaba conforme con este transcurrir de las cosas, pero recientemente algo ha cambiado en mi interior.\n\nAl aceptar el pacto con la caprichosa soberana (#color_porple Lilit#!), sentí un hambre, no solo de ansias de batalla, sino de deseos carnales mucho #emp más primitivos#!. Pero al ser una loba, y ahora también una criatura de tipo [GetPlayer.Custom('CdolSuccubusName')], tengo a mi alcance un gran poder, si decido reclamarlo..."
+  cdol_start_scenario.1351.a: "...y lo reclamaré, alubia que el dominio sobre el cielo infinito me pertenece a #emp mí#!."
+  cdol_start_scenario.1351.b: "...pero el desafío se lo lanzaré al propio Tengri."
+  cdol_start_scenario.1351.c: "...y me convertiré en la madre de una nueva estepa de [GetPlayer.Custom('CdolSuccubusName')]."
+  dol_asena_starter_war_tt: "@alert_icon! #alert_trial Al elegir la aspiración, Asena marchará a la guerra contra el gobernante de los dominios de [GetTitleByKey('d_talas_alatau').GetName] para arrebatarle el control de todo el ducado. Mientras dure este conflicto, recibirá un ejército especial que se disolverá tras concluir la guerra.#!"
+  cdol_start_scenario.1352.t: "Unidos por sangre"
+  cdol_start_scenario.1352.desc: "A medida que se propagaban los rumores sobre mis ambiciones, algunos se apresuraron a manifestarme su lealtad. Una facción pequeña pero diestra de mercenarios se aproximó con una oferta: por una módica suma de oro, juran servirme con fidelidad hasta el fin de sus días."
+  cdol_start_scenario.1352.a: "Suena como una excelente oferta."
+  cdol_start_scenario.1352.b: "No necesito bocas adicionales que alimentar."
+  cdol_start_scenario.1354.t: "Exigencias de autoridad"
+  cdol_start_scenario.1354.desc: "Cuando se difundieron las noticias de mis ambiciones, algunos dejaron en claro que preferían ser gobernados bajo mi estandarte. Se personaron para ofrecerme derechos legítimos sobre ciertos territorios colindantes, ansiosos por servir a mi llamado."
+  cdol_start_scenario.1354.a: "Una oferta que no puedo rechazar."
+  cdol_start_scenario.1354.b: "No necesito su lisonjería."
+
+  cdol_start_scenario.1371.t: "Unificando el Cielo Infinito"
+  cdol_start_scenario.1371.desc: "Mientras los cascos de mi caballería pisotean las estepas, he vuelto a forjar el imperio unificado de los turscos celestiales que antaño poseía mi descendencia. Con mis poderes y una gestión impecable, garantizaré que la tierra y el cielo permanezcan en mi puño por siempre."
+  cdol_start_scenario.1371.a: "Este imperio perdurará por los siglos."
+  cdol_start_scenario.1372.t: "Madre Tierra de la Lujuria"
+  cdol_start_scenario.1372.desc: "A medida que la sabiduría espiritual que cultivé se extendía, la veneración de la entidad [GetFaithByKey('cdol_tengri_umayism').HighGodName] como la Madre Tierra suprema de la estepa se convertía cada vez más en un hecho, relegando a Tengri al papel de una deidad menor. Con la consolidación de nuestra cambiante diosa en los corazones de las gentes de la estepa, las criaturas de tipo [GetPlayer.Custom('CdolSuccubusNamePlural')] sin duda se sentirán alentadas."
+  cdol_start_scenario.1372.a: "#color_porple La tierra inconmensurable y el cielo infinito pertenecen a Lilit.#!"
+  cdol_start_scenario.1373.t: "Nueva generación"
+  cdol_start_scenario.1373.desc: "Contempla las estepas y observa: mis hijos —mis hijos con estado [GetPlayer.Custom('CdolSuccubusName')]— ejercen de nuevo la autoridad sobre la estepa. Esta será una nueva era para estos dominios."
+  cdol_start_scenario.1373.a: "Mi línea dinástica gobernará las estepas por los siglos de los siglos."
+  cdol_GOKTURK_COUNTIES_CONTROLLED_reason: "A tenor del número de condados bajo control: $DYNASTY_GAINS_PRESTIGE_EFFECT$"
+  cdol_UMAYIST_COUNTIES_COUNTER_reason: "A tenor del número de condados de fe [GetFaithByKey('cdol_tengri_umayism').GetName]: $DYNASTY_GAINS_PRESTIGE_EFFECT$"
+  cdol_succubus_children_count_reason: "A tenor del número total de hijos: $DYNASTY_GAINS_PRESTIGE_EFFECT$"
+  ## 0.18 END
+
+  ## 0.18 REPLACEMENT
+  ###-- bookmark_cdol_libuse_subheading: "Lady of $b_vysehrad$"
+
+  # cdol_culture_l_english.yml
+  # 0.18 add
+  tradition_cdol_succubus_lords_name: "Señores-[GetPlayer.Custom('CdolSuccubusName')|U]"
+  tradition_cdol_succubus_lords_desc: "En esta cultura, los roles de liderazgo son asumidos prominentemente por las [GetPlayer.Custom('CdolSuccubusNamePlural')]. Las relaciones sexuales son aquí tanto una expresión de placer como una moneda de cambio, así como una manifestación de respeto y obediencia hacia esta casta gobernante sensual y de otro mundo."
+  three_succubus_rulers_desc: "Otros tres gobernantes ([rulers|E]) de esta cultura ([culture|E]) son también criaturas [GetPlayer.Custom('CdolSuccubusNamePlural')] de rango no inferior a ducado ([duchy|E])."
+  culture_parameter_cdol_succubus_lords_sexual_tributary: "Los gobernantes independientes ([independent|E]) de tipo [GetPlayer.Custom('CdolSuccubusName')|U] pueden adoptar la ley del reino ([realm|E] [law|E]) @law_icon![GetLaw('ius_carnalis').GetName], lo que permite a los señores ([lieges|E]) exigir tributo carnal a sus vasallos ([vassals|E]) o tributarios ([tributaries|E]), otorgando a ambas partes legitimidad ([legitimacy_i][legitimacy|E]).\nLos vasallos ([vassals|E]) de tipo [GetPlayer.Custom('CdolSuccubusNamePlural')|U] cuyo señor supremo posea esta ley también pueden refrendarla en sus feudos, incluso si no cuentan con esta tradición cultural."
+  culture_parameter_cdol_succubus_lords_succubus_renown_on_title_gain: "Los personajes [GetPlayer.Custom('CdolSuccubusName')|U] ganan renombre ([dynasty_prestige_i][dynasty_prestige|E]) al ascender por primera vez a un rango de título superior, y si este es concedido por un señor ([liege|El]) de tipo [GetPlayer.Custom('CdolSuccubusName')], también adquieren legitimidad ([legitimacy_i][legitimacy|E])."
+
+  # cdol_decisions_l_english.yml
+  ## 0.18
+  ### Both changes are only really here to track changes - these can be made manually and does not require a translation pass.
+  ###-- cdol_alter_self_decision_type_gui: "Use [cdol_sexual_power_i][cdol_sexual_power|E] or [dol_ntls_essence|E] to purchase a [physical_trait|E]"
+  ###-- decision_group_type_cdol: "@cdol_icon! #lustborne Daughters of Lust#!"
+  ## 0.18 change end
+
+  # cdol_important_Actions_l_english
+  # 0.18 ADDITION
+  ## Strictly this (and everything else in the Ninetails module) should be in the dol_ntls_l_english.yml
+  action_dol_ntls_full_essence: "Esencia ([dol_ntls_essence_i] [dol_ntls_essence|E]) completa"
+  action_dol_ntls_full_essence_label: "Usa tu esencia acumulada ([dol_ntls_essence_i] [dol_ntls_essence|E])."
+  action_dol_ntls_full_essence_desc: "¡Tu recurso [dol_ntls_essence_i] [dol_ntls_essence|E] está lleno al límite! ¡Usa tus poderes o te arriesgas a desperdiciar la esencia ([dol_ntls_essence|E]) acumulada!"
+  action_dol_ntls_full_essence_click: "Haz clic para ver tu límite máximo actual de esencia ([dol_ntls_essence_i] [dol_ntls_essence|E]) y las habilidades desbloqueadas."
+
+  #cdol_map_loc_l_english.yml
+  # 0.18
+  cdol_mapmode_has_non_ruler_succubus: "#size:16 [ROOT.Province.GetCounty.GetTitle.GetNameNoTierNoTooltip|E]: Se ha detectado aquí la presencia de al menos una entidad de tipo [ROOT.Province.GetCounty.GetTitle.GetHolder.Custom('CdolSuccubusName')|U] que no es gobernante ([ruler|E])."  
+
+  # cdol_modifiers_l_english.yml
+  cdol_health_drained_big_modifier: "Gran indisposición"
+  cdol_health_drained_big_modifier_desc: "$cdol_health_drained_modifier_desc$"
+  dol_steppe_throne_modifier: "Trono del Cielo Infinito"
+  dol_steppe_throne_modifier_desc: "Esta es la capital de la hegemonía tursca unificada, la metrópoli indiscutible de las llanuras esteparias."
+
+  # major_formations/cdol_eden_struggle_l_english.yml
+  d_asena_celestial_wolves: "Lobos celestiales"
+  d_asena_celestial_wolves_article: "Los "
+  d_asena_celestial_wolves_adj: "Göktürks"
+  h_dol_gokturk: "Jaganato Göktürk"
+  h_dol_gokturk_turkic: "Ulug Göktürk Ulus"
+  h_dol_gokturk_article: "El "
+  h_dol_gokturk_article_turkic: ""
+  h_dol_gokturk_adj: "Göktürk"
+  h_dol_gokturk_adj_turkic: "Göktürk"
+  e_dol_gokturk: "Jaganato Onoq"
+  e_dol_gokturk_article: "El "
+  e_dol_gokturk_adj: "Jaganato Onoq"
+  e_dol_fanyang: "Fanyang"
+  e_dol_fanyang_adj: "Fanyang"
+  e_dol_gansu: "Ganzhou"
+  e_dol_gansu_adj: "Ganzhou"
+  e_dol_buryatia: "$k_buryatia$"
+  e_dol_buryatia_adj: "$k_buryatia_adj$"
+
+  e_volga-ural_turkic: "Idel-Ural"
+  e_volga-ural_turkic_adj: "Idel-Ural"
+
+  ## This one just has an appendage to the end - pass it through deepl or sth
+  ###-- umayist_proclaim_lilith_as_high_goddess_decision_desc: "Through my travels, I have learned much about $d_lilit_name$, of Her power and might, and of what Her descendants were capable of. Though our faith nominally considers the Earth Mother [ROOT.GetCharacter.GetFaith.HighGodName] to be the supreme deity, the disparate nature of our faith means this belief is nowhere near as firm as it has to be. As an influential theologian with vast knowledge of the faith, I could use this disunity to my advantage and proclaim $d_lilit_name$ to be the supreme deity of the steppes, and \"Umay\", #emp the Earth Mother#!, merely a title for her to reclaim."
+
+  bookmark_cdol_ashina: "Asena"
+  bookmark_cdol_ashina_subheading: "Loba de las Estepas"
+  bookmark_cdol_ashina_desc: "Conocida en otras épocas como la pramatra del célebre clan Ashina, que unificó los primeros imperios de la estepa, vivió en las sombras observando cómo un dominio sustituía al otro; pero una personalidad de tal renombre no puede permanecer oculta para siempre. Su carne fue alterada por la caprichosa soberana (#color_porple Lilit#!), y ahora ha partido para dejar otra huella indeleble en la historia de la estepa, ya sea con la espada o por otros medios.\n\n#N;italic Con la expansión @khansofthesteppe_icon! $DLC020_CE2$ activa (recomendado), Asena comenzará como gobernante nómada en Suyab u Ordukent, la antigua capital del Jaganato Tursco Occidental. Sin @khansofthesteppe_icon! $DLC020_CE2$, pero con @roadstopower_icon! $DLC014_EP3$ cargado, Asena será una aventurera ubicada en ese mismo condado. Si ninguno está activo, Asena empezará como gobernante de rango de condado.#!"
+  dol_shambhala_hegemony_decision_timeout_date: "Debe completarse antes del [GetCurrentDateWithDiff( GetVarTimeRemaining( GetPlayer.MakeScope, 'shambhala_hegemony_timer') )|V] (quedan [RemainingTime('shambhala_hegemony_timer')|V])"
+
+  cdol_major_decisions.0014.a.hegemony: "Puedes intentar elevar el rango de Shambhala al nivel de hegemonía ([hegemony|E]) ([title|E]), declarando la guerra a todo el mal del mundo y ratificando la autoridad de Lilitya Kalki en este reino espiritual."
+  cdol_major_decisions.0014.b.hegemony: "Puedes intentar elevar el rango de Shambhala al nivel de hegemonía ([hegemony|E]) ([title|E]), concentrándote en el desarrollo interno, la homogeneidad religiosa y la armonía social, ratificando la autoridad de Lilitya Kalki en este reino espiritual."
+  dol_shambhala_hegemony_decision: "Ratificar la hegemonía de Shambhala"
+  #dol_shambhala_hegemony_decision_desc: "The Spiritual Kingdom of Shambhala has stood under my stewardship as a bastion against all that is evil in the world. It is only right that after our strength and confidence have risen, [GetGeographicalRegion('cdol_tibet_shambhala').GetName] shall be a hegemony to withstand all!"
+  dol_shambhala_hegemony_decision_desc: ""
+  dol_shambhala_hegemony_decision_tooltip: "Transformar Shambhala en una Hegemonía."
+  dol_shambhala_hegemony_decision_confirm: "Manifestar el poder de Shambhala"
+  dol_shambhala_hegemony_inward_decision: "$dol_shambhala_hegemony_decision$"
+  dol_shambhala_hegemony_inward_decision_desc: "$dol_shambhala_hegemony_decision_desc$"
+  dol_shambhala_hegemony_inward_decision_tooltip: "$dol_shambhala_hegemony_decision_tooltip$"
+  dol_shambhala_hegemony_inward_decision_confirm: "$dol_shambhala_hegemony_decision_confirm$"
+  dol_shambhala_hegemony_decision_timeout_date: "Debe completarse antes de [GetCurrentDateWithDiff( GetVarTimeRemaining( GetPlayer.MakeScope, 'shambhala_hegemony_timer'))|V] (quedan [RemainingTime('shambhala_hegemony_timer')|V])"
+
+  cdol_shambhala_decision_type_gui: "Ratificación de la hegemonía del título: $e_cdol_shambhala$"
+  DOL_bellicose_header: "Progreso: [GetPlayer.MakeScope.Var('dol_shambhala_hegemony_war_progress').GetValue|V2]/#V 1000#! ([FixedPointToFloat(GetPlayer.MakeScope.Var('dol_shambhala_hegemony_month_progress').GetValue)|=V2])"
+  DOL_bellicose_tooltip: "Dispones de [GetPlayer.MakeScope.Var('dol_shambhala_hegemony_war_progress').GetValue|V2]/#V 1000#! puntos de progreso hacia el establecimiento de $e_cdol_shambhala$ como una hegemonía. El mes pasado, tu progreso varió en [FixedPointToFloat(GetPlayer.MakeScope.Var('dol_shambhala_hegemony_month_progress').GetValue)|V2]. El cambio de progreso en este mes se calcula de la siguiente manera:\n\n[GetPlayer.MakeScope.GetScriptValueDesc( 'DOL_bellicose_progressbar_progress' )]\n\nComo nación belicosa ($e_cdol_shambhala$), también puedes potenciar tu progreso ganando guerras ofensivas. #X Sin embargo, perder guerras, especialmente contra gobernantes de rango inferior, socavará drásticamente tu progreso.#!\n\nEl #P;bold Éxito#! se alcanzará si el progreso llega al valor #V 1000#!; si el progreso cae al nivel #N 0#!, se producirá un #N;bold Fracaso#!."
+  DOL_inward_header: "Progreso: [GetPlayer.MakeScope.Var('dol_shambhala_hegemony_inward_progress').GetValue|V2]/#V 1000#! ([FixedPointToFloat(GetPlayer.MakeScope.Var('dol_shambhala_hegemony_month_progress').GetValue)|=V2])"
+  DOL_inward_tooltip: "Dispones de [GetPlayer.MakeScope.Var('dol_shambhala_hegemony_inward_progress').GetValue|V2]/#V 1000#! puntos de progreso hacia el establecimiento de $e_cdol_shambhala$ como una hegemonía. El mes pasado, tu progreso varió en [FixedPointToFloat(GetPlayer.MakeScope.Var('dol_shambhala_hegemony_month_progress').GetValue)|V2]. El cambio de progreso en este mes se calcula de la siguiente manera:\n\n[GetPlayer.MakeScope.GetScriptValueDesc( 'DOL_inward_progressbar_progress' )]\n\nAl ser una nación volcada hacia el interior ($e_cdol_shambhala$), obtienes mucho más progreso a través de medios pasivos adicionales, tales como la unidad religiosa, el desarrollo y el control.#!\n\nEl #P;bold Éxito#! se alcanzará si el progreso llega al valor #V 1000#!; si el progreso cae al nivel #N 0#!, se producirá un #N;bold Fracaso#!."
+
+  shambhala_tripartite_division: "División tripartita"
+  tripartite_division_tooltip: "Decretar que la hegemonía de Shambhala conste de tres imperios subordinados: Tíbet, Himalayas y Tarim $dol_shambhala_division_tip$"
+  shambhala_quadripartite_division: "División cuadripartita"
+  quadripartite_division_tooltip: "Decretar que la hegemonía de Shambhala conste de cuatro imperios subordinados: el Tíbet dividido a la mitad como Ü-Tsang y Amdo, Himalayas y Tarim $dol_shambhala_division_tip$"
+  dol_shambhala_division_tip: "\n\n#emp Puedes elegir entre ambos planes de división mientras esta decisión permanezca activa. Si no se efectúa ninguna elección en el momento de alcanzar el Éxito, la división cuadripartita se aplicará por defecto."
+  shambhala_claim_against_heathens: "Adquirir derechos contra infieles"
+  claim_against_heathens_tooltip: "No se debe confiar en los infieles en nuestras fronteras. Debemos expandirnos y reemplazarlos con uno de los nuestros.\n\nGasta oro ([gold_i] #V 300#! [gold|E]) para obtener un derecho sobre un ducado colindante gobernado por un infiel.\n$dol_shambhala_cooldown_tooltip$"
+  shambhala_proclaim_holy_war: "Ratificar la presencia de Lilit"
+  proclaim_holy_war_tooltip: "Por voluntad de Lilit, forjaremos una Shambhala inquebrantable; ¡que los hombres menores se arrodillen!\n\nGasta piedad (@piety_icon! #V 1000#! [piety|E]) para acelerar tu ratificación en #P 100#!. Este paso audaz puede alienar a los vasallos.\n$dol_shambhala_cooldown_tooltip$"
+  shambhala_project_might: "Proyección de poderío"
+  project_might_tooltip: "Intimidación por la fuerza bruta con la esperanza de que los infieles del mundo vean la luz de Lilit.\n\nGasta prestigio (@prestige_icon! #V 1000#! [prestige|E]) para potenciar la proyección de tu poderoso ejército sobre el mundo, duplicando la ganancia de progreso derivada de la superioridad militar mientras dure la acción.\n$dol_shambhala_cooldown_tooltip$"
+  shambhala_solicit_support: "Solicitar apoyo"
+  solicit_support_tooltip: "Para continuar la senda bélica, debemos ganarnos el respaldo de nuestros súbditos terrenales.\n\nExpide un acta de derechos para uno de tus vasallos que te apoyará financieramente. Sin embargo, esto puede ser percibido como una muestra de debilidad y reducirá el progreso en #N 150#!.\n$dol_shambhala_cooldown_tooltip$"
+  dol_shambhala_cooldown_tooltip: "#emp Esta interacción está disponible solo una vez cada cinco años.#!"
+  shambhala_proclaim_development: "Iniciar campaña de desarrollo"
+  proclaim_development_tooltip: "Shambhala es una comarca bella y maravillosa a nuestros ojos, pero aún es una tierra ruda, montañosa y pobre. Debemos impulsar el desarrollo de estos territorios.\n\nGasta oro ([gold_i] #V 300#! [gold|E]) para incentivar a artesanos, obreros y mercaderes a acudir a rincones específicos de nuestro gran estado para cooperar en el desarrollo.\n$dol_shambhala_cooldown_tooltip$"
+  shambhala_religious_unity: "Esfuerzo de conversión"
+  religious_unity_tooltip: "Hay quienes en Shambhala permanecen ciegos ante la luz de nuestra fe. Deben ser forzados a ver la verdad.\n\nGasta piedad (@piety_icon! #V 500#! [piety|E]) para dinamizar la conversión de los condados de Shambhala a nuestra fe. Semejante campaña fervorosa, no obstante, puede resultar impopular entre los infieles de otras zonas del imperio y mermar nuestro progreso en #N 50#! a cambio de más conversiones.\n$dol_shambhala_cooldown_tooltip$"
+  dol_shambhala_hegemony_decision_fully_asserted_hegemony: "Ratificó plenamente la hegemonía del título: $e_cdol_shambhala$."
+  dol_shambhala_claim_against_heathens: "Fabricadas reclamaciones contra infieles"
+  dol_shambhala_solicited_support: "Obtenido el respaldo de los vasallos"
+  dol_shambhala_proclaim_development: "Incentivado el crecimiento del desarrollo"
+  dol_shambhala_religious_unity: "Forzada la unidad religiosa"
+  DOL_shambhala_base_decay_tt: "Base"
+  DOL_shambhala_territorial_integrity_progress_tt: "Integridad territorial"
+  DOL_shambhala_legitimacy_level_progress_tt: "Legitimidad"
+  DOL_shambhala_civil_war_tt: "Discordias internas"
+  DOL_shambhala_power_projection_tt: "Proyección militar"
+  DOL_shambhala_long_reign_tt: "Largo reinado"
+  DOL_shambhala_dread_tt: "Pavor"
+  DOL_shambhala_religious_homogeny_progress_tt: "Homogeneidad religiosa"
+  DOL_shambhala_development_progress_tt: "Desarrollo regional"
+  DOL_shambhala_county_control_progress_tt: "Control regional sobre condados"
+  dol_shambhala_hegemony_war_success: "Proclamarás la Hegemonía del estado $e_cdol_shambhala$, y sus imperios subordinados se distribuirán según tu elección efectuada antes del término de la acción."
+  dol_shambhala_hegemony_war_on_success: "#P;bold En caso de éxito:#!"
+  dol_shambhala_hegemony_war_on_failure: "#N;bold En caso de fracaso:#!"
+  dol_shambhala_hegemony_war_failure: "Tu oportunidad de proclamar el estado $e_cdol_shambhala$ como una Hegemonía se desvanecerá, y sufrirás una gran deshonra."
+  dol_void_selection: "#clickable █████████████████████████#!"
+
+  cdol_shambhala_hegemony_bellicose_sgui_title: "Confirmar acción"
+  cdol_shambhala_hegemony_bellicose_sgui_text: "¿Estás seguro de que deseas emprender esta acción?"
+
+  cdol_major_decisions.0014.a.backdown: "$cdol_major_decisions.0014.a$"
+  cdol_major_decisions.0014.a.hegemonyanswer: "El destino de Shambhala es ser el hegemón del mundo."
+  cdol_major_decisions.0014.b.backdown: "$cdol_major_decisions.0014.b$"
+  cdol_major_decisions.0014.b.hegemonyanswer: "Shambhala se volverá hacia su interior y será el hegemón de la espiritualidad."
+
+  cdol_major_decisions.0015.t: "La era de la verdad"
+  cdol_major_decisions.0015.desc: "Fieles, heréticos, mortales, deidades; sin importar quiénes sean, sin duda están profundamente impresionados por el poder del reino espiritual de Shambhala. Como su guardián, logré ratificar su autoridad en este mundo, limpiando la tierra de sus caminos pecaminosos. Con nuestra proclamación, esta Shambhala será el lugar hacia donde todos miren en busca de salvación: el presagio de una nueva era."
+  cdol_major_decisions.0015.a: "Y de este modo Shambhala inaugura una nueva era de verdad."
+  cdol_major_decisions.0016.t: "De vicio y miseria"
+  cdol_major_decisions.0016.desc.timeout: "A pesar de todas nuestras proclamaciones, no logramos ratificar la hegemonía de Shambhala; ha pasado demasiado tiempo desde que los mortales recordaban esta misión. Solo podemos culparnos a nosotros mismos, ya que esta era de vicio y miseria sin duda continuará."
+  cdol_major_decisions.0016.desc: "A pesar de todas nuestras proclamaciones, no logramos ratificar la hegemonía de Shambhala; nuestra influencia y fuerza disminuyeron a tal punto que ya no podíamos afirmar con eficacia tales ambiciones. Solo podemos culparnos a nosotros mismos, ya que esta era de vicio y miseria sin duda continuará."
+  cdol_major_decisions.0016.a: "¿Acaso nos depara el destino permanecer encadenados a la era de la miseria?"
+
+  cdol_shambhala_hegemon_title: "$cdol_shambhala_emperor_title$"
+  cdol_shambhala_spiritual_kingdom_hegemony_title: "Gran Reino Espiritual"
+
+  # Asena stuff
+  ## Dummy titles - these *shouldn't* have loc, but the game will scream if there isn't
+  c_suyab_holdings: "$c_suyab$"
+  c_vysehrad_holdings: "$c_vysehrad$"
+
+  dol_gokturk_restoration_decision: "Unificar las diez flechas"
+  dol_gokturk_restoration_decision_desc: "El antiguo jaganato Göktürk dividió su estado en este y oeste para facilitar la administración. Cuando se desintegró, ambas partes se convirtieron en entidades políticas independientes, y la mitad occidental pasó a ser un poderoso kanato conocido como Onoq Budun: el pueblo de las diez flechas. La unificación de los pueblos de esta vieja tierra será el primer paso para restaurar el Jaganato Tursco."
+  dol_gokturk_restoration_decision_asena_desc: "El antiguo jaganato Göktürk de mi descendencia dividió su estado en este y oeste para la gobernanza. Al desintegrarse, ambas mitades pasaron a ser entidades políticas independientes, y la porción occidental se convirtió en un poderoso kanato conocido como Onoq Budun: el pueblo de las diez flechas. Es de justicia que yo, como madre de todos los pueblos turscos, unifique al pueblo Onoq y dé el primer paso hacia la restauración del Jaganato Tursco."
+  dol_gokturk_restoration_decision_ashina_dynasty_desc: "El antiguo jaganato Göktürk, que en su día fue gobernado por mi clan, estaba dividido en este y oeste para fines administrativos. Tras su caída, la mitad occidental se transformó en el fuerte kanato Onoq Budun: el pueblo de las diez flechas. La unificación de los pueblos de esta tierra ancestral será el primer paso para renovar el Jaganato Tursco y confirmar de nuevo el dominio Ashina sobre la estepa."
+  dol_gokturk_restoration_decision_tooltip: "Recrea el Jaganato Tursco Occidental, o Jaganato Onoq, e inicia una gran campaña con el fin de restaurar el gran imperio del clan Ashina."
+  dol_gokturk_restoration_decision_confirm: "¡La estepa nos pertenece!"
+  dol_mpo_gok_accepted_turks_wont_fight_tt: "Los gobernantes ([rulers|E]) de cultura tursca ([culture|E]/[heritage|E]) con un nivel suficiente de aceptación hacia tu cultura no se opondrán a ti."
+  dol_greatest_of_khans_tributary_req: "El tamaño de tu estado ([realm_size|E]) (incluyendo a todos los tributarios ([tributaries|E])) es de al menos #high [EmptyScope.ScriptValue('dol_gokturk_western_county_reqs_tributary')]#! #italic (#high [temp_gok_tributaries]#!)#!"
+
+  dol_gokturk_restoration_hegemony_decision: "Todo bajo el cielo infinito"
+  dol_gokturk_restoration_hegemony_decision_desc: "Una vez unificadas las Diez Flechas, el único paso correcto es seguir implementando el legado Ashina y volver a establecer el imperio en los cuatro confines del cielo infinito."
+  dol_gokturk_restoration_hegemony_decision_tooltip: "Completa la conquista de las tierras del antiguo Jaganato Tursco y ratifica una hegemonía eterna en las estepas."
+  dol_gokturk_restoration_hegemony_decision_confirm: "¡El legado Ashina ha sido forjado de nuevo!"
+  dol_gokturk_hegemony_turkic_acceptance_req: "Poseer al menos #V 7#! culturas del grupo tursco ([heritage|E]) en tu estado con una aceptación cultural ([cultural_acceptance|E]) de al menos #V 70%#!"
+  dol_gokturk_hegemony_mongolic_acceptance_req: "Poseer al menos #V 2#! culturas del grupo mongol ([heritage|E]) en tu estado con una aceptación cultural ([cultural_acceptance|E]) de al menos #V 50%#!"
+  dol_gokturk_form_choose_capital_tt: "Se te presentará la opción de elegir entre varios sitios importantes que servirán de capital para este imperio estepario recién refundado."
+  dol_west_gokturk: "Esfera de los Göktürks occidentales"
+  dol_mongolia_gokturk_req: "Ötüken y el valle de Orjón"
+  dol_fanyang_gokturk_req: "Comandancia de Fanyang"
+  dol_ganzhou_gokturk_req: "Ganzhou"
+  dol_volga_gokturk_req: "Idel-Ural"
+
+  dol_mpo_greatest_of_khans_prevents_mongol_invasion_tt: "@alert_icon! #alert_trial El evento #high Invasión de los mongoles#! no ocurrirá mientras la decisión [GetDecisionWithKey('dol_gokturk_restoration_hegemony_decision').GetName] permanezca activa. Si tienes éxito en esta decisión ([decision|E]) antes del año [gok_empire_crumble_date|0] y antes del surgimiento de Temudžin, ¡la #high Invasión de los mongoles#! ya no podrá ocurrir jamás!#!"
+  dol_mpo_prevent_crumble_on_success: "Si posees la expansión @khansofthesteppe_icon! $DLC020_CE2$ activa, la ratificación exitosa de la hegemonía de los Göktürks completará automáticamente también la decisión ([decision|E]) #high $mpo_gok_world_conquest_decision$#!."
+
+  dol_mpo_great_steppe_war_cb: "Gran guerra esteparia"
+  DOL_MPO_GREAT_WAR_OF_DEFIANCE_NAME: "$dol_mpo_great_steppe_war_cb$ contra el personaje [DEFENDER.GetShortUINameNotMe]"
+  DOL_MPO_GREAT_WAR_OF_DEFIANCE_NAME_MY: "[ConcatIfNeitherEmpty('$ORDER|q$', ' ')]$dol_mpo_great_steppe_war_cb$ contra el personaje [DEFENDER.GetShortUIName]"
+  DOL_MPO_GREAT_WAR_OF_DEFIANCE_NAME_BASE: "$dol_mpo_great_steppe_war_cb$"
+  onoq_khaganate_event_troops: "Huestes de las Diez Flechas"
+
+  cdol_major_decisions.0101.t: "El rugido de las Diez Flechas"
+  cdol_major_decisions.0101.desc: "Por todas las estrellas y luces de los Cielos, en la Tierra solo puede haber un gobernante supremo. Un [ROOT.Char.GetTitleAsNameNoTooltip].\n\nSoy yo, [ROOT.Char.GetFirstName], ese mismo gobernante ([ROOT.Char.GetTitleAsNameNoTooltip]); el señor supremo de las estepas, el Más Grande de todos los kanes."
+  cdol_major_decisions.0101.asena: "Alubia que soy la madre de todos los turscos, por lo que seré la madre loba que guíe a la manada."
+  cdol_major_decisions.0101.ashina: "Es justo que yo, surgida del clan que unificó por primera vez a los pueblos de la estepa, sea la figura que lo logre de nuevo."
+  cdol_major_decisions.0101.after: "\n\nTras mi victoria sobre quienes osaron ofrecer resistencia, regresaron doblegados, aceptando la tamga de la dinastía [ROOT.Char.GetDynasty.GetName] como el signo supremo de la estepa, y ahora diez ejércitos del título [ROOT.Char.GetPrimaryTitle.GetNameNoTier] rugen a la vida para encarar a cualquiera que ose oponerse; para toda la conquista, la restauración del Jaganato Göktürk es apenas el comienzo. Y esta vez imperará tanto tiempo como el hombre viva bajo el cielo infinito."
+  cdol_major_decisions.0101.a: "Queda mucha tarea por delante."
+
+  cdol_major_decisions.0110.t: "Flechas rotas"
+  cdol_major_decisions.0110.desc_timed_out: "Ha transcurrido demasiado tiempo desde la gran proclamación de nuestro imperio, y el imperio unificado de los Göktürks no llegó a materializarse. Vasallos, tributarios e incluso enemigos perdieron la fe en que alguna vez seríamos capaces de lograrlo."
+  cdol_major_decisions.0110.desc: "Nuestras ambiciones, aunque grandiosas, al final no fructificaron; nuestra proclamación sobre la refundación del Imperio Göktürk saltó por los aires. Tomará mucho tiempo reponerse de esta humillación."
+  cdol_major_decisions.0110.a: "¡Maldición!"
+
+  cdol_gokturk_decision_type_gui: "Progreso"
+  DOL_gokturk_header: "Progreso: [EmptyScope.ScriptValue('DOL_gokturk_progressbar_value')|V0]/[EmptyScope.ScriptValue('DOL_gokturk_max_value')|V0]"
+  DOL_gokturk_tooltip: "holderplace"
+  dol_gokturk_hegemony_in_region_west_gokturk: "Cada condado en la región de [GetGeographicalRegion('dol_west_gokturk').GetName|V] está controlado por ti, tus vasallos ([vassals|E]) o tus tributarios ([tributaries|E])"
+  dol_gokturk_hegemony_in_region_mongolia_gokturk_req: "Cada condado en la región de [GetGeographicalRegion('dol_mongolia_gokturk_req').GetName|V] está controlado por ti, tus vasallos ([vassals|E]) o tus tributarios ([tributaries|E])"
+  dol_gokturk_hegemony_in_region_fanyang_gokturk_req: "Cada condado en la región de [GetGeographicalRegion('dol_fanyang_gokturk_req').GetName|V] está controlado por ti, tus vasallos ([vassals|E]) o tus tributarios ([tributaries|E])"
+  dol_gokturk_hegemony_in_region_ganzhou_gokturk_req: "Cada condado en la región de [GetGeographicalRegion('dol_ganzhou_gokturk_req').GetName|V] está controlado por ti, tus vasallos ([vassals|E]) o tus tributarios ([tributaries|E])"
+  dol_gokturk_hegemony_in_region_volga_gokturk_req: "Cada condado en la región de [GetGeographicalRegion('dol_volga_gokturk_req').GetName|V] está controlado por ti, tus vasallos ([vassals|E]) o tus tributarios ([tributaries|E])"
+  dol_gokturk_hegemony_kingdom_plus_tribs: "Posee el rango de rey ([king|E]) o superior"
+
+  dol_gokturk_hegemony_de_jure: "El título [GetTitleByKey('h_dol_gokturk').GetName] incluye de jure en su seno a cada imperio de las regiones requeridas, creando nuevos imperios en caso de ser necesario. Si se controlan también el norte de Mongolia y Siberia, estas se añadirán a la estructura de jure."
+  dol_gokturk_hegemony_government: "El estado de [GetTitleByKey('h_dol_gokturk').GetName] podrá adoptar una nueva forma de gobierno, más idónea para la administración de un imperio inmenso."
+  lust_dominion_ransack.t: "Condado de [county.GetNameNoTier] explotado"
+
+  cdol_major_decisions.0120.t: "El Primer y Eterno [ROOT.Char.GetPrimaryTitle.GetTierAsNameNoTooltip]"
+  cdol_major_decisions.0120.desc: "Cuando nuestros estandartes batieron las estepas ventosas, nuestra tamga se alzó desde el Mar Negro hasta el Pacífico, exactamente igual que antaño en los tiempos del primer Jaganato Göktürk. Nuestras conquistas y gobierno dejarán una huella imborrable en el paisaje de las estepas, así como en las tierras vinculadas a ellas.\n\nSin embargo, se dice que un imperio conquistado a caballo no puede ser gobernado a caballo. Quizá ha llegado la hora de que adoptemos una forma de gobierno menos dependiente de los despliegues de fuerza y más flexible para un imperio tan vasto como el nuestro. A mí me incumbe decidir qué fisonomía adoptará este eterno [ROOT.Char.GetPrimaryTitle.GetTierAsNameNoTooltip]..."
+  cdol_major_decisions.0120.a: "#X Empalar y degollar hasta que todos se vuelvan nómadas.#!"
+  cdol_major_decisions.0120.a.flavor: "$mpo_greatest_of_khans.0030.a.flavor$"
+  cdol_major_decisions.0120.b: "Un sistema administrativo riguroso para la organización eficaz del título: [ROOT.Char.GetPrimaryTitle.GetTierAsNameNoTooltip]."
+  cdol_major_decisions.0120.b.flavor: "$mpo_greatest_of_khans.0030.b.flavor$"
+  cdol_major_decisions.0120.c: "Una jerarquía feudal con el propósito de cimentar la autoridad de la estirpe [ROOT.Char.GetDynasty.GetBaseNameNoTooltip] sobre el título: [ROOT.Char.GetPrimaryTitle.GetTierAsNameNoTooltip]"
+  cdol_major_decisions.0120.c.flavor: "$mpo_greatest_of_khans.0030.c.flavor$"
+  cdol_major_decisions.0120.d: "Los clanes y familias serán la piedra angular del título eterno: [ROOT.Char.GetPrimaryTitle.GetTierAsNameNoTooltip]"
+  cdol_major_decisions.0120.d.flavor: "$mpo_greatest_of_khans.0030.d.flavor$"
+  cdol_major_decisions.0120.e: "$mpo_greatest_of_khans.0030.e$"
+  cdol_major_decisions.0120.e.flavor: "$mpo_greatest_of_khans.0030.e.flavor$"
+  cdol_major_decisions.0121.t: "El Trono Eterno"
+  cdol_major_decisions.0121.desc: "Nuestro [ROOT.Char.GetPrimaryTitle.GetTierAsNameNoTooltip] es extenso, y por ende muchas urbes y villas bajo nuestro pendón poseían un valor histórico inmenso, desde destacados núcleos comerciales hasta antiguas capitales. ¿Dónde debería el eterno [ROOT.Char.GetPrimaryTitle.GetTierAsNameNoTooltip] proclamar su centro sagrado?"
+  cdol_major_decisions.0121.a: "Suyab sirvió a los Göktürks occidentales a la perfección y del mismo modo nos servirá a nosotros."
+  cdol_major_decisions.0121.b: "El valle sagrado de Ötüken será el paraje del que extraeremos nuestro poder y legitimidad."
+  cdol_major_decisions.0121.c: "A lo largo del río Idel erigiremos una espléndida capital."
+  cdol_major_decisions.0121.d: "Bujará se erigirá como una urbe opulenta sin parangón."
+  cdol_major_decisions.0121.d2: "Samarcanda bajo nuestro liderazgo se convertirá en una urbe codiciada por el mundo entero."
+  cdol_major_decisions.0121.e: "En la confluencia del Tíbet y la estepa, Jotán será una capital magnífica."
+  cdol_major_decisions.0121.f: "La cautivadora ciudad de Kashgar será el emplazamiento donde estableceré mi nueva capital."
+  cdol_major_decisions.0121.g: "Se puede obtener un gran beneficio gobernando —y aprendiendo— directamente de China."
+
+  cdol_major_decisions.0122.t: "¡Condado de [county.GetNameNoTier] reconquistado!"
+  cdol_major_decisions.0122.desc_intro: "Nuestros caballos y estandartes se han lanzado a través de los espacios inconmensurables de las estepas, conquistando cada vez más."
+  cdol_major_decisions.0122.desc_karabalgasun_umay: "Nuestros confines engloban ahora la gran capital esteparia Ötüken, conocida también como Karabalgasun, las montañas sagradas que los antiguos jaganatos turscos llamaban capital. ¡Que esto sea un signo de nuestro eterno y predestinado título: [ROOT.Char.GetPrimaryTitle.GetTierAsNameNoTooltip]!"
+  cdol_major_decisions.0122.desc_karabalgasun: "$cdol_major_decisions.0122.desc_karabalgasun_umay$"
+  cdol_major_decisions.0122.a: "¡Espléndido!"
+
+  cdol_introduce_lilith_control_two_holy_sites: "Controlar la siguiente cantidad de lugares sagrados: #color_white 2#! ([holy_sites|E]) de tu fe ([GetPlayer.GetCulture.GetName])"
+
+  # religion/cdol_holy_sites_l_english.yml
+  holy_site_phi_laguna_name: "Laguna"
+  holy_site_thai_chaiya_name: "Chaiya"
+  holy_site_besakih_name: "Besakih"
+  # 0.19
+  holy_site_cdol_babylonia_redrose_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_ebonrose_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_eosphoros_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_serpentine_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_khadimiyya_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_madeleinist_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_maromil_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_hermaphrodite_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_siddiqa_name: "$holy_site_cdol_babylonia_name$"
+
+  holy_site_phi_laguna_effect_name: "De lugar sagrado ([holy_site|E]) #weak ($holy_site_phi_laguna_name$)#!"
+  holy_site_thai_chaiya_effect_name: "De lugar sagrado ([holy_site|E]) #weak ($holy_site_thai_chaiya_name$)#!"
+  holy_site_besakih_effect_name: "De lugar sagrado ([holy_site|E]) #weak ($holy_site_besakih_name$)#!"
+
+  shaktism_good_god_rati: "Rati"
+  dol_lilith_dharmic_religion: "Raticarya"
+  dol_lilith_dharmic_religion_adj: "Raticaryano"
+  dol_lilith_dharmic_religion_adherent: "Raticārinī"
+  dol_lilith_dharmic_religion_adherent_plural: "Raticārinya"
+  dol_lilith_dharmic_religion_desc: "Ramificaciones lejanas de las diversas tradiciones religiosas indias, donde la entrega a los placeres sexuales y la iluminación no solo se aceptan, sino que se alientan como el único camino correcto hacia adelante."
+  cdol_lilitya_shaktism: "Lilityasampradāya"
+  cdol_lilitya_shaktism_adj: "Lilityasampradāya"
+  cdol_lilitya_shaktism_adherent: "Lilityacarini"
+  cdol_lilitya_shaktism_adherent_plural: "Lilityacarinya"
+  cdol_lilitya_shaktism_desc: "El shaktismo cree en la Gran Diosa como el Ser Supremo del cual emana toda la existencia. A diferencia de las ramas más conocidas del shaktismo como Srikula y Kalikula, los Lilitya adoran a la diosa primigenia Lilith como el aspecto supremo de la Diosa, habiendo recibido la mantienda sobre Su divinidad de sabias mujeres de tierras lejanas en el oeste, y como la fuente de toda Shakti: la energía del universo. De este modo, buscan emular sus caminos carnales y sensuales, consagrando su amor a la Gran Diosa Lilith —y a sus correligionarios— como la forma más elevada de culto."
+
+  cdol_succubus_opinion_steppe_name: "Lilit, el Seno de la Tierra"
+  cdol_succubus_opinion_steppe_desc: ""
+  cdol_succubus_opinion_doctrine_good_lilitya: "La Senda Justa de Lilit"
+
+  cdol_religion_events.0004.t: "El Seno de la Tierra"
+  cdol_religion_events.0004.desc: "Aunque en la vasta estepa se veneran deidades muy diversas, el Padre Cielo Tengri suele ser la deidad suprema que gobierna sobre los demás dioses. No obstante, durante mis viajes di con una secta religiosa liderada por [heresiarch.GetFirstName], quien afirmaba que la Madre Tierra $umayism_high_god_name$ debería ser la más venerada, ya que argumentan que es de Su seno de donde nacemos, y Su bendición en las estepas nos permite pastorear nuestros rebaños."
+  cdol_religion_events.0004.a: "Las bendiciones de la Madre Umay caerán como lluvia sobre mi tierra."
+  cdol_religion_events.0004.b: "Aunque lo acepto, ¿qué pensarán los seguidores del Padre Cielo?"
+  cdol_religion_events.0004.c: "$cdol_religion_events.0001.c$"
+  cdol_religion_events.0004.d: "$cdol_religion_events.0001.d$"
+  cdol_religion_events.0005.t: "La Senda de Lilit"
+  cdol_religion_events.0005.desc: "Durante mis viajes por las tierras de la región de [location.GetName], me topé con el personaje [heresiarch.GetFirstName], quien al parecer predicaba una extraña ramificación del budismo. Afirman que una figura a la que llaman Lilith emergerá para proclamar el reino de Shambhala, citado a menudo en las tradiciones budistas esotéricas, y desde allí derrotará a todo mal e inaugurará una nueva era. Por esta razón, declaran también que emular los caminos de Lilith —cuyos #emp caminos#! semejan mucho más sensuales de lo que cabría esperar de la tradición budista— es la mejor y más recomendada senda hacia el dharma."
+  cdol_religion_events.0005.a: "¡Seguir a Lilith me aproximará al auténtico #italic Dharma#!"
+  cdol_religion_events.0005.b: "Lilith es la iluminada en mi corazón, aunque de cara al público sigo rindiendo declaraciones de fe a Buda."
+  cdol_religion_events.0005.c: "$cdol_religion_events.0001.c$"
+  cdol_religion_events.0005.d: "$cdol_religion_events.0001.d$"
+
+  # cdol_game_rules_l_english.yml
+  rule_cdol_succubus_revelation_hard_mode: "@cdol_icon! #D Hijas de la Lujuria:#! Peligros de la revelación"
+  setting_cdol_succubus_revelation_hard_mode_enabled: "Activado"
+  setting_cdol_succubus_revelation_hard_mode_enabled_desc: "La revelación de tu condición entre los infieles acarreará un desprecio extremo, vecinos belicosos y hostiles, así como una población levantisca, y todos ellos pretenderán derrocarte."
+  setting_cdol_succubus_revelation_hard_mode_enabled_player: "Activado (Solo para el jugador)"
+  setting_cdol_succubus_revelation_hard_mode_enabled_player_desc: "La revelación de un súcubo controlado por el jugador entre los infieles acarreará un desprecio extremo, vecinos belicosos y hostiles, así como una población levantisca, y todos ellos pretenderán derrocarte."
+  setting_cdol_succubus_revelation_hard_mode_enabled_ai: "Activado (Solo para la IA)"
+  setting_cdol_succubus_revelation_hard_mode_enabled_ai_desc: "La revelación de un súcubo controlado por la IA entre los infieles acarreará un desprecio extremo, vecinos belicosos y hostiles, así como una población levantisca, y todos ellos pretenderán derrocarlos. Los jugadores están a salvo."
+  setting_cdol_succubus_revelation_hard_mode_disabled: "Desactivado (Por defecto)"
+  setting_cdol_succubus_revelation_hard_mode_disabled_desc: "No se impondrán peligros adicionales al súcubo desvelado en el momento de la revelación, en consonancia con las versiones anteriores del mod Daughters of Lust."
+
+  rule_cdol_poi_holy_site: "@cdol_icon! #D Hijas de la Lujuria:#! Lugares de interés ([points_of_interest|E]) junto a lugares sagrados ([holy_site|E])"
+  setting_cdol_poi_holy_site_disabled: "$setting_cdol_ic_disabled$"
+  setting_cdol_poi_holy_site_disabled_desc: "Los lugares de interés ([points_of_interest|E]) junto a lugares sagrados ([holy_site|E]) no aparecerán."
+  setting_cdol_poi_holy_site_enabled: "$setting_cdol_ic_enabled$"
+  setting_cdol_poi_holy_site_enabled_desc: "Un objeto de tipo [point_of_interest|E] estará disponible para cada lugar sagrado ([holy_site|E]) de la fe lilítica."
+
+  rule_cdol_poi_expedition: "@cdol_icon! #D Hijas de la Lujuria:#! Lugares de interés ([points_of_interest|E]) de la localización [Concept('dol_expedition','Expedition Site')|E]"
+  setting_cdol_poi_expedition_disabled: "$setting_cdol_ic_disabled$"
+  setting_cdol_poi_expedition_disabled_desc: "Los lugares de interés ([points_of_interest|E]) de la localización [Concept('dol_expedition','Expedition Site')|E] no aparecerán."
+  setting_cdol_poi_expedition_enabled: "$setting_cdol_ic_enabled$"
+  setting_cdol_poi_expedition_enabled_desc: "Un objeto de tipo [point_of_interest|E] estará disponible para cada localización [Concept('dol_expedition','Expedition Site')|E]."
+
+  # cdol_buildings_l_english.yml
+  # 0.18
+  cdol_recruit_courtesans_for_brothel_decision: "Reclutar cortesanas para el prostíbulo"
+  cdol_recruit_courtesans_for_brothel_decision_desc: "Mi prostíbulo es una gran instalación, pero nos faltan manos —y cuerpos— para satisfacer las demandas. Desde las dotadas musicalmente [Glossary('asobi', 'asobi_gloss')], pasando por las errantes [Glossary('aruki-miko', 'aruki_miko_gloss')], hasta las almas desesperadas, quizá pueda reclutar a algunas para que se unan a nosotros."
+  cdol_recruit_courtesans_for_brothel_decision_tooltip: "Recluta cortesanas para unirse a tu corte con el fin de trabajar en el lupanar local"
+  cdol_recruit_courtesans_for_brothel_decision_effect_tt: "Reclutarás de 2 a 3 cortesanas, según el nivel de tu estructura ducal existente ([duchy_district|E]): [GetDistrictType('cdol_grand_brothel_district').GetName|V] o de la edificación [japanese_manor_building|E] [GetDomicileBuilding('japanese_pleasure_house_01').GetName|V]"
+  dol_brothel_courtesans_recruited_tt: "Cortesana reclutada"
+  cdol_recruit_courtesans_for_brothel_decision_confirm: "Es un buen momento para buscar damas para el establecimiento."
+  cdol_grand_brothel_04: "$cdol_grand_brothel_03$"
+  cdol_grand_brothel_04_desc: "$cdol_grand_brothel_03_desc$"
+  dol_grand_brothel_04_req: "La cultura ([culture|E]) del personaje [GetPlayer.GetCulture.GetName] posee una tradición ([tradition|E]) que faculta la erección de esta edificación."
+
+  # cdol_grand_debauch_l_english.yml
+  # 0.18 
+  activity_feast_province_desc_palace_of_the_five_kings: "#P +++ $building_type_carnd_special_palace_of_sodom_and_gomorrah_01$#!\n"
+  activity_feast_province_desc_dar_al_izz: "#P +++ $building_type_cdol_dar_al_izz$#!\n"
+
+  # cdol_immaculate_conception_l_english.yml
+  # 0.18
+  cdol_transformation.0011.b: "Como la persona que convierte a su pareja ([carn_sex_partner.GetHerHis]), debería revelarme ante él/ella ([carn_sex_partner.GetHerHim])."
+  cdol_transformation.0012.t: "$cdol_transformation.0011.t$"
+  cdol_transformation.0012.desc: "$cdol_transformation.0011.intro$"
+  cdol_transformation.0012.a: "Puedo transformar a [carn_sex_partner.GetFirstName] en una criatura de tipo [GetPlayer.Custom('CdolSuccubusName')], similar a mí..."
+  cdol_transformation.0012.a.tt: "[carn_sex_partner.GetFirstName], debido a la recepción reiterada del semen de tu personaje [GetPlayer.Custom('CarnFutaTraitName')] [GetPlayer.Custom('CdolSuccubusName')], se despertará y ella(él) misma(mismo) se convertirá en una criatura de tipo [GetPlayer.Custom('CdolSuccubusName')]."
+  cdol_transformation.0012.b: "Solo deseaba disfrutar de esta noche con él/ella ([carn_sex_partner.GetHerHim])"
+  cdol_transformation.0012.c: "No debo abusar de mi autoridad."
+  cdol_transformation.0012.c.tt: "#X No volverás a intentar nunca más convertir a mujeres humanas mediante el sexo como un personaje con rasgos [GetPlayer.Custom('CarnFutaTraitName')].#!"
+
+  # cdol_interactions_l_english.yml
+  # 0.18 addition
+  cdol_succubus_awakening_interaction: "Despertar de la criatura [GetPlayer.Custom('CdolSuccubusName')|U]"
+  cdol_succubus_awakening_interaction_desc: "Usa el poder sexual ([cdol_technical_power_i][cdol_sexual_power|E]) para despertar la herencia oculta de súcubo ([cdol_succubus|E]) en el personaje [recipient.GetShortUINamePossessiveNoTooltip]."
+
+  # cdol_modifier_definitions_l_english.yml
+  # 0.18
+  monthly_dol_ntls_lifestyle_xp_gain_add: "$monthly_dol_ntls_lifestyle_xp_gain_mult$"
+  monthly_dol_ntls_lifestyle_xp_gain_mult: "Experiencia mensual de estilo de vida ([lifestyle|E]) para la senda $dol_ntls_lifestyle_name$"
+
+  # cdol_modifiers_l_english.yml
+  # 0.18 new
+  cdol_revelation_perils_modifier: "Peligros de la revelación"
+  cdol_revelation_perils_modifier_desc: "Este personaje ha sido desenmascarado como una entidad demoníaca e indefectiblemente se topará con multitud de peligros y una reacción negativa por parte de fuerzas hostiles del mundo terrenal."
+  cdol_has_not_paid_ius_carnalis_modifier: "Tributo carnal impagado"
+  cdol_has_not_paid_ius_carnalis_modifier_desc: "Este personaje no se sometió sexualmente a su señor al alcanzar la mayoría de edad, en contra de las leyes de esta tierra."
+  cdol_has_paid_ius_carnalis_modifier: "Gracia carnal"
+  cdol_has_paid_ius_carnalis_modifier_desc: "Este personaje se sometió sexualmente a su señor al alcanzar la mayoría de edad, como mandan las leyes de la tierra, y recibió una recompensa por ello."
+
+  cdol_tgp_libidinist_aspect: "Aspecto de la sensualidad"
+  cdol_tgp_libidinist_aspect_desc: "Este personaje encarna los aspectos sensuales de su casa, envolviendo a múltiples amantes alrededor de sus dedos."
+  cdol_tgp_libidinist_aspect_count_desc: "Se añade por cada estado [lover|E] poseído (máx. [GetPlayer.MakeScope.ScriptValue('cdol_tgp_libidinist_aspect_lover_count_max')|V0])"
+
+  # cdol_outerworld_l_english
+  outerworld_ius_carnalis_desc: "@law_icon![GetLaw('ius_carnalis').GetName]"
+
+  # cdol_pod_l_english.yml
+  # 0.18 
+  PORTRAIT_MODIFIER_dol_pod_tails: "@cdol_icon! Colas"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_no_tail_accessory: "@cdol_icon! Sin cola"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_fox_tail_accessory: "@cdol_icon! Cola de zorro (1)"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_fox_tail_2_accessory: "@cdol_icon! Colas de zorro (2)"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_fox_tail_3_accessory: "@cdol_icon! Colas de zorro (3)"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_fox_tail_4_accessory: "@cdol_icon! Colas de zorro (4)"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_fox_tail_5_accessory: "@cdol_icon! Colas de zorro (5)"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_fox_tail_6_accessory: "@cdol_icon! Colas de zorro (6)"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_fox_tail_7_accessory: "@cdol_icon! Colas de zorro (7)"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_fox_tail_8_accessory: "@cdol_icon! Colas de zorro (8)"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_fox_tail_9_accessory: "@cdol_icon! Colas de zorro (9)"
+  PORTRAIT_MODIFIER_dol_pod_tails_succubus_tail_accessory: "@cdol_icon! Cola de súcubo"
+
+  # cdol_reveal_true_colors_l_english.yml
+  ## This line here is changed from `succubus` to `true nature` to make it work with fox spirits.
+  cdol_irreversible_decision: "#warning ¡La revelación de tu verdadera naturaleza será un acto irreversible y te convertirá en un villano a ojos de quienes condenan la brujería!#!"
+
+  # cdol_triggers_l_english
+  # 0.18
+  cdol_you_are_succubus: "Eres un(a) [GetTrait('cdol_succubus').GetName( GetNullCharacter )]"
+  cdol_you_are_not_succubus: "No eres un(a) [GetTrait('cdol_succubus').GetName( GetNullCharacter )]"
+  cdol_they_are_succubus: "[CHARACTER.GetShortUIName|U] es un(a) [GetTrait('cdol_succubus').GetName( GetNullCharacter )]"
+  cdol_they_are_not_succubus: "[CHARACTER.GetShortUIName|U] no es un(a) [GetTrait('cdol_succubus').GetName( GetNullCharacter )]"
+  cdol_is_succubus: "Es un(a) [GetTrait('cdol_succubus').GetName( GetNullCharacter )]"
+  cdol_is_not_succubus: "No es un(a) [GetTrait('cdol_succubus').GetName( GetNullCharacter )]"
+
+  # cdol_artifact_events_l_english.yml
+  cdol_suspicion.2509.t: "Yogur misterioso"
+  cdol_suspicion.2509.desc: "Un yogur delicioso lleva ya un tiempo en mis existencias, esperando a que lo consuma. ¿Debería?"
+  cdol_suspicion.2509.a: "¿Cómo podría resistirme a este sabor?"
+  cdol_suspicion.2509.b: "Ahora no."
+  cdol_suspicion.2510.t: "Sushan misterioso"
+  cdol_suspicion.2510.desc: "Un delicioso sushan con su textura fascinante es un manjar tentador. Al tener una remesa de sushan notablemente mejorado en mis almacenes, de repente siento un deseo irrefrenable de probar un poco..."
+  cdol_suspicion.2510.a: "$cdol_suspicion.2509.a$"
+  cdol_suspicion.2510.b: "Ahora no."
+  cdol_suspicion.2510.t: "Cumis misterioso"
+  cdol_suspicion.2510.desc: "Un delicioso cumis en mis bodegas, aunque elaborado con leche de criaturas de tipo [GetPlayer.Custom('CdolSuccubusName')] en lugar de la tradicional leche de yegua, sigue siendo una bebida igual de exquisita, si no mejor. El deseo de disfrutar de un buen tazón de cumis es tan seductor..."
+  cdol_suspicion.2510.a: "$cdol_suspicion.2509.a$"
+  cdol_suspicion.2510.b: "Ahora no."
+
+  artifact_dol_weapon_generic_name: "#D Arma de Outerweltin#!"
+  artifact_dol_weapon_generic_desc: "Un arma indeterminada que porta el aura de la localización $outerworld_name$"
+
+  # cdol_travel_events_l_english.yml
+  # 0.18 - sexual tribute stuff
+  ## These two sets are effectively the same - only that actor and recipient are swapped around
+  cdol_travel.1000.opening: "[recipient.Custom2('AppropriateGreeting', ROOT.Char )]"
+  cdol_travel.1000.desc: "Por descontado que llevaré a mi soberano ([actor.GetTitleAsNameNoTooltip]) el tributo más sensual y exquisito de mi cuerpo.\n\nNuestro viaje comienza, y espero con impaciencia mi tiempo en la localización [actor.GetCapitalLocation.GetName]."
+  cdol_travel.1000.a: "Excelente."
+  cdol_travel.1001.t: "A las puertas del personaje [actor.GetShortUINamePossessiveNoTooltip]"
+  cdol_travel.1001.desc: "He arribado a la localización [actor.GetCapitalLocation.GetTitle.GetNameNoTierNoTooltip], la capital de mi señor [actor.GetShortUINameNoTooltip], para expresar mis respetos. A diferencia de las ofrendas habituales en oro o tesoros, [actor.GetShortUINameNoTooltip], debido a su... #emp ¡única!#! naturaleza, exigió a sus vasallos entablar coito."
+  cdol_travel.1001.a: "Si me veo obligada."
+  cdol_travel.1002.t: "Tributo carnal del vasallo [recipient.GetShortUINamePossessiveNoTooltip]"
+  cdol_travel.1002.desc: "[recipient.GetShortUINameNoTooltipNoFormat], mi vasallo en las tierras de [recipient.GetPrimaryTitle.GetNameNoTooltip], llegó a mis puertas para someterse sexualmente de acuerdo con las leyes de mi país. Mis damas de honor lo/la ([recipient.GetFirstNameNoTooltip]) condujeron a mis aposentos; y cuando finalmente nos quedamos a solas, me miró con lascivia y comenzó a desnudarse..."
+  cdol_travel.1002.a: "Es una ventaja ser un soberano de rango [ROOT.Char.GetTitleTierName]."
+
+  cdol_travel.1010.opening: "[actor.Custom2('AppropriateGreeting', ROOT.Char )]"
+  cdol_travel.1010.desc: "Por descontado que llevaré a mi soberano ([recipient.GetTitleAsNameNoTooltip]) el tributo más sensual y exquisito de mi cuerpo.\n\nNuestro viaje comienza, y espero con impaciencia mi tiempo en la localización [recipient.GetCapitalLocation.GetName]."
+  cdol_travel.1010.a: "Excelente."
+  cdol_travel.1011.t: "A las puertas del personaje [recipient.GetShortUINamePossessiveNoTooltip]"
+  cdol_travel.1011.desc: "He arribado a la localización [recipient.GetCapitalLocation.GetTitle.GetNameNoTierNoTooltip], la capital de mi señor [recipient.GetShortUINameNoTooltip], para expresar mis respetos. A diferencia de las ofrendas habituales en oro o tesoros, [recipient.GetShortUINameNoTooltip], debido a su... #emp ¡única!#! naturaleza, exigió a sus vasallos entablar coito."
+  cdol_travel.1011.a: "Si me veo obligada."
+  cdol_travel.1012.t: "Tributo carnal del vasallo [actor.GetShortUINamePossessiveNoTooltip]"
+  cdol_travel.1012.desc: "[actor.GetShortUINameNoTooltipNoFormat], mi vasallo en las tierras de [actor.GetPrimaryTitle.GetNameNoTooltip], llegó a mis puertas para someterse sexualmente de acuerdo con las leyes de mi país. Mis damas de honor lo condujeron a ([actor.GetFirstNameNoTooltip]) mis aposentos; y cuando finalmente nos quedamos a solas, me miró con lascivia y comenzó a desnudarse..."
+  cdol_travel.1012.a: "Es una ventaja ser un soberano de rango [ROOT.Char.GetTitleTierName]."
+
+  # cdol_religion_l_english.yml
+  cdol_lilithachakra_religion_high_god_name_possessive: "perteneciente a la entidad $cdol_lilithachakra_religion_high_god_name$"
+
+  cdol_religion_events.0005.d: "$cdol_religion_events.0001.d$"
+
+  dol_adopt_lilitya_shaktism_decision: "Aceptar la luz de Lilit"
+  dol_adopt_lilitya_shaktism_desc: "Como resultado de un amplio intercambio cultural, emergió una rama marginal del shaktismo que proclama la fe en una deidad primigenia llamada Lilith como la auténtica Gran Diosa, de la que emana toda la energía universal. Debido a estas creencias y a sus supuestas prácticas sensuales a imitación de la Gran Diosa, establecieron pequeñas comunidades entre los reinos indianizados del este."
+  dol_adopt_lilitya_shaktism_tooltip: "Considerar la adopción de la fe [GetFaithByKey('cdol_lilitya_shaktism').GetName] y la proclamación de Lilith como la Gran Diosa y fuente de toda la energía del universo."
+  dol_adopt_lilitya_shaktism_decision_confirm: "Lilith señalará el camino."
+  proximity_to_cdol_lilitya_shaktism_holy_site_req: "Tú, tu señor ([liege|e]) o tu señor supremo ([suzerain|e]) controláis al menos un lugar sagrado ([holy_site|E]) de la fe [GetFaithByKey('cdol_lilitya_shaktism').GetName]"
+
+  # 0.18.4.1
+  d_khadimist_hof: "Imamato Hadimista"
+  d_khadimist_hof_adj: "Hadimista"
+
+  # cdol_succubus_conversion_scheme_l_english.yml
+  ## 0.18
+  succubus_awakening: "Despertar del súcubo"
+  succubus_awakening_action: "Despertar la herencia de súcubo en un personaje"
+  start_cdol_succubus_awakening_title: "Iniciada la acción: $succubus_awakening$"
+  succubus_conversion.2101.t: "Despertar de una nueva condición ([target.Custom('CdolSuccubusName')|U])"
+  succubus_conversion.2101.desc: "Al pronunciar las palabras de plegaria y alabanza en honor al patrón ([owner.Custom('CdolSuccubusPatron')]), contemplé cómo [target.GetShortUIName] se sobresaltaba, pareciendo transformarse por completo. Se mostró desconcertada solo por un instante, pero su aceptación de su recién hallada realidad como [target.Custom('CdolSuccubusName')] estuvo henchida de pasión y presteza."
+  succubus_conversion.2101.a: "$succubus_conversion.2003.a$"
+  succubus_conversion.2101.b: "$succubus_conversion.2003.b$"
+  succubus_conversion.2101.b.tt: "$succubus_conversion.2003.b.tt$"
+  succubus_conversion.2101.message: "$succubus_conversion.2003.message$"
+  succubus_conversion.2101.c: "$succubus_conversion.2003.c$"
+  succubus_conversion.2102.t: "$succubus_conversion$: Desfavor del patrón ([owner.Custom('CdolSuccubusPatron')|U])"
+  succubus_conversion.2102.desc: "Parece ser que a pesar de mis mejores empeños, no logré percibir la presencia de la chispa de [target.Custom('CdolSuccubusName')] en el personaje [target.GetShortUIName]. Si mis trabajos fueron en vano o si [target.GetShortUIName] simplemente no era apta para la esencia de [target.Custom('CdolSuccubusName')], no lo sé; pero este fracaso devino en una pérdida de tiempo."
+  succubus_conversion.2102.a: "Tendrá que resignarse a su herencia en el momento oportuno."
+  succubus_conversion.2102.b: "¡[target.GetShortUIName] todavía tiene el destino de convertirse en una criatura de tipo [target.Custom('CdolSuccubusName')]!"
+  succubus_conversion.2103.t: "$succubus_awakening$: Llamado del patrón ([owner.Custom('CdolSuccubusPatron')|U])"
+  succubus_conversion.2103.desc: "Durante meses he sentido el latido del llamado del patrón ([owner.Custom('CdolSuccubusPatron')]) en mi interior, mi sangre parecía hervir bajo el influjo de una fuerza invisible. Una sensación de lujuria desbordante y de carnalidad me abrumaba a ratos, como si este linaje se despertara. De tanto en tanto incluso me parecía oír la llamada del propio patrón ([owner.Custom('CdolSuccubusPatron')]), quizá tentándome a convertirme en una de las [owner.Custom('CdolSuccubusNamePlural')]. ¿Acaso este ha de ser mi auténtico destino?"
+  succubus_conversion.2103.a: "No puedo ignorar el llamado de la entidad [owner.Custom('CdolSuccubusPatron')]."
+  succubus_conversion.2103.b: "Solo porque por mis venas corra sangre de [target.Custom('CdolSuccubusName')], no significa que sea una de ellas."
+
+  # cdol_ars_goetia_l_english.yml
+  SCHEME_LUNATIC_TRAIT: "[GetTrait('lunatic_1').GetName( owner.Self )]: $VALUE|+0=$"
+  DEMONOLOGY_CURRENT_DEMON_XP: "Sintonía actual con el demonio: $VALUE|+0=$"
+  demonology_ascension: "Ascensión del demonio"
+  demonology_ascension_action: "Llevando a cabo la ascensión del demonio en"
+  demonology_ascension_desc: "Mediante el poder y conocimientos avanzados, una experimentada personaje de tipo [GetPlayer.Custom('CdolSuccubusName')] puede oficiar un ritual destinado a mejorar la sintonía y los poderes del demonio que tiene a su servicio."
+  demonology_ascension_desc_general: "Mediante el poder y conocimientos avanzados, una experimentada personaje de tipo [GetPlayer.Custom('CdolSuccubusName')] puede oficiar un ritual destinado a mejorar la sintonía y los poderes del demonio que tiene a su servicio."
+  demonology_ascension_invalidated_title: "Acción $demonology_ascension$ invalidada"
+  ars_goetia_outcomes.1011.t: "$demonology_ascension$: ¡Éxito!"
+  ars_goetia_outcomes.1011.desc: "¡Gracias a mis rituales y conjuros, parece ser que el demonio alojado en el cuerpo del personaje [target.GetShortUIName] ha incrementado su sintonía y poder!"
+  ars_goetia_outcomes.1011.a: "¡Fascinante!"
+  ars_goetia_outcomes.1012.t: "$demonology_ascension$: ¡Fracaso!"
+  ars_goetia_outcomes.1012.desc: "A pesar de mi rituales y conjuros, parece ser que el demonio alojado en el cuerpo del personaje [target.GetShortUIName] no respondió a mis invocaciones. Nada ha cambiado en lo que respecta a su potencia."
+  ars_goetia_outcomes.1012.a: "¡Maldición!"
+  ars_goetia_outcomes.1012.b: "Me veo obligada a tener éxito."
+
+  start_cdol_demonology_ascension_title: "Iniciada la acción: $demonology_ascension$"
+  cdol_demonology_ascension_interaction: "Ejecutar ascensión demonológica"
+  cdol_demonology_ascension_interaction_desc: "Intentar incrementar la sintonía del demonio en el personaje [recipient.GetShortUIName]"

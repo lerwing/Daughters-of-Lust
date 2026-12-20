@@ -1,0 +1,12 @@
+﻿l_japanese:
+  dol_succubus_lords_ius_carnalis: "肉欲の貢納"
+  no_ius_carnalis: "肉欲の貢納なし"
+  ius_carnalis: "肉欲の貢納"
+  ius_carnalis_effects: "[AddLocalizationIf( GetScriptedGui('outerworld_enabled_check').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'outerworld_grace_bonus')]\n[cdol_succubus|E]の主君は、[vassals|E]に対して主君の首都へ赴き、性的に従属することを要求できる。このプロセスを経ていない封臣は、正統性にペナルティを受ける。"
+
+  dol_succubus_exact_tribute_interaction: "肉欲の貢納を要求する"
+  dol_succubus_exact_tribute_interaction_desc: "[recipient.GetNameNoTooltip]に対し、あなたの首都に出頭して交わうよう要求する。"
+  dol_succubus_exact_tribute_interaction_for_subject: "肉欲の貢納を差し出す"
+  dol_succubus_exact_tribute_interaction_for_subject_desc: "[recipient.GetNamePossessiveNoTooltip]の要求に従い、自らの身体をもって肉欲の貢納を差し出す。"
+
+  outerworld_grace_bonus: "$EFFECT_LIST_BULLET$月ごとの[dol_outerworld_grace|E]: [dol_grace_i] #P +2#!"

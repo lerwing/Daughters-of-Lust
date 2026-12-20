@@ -1,0 +1,7 @@
+﻿# Translated with Gemini 2.5
+l_polish:
+  cdol_current_sexual_power_note: "#weak (Aktualny: [CHARACTER.MakeScope.Var('cdol_sexual_power').GetValue|0]/[CHARACTER.Custom('CdolSexualPowerMaximumDescription')])#!"
+  cdol_current_succubus_mastery_level_note: "#weak (Aktualny: $cdol_current_succubus_mastery_level_description$)#!"
+  cdol_line_break_spacer: "\n"
+# 0.10 ADDITIONS
+  carn_current_lactation_note: "#weak (Aktualny: [CHARACTER.MakeScope.Var('carn_milk_production').GetValue|0])#!"

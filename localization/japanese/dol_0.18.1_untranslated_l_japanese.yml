@@ -1,0 +1,46 @@
+﻿l_japanese:
+  # dol_tgp_house_aspirations_l_english.yml
+  dol_jpn_sensuality_house_power_tt: "#V $dol_jpn_sensuality_house_power$#! の補正が必要です [house_aspiration|E]"
+
+  # dol_ntls_l_english
+  game_concept_dol_ntls_devour_prisoner_interaction: "$dol_ntls_esoteric_cannibalism_interaction$"
+  game_concept_dol_ntls_devour_prisoner_interaction_desc: "[dol_ntls_fox_spirit|E]は $dol_ntls_esoteric_cannibalism_interaction$ の能力を使用することで、囚人を処刑して [dol_ntls_essence_i] [dol_ntls_essence|E] と [dol_ntls_lifestyle|E] 経験値を獲得し、新しい尾を得るための進行状況を早めることができます。"
+  game_concept_dol_ntls_devour_lover_interaction: "$dol_esoteric_cannibalism_lover_drain$"
+  game_concept_dol_ntls_devour_lover_interaction_desc: "[dol_ntls_fox_spirit|E]は $dol_esoteric_cannibalism_lover_drain$ の能力を使用することで、最近の性交渉の相手の身体に重大な危害を加える代わりに、 [dol_ntls_essence_i] [dol_ntls_essence|E] と [dol_ntls_lifestyle|E] 経験値を獲得し、新しい尾を得るための進行状況を早めることができます。"
+
+  death_foxfire_killer: "[TARGET_CHARACTER.GetUINamePossessive]狐火によって焼却され死亡した"
+  death_soul_devoured_killer: "[TARGET_CHARACTER.GetUIName]によって魂を抽出され、貪り食われて死亡した"
+  death_floof_killer: "[TARGET_CHARACTER.GetUINamePossessive]とりわけモフモフした狐の尾によって窒息死させられた"
+
+  dol_ntls_esoteric_cannibalism_interaction: "囚人の生命力を貪る"
+  dol_ntls_esoteric_cannibalism_interaction_desc: "囚人を貪り食ってその生命エッセンスを吸収し、自身の [dol_ntls_essence_i] [dol_ntls_essence|E] を補充して尾の成長を促進します。"
+  dol_msg_devoured_prisoner: "囚人を貪り食った"
+
+  dol_esoteric_cannibalism_lover_drain: "恋人を貪る"
+  dol_esoteric_cannibalism_lover_drain_desc: "最近の性交渉の相手に、致命的になり得る重大な身体的危害を加える代わりに、自身の [dol_ntls_essence_i] [dol_ntls_essence|E] を補充して尾の成長を促進します。"
+  dol_msg_devoured_lover: "恋人を貪り食った"
+
+  dol_ntls_devour_prisoner_interaction_list: "#ninetails [GetPerk('kitsune_centre_right_2_perk').GetName( GetNullCharacter )] [perk|E]: [dol_ntls_devour_prisoner_interaction|E]"
+  dol_ntls_devour_lover_interaction_list: "#ninetails [GetPerk('kitsune_centre_right_2_perk').GetName( GetNullCharacter )] [perk|E]: [dol_ntls_devour_lover_interaction|E]"
+
+  dol_ntls.0005.t: "$dol_ntls.0010.t$: 新たな規範"
+  dol_ntls.0005.desc: "あなたに新たに授けられた力を理解していくにつれ、頭の中に声が響き渡った。それは [GetPlayer.Custom('CdolFoxSpiritPatron')] だろうか？\n\n要約するとこうだ： [GetPlayer.Custom('CdolFoxSpiritName')] の階級はかなり枯渇しているため、自身の真の性質を受け入れることを選んだ者は、神話に記憶されているよりも早い道筋で天へと昇天することが許される。丸一世紀を要する代わりに、地上で二十年を過ごし、その後に試練を完了するだけで、新しい尾を得ることができるようになったのだ。さらに、尾を得るための進行状況は、人間との性的な交わりや、特に強力な [GetPlayer.Custom('CdolFoxSpiritName')] の場合は魂を貪り食うことによっても得られるようになった。"
+  dol_ntls.0005.a: "なるほど。"
+
+  # cdol_modifiers_l_english
+  cdol_life_drained_massive_modifier: "生命の捕食"
+  cdol_life_drained_massive_modifier_desc: "このキャラクターは、自らの一部が貪り食い尽くされたかのような、突然の病魔に襲われています。"
+
+  # cdol_game_rules_l_english
+  rule_dol_religions_scatter: "@cdol_icon! #D 淫欲の娘たち:#! リリス信条の分散"
+  setting_dol_religions_scatter_disabled: "無効 (デフォルト)"
+  setting_dol_religions_scatter_disabled_desc: "ゲーム開始時にリリス信条がマップ上にランダムに分散配置されなくなります。"
+  setting_dol_religions_scatter_enabled: "有効"
+  setting_dol_religions_scatter_enabled_desc: "#D 淫欲の娘たち:#! によって追加された各信仰が、ランダムな信仰の聖地の周辺に、4〜6領郡の規模でマップ上に出現します。 #X ビザンツ皇帝の人生がわずかに困難になるかもしれません。#!"
+
+  # cdol_decisions_l_english
+  dol_drain_all_prisoners_decision: "全囚人の生命力を吸収する"
+  dol_drain_all_prisoners_decision_confirm: "お前たちの生命力は私のものだ。"
+  dol_drain_all_prisoners_decision_desc: "私の監獄の檻の中には、多くの魂が朽ち果てて転がっており、私の意のままになっている。彼らはそのままにしておくよりも、私の目的のために役立てた方が有意義というものだ。"
+  dol_drain_all_prisoners_decision_tooltip: "[cdol_drain_prisoner_interaction|E]の [character_interaction|E] を通じて、すべての囚人（または自身の [cdol_sexual_power_i][cdol_sexual_power|E] の上限に達するまでに必要な人数）から速やかに生命力を吸収します。"
+  dol_drain_all_prisoners_decision_req: "最近生命力を吸収されていない囚人が少なくとも1人以上いる。"

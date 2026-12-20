@@ -1,0 +1,54 @@
+﻿l_english:
+  # 0.13
+  tradition_cdol_homosexual_marriage_name: "Homogamy"
+  tradition_cdol_homosexual_marriage_desc: "In this culture, relationships between members of the same gender are normalized. Members of the same gender are permitted to marry."
+  tradition_cdol_homosexual_marriage_samesex_lover_req: "Has a [lover|E] or [soulmate|E] of the same sex, or follows a faith that accepts same-sex relations."
+  not_faith_accept_homosexuality_desc: "The [culture_head|E] does not follow a [faith|E] that accepts same-sex relations"
+  culture_parameter_homosexuality_marriage_tradition_parameter: "Same-sex [marriage|E] is allowed"
+  tradition_cdol_succubus_acceptance_name: "[GetPlayer.Custom('CdolSuccubusName')|U] Acceptance"
+  tradition_cdol_succubus_acceptance_desc: "In this culture, [GetPlayer.Custom('CdolSuccubusNamePlural')] live along human communities, and their existence is regarded as natural."
+  tradition_cdol_succubus_acceptance_req: "Culture head must be a [GetPlayer.Custom('CdolSuccubusName')], or have a close family member or [spouse|E] be one."
+  tradition_cdol_lustborne_warriors_name: "Warriors of Lust"
+  tradition_cdol_lustborne_warriors_desc: "For many, lust is an urge, a sin. For this culture, lust is just yet another form of power to be harnessed."
+  culture_parameter_cdol_succubus_acceptance_tradition_parameter: "[GetPlayer.Custom('CdolSuccubusNamePlural')|U] are accepted in this culture."
+  culture_parameter_cdol_succubus_prowess_buff: "The [GetTrait('cdol_succubus').GetName( GetPlayer )] [trait|E] grants extra @skill_prowess_icon! [prowess|E]"
+  culture_adoption_not_succubus_tt: "Culture head is not a [GetTrait('cdol_succubus').GetName( GetPlayer )]."
+  # Dummy for error-proofing - loc keys originally from Sappho's Daughter and Medieval Matriarchs
+  tradition_cdol_homosexual_marriage_dummy_name: "Forbidden Knowledge"
+  tradition_cdol_homosexual_marriage_dummy_desc: "You shouldn't be seeing this."
+  culture_parameter_mz_samesex_marriage_tradition_parameter: "Same-sex [marriage|E] is allowed"
+  culture_parameter_sd_samesex_marriage_tradition_parameter: "Same-sex [marriage|E] is allowed"
+
+  # 0.17 add
+  tradition_cdol_lust_initiations_name: "Lustful Initiations"
+  tradition_cdol_lust_initiations_desc: "Embracing carnality is a core part of life in this culture. Adults are shaped into the path of lust and hedonism - if they have not already are."
+  culture_parameter_adulthood_lust_initiation_rites: "[characters|E] of this culture gain the [GetTrait('lustful').GetName( GetNullCharacter )] [personality_trait|E] upon adulthood if not already having it, provided that they have at maximum three other [personality_trait|E] at the time of initiation."
+  tradition_cdol_lust_initiations_reqs: "Culture head is [GetTrait('lustful').GetName( GetPlayer )], is a [GetTrait('cdol_succubus').GetName( GetPlayer )], or has unlocked this tradition through other means."
+  dol_adulthood_lust_initiation_rites: "Taken Lustful Initiation Rites"
+  culture_parameter_cdol_succubus_intrigue_buff: "The [GetTrait('cdol_succubus').GetName( GetPlayer )] [trait|E] grants extra @skill_intrigue_icon! [intrigue|E]"
+  lust_initiation_guardian_reason: "[TARGET_CHARACTER.GetShortUIName|U] guided [CHARACTER.GetShortUIName] into the path of lust and hedonism"
+  lust_initiation_guardian_reason_corresponding: "[CHARACTER.GetShortUIName|U] was guided into the path of lust and hedonism by [TARGET_CHARACTER.GetShortUIName]"
+
+  # 0.18 add
+  tradition_cdol_succubus_lords_name: "[GetPlayer.Custom('CdolSuccubusName')|U] Lords"
+  tradition_cdol_succubus_lords_desc: "In this culture, [GetPlayer.Custom('CdolSuccubusNamePlural')] prominently hold leadership roles. Sexual relations are as much an expression of pleasure as they are a currency and a show of respect and obedience to this sensual and otherworldly ruling caste."
+  three_succubus_rulers_desc: "Three other [rulers|E] of this [culture|E] are also [GetPlayer.Custom('CdolSuccubusNamePlural')] of at least [duchy|E]-tier or higher."
+  culture_parameter_cdol_succubus_lords_sexual_tributary: "[GetPlayer.Custom('CdolSuccubusName')|U] [independent|E] [rulers|E] may adopt the @law_icon![GetLaw('ius_carnalis').GetName] [realm|E] [law|E], allowing [lieges|E] to demand sexual tribute from their [vassals|E] or [tributaries|E], granting both parties [legitimacy_i][legitimacy|E].\n[GetPlayer.Custom('CdolSuccubusNamePlural')|U] [vassals|E] of a top liege with the law can also adopt that law in turn, even if they do not have this cultural tradition."
+  culture_parameter_cdol_succubus_lords_succubus_renown_on_title_gain: "[GetPlayer.Custom('CdolSuccubusName')|U] characters gain [dynasty_prestige_i][dynasty_prestige|E] on ascending to a higher tier for the first time, and, if granted by a [GetPlayer.Custom('CdolSuccubusName')] [liege|El], gain [legitimacy_i][legitimacy|E] as well."
+
+  # 0.19?
+  tradition_cdol_succubus_primacy_name: "[GetPlayer.Custom('CdolSuccubusName')|U] Isolationism"
+  tradition_cdol_succubus_primacy_desc: "Life in this culture is dictated by [GetPlayer.Custom('CdolSuccubusNamePlural')] in every strata of society - they either are one of, or have more in common with the antediluvian [GetPlayer.Custom('CdolSuccubusName')] cultures than any earthly counterpart."
+  tradition_lyskorian_gardening_name: "Pleasure Paradises"
+  tradition_lyskorian_gardening_desc: "Mastering an otherworldly paradigm in garden planning, ornate walled gardens are not just a prized cultural practice, but also a centre of worldly pleasure."
+  tradition_tgp_lyskorian_gardening_name: "Ephemeral Paradises"
+  tradition_tgp_lyskorian_gardening_desc: "The aesthetic philosophy of #EMP Mono no Aware#! celebrates the transient beauty of fleeting moments, infused with an otherworldly paradigm in garden planning."
+  culture_parameter_dol_unlocks_fourth_tier_brothel: "Rulers can construct the fourth tier of the [GetDistrictType('cdol_grand_brothel_district').GetName|V] [duchy_district|E]"
+  heritage_lustborne_name: "Lilim"
+  language_lilithic_name: "Lilim"
+
+  primeval_lilithic: "Lilim"
+  primeval_lilithic_adj: "Lilim"
+  primeval_lilithic_collective_noun: "Lilim"
+  primeval_lilithic_prefix: "Lilim"
+  name_list_lustborne: "Lilim"

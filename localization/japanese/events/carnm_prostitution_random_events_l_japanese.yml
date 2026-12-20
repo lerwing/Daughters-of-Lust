@@ -1,0 +1,10 @@
+﻿l_japanese:
+
+ carnm_prostitution_random_events.0001.t: "売春：民衆の[ROOT.Char.GetWomanMan|U]"
+ carnm_prostitution_random_events.0001.desc: "町広場を魅惑的に闊歩する私に、すべての視線が注がれている。十分な硬貨さえあれば、領民の誰もが[ROOT.Char.GetTitleAsNameNoTooltip]と情熱的な夜を過ごせることを彼らは知っている。それとも、過ごせないのだろうか？\n\n実のところ、私はほとんどの[ROOT.Char.Custom('AttractionWomanManMultiple')]にとって、手の届かない幻想なのだ。身分ゆえか、あるいは私が請求する破格の料金ゆえか、顧客は主に貴族の家系や裕福な商人階級に限られている。\n\nこれほど限定的な娼婦であることには利点もあるが、もし私が彼らに門戸を開けば、一般の民衆も確かにその配慮を喜ぶだろう……"
+ carnm_prostitution_random_events.0001.a: "[ROOT.Char.GetTitleAsNameNoTooltip]の義務は、#EMP すべての#! [ROOT.Char.GetHerHis]領民に対するものである。"
+ carnm_prostitution_random_events.0001.b: "手に入らないものを彼らに妄想させておけ。"
+
+ carnm_prostitution_random_events.0003.t: "売春：密室の裏で"
+ carnm_prostitution_random_events.0003.desc: "温かい蝋燭の光の中で、多くの顧客が悩みを打ち明けてくれる。結局のところ、高級娼婦（高級男娼）というものは、優れた愛人であると同時に、優れた話し相手であることも期待されているのだ。\n\n私の寝室を出入りする[ROOT.Char.Custom('AttractionWomanManMultiple')]の話に注意深く耳を傾けることで、彼らの心を和らげると同時に、[discovered_secret_owner.Custom2('MyCharacterIntroductionNoComma', ROOT.Char)]についての興味深い事実をいくつか知ることができた……"
+ carnm_prostitution_random_events.0003.a: "この情報は知っておくと役に立つだろう。"

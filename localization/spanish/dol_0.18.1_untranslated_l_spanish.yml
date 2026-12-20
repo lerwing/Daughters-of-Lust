@@ -1,0 +1,45 @@
+﻿l_spanish:
+  # dol_tgp_house_aspirations_l_english.yml
+  dol_jpn_sensuality_house_power_tt: "Requiere la aspiración [house_aspiration|E] #V $dol_jpn_sensuality_house_power$#!"
+
+  # dol_ntls_l_english
+  game_concept_dol_ntls_devour_prisoner_interaction: "$dol_ntls_esoteric_cannibalism_interaction$"
+  game_concept_dol_ntls_devour_prisoner_interaction_desc: "Un [dol_ntls_fox_spirit|E] puede usar la habilidad $dol_ntls_esoteric_cannibalism_interaction$ para ejecutar a un prisionero a cambio de [dol_ntls_essence_i] [dol_ntls_essence|E], experiencia de estilo de vida [dol_ntls_lifestyle|E] y para acelerar el progreso para obtener una nueva cola."
+  game_concept_dol_ntls_devour_lover_interaction: "$dol_esoteric_cannibalism_lover_drain$"
+  game_concept_dol_ntls_devour_lover_interaction_desc: "Un [dol_ntls_fox_spirit|E] puede usar la habilidad $dol_esoteric_cannibalism_lover_drain$ para infligir un grave daño corporal a una pareja sexual reciente a cambio de [dol_ntls_essence_i] [dol_ntls_essence|E], experiencia de estilo de vida [dol_ntls_lifestyle|E] y para acelerar el progreso para obtener una nueva cola."
+
+  death_foxfire_killer: "murió por incineración a causa del fuego de zorro de [TARGET_CHARACTER.GetUINamePossessive]"
+  death_soul_devoured_killer: "murió tras ser extraída y devorada su alma por [TARGET_CHARACTER.GetUIName]"
+  death_floof_killer: "murió por asfixia entre las colas de zorro especialmente esponjosas de [TARGET_CHARACTER.GetUINamePossessive]"
+
+  dol_ntls_esoteric_cannibalism_interaction: "Devorar esencia del prisionero"
+  dol_ntls_esoteric_cannibalism_interaction_desc: "Devora a un prisionero para consumir su esencia vital, reponiendo tu [dol_ntls_essence_i] [dol_ntls_essence|E] y avanzando en la progresión de tus colas."
+  dol_msg_devoured_prisoner: "Prisionero devorado"
+
+  dol_esoteric_cannibalism_lover_drain: "Devorar amante"
+  dol_esoteric_cannibalism_lover_drain_desc: "Inflige un daño corporal grave y potencialmente letal a una pareja sexual reciente, reponiendo tu [dol_ntls_essence_i] [dol_ntls_essence|E] y avanzando en la progresión de tus colas."
+  dol_msg_devoured_lover: "Amante devorado"
+
+  dol_ntls_devour_prisoner_interaction_list: "#ninetails Ventaja [perk|E] de [GetPerk('kitsune_centre_right_2_perk').GetName( GetNullCharacter )]: [dol_ntls_devour_prisoner_interaction|E]"
+  dol_ntls_devour_lover_interaction_list: "#ninetails Ventaja [perk|E] de [GetPerk('kitsune_centre_right_2_perk').GetName( GetNullCharacter )]: [dol_ntls_devour_lover_interaction|E]"
+
+  dol_ntls.0005.t: "$dol_ntls.0010.t$: Nuevos paradigmas"
+  dol_ntls.0005.desc: "A medida que comprendes los nuevos poderes que te han sido otorgados, una voz resuena en tu cabeza. ¿Podría ser [GetPlayer.Custom('CdolFoxSpiritPatron')]?\n\nEl núcleo del asunto es: como las filas de los [GetPlayer.Custom('CdolFoxSpiritName')] están bastante mermadas, aquellos que decidan abrazar su verdadera naturaleza tendrán permitido un camino de ascensión al cielo más rápido de lo que se recuerda en los mitos. En lugar de tardar un siglo entero, ahora solo se requieren veinte años en la tierra, y completar una prueba posterior, para obtener una nueva cola. Además, el progreso para conseguir colas ahora se puede obtener mediante la unión sexual con un humano, así como devorando almas si se es un [GetPlayer.Custom('CdolFoxSpiritName')] particularmente poderoso."
+  dol_ntls.0005.a: "Ya veo."
+
+  # cdol_modifiers_l_english
+  cdol_life_drained_massive_modifier: "Vida devorada"
+  cdol_life_drained_massive_modifier_desc: "Este personaje padece un brote de enfermedad, como si una parte de su ser hubiera sido devorada."
+
+  # cdol_game_rules_l_english
+  rule_dol_religions_scatter: "@cdol_icon! #D Daughters of Lust:#! Dispersión de la fe lilithista"
+  setting_dol_religions_scatter_disabled: "Desactivada (predeterminada)"
+  setting_dol_religions_scatter_disabled_desc: "Las fes lilithistas no se dispersarán aleatoriamente por el mapa al comienzo de la partida."
+  setting_dol_religions_scatter_enabled: "Activada"
+  setting_dol_religions_scatter_enabled_desc: "Cada fe añadida por #D Daughters of Lust:#! aparecerá en el mapa en las cercanías de un lugar sagrado de fe aleatorio, abarcando de 4 a 6 condados. #X La vida puede volverse un poco más difícil para el emperador bizantino.#!"
+
+  # cdol_decisions_l_english
+  dol_drain_all_prisoners_decision: "Drenar a todos los prisioneros"
+  dol_drain_all_prisoners_decision_confirm: "Vuestras vitalidades son mías."
+  dol_drain_all_prisoners_decision_desc: "Tengo muchas almas a mi merced, pudriéndose en las celdas de mi cárcel. En su lugar, bien podrían servir para ser más útiles a mis necesidades."
+  dol_drain_all_prisoners_decision_tooltip: "Drena rápidamente a todos los prisioneros (o a tantos como sea necesario para alcanzar tu límite de [cdol_sexual_power|E] [cdol_sexual_power_i]) mediante la [character_interaction|E] [cdol_drain_prisoner_interaction|E]."

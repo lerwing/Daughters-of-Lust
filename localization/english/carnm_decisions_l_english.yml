@@ -1,0 +1,14 @@
+﻿l_english:
+
+ carnm_consider_sexuality_decision: "Consider Sexuality"
+ carnm_consider_sexuality_decision_desc: "I am no longer the person I once was, and my tastes are no longer what they used to be. Perhaps it is time I accept that."
+ carnm_consider_sexuality_decision_tooltip: "Choose a new [sexuality|E]"
+ carnm_not_considering_sexuality: "You have not considered your sexuality before"
+ carnm_consider_sexuality_decision_confirm: "Consider"
+ carnm_consider_sexuality_decision_effect_tooltip: "You will have the opportunity to choose a new [sexuality|E] or keep your current one"
+
+ carnm_invite_waifus_decision: "Invite Courtesans"
+ carnm_invite_waifus_decision_desc: "The court of [ROOT.Char.GetPrimaryTitle.GetNameNoTierNoTooltip] is always in need of more delights. With a snap of my fingers, I can summon a host of lovely courtesans for even greater heights of pleasure."
+ carnm_invite_waifus_decision_tooltip: "Summon [GetTrait('lustful').GetName( GetNullCharacter )] and [GetTrait('beauty_good_3').GetName( GetNullCharacter )] [characters|E] to visit your court"
+ carnm_invite_waifus_decision_confirm: "Send the herald"
+ carnm_invite_waifus_decision_effect_tooltip: "A group of [GetTrait('lustful').GetName( GetNullCharacter )] and [GetTrait('beauty_good_3').GetName( GetNullCharacter )] [characters|E] will arrive at your court"

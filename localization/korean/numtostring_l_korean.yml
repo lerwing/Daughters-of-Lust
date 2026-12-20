@@ -1,0 +1,30 @@
+﻿# Translated with Gemini
+l_korean:
+  # Num to string courtesy of the CK3 Wiki. Thank you Agami!
+  number_to_string: "[SCOPE.GetValue('number')|0]"
+  # The logic here is that a date for a non-character is global_var:<bloodline_trait>_date = YYYYMMDD, with last two digits being the day, next two last digits being month (which will be encoded into proper text form as below), and everything behind it is year
+  ## The complicated formula below does that, and also Absolutes the values so that negative years don't break it.
+  ### For example, (one of) Jadwiga's (proposed) birthdate(s), 18 February 1374, would be rendered as 13740218.
+  month_0: "무항"
+  month_1: "1월"
+  month_2: "2월"
+  month_3: "행진"
+  month_4: "4월"
+  month_5: "5월"
+  month_6: "6월"
+  month_7: "7월"
+  month_8: "8월"
+  month_9: "9월"
+  month_10: "10월"
+  month_11: "11월"
+  month_12: "12월"
+
+  bloodline_establish_date_nochar: "[Abs_int32(Subtract_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),Multiply_int32(Divide_int32(Subtract_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),Modulo_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),'(int32)100')),'(int32)100'),'(int32)100')))] [Localize(Concatenate('month_',GetString_int32(Abs_int32(Subtract_int32(Divide_int32(Subtract_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),Modulo_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),'(int32)100')),'(int32)100'),Multiply_int32(Divide_int32(Subtract_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),Modulo_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),'(int32)10000')),'(int32)10000'),'(int32)100'))))))], [Abs_int32(Divide_int32(Subtract_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),Modulo_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),'(int32)10000')),'(int32)10000'))][AddLocalizationIf(LessThan_int32(Divide_int32(Subtract_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),Modulo_int32(FixedPointToInt(GetGlobalVariable(Concatenate(Trait.GetKey,'_date')).GetValue),'(int32)10000')),'(int32)10000'),'(int32)0'),' 기원전')]"
+  bloodline_establish_date_char: "설립일: [Character.GetBirthDate.GetString]"
+
+  # Localization missing from the main mod
+  abd_rahman_bloodline_73679: "압드 알-라흐만의 피"
+  trait_historical_character_bloodline_206650_desc: "사후에 경종으로도 알려진 이원호는 탕구트 서하 왕조의 건국 황제였다."
+  # end.
+
+  Caratacus_Catuvellauni: "카라도그 카투벨라우니"

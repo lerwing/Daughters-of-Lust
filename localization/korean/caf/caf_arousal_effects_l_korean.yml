@@ -1,0 +1,19 @@
+﻿l_korean:
+  I_GAINED_AROUSAL_EFFECT:0 "흥분도 [arousal|E]를 [arousal_gain_i]$VALUE|-0$ 얻었습니다"
+  I_LOST_AROUSAL_EFFECT:0 "흥분도 [arousal|E]를 [arousal_loss_i]$VALUE|+0$ 잃었습니다"
+  THEY_GAINED_AROUSAL_EFFECT:0 "[CHARACTER.GetShortUIName|U]이(가) 흥분도 [arousal|E]를 [arousal_gain_i]$VALUE|V0$ 얻었습니다"
+  THEY_LOST_AROUSAL_EFFECT:0 "[CHARACTER.GetShortUIName|U]이(가) 흥분도 [arousal|E]를 [arousal_loss_i]$VALUE|V0$ 잃었습니다"
+  GAINED_AROUSAL_EFFECT:0 "흥분도 [arousal|E] [arousal_gain_i]$VALUE|V0$ 획득"
+  LOST_AROUSAL_EFFECT:0 "흥분도 [arousal|E] [arousal_loss_i]$VALUE|V0$ 상실"
+  I_GAIN_AROUSAL_EFFECT:0 "흥분도 [arousal|E]를 [arousal_gain_i]$VALUE|-0$ 얻습니다"
+  I_LOSE_AROUSAL_EFFECT:0 "흥분도 [arousal|E]를 [arousal_loss_i]$VALUE|+0$ 잃습니다"
+  THEY_GAIN_AROUSAL_EFFECT:0 "[CHARACTER.GetShortUIName|U]이(가) 흥분도 [arousal|E]를 [arousal_gain_i]$VALUE|V0$ 얻습니다"
+  THEY_LOSE_AROUSAL_EFFECT:0 "[CHARACTER.GetShortUIName|U]이(가) 흥분도 [arousal|E]를 [arousal_loss_i]$VALUE|V0$ 잃습니다"
+  GAIN_AROUSAL_EFFECT:0 "흥분도 [arousal|E] [arousal_gain_i]$VALUE|V0$ 증가"
+  LOSE_AROUSAL_EFFECT:0 "흥분도 [arousal|E] [arousal_loss_i]$VALUE|V0$ 감소"
+  
+  I_GAINED_AROUSAL_CRITICAL_EFFECT:0 "흥분도 [arousal|E]를 [arousal_critical_i]$VALUE|-0$ 얻었습니다 (치명적)"
+  GAINED_AROUSAL_CRITICAL_EFFECT:0 "흥분도 [arousal|E] [arousal_critical_i]$VALUE|-0$ 획득 (치명적)"
+  I_GAIN_AROUSAL_CRITICAL_EFFECT:0 "흥분도 [arousal|E]를 [arousal_critical_i]$VALUE|-0$ 얻습니다 (치명적)"
+  GAIN_AROUSAL_CRITICAL_EFFECT:0 "흥분도 [arousal|E] [arousal_critical_i]$VALUE|V0$ 증가 (치명적)"
+  

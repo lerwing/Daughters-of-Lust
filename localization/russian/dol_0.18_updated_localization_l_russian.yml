@@ -1,0 +1,571 @@
+﻿### Lyskorie: This file contains localization added or updated *in already existing files* for Daughters of Lust version 0.18
+### Entirely new files (such as the Ninetails one) will still be its own discrete file.
+
+l_russian:
+
+  # casus_belli/depose_succubus_l_english.yml
+  # 0.18 addition
+  turkic_invasion_war: "Великий походо Гёктюрков"
+  TURKIC_INVASION_WAR_NAME: "Великий поход против государства [TITLE.GetNameNoTier]"
+  TURKIC_INVASION_KINGDOM_CB_NAME: "Великий поход против государства [TITLE.GetNameNoTier]"
+
+  # cdol_bookmarks_l_english.yml
+  ## 0.18 START
+  cdol_aspiration_restore_gokturk_khanate: "#color_dark_blue;bold Устремление:#! #color_light_blue Все под Бескрайним Небом#!"
+  cdol_aspiration_restore_gokturk_khanate_desc: "Этот персонаж стремится воссоздать Тюркский каганат, объединив бескрайние степи под первым знаменем, сплотившим бесконечный небосвод.\n\n#bold;P Достоинства:#!\n$EFFECT_LIST_BULLET$ Получает особую армию, не требующую снабжения ([supply|E])#!\n$EFFECT_LIST_BULLET$ Открывает взаимодействие $dol_gokturk_culture_interaction$ без необходимости удерживать тюркские титулы.\n\n#color_dark_blue;bold Цели:#!\n$EFFECT_LIST_BULLET$ Восстановить титул [GetTitleByKey('e_dol_gokturk').GetNameNoTier]\n$EFFECT_LIST_BULLET$ В течение 75 лет после этого восстановить [GetTitleByKey('h_dol_gokturk').GetNameNoTier]\n\n#P;bold Награды:#!\n$EFFECT_LIST_BULLET$Дарует признание ([dynasty_prestige_i] #P 5#! [dynasty_prestige|E]) за каждое графство, подконтрольное на момент завершения.\n$EFFECT_LIST_BULLET$Дарует престиж (@piety_icon! #P 10000#! [prestige|E])\n$EFFECT_LIST_BULLET$Для титула [GetTitleByKey('h_dol_gokturk').GetNameNoTier] будет принят закон о наследовании ([gender_law|E]): [GetLaw('female_only_law').GetName]"
+  cdol_aspiration_proseltyse_lilit_steppe: "#color_dark_blue;bold Устремление:#! #color_light_blue Лилит, Мать-Земля#!"
+  cdol_aspiration_proseltyse_lilit_steppe_desc: "Этот персонаж стремится вытеснить Тенгри как верховное божество степей и явить его последователям свою изменчивую покровительницу — #color_porple Лилит#! в качестве новой Умай вместо него.\n\n#bold;P Достоинства:#!\n$EFFECT_LIST_BULLET$ Дарует #V 3#! достоинства ([perks|E]) образа жизни ([lifestyle|E]) ветки учености ([learning|E]) и бесплатный переход в конфессию [GetFaithByKey('cdol_tengri_umayism').GetName]\n$EFFECT_LIST_BULLET$ Открывает взаимодействие ([character_interaction|E]), позволяющее требовать от степных правителей узреть свет, что несет #color_porple Лилит#!.\n\n#color_dark_blue;bold Цели:#!\n$EFFECT_LIST_BULLET$ Распространять веру [GetFaithByKey('cdol_tengri_umayism').GetName] по степи, пока она не затмит [GetFaithByKey('tengri_pagan').GetName] ([EmptyScope.ScriptValue('dol_umayist_provinces_counter')|P0] - [EmptyScope.ScriptValue('dol_tengri_provinces_counter')|N0]).\n$EFFECT_LIST_BULLET$ Принять решение ([decision|E]): [GetDecisionWithKey('integrate_lilith_into_faith_visitor_decision').GetName]\n@alert_icon! #alert_trial Выполнение целей устремления ([cdol_aspiration|E]) проверяется примерно раз в полгода.#!\n\n#P;bold Награды:#!\n$EFFECT_LIST_BULLET$Дарует благочестие (@piety_icon! #P 10000#! [piety|E])\n$EFFECT_LIST_BULLET$Дарует признание ([dynasty_prestige_i] #P 5#! [dynasty_prestige|E]) за каждое графство веры [GetFaithByKey('cdol_tengri_umayism').GetName]."
+  cdol_aspiration_mother_of_succubus_steppe: "#color_dark_blue;bold Устремление:#! #color_light_blue Мать волчиц-демониц#!"
+  cdol_aspiration_mother_of_succubus_steppe_desc: "Этот персонаж стремится стать прародителем новой линии доминирующих степных народов — но на сей раз благословенных изменчивыми прихотями владычицы #color_porple Лилит#!.\n\n#bold;P Достоинства:#! Дарует #V 3#! достоинства ([perks|E]) образа жизни ([lifestyle|E]) ветки дипломатии ([diplomacy|E])#!\n\n#color_dark_blue;bold Цели:#!\n$EFFECT_LIST_BULLET$ Иметь не менее #V 10#! взрослых детей-[cdol_succubus|E] или рожденных в результате чуда ([cdol_miracle_birth|E]) тюркской культуры ([culture|e]/[heritage|E]), отличной от вашей собственной, которые являются землевладельцами ([landed|E]) и правителями ([rulers|E]) ранга герцогства ([duchy|E]) или выше. #emp (сейчас: [GetPlayer.MakeScope.ScriptValue('dol_asena_succubus_children_counter')|V0])#!\n@alert_icon! #alert_trial Из-за ограничений кодинга учитываются только существующие базовые культуры игры, а также одна гибридная или отделившаяся культура.#!\n@alert_icon! #alert_trial Выполнение целей устремления ([cdol_aspiration|E]) проверяется примерно раз в полгода.#!\n\n#P;bold Награды:#!\n$EFFECT_LIST_BULLET$ Дарует признание ([dynasty_prestige_i] #P 100#! [dynasty_prestige|E]) за каждого живого ребенка на момент завершения, вплоть до максимума в 10000.\n$EFFECT_LIST_BULLET$ Все дети ([children|E]) и рожденные в результате чуда ([cdol_miracle_birth|E]) получают #P 50#! мнения о вас, и вы получаете на них сильное влияние ([strong_hook|E]), если у вас еще нет на них влияния ([hook|E])."
+  cdol_aspiration_build_up_bohemia: "#color_dark_blue;bold Устремление:#! #color_light_blue Строить города#!"
+  cdol_aspiration_build_up_bohemia_desc: "Этот персонаж стремится развить владения Богемии, превратив герцогство в жемчужину мира."
+  cdol_aspiration_bohemian_imperial_ambitions: "#color_dark_blue;bold Устремление:#! #color_light_blue Имперская Богемия#!"
+  cdol_aspiration_bohemian_imperial_ambitions_desc: "Этот персонаж стремится возвысить положение Богемии на политической арене, ведь ради чего еще стоит становиться Императором?"
+
+  # 0.18
+  nick_dol_asena_shewolf: "Волчица"
+  nick_dol_asena_shewolf_desc: "[CHARACTER.GetShortUINameNoTooltipNoFormat|U] — истинная волчица и прародительница предков тюркских народов."
+  cdol_asena_shewolf_modifier: "Степная волчица"
+  cdol_asena_shewolf_modifier_desc: "Волчица Асена — праматерь предков всех тюркских степных народов."
+  cdol_asena_eternal_rulers_of_steppe_dynn: "Вечные правители степей"
+  cdol_asena_eternal_rulers_of_steppe_dynn_desc: "Династия Волчицы Асены, матери всех тюркских степных народов, перековала империю, простирающуюся на все бескрайнее небо."
+
+  ## Adding strings to previous loc for localization
+  Salmakis: "Салмакида"
+  elegy_for_hermaphroditus: "Элегия для Гермафродита"
+  d_gokturk_rename_Khanbaliq: "Ханбалык"
+  d_gokturk_rename_Dadu: "Даду"
+  Asena: "Асена"
+  Yishi_Nishidu: "Иши Нишиду"
+  Neduliu_Shad: "Недулиу-шад"
+  Ashina_Ashina: "Ашина"
+  Axian_Shad: "Асянь-шад"
+  Tuwu: "Туву"
+  Muqan: "Мукан"
+  dol_gokturk_culture_interaction: "Укрепить степное согласие"
+  dol_gokturk_culture_interaction_desc: "Наши степные культуры имеют много общего, и объединение принесет нам огромную выгоду."
+  dol_asena_lilit_conversion_interaction: "#color_porple Проповедовать свет Лилит#!"
+  dol_asena_lilit_conversion_interaction_desc: "Как провозглашенный эмиссар Лилит (#color_porple Лилит#!) в этом мире, вы должны заставить глупцов, поклоняющихся Тенгри, узреть свет нашей изменчивой Матери-Земли."
+
+  trait_asena_steppe_wolf_trait: "Степная волчица"
+  asena_steppe_wolf_trait_desc: ""
+  asena_steppe_wolf_trait_desc_character: ""
+  trait_track_asena_steppe_wolf_trait: "Свирепость"
+  trait_track_asena_steppe_wolf_trait_desc: "Волчица восстает из тени."
+  culture_acceptance_gain_steppe_concordance: "Степное согласие"
+  asena_wolfpack: "Волчья стая Асены"
+  turkic_wolfpack: "Связанная кровью волчья стая"
+  cdol_start_scenario.1351.t: "Степная волчица"
+  cdol_start_scenario.1351.desc: "Веками я ждала, наблюдая из тени, как мое потомство правит бескрайними степями. До сих пор меня устраивал такой ход вещей, но в последнее время во мне что-то изменилось.\n\nПриняв сделку с капризной владычицей (#color_porple Лилит#!), я ощутила голод — не просто жажду битвы, но и куда более #emp низменные#! плотские желания. Но будучи волчицей, а теперь еще и существом типа [GetPlayer.Custom('CdolSuccubusName')], в моих руках сосредоточена великая власть — если я решусь ее забрать..."
+  cdol_start_scenario.1351.a: "...и я заберу её, ибо господство над бескрайним небом принадлежит #emp мне#!."
+  cdol_start_scenario.1351.b: "...но вызов я брошу самому Тенгри."
+  cdol_start_scenario.1351.c: "...и я стану матерью новых степей [GetPlayer.Custom('CdolSuccubusName')]."
+  dol_asena_starter_war_tt: "@alert_icon! #alert_trial После выбора устремления Асена начнет войну против правителя владений [GetTitleByKey('d_talas_alatau').GetName], дабы вырвать из его рук контроль над всем герцогством. На время этой войны ей будет даровано особое войско, которое распустится после завершения конфликта.#!"
+  cdol_start_scenario.1352.t: "Связанные кровью"
+  cdol_start_scenario.1352.desc: "По мере того как слухи о моих амбициях ширились, некоторые поспешили заявить о своей верности. Небольшой, но искусный отряд наемников явился ко мне с предложением — за умеренную плату золотом они клянутся служить мне верой и правдой до конца своих дней."
+  cdol_start_scenario.1352.a: "Звучит как отличная сделка."
+  cdol_start_scenario.1352.b: "Мне не нужны лишние рты."
+  cdol_start_scenario.1354.t: "Требование власти"
+  cdol_start_scenario.1354.desc: "Когда разнеслись вести о моих амбициях, кое-кто ясно дал понять, что желает видеть себя под моим знаменем. Они явились, чтобы предложить мне законные права на некоторые соседние территории, сгорая от нетерпения служить мне."
+  cdol_start_scenario.1354.a: "Предложение, от которого я не могу отказаться."
+  cdol_start_scenario.1354.b: "Мне не нужно их подобострастие."
+
+  cdol_start_scenario.1371.t: "Объединяя бескрайнее небо"
+  cdol_start_scenario.1371.desc: "Пока копыта моей конницы попирают степные просторы, я заново воссоздала единую империю Небесных тюрков, которой некогда владело мое потомство. С моими силами и безупречным управлением я гарантирую, что земля и небо останутся в моих руках — навечно."
+  cdol_start_scenario.1371.a: "Эта империя создана на века."
+  cdol_start_scenario.1372.t: "Мать-Земля похоти"
+  cdol_start_scenario.1372.desc: "По мере распространения взращенной мною духовной мудрости почитание сущности [GetFaithByKey('cdol_tengri_umayism').HighGodName] в качестве верховной Матери-Земли степей становилось непреложным фактом, низводя Тенгри до роли второстепенного божка. С укреплением позиций нашей изменчивой богини в сердцах степняков существа типа [GetPlayer.Custom('CdolSuccubusNamePlural')] без сомнения воспрянут духом."
+  cdol_start_scenario.1372.a: "#color_porple Безграничная земля и бескрайнее небо принадлежат Лилит.#!"
+  cdol_start_scenario.1373.t: "Новое поколение"
+  cdol_start_scenario.1373.desc: "Взгляни на степи и узри: мои дети — мои дети в статусе [GetPlayer.Custom('CdolSuccubusName')] — вновь держат бразды правления над степью. Это будет новая эра для здешних краев."
+  cdol_start_scenario.1373.a: "Мой род будет править степями отныне и вовеки."
+  cdol_GOKTURK_COUNTIES_CONTROLLED_reason: "На основании числа контролируемых графств: $DYNASTY_GAINS_PRESTIGE_EFFECT$"
+  cdol_UMAYIST_COUNTIES_COUNTER_reason: "На основании числа графств веры [GetFaithByKey('cdol_tengri_umayism').GetName]: $DYNASTY_GAINS_PRESTIGE_EFFECT$"
+  cdol_succubus_children_count_reason: "На основании общего числа детей: $DYNASTY_GAINS_PRESTIGE_EFFECT$"
+  ## 0.18 END
+
+  ## 0.18 REPLACEMENT
+  ###-- bookmark_cdol_libuse_subheading: "Lady of $b_vysehrad$"
+
+  # cdol_culture_l_english.yml
+  # 0.18 add
+  tradition_cdol_succubus_lords_name: "Повелители-[GetPlayer.Custom('CdolSuccubusName')]"
+  tradition_cdol_succubus_lords_desc: "В этой культуре роли лидеров преимущественно занимают [GetPlayer.Custom('CdolSuccubusNamePlural')]. Сексуальные отношения являются здесь как выражением удовольствия, так и своего рода валютой, а также проявлением почтения и повиновения этой чувственной и потусторонней правящей касте."
+  three_succubus_rulers_desc: "Три других правителя ([rulers|E]) этой культуры ([culture|E]) также являются существами [GetPlayer.Custom('CdolSuccubusNamePlural')] ранга не ниже герцогства ([duchy|E])."
+  culture_parameter_cdol_succubus_lords_sexual_tributary: "Независимые ([independent|E]) правители ([rulers|E]) типа [GetPlayer.Custom('CdolSuccubusName')|U] могут принять закон царства ([realm|E] [law|E]) @law_icon![GetLaw('ius_carnalis').GetName], позволяющий сюзеренам ([lieges|E]) требовать плотскую дань со своих вассалов ([vassals|E]) или данников ([tributaries|E]), что дарует обеим сторонам легитимность ([legitimacy_i][legitimacy|E]).\nВассалы ([vassals|E]) типа [GetPlayer.Custom('CdolSuccubusNamePlural')|U], чей верховный сюзерен принял этот указ, также могут утвердить его у себя, даже если у них нет данной культурной традиции."
+  culture_parameter_cdol_succubus_lords_succubus_renown_on_title_gain: "Персонажи [GetPlayer.Custom('CdolSuccubusName')|U] получают признание ([dynasty_prestige_i][dynasty_prestige|E]) при первом восхождении на более высокий ранг титула, а если он дарован сюзереном ([liege|El]) типа [GetPlayer.Custom('CdolSuccubusName')], то они также приобретают легитимность ([legitimacy_i][legitimacy|E])."
+
+  # cdol_decisions_l_english.yml
+  ## 0.18
+  ### Both changes are only really here to track changes - these can be made manually and does not require a  translation pass.
+  ###-- cdol_alter_self_decision_type_gui: "Use [cdol_sexual_power_i][cdol_sexual_power|E] or [dol_ntls_essence|E] to purchase a [physical_trait|E]"
+  ###-- decision_group_type_cdol: "@cdol_icon! #lustborne Daughters of Lust#!"
+  ## 0.18 change end
+
+  # cdol_important_Actions_l_english
+  # 0.18 ADDITION
+  ## Strictly this (and everything else in the Ninetails module) should be in the dol_ntls_l_english.yml
+  action_dol_ntls_full_essence: "Эссенция ([dol_ntls_essence_i] [dol_ntls_essence|E]) полна"
+  action_dol_ntls_full_essence_label: "Дайте волю скопившейся эссенции ([dol_ntls_essence_i] [dol_ntls_essence|E])."
+  action_dol_ntls_full_essence_desc: "Ваш ресурс [dol_ntls_essence_i] [dol_ntls_essence|E] заполнен до предела! Используйте свои силы, иначе накопляемая эссенция ([dol_ntls_essence|E]) пропадет зря!"
+  action_dol_ntls_full_essence_click: "Нажмите, чтобы просмотреть текущий лимит максимума эссенции ([dol_ntls_essence_i] [dol_ntls_essence|E]) и открытые способности."
+
+  #cdol_map_loc_l_english.yml
+  # 0.18
+  cdol_mapmode_has_non_ruler_succubus: "#size:16 [ROOT.Province.GetCounty.GetTitle.GetNameNoTierNoTooltip|E]: Здесь за зафиксировано присутствие как минимум одной сущности [ROOT.Province.GetCounty.GetTitle.GetHolder.Custom('CdolSuccubusName')|U], не являющейся правителем ([ruler|E])."  
+
+  # cdol_modifiers_l_english.yml
+  cdol_health_drained_big_modifier: "Великое недомогание"
+  cdol_health_drained_big_modifier_desc: "$cdol_health_drained_modifier_desc$"
+  dol_steppe_throne_modifier: "Трон Бескрайнего Неба"
+  dol_steppe_throne_modifier_desc: "Это столица объединенной тюркской гегемонии, неоспоримый мегаполис степных просторов."
+
+  # major_formations/cdol_eden_struggle_l_english.yml
+  d_asena_celestial_wolves: "Небесные волки"
+  d_asena_celestial_wolves_article: " "
+  d_asena_celestial_wolves_adj: "Гёктюркские"
+  h_dol_gokturk: "Гёктюркский каганат"
+  h_dol_gokturk_turkic: "Улуг Гёктюрк Улус"
+  h_dol_gokturk_article: " "
+  h_dol_gokturk_article_turkic: ""
+  h_dol_gokturk_adj: "Гёктюркский"
+  h_dol_gokturk_adj_turkic: "Гёктюркский"
+  e_dol_gokturk: "Каганат Онок"
+  e_dol_gokturk_article: " "
+  e_dol_gokturk_adj: "Каганат Онок"
+  e_dol_fanyang: "Фаньян"
+  e_dol_fanyang_adj: "Фаньянский"
+  e_dol_gansu: "Ганьчжоу"
+  e_dol_gansu_adj: "Ганьчжоуский"
+  e_dol_buryatia: "$k_buryatia$"
+  e_dol_buryatia_adj: "$k_buryatia_adj$"
+
+  e_volga-ural_turkic: "Идель-Урал"
+  e_volga-ural_turkic_adj: "Идель-Уральский"
+
+  ## This one just has an appendage to the end - pass it through deepl or sth
+  ###-- umayist_proclaim_lilith_as_high_goddess_decision_desc: "Through my travels, I have learned much about $d_lilit_name$, of Her power and might, and of what Her descendants were capable of. Though our faith nominally considers the Earth Mother [ROOT.GetCharacter.GetFaith.HighGodName] to be the supreme deity, the disparate nature of our faith means this belief is nowhere near as firm as it has to be. As an influential theologian with vast knowledge of the faith, I could use this disunity to my advantage and proclaim $d_lilit_name$ to be the supreme deity of the steppes, and \"Umay\", #emp the Earth Mother#!, merely a title for her to reclaim."
+
+  bookmark_cdol_ashina: "Асена"
+  bookmark_cdol_ashina_subheading: "Степная волчица"
+  bookmark_cdol_ashina_desc: "Известная в иные времена как прародительница знаменитого клана Ашина, сплотившего первые степные империи, она жила в тени и наблюдала, как одна держава сменяет другую; но личность столь великой славы не может вечно оставаться сокрытой. Ее плоть была изменена капризной владычицей (#color_porple Лилит#!), и теперь она жаждет оставить очередной неизгладимый след в истории степей — будь то мечом или иным путем.\n\n#N;italic При наличии расширения @khansofthesteppe_icon! $DLC020_CE2$ (рекомендуется), Асена начнет как кочевой правитель в Суябе или Ордукенте, старой столице Западного Тюркского каганата. Без @khansofthesteppe_icon! $DLC020_CE2$, но при включенном @roadstopower_icon! $DLC014_EP3$, Асена будет искателем в том же графстве. Если ни одно из них не загружено, Асена начнет как правитель уровня графства.#!"
+  dol_shambhala_hegemony_decision_timeout_date: "Необходимо завершить до [GetCurrentDateWithDiff( GetVarTimeRemaining( GetPlayer.MakeScope, 'shambhala_hegemony_timer') )|V] (осталось [RemainingTime('shambhala_hegemony_timer')|V])"
+
+  cdol_major_decisions.0014.a.hegemony: "Вы можете попытаться возвысить Шамбалу до ранга гегемонии ([hegemony|E]) ([title|E]), объявив войну всему злу мира и утвердив авторитет Лилитьи Калки в этом духовном царстве."
+  cdol_major_decisions.0014.b.hegemony: "Вы можете попытаться возвысить Шамбалу до ранга гегемонии ([hegemony|E]) ([title|E]), сосредоточившись на внутреннем развитии, религиозной однородности и общественной гармонии, утверждая авторитет Лилитьи Калки в этом духовном царстве."
+  dol_shambhala_hegemony_decision: "Утвердить гегемонию Шамбалы"
+  #dol_shambhala_hegemony_decision_desc: "The Spiritual Kingdom of Shambhala has stood under my stewardship as a bastion against all that is evil in the world. It is only right that after our strength and confidence have risen, [GetGeographicalRegion('cdol_tibet_shambhala').GetName] shall be a hegemony to withstand all!"
+  dol_shambhala_hegemony_decision_desc: ""
+  dol_shambhala_hegemony_decision_tooltip: "Превратить Шамбалу в Гегемонию."
+  dol_shambhala_hegemony_decision_confirm: "Явить мощь Шамбалы"
+  dol_shambhala_hegemony_inward_decision: "$dol_shambhala_hegemony_decision$"
+  dol_shambhala_hegemony_inward_decision_desc: "$dol_shambhala_hegemony_decision_desc$"
+  dol_shambhala_hegemony_inward_decision_tooltip: "$dol_shambhala_hegemony_decision_tooltip$"
+  dol_shambhala_hegemony_inward_decision_confirm: "$dol_shambhala_hegemony_decision_confirm$"
+  dol_shambhala_hegemony_decision_timeout_date: "Должно быть завершено до [GetCurrentDateWithDiff( GetVarTimeRemaining( GetPlayer.MakeScope, 'shambhala_hegemony_timer'))|V] (осталось [RemainingTime('shambhala_hegemony_timer')|V])"
+
+  cdol_shambhala_decision_type_gui: "Утверждение гегемонии титула $e_cdol_shambhala$"
+  DOL_bellicose_header: "Прогресс: [GetPlayer.MakeScope.Var('dol_shambhala_hegemony_war_progress').GetValue|V2]/#V 1000#! ([FixedPointToFloat(GetPlayer.MakeScope.Var('dol_shambhala_hegemony_month_progress').GetValue)|=V2])"
+  DOL_bellicose_tooltip: "Вы продвинулись на [GetPlayer.MakeScope.Var('dol_shambhala_hegemony_war_progress').GetValue|V2]/#V 1000#! к утверждению титула $e_cdol_shambhala$ в качестве гегемонии. В прошлом месяце показатель изменился на [FixedPointToFloat(GetPlayer.MakeScope.Var('dol_shambhala_hegemony_month_progress').GetValue)|V2]. Изменение в этом месяце рассчитывается следующим образом:\n\n[GetPlayer.MakeScope.GetScriptValueDesc( 'DOL_bellicose_progressbar_progress' )]\n\nБудучи воинственной державой ($e_cdol_shambhala$), вы также можете приблизить успех, побеждая в наступательных войнах. #X Однако поражения в войнах, особенно против правителей более низкого ранга, сильно пошатнут ваше положение.#!\n\n#P;bold Успех#! будет достигнут, если прогресс дойдет до #V 1000#!; если же прогресс упадет до #N 0#!, вас постигнет #N;bold Неудача#!."
+  DOL_inward_header: "Прогресс: [GetPlayer.MakeScope.Var('dol_shambhala_hegemony_inward_progress').GetValue|V2]/#V 1000#! ([FixedPointToFloat(GetPlayer.MakeScope.Var('dol_shambhala_hegemony_month_progress').GetValue)|=V2])"
+  DOL_inward_tooltip: "Вы продвинулись на [GetPlayer.MakeScope.Var('dol_shambhala_hegemony_inward_progress').GetValue|V2]/#V 1000#! к утверждению титула $e_cdol_shambhala$ в качестве гегемонии. В прошлом месяце показатель изменился на [FixedPointToFloat(GetPlayer.MakeScope.Var('dol_shambhala_hegemony_month_progress').GetValue)|V2]. Изменение в этом месяце рассчитывается следующим образом:\n\n[GetPlayer.MakeScope.GetScriptValueDesc( 'DOL_inward_progressbar_progress' )]\n\nБудучи обращенной внутрь державой ($e_cdol_shambhala$), вы получаете куда больше прогресса пассивными путями, такими как религиозное единство, развитие и контроль.#!\n\n#P;bold Успех#! будет достигнут, если прогресс дойдет до #V 1000#!; если же прогресс упадет до #N 0#!, вас постигнет #N;bold Неудача#!."
+
+  shambhala_tripartite_division: "Трехстороннее разделение"
+  tripartite_division_tooltip: "Постановить, что гегемония Шамбалы состоит из трех подчиненных империй: Тибет, Гималаи и Тарим $dol_shambhala_division_tip$"
+  shambhala_quadripartite_division: "Четырехстороннее разделение"
+  quadripartite_division_tooltip: "Постановить, что гегемония Шамбалы состоит из четырех подчиненных империй: разделенный пополам Тибет (У-Цанг и Амдо), Гималаи и Тарим $dol_shambhala_division_tip$"
+  dol_shambhala_division_tip: "\n\n#emp Вы можете выбирать между любым из планов разделения, пока это решение активно. Если к моменту Успеха выбор не сделан, по умолчанию применится Четырехстороннее разделение."
+  shambhala_claim_against_heathens: "Искать права на земли неверных"
+  claim_against_heathens_tooltip: "Неверным на наших рубежах нельзя доверять. Мы должны расширить границы и заменить их правителем из наших рядов.\n\nПотратить золото ([gold_i] #V 300#! [gold|E]), чтобы получить права на соседнее герцогство, управляемое иноверцем.\n$dol_shambhala_cooldown_tooltip$"
+  shambhala_proclaim_holy_war: "Утвердить присутствие Лилит"
+  proclaim_holy_war_tooltip: "По воле Лилит мы скуем нерушимую Шамбалу — пусть меньшие люди преклонят колена!\n\nПотратить благочестие (@piety_icon! #V 1000#! [piety|E]), чтобы ускорить утверждение на #P 100#!. Такой дерзкий шаг может оттолкнуть вассалов.\n$dol_shambhala_cooldown_tooltip$"
+  shambhala_project_might: "Проекция могущества"
+  project_might_tooltip: "Устрашение чистой силой в надежде, что иноверцы мира узрят свет Лилит.\n\nПотратить престиж (@prestige_icon! #V 1000#! [prestige|E]), чтобы усилить проекцию вашей могучей армии на мир, удваивая прирост прогресса от военного превосходства на время действия акта.\n$dol_shambhala_cooldown_tooltip$"
+  shambhala_solicit_support: "Просить о поддержке"
+  solicit_support_tooltip: "Чтобы продолжать тропу войны, мы должны заручиться поддержкой наших земных подданных.\n\nВыдать грамоту о правах одному из ваших вассалов, который поддержит вас монетой. Однако это может быть воспринято как проявление слабости и снизит прогресс утверждения на #N 150#!.\n$dol_shambhala_cooldown_tooltip$"
+  dol_shambhala_cooldown_tooltip: "#emp Это действие доступно лишь раз в пять лет.#!"
+  shambhala_proclaim_development: "Начать кампанию по развитию"
+  proclaim_development_tooltip: "Шамбала — прекрасный и дивный край в наших глазах, но пока это суровая, гористая и бедная земля. Мы обязаны развивать эти территории.\n\n Потратить золото ([gold_i] #V 300#! [gold|E]), чтобы привлечь рабочих, ремесленников и купцов в определенные уголки нашей великой державы для помощи в развитии.\n$dol_shambhala_cooldown_tooltip$"
+  shambhala_religious_unity: "Усилия по обращению"
+  religious_unity_tooltip: "Среди жителей Шамбалы есть те, кто остается слеп к свету нашей веры. Их нужно заставить увидеть истину.\n\nПотратить благочестие (@piety_icon! #V 500#! [piety|E]), чтобы активизировать обращение графств Шамбалы в нашу веру. Столь яростное рвение, однако, может вызвать недовольство неверных в других частях империи и подорвать наш прогресс на #N 50#! в обмен на большее число обращений.\n$dol_shambhala_cooldown_tooltip$"
+  dol_shambhala_hegemony_decision_fully_asserted_hegemony: "Полностью утвердил гегемонию титула $e_cdol_shambhala$."
+  dol_shambhala_claim_against_heathens: "Сфабрикованы претензии против неверных"
+  dol_shambhala_solicited_support: "Получена поддержка вассалов"
+  dol_shambhala_proclaim_development: "Стимулирован рост развития"
+  dol_shambhala_religious_unity: "Насаждено религиозное единство"
+  DOL_shambhala_base_decay_tt: "Базовое значение"
+  DOL_shambhala_territorial_integrity_progress_tt: "Территориальная целостность"
+  DOL_shambhala_legitimacy_level_progress_tt: "Легитимность"
+  DOL_shambhala_civil_war_tt: "Внутренние распри"
+  DOL_shambhala_power_projection_tt: "Военное превосходство"
+  DOL_shambhala_long_reign_tt: "Долгое правление"
+  DOL_shambhala_dread_tt: "Ужас"
+  DOL_shambhala_religious_homogeny_progress_tt: "Религиозная однородность"
+  DOL_shambhala_development_progress_tt: "Региональное развитие"
+  DOL_shambhala_county_control_progress_tt: "Контроль над графствами"
+  dol_shambhala_hegemony_war_success: "Вы провозгласите Гегемонию титула $e_cdol_shambhala$, а подчиненные империи будут разделены согласно вашему выбору, сделанному ранее."
+  dol_shambhala_hegemony_war_on_success: "#P;bold В случае успеха:#!"
+  dol_shambhala_hegemony_war_on_failure: "#N;bold В случае неудачи:#!"
+  dol_shambhala_hegemony_war_failure: "Ваш шанс провозгласить титул $e_cdol_shambhala$ Гегемонией растает, и вы понесете великий позор."
+  dol_void_selection: "#clickable █████████████████████████#!"
+
+  cdol_shambhala_hegemony_bellicose_sgui_title: "Подтвердить действие"
+  cdol_shambhala_hegemony_bellicose_sgui_text: "Вы уверены, что хотите совершить это действие?"
+
+  cdol_major_decisions.0014.a.backdown: "$cdol_major_decisions.0014.a$"
+  cdol_major_decisions.0014.a.hegemonyanswer: "Судьба Шамбалы — стать гегемоном мира."
+  cdol_major_decisions.0014.b.backdown: "$cdol_major_decisions.0014.b$"
+  cdol_major_decisions.0014.b.hegemonyanswer: "Шамбала обратит взор внутрь себя и станет гегемоном духовности."
+
+  cdol_major_decisions.0015.t: "Век истины"
+  cdol_major_decisions.0015.desc: "Верующие, еретики, смертные, божества — неважно кто, все они без сомнения поражены мощью духовного королевства Шамбала. Будучи его хранителем, я добилась утверждения его власти в этом мире, очищая землю от греховных путей. С нашим провозглашением эта Шамбала станет местом, куда все обратят взоры в поисках спасения — предвестником новой эры."
+  cdol_major_decisions.0015.a: "И таким образом Шambhala открывает новый век истины."
+  cdol_major_decisions.0016.t: "О пороке и нищете"
+  cdol_major_decisions.0016.desc.timeout: "Несмотря на все наши провозглашения, нам не удалось утвердить гегемонию Шамбалы; слишком много времени прошло с тех пор, как смертные помнили об этой миссии. Нам остается лишь винить себя, так как этот век порока и нищеты, без сомнения, продолжится."
+  cdol_major_decisions.0016.desc: "Несмотря на все наши провозглашения, нам не удалось утвердить гегемонию Шамбалы; наше влияние и сила уменьшились до такой степени, что мы больше не можем эффективно поддерживать подобные амбиции. Нам остается лишь винить себя, так как этот век порока и нищеты, без сомнения, продолжится."
+  cdol_major_decisions.0016.a: "Неужели нам суждено остаться закованными в кандалы века нищеты?"
+
+  cdol_shambhala_hegemon_title: "$cdol_shambhala_emperor_title$"
+  cdol_shambhala_spiritual_kingdom_hegemony_title: "Великое духовное королевство"
+
+  # Asena stuff
+  ## Dummy titles - these *shouldn't* have loc, but the game will scream if there isn't
+  c_suyab_holdings: "$c_suyab$"
+  c_vysehrad_holdings: "$c_vysehrad$"
+
+  dol_gokturk_restoration_decision: "Объединить десять стрел"
+  dol_gokturk_restoration_decision_desc: "Старый Тюркский каганат разделил свои владения на восточные и западные для удобства управления. Когда он распался, они стали отдельными государствами, причем западная половина превратилась в мощное ханство, известное как Он-Ок Будун — народ десяти стрел. Объединение племен этой древней земли станет первым шагом к восстановлению Тюркского каганата."
+  dol_gokturk_restoration_decision_asena_desc: "Старый Тюркский каганат моего потомства разделил свои владения на восток и запад. С его распадом они стали отдельными политиями, и западная половина стала могущественным ханством, известным как Он-Ок Будун — народ десяти стрел. Будет справедливо, если я, как матерь всех тюркских народов, объединю Онок и сделаю первый шаг к восстановлению Тюркского каганата."
+  dol_gokturk_restoration_decision_ashina_dynasty_desc: "Старый Тюркский каганат, которым когда-то правил мой клан, был разделен на восток и запад. С его падением западная половина стала сильным ханством Он-Ок Будун — народ десяти стрел. Объединение народов этой древней земли станет первым шагом к восстановлению Тюркского каганата и подтверждению господства Ашина над степью."
+  dol_gokturk_restoration_decision_tooltip: "Воссоздать Западный тюркский каганат, или каганат Онок, и начать великий поход по восстановлению великой империи клана Ашина."
+  dol_gokturk_restoration_decision_confirm: "Степь принадлежит нам!"
+  dol_mpo_gok_accepted_turks_wont_fight_tt: "Правители ([rulers|E]) тюркской культуры ([culture|E]/[heritage|E]) с достаточным культурным приятием по отношению к вашей культуре не станут перечить вам."
+  dol_greatest_of_khans_tributary_req: "Размер вашего государства ([realm_size|E]) (включая всех данников ([tributaries|E])) составляет не менее #high [EmptyScope.ScriptValue('dol_gokturk_western_county_reqs_tributary')]#! #italic (#high [temp_gok_tributaries]#!)#!"
+
+  dol_gokturk_restoration_hegemony_decision: "Все под бесконечным небом"
+  dol_gokturk_restoration_hegemony_decision_desc: "Когда Десять стрел объединены, будет единственно верным продолжить следовать наследию Ашина и воссоздать империю на всех четырех углах бескрайнего неба."
+  dol_gokturk_restoration_hegemony_decision_tooltip: "Завершить завоевание земель былого Тюркского каганата и утвердить вечную гегемонию в степях."
+  dol_gokturk_restoration_hegemony_decision_confirm: "Наследие Ашина перековано!"
+  dol_gokturk_hegemony_turkic_acceptance_req: "Иметь в своем государстве не менее #V 7#! культур тюркской группы ([heritage|E]) с уровнем культурного приятия ([cultural_acceptance|E]) не менее #V 70%#!"
+  dol_gokturk_hegemony_mongolic_acceptance_req: "Иметь в своем государстве не менее #V 2#! культур монгольской группы ([heritage|E]) с уровнем культурного приятия ([cultural_acceptance|E]) не менее #V 50%#!"
+  dol_gokturk_form_choose_capital_tt: "Вам будет предложен выбор из нескольких важнейших исторических мест, одно из которых станет столицей этой вновь перекованной степной империи."
+  dol_west_gokturk: "Западно-тюркская сфера"
+  dol_mongolia_gokturk_req: "Отукан и долина Орхона"
+  dol_fanyang_gokturk_req: "Фаньянское наместничество"
+  dol_ganzhou_gokturk_req: "Ганьчжоу"
+  dol_volga_gokturk_req: "Идель-Урал"
+
+  dol_mpo_greatest_of_khans_prevents_mongol_invasion_tt: "@alert_icon! #alert_trial Событие #high Монгольское нашествие#! не произойдет, пока решение [GetDecisionWithKey('dol_gokturk_restoration_hegemony_decision').GetName] активно. Если вы преуспеете в выполнении этого решения ([decision|E]) до [gok_empire_crumble_date|0] года и до возвышения Тэмуджина, #high Монгольское нашествие#! более никогда не сможет случиться#!"
+  dol_mpo_prevent_crumble_on_success: "Если у вас активно расширение @khansofthesteppe_icon! $DLC020_CE2$, успешное утверждение гегемонии Гёктюрков также автоматически завершит решение ([decision|E]) #high $mpo_gok_world_conquest_decision$#!."
+
+  dol_mpo_great_steppe_war_cb: "Великая степная война"
+  DOL_MPO_GREAT_WAR_OF_DEFIANCE_NAME: "$dol_mpo_great_steppe_war_cb$ против персонажа [DEFENDER.GetShortUINameNotMe]"
+  DOL_MPO_GREAT_WAR_OF_DEFIANCE_NAME_MY: "[ConcatIfNeitherEmpty('$ORDER|q$', ' ')]$dol_mpo_great_steppe_war_cb$ против персонажа [DEFENDER.GetShortUIName]"
+  DOL_MPO_GREAT_WAR_OF_DEFIANCE_NAME_BASE: "$dol_mpo_great_steppe_war_cb$"
+  onoq_khaganate_event_troops: "Воинство Десяти стрел"
+
+  cdol_major_decisions.0101.t: "Рев Десяти стрел"
+  cdol_major_decisions.0101.desc: "При всех звездах и огнях Небес, на Земле может быть только один верховный правитель. Один [ROOT.Char.GetTitleAsNameNoTooltip].\n\nИ именно я, [ROOT.Char.GetFirstName], являюсь этим самым правителем ([ROOT.Char.GetTitleAsNameNoTooltip]); владыка степей, Величайший из всех ханов."
+  cdol_major_decisions.0101.asena: "Ибо я матерь всех тюрков, а значит, буду волчицей-вожаком, ведущей стаю."
+  cdol_major_decisions.0101.ashina: "Справедливо, что именно я, выходец из клана, который первым объединил народы степи, сделаю это снова."
+  cdol_major_decisions.0101.after: "\n\nПосле моей победы над теми, кто посмел сопротивляться, они приползли обратно, приняв тамгу династии [ROOT.Char.GetDynasty.GetName] как высший знак власти в степях, и теперь десять армий титула [ROOT.Char.GetPrimaryTitle.GetNameNoTier] рвутся в бой, чтобы сокрушить любого непокорного — ведь для великого завоевания восстановление Тюркского каганата является лишь началом. И на сей раз империя просуществует так долго, пока люди живут под бескрайним небом."
+  cdol_major_decisions.0101.a: "Предстоит много работы."
+
+  cdol_major_decisions.0110.t: "Сломанные стрелы"
+  cdol_major_decisions.0110.desc_timed_out: "Слишком много времени прошло с момента грандиозного провозглашения нашей империи, но единый Тюркский каганат так и не обрел плоть. Вассалы, данники и даже враги разуверились, что мы когда-либо сможем это сделать."
+  cdol_major_decisions.0110.desc: "Наши амбиции, хоть и были велики, в конечном итоге ни к чему не привели — наше провозглашение о воссоздании Тюркской империи разлетелось вдребезги. Потребуется много времени, чтобы оправиться от этого унижения."
+  cdol_major_decisions.0110.a: "Проклятие!"
+
+  cdol_gokturk_decision_type_gui: "Прогресс"
+  DOL_gokturk_header: "Прогресс: [EmptyScope.ScriptValue('DOL_gokturk_progressbar_value')|V0]/[EmptyScope.ScriptValue('DOL_gokturk_max_value')|V0]"
+  DOL_gokturk_tooltip: "holderplace"
+  dol_gokturk_hegemony_in_region_west_gokturk: "Каждое графство в регионе [GetGeographicalRegion('dol_west_gokturk').GetName|V] контролируется вами, вашими вассалами ([vassals|E]) или данниками ([tributaries|E])"
+  dol_gokturk_hegemony_in_region_mongolia_gokturk_req: "Каждое графство в регионе [GetGeographicalRegion('dol_mongolia_gokturk_req').GetName|V] контролируется вами, вашими вассалами ([vassals|E]) или данниками ([tributaries|E])"
+  dol_gokturk_hegemony_in_region_fanyang_gokturk_req: "Каждое графство в регионе [GetGeographicalRegion('dol_fanyang_gokturk_req').GetName|V] контролируется вами, вашими вассалами ([vassals|E]) или данниками ([tributaries|E])"
+  dol_gokturk_hegemony_in_region_ganzhou_gokturk_req: "Каждое графство в регионе [GetGeographicalRegion('dol_ganzhou_gokturk_req').GetName|V] контролируется вами, вашими вассалами ([vassals|E]) or данниками ([tributaries|E])"
+  dol_gokturk_hegemony_in_region_volga_gokturk_req: "Каждое графство в регионе [GetGeographicalRegion('dol_volga_gokturk_req').GetName|V] контролируется вами, вашими вассалами ([vassals|E]) или данниками ([tributaries|E])"
+  dol_gokturk_hegemony_kingdom_plus_tribs: "Имеет ранг короля ([king|E]) или выше"
+
+  dol_gokturk_hegemony_de_jure: "Титул [GetTitleByKey('h_dol_gokturk').GetName] включает в свой состав де-юре каждую империю в требуемых регионах, создавая новые империи при необходимости. Если контролируются северная Монголия и Сибирь, они также будут добавлены в де-юре."
+  dol_gokturk_hegemony_government: "Держава [GetTitleByKey('h_dol_gokturk').GetName] сможет принять новую форму правления, более подходящую для управления огромной империей."
+  lust_dominion_ransack.t: "Графство [county.GetNameNoTier] эксплуатируется"
+
+  cdol_major_decisions.0120.t: "Первый и вечный [ROOT.Char.GetPrimaryTitle.GetTierAsNameNoTooltip]"
+  cdol_major_decisions.0120.desc: "Когда наши знамёна пронеслись по ветреным степям, наша тамга взметнулась от Черного моря до Тихого океана, точно так же, как когда-то во времена первого Тюркского каганата. Наши завоевания и правление оставят неизгладимый след на ландшафте степей, равно как и на связанных с ними землях.\n\nНо империей, завоеванной на коне, как говорится, нельзя управлять на коне. Возможно, пришло время принять форму правления, менее зависимую от демонстрации силы и более гибкую для столь обширной империи, как наша. Мне решать, какой облик примет этот вечный [ROOT.Char.GetPrimaryTitle.GetTierAsNameNoTooltip]..."
+  cdol_major_decisions.0120.a: "#X Жечь и резать, пока все не станут кочевниками.#!"
+  cdol_major_decisions.0120.a.flavor: "$mpo_greatest_of_khans.0030.a.flavor$"
+  cdol_major_decisions.0120.b: "Строгая административная система для эффективной организации титула [ROOT.Char.GetPrimaryTitle.GetTierAsNameNoTooltip]."
+  cdol_major_decisions.0120.b.flavor: "$mpo_greatest_of_khans.0030.b.flavor$"
+  cdol_major_decisions.0120.c: "Феодальная иерархия для укрепления власти рода [ROOT.Char.GetDynasty.GetBaseNameNoTooltip] над титулом [ROOT.Char.GetPrimaryTitle.GetTierAsNameNoTooltip]"
+  cdol_major_decisions.0120.c.flavor: "$mpo_greatest_of_khans.0030.c.flavor$"
+  cdol_major_decisions.0120.d: "Кланы и семьи станут краеугольным камнем вечного титула [ROOT.Char.GetPrimaryTitle.GetTierAsNameNoTooltip]"
+  cdol_major_decisions.0120.d.flavor: "$mpo_greatest_of_khans.0030.d.flavor$"
+  cdol_major_decisions.0120.e: "$mpo_greatest_of_khans.0030.e$"
+  cdol_major_decisions.0120.e.flavor: "$mpo_greatest_of_khans.0030.e.flavor$"
+  cdol_major_decisions.0121.t: "Вечный трон"
+  cdol_major_decisions.0121.desc: "Наш [ROOT.Char.GetPrimaryTitle.GetTierAsNameNoTooltip] обширен, и многие города под нашим стягом имеют огромную историческую ценность, от видных торговых узлов до древних столиц. Где вечный [ROOT.Char.GetPrimaryTitle.GetTierAsNameNoTooltip] должен провозгласить свой сакральный центр?"
+  cdol_major_decisions.0121.a: "Суяб отлично служил Западным Гёктюркам, послужит и нам."
+  cdol_major_decisions.0121.b: "Священная долина Отукан станет местом, откуда мы будем черпать нашу силу и легитимность."
+  cdol_major_decisions.0121.c: "Среди Иделя мы возведем великую столицу."
+  cdol_major_decisions.0121.d: "Бухара станет богатейшим городом, не имеющим равных."
+  cdol_major_decisions.0121.d2: "Самарканд под нашим началом станет городом, вожделенным для всего мира."
+  cdol_major_decisions.0121.e: "На стыке Тибета и степи Хотан станет прекрасной столицей."
+  cdol_major_decisions.0121.f: "Желанный город Кашгар станет местом, где я обосную свою новую столицу."
+  cdol_major_decisions.0121.g: "Мы получим много выгоды, если будем править Китаем напрямую — и учиться у него."
+
+  cdol_major_decisions.0122.t: "Графство [county.GetNameNoTier] отвоевано!"
+  cdol_major_decisions.0122.desc_intro: "Наши кони и знамёна пронеслись по бескрайним просторам степей, завоевывая все больше земель."
+  cdol_major_decisions.0122.desc_karabalgasun_umay: "Наши границы теперь охватывают великую степную столицу Отукан, также известную как Карабалгасун — священные горы, которые древние тюркские каганы называли своей столицей. Да будет это знамением нашего вечного, предначертанного титула [ROOT.Char.GetPrimaryTitle.GetTierAsNameNoTooltip]!"
+  cdol_major_decisions.0122.desc_karabalgasun: "$cdol_major_decisions.0122.desc_karabalgasun_umay$"
+  cdol_major_decisions.0122.a: "Славно!"
+
+  cdol_introduce_lilith_control_two_holy_sites: "Контролировать следующее количество святых мест: #color_white 2#! ([holy_sites|E]) вашей веры ([GetPlayer.GetFaith.GetName])"
+
+  # religion/cdol_holy_sites_l_english.yml
+  holy_site_phi_laguna_name: "Лагуна"
+  holy_site_thai_chaiya_name: "Чайя"
+  holy_site_besakih_name: "Бесаких"
+  # 0.19
+  holy_site_cdol_babylonia_redrose_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_ebonrose_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_eosphoros_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_serpentine_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_khadimiyya_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_madeleinist_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_maromil_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_hermaphrodite_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_siddiqa_name: "$holy_site_cdol_babylonia_name$"
+
+  holy_site_phi_laguna_effect_name: "От святого места ([holy_site|E]) #weak ($holy_site_phi_laguna_name$)#!"
+  holy_site_thai_chaiya_effect_name: "От святого места ([holy_site|E]) #weak ($holy_site_thai_chaiya_name$)#!"
+  holy_site_besakih_effect_name: "От святого места ([holy_site|E]) #weak ($holy_site_besakih_name$)#!"
+
+  shaktism_good_god_rati: "Рати"
+  dol_lilith_dharmic_religion: "Ратичарья"
+  dol_lilith_dharmic_religion_adj: "Ратичарьинский"
+  dol_lilith_dharmic_religion_adherent: "Ратичарини"
+  dol_lilith_dharmic_religion_adherent_plural: "Ратичариньи"
+  dol_lilith_dharmic_religion_desc: "Отдаленные ответвления разнообразных индийских религиозных традиций, где потакание сексуальным удовольствиям и просветление не просто принимаются, но и поощряются как единственно верный путь вперед."
+  cdol_lilitya_shaktism: "Лилитья-сампрадая"
+  cdol_lilitya_shaktism_adj: "Лилитья-сампрадайнский"
+  cdol_lilitya_shaktism_adherent: "Лилитьячарини"
+  cdol_lilitya_shaktism_adherent_plural: "Лилитьячариньи"
+  cdol_lilitya_shaktism_desc: "Шактизм верит в Великую Богиню как Высшее Существо, из которого проистекает все сущее. В отличие от более известных ветвей Шактизма вроде Шрикула и Каликула, последователи Лилитьи поклоняются изначальной богине Лилит как наивысшему аспекту Богини, переняв мудрость Ее божественности от мудрых женщин из далеких земель на западе, и как источнику всей Шакти — энергии вселенной. Таким образом, они стремятся подражать ее плотским и чувственным путям, посвящая свою любовь Великой Богине Лилит — и своим единоверцам — в качестве высшей формы поклонения."
+
+  cdol_succubus_opinion_steppe_name: "Лилит, Лоно Земли"
+  cdol_succubus_opinion_steppe_desc: ""
+  cdol_succubus_opinion_doctrine_good_lilitya: "Праведный путь Лилит"
+
+  cdol_religion_events.0004.t: "Лоно Земли"
+  cdol_religion_events.0004.desc: "Хотя в бескрайних степях почитаются самые разные божества, Отец-Небо Тенгри чаще всего является верховным богом, главенствующим над остальными. Однако во время своих путешествий я наткнулась на религиозную секту, возглавляемую персонажем [heresiarch.GetFirstName], который утверждал, что наибольшего почитания заслуживает Мать-Земля $umayism_high_god_name$, поскольку они утверждают, что именно из Её лона мы рождаемся, и именно Её благословение степей позволяет нам пасти наши стада."
+  cdol_religion_events.0004.a: "Благословения Матери Умай прольются дождем на мои земли."
+  cdol_religion_events.0004.b: "Хоть я и согласна, что подумают последователи Отца-Неба?"
+  cdol_religion_events.0004.c: "$cdol_religion_events.0001.c$"
+  cdol_religion_events.0004.d: "$cdol_religion_events.0001.d$"
+  cdol_religion_events.0005.t: "Путь Лилит"
+  cdol_religion_events.0005.desc: "Во время своего путешествия по землям региона [location.GetName] я встретила персонажа [heresiarch.GetFirstName], который, по-видимому, проповедовал странное ответвление буддизма. Они утверждают, что фигура, которую они называют Лилит, явится, чтобы провозгласить королевство Шамбала, часто упоминаемое в эзотерических буддийских традициях, и оттуда Она сокрушит все зло и откроет новую эру. В связи с этим они также заявляют, что подражание путям Лилит — чьи #emp пути#! кажутся куда более чувственными, чем можно ожидать от буддийской традиции — является лучшим и наиболее одобряемым путем к дхарме."
+  cdol_religion_events.0005.a: "Следование за Лилит приблизит меня к истинной #italic Дхарме#!"
+  cdol_religion_events.0005.b: "Лилит — просветленная в моем сердце, хотя для виду я все еще почитаю Будду."
+  cdol_religion_events.0005.c: "$cdol_religion_events.0001.c$"
+  cdol_religion_events.0005.d: "$cdol_religion_events.0001.d$"
+
+  # cdol_game_rules_l_english.yml
+  rule_cdol_succubus_revelation_hard_mode: "@cdol_icon! #D Дочери похоти:#! Опасности откровения"
+  setting_cdol_succubus_revelation_hard_mode_enabled: "Включено"
+  setting_cdol_succubus_revelation_hard_mode_enabled_desc: "Раскрытие сущности среди неверных вызовет крайнее презрение, появление воинственных и враждебных соседей, а также непокорное население, и все они будут стремиться свергнуть вас."
+  setting_cdol_succubus_revelation_hard_mode_enabled_player: "Включено (Только для игрока)"
+  setting_cdol_succubus_revelation_hard_mode_enabled_player_desc: "Раскрытие сущности суккуба-игрока среди неверных вызовет крайнее презрение, появление воинственных и враждебных соседей, а также непокорное население, и все они будут стремиться свергнуть вас."
+  setting_cdol_succubus_revelation_hard_mode_enabled_ai: "Включено (Только для ИИ)"
+  setting_cdol_succubus_revelation_hard_mode_enabled_ai_desc: "Раскрытие сущности суккуба-ИИ среди неверных вызовет крайнее презрение, появление воинственных и враждебных соседей, а также непокорное население, и все они будут стремиться свергнуть их. Игроки не затронуты."
+  setting_cdol_succubus_revelation_hard_mode_disabled: "Выключено (По умолчанию)"
+  setting_cdol_succubus_revelation_hard_mode_disabled_desc: "Никаких дополнительных опасностей не будет наложено на раскрытого суккуба в момент разоблачения, как и в предыдущих версиях мод Daughters of Lust."
+
+  rule_cdol_poi_holy_site: "@cdol_icon! #D Дочери похоти:#! Интересные места ([points_of_interest|E]) возле святых мест ([holy_site|E])"
+  setting_cdol_poi_holy_site_disabled: "$setting_cdol_ic_disabled$"
+  setting_cdol_poi_holy_site_disabled_desc: "Интересные места ([points_of_interest|E]) возле святых мест ([holy_site|E]) не будут появляться."
+  setting_cdol_poi_holy_site_enabled: "$setting_cdol_ic_enabled$"
+  setting_cdol_poi_holy_site_enabled_desc: "Объект типа [point_of_interest|E] будет доступен для каждого святого места ([holy_site|E]) лилититской веры."
+
+  rule_cdol_poi_expedition: "@cdol_icon! #D Дочери похоти:#! Интересные места ([points_of_interest|E]) локации [Concept('dol_expedition','Expedition Site')|E]"
+  setting_cdol_poi_expedition_disabled: "$setting_cdol_ic_disabled$"
+  setting_cdol_poi_expedition_disabled_desc: "Интересные места ([points_of_interest|E]) локации [Concept('dol_expedition','Expedition Site')|E] не будут появляться."
+  setting_cdol_poi_expedition_enabled: "$setting_cdol_ic_enabled$"
+  setting_cdol_poi_expedition_enabled_desc: "Объект типа [point_of_interest|E] будет доступен для каждой локации [Concept('dol_expedition','Expedition Site')|E]."
+
+  # cdol_buildings_l_english.yml
+  # 0.18
+  cdol_recruit_courtesans_for_brothel_decision: "Нанять куртизанок в публичный дом"
+  cdol_recruit_courtesans_for_brothel_decision_desc: "Мой публичный дом — прекрасное заведение, но нам не хватает рук — и тел — чтобы удовлетворить спрос. От музыкально одаренных дев [Glossary('asobi', 'asobi_gloss')] до бродячих жриц [Glossary('aruki-miko', 'aruki_miko_gloss')] и даже отчаявшихся душ, возможно, я смогу нанять кого-то присоединиться к нам."
+  cdol_recruit_courtesans_for_brothel_decision_tooltip: "Нанять женщин-придворных в свой двор для работы в местном публичном доме"
+  cdol_recruit_courtesans_for_brothel_decision_effect_tt: "Вы наберете от 2 до 3 куртизанок, в зависимости от уровня вашего существующего герцогского строения ([duchy_district|E]) [GetDistrictType('cdol_grand_brothel_district').GetName|V] или постройки [japanese_manor_building|E] [GetDomicileBuilding('japanese_pleasure_house_01').GetName|V]"
+  dol_brothel_courtesans_recruited_tt: "Куртизанка нанята"
+  cdol_recruit_courtesans_for_brothel_decision_confirm: "Самое время поискать дам для заведения."
+  cdol_grand_brothel_04: "$cdol_grand_brothel_03$"
+  cdol_grand_brothel_04_desc: "$cdol_grand_brothel_03_desc$"
+  dol_grand_brothel_04_req: "Культура ([culture|E]) персонажа [GetPlayer.GetCulture.GetName] имеет традицию ([tradition|E]), позволяющую возведение этой постройки."
+
+  # cdol_grand_debauch_l_english.yml
+  # 0.18 
+  activity_feast_province_desc_palace_of_the_five_kings: "#P +++ $building_type_carnd_special_palace_of_sodom_and_gomorrah_01$#!\n"
+  activity_feast_province_desc_dar_al_izz: "#P +++ $building_type_cdol_dar_al_izz$#!\n"
+
+  # cdol_immaculate_conception_l_english.yml
+  # 0.18
+  cdol_transformation.0011.b: "Как тот, кто обращает партнера ([carn_sex_partner.GetHerHis]), мне следует раскрыть себя перед ним ([carn_sex_partner.GetHerHim])."
+  cdol_transformation.0012.t: "$cdol_transformation.0011.t$"
+  cdol_transformation.0012.desc: "$cdol_transformation.0011.intro$"
+  cdol_transformation.0012.a: "Я могу превратить ее ([carn_sex_partner.GetFirstName]) в существо типа [GetPlayer.Custom('CdolSuccubusName')], подобное мне..."
+  cdol_transformation.0012.a.tt: "[carn_sex_partner.GetFirstName] из-за многократного принятия вашего семени [GetPlayer.Custom('CarnFutaTraitName')] [GetPlayer.Custom('CdolSuccubusName')] пробудится и сама(сам) станет существом типа [GetPlayer.Custom('CdolSuccubusName')]."
+  cdol_transformation.0012.b: "Я лишь хотела насладиться этой ночью с партнером ([carn_sex_partner.GetHerHim])"
+  cdol_transformation.0012.c: "Я не должна злоупотреблять своими силами."
+  cdol_transformation.0012.c.tt: "#X Вы больше никогда не будете пытаться обращать человеческих женщин через секс, будучи существом со свойством [GetPlayer.Custom('CarnFutaTraitName')].#!"
+
+  # cdol_interactions_l_english.yml
+  # 0.18 addition
+  cdol_succubus_awakening_interaction: "Пробуждение существа [GetPlayer.Custom('CdolSuccubusName')|U]"
+  cdol_succubus_awakening_interaction_desc: "Использовать сексуальную силу ([cdol_technical_power_i][cdol_sexual_power|E]), дабы пробудить скрытое наследие суккуба ([cdol_succubus|E]) у персонажа [recipient.GetShortUINamePossessiveNoTooltip]."
+
+  # cdol_modifier_definitions_l_english.yml
+  # 0.18
+  monthly_dol_ntls_lifestyle_xp_gain_add: "$monthly_dol_ntls_lifestyle_xp_gain_mult$"
+  monthly_dol_ntls_lifestyle_xp_gain_mult: "Ежемесячный опыт образа жизни ([lifestyle|E]) ветки $dol_ntls_lifestyle_name$"
+
+  # cdol_modifiers_l_english.yml
+  # 0.18 new
+  cdol_revelation_perils_modifier: "Опасности откровения"
+  cdol_revelation_perils_modifier_desc: "Этот персонаж был разоблачен как демоническая сущность и неминуемо столкнется с множеством опасностей и негативной реакцией со стороны враждебных сил земного мира."
+  cdol_has_not_paid_ius_carnalis_modifier: "Плотская дань не уплачена"
+  cdol_has_not_paid_ius_carnalis_modifier_desc: "Этот персонаж не подчинился своему сюзерену сексуально по достижении совершеннолетия, вопреки законам этой земли."
+  cdol_has_paid_ius_carnalis_modifier: "Плотская благодать"
+  cdol_has_paid_ius_carnalis_modifier_desc: "Этот персонаж подчинился своему сюзерену сексуально по достижении совершеннолетия, как велят законы этой земли, и получил за это награду."
+
+  cdol_tgp_libidinist_aspect: "Аспект чувственности"
+  cdol_tgp_libidinist_aspect_desc: "Этот персонаж воплощает собой чувственные аспекты своего дома, обвивая множество любовников вокруг своих пальцев."
+  cdol_tgp_libidinist_aspect_count_desc: "Добавляется за каждого персонажа в статусе [lover|E] (макс. [GetPlayer.MakeScope.ScriptValue('cdol_tgp_libidinist_aspect_lover_count_max')|V0])"
+
+  # cdol_outerworld_l_english
+  outerworld_ius_carnalis_desc: "@law_icon![GetLaw('ius_carnalis').GetName]"
+
+  # cdol_pod_l_english.yml
+  # 0.18 
+  PORTRAIT_MODIFIER_dol_pod_tails: "@cdol_icon! Хвосты"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_no_tail_accessory: "@cdol_icon! Без хвоста"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_fox_tail_accessory: "@cdol_icon! Лисий хвост (1)"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_fox_tail_2_accessory: "@cdol_icon! Лисьи хвосты (2)"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_fox_tail_3_accessory: "@cdol_icon! Лисьи хвосты (3)"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_fox_tail_4_accessory: "@cdol_icon! Лисьи хвосты (4)"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_fox_tail_5_accessory: "@cdol_icon! Лисьи хвосты (5)"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_fox_tail_6_accessory: "@cdol_icon! Лисьи хвосты (6)"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_fox_tail_7_accessory: "@cdol_icon! Лисьи хвосты (7)"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_fox_tail_8_accessory: "@cdol_icon! Лисьи хвосты (8)"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_fox_tail_9_accessory: "@cdol_icon! Лисьи хвосты (9)"
+  PORTRAIT_MODIFIER_dol_pod_tails_succubus_tail_accessory: "@cdol_icon! Хвост суккуба"
+
+  # cdol_reveal_true_colors_l_english.yml
+  ## This line here is changed from `succubus` to `true nature` to make it work with fox spirits.
+  cdol_irreversible_decision: "#warning Раскрытие вашей истинной природы будет необратимым действием и сделает вас злодеем в глазах тех, кто не принимает ведовство!#!"
+
+  # cdol_triggers_l_english
+  # 0.18
+  cdol_you_are_succubus: "Вы являетесь персонажем [GetTrait('cdol_succubus').GetName( GetNullCharacter )]"
+  cdol_you_are_not_succubus: "Вы не являетесь персонажем [GetTrait('cdol_succubus').GetName( GetNullCharacter )]"
+  cdol_they_are_succubus: "[CHARACTER.GetShortUIName|U] является персонажем [GetTrait('cdol_succubus').GetName( GetNullCharacter )]"
+  cdol_they_are_not_succubus: "[CHARACTER.GetShortUIName|U] не является персонажем [GetTrait('cdol_succubus').GetName( GetNullCharacter )]"
+  cdol_is_succubus: "Является персонажем [GetTrait('cdol_succubus').GetName( GetNullCharacter )]"
+  cdol_is_not_succubus: "Не является персонажем [GetTrait('cdol_succubus').GetName( GetNullCharacter )]"
+
+  # cdol_artifact_events_l_english.yml
+  cdol_suspicion.2509.t: "Таинственный йогурт"
+  cdol_suspicion.2509.desc: "Восхитительный йогурт уже какое-то время томится в моих запасах, дожидаясь, пока я его съем. Стоит ли мне?"
+  cdol_suspicion.2509.a: "Как я могу устоять перед этим вкусом?"
+  cdol_suspicion.2509.b: "Не сейчас."
+  cdol_suspicion.2510.t: "Таинственный сушан"
+  cdol_suspicion.2510.desc: "Восхитительный сушан с его завораживающей текстурой — искушающее лакомство. Имея в запасах партию особо улучшенного сушана, я внезапно ощущаю непреодолимое желание отведать его..."
+  cdol_suspicion.2510.a: "$cdol_suspicion.2509.a$"
+  cdol_suspicion.2510.b: "Не сейчас."
+  cdol_suspicion.2510.t: "Таинственный кумыс"
+  cdol_suspicion.2510.desc: "Восхитительный кумыс в моих погребах, пусть и сделанный из молока существ [GetPlayer.Custom('CdolSuccubusName')] вместо традиционного кобыльего молока, все равно остается столь же восхитительным напитком, если не лучшим. Желание насладиться доброй чашей кумыса столь соблазнительно..."
+  cdol_suspicion.2510.a: "$cdol_suspicion.2509.a$"
+  cdol_suspicion.2510.b: "Не сейчас."
+
+  artifact_dol_weapon_generic_name: "#D Оружие Аутервельтина#!"
+  artifact_dol_weapon_generic_desc: "Неопределенное оружие, несущее в себе ауру локации $outerworld_name$"
+
+  # cdol_travel_events_l_english.yml
+  # 0.18 - sexual tribute stuff
+  ## These two sets are effectively the same - only that actor and recipient are swapped around
+  cdol_travel.1000.opening: "[recipient.Custom2('AppropriateGreeting', ROOT.Char )]"
+  cdol_travel.1000.desc: "Разумеется, я принесу своему правителю ([actor.GetTitleAsNameNoTooltip]) самую чувственную и изысканную дань своего тела.\n\nНаше путешествие начинается, и я с нетерпением жду возможности провести время в локации [actor.GetCapitalLocation.GetName]."
+  cdol_travel.1000.a: "Превосходно."
+  cdol_travel.1001.t: "У ворот персонажа [actor.GetShortUINamePossessiveNoTooltip]"
+  cdol_travel.1001.desc: "Я прибыла в локацию [actor.GetCapitalLocation.GetTitle.GetNameNoTierNoTooltip], столицу моего сюзерена [actor.GetShortUINameNoTooltip], чтобы выразить почтение. В отличие от обычных подношений золотом или сокровищами, [actor.GetShortUINameNoTooltip] в силу своей... #emp уникальной#! природы потребовал от вассалов вступить с ним в соитие."
+  cdol_travel.1001.a: "Если я обязана."
+  cdol_travel.1002.t: "Плотская дань вассала [recipient.GetShortUINamePossessiveNoTooltip]"
+  cdol_travel.1002.desc: "[recipient.GetShortUINameNoTooltipNoFormat], мой вассал в землях [recipient.GetPrimaryTitle.GetNameNoTooltip], прибыл(а) к моим воротам, дабы подчиниться мне сексуально в соответствии с законами моей страны. Мои фрейлины проводили его(ее) ([recipient.GetFirstNameNoTooltip]) в мои покои; и когда мы наконец остались наедине, он(а) взглянул(а) на меня с вожделением и начал(а) разоблачаться..."
+  cdol_travel.1002.a: "Хорошо быть правителем ранга [ROOT.Char.GetTitleTierName]."
+
+  cdol_travel.1010.opening: "[actor.Custom2('AppropriateGreeting', ROOT.Char )]"
+  cdol_travel.1010.desc: "Разумеется, я принесу своему правителю ([recipient.GetTitleAsNameNoTooltip]) самую чувственную и изысканную дань своего тела.\n\nНаше путешествие начинается, и я с нетерпением жду возможности провести время в локации [recipient.GetCapitalLocation.GetName]."
+  cdol_travel.1010.a: "Превосходно."
+  cdol_travel.1011.t: "У ворот персонажа [recipient.GetShortUINamePossessiveNoTooltip]"
+  cdol_travel.1011.desc: "Я прибыла в локацию [recipient.GetCapitalLocation.GetTitle.GetNameNoTierNoTooltip], столицу моего сюзерена [recipient.GetShortUINameNoTooltip], чтобы выразить почтение. В отличие от обычных подношений золотом или сокровищами, [recipient.GetShortUINameNoTooltip] в силу своей... #emp unique#! природы потребовал от вассалов вступить с ним в соитие."
+  cdol_travel.1011.a: "Если я обязана."
+  cdol_travel.1012.t: "Плотская дань вассала [actor.GetShortUINamePossessiveNoTooltip]"
+  cdol_travel.1012.desc: "[actor.GetShortUINameNoTooltipNoFormat], мой вассал в землях [actor.GetPrimaryTitle.GetNameNoTooltip], прибыл к моим воротам, дабы подчиниться мне сексуально в соответствии с законами моей страны. Мои фрейлины проводили его ([actor.GetFirstNameNoTooltip]) в мои покои; и когда мы наконец остались наедине, он взглянул на меня с вожделением и начал разоблачаться..."
+  cdol_travel.1012.a: "Хорошо быть правителем ранга [ROOT.Char.GetTitleTierName]."
+
+  # cdol_religion_l_english.yml
+  cdol_lilithachakra_religion_high_god_name_possessive: "принадлежащий сущности $cdol_lilithachakra_religion_high_god_name$"
+
+  cdol_religion_events.0005.d: "$cdol_religion_events.0001.d$"
+
+  dol_adopt_lilitya_shaktism_decision: "Принять свет Лилит"
+  dol_adopt_lilitya_shaktism_desc: "В результате широкого культурного обмена возникло маргинальное ответвление шактизма, провозглашающее веру в изначальное божество по имени Лилит как истинную Великую Богиню, из которой исходит вся вселенская энергия. Благодаря этим верованиям и своим чувственным практикам в подражание Великой Богине они создали небольшие общины среди индианизированных королевств востока."
+  dol_adopt_lilitya_shaktism_tooltip: "Поразмыслить над принятием веры [GetFaithByKey('cdol_lilitya_shaktism').GetName] и провозглашением Лилит Великой Богиней и источником всей вселенской энергии."
+  dol_adopt_lilitya_shaktism_decision_confirm: "Лилит укажет путь."
+  proximity_to_cdol_lilitya_shaktism_holy_site_req: "Вы, ваш сюзерен ([liege|e]) или ваш верховный сюзерен ([suzerain|e]) удерживаете как минимум одно святое место ([holy_site|E]) веры [GetFaithByKey('cdol_lilitya_shaktism').GetName]"
+
+  # 0.18.4.1
+  d_khadimist_hof: "Хадимистский Имамат"
+  d_khadimist_hof_adj: "Хадимистский"
+
+  # cdol_succubus_conversion_scheme_l_english.yml
+  ## 0.18
+  succubus_awakening: "Пробуждение суккуба"
+  succubus_awakening_action: "Пробудить наследие суккуба в персонаже"
+  start_cdol_succubus_awakening_title: "Начато действие: $succubus_awakening$"
+  succubus_conversion.2101.t: "Пробуждение новой сущности ([target.Custom('CdolSuccubusName')|U])"
+  succubus_conversion.2101.desc: "Произнеся слова молитвы и хвалы в честь покровителя ([owner.Custom('CdolSuccubusPatron')]), я наблюдала, как [target.GetShortUIName] встрепенулась, казалось, полностью преобразившись. Она(он) выглядела растерянной лишь на мгновение, но ее(его) принятие своей новообретенной реальности [target.Custom('CdolSuccubusName')] было полным страсти и нетерпения."
+  succubus_conversion.2101.a: "$succubus_conversion.2003.a$"
+  succubus_conversion.2101.b: "$succubus_conversion.2003.b$"
+  succubus_conversion.2101.b.tt: "$succubus_conversion.2003.b.tt$"
+  succubus_conversion.2101.message: "$succubus_conversion.2003.message$"
+  succubus_conversion.2101.c: "$succubus_conversion.2003.c$"
+  succubus_conversion.2102.t: "$succubus_conversion$: Немилость покровителя ([owner.Custom('CdolSuccubusPatron')|U])"
+  succubus_conversion.2102.desc: "Похоже, несмотря на все мои усилия, я так и не смогла ощутить присутствие искры [target.Custom('CdolSuccubusName')] в персонаже [target.GetShortUIName]. Были ли мои труды напрасны или [target.GetShortUIName] просто не подходила для сущности [target.Custom('CdolSuccubusName')], я не знаю — но эта неудача обернулась пустой тратой времени."
+  succubus_conversion.2102.a: "Ей придется смириться со своим наследием в надлежащее время."
+  succubus_conversion.2102.b: "[target.GetShortUIName] все же суждено стать существом типа [target.Custom('CdolSuccubusName')]!"
+  succubus_conversion.2103.t: "$succubus_awakening$: Зов покровителя ([owner.Custom('CdolSuccubusPatron')|U])"
+  succubus_conversion.2103.desc: "Месяцами я ощущала биение зова покровителя ([owner.Custom('CdolSuccubusPatron')]) внутри себя, моя кровь словно закипала под действием невидимой силы. Чувство непреодолимой похоти и плотских утех порой переполняло меня, словно эта родословная пробуждалась. Время от времени мне даже казалось, что я слышу зов самого покровителя ([owner.Custom('CdolSuccubusPatron')]), возможно, манящий меня стать одной из [owner.Custom('CdolSuccubusNamePlural')]. Быть может, это и есть моя истинная судьба?"
+  succubus_conversion.2103.a: "Я не могу игнорировать зов сущности [owner.Custom('CdolSuccubusPatron')]."
+  succubus_conversion.2103.b: "То, что во мне течет кровь [target.Custom('CdolSuccubusName')], еще не значит, что я одна из них."
+
+  # cdol_ars_goetia_l_english.yml
+  SCHEME_LUNATIC_TRAIT: "[GetTrait('lunatic_1').GetName( owner.Self )]: $VALUE|+0=$"
+  DEMONOLOGY_CURRENT_DEMON_XP: "Текущая гармония с демоном: $VALUE|+0=$"
+  demonology_ascension: "Вознесение демона"
+  demonology_ascension_action: "Вознесение демона в персонаже"
+  demonology_ascension_desc: "Обладая силой и передовыми знаниями, опытная [GetPlayer.Custom('CdolSuccubusName')] может провести ритуал, дабы улучшить гармонию и силы демона, находящегося у нее на службе."
+  demonology_ascension_desc_general: "Обладая силой и передовыми знаниями, опытная [GetPlayer.Custom('CdolSuccubusName')] может провести ритуал, дабы улучшить гармонию и силы демона, находящегося у нее на службе."
+  demonology_ascension_invalidated_title: "Действие $demonology_ascension$ утратило силу"
+  ars_goetia_outcomes.1011.t: "$demonology_ascension$: Успех!"
+  ars_goetia_outcomes.1011.desc: "Благодаря моим ритуалам и заклинаниям кажется, что демон, вселившийся в персонажа [target.GetShortUIName], укрепил свою гармонию и силу!"
+  ars_goetia_outcomes.1011.a: "Завораживающе!"
+  ars_goetia_outcomes.1012.t: "$demonology_ascension$: Неудача!"
+  ars_goetia_outcomes.1012.desc: "Несмотря на мои ритуалы и заклинания, демон, вселившийся в персонажа [target.GetShortUIName], похоже, не ответил на мои призывы. Ничего не изменилось в отношении его силы."
+  ars_goetia_outcomes.1012.a: "Проклятие!"
+  ars_goetia_outcomes.1012.b: "Я обязана преуспеть."
+
+  start_cdol_demonology_ascension_title: "Начато действие: $demonology_ascension$"
+  cdol_demonology_ascension_interaction: "Провести вознесение демона"
+  cdol_demonology_ascension_interaction_desc: "Попытаться увеличить гармонию демона внутри персонажа [recipient.GetShortUIName]"

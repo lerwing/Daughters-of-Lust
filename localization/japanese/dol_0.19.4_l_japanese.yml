@@ -1,0 +1,97 @@
+﻿l_japanese: 
+# Lyskorie: For additional content in 0.19.4
+ # Big thanks to Talski
+ 
+ # cdol_ability_tooltips_l_english.yml
+ cdol_bestow_plague_unlocked_tooltip: "$cdol_you_unlocked$[cdol_bestow_plague_interaction|E]"
+ cdol_bestow_plague_list_tooltip: "[EmptyScope.ScriptValue('cdol_bestow_plague_succubus_mastery_level')|0]: [cdol_bestow_plague_interaction|E]"
+ cdol_purify_realm_unlocked_tooltip: "$cdol_you_unlocked$[cdol_purify_realm_decision|E]"
+ cdol_purify_realm_list_tooltip: "[EmptyScope.ScriptValue('cdol_purify_realm_succubus_mastery_level')|0]: [cdol_purify_realm_decision|E]"
+ cdol_cleanse_court_unlocked_tooltip: "$cdol_you_unlocked$[cdol_cleanse_court_decision|E]"
+ cdol_cleanse_court_list_tooltip: "[EmptyScope.ScriptValue('cdol_cleanse_court_succubus_mastery_level')|0]: [cdol_cleanse_court_decision|E]"
+
+ # cdol_decisions_l_english.yml
+ # Purify Realm
+ cdol_purify_realm_decision: "領土の浄化"
+ cdol_purify_realm_decision_desc: "疫病は諸刃の剣である。私は自身の領土の土壌に力を注ぎ込み、蔓延るあらゆる疫病を根絶し、自然のものであれ、ライバルの [GetPlayer.Custom('CdolSuccubusName')] の仕業であれ、今後数年にわたって伝染病から土地を守ることができる。"
+ cdol_purify_realm_decision_tooltip: "[cdol_sexual_power_i][cdol_sexual_power|E] を使用して領土内のあらゆる疫病を鎮め、新たな発生を防ぐ"
+ cdol_purify_realm_decision_notification: "あなたの領土は浄化され、疫病から守られている。"
+ cdol_purify_realm_decision_confirm: "我が領土に疫病を寄せ付けない。"
+ cdol_purify_realm_effect_tt: "領土内で活動中のあらゆる疫病を最も弱い状態まで強制的に抑え込み、#V [EmptyScope.ScriptValue('cdol_purify_realm_cooldown_years')|0]#! 年間、自然発生的であれ付与されたものであれ、新たな疫病から領土を守る。"
+ cdol_purify_realm_on_cooldown_tt: "あなたの領土はすでに浄化されている。"
+ # Cleanse Court
+ cdol_cleanse_court_decision: "宮廷の浄化"
+ cdol_cleanse_court_decision_desc: "病気は宮廷内ではゆっくりと蝕む毒となる。私の宮廷は腐り落ちるに値しない。熱が冷めるように、この力を宮廷中に満たそう。あらゆる病、あらゆる衰弱、誰かのベッドで得た pox を、たった一つの温かい奔流で焼き尽くす。皆が再び健康に目覚め、感謝するだろう。"
+ cdol_cleanse_court_decision_tooltip: "[cdol_sexual_power_i][cdol_sexual_power|E] を使用して、宮廷全員からあらゆる病気、疫病、pox を治癒する"
+ cdol_cleanse_court_decision_confirm: "清められ、私のものとなれ。"
+ cdol_cleanse_court_decision_notification: "宮廷は浄化された — あらゆる病気、疫病、pox が洗い流された。"
+ cdol_cleanse_court_effect_tt: "あなた自身と宮廷のすべての [courtier|E] から、あらゆる病気、疫病、性感染症を治癒する。"
+
+ # cdol_game_concepts_l_english.yml
+ game_concept_cdol_bestow_plague_interaction: "$cdol_bestow_plague_interaction$"
+ game_concept_cdol_bestow_plague_interaction_desc: "[cdol_succubus_mastery_level|E] が [EmptyScope.ScriptValue('cdol_bestow_plague_succubus_mastery_level')|0] である [cdol_succubus|E] は、この [character_interaction|E] を使用して、他の [character|E] の領土に好みの致命的な疫病を放つことができる。"
+ game_concept_cdol_purify_realm_decision: "$cdol_purify_realm_decision$"
+ game_concept_cdol_purify_realm_decision_desc: "[cdol_succubus_mastery_level|E] が [EmptyScope.ScriptValue('cdol_purify_realm_succubus_mastery_level')|0] である [cdol_succubus|E] は、この [decision|E] を使用して領土から疫病を一掃し、[EmptyScope.ScriptValue('cdol_purify_realm_cooldown_years')|0] 年間、自然発生的であれ付与されたものであれ、新たな疫病から土地を守ることができる。"
+ game_concept_cdol_cleanse_court_decision: "$cdol_cleanse_court_decision$"
+ game_concept_cdol_cleanse_court_decision_desc: "[cdol_succubus_mastery_level|E] が [EmptyScope.ScriptValue('cdol_cleanse_court_succubus_mastery_level')|0] である [cdol_succubus|E] は、この [decision|E] を使用して、自分自身を含む宮廷のすべてのメンバーを、性感染症を含むあらゆる病気、疫病、pox から治癒することができる。"
+
+ # cdol_game_rules_l_english.yml
+ rule_dol_succubus_artifact_availability: "@cdol_icon! #D 欲望の娘たち：#! ユニークな [artifact|E] の入手可能性"
+ setting_dol_succubus_artifact_availability_succonly: "制限付き"
+ setting_dol_succubus_artifact_availability_succonly_desc: "[cdol_succubi|E] と [dol_ntls_fox_spirit|E] のみが、[Concept('dol_expedition','遠征')|E] や [dol_reliquary_i] [dol_reliquaries|E] を通じてユニークな [artifacts|E] を見つけることができる"
+ setting_dol_succubus_artifact_availability_all: "すべて (デフォルト)"
+ setting_dol_succubus_artifact_availability_all_desc: "すべてのキャラクターが、[Concept('dol_expedition','遠征')|E] や [dol_reliquary_i] [dol_reliquaries|E] を通じてユニークな [artifacts|E] を見つけることができる"
+
+ # cdol_interactions_l_english.yml
+ cdol_bestow_plague_interaction: "疫病の授与"
+ cdol_bestow_plague_interaction_desc: "[cdol_sexual_power_i][cdol_sexual_power|E] を注ぎ込み、[recipient.GetShortUINamePossessiveNoTooltip] の本拠地に致命的な疫病を放つ — 接触も密会も不要。ただし注意が必要だ：疫病は自分の領土に忍び寄る可能性がある。領土が近いほど、またアウトブレイクが激しいほどそのリスクは高まる。黒死病の黙示録的な猛威には、さらなる熟練が必要となる。"
+ cdol_bestow_plague_interaction_notification: "[actor.GetTitledFirstName] は [recipient.GetTitledFirstNamePossessive] の領土に疫病を放った。"
+ cdol_bestow_plague_must_be_witch_tt: "魔女の特性、または魔女の秘密を持っている必要がある。"
+ cdol_bestow_plague_target_purified_tt: "[recipient.GetShortUINamePossessiveNoTooltip] の領土は浄化されており、疫病から守られている。"
+ cdol_bestow_plague_warded_off: "あなたの疫病は効果を発揮しない — [recipient.GetShortUIName] の領土はこれに対して浄化済みだ。"
+ cdol_bestow_plague_on_cooldown_tt: "あなたは最近、疫病を授与したばかりだ。"
+ cdol_bestow_plague_target_recently_plagued_tt: "[recipient.GetShortUINamePossessiveNoTooltip] の領土は最近、付与された疫病の被害を受けた。"
+
+# 0.19.5
+ rule_cdol_expedition_site_locs_setting: "@cdol_icon! #D 欲望の娘たち：#! 恒久的な[Concept('dol_expedition','Expedition Site')|E]の配置"
+ setting_cdol_expedition_site_locs_setting_vanilla: "バニラ/地球型 (デフォルト)"
+ setting_cdol_expedition_site_locs_setting_vanilla_desc: "[Concept('dol_expedition','Expedition Sites')|E]がCrusader Kings IIIのバニラマップに基づいて配置されます。バニラでのプレイのほか、Princes of DarknessやThe Fallen Eagleといった地球ベースの大型Mod（トータルコンバージョン）での使用が推奨されます。フォールバックとして機能します。"
+ setting_cdol_expedition_site_locs_setting_ate: "After The End"
+ setting_cdol_expedition_site_locs_setting_ate_desc: "[Concept('dol_expedition','Expedition Sites')|E]がAfter the Endに描かれるアメリカ大陸のマップに基づいて配置されます。"
+ setting_cdol_expedition_site_locs_setting_agot: "A Game of Thrones"
+ setting_cdol_expedition_site_locs_setting_agot_desc: "[Concept('dol_expedition','Expedition Sites')|E]がA Game of Thronesに描かれるウェスタロスとエッソスのマップに基づいて配置されます。"
+ setting_cdol_expedition_site_locs_setting_lotr: "指輪物語"
+ setting_cdol_expedition_site_locs_setting_lotr_desc: "[Concept('dol_expedition','Expedition Sites')|E]がLotR: Realms in Exileに描かれる中つ国のマップに基づいて配置されます。"
+ setting_cdol_expedition_site_locs_setting_warcraft: "Warcraft: Guardians of Azeroth"
+ setting_cdol_expedition_site_locs_setting_warcraft_desc: "[Concept('dol_expedition','Expedition Sites')|E]がWarcraft: Guardians of Azerothに描かれるアゼロスのマップに基づいて配置されます。"
+ setting_cdol_expedition_site_locs_setting_caldaria: "Calradian Kings"
+ setting_cdol_expedition_site_locs_setting_caldaria_desc: "[Concept('dol_expedition','Expedition Sites')|E]がCalradian Kingsに描かれるMount & Bladeのカルラディアのマップに基づいて配置されます。"
+ setting_cdol_expedition_site_locs_setting_shogunate: "Shogunate"
+ setting_cdol_expedition_site_locs_setting_shogunate_desc: "[Concept('dol_expedition','Expedition Sites')|E]がShogunateに描かれる日本のマップに基づいて配置されます。"
+ setting_cdol_expedition_site_locs_setting_godherja: "Godherja"
+ setting_cdol_expedition_site_locs_setting_godherja_desc: "[Concept('dol_expedition','Expedition Sites')|E]がGodherjaの世界のマップに基づいて配置されます。"
+ setting_cdol_expedition_site_locs_setting_ek2: "Elder Kings II"
+ setting_cdol_expedition_site_locs_setting_ek2_desc: "[Concept('dol_expedition','Expedition Sites')|E]がElder Kings IIに描かれるタムリエルのマップに基づいて配置されます。"
+
+ game_rule_category_dol_spatioquake: "@cdol_icon! #D DOL: [dol_spatioquake_i][dol_spatioquake|E]#!"
+  rule_cdol_spatioquake_timing: "@cdol_icon! #D Daughters of Lust:#! [dol_spatioquake_i][dol_spatioquake|E]発生タイミング"
+  setting_cdol_spatioquake_timing_short_short: "短い - 短い"
+  setting_cdol_spatioquake_timing_short_short_desc: "[dol_spatioquake_i][dol_spatioquakes|E]は通知を受けてから #V 365-1000#!日後に発生し、最後に予測された空間震の発生から少なくとも #V 1500#!日間のクールダウンがあります。"
+  setting_cdol_spatioquake_timing_short_normal: "短い - 通常"
+  setting_cdol_spatioquake_timing_short_normal_desc: "[dol_spatioquake_i][dol_spatioquakes|E]は通知を受けてから #V 365-1500#!日後に発生し、最後に予測された空間震の発生から少なくとも #V 2500#!日間のクールダウンがあります。"
+  setting_cdol_spatioquake_timing_short_long: "短い - 長い"
+  setting_cdol_spatioquake_timing_short_long_desc: "[dol_spatioquake_i][dol_spatioquakes|E]は通知を受けてから #V 365-2000#!日後に発生し、最後に予測された空間震の発生から少なくとも #V 3650#!日間のクールダウンがあります。"
+  setting_cdol_spatioquake_timing_default: "デフォルト"
+  setting_cdol_spatioquake_timing_default_desc: "[dol_spatioquake_i][dol_spatioquakes|E]は通知を受けてから #V 500-1500#!日後に発生し、最後に予測された空間震の発生から少なくとも #V 2500#!日間のクールダウンがあります。"
+  setting_cdol_spatioquake_timing_long_short: "長い - 短い"
+  setting_cdol_spatioquake_timing_long_short_desc: "[dol_spatioquake_i][dol_spatioquakes|E]は通知を受けてから #V 720-1000#!日後に発生し、最後に予測された空間震の発生から少なくとも #V 1500#!日間のクールダウンがあります。"
+  setting_cdol_spatioquake_timing_long_normal: "長い - 通常"
+  setting_cdol_spatioquake_timing_long_normal_desc: "[dol_spatioquake_i][dol_spatioquakes|E]は通知を受けてから #V 720-1500#!日後に発生し、最後に予測された空間震の発生から少なくとも #V 2500#!日間のクールダウンがあります。"
+  setting_cdol_spatioquake_timing_long_long: "長い - 長い"
+  setting_cdol_spatioquake_timing_long_long_desc: "[dol_spatioquake_i][dol_spatioquakes|E]は通知を受けてから #V 720-2000#!日後に発生し、最後に予測された空間震の発生から少なくとも #V 3650#!日間のクールダウンがあります。"
+
+  rule_cdol_asena_power: "@cdol_icon! #D Daughters of Lust:#! アセナの強さ"
+  setting_cdol_asena_power_default: "デフォルト"
+  setting_cdol_asena_power_default_desc: "アセナの強さのレベルに関しては何も変わりません。"
+  setting_cdol_asena_power_nerfed: "弱体化"
+  setting_cdol_asena_power_nerfed_desc: "アセナはより低い能力値で開始し、得られる支援も少なくなるため、多少なりとも弱くなることが期待されます。"

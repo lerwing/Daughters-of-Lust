@@ -1,0 +1,10 @@
+﻿l_russian:
+
+ carnm_prostitution_random_events.0001.t: "Проституция: [ROOT.Char.GetWomanMan|U] из народа"
+ carnm_prostitution_random_events.0001.desc: "Все взгляды устремлены на меня, пока я соблазнительно шествую по городской площади. Мои подданные знают, что за приличную монету любой из них мог бы провести ночь страсти со своим [ROOT.Char.GetTitleAsNameNoTooltip]. Но так ли это?\n\nПравда в том, что для большинства [ROOT.Char.Custom('AttractionWomanManMultiple')] я остаюсь недосягаемой фантазией. Будь то из-за моего социального положения или же из-за баснословных цен, что я запрашиваю, мои клиенты происходят в основном из знатных домов и богатых купеческих семей.\n\nВ столь исключительной проституции есть свои преимущества, но простой народ наверняка оценил бы этот жест, если бы я открыл для них свои двери..."
+ carnm_prostitution_random_events.0001.a: "Долг [ROOT.Char.GetTitleAsNameNoTooltip] — служить #EMP всем#! [ROOT.Char.GetHerHis] подданным."
+ carnm_prostitution_random_events.0001.b: "Пусть фантазируют о том, чего не могут получить."
+
+ carnm_prostitution_random_events.0003.t: "Проституция: За закрытыми дверями"
+ carnm_prostitution_random_events.0003.desc: "При теплом свете свечей многие мои клиенты поверяют мне свои беды. В конце концов, от куртизанки ожидают, что она будет не только хорошей любовницей, но и приятной собеседницей.\n\nВнимательно выслушивая [ROOT.Char.Custom('AttractionWomanManMultiple')], что приходят и уходят из моих покоев, я не только облегчил их сердца, но и узнал кое-что интересное о [discovered_secret_owner.Custom2('MyCharacterIntroductionNoComma', ROOT.Char)]..."
+ carnm_prostitution_random_events.0003.a: "Эти сведения будет полезно знать."

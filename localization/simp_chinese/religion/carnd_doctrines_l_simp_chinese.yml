@@ -1,0 +1,15 @@
+﻿l_simp_chinese:
+ carnd_doctrine_lust_name: "性开放度"
+ carnd_doctrine_lust_shunned_name: "压制性爱"
+ carnd_doctrine_lust_shunned_desc: "肉体的欲望是最原始和最基本的冲动。要想真正有道德，我们首先要清除这些不纯的思想。"
+ carnd_doctrine_lust_accepted_name: "自然欲望"
+ carnd_doctrine_lust_accepted_desc: "人类的彼此渴望是事物自然秩序的一部分。不管是好是坏，我们的性欲是我们的一部分。"
+ carnd_doctrine_lust_exalted_name: "$tenet_carnal_exaltation_name$"
+ carnd_doctrine_lust_exalted_desc: "$tenet_carnal_exaltation_desc$"
+# New
+ carnd_doctrine_lust_mystical_name: "肉欲神秘"
+ carnd_doctrine_lust_mystical_desc: "$carnd_tenet_tantric_sex_desc$"
+
+ carnd_tenet_tantric_sex_name: "密宗性爱"
+ carnd_tenet_tantric_sex_desc: "性不仅仅是放纵的激情，更是一种沟通玄妙灵性与力量的仪式。 通过掌握我们的身体并完善我们的性技巧，我们的身心将被灌注入神灵的本质。"
+ doctrine_parameter_carnd_tantric_sex_active: "性爱将提供[piety|E]，[learning_lifestyle|E][experience|E]，并获得临时增益[health|E]。"

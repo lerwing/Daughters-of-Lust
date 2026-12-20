@@ -1,0 +1,20 @@
+﻿  # Translated with Gemini
+l_simp_chinese:
+
+  carnd_youthful_rulership_abdicate_decision: "退位"
+  carnd_youthful_rulership_abdicate_decision_desc: "是时候将我的职责移交给我的继承人了，他将代替我，以青春的火焰继续统治。"
+  carnd_youthful_rulership_abdicate_decision_tooltip: "禅让给你的[player_heir|E]"
+  carnd_youthful_rulership_abdicate_decision_confirm: "退位"
+
+  carnd_xuansu_immortality_decision: "获得永生"
+  carnd_xuansu_immortality_decision_desc: "通过神圣的性爱艺术，我们提炼流淌在我们体内的生命精华。据说，通过培养体液，我们或许能够超越身体的局限，达到永生。"
+  carnd_xuansu_immortality_decision_tooltip: "修炼你的性精髓并达到开悟"
+  carnd_xuansu_immortality_decision_confirm: "我将活一万年！"
+  carnd_had_sex_108_times: "你已与其他角色欢好108次"
+  carnd_had_sex_times_counter_tooltip: "#weak （与他人发生关系的次数：[THIS.Var('carnd_times_had_sex').GetValue|0]）#!"
+  carnd_restore_sodom_and_gomorrah_decision: "重建所多玛和蛾摩拉"
+  carnd_restore_sodom_and_gomorrah_decision_desc: "两千多年前，平原上的圣城被硫磺与烈火所摧毁。重建索多玛和蛾摩拉将结束数千年的耶和华信徒压迫，并成为所有[ROOT.Char.GetFaith.GetReligion.GetNameNoTooltip]的号召。"
+  carnd_restore_sodom_and_gomorrah_decision_tooltip: "重建平原上的圣城"
+  carnd_negev_becomes_sodom_tooltip: "$c_negev$变为$carnd_sodom$"
+  carnd_kerak_becomes_gomorrah_tooltip: "$c_kerak$变为$carnd_gomorrah$"
+  carnd_restore_sodom_and_gomorrah_decision_confirm: "伊甸谷地重获新生"

@@ -1,0 +1,36 @@
+﻿# Created Nov-02-2026, for DOL v0.21.0/CK3 1.21
+l_english:
+ # governance_district: "Governance Quarter"
+ # governance_district_desc: "$DISTRICT_FOCUS_HEADING$$BULLET_WITH_TAB$[control_i][control|E]\n$BULLET_WITH_TAB$[influence_i][influence|E]\n$BULLET_WITH_TAB$[popular_opinion_i][popular_opinion|E]\n$BULLET_WITH_TAB$[men_at_arms_i][men_at_arms|E]"
+ # governance_district_desc_flavor: "Officials of every rank work in the halls of this district, where the province's taxes are counted, its granaries are inspected, and its garrisons are paid."
+  # Duchy
+
+  cdol_aspasia_salon_district: "$cdol_aspasia_salon$"
+  cdol_aspasia_salon_district_desc: "$DISTRICT_FOCUS_HEADING$$BULLET_WITH_TAB$[prosperity_i|E][prosperity|E]"
+  cdol_aspasia_salon_district_desc_flavor: "A salon for the intellectual, where learned women are educated. Of course, some of them have baser desires beyond learning."
+
+  cdol_grand_brothel_district: "$cdol_grand_brothel_03$"
+  cdol_grand_brothel_district_desc: "$DISTRICT_FOCUS_HEADING$$BULLET_WITH_TAB$[gold_i][tax|E]\n$BULLET_WITH_TAB$[popular_opinion_i][popular_opinion|E]"
+  cdol_grand_brothel_district_desc_flavor: "Establishments where clients may partake in sexual activities with willing workers in exchange for goods and services."
+
+  # Special
+
+  cdol_dar_al_izz_district: "$building_type_cdol_dar_al_izz$"
+  cdol_dar_al_izz_district_desc: "$DISTRICT_FOCUS_HEADING$$BULLET_WITH_TAB$[garrison_i][garrison|E]\n$BULLET_WITH_TAB$[fort_level_i][fort_level|E]\n$BULLET_WITH_TAB$[popular_opinion_i][popular_opinion|E]"
+  cdol_dar_al_izz_district_desc_flavor: "$building_type_cdol_dar_al_izz_desc$"
+
+  cdol_tree_of_knowledge_01_district: "$building_type_cdol_tree_of_knowledge_01$"
+  cdol_tree_of_knowledge_01_district_desc: ""
+  cdol_tree_of_knowledge_01_district_desc_flavor: "$building_type_cdol_tree_of_knowledge_01_desc$"
+
+  cdol_fake_tree_of_knowledge_01_district: "$building_type_cdol_fake_tree_of_knowledge_01$"
+  cdol_fake_tree_of_knowledge_01_district_desc: ""
+  cdol_fake_tree_of_knowledge_01_district_desc_flavor: "$building_type_cdol_fake_tree_of_knowledge_01_desc$"
+
+  cdol_hanging_gardens_great_project_01_district: "$building_type_cdol_hanging_gardens_great_project$"
+  cdol_hanging_gardens_great_project_01_district_desc: ""
+  cdol_hanging_gardens_great_project_01_district_desc_flavor: "$building_type_cdol_hanging_gardens_great_project_desc$"
+
+  carnd_special_palace_of_sodom_and_gomorrah_01_district: "$building_type_carnd_special_palace_of_sodom_and_gomorrah_01$"
+  carnd_special_palace_of_sodom_and_gomorrah_01_district_desc: ""
+  carnd_special_palace_of_sodom_and_gomorrah_01_district_desc_flavor: "$building_type_carnd_special_palace_of_sodom_and_gomorrah_01_desc$"

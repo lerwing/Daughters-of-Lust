@@ -1,0 +1,16 @@
+﻿l_polish: 
+
+ carnm_ethos_erotic_name: "Erotyczny"
+ carnm_ethos_erotic_desc: "W tej kulturze seksualność przenika każdy aspekt codziennego życia. Żądza jest pośród tutejszego ludu nie tylko celebrowana, ale wręcz uważana za źródło rozkoszy oraz serce i duszę egzystencji."
+
+ carnm_tradition_courtesans_name: "Kurtyzany"
+ carnm_tradition_courtesans_desc: "Prostytucja jest w naszej kulturze czcigodnym i szanowanym zawodem. Nasze kurtyzany to nie tylko wprawne kochanki, ale także utalentowane artystki i doskonałe rozmówczynie."
+
+ carnm_tradition_polyamorous_name: "Poliamoria"
+ carnm_tradition_polyamorous_desc: "Otwartość seksualna jest w tej kulturze normą, a posiadanie wielu kochanków jest nie tylko powszechne, ale wręcz oczekiwane."
+
+ carnm_not_communal_or_erotic_desc: "[culture|E] nie posiada [ethos|E] „$ethos_communal_name$” ani „$carnm_ethos_erotic_name$”"
+ carnm_not_courtly_or_erotic_desc: "[culture|E] nie posiada [ethos|E] „$ethos_courtly_name$” ani „$carnm_ethos_erotic_name$”"
+
+ culture_parameter_carnm_lewd_trait_bonuses: "Cechy [traits|E] „[GetTrait('lustful').GetName( GetNullCharacter )]” oraz „[GetTrait('rakish').GetName( GetNullCharacter )]” zapewniają premie"
+ culture_parameter_carnm_prostitution_grants_lifestyle_experience: "[prostitution|E] zapewnia [experience|E] stylu życia ([diplomacy_lifestyle|E] i [intrigue_lifestyle|E])"

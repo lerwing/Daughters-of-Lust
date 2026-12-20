@@ -1,0 +1,13 @@
+﻿l_french:
+
+trait_carnm_decadent_court:1 "Membres de Cour décadente"
+
+trait_carnm_decadent_court_1:1 "Membre de Cour décadente"
+trait_carnm_decadent_court_1_desc:1 "Ce personnage a passé au moins [EmptyScope.ScriptValue('years_to_gain_court_type_trait')|0] ans dans une [GetCourtType('carnm_court_decadent').GetName] sensuelle parmi des courtisanes et nobles s'adonnant aux plaisirs."
+trait_carnm_decadent_court_1_character_desc:1 "[ROOT.GetCharacter.GetFirstNameNoTooltip] a passé au moins [EmptyScope.ScriptValue('years_to_gain_court_type_trait')|0] ans dans une [GetCourtType('carnm_court_decadent').GetName] sensuelle parmi des courtisans et nobles s'adonnant aux plaisirs."
+multiple_courtiers_gained_carnm_decadent_1_trait_desc:1 "[courtier_1.Custom('FR_le_Char_U_Pi')|U][courtier_1.GetShortUIName], [courtier_2.Custom('FR_le_Char_U_Pi')][courtier_2.GetShortUIName] et [THIS.Var('num_other_relevant_courtiers').GetValue|V0] autres courtisans ont obtenu le [trait|El] [GetTrait('carnm_decadent_court_1').GetName( GetNullCharacter )]"
+
+trait_carnm_decadent_court_2:1 "Membre émérite de Cour décadente"
+trait_carnm_decadent_court_2_desc:1 "Ce personnage a passé au moins [EmptyScope.ScriptValue('years_to_gain_court_type_trait')|0] ans dans une [GetCourtType('carnm_court_decadent').GetName] sensuelle, intimement proche des courtisanes dévergondées et des nobles aux pratiques scandaleuses."
+trait_carnm_decadent_court_2_character_desc:1 "[ROOT.GetCharacter.GetFirstNameNoTooltip] a passé au moins [EmptyScope.ScriptValue('years_to_gain_court_type_trait')|0] ans dans une [GetCourtType('carmn_court_decadent').GetName] sensuelle, intimement proche des courtisanes dévergondées et des nobles aux pratiques scandaleuses."
+multiple_courtiers_gained_carnm_decadent_2_trait_desc:1 "[courtier_1.Custom('FR_le_Char_U_Pi')|U][courtier_1.GetShortUIName], [courtier_2.Custom('FR_le_Char_U_Pi')][courtier_2.GetShortUIName] et [THIS.Var('num_other_relevant_courtiers').GetValue|V0] autres courtisans ont obtenu le [trait|El] [GetTrait('carnm_decadent_court_2').GetName( GetNullCharacter )]"

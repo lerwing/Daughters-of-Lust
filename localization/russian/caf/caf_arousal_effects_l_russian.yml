@@ -1,0 +1,19 @@
+﻿l_russian:
+I_GAINED_AROUSAL_EFFECT:1 "Вы получили [arousal_gain_i]$VALUE|-0$ [arousal|E]"
+I_LOST_AROUSAL_EFFECT:1 "Ты протирял [arousal_loss_i]$VALUE|+0$ [arousal|E]"
+THEY_GAINED_AROUSAL_EFFECT:1 "[CHARACTER.GetShortUIName|U] получил [arousal_gain_i]$VALUE|V0$ [arousal|E]"
+THEY_LOST_AROUSAL_EFFECT:1 "[CHARACTER.GetShortUIName|U] потерял [arousal_loss_i]$VALUE|V0$ [arousal|E]"
+GAINED_AROUSAL_EFFECT:1 "Получил [arousal_gain_i]$VALUE|V0$ [arousal|E]"
+LOST_AROUSAL_EFFECT:1 "Потерял [arousal_loss_i]$VALUE|V0$ [arousal|E]"
+I_GAIN_AROUSAL_EFFECT:1 "Вы получаете [arousal_gain_i]$VALUE|-0$ [arousal|E]"
+I_LOSE_AROUSAL_EFFECT:1 "Ты протирял [arousal_loss_i]$VALUE|+0$ [arousal|E]"
+THEY_GAIN_AROUSAL_EFFECT:1 "[CHARACTER.GetShortUIName|U] получил [arousal_gain_i]$VALUE|V0$ [arousal|E]"
+THEY_LOSE_AROUSAL_EFFECT:1 "[CHARACTER.GetShortUIName|U] потерял [arousal_loss_i]$VALUE|V0$ [arousal|E]"
+GAIN_AROUSAL_EFFECT:1 "Получил [arousal_gain_i]$VALUE|V0$ [arousal|E]"
+LOSE_AROUSAL_EFFECT:1 "Потерял [arousal_loss_i]$VALUE|V0$ [arousal|E]"
+
+I_GAINED_AROUSAL_CRITICAL_EFFECT:1 "Вы получаете [arousal_critical_i]$VALUE|-0$ [arousal|E] (critical)"
+GAINED_AROUSAL_CRITICAL_EFFECT:1 "Получил [arousal_critical_i]$VALUE|-0$ [arousal|E] (critical)"
+I_GAIN_AROUSAL_CRITICAL_EFFECT:1 "Ты получил [arousal_critical_i]$VALUE|-0$ [arousal|E] (critical)"
+GAIN_AROUSAL_CRITICAL_EFFECT:1 "Получил [arousal_critical_i]$VALUE|V0$ [arousal|E] (critical)"
+

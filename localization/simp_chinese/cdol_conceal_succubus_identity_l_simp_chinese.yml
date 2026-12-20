@@ -1,0 +1,9 @@
+﻿l_simp_chinese:
+  cdol_conceal_succubus_identity_decision: "抑制力量"
+  cdol_conceal_succubus_identity_decision_desc: "周围充斥着强烈的可疑氛围，我应当抑制自己的力量来避免引起怀疑。"
+  cdol_conceal_succubus_identity_decision_tooltip: "暂时停止使用[GetPlayer.Custom('CdolSuccubusName')]的力量。"
+  cdol_conceal_succubus_identity_decision_confirm: "只是暂时……"
+  cdol_restore_succubus_identity_decision: "恢复力量"
+  cdol_restore_succubus_identity_decision_desc: "无论是猜忌已经平息，还是[GetPlayer.Custom('CdolSuccubusPatron')]的力量在诱惑我，现在都是时候恢复我的力量了。"
+  cdol_restore_succubus_identity_decision_tooltip: "重新使用你[GetPlayer.Custom('CdolSuccubusName')]的力量"
+  cdol_restore_succubus_identity_decision_confirm: "终于……"

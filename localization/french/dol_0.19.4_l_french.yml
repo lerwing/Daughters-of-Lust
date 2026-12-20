@@ -1,0 +1,96 @@
+﻿l_french: 
+ # Lyskorie: For additional content in 0.19.4
+ # Big thanks to Talski
+ 
+ # cdol_ability_tooltips_l_english.yml
+ cdol_bestow_plague_unlocked_tooltip: "$cdol_you_unlocked$[cdol_bestow_plague_interaction|E]"
+ cdol_bestow_plague_list_tooltip: "[EmptyScope.ScriptValue('cdol_bestow_plague_succubus_mastery_level')|0]: [cdol_bestow_plague_interaction|E]"
+ cdol_purify_realm_unlocked_tooltip: "$cdol_you_unlocked$[cdol_purify_realm_decision|E]"
+ cdol_purify_realm_list_tooltip: "[EmptyScope.ScriptValue('cdol_purify_realm_succubus_mastery_level')|0]: [cdol_purify_realm_decision|E]"
+ cdol_cleanse_court_unlocked_tooltip: "$cdol_you_unlocked$[cdol_cleanse_court_decision|E]"
+ cdol_cleanse_court_list_tooltip: "[EmptyScope.ScriptValue('cdol_cleanse_court_succubus_mastery_level')|0]: [cdol_cleanse_court_decision|E]"
+
+ # cdol_decisions_l_english.yml
+ # Purify Realm
+ cdol_purify_realm_decision: "Purifier le domaine"
+ cdol_purify_realm_decision_desc: "La pestilence est une lame à double tranchant. Je peux déverser mon pouvoir dans le sol même de mon domaine — pour extirper toute peste qui s'y développe et protéger mes terres de la contagion, qu'elle soit l'œuvre de la nature ou d'un [GetPlayer.Custom('CdolSuccubusName')] rival, pour les années à venir."
+ cdol_purify_realm_decision_tooltip: "Utilisez [cdol_sexual_power_i][cdol_sexual_power|E] pour étouffer toute peste dans votre domaine et le protéger contre de nouvelles épidémies"
+ cdol_purify_realm_decision_notification: "Votre domaine est purifié et protégé contre la pestilence."
+ cdol_purify_realm_decision_confirm: "Que nulle pestilence ne touche ce qui est à moi."
+ cdol_purify_realm_effect_tt: "Forcez toute peste active dans votre domaine à atteindre son état le plus faible, et protégez votre domaine contre de nouvelles épidémies — naturelles ou conférées — pendant #V [EmptyScope.ScriptValue('cdol_purify_realm_cooldown_years')|0]#! années."
+ cdol_purify_realm_on_cooldown_tt: "Votre domaine est déjà purifié."
+ # Cleanse Court
+ cdol_cleanse_court_decision: "Purifier la cour"
+ cdol_cleanse_court_decision_desc: "La maladie est un poison lent dans toute salle — et la mienne mérite mieux que de pourrir. Je peux laisser mon pouvoir traverser ces chambres comme une fièvre qui tombe : chaque maladie, chaque pourriture, chaque vérole contractée dans le lit de quelqu'un d'autre, brûlée en une seule vague de chaleur. Qu'ils se réveillent tous à nouveau sains — et reconnaissants."
+ cdol_cleanse_court_decision_tooltip: "Utilisez [cdol_sexual_power_i][cdol_sexual_power|E] pour guérir toute votre cour de chaque maladie, peste et vérole"
+ cdol_cleanse_court_decision_confirm: "Soyez propre, et soyez à moi."
+ cdol_cleanse_court_decision_notification: "Votre cour est purifiée — chaque maladie, peste et vérole a été lavée."
+ cdol_cleanse_court_effect_tt: "Guérissez-vous et chaque [courtier|E] de votre cour de toute maladie, peste et infection sexuellement transmissible."
+
+ # cdol_game_concepts_l_english.yml
+ game_concept_cdol_bestow_plague_interaction: "$cdol_bestow_plague_interaction$"
+ game_concept_cdol_bestow_plague_interaction_desc: "Une [cdol_succubus|E] avec un [cdol_succubus_mastery_level|E] de [EmptyScope.ScriptValue('cdol_bestow_plague_succubus_mastery_level')|0] peut utiliser cette [character_interaction|E] pour déchaîner une épidémie mortelle de son choix sur le domaine d'un autre [character|E]."
+ game_concept_cdol_purify_realm_decision: "$cdol_purify_realm_decision$"
+ game_concept_cdol_purify_realm_decision_desc: "Une [cdol_succubus|E] avec un [cdol_succubus_mastery_level|E] de [EmptyScope.ScriptValue('cdol_purify_realm_succubus_mastery_level')|0] peut utiliser cette [decision|E] pour extirper la pestilence de son domaine et le protéger contre de nouvelles épidémies - naturelles ou conférées - pendant [EmptyScope.ScriptValue('cdol_purify_realm_cooldown_years')|0] années."
+ game_concept_cdol_cleanse_court_decision: "$cdol_cleanse_court_decision$"
+ game_concept_cdol_cleanse_court_decision_desc: "Une [cdol_succubus|E] avec un [cdol_succubus_mastery_level|E] de [EmptyScope.ScriptValue('cdol_cleanse_court_succubus_mastery_level')|0] peut utiliser cette [decision|E] pour guérir chaque membre de sa cour — elle-même incluse — de toute maladie, peste et vérole, y compris celles transmises sexuellement."
+
+ # cdol_game_rules_l_english.yml
+ rule_dol_succubus_artifact_availability: "@cdol_icon! #D Filles de la Luxure :#! Disponibilité unique d'[artifact|E]"
+ setting_dol_succubus_artifact_availability_succonly: "Limitée"
+ setting_dol_succubus_artifact_availability_succonly_desc: "Seules les [cdol_succubi|E] et les [dol_ntls_fox_spirit|E] pourront trouver des [artifacts|E] uniques via des [Concept('dol_expedition','Expéditions')|E] et des [dol_reliquary_i] [dol_reliquaries|E]"
+ setting_dol_succubus_artifact_availability_all: "Toutes (Par défaut)"
+ setting_dol_succubus_artifact_availability_all_desc: "Tous les personnages pourront trouver des [artifacts|E] uniques via des [Concept('dol_expedition','Expéditions')|E] et des [dol_reliquary_i] [dol_reliquaries|E]"
+
+ # cdol_interactions_l_english.yml
+ cdol_bestow_plague_interaction: "Conférer la peste"
+ cdol_bestow_plague_interaction_desc: "Canalisez [cdol_sexual_power_i][cdol_sexual_power|E] pour déchaîner une épidémie mortelle sur le domaine natal de [recipient.GetShortUINamePossessiveNoTooltip] -- nul contact ni rendez-vous requis. Attention : la contagion pourrait ramper jusqu'à vos propres terres, d'autant plus que votre domaine est proche et que l'épidémie est féroce. La fureur apocalyptique de la Peste Noire exige encore plus de maîtrise."
+ cdol_bestow_plague_interaction_notification: "[actor.GetTitledFirstName] a déchaîné une peste sur le domaine de [recipient.GetTitledFirstNamePossessive]."
+ cdol_bestow_plague_must_be_witch_tt: "Doit avoir le trait Sorcière ou un secret de Sorcière."
+ cdol_bestow_plague_target_purified_tt: "Le domaine de [recipient.GetShortUINamePossessiveNoTooltip] a été purifié et est protégé contre la pestilence."
+ cdol_bestow_plague_warded_off: "Votre pestilence ne trouve aucune prise — le domaine de [recipient.GetShortUIName] a été purifié contre elle."
+ cdol_bestow_plague_on_cooldown_tt: "Vous avez conféré une peste trop récemment."
+ cdol_bestow_plague_target_recently_plagued_tt: "Le domaine de [recipient.GetShortUINamePossessiveNoTooltip] a récemment souffert d'une peste conférée."
+
+# 0.19.5
+ rule_cdol_expedition_site_locs_setting: "@cdol_icon! #D Filles de la Luxure :#! Répartition permanente des [Concept('dol_expedition','Expedition Site')|E]"
+ setting_cdol_expedition_site_locs_setting_vanilla: "Vanilla/Terrestre (par défaut)"
+ setting_cdol_expedition_site_locs_setting_vanilla_desc: "Les [Concept('dol_expedition','Expedition Sites')|E] sont répartis selon la carte de base de Crusader Kings III. Recommandé pour les parties vanilla, ainsi que pour les conversions totales basées sur la Terre comme Princes of Darkness ou The Fallen Eagle. Utilisé comme solution de secours."
+ setting_cdol_expedition_site_locs_setting_ate: "After The End"
+ setting_cdol_expedition_site_locs_setting_ate_desc: "Les [Concept('dol_expedition','Expedition Sites')|E] sont répartis selon la carte des Amériques telle que dépeinte dans After the End."
+ setting_cdol_expedition_site_locs_setting_agot: "A Game of Thrones"
+ setting_cdol_expedition_site_locs_setting_agot_desc: "Les [Concept('dol_expedition','Expedition Sites')|E] sont répartis selon la carte de Westeros et d'Essos telle que dépeinte dans A Game of Thrones."
+ setting_cdol_expedition_site_locs_setting_lotr: "Le Seigneur des Anneaux"
+ setting_cdol_expedition_site_locs_setting_lotr_desc: "Les [Concept('dol_expedition','Expedition Sites')|E] sont répartis selon la carte de la Terre du Milieu telle que dépeinte dans LotR: Realms in Exile."
+ setting_cdol_expedition_site_locs_setting_warcraft: "Warcraft: Guardians of Azeroth"
+ setting_cdol_expedition_site_locs_setting_warcraft_desc: "Les [Concept('dol_expedition','Expedition Sites')|E] sont répartis selon la carte d'Azeroth telle que dépeinte dans Warcraft: Guardians of Azeroth."
+ setting_cdol_expedition_site_locs_setting_caldaria: "Calradian Kings"
+ setting_cdol_expedition_site_locs_setting_caldaria_desc: "Les [Concept('dol_expedition','Expedition Sites')|E] sont répartis selon la carte de Calradia de Mount & Blade telle que dépeinte dans Calradian Kings."
+ setting_cdol_expedition_site_locs_setting_shogunate: "Shogunate"
+ setting_cdol_expedition_site_locs_setting_shogunate_desc: "Les [Concept('dol_expedition','Expedition Sites')|E] sont répartis selon la carte du Japon telle que dépeinte dans Shogunate."
+ setting_cdol_expedition_site_locs_setting_godherja: "Godherja"
+ setting_cdol_expedition_site_locs_setting_godherja_desc: "Les [Concept('dol_expedition','Expedition Sites')|E] sont répartis selon la carte du monde de Godherja."
+ setting_cdol_expedition_site_locs_setting_ek2: "Elder Kings II"
+ setting_cdol_expedition_site_locs_setting_ek2_desc: "Les [Concept('dol_expedition','Expedition Sites')|E] sont répartis selon la carte de Tamriel telle que dépeinte dans Elder Kings II."
+
+  game_rule_category_dol_spatioquake: "@cdol_icon! #D DOL: [dol_spatioquake_i][dol_spatioquake|E]#!"
+  rule_cdol_spatioquake_timing: "@cdol_icon! #D Daughters of Lust:#! Calendrier des [dol_spatioquake_i][dol_spatioquake|E]"
+  setting_cdol_spatioquake_timing_short_short: "Court - Court"
+  setting_cdol_spatioquake_timing_short_short_desc: "Les [dol_spatioquake_i][dol_spatioquakes|E] se produisent entre #V 365-1000#! jours après avoir été informé, et ont un temps de recharge d'au moins #V 1500#! jours après le dernier impact sismique prédit."
+  setting_cdol_spatioquake_timing_short_normal: "Court - Normal"
+  setting_cdol_spatioquake_timing_short_normal_desc: "Les [dol_spatioquake_i][dol_spatioquakes|E] se produisent entre #V 365-1500#! jours après avoir été informé, et ont un temps de recharge d'au moins #V 2500#! jours après le dernier impact sismique prédit."
+  setting_cdol_spatioquake_timing_short_long: "Court - Long"
+  setting_cdol_spatioquake_timing_short_long_desc: "Les [dol_spatioquake_i][dol_spatioquakes|E] se produisent entre #V 365-2000#! jours après avoir été informé, et ont un temps de recharge d'au moins #V 3650#! jours après le dernier impact sismique prédit."
+  setting_cdol_spatioquake_timing_default: "Par défaut"
+  setting_cdol_spatioquake_timing_default_desc: "Les [dol_spatioquake_i][dol_spatioquakes|E] se produisent entre #V 500-1500#! jours après avoir été informé, et ont un temps de recharge d'au moins #V 2500#! jours après le dernier impact sismique prédit."
+  setting_cdol_spatioquake_timing_long_short: "Long - Court"
+  setting_cdol_spatioquake_timing_long_short_desc: "Les [dol_spatioquake_i][dol_spatioquakes|E] se produisent entre #V 720-1000#! jours après avoir été informé, et ont un temps de recharge d'au moins #V 1500#! jours après le dernier impact sismique prédit."
+  setting_cdol_spatioquake_timing_long_normal: "Long - Normal"
+  setting_cdol_spatioquake_timing_long_normal_desc: "Les [dol_spatioquake_i][dol_spatioquakes|E] se produisent entre #V 720-1500#! jours après avoir été informé, et ont un temps de recharge d'au moins #V 2500#! jours après le dernier impact sismique prédit."
+  setting_cdol_spatioquake_timing_long_long: "Long - Long"
+  setting_cdol_spatioquake_timing_long_long_desc: "Les [dol_spatioquake_i][dol_spatioquakes|E] se produisent entre #V 720-2000#! jours après avoir été informé, et ont un temps de recharge d'au moins #V 3650#! jours après le dernier impact sismique prédit."
+  rule_cdol_asena_power: "@cdol_icon! #D Daughters of Lust:#! Puissance d'Asena"
+  setting_cdol_asena_power_default: "Par défaut"
+  setting_cdol_asena_power_default_desc: "Rien ne changera concernant le niveau de puissance d'Asena."
+  setting_cdol_asena_power_nerfed: "Réduite"
+  setting_cdol_asena_power_nerfed_desc: "Asena commencera avec des caractéristiques plus faibles et recevra moins d'avantages, ce qui, espérons-le, la rendra un peu plus faible."

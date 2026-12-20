@@ -1,0 +1,46 @@
+﻿l_korean:
+  # dol_tgp_house_aspirations_l_english.yml
+  dol_jpn_sensuality_house_power_tt: "#V $dol_jpn_sensuality_house_power$#! [house_aspiration|E](가문 염원)이 요구됩니다."
+
+  # dol_ntls_l_english
+  game_concept_dol_ntls_devour_prisoner_interaction: "$dol_ntls_esoteric_cannibalism_interaction$"
+  game_concept_dol_ntls_devour_prisoner_interaction_desc: "[dol_ntls_fox_spirit|E](구미호/요호)는 $dol_ntls_esoteric_cannibalism_interaction$ 능력을 사용하여 수감자를 처형하고 [dol_ntls_essence_i] [dol_ntls_essence|E], [dol_ntls_lifestyle|E] 경험치를 획득하며, 새로운 꼬리를 얻기 위한 진척도를 가속화할 수 있습니다."
+  game_concept_dol_ntls_devour_lover_interaction: "$dol_esoteric_cannibalism_lover_drain$"
+  game_concept_dol_ntls_devour_lover_interaction_desc: "[dol_ntls_fox_spirit|E](구미호/요호)는 $dol_esoteric_cannibalism_lover_drain$ 능력을 사용하여 최근의 성적 파트너에게 신체적 큰 상해를 입히고 [dol_ntls_essence_i] [dol_ntls_essence|E], [dol_ntls_lifestyle|E] 경험치를 획득하며, 새로운 꼬리를 얻기 위한 진척도를 가속화할 수 있습니다."
+
+  death_foxfire_killer: "[TARGET_CHARACTER.GetUINamePossessive] 여우불에 의해 소각되어 사망함"
+  death_soul_devoured_killer: "[TARGET_CHARACTER.GetUIName]에게 영혼이 추출되고 포식당해 사망함"
+  death_floof_killer: "[TARGET_CHARACTER.GetUINamePossessive] 유난히 푹신한 여우 꼬리에 질식하여 사망함"
+
+  dol_ntls_esoteric_cannibalism_interaction: "수감자 정수 포식"
+  dol_ntls_esoteric_cannibalism_interaction_desc: "수감자를 포식하여 그들의 생명 정수를 흡수함으로써, 당신의 [dol_ntls_essence_i] [dol_ntls_essence|E]을 보충하고 꼬리 성장 진척도를 촉진합니다."
+  dol_msg_devoured_prisoner: "수감자 포식됨"
+
+  dol_esoteric_cannibalism_lover_drain: "연인 포식"
+  dol_esoteric_cannibalism_lover_drain_desc: "최근의 성적 파트너에게 치명적일 수 있는 거대한 신체적 상해를 입혀, 당신의 [dol_ntls_essence_i] [dol_ntls_essence|E]을 보충하고 꼬리 성장 진척도를 촉진합니다."
+  dol_msg_devoured_lover: "연인 포식됨"
+
+  dol_ntls_devour_prisoner_interaction_list: "#ninetails [GetPerk('kitsune_centre_right_2_perk').GetName( GetNullCharacter )] [perk|E]: [dol_ntls_devour_prisoner_interaction|E]"
+  dol_ntls_devour_lover_interaction_list: "#ninetails [GetPerk('kitsune_centre_right_2_perk').GetName( GetNullCharacter )] [perk|E]: [dol_ntls_devour_lover_interaction|E]"
+
+  dol_ntls.0005.t: "$dol_ntls.0010.t$: 새로운 패러다임"
+  dol_ntls.0005.desc: "당신에게 새로 부여된 힘을 이해하려 할 때, 머릿속에서 목소리가 울려 퍼졌습니다. [GetPlayer.Custom('CdolFoxSpiritPatron')]의 목소리일까요?\n\n요점은 다음과 같습니다: [GetPlayer.Custom('CdolFoxSpiritName')]의 대열이 다소 고갈되었기 때문에, 자신의 참된 본성을 받아들이기로 선택한 이들은 신화 속 기억보다 더 빠른 궤도로 천상에 승천할 수 있게 됩니다. 이제 새로운 꼬리를 얻기 위해 지상에서 온전히 한 세기(100년)를 보낼 필요 없이 단 20년만 필요하며, 그 후 시련을 완수하면 됩니다. 더욱이, 꼬리를 얻기 위한 진척도는 인간과의 성적 결합뿐만 아니라, 특히 강력한 [GetPlayer.Custom('CdolFoxSpiritName')]의 경우에는 영혼을 포식함으로써 얻을 수 있습니다."
+  dol_ntls.0005.a: "그렇군."
+
+  # cdol_modifiers_l_english
+  cdol_life_drained_massive_modifier: "생명 포식됨"
+  cdol_life_drained_massive_modifier_desc: "이 캐릭터는 마치 자신의 일부가 뜯겨 먹힌 것처럼 격심한 질병의 고통에 사로잡혔습니다."
+
+  # cdol_game_rules_l_english
+  rule_dol_religions_scatter: "@cdol_icon! #D 욕망의 딸들:#! 릴리트교 신앙 분산"
+  setting_dol_religions_scatter_disabled: "비활성화 (기본값)"
+  setting_dol_religions_scatter_disabled_desc: "게임 시작 시 릴리트교 신앙이 맵 상에 무작위로 분산되어 배치되지 않습니다."
+  setting_dol_religions_scatter_enabled: "활성화"
+  setting_dol_religions_scatter_enabled_desc: "#D 욕망의 딸들:#!에 의해 추가된 각 신앙이 무작위 기존 신앙의 성지 인근에 4~6개의 백작령 규모로 맵 상에 나타납니다. #X 비잔티움 황제의 삶이 조금 더 고달파질 수 있습니다.#!"
+
+  # cdol_decisions_l_english
+  dol_drain_all_prisoners_decision: "모든 수감자 흡수"
+  dol_drain_all_prisoners_decision_confirm: "너희의 생명력은 이제 나의 것이다."
+  dol_drain_all_prisoners_decision_desc: "내 감옥 창살 안에서 썩어가며 나의 처분만을 기다리는 수많은 영혼들이 있습니다. 그들은 내 필요를 위해 더 유용하게 쓰일 수 있을 것입니다."
+  dol_drain_all_prisoners_decision_tooltip: "[cdol_drain_prisoner_interaction|E] [character_interaction|E]를 통해 모든 수감자(혹은 당신의 [cdol_quick_power_i][cdol_sexual_power|E] 한계치에 도달하는 데 필요한 만큼)의 생명력을 신속하게 흡수합니다."
+  dol_drain_all_prisoners_decision_req: "최근에 흡수당하지 않은 수감자가 최소 한 명 이상 존재해야 합니다."

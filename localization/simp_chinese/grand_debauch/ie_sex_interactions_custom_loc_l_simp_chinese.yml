@@ -1,0 +1,29 @@
+﻿l_simp_chinese:
+
+  genitals_interaction_giving: "我[ROOT.Char.Custom2('GenitalsInteractionGiving', SCOPE.sC('second'))]"
+  genitals_interaction_receiving: "[second.GetSheHe][ROOT.Char.Custom2('GenitalsInteractionReceiving', SCOPE.sC('second'))]"
+  genitals_interaction_receiving_with_name: "[second.GetFirstNameNoTooltip][ROOT.Char.Custom2('GenitalsInteractionReceiving', SCOPE.sC('second'))]"
+
+  genitals_interaction_penetrate_giving: "用我的[ROOT.Char.Custom('GetPenetratingAppendage')]进入[second.GetHerHis][second.Custom2('GetPenetratedOrifice', ROOT.Char)]"
+  genitals_interaction_penetrate_receiving: "用[second.GetHerHis][second.Custom('GetPenetratingAppendage')]进入我的[ROOT.Char.Custom2('GetPenetratedOrifice', second)]"
+
+  genitals_interaction_enter_giving: "将我的[ROOT.Char.Custom('GetPenetratingAppendage')]送入[second.GetHerHis][second.Custom2('GetPenetratedOrifice', ROOT.Char)]"
+  genitals_interaction_enter_receiving: "将[second.GetHerHis][second.Custom('GetPenetratingAppendage')]送入我的[ROOT.Char.Custom2('GetPenetratedOrifice', second)]"
+
+  genitals_interaction_push_giving: "将我的[ROOT.Char.Custom('GetPenetratingAppendage')]推入[second.GetHerHis][second.Custom2('GetPenetratedOrifice', ROOT.Char)]"
+  genitals_interaction_push_receiving: "将[second.GetHerHis][second.Custom('GetPenetratingAppendage')]推入我的[ROOT.Char.Custom2('GetPenetratedOrifice', second)]"
+
+  genitals_interaction_shove_giving: "将我的[ROOT.Char.Custom('GetPenetratingAppendage')]猛推入[second.GetHerHis][second.Custom2('GetPenetratedOrifice', ROOT.Char)]"
+  genitals_interaction_shove_receiving: "将[second.GetHerHis][second.Custom('GetPenetratingAppendage')]猛推入我的[ROOT.Char.Custom2('GetPenetratedOrifice', second)]"
+
+  genitals_interaction_thrust_giving: "将我的[ROOT.Char.Custom('GetPenetratingAppendage')]插入[second.GetHerHis][second.Custom2('GetPenetratedOrifice', ROOT.Char)]"
+  genitals_interaction_thrust_receiving: "将[second.GetHerHis][second.Custom('GetPenetratingAppendage')]插入我的[ROOT.Char.Custom2('GetPenetratedOrifice', second)]"
+
+  genitals_interaction_plunge_giving: "将我的[ROOT.Char.Custom('GetPenetratingAppendage')]深深插入[second.GetHerHis][second.Custom2('GetPenetratedOrifice', ROOT.Char)]"
+  genitals_interaction_plunge_receiving: "将[second.GetHerHis][second.Custom('GetPenetratingAppendage')]深深插入我的[ROOT.Char.Custom2('GetPenetratedOrifice', second)]"
+
+  genitals_interaction_take_giving: "用我的[ROOT.Char.Custom('GetPenetratingAppendage')]进入[second.GetHerHis][second.Custom2('GetPenetratedOrifice', ROOT.Char)]"
+  genitals_interaction_take_receiving: "用[second.GetHerHis][second.Custom('GetPenetratingAppendage')]进入我的[ROOT.Char.Custom2('GetPenetratedOrifice', second)]"
+
+  genitals_interaction_fuck_giving: "用我的[ROOT.Char.Custom('GetPenetratingAppendage')]与[second.GetHerHim]在[second.GetHerHis][second.Custom2('GetPenetratedOrifice', ROOT.Char)]交合"
+  genitals_interaction_fuck_receiving: "用[second.GetHerHis][second.Custom('GetPenetratingAppendage')]与我在我的[ROOT.Char.Custom2('GetPenetratedOrifice', second)]交合"

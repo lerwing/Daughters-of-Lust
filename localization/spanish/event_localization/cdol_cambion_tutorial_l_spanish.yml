@@ -1,0 +1,16 @@
+﻿# Translated with Gemini 2.5
+l_spanish:
+  cdol_cambion.0005.t: "[ROOT.Char.Custom('CdolCambionName')|U] Nacido"
+  cdol_cambion.0005.desc: "La semilla corrupta que implanté en [mother.GetFirstName] ha dado fruto, dando como resultado a [child.GetFirstName]."
+  cdol_cambion.0005.a: "¡Bien!"
+  cdol_cambion.0100.t: "Una Proposición Extraña"
+  cdol_cambion.0100.desc: "Fui abordado por una extraña mujer una noche, después de haber realizado mi ritual de transformación de [ROOT.Char.Custom('CdolSuccubusName')]. Afirmó ser una bruja y que \"vino de inmediato tras sentir un pico de energía mágica\".\n\n—[ROOT.Char.GetFirstName], debes ser una [ROOT.Char.Custom('CdolSuccubusName')], ¿no es así? —inquirió. ¿Lo sabe?\n\n—No te preocupes, tu secreto está a salvo conmigo. De hecho, tengo una propuesta para ti —hizo una pausa—. Bien, mi nombre es [cambion_witch.GetFirstName].\n\nEsperé expectante su \"propuesta\".\n\n—Si me ayudas a conseguir un cambion con tus poderes, estoy dispuesta a ofrecerte una compensación. He proporcionado un buen campesino para que le extraigas semen, y quiero que me implantes esa semilla corrompida."
+  cdol_cambion.0100.a: "¿Por qué no?"
+  cdol_cambion.0100.b: "No puedo aceptar esta propuesta."
+  cdol_cambion.0101.t: "$cdol_cambion.0100.t$: Acostándose con la Bruja"
+  cdol_cambion.0101.desc: "After a quick session with the peasant, I felt as though my insides grew hotter. The witch looked at me, having disrobed in the meantime.\n \n\"It is not an issue since we are doing it right after, but if you are to implant demonkin into others, do understand that your core can only hold on to the corrupted semen for so long.\"\n\nHow in [ROOT.Char.Custom('CdolSuccubusPatron')]'s name does she know this?\n\nThe witch laid on the bed, gesturing at me invitingly, \"Now, [ROOT.Char.GetFirstName], show me how a [ROOT.Char.Custom('CdolSuccubusName')] does it."
+  cdol_cambion.0101.a: "Por supuesto."
+  cdol_cambion.0101.a.tt: "#italic As a [GetTrait('cdol_succubus').GetName( GetNullCharacter )], you can implant semen from a male lover, corrupted by your nature, into a subsequent female lover to cause her to be pregnant with a [GetTrait('cdol_cambion').GetName( GetNullCharacter )]. To perform this, you must make love with a male lover, then within a window of 30 days, make love with a female lover. Said female lover will then be impregnated with corrupted seed, and will give birth to a cambion. You will gain a hook on the resulting cambion.#!"
+  cdol_cambion.0102.t: "$cdol_cambion.0100.t$: La Unión"
+  cdol_cambion.0102.desc: "Después de un tiempo, [cambion_witch.GetFirstName] la bruja regresó, con un bebé recién nacido en sus brazos. \"Como prometí, te daré una compensación por tus esfuerzos.\"\n\nMe entregó una bolsa de oro.\n\n\"Mi trabajo contigo aquí ha terminado, pero si consideras que mi compañía es necesaria... no me importaría quedarme un tiempo.\"\n\nMiro al bebé. ¿Es esto realmente un niño demonio? ¿Y es el resultado de nuestra unión aquella noche?"
+  cdol_cambion.0102.a: "De acuerdo"

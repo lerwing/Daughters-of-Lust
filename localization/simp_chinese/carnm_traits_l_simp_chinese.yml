@@ -1,0 +1,10 @@
+﻿l_simp_chinese:
+  multiple_courtiers_gained_carnm_decadent_1_trait_desc: "[courtier_1.GetShortUIName]、[courtier_2.GetShortUIName]以及[THIS.Var(''num_other_relevant_courtiers'').GetValue|V0]名其他廷臣获得了[trait|E]「[GetTrait(''carnm_decadent_court_1'').GetName( GetNullCharacter )]」"
+  multiple_courtiers_gained_carnm_decadent_2_trait_desc: "[courtier_1.GetShortUIName]、[courtier_2.GetShortUIName]以及[THIS.Var(''num_other_relevant_courtiers'').GetValue|V0]名其他廷臣获得了[trait|E]「[GetTrait(''carnm_decadent_court_2'').GetName( GetNullCharacter )]」"
+  trait_carnm_decadent_court: "堕落廷臣"
+  trait_carnm_decadent_court_1: "堕落廷臣"
+  trait_carnm_decadent_court_1_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip]已在充满感官享乐的[GetCourtType(''carnm_court_decadent'').GetName]中度过至少[EmptyScope.ScriptValue(''years_to_gain_court_type_trait'')|0]年，与交际花和闲散贵族朝夕相伴。"
+  trait_carnm_decadent_court_1_desc: "此角色已在充满感官享乐的[GetCourtType('carnm_court_decadent').GetName]中度过至少[EmptyScope.ScriptValue('years_to_gain_court_type_trait')|0]年，与交际花和闲散贵族朝夕相伴。"
+  trait_carnm_decadent_court_2: "尊贵的堕落廷臣"
+  trait_carnm_decadent_court_2_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip]已在充满感官享乐的[GetCourtType(''carnm_court_decadent'').GetName]中度过至少[EmptyScope.ScriptValue(''years_to_gain_court_type_trait'')|0]年，与放荡的交际花和臭名昭著的贵族亲密无间。"
+  trait_carnm_decadent_court_2_desc: "此角色已在充满感官享乐的[GetCourtType('carnm_court_decadent').GetName]中度过至少[EmptyScope.ScriptValue('years_to_gain_court_type_trait')|0]年，与放荡的交际花和臭名昭著的贵族亲密无间。"

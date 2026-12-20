@@ -1,0 +1,14 @@
+﻿l_french:
+
+carnm_consider_sexuality_decision:1 "Reconsidérer sa sexualité"
+carnm_consider_sexuality_decision_desc:1 "Je ne suis plus la personne que j'étais autrefois, et mes goûts ne sont plus ce qu'ils étaient. Il est peut-être temps que je l'accepte."
+carnm_consider_sexuality_decision_tooltip:1 "Choisir une nouvelle [sexuality|El]"
+carnm_not_considering_sexuality:1 "Vous n'avez jamais reconsidéré votre sexualité auparavant"
+carnm_consider_sexuality_decision_confirm:1 "Reconsidérer"
+carnm_consider_sexuality_decision_effect_tooltip:1 "Vous aurez l'occasion de choisir une nouvelle [sexuality|El] ou gardez l'actuelle"
+
+carnm_invite_waifus_decision:1 "Inviter des courtisan·e·s"
+carnm_invite_waifus_decision_desc:1 "La cour de [ROOT.Char.GetPrimaryTitle.GetNameNoTierNoTooltip] est toujours à la recherche de nouveaux délices. D'un claquement de doigts, je peux convoquer une ribambelle de charmantes courtisanes et courtisans pour encore plus de plaisir."
+carnm_invite_waifus_decision_tooltip:1 "Invitez des [characters|El] [GetTrait('lustful').GetName( GetNullCharacter )] and [GetTrait('beauty_good_3').GetName( GetNullCharacter )] à visiter votre cour"
+carnm_invite_waifus_decision_confirm:1 "Envoyez le héraut"
+carnm_invite_waifus_decision_effect_tooltip:1 "Un groupe de [characters|El] [GetTrait('lustful').GetName( GetNullCharacter )] et [GetTrait('beauty_good_3').GetName( GetNullCharacter )] va arriver à votre cour"

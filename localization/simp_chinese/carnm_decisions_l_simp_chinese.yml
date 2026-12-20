@@ -1,0 +1,12 @@
+﻿l_simp_chinese:
+  carnm_consider_sexuality_decision: "反思性取向"
+  carnm_consider_sexuality_decision_confirm: "开始反思"
+  carnm_consider_sexuality_decision_desc: "我已不再是从前的自己，我的欲望也早已变了模样。或许是时候正视这一点，彻底接受新的自我了。"
+  carnm_consider_sexuality_decision_effect_tooltip: "你将有机会选择一个新的 [sexuality|E]，或保留你当前的取向"
+  carnm_consider_sexuality_decision_tooltip: "选择一个新的 [sexuality|E]"
+  carnm_invite_waifus_decision: "召集交际花"
+  carnm_invite_waifus_decision_confirm: "派出使者"
+  carnm_invite_waifus_decision_desc: "[ROOT.Char.GetPrimaryTitle.GetNameNoTierNoTooltip]的宫廷永远渴求更多欢愉。只需我一声令下，便可召来一群可爱的交际花，将享乐推向更高境界。"
+  carnm_invite_waifus_decision_effect_tooltip: "一群[GetTrait('lustful').GetName( GetNullCharacter )]且[GetTrait('beauty_good_3').GetName( GetNullCharacter )]的[characters|E]将抵达你的宫廷"
+  carnm_invite_waifus_decision_tooltip: "召来一群[GetTrait('lustful').GetName( GetNullCharacter )]且[GetTrait('beauty_good_3').GetName( GetNullCharacter )]的[characters|E]入宫"
+  carnm_not_considering_sexuality: "你尚未反思过自己的取向"

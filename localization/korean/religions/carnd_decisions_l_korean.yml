@@ -1,0 +1,20 @@
+﻿# Translated with Gemini
+l_korean:
+
+  carnd_youthful_rulership_abdicate_decision: "퇴위"
+  carnd_youthful_rulership_abdicate_decision_desc: "이제 내 의무를 후계자에게 넘겨줄 때가 되었다. 그는 나를 대신하여 젊음의 불꽃으로 계속 통치할 것이다."
+  carnd_youthful_rulership_abdicate_decision_tooltip: "당신의 [player_heir|E]에게 양위하십시오"
+  carnd_youthful_rulership_abdicate_decision_confirm: "퇴위"
+
+  carnd_xuansu_immortality_decision: "불멸성 획득"
+  carnd_xuansu_immortality_decision_desc: "성스러운 성교의 기술을 통해 우리는 몸을 흐르는 생명의 정수를 정제합니다. 체액을 배양함으로써 육체적 한계를 초월하고 불멸을 이룰 수 있다고 합니다."
+  carnd_xuansu_immortality_decision_tooltip: "성적 본질을 함양하고 깨달음을 얻으십시오"
+  carnd_xuansu_immortality_decision_confirm: "만수무강할지어다!"
+  carnd_had_sex_108_times: "다른 캐릭터와 108번 잠자리를 가졌습니다"
+  carnd_had_sex_times_counter_tooltip: "#약함 (다른 캐릭터와 관계를 가진 횟수: [THIS.Var('carnd_times_had_sex').GetValue|0])#!"
+  carnd_restore_sodom_and_gomorrah_decision: "소돔과 고모라 재건"
+  carnd_restore_sodom_and_gomorrah_decision_desc: "2천여 년 전, 평원의 신성한 도시들은 불과 유황으로 파괴되었습니다. 소돔과 고모라를 재건하는 것은 수천 년간의 여호와 신앙의 억압을 끝내고 모든 [ROOT.Char.GetFaith.GetReligion.GetNameNoTooltip]에게 단결의 외침이 될 것입니다."
+  carnd_restore_sodom_and_gomorrah_decision_tooltip: "평원의 신성한 도시 재건"
+  carnd_negev_becomes_sodom_tooltip: "$c_negev$이 $carnd_sodom$이 됩니다"
+  carnd_kerak_becomes_gomorrah_tooltip: "$c_kerak$이 $carnd_gomorrah$가 됩니다"
+  carnd_restore_sodom_and_gomorrah_decision_confirm: "에덴의 계곡이 다시 태어났습니다"

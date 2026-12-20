@@ -1,0 +1,10 @@
+﻿l_polish:
+
+ carnm_prostitution_random_events.0001.t: "Prostytucja: [ROOT.Char.GetWomanMan|U] ludu"
+ carnm_prostitution_random_events.0001.desc: "Wszystkie oczy są zwrócone na mnie, gdy kroczę uwodzicielsko przez miejski plac. Moi poddani wiedzą, że za odpowiednią monetę każdy z nich mógłby spędzić noc pełną namiętności ze swoim [ROOT.Char.GetTitleAsNameNoTooltip]. Ale czy na pewno?\n\nPrawda jest taka, że dla większości [ROOT.Char.Custom('AttractionWomanManMultiple')] jestem nieosiągalną fantazją. Czy to z powodu mojej klasy społecznej, czy też iście książęcych stawek, które pobieram, moi klienci pochodzą głównie ze szlacheckich domów i zamożnych rodzin kupieckich.\n\nBycie prostytutką o takiej ekskluzywności ma swoje zalety, lecz prosty lud z pewnością doceniłby ten gest, gdybym otworzył dla nich swoje drzwi..."
+ carnm_prostitution_random_events.0001.a: "Obowiązkiem [ROOT.Char.GetTitleAsNameNoTooltip] jest służyć #EMP wszystkim#! [ROOT.Char.GetHerHis] poddanym."
+ carnm_prostitution_random_events.0001.b: "Niech fantazjują o tym, czego nie mogą mieć."
+
+ carnm_prostitution_random_events.0003.t: "Prostytucja: Za zamkniętymi drzwiami"
+ carnm_prostitution_random_events.0003.desc: "W ciepłym blasku świec wielu moich klientów zwierza mi się ze swoich kłopotów. W końcu od kurtyzany oczekuje się, że będzie zarówno dobrą towarzyszką, jak i dobrą kochanką.\n\nSłuchając uważnie [ROOT.Char.Custom('AttractionWomanManMultiple')], którzy pojawiają się i znikają z moich komnat, zdołałem zarówno ulżyć ich sercom, jak i dowiedzieć się kilku interesujących rzeczy o [discovered_secret_owner.Custom2('MyCharacterIntroductionNoComma', ROOT.Char)]..."
+ carnm_prostitution_random_events.0003.a: "Warto będzie znać te informacje."

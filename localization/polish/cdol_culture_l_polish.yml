@@ -1,0 +1,21 @@
+﻿# Translated with Gemini
+l_polish:
+  # 0.13
+  tradition_cdol_homosexual_marriage_name: "Homogamia"
+  tradition_cdol_homosexual_marriage_desc: "W tej kulturze, relacje między osobami tej samej płci są znormalizowane. Osoby tej samej płci mogą zawierać małżeństwa."
+  tradition_cdol_homosexual_marriage_samesex_lover_req: "Ma [lover|E] lub [soulmate|E] tej samej płci, lub wyznaje wiarę, która akceptuje związki jednopłciowe."
+  not_faith_accept_homosexuality_desc: "Głowa [culture_head|E] nie wyznaje [wiary|E], która akceptuje związki jednopłciowe"
+  culture_parameter_homosexuality_marriage_tradition_parameter: "Jednopłciowe [marriage|E] jest dozwolone"
+  tradition_cdol_succubus_acceptance_name: "[GetPlayer.Custom('CdolSuccubusName')|U] Akceptacja"
+  tradition_cdol_succubus_acceptance_desc: "W tej kulturze, [GetPlayer.Custom('CdolSuccubusNamePlural')] żyją obok ludzkich społeczności, a ich istnienie jest uważane za naturalne."
+  tradition_cdol_succubus_acceptance_req: "Głowa kultury musi być [GetPlayer.Custom('CdolSuccubusName')], albo mieć bliskiego członka rodziny albo [spouse|E] być jednym."
+  tradition_cdol_lustborne_warriors_name: "Wojownicy Rozkoszy"
+  tradition_cdol_lustborne_warriors_desc: "Dla wielu pożądanie jest popędem, grzechem. Dla tej kultury pożądanie jest po prostu kolejną formą władzy do ujarzmienia."
+  culture_parameter_cdol_succubus_acceptance_tradition_parameter: "[GetPlayer.Custom('CdolSuccubusNamePlural')|U] są akceptowane w tej kulturze."
+  culture_parameter_cdol_succubus_prowess_buff: "Cecha [GetTrait('cdol_succubus').GetName( GetPlayer )] [trait|E] daje dodatkową @skill_prowess_icon! [prowess|E]"
+  culture_adoption_not_succubus_tt: "Głowa kultury nie jest [GetTrait('cdol_succubus').GetName( GetPlayer )]."
+  # Dummy for error-proofing - loc keys originally from Sappho's Daughter and Medieval Matriarchs
+  tradition_cdol_homosexual_marriage_dummy_name: "Zakazana Wiedza"
+  tradition_cdol_homosexual_marriage_dummy_desc: "Nie powinieneś tego widzieć."
+  culture_parameter_mz_samesex_marriage_tradition_parameter: "Jednopłciowe [marriage|E] jest dozwolone"
+  culture_parameter_sd_samesex_marriage_tradition_parameter: "Jednopłciowe [marriage|E] jest dozwolone"

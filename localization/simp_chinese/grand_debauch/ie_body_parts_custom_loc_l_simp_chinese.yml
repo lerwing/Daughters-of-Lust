@@ -1,0 +1,94 @@
+﻿l_simp_chinese:
+
+  genitals_vagina_name: "[ROOT.Char.Custom('GetVaginaName')]"
+  genitals_penis_name: "[ROOT.Char.Custom('GetPenisName')]"
+
+  genitals_vagina_name_vagina: "阴道"
+  genitals_vagina_name_pussy: "小穴"
+  genitals_vagina_name_cunt: "骚屄"
+  genitals_vagina_name_slit: "蜜缝"
+  genitals_vagina_name_sex: "私处"
+  genitals_vagina_name_depths: "花径"
+  genitals_vagina_name_sheathe: "肉鞘"
+  genitals_vagina_name_womanhood: "玉户"
+  genitals_vagina_name_nethers: "幽谷"
+
+  penetrated_orifice_anus_name: "[ROOT.Char.Custom('GetAnusName')]"
+
+  penetrated_orifice_anus_name_anus: "肛门"
+  penetrated_orifice_anus_name_ass: "后庭"
+  penetrated_orifice_anus_name_asshole: "屁眼"
+  penetrated_orifice_anus_name_rectum: "直肠"
+  penetrated_orifice_anus_name_rear: "后穴"
+  penetrated_orifice_anus_name_rear_entrance: "后门"
+
+  penetrated_orifice_mouth: "嘴"
+
+  vagina_adjective_wet: "湿润的"
+  vagina_adjective_dripping: "滴水的"
+  vagina_adjective_dripping_wet: "湿淋淋的"
+  vagina_adjective_drenched: "湿透的"
+  vagina_adjective_soaking: "浸湿的"
+  vagina_adjective_soaking_wet: "湿漉漉的"
+  vagina_adjective_sopping_wet: "湿透的"
+  vagina_adjective_moist: "潮湿的"
+  vagina_adjective_soaked: "浸透的"
+
+  penis_adjective_erect: "勃起的"
+  penis_adjective_hard: "硬挺的"
+  penis_adjective_stiff: "坚硬的"
+  penis_adjective_rock_hard: "硬如岩石的"
+  penis_adjective_rigid: "僵硬的"
+  penis_adjective_throbbing: "跳动的"
+  penis_adjective_turgid: "肿胀的"
+  penis_adjective_firm: "结实的"
+
+  genitals_penis_name_penis: "阴茎"
+  genitals_penis_name_cock: "肉棒"
+  genitals_penis_name_dick: "鸡巴"
+  genitals_penis_name_member: "阳具"
+  genitals_penis_name_length: "阳根"
+  genitals_penis_name_shaft: "肉茎"
+  genitals_penis_name_manhood: "男根"
+
+  penetrating_appendage_fingers: "手指"
+
+  genitals_vulgar_vagina: "[ROOT.Char.Custom('GetVaginaAdjective')][ROOT.Char.Custom('GetVaginaName')]"
+  genitals_vulgar_penis: "[ROOT.Char.Custom('GetPenisAdjective')][ROOT.Char.Custom('GetPenisName')]"
+  genitals_vulgar_random: "[ROOT.Char.Custom('GetGenitalsVulgarRandom')]"
+
+  genitals_action_rub: "摩擦"
+  genitals_action_rubs: "摩擦着"
+  genitals_action_rubbing: "正在摩擦"
+  genitals_action_stroke: "撸动"
+  genitals_action_strokes: "撸动着"
+  genitals_action_stroking: "正在撸动"
+
+  semen_name: "[ROOT.Char.Custom('GetSemenName')]"
+
+  semen_name_semen: "精液"
+  semen_name_sperm: "精子"
+  semen_name_cum: "精水"
+  semen_name_seed: "种子"
+  semen_name_manly_essence: "阳精"
+  semen_name_seed: "种子"
+  semen_name_milk: "白浊"
+  semen_name_ejaculate: "射精"
+  semen_name_spunk: "白浆"
+
+  orgasm_verb: "[ROOT.Char.Custom('GetOrgasmVerb')]"
+
+  orgasm_verb_orgasm: "高潮"
+  orgasm_verb_cum: "射精"
+  orgasm_verb_climax: "绝顶"
+  orgasm_verb_come: "来了"
+
+  orgasm_verb_third_person: "[ROOT.Char.Custom('GetOrgasmVerbThirdPerson')]"
+
+  orgasm_verb_orgasms: "达到高潮"
+  orgasm_verb_cums: "射了出来"
+  orgasm_verb_climaxes: "登上极乐"
+  orgasm_verb_comes: "到达顶点"
+
+  ie_hips: "臀部"
+  ie_arm: "手臂"

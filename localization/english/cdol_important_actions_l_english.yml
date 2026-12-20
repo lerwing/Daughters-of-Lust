@@ -1,0 +1,23 @@
+﻿l_english:
+  action_CDOL_full_sexual_power: "[cdol_sexual_power_i][cdol_sexual_power|E] Maxed"
+  action_CDOL_full_sexual_power_label: "Use your pent up [cdol_sexual_power_i][cdol_sexual_power|E]."
+  action_CDOL_full_sexual_power_desc: "Your [cdol_sexual_power_i][cdol_sexual_power|E] is maxed out! Use your powers or risk wasting [cdol_sexual_power_i][cdol_sexual_power|E]!"
+  # 0.12 EDIT
+  action_CDOL_full_sexual_power_click: "Click to see your current [cdol_sexual_power_i][cdol_sexual_power|E] maximum limit and unlocked abilities."
+  action_CDOL_empty_pantheon: "Empty Spot in [cdol_pantheon|E]"
+  action_CDOL_empty_pantheon_label: "You can afford to add another deity into your personal [cdol_pantheon|E]."
+  action_CDOL_empty_pantheon_desc: "Your [cdol_pantheon|E] has less than four deities right now. You can add another into your personal pantheon."
+  # 0.12 EDIT
+  action_CDOL_empty_pantheon_click: "Induct another deity into your pantheon through the Pantheon window."
+  # 0.13 ADDITION
+  action_CDOL_bookmark_active_aspiration: "[GetPlayer.Custom('CdolAspirationName')]"
+  action_CDOL_bookmark_active_aspiration_label: ""
+  action_CDOL_bookmark_active_aspiration_desc: "[GetPlayer.Custom('CdolAspirationDesc')]"
+  action_CDOL_bookmark_active_aspiration_click: ""
+
+  # 0.18 ADDITION
+  ## Strictly this (and everything else in the Ninetails module) should be in the dol_ntls_l_english.yml
+  action_dol_ntls_full_essence: "[dol_ntls_essence_i] [dol_ntls_essence|E] Maxed"
+  action_dol_ntls_full_essence_label: "Use your pent up [dol_ntls_essence_i] [dol_ntls_essence|E]."
+  action_dol_ntls_full_essence_desc: "Your [dol_ntls_essence_i] [dol_ntls_essence|E] is maxed out! Use your powers or risk wasting [dol_ntls_essence|E]!"
+  action_dol_ntls_full_essence_click: "Click to see your current [dol_ntls_essence_i] [dol_ntls_essence|E] maximum limit and unlocked abilities."

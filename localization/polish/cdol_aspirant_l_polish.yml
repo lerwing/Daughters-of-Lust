@@ -1,0 +1,21 @@
+﻿# Translated with Gemini
+l_polish:
+  # Succubus Aspirants - 0.10 ADDITION
+  SUCCUBUS_ASPIRANT_CB_NAME: "Aspiracja do [duchy|E]"
+  SUCCUBUS_ASPIRANT_CB_SPECIFIC_NAME: "Inwazja aspiranta na [TITLE.GetBaseName]"
+  SUCCUBUS_ASPIRANT_WAR_NAME: "$ORDER$ [ATTACKER.GetPrimaryTitle.GetAdjective] Inwazja Aspiranta na [TITLE.GetBaseName]"
+  SUCCUBUS_ASPIRANT_WAR_NAME_BASE: "[ATTACKER.GetPrimaryTitle.GetAdjective][DEFENDER.GetPrimaryTitle.GetName]"
+  cdol_transformation.2000.t: "Pokusa Za Kurtyną"
+  cdol_transformation.2000.desc: "Jako kobieta rządząca królestwem, gdzie zazwyczaj to mężczyźni przejmują dowodzenie, nie mogłam nie czuć niepokoju. Otaczają mnie zagrożenia wojną i pretendentami, ale także ryzyko utraty tego terytorium mniej gwałtownymi środkami. Aby przetrwać i utrzymać moją domenę, potrzeba być może czegoś więcej niż tylko sprytu. Pewnego dnia, gdy udaję się do moich komnat, rozbrzmiewa głos. #d;italic \"Twoje lęki i zmagania... znamy aż za dobrze, [ROOT.GetCharacter.GetTitledFirstNameNoTooltip]. Co do tego, kim jesteśmy – to nie ma znaczenia, ale jeśli musisz wiedzieć, jesteśmy wysłannikami [ROOT.GetCharacter.Custom('CdolSuccubusPatron')].\"#! [ROOT.GetCharacter.Custom('CdolSuccubusPatron')]? To jest z pewnością dziwaczne. \"Oferujemy ci porozumienie. W ręku naszego patrona spoczywa ogromna moc, byś mogła stworzyć własne dziedzictwo – lecz jeśli zdecydujesz się zaakceptować, staniesz się pariasem wśród śmiertelników."
+  cdol_transformation.2000.a: "Wysoka cena za dziedzictwo."
+  succubus_conqueror_flavor: "#d Akceptujesz ofertę głosu i zostaniesz przekształcona w [ROOT.GetCharacter.Custom('CdolSuccubusName')]! Ta transformacja jest permanentna, a ty otrzymasz pomoc w celu stworzenia własnego królestwa. Głos odejdzie, gdy uzna ten cel za osiągnięty – do tego czasu twoje królestwo i twoja [ROOT.GetCharacter.Custom('CdolSuccubusName')] natura jest twoją własną odpowiedzialnością do ochrony.#!"
+  cdol_transformation.2000.b: "Nie warto tańczyć z diabłem."
+  cdol_transformation.2001.t: "Umierająca Pokusa"
+  cdol_transformation.2001.desc: "Wydaje się, że z tego czy innego powodu, obecność tych, którzy podawali się za wysłanników [ROOT.GetCharacter.Custom('CdolSuccubusPatron')], zanikła. Czułem się, jakby część mnie opuściła moje jestestwo tamtego dnia. #d;italic \"[ROOT.GetCharacter.GetTitledFirstNameNoTooltip], nasz patron [ROOT.GetCharacter.Custom('CdolSuccubusPatron')] przyniósł ci niezgłębioną moc, lecz roztrwoniłeś ją całą. To, co posiadasz do tej pory, pozostanie twoje, lecz dary, które przynosimy, nie będą już twoje.\"#!"
+  cdol_transformation.2001.a: "Niech tak będzie."
+  succubus_conqueror_end_flavor: "#n Jesteś teraz sam.#!"
+  cdol_transformation.2002.t: "Nasycona Pokusa"
+  cdol_transformation.2002.desc: "Przez próby i udręki, i przy wsparciu [ROOT.GetCharacter.Custom('CdolSuccubusPatron')], wywalczyłam własne królestwo - [ROOT.Char.GetPrimaryTitle.GetBaseNameNoTooltip]. Mając własną bazę władzy, moje dziedzictwo jest, przynajmniej na razie, bezpieczne. #d;italic \"[ROOT.GetCharacter.GetTitledFirstNameNoTooltip], nie zawiodłaś naszej patronki [ROOT.GetCharacter.Custom('CdolSuccubusPatron')],\"#! głos przemówił do mnie.#d;italic \"Okazałaś się godna tych darów, które ci powierzono.\"#! Ta moc przyniosła mi rozległą domenę, ale zawsze może być coś więcej. Może mogłabym walczyć o sprawę [ROOT.GetCharacter.Custom('CdolSuccubusName')]?"
+  cdol_transformation.2002.a: "Wszystko jest dobrze i pięknie na świecie."
+  cdol_transformation.2002.b: "Zapoczątkuję nową erę dla [ROOT.GetCharacter.Custom('CdolSuccubusNamePlural')]!"
+  succubus_conqueror_good_end_flavor: "#p [ROOT.GetCharacter.Custom('CdolSuccubusPatron')] przesyła pozdrowienia. Dobra robota.#!"

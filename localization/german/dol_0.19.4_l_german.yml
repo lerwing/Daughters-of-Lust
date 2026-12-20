@@ -1,0 +1,96 @@
+﻿l_german: 
+# Lyskorie: For additional content in 0.19.4
+ # Big thanks to Talski
+ 
+ # cdol_ability_tooltips_l_english.yml
+ cdol_bestow_plague_unlocked_tooltip: "$cdol_you_unlocked$[cdol_bestow_plague_interaction|E]"
+ cdol_bestow_plague_list_tooltip: "[EmptyScope.ScriptValue('cdol_bestow_plague_succubus_mastery_level')|0]: [cdol_bestow_plague_interaction|E]"
+ cdol_purify_realm_unlocked_tooltip: "$cdol_you_unlocked$[cdol_purify_realm_decision|E]"
+ cdol_purify_realm_list_tooltip: "[EmptyScope.ScriptValue('cdol_purify_realm_succubus_mastery_level')|0]: [cdol_purify_realm_decision|E]"
+ cdol_cleanse_court_unlocked_tooltip: "$cdol_you_unlocked$[cdol_cleanse_court_decision|E]"
+ cdol_cleanse_court_list_tooltip: "[EmptyScope.ScriptValue('cdol_cleanse_court_succubus_mastery_level')|0]: [cdol_cleanse_court_decision|E]"
+
+ # cdol_decisions_l_english.yml
+ # Purify Realm
+ cdol_purify_realm_decision: "Reich reinigen"
+ cdol_purify_realm_decision_desc: "Pestilenz ist ein zweischneidiges Schwert. Ich kann meine Macht in das Fundament meines Reiches gießen – um jede Pestilenz, die darin wuchert, auszumerzen und mein Land vor Ansteckung zu bewahren, sei es durch die Natur oder das Werk eines rivalisierenden [GetPlayer.Custom('CdolSuccubusName')], auf Jahre hinaus."
+ cdol_purify_realm_decision_tooltip: "Nutze [cdol_sexual_power_i][cdol_sexual_power|E], um jede Pest in deinem Reich zu ersticken und es vor neuen Ausbrüchen zu schützen"
+ cdol_purify_realm_decision_notification: "Dein Reich ist gereinigt und vor Pestilenz geschützt."
+ cdol_purify_realm_decision_confirm: "Lass keine Pestilenz berühren, was mein ist."
+ cdol_purify_realm_effect_tt: "Zwinge jede aktive Pest in deinem Reich in ihren schwächsten Zustand und schütze dein Reich vor neuen Ausbrüchen – ob natürlich oder verliehen – für #V [EmptyScope.ScriptValue('cdol_purify_realm_cooldown_years')|0]#! Jahre."
+ cdol_purify_realm_on_cooldown_tt: "Dein Reich ist bereits gereinigt."
+ # Cleanse Court
+ cdol_cleanse_court_decision: "Hof säubern"
+ cdol_cleanse_court_decision_desc: "Krankheit ist ein langsames Gift in jedem Saal – und meiner verdient Besseres, als zu verrotten. Ich kann meine Macht wie ein brechendes Fieber durch diese Gemächer waschen: jede Krankheit, jeder zehrende Fäulnis, jede Pocke, die man sich in eines anderen Bett geholt hat, in einem einzigen warmen Rausch hinweggebrannt. Mögen sie alle wieder ganz erwachen – und dankbar."
+ cdol_cleanse_court_decision_tooltip: "Nutze [cdol_sexual_power_i][cdol_sexual_power|E], um deinen gesamten Hof von jeder Krankheit, jedem Leiden und jeder Pocke zu heilen"
+ cdol_cleanse_court_decision_confirm: "Sei rein und sei mein."
+ cdol_cleanse_court_decision_notification: "Dein Hof ist gesäubert — jede Krankheit, jedes Leiden und jede Pocke ist hinweggewaschen."
+ cdol_cleanse_court_effect_tt: "Heile dich selbst und jeden [courtier|E] an deinem Hof von sämtlichen Krankheiten, Leiden und sexuell übertragbaren Gebrechen."
+
+ # cdol_game_concepts_l_english.yml
+ game_concept_cdol_bestow_plague_interaction: "$cdol_bestow_plague_interaction$"
+ game_concept_cdol_bestow_plague_interaction_desc: "Eine [cdol_succubus|E] mit einer [cdol_succubus_mastery_level|E] von [EmptyScope.ScriptValue('cdol_bestow_plague_succubus_mastery_level')|0] kann diese [character_interaction|E] nutzen, um eine tödliche Epidemie ihrer Wahl über das Reich eines anderen [character|E] hereinbrechen zu lassen."
+ game_concept_cdol_purify_realm_decision: "$cdol_purify_realm_decision$"
+ game_concept_cdol_purify_realm_decision_desc: "Eine [cdol_succubus|E] mit einer [cdol_succubus_mastery_level|E] von [EmptyScope.ScriptValue('cdol_purify_realm_succubus_mastery_level')|0] kann diese [decision|E] nutzen, um Pestilenz aus ihrem Reich zu tilgen und es für [EmptyScope.ScriptValue('cdol_purify_realm_cooldown_years')|0] Jahre vor neuen Ausbrüchen - ob natürlich oder verliehen - zu schützen."
+ game_concept_cdol_cleanse_court_decision: "$cdol_cleanse_court_decision$"
+ game_concept_cdol_cleanse_court_decision_desc: "Eine [cdol_succubus|E] mit einer [cdol_succubus_mastery_level|E] von [EmptyScope.ScriptValue('cdol_cleanse_court_succubus_mastery_level')|0] kann diese [decision|E] nutzen, um jedes Mitglied ihres Hofes – sich selbst eingeschlossen – von sämtlichen Krankheiten, Leiden und Pocken, einschließlich sexuell übertragbarer, zu heilen."
+
+ # cdol_game_rules_l_english.yml
+ rule_dol_succubus_artifact_availability: "@cdol_icon! #D Töchter der Lust:# Verfügbarkeit einzigartiger [artifact|E]"
+ setting_dol_succubus_artifact_availability_succonly: "Begrenzt"
+ setting_dol_succubus_artifact_availability_succonly_desc: "Nur [cdol_succubi|E] und [dol_ntls_fox_spirit|E] können einzigartige [artifacts|E] durch [Concept('dol_expedition','Expeditionen')|E] und [dol_reliquary_i] [dol_reliquaries|E] finden"
+ setting_dol_succubus_artifact_availability_all: "Alle (Standard)"
+ setting_dol_succubus_artifact_availability_all_desc: "Alle Charaktere können einzigartige [artifacts|E] durch [Concept('dol_expedition','Expeditionen')|E] und [dol_reliquary_i] [dol_reliquaries|E] finden"
+
+ # cdol_interactions_l_english.yml
+ cdol_bestow_plague_interaction: "Pest verleihen"
+ cdol_bestow_plague_interaction_desc: "Kanalisiere [cdol_sexual_power_i][cdol_sexual_power|E], um eine tödliche Epidemie über das Heimatreich von [recipient.GetShortUINamePossessiveNoTooltip] hereinbrechen zu lassen – kein Anfassen oder Treffen nötig. Vorsicht: die Ansteckung könnte in dein eigenes Land zurückkriechen, umso mehr, je näher dein Reich liegt und je heftiger der Ausbruch ist. Die apokalyptische Wut des Schwarzen Todes erfordert noch größere Meisterschaft."
+ cdol_bestow_plague_interaction_notification: "[actor.GetTitledFirstName] hat eine Pest über das Reich von [recipient.GetTitledFirstNamePossessive] hereinbrechen lassen."
+ cdol_bestow_plague_must_be_witch_tt: "Muss das Hexen-Merkmal oder ein Hexengeheimnis haben."
+ cdol_bestow_plague_target_purified_tt: "Das Reich von [recipient.GetShortUINamePossessiveNoTooltip] wurde gereinigt und ist vor Pestilenz geschützt."
+ cdol_bestow_plague_warded_off: "Deine Pestilenz findet keinen Halt — das Reich von [recipient.GetShortUIName] wurde davor geschützt."
+ cdol_bestow_plague_on_cooldown_tt: "Du hast vor Kurzem eine Pest verliehen."
+ cdol_bestow_plague_target_recently_plagued_tt: "Das Reich von [recipient.GetShortUINamePossessiveNoTooltip] hat kürzlich unter einer verliehenen Pest gelitten."
+
+# 0.19.5
+ rule_cdol_expedition_site_locs_setting: "@cdol_icon! #D Töchter der Lust:#! Permanente Verteilung von [Concept('dol_expedition','Expedition Site')|E]"
+ setting_cdol_expedition_site_locs_setting_vanilla: "Vanilla/Erdähnlich (Standard)"
+ setting_cdol_expedition_site_locs_setting_vanilla_desc: "[Concept('dol_expedition','Expedition Sites')|E] werden basierend auf der Vanilla-Karte von Crusader Kings III verteilt. Empfohlen für Vanilla-Spieldurchgänge sowie für erdgebundene Total Conversions wie Princes of Darkness oder The Fallen Eagle. Wird als Rückfalloption verwendet."
+ setting_cdol_expedition_site_locs_setting_ate: "After The End"
+ setting_cdol_expedition_site_locs_setting_ate_desc: "[Concept('dol_expedition','Expedition Sites')|E] werden basierend auf der Karte von Amerika verteilt, wie sie in After the End dargestellt ist."
+ setting_cdol_expedition_site_locs_setting_agot: "A Game of Thrones"
+ setting_cdol_expedition_site_locs_setting_agot_desc: "[Concept('dol_expedition','Expedition Sites')|E] werden basierend auf der Karte von Westeros und Essos verteilt, wie sie in A Game of Thrones dargestellt ist."
+ setting_cdol_expedition_site_locs_setting_lotr: "Der Herr der Ringe"
+ setting_cdol_expedition_site_locs_setting_lotr_desc: "[Concept('dol_expedition','Expedition Sites')|E] werden basierend auf der Karte von Mittelerde verteilt, wie sie in LotR: Realms in Exile dargestellt ist."
+ setting_cdol_expedition_site_locs_setting_warcraft: "Warcraft: Guardians of Azeroth"
+ setting_cdol_expedition_site_locs_setting_warcraft_desc: "[Concept('dol_expedition','Expedition Sites')|E] werden basierend auf der Karte von Azeroth verteilt, wie sie in Warcraft: Guardians of Azeroth dargestellt ist."
+ setting_cdol_expedition_site_locs_setting_caldaria: "Calradian Kings"
+ setting_cdol_expedition_site_locs_setting_caldaria_desc: "[Concept('dol_expedition','Expedition Sites')|E] werden basierend auf der Karte von Calradia aus Mount & Blade verteilt, wie sie in Calradian Kings dargestellt ist."
+ setting_cdol_expedition_site_locs_setting_shogunate: "Shogunate"
+ setting_cdol_expedition_site_locs_setting_shogunate_desc: "[Concept('dol_expedition','Expedition Sites')|E] werden basierend auf der Karte von Japan verteilt, wie sie in Shogunate dargestellt ist."
+ setting_cdol_expedition_site_locs_setting_godherja: "Godherja"
+ setting_cdol_expedition_site_locs_setting_godherja_desc: "[Concept('dol_expedition','Expedition Sites')|E] werden basierend auf der Karte der Welt von Godherja verteilt."
+ setting_cdol_expedition_site_locs_setting_ek2: "Elder Kings II"
+ setting_cdol_expedition_site_locs_setting_ek2_desc: "[Concept('dol_expedition','Expedition Sites')|E] werden basierend auf der Karte von Tamriel verteilt, wie sie in Elder Kings II dargestellt ist."
+
+  game_rule_category_dol_spatioquake: "@cdol_icon! #D DOL: [dol_spatioquake_i][dol_spatioquake|E]#!"
+  rule_cdol_spatioquake_timing: "@cdol_icon! #D Daughters of Lust:#! [dol_spatioquake_i][dol_spatioquake|E]-Timing"
+  setting_cdol_spatioquake_timing_short_short: "Kurz - Kurz"
+  setting_cdol_spatioquake_timing_short_short_desc: "[dol_spatioquake_i][dol_spatioquakes|E] treten zwischen #V 365-1000#! Tagen nach der Benachrichtigung auf und haben eine Abklingzeit von mindestens #V 1500#! Tagen nach dem letzten vorhergesagten Bebeneinschlag."
+  setting_cdol_spatioquake_timing_short_normal: "Kurz - Normal"
+  setting_cdol_spatioquake_timing_short_normal_desc: "[dol_spatioquake_i][dol_spatioquakes|E] treten zwischen #V 365-1500#! Tagen nach der Benachrichtigung auf und haben eine Abklingzeit von mindestens #V 2500#! Tagen nach dem letzten vorhergesagten Bebeneinschlag."
+  setting_cdol_spatioquake_timing_short_long: "Kurz - Lang"
+  setting_cdol_spatioquake_timing_short_long_desc: "[dol_spatioquake_i][dol_spatioquakes|E] treten zwischen #V 365-2000#! Tagen nach der Benachrichtigung auf und haben eine Abklingzeit von mindestens #V 3650#! Tagen nach dem letzten vorhergesagten Bebeneinschlag."
+  setting_cdol_spatioquake_timing_default: "Standard"
+  setting_cdol_spatioquake_timing_default_desc: "[dol_spatioquake_i][dol_spatioquakes|E] treten zwischen #V 500-1500#! Tagen nach der Benachrichtigung auf und haben eine Abklingzeit von mindestens #V 2500#! Tagen nach dem letzten vorhergesagten Bebeneinschlag."
+  setting_cdol_spatioquake_timing_long_short: "Lang - Kurz"
+  setting_cdol_spatioquake_timing_long_short_desc: "[dol_spatioquake_i][dol_spatioquakes|E] treten zwischen #V 720-1000#! Tagen nach der Benachrichtigung auf und haben eine Abklingzeit von mindestens #V 1500#! Tagen nach dem letzten vorhergesagten Bebeneinschlag."
+  setting_cdol_spatioquake_timing_long_normal: "Lang - Normal"
+  setting_cdol_spatioquake_timing_long_normal_desc: "[dol_spatioquake_i][dol_spatioquakes|E] treten zwischen #V 720-1500#! Tagen nach der Benachrichtigung auf und haben eine Abklingzeit von mindestens #V 2500#! Tagen nach dem letzten vorhergesagten Bebeneinschlag."
+  setting_cdol_spatioquake_timing_long_long: "Lang - Lang"
+  setting_cdol_spatioquake_timing_long_long_desc: "[dol_spatioquake_i][dol_spatioquakes|E] treten zwischen #V 720-2000#! Tagen nach der Benachrichtigung auf und haben eine Abklingzeit von mindestens #V 3650#! Tagen nach dem letzten vorhergesagten Bebeneinschlag." 
+  rule_cdol_asena_power: "@cdol_icon! #D Daughters of Lust:#! Asenas Stärke"
+  setting_cdol_asena_power_default: "Standard"
+  setting_cdol_asena_power_default_desc: "An Asenas Machtstufen ändert sich nichts."
+  setting_cdol_asena_power_nerfed: "Verringert"
+  setting_cdol_asena_power_nerfed_desc: "Asena beginnt mit niedrigeren Werten und erhält weniger Zuwendungen, was sie hoffentlich etwas schwächer macht."

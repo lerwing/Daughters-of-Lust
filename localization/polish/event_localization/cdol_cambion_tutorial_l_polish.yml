@@ -1,0 +1,16 @@
+﻿# Translated with Gemini
+l_polish:
+  cdol_cambion.0005.t: "[ROOT.Char.Custom('CdolCambionName')|U] Urodzony"
+  cdol_cambion.0005.desc: "Skażone nasienie, które wszczepiłam w [mother.GetFirstName], wydało owoc, w wyniku czego narodziło się [child.GetFirstName]."
+  cdol_cambion.0005.a: "Dobrze!"
+  cdol_cambion.0100.t: "Dziwna propozycja"
+  cdol_cambion.0100.desc: "Pewnej nocy, po odprawieniu mojego rytuału transformacji w [ROOT.Char.Custom('CdolSuccubusName')], podeszła do mnie dziwna kobieta. Twierdziła, że jest wiedźmą i że „natychmiast przyszła po wyczuciu skoku energii magicznej”. „[ROOT.Char.GetFirstName], musisz być [ROOT.Char.Custom('CdolSuccubusName')], prawda?” zapytała. Ona wie? „Nie martw się, twój sekret jest u mnie bezpieczny. Właściwie, mam dla ciebie propozycję” – zawiesiła głos. „Tak, nazywam się [cambion_witch.GetFirstName].” Czekałem z niecierpliwością na jej „propozycję”. „Jeśli pomożesz mi zdobyć podmieńca za pomocą swoich mocy, jestem gotowa zapewnić ci rekompensatę. Zapewniłam ci dobrego chłopa, od którego możesz zebrać nasienie, i chcę, abyś wszczepiła to skażone nasienie we mnie.”"
+  cdol_cambion.0100.a: "Dlaczego nie?"
+  cdol_cambion.0100.b: "Nie mogę zaakceptować tej propozycji."
+  cdol_cambion.0101.t: "$cdol_cambion.0100.t$: Uwodzenie Wiedźmy"
+  cdol_cambion.0101.desc: "Po krótkiej sesji z wieśniaczką poczułem, że moje wnętrzności zrobiły się gorętsze. Wiedźma spojrzała na mnie, rozbierając się w międzyczasie.\n\n\"To nie jest problem, skoro robimy to zaraz potem, ale jeśli masz wszczepiać demonkina innym, zrozum, że twoje jądro może utrzymać zepsute nasienie tylko przez pewien czas.\"\n\nSkąd, na imię [ROOT.Char.Custom('CdolSuccubusPatron')] ona o tym wie?\n\nWiedźma położyła się na łóżku, gestykulując do mnie zachęcająco: \"Teraz, [ROOT.Char.GetFirstName], pokaż mi, jak [ROOT.Char.Custom('CdolSuccubusName')] to robi."
+  cdol_cambion.0101.a: "Oczywiście."
+  cdol_cambion.0101.a.tt: "#italic Jako [GetTrait('cdol_succubus').GetName( GetNullCharacter )], możesz wszczepić nasienie od męskiego kochanka, zepsute przez twoją naturę, do kolejnej kochanki, aby spowodować, że będzie w ciąży z [GetTrait('cdol_cambion').GetName( GetNullCharacter )]. Aby to zrobić, musisz kochać się z mężczyzną, a następnie w ciągu 30 dni kochać się z kobietą. Wspomniana kobieta zostanie następnie zapłodniona zepsutym nasieniem i urodzi kambiona. Zdobędziesz hak na powstałego kambiona."
+  cdol_cambion.0102.t: "$cdol_cambion.0100.t$: Unia"
+  cdol_cambion.0102.desc: "Po pewnym czasie, [cambion_witch.GetFirstName] wiedźma wróciła, w jej objęciach nowonarodzone dziecko. \"Jak obiecałam, zapewnię ci rekompensatę za twoje wysiłki.\" Podała mi worek złota. \"Moja praca z tobą tutaj jest skończona, ale jeśli uznasz moją obecność za konieczną... nie miałabym nic przeciwko pozostaniu na jakiś czas.\" Patrzę na dziecko. Czy to naprawdę demoniczne dziecko? I czy to jest wynik naszego zjednoczenia tamtej nocy?"
+  cdol_cambion.0102.a: "W porządku"

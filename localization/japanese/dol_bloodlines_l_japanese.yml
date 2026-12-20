@@ -1,0 +1,64 @@
+﻿# Translated with Gemini
+l_japanese:
+  # Compatibility with the Bloodlines mod by Saltfish, zswzxc and 放生莲 (https://steamcommunity.com/sharedfiles/filedetails/?id=3121464709)
+  dol_bloodline_desc_invisible: "血脈" # Do not change/translate - breaks scripted gui otherwise
+  dol_bloodline_desc_no: ""
+  # DOL's localization starts here
+  ## Additional localization so that these "traits" show up with desc if Bloodlines are not loaded.
+  ### The scripted GUI here is necessary to parse the condition to check for the global var of Historical Bloodlines - parsing it directly in traits cause CTD
+  trait_cdol_lilith_bloodline: "リリスの聖なる血"
+  trait_cdol_lilith_bloodline_desc: "リリスは最初の女性でありサキュバスであり、原初の欲望の擬人化であった。アダムとアブラハムの神に対する不服従のため、彼女はエデンの園から追放された。多くの女性が彼女の血を、時代を経て薄めながらも受け継いでいるが、彼女たちはしばしばその真実を否定する。"
+  trait_cdol_lilith_bloodline_desc_switch: "[GetTitleByKey('d_dol_lilith_bloodline').GetNameNoTierNoTooltip]"
+  trait_cdol_lust_sovereign_bloodline: "淫欲の君主の血"
+  trait_cdol_lust_sovereign_bloodline_desc: "[GetGlobalVariable('cdol_lust_sovereign_bloodline').GetCharacter.GetCharacterViewNameNicknamedNoTooltip]は、色欲領の創始者たる[GetPlayer.Custom('CdolSuccubusName')]であり、その力と腕前は[GetGlobalVariable('cdol_lust_sovereign_bloodline').GetCharacter.GetHerHis]同族に知られ、[GetGlobalVariable('cdol_lust_sovereign_bloodline').GetCharacter.GetHerHis]敵には恐れられている強力な[GetPlayer.Custom('CdolSuccubusName')]であった。"
+  trait_cdol_lust_sovereign_bloodline_desc_switch: "[GetTitleByKey('d_dol_lust_sovereign_bloodline').GetNameNoTierNoTooltip]"
+  trait_cdol_helen_bloodline: "ヘレンの子供たち"
+  trait_cdol_helen_bloodline_desc: "説明"
+  trait_cdol_helen_bloodline_desc_switch: "[GetTitleByKey('d_dol_helen_bloodline').GetNameNoTierNoTooltip]"
+  Helen_of_Troy: "トロイのヘレン"
+  # Queen of Sheba doesn't really have a name outside of Arabic and Ethiopic traditions
+  Queen_of_Sheba: "マケダ・シバ"
+  trait_cdol_sheba_bloodline: "シバの王統"
+  trait_cdol_sheba_bloodline_desc: "説明"
+  trait_cdol_sheba_bloodline_desc_switch: "[GetTitleByKey('d_dol_sheba_bloodline').GetNameNoTierNoTooltip]"
+
+  trojan_opinion: "トロイの[opinion|E]"
+  macedonian_opinion: "マケドニア人の[opinion|E]"
+  carnd_lilith_religion_opinion: "リリス主義者[opinion|E]"
+  carnd_lilith_pagan_religion_opinion: "異教徒リリス主義者[opinion|E]"
+  bedouin_opinion: "ベドウィンの[opinion|E]"
+  yemeni_opinion: "イエメン人[opinion|E]"
+  ethiopian_opinion: "エチオピア人の[opinion|E]"
+  TRAIT_FLAG_DESC_cdol_has_succubus_ancestry: "May [GetDecisionWithKey('cdol_awaken_succubus_ancestry_decision').GetName]"
+
+  # Jank nonsense
+  d_dol_lilith_bloodline: "$trait_cdol_lilith_bloodline_desc$"
+  d_dol_lilith_bloodline_adj: ""
+  d_dol_lust_sovereign_bloodline: "$trait_cdol_lust_sovereign_bloodline_desc$"
+  d_dol_lust_sovereign_bloodline_adj: ""
+  d_dol_helen_bloodline: "$trait_cdol_helen_bloodline_desc$"
+  d_dol_helen_bloodline_adj: ""
+  d_dol_sheba_bloodline: "$trait_cdol_sheba_bloodline_desc$"
+  d_dol_sheba_bloodline_adj: ""
+
+  # 0.18
+  pecheneg_opinion: "$pecheneg$ [opinion|E]"
+  cuman_opinion: "$cuman$ [opinion|E]"
+  khazar_opinion: "$khazar$ [opinion|E]"
+  bolghar_opinion: "$bolghar$ [opinion|E]"
+  bashkir_opinion: "$bashkir$ [opinion|E]"
+  avar_opinion: "$avar$ [opinion|E]"
+  karluk_opinion: "$karluk$ [opinion|E]"
+  kimek_opinion: "$kimek$ [opinion|E]"
+  kipchak_opinion: "$kipchak$ [opinion|E]"
+  laktan_opinion: "$laktan$ [opinion|E]"
+  kirghiz_opinion: "$kirghiz$ [opinion|E]"
+  uyghur_opinion: "$uyghur$ [opinion|E]"
+  yughur_opinion: "$yughur$ [opinion|E]"
+  uriankhai_opinion: "$uriankhai$ [opinion|E]"
+  chuvash_opinion: "$chuvash$ [opinion|E]"
+  shatuo_opinion: "$shatuo$ [opinion|E]"
+  ongud_opinion: "$ongud$ [opinion|E]"
+  turkmen_opinion: "$turkmen$ [opinion|E]"
+  carnd_lilith_sinitic_religion_opinion: "$carnd_lilith_sinitic_religion$ [opinion|E]"
+  dol_lilith_dharmic_religion_opinion: "$dol_lilith_dharmic_religion$ [opinion|E]"

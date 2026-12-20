@@ -1,0 +1,20 @@
+﻿# Translated with Gemini
+l_russian:
+
+  carnd_youthful_rulership_abdicate_decision: "Отречься от престола"
+  carnd_youthful_rulership_abdicate_decision_desc: "Пришло время передать свои обязанности наследнику, который продолжит править с юношеским огнём вместо меня."
+  carnd_youthful_rulership_abdicate_decision_tooltip: "Отречься в пользу своего [player_heir|E]"
+  carnd_youthful_rulership_abdicate_decision_confirm: "Отречься от престола"
+
+  carnd_xuansu_immortality_decision: "Достигнуть бессмертия"
+  carnd_xuansu_immortality_decision_desc: "Через священное искусство секса мы очищаем жизненную эссенцию, что течет по нашим телам. Говорят, что, культивируя гуморы, мы можем превзойти наши физические ограничения и достичь бессмертия."
+  carnd_xuansu_immortality_decision_tooltip: "Развивайте свою сексуальную сущность и достигните просветления"
+  carnd_xuansu_immortality_decision_confirm: "Я буду жить десять тысяч лет!"
+  carnd_had_sex_108_times: "Вы возлежали с другими персонажами 108 раз"
+  carnd_had_sex_times_counter_tooltip: "#weak (Количество раз, проведённых с другими персонажами: [THIS.Var('carnd_times_had_sex').GetValue|0])#!"
+  carnd_restore_sodom_and_gomorrah_decision: "Восстановить Содом и Гоморру"
+  carnd_restore_sodom_and_gomorrah_decision_desc: "Более двух тысяч лет назад священные города равнины были уничтожены огнем и серой. Восстановление Содома и Гоморры положит конец тысячелетиям иеговистского угнетения и послужит призывом к объединению для всех [ROOT.Char.GetFaith.GetReligion.GetNameNoTooltip]."
+  carnd_restore_sodom_and_gomorrah_decision_tooltip: "Восстановите священные города равнины"
+  carnd_negev_becomes_sodom_tooltip: "$c_negev$ становится $carnd_sodom$"
+  carnd_kerak_becomes_gomorrah_tooltip: "$c_kerak$ становится $carnd_gomorrah$"
+  carnd_restore_sodom_and_gomorrah_decision_confirm: "Долина Эдема возрождена"

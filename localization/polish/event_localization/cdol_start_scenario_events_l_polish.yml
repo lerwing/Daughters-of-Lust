@@ -1,0 +1,13 @@
+﻿# Translated with Gemini 2.5
+l_polish:
+  cdol_start_scenario.0100.t: "Córka Lubieżności"
+  cdol_start_scenario.0100.intro: "Badając genealogię mojego szlachetnego rodu, dokonałem niepokojącego odkrycia.\n\nOpowieści ludowe [ROOT.Char.GetPrimaryTitle.GetNameNoTierNoTooltip] mówią o kuszącej [ROOT.Char.Custom( 'CdolSuccubusName' )], która zniewala mężczyzn swoimi kobiecymi sztuczkami. W niektórych opowieściach rodzi ona wiele półkrwi dzieci, zanim jej sztuczki zostaną odkryte.\n\nDopiero teraz zdałem sobie sprawę, że jedno z jej potomstwa w tych opowieściach nosi to samo imię co założyciel dynastii [ROOT.Char.GetDynasty.GetBaseNameNoTooltip]!"
+  cdol_start_scenario.0100.negative: "Czyżby mroczny wpływ [ROOT.Char.Custom( 'CdolSuccubusPatron' )] płynął w naszej krwi, po tylu latach?"
+  cdol_start_scenario.0100.positive: "Czyżby moc [ROOT.Char.Custom( 'CdolSuccubusPatron' )] płynęła w naszej krwi po tylu latach?"
+  cdol_start_scenario.0100.a: "Niech [ROOT.Char.GetFaith.HighGodName] zlituje się nad nami!"
+  cdol_start_scenario.0100.b: "Mój ród został pobłogosławiony przez [ROOT.Char.Custom( 'CdolSuccubusPatron' )]!"
+  cdol_start_scenario.0100.a.t: "Odkrywasz swoje [THIS.Char.Custom( 'CdolSuccubusNameGameConcept' )] pochodzenie"
+  cdol_start_scenario.0100.c: "To musi być zbieg okoliczności, nic więcej."
+  cdol_start_scenario.0100.c.t: "Postanawiasz nie zagłębiać się w przeszłość swojej rodziny"
+  cdol_start_scenario.0100.d: "Jestem jak odrodzona Lilith!"
+  cdol_start_scenario.0100.d.t: "Natychmiast przekształć się w sukkuba.#!"

@@ -1,0 +1,13 @@
+﻿# Translated with Gemini
+l_japanese:
+  cdol_start_scenario.0100.t: "淫欲の娘"
+  cdol_start_scenario.0100.intro: "私の高貴な家の祖先を調べているうちに、私は不穏な事実を発見した。[ROOT.Char.GetPrimaryTitle.GetNameNoTierNoTooltip]の民話には、その女性的な魅力で男たちを誘惑する魅惑的な[ROOT.Char.Custom( 'CdolSuccubusName' )]のことが語られている。いくつかの話では、彼女の策略が暴かれる前に、多くの半血の子供を産んだという。これらの物語に登場する彼女の子孫の一人が、[ROOT.Char.GetDynasty.GetBaseNameNoTooltip]王朝の創始者の一人と名を同じくしていることに、私は今になって気づいたのだ!"
+  cdol_start_scenario.0100.negative: "もしかして、長年の時を経て、[ROOT.Char.Custom( 'CdolSuccubusPatron' )]の暗い影響が我らの血に流れているというのか？"
+  cdol_start_scenario.0100.positive: "もしかして、これほど長い年月を経てもなお、[ROOT.Char.Custom( 'CdolSuccubusPatron' )]の力が我らの血に流れているというのか？"
+  cdol_start_scenario.0100.a: "[ROOT.Char.GetFaith.HighGodName]が我らに慈悲を与えんことを!"
+  cdol_start_scenario.0100.b: "我が血統は[ROOT.Char.Custom( 'CdolSuccubusPatron' )]に祝福された!"
+  cdol_start_scenario.0100.a.t: "あなたは自身の[THIS.Char.Custom( 'CdolSuccubusNameGameConcept' )]の祖先を発見した"
+  cdol_start_scenario.0100.c: "偶然に過ぎない、それ以上ではない。"
+  cdol_start_scenario.0100.c.t: "あなたは家族の過去を深掘りしないことに決めた"
+  cdol_start_scenario.0100.d: "私はリリスの再来だ!"
+  cdol_start_scenario.0100.d.t: "#D デバッグ専用：即座にサキュバスに変身する。#!"

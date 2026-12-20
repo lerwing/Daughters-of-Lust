@@ -1,0 +1,111 @@
+﻿# Translated with Gemini
+l_korean:
+  #~Regular sex event
+  cdol_grand_debauch_regular.1001.t: "즐거운 시간"
+  cdol_grand_debauch_regular.1001.start.desc: "연회장으로 걸어 들어가자, 한숨과 신음 소리의 합창이 나를 맞이한다 — 오늘 밤 동반자를 갈망하는 것은 나 혼자가 아니다."
+  cdol_grand_debauch_regular.1001.new_guest.desc: "나는 나의 새로운 지인, [sex_partner.GetFirstName]을(를) 우연히 마주친다."
+  cdol_grand_debauch_regular.1001.regular.desc: "나는 [sex_partner.Custom2('MyCharacterIntroduction', ROOT.Char)]을(를) 찾는다."
+  cdol_grand_debauch_regular.1001.end.desc: "[sex_partner.GetHerHis]의 눈을 들여다보니, 모든 것이 제자리를 찾는다. [sex_partner.GetSheHe|U]가 나를 더 가까이 부른다..."
+  cdol_grand_debauch_regular.1001.a: "짐승처럼 교미하자."
+  cdol_grand_debauch_regular.1001.b: "저는... 다른 사람을 찾고 있었습니다."
+  cdol_grand_debauch_regular.1001.b.tt: "밤을 홀로 보낸다"
+  #~Lover/spouse sex event
+  cdol_grand_debauch_regular.1002.t: "별들이 정렬하다"
+  cdol_grand_debauch_regular.1002.end.desc: "연회장으로 걸어 들어가자, 익숙한 목소리가 나를 부른다 — 그것은 [sex_partner.Custom2('MyCharacterIntroductionNoComma', ROOT.Char)]이다. 내가 돌아서서 [sex_partner.GetHerHis]의 시선과 마주치자, 모든 것이 제자리를 찾는다. 우리 둘은... 함께할 운명이다."
+  cdol_grand_debauch_regular.1002.a: "영원히."
+  cdol_grand_debauch_regular.1002.b: "저는... 아직 준비가 안 됐어요."
+  cdol_grand_debauch_regular.1002.b.tt: "밤을 홀로 보낸다"
+  #~Soulmate sex event
+  cdol_grand_debauch_regular.1003.end.desc: "[sex_partner.GetFirstName]가 어디로 갔는지 보지 못했지만, 그럴 필요는 없다. 나는 자석이 쇠에 이끌리듯 [sex_partner.GetHerHim]에게 이끌린다. [sex_partner.GetHerHim]을 찾았을 때, [sex_partner.GetHerHis]의 아름다운 눈에는 놀라움이 없었고 — 오직 사랑과 욕망만이 있었다."
+  cdol_grand_debauch_regular.1003.a: "당신을 얼마나 갈망했는지."
+  cdol_grand_debauch_regular.1003.b: "제가... 뭔가 잊었어요! 죄송해요!"
+  cdol_grand_debauch_regular.1003.b.tt: "밤을 홀로 보낸다"
+  #~Threesome
+  cdol_grand_debauch_regular.1006.t: "Threesome"
+  cdol_grand_debauch_regular.1006.desc: "내가 오늘 밤의 정복 대상을 찾아 복도를 거닐고 있을 때, [primary_seducee.Custom2('MyCharacterIntroduction', ROOT.Char)]와 [secondary_seducee.Custom2('MyCharacterIntroduction', ROOT.Char)] 둘 다 내 이름을 부른다."
+  cdol_grand_debauch_regular.1006.a: "나는 [primary_seducee.GetShortUINameNoTooltip]을(를) 선택한다"
+  cdol_grand_debauch_regular.1006.b: "나는 [secondary_seducee.GetShortUINameNoTooltip]을(를) 선택한다"
+  cdol_grand_debauch_regular.1006.c: "둘 다 가질 수 있는데 왜 선택해야 하죠?"
+  cdol_grand_debauch_regular.1006.d: "이것은 실수였을지도 모른다..."
+  cdol_grand_debauch_regular.1006.b.tt: "밤을 홀로 보낸다"
+  #~Blowjob Competition
+  cdol_grand_debauch_regular.2001.t: "펠라치오 대회"
+  cdol_grand_debauch_regular.2001.start.desc: "내 옥좌에 앉아 대연회장 곳곳에서 벌어지는 육욕적인 활동들을 지켜보고 있자니,"
+  cdol_grand_debauch_regular.2001.vassals.desc: "나의 봉신들 [sex_partner_one.GetTitledFirstName] 그리고 [sex_partner_two.GetTitledFirstName]"
+  cdol_grand_debauch_regular.2001.vassalandcourtier.desc: "나의 봉신 [sex_partner_one.GetTitledFirstName]과 [sex_partner_two.Custom2('MyCharacterIntroduction', ROOT.Char)]"
+  cdol_grand_debauch_regular.2001.end.desc: ". 두 사람이 서로에게 구강 기술 대결을 신청했고, 나에게 심판을 요청하는 것 같다. 나는 이 상황을 중재 연습으로 다루거나, 아니면 단순히 둘 중 한 명의 기꺼이 벌린 입에 내 짐을 풀어놓을 수도 있다..."
+  cdol_grand_debauch_regular.2001.a: "둘 다 내 정액으로 샤워시켜주마..."
+  cdol_grand_debauch_regular.2001.a.success.tt: "내가 그 둘에게 성공적으로 뿌렸고, 그 결과 그들은 서로의 얼굴에서 내 정액을 서로 핥았다."
+  cdol_grand_debauch_regular.2001.a.failure.tt: "나는 바닥만 덮는다"
+  cdol_grand_debauch_regular.2001.b: "[sex_partner_one.GetFirstNameNoTooltip]의 입에 사정하다."
+  cdol_grand_debauch_regular.2001.c: "[sex_partner_two.GetFirstNameNoTooltip]의 입 안에 사정하다."
+  cdol_grand_debauch_regular_2001_mediation_success.tt: "[sex_partner_one.GetShortUIName|U]과(와) [sex_partner_two.GetShortUIName]은(는) 서로에 대한 [opinion|e]을(를) 얻습니다."
+  #~A Disobedient Slave
+  cdol_grand_debauch_regular.2002.t: "불복종하는 노예"
+  cdol_grand_debauch_regular.2002.desc: "내 [ROOT.Char.Custom2('RelationToMe', SCOPE.sC('powerful_guest'))] [powerful_guest.GetTitledFirstName]가 내 관심을 찾고 있습니다. 그는 내 노예 [disobedient_slave.GetFirstName]와 함께 [powerful_guest.GetHerselfHimself]를 즐겁게 해주려 했습니다. 하지만 [disobedient_slave.GetFirstNameNoTooltip]는 [powerful_guest.GetFirstNameNoTooltip]의 접근을 거부했고, 그 결과 [powerful_guest.GetHerHim]는 매우 짜증나게 되었습니다."
+  cdol_grand_debauch_regular.2002.a: "채찍 맛을 보면 [disobedient_slave.GetFirstNameNoTooltip]는 버릇을 고치게 될 것이다."
+  cdol_grand_debauch_regular.2002.b: "[disobedient_slave.GetFirstNameNoTooltip]은 [disobedient_slave.GetHerHim]에게 요구되는 것은 무엇이든 동의할 것이다"
+  cdol_grand_debauch_regular.2002.d: "[disobedient_slave.GetFirstNameNoTooltip]은/는 명백히 여기에 어울리지 않으므로 자리를 비우게 됩니다"
+  #~Demanding Service
+  cdol_grand_debauch_regular.2008.t: "까다로운 봉사"
+  cdol_grand_debauch_regular.2008.desc: "욕정에 사로잡힌 [rapist_character.Custom2('MyCharacterIntroduction', ROOT.Char )]가 내게 다가와, 내 하인들이 난교에 완전히 참여하기를 거부한다고 화를 내며 불평한다..."
+  cdol_grand_debauch_regular.2008.a: "내 직원들에게 그들의 본분을 분명히 보여줘야겠군..."
+  cdol_grand_debauch_regular.2008.a.tt: "당신은 직원과 잠자리를 가졌다."
+  cdol_grand_debauch_regular.2008.b: "저의 직원들이 원하시는 어떤 방식으로든 당신을 모실 것입니다."
+  cdol_grand_debauch_regular.2008.b.tt: "[rapist_character.GetFirstNameNoTooltip] 직원들과 잠자리를 갖다."
+  cdol_grand_debauch_regular.2008.c: "내 허락 없이 내 시종들과 성교해서는 안 된다!"
+  cdol_grand_debauch_regular.2008.d: "내 직원에게 뭘 하는 거야 [rapist_character.GetFirstNameNoTooltip]?! 당장 떠나는 게 좋을 거야!"
+  cdol_grand_debauch_regular.2008.d.tt: "[rapist_character.GetFirstNameNoTooltip]$activity_cdol_grand_debauch$를 떠난다."
+  #~Three is a crowd
+  cdol_grand_debauch_regular.2009.t: "셋은 너무 많다"
+  cdol_grand_debauch_regular.2009.start.desc: "대연회장은 희미하게 불이 켜져 있고, [sex_partner.GetTitledFirstName]와 나는 바싹 붙어 입술이 거의 닿을 듯 말 듯하다. 밤공기는 차갑지만, [sex_partner.GetSheHe]는 만지면 녹아내릴 듯 뜨겁고, [sex_partner.GetHerHis]는 짧고 거친 숨을 몰아쉬고 있다."
+  cdol_grand_debauch_regular.2009.regular.desc: "최악의 순간에, [sex_gate_crasher.Custom2('MyCharacterIntroduction', ROOT.Char)]이(가) 우리에게 다가오는데, [sex_gate_crasher.GetHerHis] 얼굴은 욕정으로 가득 차 있다."
+  cdol_grand_debauch_regular.2009.end.desc: "아, [actor.GetFirstNameNoTooltip] ... 한 명 더 들어갈 자리 있나?"
+  cdol_grand_debauch_regular.2009.a: "... 뭐, 괜찮겠지..."
+  cdol_grand_debauch_regular.2009.b: "아, 저희는 막 떠나려던 참이었어요. 좀 더 #EMP 사적인#! 곳으로요."
+  cdol_grand_debauch_regular.2009.b.tt_success: "[sex_partner.GetFirstNameNoTooltip] 능글맞게 웃으며 당신을 뒤따릅니다"
+  cdol_grand_debauch_regular.2009.b.tt_failure: "분위기가 망쳐졌다"
+  cdol_grand_debauch_regular.2009.c: "어머, [sex_gate_crasher.GetFirstNameNoTooltip], 당신과 더 많은 시간을 보내고 싶어 몸이 근질거려요!"
+  cdol_grand_debauch_regular.2009.d: "실은, 방에 뭘 두고 온 것 같아요."
+  cdol_grand_debauch_regular.2009.d.tt: "밤을 홀로 보내다"
+  #~Marital Troubles — getting involved in a married couple rowing at an orgy, you mad bastard 
+  cdol_grand_debauch_regular.2010.t: "결혼 문제"
+  cdol_grand_debauch_regular.2010.start.desc: "대부분의 난교 참가자들이 즐거운 시간을 보내고 있는 동안, 끊임없는 말다툼이"
+  cdol_grand_debauch_regular.2010.vassals.desc: "내 봉신들 [sex_partner.GetTitledFirstName] 그리고 [sex_partner_spouse.GetTitledFirstName]"
+  cdol_grand_debauch_regular.2010.vassalandcourtier.desc: "나의 봉신 [sex_partner.GetTitledFirstName] 그리고 [sex_partner.GetHerHis] [sex_partner_spouse.Custom('WifeHusband')], [sex_partner_spouse.GetShortUIName]"
+  cdol_grand_debauch_regular.2010.end.desc: "어떤 [ROOT.Char.GetWomanMan]이든 미치게 만들 지경이다 — 무언가 조치를 취해야 한다! 하지만 무엇을 해야 할지 결정할 수만 있다면..."
+  cdol_grand_debauch_regular.2010.a: "쓰리섬이 도움이 될지도 모른다..."
+  cdol_grand_debauch_regular.2010.a.success.tt: "내 중재가 성공했다"
+  cdol_grand_debauch_regular.2010.a.tt_success.lovers: "[sex_partner.GetShortUIName|U]와 [sex_partner_spouse.GetShortUIName]는 서로에 대한 [opinion|e]을(를) 얻습니다."      #~pretty sure this is a lie
+  cdol_grand_debauch_regular.2010.a.failure.tt: "나는 무신경한 참견꾼으로 비친다"
+  cdol_grand_debauch_regular.2010.b: "[sex_partner.GetFirstNameNoTooltip]를 [sex_partner.GetHerHis] [sex_partner_spouse.Custom('WifeHusband')] 바로 앞에서 성교하다"
+  cdol_grand_debauch_regular.2010.c: "[sex_partner_spouse.GetHerHis] [sex_partner.Custom('WifeHusband')] 앞에서 [sex_partner_spouse.GetFirstNameNoTooltip]와(과) 섹스하다"
+  cdol_grand_debauch_regular.2010.d: "나는 여기에 관여하지 않겠다."
+  cdol_grand_debauch_regular.2010.d.tt: "밤을 홀로 보낸다"
+  #~generic event for a guest wanting to fuck the player:
+  cdol_grand_debauch_regular.3001.t: "[sex_partner.GetTitledFirstNameNoTooltip]"
+  cdol_grand_debauch_regular.3001.start.desc: "연회장으로 걸어 들어가자, 한숨과 신음 소리가 합창하듯 나를 맞이한다 — 오늘 밤 동반자를 갈망하는 것은 나 혼자가 아니다."
+  cdol_grand_debauch_regular.3001.middle.desc: "나는 [sex_partner.Custom2('MyCharacterIntroduction', ROOT.Char)]가 내 쪽으로 걸어오면서 나에게 미소 짓는 것을 본다."
+  cdol_grand_debauch_regular.3001.end.desc: "네가 나를 박아줬으면 좋겠어, [orgy_player.GetFirstNameNoTooltip]"
+  cdol_grand_debauch_regular.3001.a: "물론입니다."
+  cdol_grand_debauch_regular.3001.b: "저는... 다른 사람을 찾고 있었습니다."
+  cdol_grand_debauch_regular.3001.b.tt: "밤을 홀로 보낸다"
+  #~anal (2)
+  cdol_grand_debauch_regular.3002.giving.desc: "날 박아줘, [orgy_player.GetFirstNameNoTooltip], 내 엉덩이를 박아줘."
+  cdol_grand_debauch_regular.3002.receiving.desc: "널 따먹고 싶어, [orgy_player.GetFirstNameNoTooltip], 네 엉덩이를 따먹고 싶어."
+  #~sadism (3)
+  #~masochism (4)
+  #~bestiality (5)
+  #~watersports (6)
+  cdol_grand_debauch_regular.3006.giving.desc: "네가 내 위에 오줌을 싸줬으면 좋겠어, [orgy_player.GetFirstNameNoTooltip], 네 오줌을 마시고 싶어."
+  cdol_grand_debauch_regular.3006.receiving.desc: "당신에게 오줌을 누고 싶어, [orgy_player.GetFirstNameNoTooltip], 내 오줌을 마시게 하고 싶어."
+  #~scat (7)
+  #~gore (8)
+  #~foot_play (9)
+  #~bondage (10)
+  #~domination (11)
+  #~submission (12)
+  #~raping (13)
+  #~being_raped (14)
+  #~lactation_fetish (15)
+  #~unknown_fetish (16)

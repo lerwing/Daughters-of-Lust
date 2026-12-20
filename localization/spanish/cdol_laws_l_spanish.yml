@@ -1,0 +1,12 @@
+﻿l_spanish:
+  dol_succubus_lords_ius_carnalis: "Tributario carnal"
+  no_ius_carnalis: "Sin tributario carnal"
+  ius_carnalis: "Tributario carnal"
+  ius_carnalis_effects: "[AddLocalizationIf( GetScriptedGui('outerworld_enabled_check').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'outerworld_grace_bonus')]\nUn señor feudal que sea [cdol_succubus|E] puede exigir que sus [vassals|E] viajen a su capital y se sometan sexualmente. Los vasallos que no hayan pasado por este proceso sufrirán una penalización a la legitimidad."
+
+  dol_succubus_exact_tribute_interaction: "Exigir tributo carnal"
+  dol_succubus_exact_tribute_interaction_desc: "Exige a [recipient.GetNameNoTooltip] que se presente en tu capital y mantenga relaciones sexuales contigo."
+  dol_succubus_exact_tribute_interaction_for_subject: "Someterse al tributo carnal"
+  dol_succubus_exact_tribute_interaction_for_subject_desc: "Se somete a las exigencias de [recipient.GetNamePossessiveNoTooltip] para presentar tributo carnal con su propio cuerpo."
+
+  outerworld_grace_bonus: "$EFFECT_LIST_BULLET$[dol_outerworld_grace|E] mensual: [dol_grace_i] #P +2#!"

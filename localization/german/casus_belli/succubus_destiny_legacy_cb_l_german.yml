@@ -1,0 +1,7 @@
+﻿# Translated with Gemini 2.5
+l_german:
+  SUCCUBUS_DESTNY_CB_TITLE: "[attacker.GetShortUIName|U] wird alle Gebiete innerhalb [defender.GetShortUINamePossessive] [realm|E] erobern, die Teil des [THIS.GetLandedTitle.GetBaseName] sind."
+  succubus_destiny_war_victory_desc: "[attacker.GetShortUIName|U] erobert alle Gebiete innerhalb des Ziels [title|E]"
+  SUCCUBUS_DESTINY_WAR: "[GetPlayer.Custom('CdolSuccubusName')|U] [war|E] für die [TITLE.GetBaseName]"
+  SUCCUBUS_DESTINY_CB_NAME: "[GetPlayer.Custom('CdolSuccubusName')|U]s Krieg um [duchy|E]"
+  SUCCUBUS_DESTINY_CB_KINGDOM_NAME: "[GetPlayer.Custom('CdolSuccubusName')|U] [war|E] für [kingdom|E]"

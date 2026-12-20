@@ -1,0 +1,8 @@
+﻿# Translated with Gemini
+l_japanese:
+  # 0.12
+  SUCCUBUS_DESTNY_CB_TITLE: "[attacker.GetShortUIName|U]は[defender.GetShortUINamePossessive][realm|E]内の[THIS.GetLandedTitle.GetBaseName]に属する全ての領土を奪取する"
+  succubus_destiny_war_victory_desc: "[attacker.GetShortUIName|U]は標的の[title|E]内の全領土を占領する"
+  SUCCUBUS_DESTINY_WAR: "[GetPlayer.Custom('CdolSuccubusName')|U]の[TITLE.GetBaseName]を巡る[war|E]"
+  SUCCUBUS_DESTINY_CB_NAME: "[GetPlayer.Custom('CdolSuccubusName')|U]の[公爵領|E]を巡る[戦争|E]"
+  SUCCUBUS_DESTINY_CB_KINGDOM_NAME: "[GetPlayer.Custom('CdolSuccubusName')|U]の[王国|E]のための[戦争|E]"

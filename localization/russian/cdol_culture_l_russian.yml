@@ -1,0 +1,21 @@
+﻿# Translated with Gemini
+l_russian:
+  # 0.13
+  tradition_cdol_homosexual_marriage_name: "Гомогамия"
+  tradition_cdol_homosexual_marriage_desc: "В этой культуре отношения между представителямиодного пола нормализованы. Представителям одного пола разрешено вступать в брак."
+  tradition_cdol_homosexual_marriage_samesex_lover_req: "Имеет [любовника|E] или [родственнуюдушу|E] того же пола, либо следует вере, которая принимает однополые отношения."
+  not_faith_accept_homosexuality_desc: "Глава [culture_head|E] не исповедует [faith|E],которая принимает однополые отношения"
+  culture_parameter_homosexuality_marriage_tradition_parameter: "Однополые [marriage|E] разрешены"
+  tradition_cdol_succubus_acceptance_name: "[GetPlayer.Custom('CdolSuccubusName')|U] Принятие"
+  tradition_cdol_succubus_acceptance_desc: "В этой культуре, [GetPlayer.Custom('CdolSuccubusNamePlural')] живут рядом с человеческими сообществами, и их существование считается естественным."
+  tradition_cdol_succubus_acceptance_req: "Глава культуры должен быть [GetPlayer.Custom('CdolSuccubusName')],или иметь близкого члена семьи, или [spouse|E] быть таковым."
+  tradition_cdol_lustborne_warriors_name: "Воины Похоти"
+  tradition_cdol_lustborne_warriors_desc: "Для многих похоть — это порыв, грех. Дляэтой культуры похоть — это всего лишь еще одна форма власти, которую нужно использовать."
+  culture_parameter_cdol_succubus_acceptance_tradition_parameter: "[GetPlayer.Custom('CdolSuccubusNamePlural')|U] приняты в этой культуре."
+  culture_parameter_cdol_succubus_prowess_buff: "Черта [GetTrait('cdol_succubus').GetName(GetPlayer )] [trait|E] даёт дополнительную @skill_prowess_icon! [prowess|E]"
+  culture_adoption_not_succubus_tt: "Глава культуры не является [GetTrait('cdol_succubus').GetName(GetPlayer )]."
+  # Dummy for error-proofing - loc keys originally from Sappho's Daughter and Medieval Matriarchs
+  tradition_cdol_homosexual_marriage_dummy_name: "Запретное Знание"
+  tradition_cdol_homosexual_marriage_dummy_desc: "Вы не должны это видеть."
+  culture_parameter_mz_samesex_marriage_tradition_parameter: "Однополые [marriage|E] разрешены"
+  culture_parameter_sd_samesex_marriage_tradition_parameter: "Однополые [marriage|E] разрешены"

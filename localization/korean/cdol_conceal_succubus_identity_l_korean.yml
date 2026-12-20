@@ -1,0 +1,10 @@
+﻿# Translated with Gemini
+l_korean:
+  cdol_conceal_succubus_identity_decision: "자신의 힘 조절"
+  cdol_conceal_succubus_identity_decision_desc: "나를 둘러싼 의심의 기운이 너무 강하다. 의심을 피하기 위해 내 힘을 억제해야 한다."
+  cdol_conceal_succubus_identity_decision_tooltip: "[GetPlayer.Custom('CdolSuccubusName')] 능력 사용을 일시적으로 중단합니다."
+  cdol_conceal_succubus_identity_decision_confirm: "내가 꼭 해야 한다면..."
+  cdol_restore_succubus_identity_decision: "자신의 힘 복원"
+  cdol_restore_succubus_identity_decision_desc: "의심이 사그라들었든, 아니면 [GetPlayer.Custom('CdolSuccubusPatron')]의 힘이 나를 유혹하든, 내 힘을 되찾을 때가 되었다."
+  cdol_restore_succubus_identity_decision_tooltip: "당신의 [GetPlayer.Custom('CdolSuccubusName')] 힘을 다시 사용하세요."
+  cdol_restore_succubus_identity_decision_confirm: "마침내..."

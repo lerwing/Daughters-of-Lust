@@ -1,0 +1,25 @@
+﻿l_simp_chinese:
+  cdol_succubus_crime: "已知的[GetTrait('cdol_succubus').GetName( GetNullCharacter )]"
+  cdol_succubus_intolerant: "已知的[GetTrait('cdol_succubus').GetName( GetNullCharacter )]"
+  cdol_fascinated_opinion: "被魅惑"
+  # 0.11 ADDITIONS
+  cdol_restorer_of_eden_opinion: "乐园复兴者"
+  cdol_vanquisher_of_darkness_opinion: "黑暗涤除者"
+  cdol_inheritor_of_dunscaith: "斯卡哈继承者"
+  # 0.13
+  cdol_succubus_culturally_tolerated: "[GetTrait('cdol_succubus').GetName( GetPlayer )|U]接受度"
+  cdol_white_tsaritsa: "白皇后"
+  cdol_daughter_of_evening: "暮色精灵"
+  cdol_succubus_marriage_heretical: "与恶魔厮混者"
+  accused_of_harlotry_opinion: "娼妓之名"
+  succubus_rapport_opinion: "姐妹情谊"
+  # 0.14
+  cdol_ruler_of_lust: "欲望之主"
+  # 0.16
+  attempted_transition_important_person: "尝试对亲密关系者进行超凡转化"
+  attempted_transition_me: "尝试对我进行超凡转化"
+  transition_important_person: "已对亲密关系者完成超凡转化"
+  transition_me: "我已遭受超凡转化"
+  mystical_attraction: "神秘亲和"
+  dol_heavy_handedness: "强硬手段"
+  dol_solicited_help: "寻求帮助"

@@ -1,0 +1,13 @@
+﻿l_japanese: 
+
+ trait_carnm_decadent_court: "退廃的な廷臣たち"
+
+ trait_carnm_decadent_court_1: "退廃的な廷臣"
+ trait_carnm_decadent_court_1_desc: "このキャラクターは、高級娼婦や暇を持て余した貴族たちに囲まれ、官能的な[GetCourtType('carnm_court_decadent').GetName]で少なくとも[EmptyScope.ScriptValue('years_to_gain_court_type_trait')|0]年間過ごしました。"
+ trait_carnm_decadent_court_1_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip]は、高級娼婦や暇を持て余した貴族たちに囲まれ、官能的な[GetCourtType('carnm_court_decadent').GetName]で少なくとも[EmptyScope.ScriptValue('years_to_gain_court_type_trait')|0]年間過ごしました。"
+ multiple_courtiers_gained_carnm_decadent_1_trait_desc: "[courtier_1.GetShortUIName]、[courtier_2.GetShortUIName]、および他[THIS.Var('num_other_relevant_courtiers').GetValue|V0]人の廷臣が[trait|E][GetTrait('carnm_decadent_court_1').GetName( GetNullCharacter )]を獲得しました"
+
+ trait_carnm_decadent_court_2: "重用された退廃的廷臣"
+ trait_carnm_decadent_court_2_desc: "このキャラクターは、奔放な高級娼婦やスキャンダラスな娯楽に耽る貴族たちと親密に交わりながら、官能的な[GetCourtType('carnm_court_decadent').GetName]で少なくとも[EmptyScope.ScriptValue('years_to_gain_court_type_trait')|0]年間過ごしました。"
+ trait_carnm_decadent_court_2_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip]は、奔放な高級娼婦やスキャンダラスな娯楽に耽る貴族たちと親密に交わりながら、官能的な[GetCourtType('carmn_court_decadent').GetName]で少なくとも[EmptyScope.ScriptValue('years_to_gain_court_type_trait')|0]年間過ごしました。"
+ multiple_courtiers_gained_carnm_decadent_2_trait_desc: "[courtier_1.GetShortUIName]、[courtier_2.GetShortUIName]、および他[THIS.Var('num_other_relevant_courtiers').GetValue|V0]人の廷臣が[trait|E][GetTrait('carnm_decadent_court_2').GetName( GetNullCharacter )]"

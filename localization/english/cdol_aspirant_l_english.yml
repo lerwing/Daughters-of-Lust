@@ -1,0 +1,25 @@
+﻿l_english:
+  # Succubus Aspirants - 0.10 ADDITION
+  SUCCUBUS_ASPIRANT_CB_NAME: "Aspiration For [duchy|E]"
+  SUCCUBUS_ASPIRANT_CB_SPECIFIC_NAME: "Aspirant Invasion of the [TITLE.GetBaseName]"
+  SUCCUBUS_ASPIRANT_WAR_NAME: "$ORDER$ [ATTACKER.GetPrimaryTitle.GetAdjective] Aspirant Invasion of [TITLE.GetBaseName]"
+  SUCCUBUS_ASPIRANT_WAR_NAME_BASE: "[ATTACKER.GetPrimaryTitle.GetAdjective][DEFENDER.GetPrimaryTitle.GetName]"
+  cdol_transformation.2000.t: "Temptation Behind The Curtain"
+  cdol_transformation.2000.desc: "As a woman ruling a realm where men typically take charge, I could not help but feel anxious. The threats of war and claimants surround me, but so is the risk of losing this territory through less violent means. To survive and hold on to my domain requires perhaps more than just cunning. One day, as I retire to my chambers, a voice echoes.\n\n#d;italic \"Your fears and struggles... we know all too well, [ROOT.GetCharacter.GetTitledFirstNameNoTooltip]. As for who we are - that matters not, but if you must know, we are envoys of [ROOT.GetCharacter.Custom('CdolSuccubusPatron')].\"#!\n[ROOT.GetCharacter.Custom('CdolSuccubusPatron')]? This is certainly bizarre.\n\n\"#d;italic We offer you an accord. In our patron's hand an immense power to carve out a legacy to call your own - but should you choose to accept, a pariah you shall be among the mortal world.#!\""
+  cdol_transformation.2000.a: "A steep price to pay for legacy."
+  succubus_conqueror_flavor: "#d You accept the voice's offer and will be converted to a [ROOT.GetCharacter.Custom('CdolSuccubusName')]! This transformation is permanent, and you will receive assistance in order to carve out a realm of your own. The voice will depart once it deemed this goal accomplished - by then, your realm and your [ROOT.GetCharacter.Custom('CdolSuccubusName')] nature is your own responsibility to protect.#!"
+  cdol_transformation.2000.b: "It's not worth dancing with the devil."
+  cdol_transformation.2001.t: "A Dying Temptation"
+  cdol_transformation.2001.desc: "It seems that, for one reason or another, the presence of those claiming to be the envoys of [ROOT.GetCharacter.Custom('CdolSuccubusPatron')] have faded. It felt as though a part of me left my being that day.\n#d;italic \"[ROOT.GetCharacter.GetTitledFirstNameNoTooltip], our patron [ROOT.GetCharacter.Custom('CdolSuccubusPatron')] has brought you unfathomable power, but you have squandered it all. What you hold so far will be yours to keep, but the boons we bring will no longer be yours.\"#!"
+  cdol_transformation.2001.a: "So be it."
+  succubus_conqueror_end_flavor: "#n You are on your own now.#!"
+  cdol_transformation.2002.t: "A Satiated Temptation"
+  cdol_transformation.2002.desc: "Through trials and tribulations, and with the backing of [ROOT.GetCharacter.Custom('CdolSuccubusPatron')], I have carved out a kingdom of my own - [ROOT.Char.GetPrimaryTitle.GetBaseNameNoTooltip]. With a base of power of my own, my legacy is, at least for now, secure.\n#d;italic \"[ROOT.GetCharacter.GetTitledFirstNameNoTooltip], you have not disappointed our patron [ROOT.GetCharacter.Custom('CdolSuccubusPatron')],\"#! the voice spoke to me.#d;italic \"You have proven worthy of these boons vested in you.\"#!\n\nThis power has brought me an expansive domain, but there could always be more in store. Perhaps I could champion the [ROOT.GetCharacter.Custom('CdolSuccubusName')] cause?"
+  cdol_transformation.2002.a: "All is well and good in the world."
+  cdol_transformation.2002.b: "I will champion a new age for [ROOT.GetCharacter.Custom('CdolSuccubusNamePlural')]!"
+  succubus_conqueror_good_end_flavor: "#p [ROOT.GetCharacter.Custom('CdolSuccubusPatron')] sends their regards. Well done.#!"
+
+  # 0.19
+  story_succubus_aspirant: "Lustborne Aspirant"
+  story_succubus_aspirant_desc: "A higher power has called for you to conquer in Her name."
+  SUCCUBUS_ASPIRANT_CUSTOM: "Ambitious, or merely gullible? Whatever the case, you have entrusted yourself to [GetPlayer.Custom('CdolSuccubusPatron')] and the boons and banes of becoming a [GetPlayer.Custom('CdolSuccubusName')], in exchange for securing a lasting legacy for yourself and your progeny. Whether it is a deal with the Devil or divine inspiration remains to be seen.\n\n#emp Aspirant blessings will persist until the aspirant forms a [kingdom|E]-tier title.#!"

@@ -1,0 +1,13 @@
+﻿# Translated with Gemini 2.5
+l_german:
+  cdol_start_scenario.0100.t: "Tochter der Wollust"
+  cdol_start_scenario.0100.intro: "Während ich die Abstammung meines adeligen Hauses erforschte, bin ich auf eine beunruhigende Offenbarung gestoßen.\n\nDie Volkserzählungen von [ROOT.Char.GetPrimaryTitle.GetNameNoTierNoTooltip] berichten von einer verführerischen [ROOT.Char.Custom( 'CdolSuccubusName' )], die Männer mit ihren weiblichen Reizen in ihren Bann zieht. In manchen Erzählungen bringt sie viele Halbblutkinder zur Welt, bevor ihre Listen entdeckt werden.\n\nErst jetzt habe ich erkannt, dass einer ihrer Nachkommen in diesen Geschichten einen Namen mit einem Gründer der [ROOT.Char.GetDynasty.GetBaseNameNoTooltip]-Dynastie teilt!"
+  cdol_start_scenario.0100.negative: "Könnte es sein, dass der dunkle Einfluss von [ROOT.Char.Custom( 'CdolSuccubusPatron' )] nach all diesen Jahren in unserem Blut fließt?"
+  cdol_start_scenario.0100.positive: "Könnte es sein, dass die Macht von [ROOT.Char.Custom( 'CdolSuccubusPatron' )] nach all diesen Jahren in unserem Blut fließt?"
+  cdol_start_scenario.0100.a: "Möge [ROOT.Char.GetFaith.HighGodName] sich unser erbarmen!"
+  cdol_start_scenario.0100.b: "Meine Blutlinie wurde von [ROOT.Char.Custom( 'CdolSuccubusPatron' )] gesegnet!"
+  cdol_start_scenario.0100.a.t: "Du entdeckst deine [THIS.Char.Custom( 'CdolSuccubusNameGameConcept' )]-Abstammung"
+  cdol_start_scenario.0100.c: "Es muss ein Zufall sein, nichts weiter."
+  cdol_start_scenario.0100.c.t: "Du entscheidest dich, nicht in die Vergangenheit deiner Familie einzutauchen"
+  cdol_start_scenario.0100.d: "Ich bin als Lilith wiedergeboren!"
+  cdol_start_scenario.0100.d.t: "Sofort in eine Sukkubus verwandeln.#!"

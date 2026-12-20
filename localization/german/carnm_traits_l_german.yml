@@ -1,0 +1,13 @@
+﻿l_german: 
+
+ trait_carnm_decadent_court: "Dekadente Höflinge"
+
+ trait_carnm_decadent_court_1: "Dekadenter Höfling"
+ trait_carnm_decadent_court_1_desc: "Dieser Charakter hat mindestens [EmptyScope.ScriptValue('years_to_gain_court_type_trait')|0] Jahre in einem sinnlichen [GetCourtType('carnm_court_decadent').GetName] inmitten von Courtesanen und Adligen des Müßiggangs verbracht."
+ trait_carnm_decadent_court_1_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] hat mindestens [EmptyScope.ScriptValue('years_to_gain_court_type_trait')|0] Jahre in einem sinnlichen [GetCourtType('carnm_court_decadent').GetName] inmitten von Courtesanen und Adligen des Müßiggangs verbracht."
+ multiple_courtiers_gained_carnm_decadent_1_trait_desc: "[courtier_1.GetShortUIName], [courtier_2.GetShortUIName] und [THIS.Var('num_other_relevant_courtiers').GetValue|V0] weitere Höflinge erhielten die [trait|E] [GetTrait('carnm_decadent_court_1').GetName( GetNullCharacter )]"
+
+ trait_carnm_decadent_court_2: "Geschätzter dekadenter Höfling"
+ trait_carnm_decadent_court_2_desc: "Dieser Charakter hat mindestens [EmptyScope.ScriptValue('years_to_gain_court_type_trait')|0] Jahre in einem sinnlichen [GetCourtType('carnm_court_decadent').GetName] verbracht, in enger Vertrautheit mit ausschweifenden Courtesanen und Adligen von skandalösem Müßiggang."
+ trait_carnm_decadent_court_2_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] hat mindestens [EmptyScope.ScriptValue('years_to_gain_court_type_trait')|0] Jahre in einem sinnlichen [GetCourtType('carmn_court_decadent').GetName] verbracht, in enger Vertrautheit mit ausschweifenden Courtesanen und Adligen von skandalösem Müßiggang."
+ multiple_courtiers_gained_carnm_decadent_2_trait_desc: "[courtier_1.GetShortUIName], [courtier_2.GetShortUIName] und [THIS.Var('num_other_relevant_courtiers').GetValue|V0] weitere Höflinge erhielten die [trait|E] [GetTrait('carnm_decadent_court_2').GetName( GetNullCharacter )]"

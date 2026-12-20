@@ -1,0 +1,14 @@
+﻿l_spanish:
+
+ carnm_consider_sexuality_decision: "Considerar la sexualidad"
+ carnm_consider_sexuality_decision_desc: "Ya no soy la persona que una vez fui, y mis gustos ya no son los que solían ser. Quizás sea hora de aceptarlo."
+ carnm_consider_sexuality_decision_tooltip: "Elige una nueva [sexuality|E]"
+ carnm_not_considering_sexuality: "No has considerado tu sexualidad antes"
+ carnm_consider_sexuality_decision_confirm: "Considerar"
+ carnm_consider_sexuality_decision_effect_tooltip: "Tendrás la oportunidad de elegir una nueva [sexuality|E] o mantener la actual"
+
+ carnm_invite_waifus_decision: "Invitar cortesanas"
+ carnm_invite_waifus_decision_desc: "La corte de [ROOT.Char.GetPrimaryTitle.GetNameNoTierNoTooltip] siempre necesita más deleites. Con un chasquido de mis dedos, puedo convocar a un grupo de hermosas cortesanas para alcanzar niveles de placer aún mayores."
+ carnm_invite_waifus_decision_tooltip: "Convoca a [characters|E] con los rasgos [GetTrait('lustful').GetName( GetNullCharacter )] y [GetTrait('beauty_good_3').GetName( GetNullCharacter )] para que visiten tu corte"
+ carnm_invite_waifus_decision_confirm: "Enviar al heraldo"
+ carnm_invite_waifus_decision_effect_tooltip: "Un grupo de [characters|E] con los rasgos [GetTrait('lustful').GetName( GetNullCharacter )] y [GetTrait('beauty_good_3').GetName( GetNullCharacter )] llegará a tu corte"

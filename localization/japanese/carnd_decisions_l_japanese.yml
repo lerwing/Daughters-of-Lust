@@ -1,0 +1,20 @@
+﻿# Translated with Gemini
+l_japanese:
+
+  carnd_youthful_rulership_abdicate_decision: "退位する"
+  carnd_youthful_rulership_abdicate_decision_desc: "私の後継者に職務を引き継ぐ時が来た。彼が私の代わりに若さの炎を燃やし、統治を続けるだろう。"
+  carnd_youthful_rulership_abdicate_decision_tooltip: "あなたの[player_heir|E]に譲位する"
+  carnd_youthful_rulership_abdicate_decision_confirm: "退位する"
+
+  carnd_xuansu_immortality_decision: "不死を達成する"
+  carnd_xuansu_immortality_decision_desc: "聖なる性交の術を通して、我々は体内に流れる生命の精髄を洗練させる。体液を培養することで、肉体の限界を超越し、不死を達成できると言われている。"
+  carnd_xuansu_immortality_decision_tooltip: "性的な本質を培い、悟りを開く"
+  carnd_xuansu_immortality_decision_confirm: "我は一万年生きるであろう!"
+  carnd_had_sex_108_times: "あなたは他のキャラクターと108回寝ました"
+  carnd_had_sex_times_counter_tooltip: "#weak (他のキャラクターと寝た回数: [THIS.Var('carnd_times_had_sex').GetValue|0])#!"
+  carnd_restore_sodom_and_gomorrah_decision: "ソドムとゴモラを再建する"
+  carnd_restore_sodom_and_gomorrah_decision_desc: "二千年以上前、平原の聖なる都市は火と硫黄によって滅ぼされた。ソドムとゴモラを再建することは、数千年にわたるエホバの圧政を終わらせ、すべての[ROOT.Char.GetFaith.GetReligion.GetNameNoTooltip]にとっての鬨の声となるだろう。"
+  carnd_restore_sodom_and_gomorrah_decision_tooltip: "平原の聖なる都市を再建せよ"
+  carnd_negev_becomes_sodom_tooltip: "$c_negev$が$carnd_sodom$になる"
+  carnd_kerak_becomes_gomorrah_tooltip: "$c_kerak$は$carnd_gomorrah$となる"
+  carnd_restore_sodom_and_gomorrah_decision_confirm: "エデンの谷は再生する"

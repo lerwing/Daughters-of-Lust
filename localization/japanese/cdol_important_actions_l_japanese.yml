@@ -1,0 +1,17 @@
+﻿# Translated with Gemini
+l_japanese:
+  action_CDOL_full_sexual_power: "性的な力の上限"
+  action_CDOL_full_sexual_power_label: "溜まった[cdol_sexual_power_i][cdol_sexual_power|E]を使え。"
+  action_CDOL_full_sexual_power_desc: "あなたの[cdol_sexual_power_i][cdol_sexual_power|E]は最大です!力を使い切るか、[cdol_sexual_power_i][cdol_sexual_power|E]を無駄にする危険を冒してください!"
+  # 0.12 EDIT
+  action_CDOL_full_sexual_power_click: "現在の[cdol_sexual_power_i][cdol_sexual_power|E]最大上限と解放された能力を見るにはクリックしてください。"
+  action_CDOL_empty_pantheon: "[cdol_pantheon|E]の空き枠"
+  action_CDOL_empty_pantheon_label: "あなたは個人的な[cdol_pantheon|E]に別の神を追加する余裕があります。"
+  action_CDOL_empty_pantheon_desc: "あなたの[cdol_pantheon|E]には現在、4柱未満の神々しかいません。個人的なパンテオンに別の神を追加できます。"
+  # 0.12 EDIT
+  action_CDOL_empty_pantheon_click: "パンテオンウィンドウから、別の神をパンテオンに迎え入れましょう。"
+  # 0.13 ADDITION
+  action_CDOL_bookmark_active_aspiration: "[GetPlayer.Custom('CdolAspirationName')]"
+  action_CDOL_bookmark_active_aspiration_label: ""
+  action_CDOL_bookmark_active_aspiration_desc: "[GetPlayer.Custom('CdolAspirationDesc')]"
+  action_CDOL_bookmark_active_aspiration_click: ""

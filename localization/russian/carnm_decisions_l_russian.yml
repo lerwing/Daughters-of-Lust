@@ -1,0 +1,14 @@
+﻿l_russian:
+
+ carnm_consider_sexuality_decision: "Задуматься об ориентации"
+ carnm_consider_sexuality_decision_desc: "Я уже не тот человек, каким был прежде, да и вкусы мои изменились. Возможно, пришло время признать это."
+ carnm_consider_sexuality_decision_tooltip: "Выбрать новую [sexuality|E]"
+ carnm_not_considering_sexuality: "Вы ранее не задумывались о своей сексуальной ориентации"
+ carnm_consider_sexuality_decision_confirm: "Задуматься"
+ carnm_consider_sexuality_decision_effect_tooltip: "У вас появится возможность выбрать новую [sexuality|E] или сохранить текущую"
+
+ carnm_invite_waifus_decision: "Пригласить куртизанок"
+ carnm_invite_waifus_decision_desc: "Двор правителя ([ROOT.Char.GetPrimaryTitle.GetNameNoTierNoTooltip]) всегда нуждается в новых наслаждениях. По щелчку пальцев я могу созвать множество прекрасных куртизанок, чтобы достичь еще больших высот удовольствия."
+ carnm_invite_waifus_decision_tooltip: "Пригласить [characters|E] со свойствами «[GetTrait('lustful').GetName( GetNullCharacter )]» и «[GetTrait('beauty_good_3').GetName( GetNullCharacter )]» посетить ваш двор"
+ carnm_invite_waifus_decision_confirm: "Послать герольда"
+ carnm_invite_waifus_decision_effect_tooltip: "Группа [characters|E] со свойствами «[GetTrait('lustful').GetName( GetNullCharacter )]» и «[GetTrait('beauty_good_3').GetName( GetNullCharacter )]» прибудет к вашему двору"

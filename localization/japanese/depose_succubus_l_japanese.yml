@@ -1,0 +1,23 @@
+﻿# Translated with Gemini
+l_japanese:
+  DEPOSE_SUCCUBUS_WAR_NAME: "[GetPlayer.Custom( 'CdolSuccubusName' )|U]による[DEFENDER.GetShortUINameNotMe]の[Concept('cdol_depose_succubus_war','廃位')|E]"
+  depose_succubus_war: "[GetPlayer.Custom( 'CdolSuccubusName' )|U]を廃位する"
+  depose_succubus_war_victory_desc_defender: "あなたは[attacker.GetShortUIName|U]によって[deposed|E]され、[imprisoned|E]されました。"
+  depose_succubus_war_victory_desc: "裏切り者の[GetPlayer.Custom( 'CdolSuccubusName' )][defender.GetShortUIName|U]は[deposed|E]され、[imprisoned|E]された。"
+  depose_succubus_war_white_peace_desc_defender: "あなたはあなたの[titles|E]を保持します。"
+  depose_succubus_war_white_peace_desc: "裏切りの[GetPlayer.Custom( 'CdolSuccubusName' )] [defender.GetShortUIName|U]は[defender.GetHerHis]の[titles|E]を保持している。"
+  depose_succubus_war_defeat_desc_defender: "あなたは[titles|E]を保持します。[attacker.GetShortUIName|U]は今後10年間、あなたを廃位させようとすることはできません。"
+  depose_succubus_war_defeat_desc: "裏切り者の[GetPlayer.Custom( 'CdolSuccubusName' )][defender.GetShortUIName|U]は[defender.GetHerHis][titles|E]を保持し続けている。今後10年間は、この[GetPlayer.Custom( 'CdolSuccubusName' )]を退位させようとすることは許されない。"
+  game_concept_cdol_depose_succubus_war: "サキュバスを廃位する"
+  game_concept_cdol_depose_succubus_war_desc: "非[cdol_succubus|El]の統治者は、この[casus_belli|E]を用いて、公に[cdol_succubus|E]であると判明した統治者を廃位し、投獄することができる"
+  cdol_spawn_human_army_cb_effect.notification: "人間軍集結"
+  cdol_spawn_human_army_cb_effect.desc: "新たな集結により、反[GetPlayer.Custom( 'CdolSuccubusName' )]軍は新たな血で強化された!"
+  cdol_human_army: "対[GetPlayer.Custom( 'CdolSuccubusName' )|U]軍"
+  cdol_human_army_spawned: "あなたは[GetPlayer.Custom( 'CdolSuccubusName' )]の廃位のために戦うことを厭わない狂信者たちを受け入れるでしょう。"
+  # 0.14 ADDITIONS
+  dol_nation_fracturing_faction_war: "[GetPlayer.Custom( 'CdolSuccubusName' )|U]による[GetPlayer.GetShortUINameNotMeNoTooltip]支配への抵抗"
+  DOL_NATION_FRACTURING_WAR_NAME: "[DEFENDER.GetShortUINameNotMeNoTooltip]における[DEFENDER.Custom( 'CdolSuccubusName' )|U]の支配に対する抵抗"
+  succubus_realm_invasion_war: "[GetPlayer.Custom( 'CdolSuccubusName' )|U]の侵略"
+  SUCCUBUS_INVASION_WAR_NAME: "[ATTACKER.Custom( 'CdolSuccubusName' )|U]による[TITLE.GetNameNoTier]侵攻"
+  SUCCUBUS_INVASION_EMPIRE_CB_NAME: "[ATTACKER.Custom( 'CdolSuccubusName' )|U]による[empire|E]侵攻"
+  # 0.14 END

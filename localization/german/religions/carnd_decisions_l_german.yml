@@ -1,0 +1,20 @@
+﻿# Translated with Gemini
+l_german:
+
+  carnd_youthful_rulership_abdicate_decision: "Abdanken"
+  carnd_youthful_rulership_abdicate_decision_desc: "Es ist an der Zeit, meine Pflichten an meinen Erben zu übergeben, der an meiner Stelle mit dem Feuer der Jugend weiterregieren wird."
+  carnd_youthful_rulership_abdicate_decision_tooltip: "Abdanke zugunsten deines [player_heir|E]"
+  carnd_youthful_rulership_abdicate_decision_confirm: "Abdanken"
+
+  carnd_xuansu_immortality_decision: "Erreiche Unsterblichkeit"
+  carnd_xuansu_immortality_decision_desc: "Durch die heilige Kunst des Geschlechts veredeln wir die vitale Essenz, die durch unsere Körper strömt. Es heißt, dass wir durch die Kultivierung der Säfte unsere physischen Grenzen überwinden und Unsterblichkeit erlangen können."
+  carnd_xuansu_immortality_decision_tooltip: "Kultiviere deine sexuelle Essenz und erreiche Erleuchtung"
+  carnd_xuansu_immortality_decision_confirm: "Ich werde zehntausend Jahre leben!"
+  carnd_had_sex_108_times: "Du hast 108 Mal mit anderen Charakteren geschlafen"
+  carnd_had_sex_times_counter_tooltip: "#weak (Anzahl der Male, die mit anderen Charakteren geschlafen wurde: [THIS.Var('carnd_times_had_sex').GetValue|0])#!"
+  carnd_restore_sodom_and_gomorrah_decision: "Stelle Sodom und Gomorrha wieder her"
+  carnd_restore_sodom_and_gomorrah_decision_desc: "Vor über zweitausend Jahren wurden die heiligen Städte der Ebene durch Feuer und Schwefel zerstört. Die Neugründung von Sodom und Gomorrha würde Jahrtausende der jehovitischen Unterdrückung beenden und als Sammelruf für alle [ROOT.Char.GetFaith.GetReligion.GetNameNoTooltip] dienen."
+  carnd_restore_sodom_and_gomorrah_decision_tooltip: "Baue die heiligen Städte der Ebene wieder auf"
+  carnd_negev_becomes_sodom_tooltip: "$c_negev$ wird zu $carnd_sodom$"
+  carnd_kerak_becomes_gomorrah_tooltip: "$c_kerak$ wird zu $carnd_gomorrah$"
+  carnd_restore_sodom_and_gomorrah_decision_confirm: "Das Tal Eden ist wiedergeboren"

@@ -1,0 +1,59 @@
+﻿# Translated with Gemini
+l_japanese:
+  cdol_achievements_view_decision: "実績を見る"
+  cdol_achievements_view_decision_confirm: "研鑽、そして栄光を。"            # Reference to Worlds 2023 tagline
+  # 0.12 EDIT - Split out for more modularity #
+  cdol_achievements_view_decision_desc: "あなたが[GetPlayer.Custom('CdolSuccubusName')]としてどれほど成長したかを見てみましょう。\n\n$cdol_achievements_total_desc$\n$cdol_achievements_easy_desc$\n$cdol_achievements_medium_desc$\n$cdol_achievements_hard_desc$\n$cdol_achievements_very_hard_desc$"
+  cdol_achievements_total_desc: "#V;bold 解放された実績:#! [EmptyScope.ScriptValue('cdol_total_achievements')|0]/13#!"
+  cdol_achievements_easy_desc: "#color_light_blue;bold 簡単:#! [EmptyScope.ScriptValue('cdol_achievement_easy_unlocked')|0]/3"
+  cdol_achievements_medium_desc: "#P;bold Medium:#! [EmptyScope.ScriptValue('cdol_achievement_medium_unlocked')|0]/3"
+  cdol_achievements_hard_desc: "#aptitude_average;bold 困難:#! [EmptyScope.ScriptValue('cdol_achievement_hard_unlocked')|0]/3"
+  cdol_achievements_very_hard_desc: "#N;bold 非常に困難:#! [EmptyScope.ScriptValue('cdol_achievement_very_hard_unlocked')|0]/4"
+  # 0.12 EDIT END
+  cdol_achievement_not_unlocked: "実績は解除されていません。"
+  cdol_achievements_view_decision_tooltip: "サキュバス[GetPlayer.Custom('CdolSuccubusName')|U]としての実績を見る。"
+  decision_view_widget_cdol_achievements_view_decision: "実績を見る"
+  cdol_achievements_view_decision_type: "#bold 実績を見る#!"
+  cdol_achievements_view_decision_type_gui: "#bold 実績を表示#! ([EmptyScope.ScriptValue('cdol_total_achievements')|0]/13#!)"
+  cdol_achievements_01: "#color_light_blue;bold 確定された祖先#!"
+  cdol_achievements_01_desc: "リリスの祖先を認め、その力を受け入れよ。"
+  cdol_achievements_01_option_tooltip: "リリスの祖先を認め、その力を受け入れよ。"
+  cdol_achievements_08: "#color_light_blue;bold 意のままに#!"
+  cdol_achievements_08_desc: "性的な力を使用する。"
+  cdol_achievements_08_option_tooltip: "この力――なんて陶酔的だ…"
+  cdol_achievements_02: "#P;bold 悪魔の母#!"
+  cdol_achievements_02_desc: "カンビオンを産む。"
+  cdol_achievements_02_option_tooltip: "ヒント：まず男性キャラクターと交わり、その後1ヶ月以内に女性キャラクターと交わる。女性キャラクターは汚染された精液を植え付けられ、 [GetPlayer.Custom('CdolCambionName')|U]を産むことになる。"
+  cdol_achievements_09: "#P;bold 無原罪の御宿り#!"               # Reference to the Virgin Mary
+  cdol_achievements_09_desc: "性的能力を用いて、女性の恋人と共に [GetTrait('cdol_succubus_child').GetName( GetNullCharacter )] を生み出す。"
+  cdol_achievements_09_option_tooltip: "このように変容し、このように振る舞うことがイェシュアの新たな武器だった。"                            # Reference to DNA by Kendrick Lamar
+  cdol_achievements_03: "#aptitude_average;bold リリスの再来として#!"
+  cdol_achievements_03_desc: "性的熟練度を100レベル蓄積する"
+  cdol_achievements_03_option_tooltip: "性的熟練度を100レベル蓄積する"
+  cdol_achievements_04: "#N;bold ゲヘナ行き#!"
+  cdol_achievements_04_desc: "サキュバスとしての正体を明かすか、暴かれるか。"
+  cdol_achievements_04_option_tooltip: "サキュバスであることを明かすか、暴かれるか。"
+  cdol_achievements_05: "#aptitude_average;bold 蛇の螺旋#!"
+  cdol_achievements_05_desc: "サキュバスの冒険者3人を後援する。"
+  cdol_achievements_05_option_tooltip: "サキュバスの冒険者3人を後援する。"
+  cdol_achievements_10: "#aptitude_average;bold 腐敗の種子#!"
+  cdol_achievements_10_desc: "セックスによって女性をサキュバスへと堕落させる（[GetTrait('futa_genetic').GetName( GetNullCharacter )] [GetTrait('cdol_succubus').GetName( GetNullCharacter )]として）"
+  cdol_achievements_10_option_tooltip: "闇堕ちする…"
+  cdol_achievements_06: "#P;bold ああ、この苦しみ#!"       # Name and tooltip are references to Enemy by Imagine Dragons
+  cdol_achievements_06_desc: "脅威に晒されているサキュバスを裏切る。"
+  cdol_achievements_06_option_tooltip: "「……誰もが私の敵になりたがる」"
+  cdol_achievements_07: "#N;bold 血は水よりも濃し#!"
+  cdol_achievements_07_desc: "誰かをサキュバスに転向させる。"
+  cdol_achievements_07_option_tooltip: "誰かをサキュバスに転向させる。"
+  # 0.10 ADDITIONS
+  cdol_achievements_11: "#N;bold 悪魔殺し#!"
+  cdol_achievements_11_desc: "サキュバスの角の玉座を築く。"
+  cdol_achievements_11_option_tooltip: "責任を負う頭は重い。"
+  # 0.12 ADDITIONS
+  cdol_cheevo_button_tt: "#D;size:20;glow_color:{0.8,0.2,0.7,0.5} #font:Font_Milonga 淫欲の娘たち - 実績#!#!$cdol_achievements_view_decision_desc$"
+  cdol_achievements_12: "#N;bold 神々しい#!"
+  cdol_achievements_12_desc: "リリスと同等の神性を宣言する。"
+  cdol_achievements_13: "#color_light_blue;bold 最も敬虔な#!"
+  cdol_achievements_13_desc: "個人的なパンテオンに別の神を祀る余地がない。"
+  # 0.14.3 - Add to localization for GUI elements for easier translation
+  dol_gui_header_achievement_text: "#D;size:20;glow_color:{0.8,0.2,0.7,0.5} #font:Font_Milonga 淫欲の娘たち - 実績#!#!"

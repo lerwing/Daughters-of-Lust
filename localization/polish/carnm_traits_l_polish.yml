@@ -1,0 +1,13 @@
+﻿l_polish: 
+
+ trait_carnm_decadent_court: "Dekadenccy dworzanie"
+
+ trait_carnm_decadent_court_1: "Dekadencki dworzanin"
+ trait_carnm_decadent_court_1_desc: "Ta postać spędziła co najmniej [EmptyScope.ScriptValue('years_to_gain_court_type_trait')|0] lat(a), żyjąc na zmysłowym dworze typu „[GetCourtType('carnm_court_decadent').GetName]” pośród kurtyzan i rozrywkowych szlachciców."
+ trait_carnm_decadent_court_1_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] spędził(a) co najmniej [EmptyScope.ScriptValue('years_to_gain_court_type_trait')|0] lat(a), żyjąc na zmysłowym dworze typu „[GetCourtType('carnm_court_decadent').GetName]” pośród kurtyzan i rozrywkowych szlachciców."
+ multiple_courtiers_gained_carnm_decadent_1_trait_desc: "[courtier_1.GetShortUIName], [courtier_2.GetShortUIName] oraz [THIS.Var('num_other_relevant_courtiers').GetValue|V0] innych dworzan zyskało [trait|E] „[GetTrait('carnm_decadent_court_1').GetName( GetNullCharacter )]”"
+
+ trait_carnm_decadent_court_2: "Ceniony dekadencki dworzanin"
+ trait_carnm_decadent_court_2_desc: "Ta postać spędziła co najmniej [EmptyScope.ScriptValue('years_to_gain_court_type_trait')|0] lat(a), żyjąc na zmysłowym dworze typu „[GetCourtType('carnm_court_decadent').GetName]”, w intymnej bliskości ze swawolnymi kurtyzanami i szlachtą oddającą się skandalicznym uciechom."
+ trait_carnm_decadent_court_2_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] spędził(a) co najmniej [EmptyScope.ScriptValue('years_to_gain_court_type_trait')|0] lat(a), żyjąc na zmysłowym dworze typu „[GetCourtType('carmn_court_decadent').GetName]”, w intymnej bliskości ze swawolnymi kurtyzanami i szlachtą oddającą się skandalicznym uciechom."
+ multiple_courtiers_gained_carnm_decadent_2_trait_desc: "[courtier_1.GetShortUIName], [courtier_2.GetShortUIName] oraz [THIS.Var('num_other_relevant_courtiers').GetValue|V0] innych dworzan zyskało [trait|E] „[GetTrait('carnm_decadent_court_2').GetName( GetNullCharacter )]”"

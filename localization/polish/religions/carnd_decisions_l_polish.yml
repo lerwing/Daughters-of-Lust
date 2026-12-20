@@ -1,0 +1,20 @@
+﻿# Translated with Gemini
+l_polish:
+
+  carnd_youthful_rulership_abdicate_decision: "Abdykuj"
+  carnd_youthful_rulership_abdicate_decision_desc: "Nadszedł czas, bym przekazał swoje obowiązki mojemu dziedzicowi, który będzie kontynuował rządy z młodzieńczym zapałem w moim zastępstwie."
+  carnd_youthful_rulership_abdicate_decision_tooltip: "Abdykuj na rzecz swojego [player_heir|E]"
+  carnd_youthful_rulership_abdicate_decision_confirm: "Abdykuj"
+
+  carnd_xuansu_immortality_decision: "Osiągnij Nieśmiertelność"
+  carnd_xuansu_immortality_decision_desc: "Poprzez świętą sztukę seksu udoskonalamy witalną esencję, która przepływa przez nasze ciała. Mówi się, że kultywując humory, możemy przekroczyć nasze fizyczne ograniczenia i osiągnąć nieśmiertelność."
+  carnd_xuansu_immortality_decision_tooltip: "Kultywuj swoją esencję seksualną i osiągnij oświecenie"
+  carnd_xuansu_immortality_decision_confirm: "Będę żyć dziesięć tysięcy lat!"
+  carnd_had_sex_108_times: "Spałeś z innymi postaciami 108 razy"
+  carnd_had_sex_times_counter_tooltip: "#weak (Liczba stosunków z innymi postaciami: [THIS.Var('carnd_times_had_sex').GetValue|0])#!"
+  carnd_restore_sodom_and_gomorrah_decision: "Odbuduj Sodomę i Gomorę"
+  carnd_restore_sodom_and_gomorrah_decision_desc: "Ponad dwa tysiące lat temu święte miasta równiny zostały zniszczone przez ogień i siarkę. Ponowne założenie Sodomy i Gomory zakończyłoby tysiąclecia jehowickiego ucisku i służyłoby jako okrzyk bojowy dla wszystkich [ROOT.Char.GetFaith.GetReligion.GetNameNoTooltip]."
+  carnd_restore_sodom_and_gomorrah_decision_tooltip: "Odbuduj święte miasta równiny"
+  carnd_negev_becomes_sodom_tooltip: "$c_negev$ staje się $carnd_sodom$"
+  carnd_kerak_becomes_gomorrah_tooltip: "$c_kerak$ staje się $carnd_gomorrah$"
+  carnd_restore_sodom_and_gomorrah_decision_confirm: "Dolina Edenu odradza się"

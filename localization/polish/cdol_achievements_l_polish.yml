@@ -1,0 +1,57 @@
+﻿# Translated with Gemini
+l_polish:
+  cdol_achievements_view_decision: "Wyświetl osiągnięcia"
+  cdol_achievements_view_decision_confirm: "Harówka, chwała."      # Reference to Worlds 2023 tagline
+  # 0.12 EDIT - Split out for more modularity #
+  cdol_achievements_view_decision_desc: "Zobacz, jak daleko zaszłaś jako [GetPlayer.Custom('CdolSuccubusName')].\n\n$cdol_achievements_total_desc$\n$cdol_achievements_easy_desc$\n$cdol_achievements_medium_desc$\n$cdol_achievements_hard_desc$\n$cdol_achievements_very_hard_desc$"
+  cdol_achievements_total_desc: "#V;bold Odblokowane osiągnięcia:#! [EmptyScope.ScriptValue('cdol_total_achievements')|0]/13#!"
+  cdol_achievements_easy_desc: "#color_light_blue;bold Łatwe:#! [EmptyScope.ScriptValue('cdol_achievement_easy_unlocked')|0]/3"
+  cdol_achievements_medium_desc: "#P;bold Średnie:#! [EmptyScope.ScriptValue('cdol_achievement_medium_unlocked')|0]/3"
+  cdol_achievements_hard_desc: "#aptitude_average;bold Trudne:#! [EmptyScope.ScriptValue('cdol_achievement_hard_unlocked')|0]/3"
+  cdol_achievements_very_hard_desc: "#N;bold Bardzo trudne:#! [EmptyScope.ScriptValue('cdol_achievement_very_hard_unlocked')|0]/4"
+  # 0.12 EDIT END
+  cdol_achievement_not_unlocked: "Osiągnięcie nieodblokowane."
+  cdol_achievements_view_decision_tooltip: "Wyświetl osiągnięcia jako [GetPlayer.Custom('CdolSuccubusName')|U]."
+  decision_view_widget_cdol_achievements_view_decision: "Wyświetl osiągnięcia"
+  cdol_achievements_view_decision_type: "#bold Zobacz Osiągnięcia#!"
+  cdol_achievements_view_decision_type_gui: "#bold Wyświetl osiągnięcia#! ([EmptyScope.ScriptValue('cdol_total_achievements')|0]/13#!)"
+  cdol_achievements_01: "#color_light_blue;bold Potwierdzone pochodzenie#!"
+  cdol_achievements_01_desc: "Uznaj swoje pochodzenie od Lilith i przyjmij Jej moc."
+  cdol_achievements_01_option_tooltip: "Uznaj swoje pochodzenie od Lilith i przyjmij Jej moc."
+  cdol_achievements_08: "#color_light_blue;bold Na wyciągnięcie ręki#!"
+  cdol_achievements_08_desc: "Użyj [cdol_sexual_power_i][cdol_sexual_power|E] zdolności."
+  cdol_achievements_08_option_tooltip: "Ta moc - tak odurzająca.."
+  cdol_achievements_02: "#P;bold Matka Demonów#!"
+  cdol_achievements_02_desc: "Spłodź kambiona."
+  cdol_achievements_02_option_tooltip: "Wskazówka: Najpierw uprawiaj miłość z postacią męską, następnie z postacią żeńską w ciągu miesiąca. Postać żeńska zostanie zapłodniona skażonym nasieniem i urodzi [GetPlayer.Custom('CdolCambionName')|U]"
+  cdol_achievements_09: "#P;bold Niepokalane Poczęcie#!"  # Reference to the Virgin Mary
+  cdol_achievements_09_desc: "Użyj mocy seksualnej, aby stworzyć [GetTrait('cdol_succubus_child').GetName( GetNullCharacter )] z żeńską kochanką."
+  cdol_achievements_09_option_tooltip: "Przekształć się tak, działaj tak, jakby to była nowa broń Jeszuy."                                                                                # Reference to DNA by Kendrick Lamar
+  cdol_achievements_03: "#aptitude_average;bold Jako Odrodzona Lilith#!"
+  cdol_achievements_03_desc: "Uzyskaj 100 poziomów Mistrzostwa Seksualnego"
+  cdol_achievements_03_option_tooltip: "Zgromadź 100 poziomów Mistrzostwa Seksualnego"
+  cdol_achievements_04: "#N;bold Przeznaczony do Gehenny#!"
+  cdol_achievements_04_desc: "Ujawnij się - albo zostań zdemaskowana - jako sukkub."
+  cdol_achievements_04_option_tooltip: "Ujawnij się - albo zostań zdemaskowana - jako sukkub."
+  cdol_achievements_05: "#aptitude_average;bold Uścisk Węża#!"
+  cdol_achievements_05_desc: "Sponsoruj 3 poszukiwaczki przygód-sukkuby."
+  cdol_achievements_05_option_tooltip: "Sponsoruj 3 poszukiwaczki przygód-sukkuby."
+  cdol_achievements_10: "#aptitude_average;bold Nasiona Korupcji#!"
+  cdol_achievements_10_desc: "Skaż kobietę w sukuba poprzez seks jako [GetTrait('futa_genetic').GetName( GetNullCharacter )] [GetTrait('cdol_succubus').GetName( GetNullCharacter )]"
+  cdol_achievements_10_option_tooltip: "Popadnij w ciemność..."
+  cdol_achievements_06: "#P;bold Och, Nędza#!"     # Name and tooltip are references to Enemy by Imagine Dragons
+  cdol_achievements_06_desc: "Zdradź sukkuba pod groźbą."
+  cdol_achievements_06_option_tooltip: "...każdy chce być moim wrogiem."
+  cdol_achievements_07: "#N;bold Krew nie woda#!"
+  cdol_achievements_07_desc: "Nawróć kogoś na sukuba."
+  cdol_achievements_07_option_tooltip: "Nawróć kogoś na sukuba." # 0.10 ADDITIONS
+  cdol_achievements_11: "#N;bold Pogromca Demonów#!"
+  cdol_achievements_11_desc: "Zbuduj tron z rogów sukkubów."
+  cdol_achievements_11_option_tooltip: "Ciężka jest głowa, która dźwiga odpowiedzialność." # 0.12 ADDITIONS
+  cdol_cheevo_button_tt: "#D;size:20;glow_color:{0.8,0.2,0.7,0.5} #font:Font_Milonga Daughters of Lust - Osiągnięcia#!#!\n$cdol_achievements_view_decision_desc$"
+  cdol_achievements_12: "#N;bold Boski#!"
+  cdol_achievements_12_desc: "Ogłoś się równym Lilith w boskości."
+  cdol_achievements_13: "#color_light_blue;bold Najpobożniejszy#!"
+  cdol_achievements_13_desc: "Nie masz wolnego miejsca dla innego bóstwa w twoim osobistym panteonie."
+  # 0.14.3 - Add to localization for GUI elements for easier translation
+  dol_gui_header_achievement_text: "#D;size:20;glow_color:{0.8,0.2,0.7,0.5} #font:Font_Milonga Daughters of Lust - Osiągnięcia#!#!"

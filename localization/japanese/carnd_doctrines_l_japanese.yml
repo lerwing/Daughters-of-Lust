@@ -1,0 +1,16 @@
+﻿l_japanese:
+ carnd_doctrine_lust_name: "性"
+ carnd_doctrine_lust_shunned_name: "性的抑圧"
+ carnd_doctrine_lust_shunned_desc: "肉体の欲望は、最も卑俗で卑賎な衝動である。真に高潔であるためには、まずこのような不浄な思考を自らの中から排除しなければならない。"
+ carnd_doctrine_lust_accepted_name: "自然な欲求"
+ carnd_doctrine_lust_accepted_desc: "人間が互いを欲することは、自然の摂理の一部である。良くも悪くも、私たちの性は私たちを形作る一部なのだ。"
+ carnd_doctrine_lust_exalted_name: "$tenet_carnal_exaltation_name$"
+ carnd_doctrine_lust_exalted_desc: "$tenet_carnal_exaltation_desc$"
+ # New
+ carnd_doctrine_lust_mystical_name: "肉体的神秘主義"
+ carnd_doctrine_lust_mystical_desc: "$carnd_tenet_tantric_sex_desc$"
+
+  carnd_tenet_tantric_sex_name: "タントラ・セックス"
+  carnd_tenet_tantric_sex_desc: "性交は単なる情熱の行為ではなく、深い精神性と力をもたらす儀式である。自らの肉体を制御し、性技を磨き上げることで、我々もまた神聖なる本質を吹き込まれるのだ。"
+  doctrine_parameter_carnd_tantric_sex_active: "性交を行うことで[piety|E]（信仰心）、[learning_lifestyle|E]の[experience|E]、および一時的なボーナス[health|E]が獲得できます"
+

@@ -1,0 +1,14 @@
+﻿l_korean:
+
+ carnm_consider_sexuality_decision: "성적 지향 숙고"
+ carnm_consider_sexuality_decision_desc: "나는 더 이상 예전의 내가 아니며, 내 취향 또한 예전 같지 않다. 어쩌면 이제는 인정해야 할 때일지도 모른다."
+ carnm_consider_sexuality_decision_tooltip: "새로운 [sexuality|E] 선택하기"
+ carnm_not_considering_sexuality: "이전에 성적 지향을 숙고해 본 적이 없습니다."
+ carnm_consider_sexuality_decision_confirm: "숙고하기"
+ carnm_consider_sexuality_decision_effect_tooltip: "새로운 [sexuality|E]을(를) 선택하거나 현재 상태를 유지할 기회를 얻게 됩니다."
+
+ carnm_invite_waifus_decision: "고급 창녀 초대"
+ carnm_invite_waifus_decision_desc: "[ROOT.Char.GetPrimaryTitle.GetNameNoTierNoTooltip] 궁정에는 항상 더 많은 기쁨이 필요합니다. 손가락을 가볍게 튕기기만 하면, 훨씬 더 높은 수준의 쾌락을 위해 아름다운 고급 창녀들을 무더기로 불러 모을 수 있습니다."
+ carnm_invite_waifus_decision_tooltip: "[GetTrait('lustful').GetName( GetNullCharacter )] 및 [GetTrait('beauty_good_3').GetName( GetNullCharacter )] 특성을 가진 [characters|E]들을 귀하의 궁정으로 방문하도록 불러옵니다."
+ carnm_invite_waifus_decision_confirm: "전령 보내기"
+ carnm_invite_waifus_decision_effect_tooltip: "[GetTrait('lustful').GetName( GetNullCharacter )] 및 [GetTrait('beauty_good_3').GetName( GetNullCharacter )] 특성을 가진 [characters|E] 무리가 귀하의 궁정에 도착할 것입니다."

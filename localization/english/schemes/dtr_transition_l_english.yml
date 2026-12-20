@@ -1,0 +1,35 @@
+﻿l_english:
+ forcefem_successful_roll_tt: "The transition takes hold"
+
+ # Settings decision
+ dtr_transition_settings_decision: "Mystical Transition Settings"
+ dtr_transition_settings_decision_desc: "Choose how $cdol_forcefem$ works in this campaign."
+ dtr_transition_settings_decision_tooltip: "Change how $cdol_forcefem$ is carried out."
+ dtr_transition_settings_decision_confirm: "Open the settings"
+
+ dtr_transition.0050.t: "Mystical Transition Settings"
+ dtr_transition.0050.desc: "These settings apply to every $cdol_forcefem$ from now on.\n\n"
+ dtr_transition.0050.memories_on: "#bold Memories (Classic):#! Copied. Memories will show date as the date of transition, as the game cannot retroactively modify memory dates.\n"
+ dtr_transition.0050.memories_off: "#bold Memories (Classic):#! Not copied. The transitioned individual starts with only the memory of the change.\n"
+ dtr_transition.0050.e: "Change the memory setting"
+ dtr_transition.0050.children_rule: "#bold Children:#! Per child. Those who stand to inherit titles keep the post-transition individual as their parent; the others keep their real mother.\n"
+ dtr_transition.0050.children_him: "#bold Children:#! Always keep as their parent, removing the real mother.\n"
+ dtr_transition.0050.children_mother: "#bold Children:#! Always keep their real mother, removing the post-transition individual\n"
+ dtr_transition.0050.cushion_full: "#bold Opinions (Classic):#! Maintain a similar opinion to the target post-transition, fading over five years."
+ dtr_transition.0050.cushion_positive: "#bold Opinions (Classic):#! Only restore loss goodwill, positive opinions are not affected"
+ dtr_transition.0050.cushion_off: "#bold Opinions (Classic):#! No cushioning of opinion is applied."
+ dtr_transition.0050.b: "Change the rule for his children"
+ dtr_transition.0050.c: "Change the opinion cushion"
+ dtr_transition.0050.d: "Done"
+
+ # Classic opinion cushion
+ dtr_remembers_him_opinion: "Remembered From Before the Change"
+ dtr_continuous_reign_opinion: "Same Ruler, Same Reign"
+
+ # Memory
+ # Lysk: We obfuscate the fact that this was done by a succubus for plausible deniability reasons
+ # The trait itself doesn't give a clear reason, and this is intentional.
+ dtr_transitioned_memory: "Remade in Flesh" # Remade by a Succubus
+ dtr_transitioned_memory_desc: "I went to sleep as a man and woke up a woman, remade in flesh." #  by a succubus's magic
+ dtr_transitioned_memory_desc_second_perspective: "You went to sleep as a man and woke up a woman, remade in flesh." #  by a succubus's magic
+ dtr_transitioned_memory_desc_third_perspective: "[owner.GetTitledFirstName] went to sleep as a man and woke up a woman, remade in flesh." #  by a succubus's magic

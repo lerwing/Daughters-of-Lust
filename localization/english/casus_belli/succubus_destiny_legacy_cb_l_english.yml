@@ -1,0 +1,7 @@
+﻿l_english:
+  # 0.12
+  SUCCUBUS_DESTNY_CB_TITLE: "[attacker.GetShortUIName|U] will seize all territory within [defender.GetShortUINamePossessive] [realm|E] that is part of the [THIS.GetLandedTitle.GetBaseName]"
+  succubus_destiny_war_victory_desc: "[attacker.GetShortUIName|U] seize all territory within the target [title|E]"
+  SUCCUBUS_DESTINY_WAR: "[GetPlayer.Custom('CdolSuccubusName')|U] [war|E] for the [TITLE.GetBaseName]"
+  SUCCUBUS_DESTINY_CB_NAME: "[GetPlayer.Custom('CdolSuccubusName')|U] [war|E] for [duchy|E]"
+  SUCCUBUS_DESTINY_CB_KINGDOM_NAME: "[GetPlayer.Custom('CdolSuccubusName')|U] [war|E] for [kingdom|E]"

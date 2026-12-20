@@ -1,0 +1,20 @@
+﻿# Translated with Gemini
+l_spanish:
+
+  carnd_youthful_rulership_abdicate_decision: "¡Abdicar!"
+  carnd_youthful_rulership_abdicate_decision_desc: "Es hora de ceder mis deberes a mi heredero, quien continuará gobernando con el fuego de la juventud en mi lugar."
+  carnd_youthful_rulership_abdicate_decision_tooltip: "Abdicar en tu [player_heir|E]"
+  carnd_youthful_rulership_abdicate_decision_confirm: "¡Abdicar!"
+
+  carnd_xuansu_immortality_decision: "Alcanzar la inmortalidad"
+  carnd_xuansu_immortality_decision_desc: "A través del arte sagrado del sexo, refinamos la esencia vital que fluye por nuestros cuerpos. Se dice que al cultivar los humores, podemos trascender nuestras limitaciones físicas y alcanzar la inmortalidad."
+  carnd_xuansu_immortality_decision_tooltip: "Cultiva tu esencia sexual y alcanza la iluminación"
+  carnd_xuansu_immortality_decision_confirm: "¡Viviré diez mil años!"
+  carnd_had_sex_108_times: "Has yacido con otros personajes 108 veces"
+  carnd_had_sex_times_counter_tooltip: "#débil (Veces que se acostó con otros personajes: [THIS.Var('carnd_times_had_sex').GetValue|0])#!"
+  carnd_restore_sodom_and_gomorrah_decision: "¡Restaurar Sodoma y Gomorra!"
+  carnd_restore_sodom_and_gomorrah_decision_desc: "Hace más de dos mil años, las ciudades sagradas de la llanura fueron destruidas por fuego y azufre. Refundar Sodoma y Gomorra pondría fin a milenios de opresión jehovita y serviría como un grito de guerra para toda la [ROOT.Char.GetFaith.GetReligion.GetNameNoTooltip]."
+  carnd_restore_sodom_and_gomorrah_decision_tooltip: "¡Reconstruye las ciudades sagradas de la llanura!"
+  carnd_negev_becomes_sodom_tooltip: "$c_negev$ se convierte en $carnd_sodom$"
+  carnd_kerak_becomes_gomorrah_tooltip: "$c_kerak$ se convierte en $carnd_gomorrah$"
+  carnd_restore_sodom_and_gomorrah_decision_confirm: "¡El valle del Edén renace!"

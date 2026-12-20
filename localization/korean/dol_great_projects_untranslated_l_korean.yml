@@ -1,0 +1,72 @@
+﻿l_korean:
+# introduced in v0.18.3, 31-Jan-2026
+  # GPs
+  great_project_type_babylon_hanging_gardens: "공중정원 계획"
+  great_project_type_babylon_hanging_gardens_desc: "공중정원은 고대의 세계 불가사의이자 바빌론의 풍요와 퇴폐를 상징하는 표상입니다. 색욕의 미덕을 옹호하는 지배자라면 이 고대 도시의 상징을 재건하는 것을 고려해야 할 것입니다."
+
+  # GP contributions
+  great_project_type_babylon_hanging_gardens_contribution_stone_foundations: "석조 기초"
+  great_project_type_babylon_hanging_gardens_contribution_stone_foundations_desc: "단단한 기초 없이는 그 어떤 [great_project|E]도 세월의 시험을 견뎌낼 수 없습니다. 이 석조 기반과 기둥들이 우리 정원의 무게를 지탱해 줄 것입니다."
+  great_project_type_babylon_hanging_gardens_contribution_brick_walls: "벽돌 벽"
+  great_project_type_babylon_hanging_gardens_contribution_brick_walls_desc: "계단식으로 구성된 정원에서 벽은 구조를 이루는 필수적인 부분입니다."
+  great_project_type_babylon_hanging_gardens_contribution_aqueducts_and_canals: "도수관 및 운하"
+  great_project_type_babylon_hanging_gardens_contribution_aqueducts_and_canals_desc: "정원에 필요한 막대한 양의 용수를 공급하려면 복잡하고 정교한 수로 체계가 필요합니다."
+  great_project_type_babylon_hanging_gardens_contribution_walkways_and_pathways: "보행로 및 통로"
+  great_project_type_babylon_hanging_gardens_contribution_walkways_and_pathways_desc: "우리의 위대한 정원에 도달하고, 그 안을 거닐기 위한 길입니다."
+  great_project_type_babylon_hanging_gardens_contribution_fruit_trees: "유실수"
+  great_project_type_babylon_hanging_gardens_contribution_fruit_trees_desc: "자연의 결실입니다."
+  great_project_type_babylon_hanging_gardens_contribution_woody_trees: "목재용 나무"
+  great_project_type_babylon_hanging_gardens_contribution_woody_trees_desc: "우리의 도시를 건설하는 재목입니다."
+  great_project_type_babylon_hanging_gardens_contribution_floral_gardens: "꽃 정원"
+  great_project_type_babylon_hanging_gardens_contribution_floral_gardens_desc: "우리가 감탄하며 바라보는 꽃송이들입니다."
+  great_project_type_babylon_hanging_gardens_contribution_automatic_sluice_gates: "자동 수문"
+  great_project_type_babylon_hanging_gardens_contribution_automatic_sluice_gates_desc: "선진 수리 기술을 도입하면 우리의 위대한 정원으로 물을 훨씬 더 원활하게 수송할 수 있을 것입니다."
+  great_project_type_babylon_hanging_gardens_contribution_bountiful_orchards: "풍요로운 과수원"
+  great_project_type_babylon_hanging_gardens_contribution_bountiful_orchards_desc: "$great_project_type_babylon_hanging_gardens_contribution_fruit_trees_desc$"
+  great_project_type_babylon_hanging_gardens_contribution_abundant_woody_trees: "상록수림"
+  great_project_type_babylon_hanging_gardens_contribution_abundant_woody_trees_desc: "$great_project_type_babylon_hanging_gardens_contribution_woody_trees_desc$"
+  great_project_type_babylon_hanging_gardens_contribution_exotic_flowers: "이국적인 꽃"
+  great_project_type_babylon_hanging_gardens_contribution_exotic_flowers_desc: "$great_project_type_babylon_hanging_gardens_contribution_floral_gardens_desc$"
+  great_project_type_babylon_hanging_gardens_contribution_work_force: "$great_project_type_mandala_capital_01_contribution_work_force$"
+  great_project_type_babylon_hanging_gardens_contribution_work_force_desc: "$great_project_type_mandala_capital_01_contribution_work_force_desc$"
+  great_project_type_babylon_hanging_gardens_contribution_ornate_reliefs: "$great_project_type_mandala_capital_01_contribution_ornate_reliefs$"
+  great_project_type_babylon_hanging_gardens_contribution_ornate_reliefs_desc: "$great_project_type_mandala_capital_01_contribution_ornate_reliefs_desc$"
+
+  # Modifiers
+  dol_hanging_gardens_paved_roads: "도로 조사관"
+  dol_hanging_gardens_paved_roads_desc: "대규모 건설 프로젝트를 위해 도로와 보행로를 닦은 경험 덕분에, 이 인물은 신속하고 안전한 이동에 대한 새로운 지식을 터득했습니다."
+  dol_renowned_builder: "명성 높은 건설가"
+  dol_renowned_builder_desc: "대규모 프로젝트의 건설에 참여한 경험을 통해 이 인물은 지역 건설 분야에서 새로운 전문성을 얻었으며, 재투자할 수 있는 약간의 잉여 자재도 확보했습니다."
+  dol_floral_connoisseur: "꽃 감정가"
+  dol_floral_connoisseur_desc: "이 인물은 꽃을 감상하는 안목과 로맨틱한 분위기를 자아내는 능력을 지닌 것으로 잘 알려져 있습니다."
+
+  # Effect loc
+  contributed_stone_foundations: "귀하는 #high $great_project_type_babylon_hanging_gardens_contribution_stone_foundations$#! 건설에 기여했습니다."
+  contributed_brick_walls: "귀하는 #high $great_project_type_babylon_hanging_gardens_contribution_brick_walls$#! 건설에 기여했습니다."
+  contributed_aqueducts_and_canals: "귀하는 #high $great_project_type_babylon_hanging_gardens_contribution_aqueducts_and_canals$#! 건설에 기여했습니다."
+  contributed_walkways_and_pathways: "귀하는 #high $great_project_type_babylon_hanging_gardens_contribution_walkways_and_pathways$#! 건설에 기여했습니다."
+  contributed_fruit_trees: "귀하는 #high $great_project_type_babylon_hanging_gardens_contribution_fruit_trees$#! 조성에 기여했습니다."
+  contributed_woody_trees: "귀하는 #high $great_project_type_babylon_hanging_gardens_contribution_woody_trees$#! 식재에 기여했습니다."
+  contributed_floral_gardens: "귀하는 #high $great_project_type_babylon_hanging_gardens_contribution_floral_gardens$#! 조성에 기여했습니다."
+  contributed_automatic_sluice_gates: "귀하는 #high $great_project_type_babylon_hanging_gardens_contribution_automatic_sluice_gates$#! 설치에 기여했습니다."
+  contributed_bountiful_orchards: "귀하는 #high $great_project_type_babylon_hanging_gardens_contribution_bountiful_orchards$#! 조성에 기여했습니다."
+  contributed_abundant_woody_trees: "귀하는 #high $great_project_type_babylon_hanging_gardens_contribution_abundant_woody_trees$#! 식재에 기여했습니다."
+  contributed_exotic_flowers: "귀하는 #high $great_project_type_babylon_hanging_gardens_contribution_exotic_flowers$#! 도입에 기여했습니다."
+
+  # Points of Interest
+  TRAVEL_POINT_OF_INTEREST_TT_poi_dol_hanging_gardens: "[GetDistrictType('cdol_hanging_gardens_great_project_01_district').GetName|V]"
+  poi_dol_hanging_gardens: "[GetDistrictType('cdol_hanging_gardens_great_project_01_district').GetName|V]"
+  poi_dol_hanging_gardens.visit: "$poi_dol_hanging_gardens$ 방문함"
+
+  # in eden_struggle actually.
+  cdol_hanging_gardens_great_project: "$cdol_hanging_gardens_02$"
+  building_type_cdol_hanging_gardens_great_project: "$building_type_cdol_hanging_gardens_01$"
+  cdol_hanging_gardens_great_project_desc: "$cdol_hanging_gardens_02_desc$"
+
+  # Events
+  cdol_building.0100.t: "세계의 불가사의"
+  cdol_building.0100.desc: "고대인들을 매료시켰던 저명한 공중정원이 본래 인연이 있던 도시로 돌아왔으며, 전 세계 방방곡곡에서 호기심 어린 시선들이 이 기념비를 보기 위해 구름처럼 몰려들고 있습니다. 이 정원의 완공으로 위대한 도시 바빌론은 진정으로 부활했습니다."
+  cdol_building.0100.a: "세미라미스께서 미소 지으십니다."
+  cdol_building.0110.t: "$cdol_building.0100.t$"
+  cdol_building.0110.desc: "$cdol_building.0110.desc$"
+  cdol_building.0110.a: "영광스럽도다."

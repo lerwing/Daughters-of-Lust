@@ -1,0 +1,10 @@
+﻿# Translated with Gemini
+l_japanese:
+  cdol_conceal_succubus_identity_decision: "自身の力を抑制する"
+  cdol_conceal_succubus_identity_decision_desc: "私を取り巻く疑惑の念が強すぎる。疑いを避けるため、力を抑えなければならない。"
+  cdol_conceal_succubus_identity_decision_tooltip: "一時的に[GetPlayer.Custom('CdolSuccubusName')]の力を使うのを中断する。"
+  cdol_conceal_succubus_identity_decision_confirm: "もしそうしなければならないのなら…"
+  cdol_restore_succubus_identity_decision: "自身の力を取り戻す"
+  cdol_restore_succubus_identity_decision_desc: "疑念が晴れたのか、あるいは[GetPlayer.Custom('CdolSuccubusPatron')]の誘惑の力が働いたのか、私の力を取り戻す時が来た。"
+  cdol_restore_succubus_identity_decision_tooltip: "あなたの[GetPlayer.Custom('CdolSuccubusName')]の力を使うのを再開する。"
+  cdol_restore_succubus_identity_decision_confirm: "ついに…"

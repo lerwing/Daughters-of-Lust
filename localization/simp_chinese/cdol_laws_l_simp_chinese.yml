@@ -1,0 +1,12 @@
+﻿l_simp_chinese:
+  dol_succubus_lords_ius_carnalis: "肉欲朝贡"
+  no_ius_carnalis: "无肉欲朝贡"
+  ius_carnalis: "肉欲朝贡"
+  ius_carnalis_effects: "[AddLocalizationIf( GetScriptedGui('outerworld_enabled_check').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'outerworld_grace_bonus')]\n[cdol_succubus|E]领主可要求[vassals|E]前往都城，向其献上身体，进行交媾。未履行此过程的封臣将遭受合法性惩罚。"
+
+  dol_succubus_exact_tribute_interaction: "索取肉欲贡品"
+  dol_succubus_exact_tribute_interaction_desc: "要求[recipient.GetNameNoTooltip]亲赴你的都城，与你交媾。"
+  dol_succubus_exact_tribute_interaction_for_subject: "献上肉欲贡品"
+  dol_succubus_exact_tribute_interaction_for_subject_desc: "向[recipient.GetNamePossessiveNoTooltip]献上身体，履行交媾义务。"
+
+  outerworld_grace_bonus: "$EFFECT_LIST_BULLET$每月恩泽：[dol_grace_i] #P +2#!"

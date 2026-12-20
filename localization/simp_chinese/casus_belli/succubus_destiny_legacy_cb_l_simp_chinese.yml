@@ -1,0 +1,7 @@
+﻿l_simp_chinese:
+  # 0.12
+  SUCCUBUS_DESTNY_CB_TITLE: "[attacker.GetShortUIName|U]将夺取[defender.GetShortUINamePossessive][realm|E]境内所有属于[THIS.GetLandedTitle.GetBaseName]的领土"
+  succubus_destiny_war_victory_desc: "[attacker.GetShortUIName|U]夺取了目标[title|E]境内的全部领土"
+  SUCCUBUS_DESTINY_WAR: "[GetPlayer.Custom('CdolSuccubusName')|U]的[war|E]为夺取[TITLE.GetBaseName]"
+  SUCCUBUS_DESTINY_CB_NAME: "[GetPlayer.Custom('CdolSuccubusName')|U]的[war|E]为夺取[duchy|E]"
+  SUCCUBUS_DESTINY_CB_KINGDOM_NAME: "[GetPlayer.Custom('CdolSuccubusName')|U]的[war|E]为夺取[kingdom|E]"

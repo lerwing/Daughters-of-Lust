@@ -1,0 +1,7 @@
+﻿l_polish: 
+
+ carnm_court_decadent: "Dekadencki dwór"
+ carnm_court_decadent_desc: "#low Otaczanie się pięknem i zmysłowymi rozkoszami to kwintesencja życia. \n\nDworzanie zyskują cechy „[GetTrait('carnm_decadent_court_1').GetName( GetNullCharacter )]”.#!"
+ carnm_court_decadent_tooltip_desc: "Dwór typu „$carnm_court_decadent$” ceni piękno, wdzięk i hedonizm."
+
+ carnm_unlocks_invite_waifus_decision_desc: "Odblokowuje [decision|E] „$carnm_invite_waifus_decision$”"

@@ -1,0 +1,189 @@
+﻿l_simp_chinese:
+
+  game_concept_cdol_alter_self_decision: "$cdol_alter_self_decision$"
+  game_concept_cdol_alter_self_decision_desc: "达到了[EmptyScope.ScriptValue('cdol_alter_self_succubus_mastery_level')|0][cdol_succubus_mastery_level|E]的[cdol_succubus|E]可以使用这个[decision|E]来获得或失去一个[physical_trait|E]。\n\n这个方法可以移除负面的[congenital_traits|E]，但无法移除[illnesses|E]，受伤或是毁容。"
+
+  game_concept_cdol_alter_sexuality_interaction: "$cdol_alter_sexuality_interaction$"
+  game_concept_cdol_alter_sexuality_interaction_desc: "达到了[EmptyScope.ScriptValue('cdol_alter_sexuality_succubus_mastery_level')|0][cdol_succubus_mastery_level|E]的[cdol_succubus|E]可以使用这个[character_interaction|E]来改变另一个[character_possessive|E][sexuality|E]。"
+
+  game_concept_cdol_awaken_succubus_ancestry_decision: "觉醒魅魔血脉"
+  game_concept_cdol_awaken_succubus_ancestry_decision_desc: "拥有[cdol_succubus|E]血脉的女性[character|E]可以使用这个[decision|E]把她转变为一个纯血魅魔。"
+
+  game_concept_cdol_become_succubus_decision: "举行魅魔转化仪式"
+  game_concept_cdol_become_succubus_decision_desc: "一个女性[GetTrait('witch').GetName( GetNullCharacter )]可以使用这个[decision|E]把她自己转化为[cdol_succubus|E]。"
+
+  game_concept_cdol_drain_life_interaction: "$cdol_drain_life_interaction$"
+  game_concept_cdol_drain_life_interaction_desc: "达到了[EmptyScope.ScriptValue('cdol_drain_life_succubus_mastery_level')|0][cdol_succubus_mastery_level|E]的[cdol_succubus|E]可以使用这个[character_interaction|E]给一个最近30天内与她性交过的[character|E]施加一个巨大的[health|E]惩罚。"
+  
+  game_concept_cdol_bestow_plague_interaction: "$cdol_bestow_plague_interaction$"
+  game_concept_cdol_bestow_plague_interaction_desc: "[cdol_succubus_mastery_level|E]达到 [EmptyScope.ScriptValue('cdol_bestow_plague_succubus_mastery_level')|0] 级的[cdol_succubus|E]可以使用这种[character_interaction|E]，向另一个[character|E]的领地释放一场由她挑选的致命瘟疫。"
+  
+  game_concept_cdol_purify_realm_decision: "$cdol_purify_realm_decision$"
+  game_concept_cdol_purify_realm_decision_desc: "[cdol_succubus_mastery_level|E]达到 [EmptyScope.ScriptValue('cdol_purify_realm_succubus_mastery_level')|0] 级的[cdol_succubus|E]可以使用这项[decision|E]来清除她领地内的瘟疫，并在 [EmptyScope.ScriptValue('cdol_purify_realm_cooldown_years')|0] 年内使其免受新瘟疫爆发的侵害——无论是自然的还是被赋予的。"
+  
+  game_concept_cdol_cleanse_court_decision: "$cdol_cleanse_court_decision$"
+  game_concept_cdol_cleanse_court_decision_desc: "[cdol_succubus_mastery_level|E]达到 [EmptyScope.ScriptValue('cdol_cleanse_court_succubus_mastery_level')|0] 级的[cdol_succubus|E]可以使用这项[decision|E]来治愈她宫廷中的每一位成员——包括她自己——的所有疾病、恶疾与花柳病，性传播疾病也包括在内。"
+  
+  game_concept_cdol_fascinate_interaction: "$cdol_fascinate_interaction$"
+  game_concept_cdol_fascinate_interaction_desc: "达到了[EmptyScope.ScriptValue('cdol_fascinate_succubus_mastery_level')|0][cdol_succubus_mastery_level|E]的[cdol_succubus|E]可以使用这个[character_interaction|E]来增加另一个[character_possessive|E][opinion|E]。"
+
+  game_concept_cdol_mesmerize_interaction: "$cdol_mesmerize_interaction$"
+  game_concept_cdol_mesmerize_interaction_desc: "达到了[EmptyScope.ScriptValue('cdol_mesmerize_succubus_mastery_level')|0][cdol_succubus_mastery_level|E]的[cdol_succubus|E]可以使用这个[character_interaction|E]来获得一个最近30天内与她性交过的[character|E]的一个[weak_hook|E]。"
+
+  game_concept_cdol_regenerate_decision: "$cdol_regenerate_decision$"
+  game_concept_cdol_regenerate_decision_desc: "达到了[EmptyScope.ScriptValue('cdol_regenerate_succubus_mastery_level')|0][cdol_succubus_mastery_level|E]的[cdol_succubus|E]可以使用这个[decision|E]来治愈她自身的[illness|E]，伤势或是毁容。"
+
+  game_concept_cdol_drain_prisoner_interaction: "$cdol_drain_prisoner_interaction$"
+  game_concept_cdol_drain_prisoner_interaction_desc: "一位[cdol_succubus|E]若达到[EmptyScope.ScriptValue('cdol_drain_prisoner_succubus_mastery_level')|0]级的[cdol_succubus_mastery_level|E]，可通过此[character_interaction|E]从囚犯身上汲取[cdol_sexual_power_i][cdol_sexual_power|E]。"
+  game_concept_cdol_turn_into_lover_interaction: "$cdol_turn_into_lover_interaction$"
+  game_concept_cdol_turn_into_lover_interaction_desc: "当[cdol_succubus|E]的[cdol_succubus_mastery_level|E]达到[EmptyScope.ScriptValue('cdol_turn_into_lover_succubus_mastery_level')|0]级时，可通过该[character_interaction|E]将[character|E]转化为她的恋人。"
+
+  game_concept_cdol_sexual_power: "淫力"
+  game_concept_cdol_sexual_power_i: "@cdol_sexual_power!"
+  game_concept_cdol_sexual_power_desc: "淫力是[cdol_succubi|E]用来发动她们的能力的资源。淫力通过做爱获取，并且可以用在通过[cdol_succubus_mastery|E]解锁的强大的[decisions|E]与[interactions|E]上。\n\n频繁使用淫力可能会增长[cdol_suspicion|E]。"
+
+  game_concept_cdol_succubus: "魅魔"
+  game_concept_cdol_succubi: "魅魔"
+  game_concept_cdol_yakshi: "$cdol_yakshi_cap$"
+  game_concept_cdol_qarinah: "$cdol_qarinah_cap$"
+  game_concept_cdol_leannan_sidhe: "$cdol_leannan_sidhe_cap$"
+  game_concept_cdol_liderc: "$cdol_liderc_cap$"
+  game_concept_cdol_baobhan_sith: "$cdol_baobhan_sith_cap$"
+  game_concept_cdol_demoness: "$cdol_demoness_cap$"
+  game_concept_cdol_huldra: "$cdol_huldra_cap$"
+  game_concept_cdol_ulda: "$cdol_ulda_cap$"
+  game_concept_cdol_succubus_desc: "在#EMP 欲望之女#!中，[GetTrait('cdol_succubus').GetName( GetNullCharacter )]是一个能通过性爱吸收[cdol_sexual_power_i][cdol_sexual_power|E]的女性[character|E]。这种力量可以用来使用经由提升[cdol_succubus_mastery|E]而解锁的特殊[decisions|E]和[interactions|E]。\n\n根据她的[faith|E]对女巫的看法，魅魔可能是[shunned|E]或甚至是[criminal|E]。因此，有必要保守[secret|E]与避免提升[cdol_suspicion|E]。\n\n拥有[GetTrait('witch').GetName( GetNullCharacter )]特质的女性可以使用[cdol_become_succubus_decision|E]决议变成魅魔，而魅魔的后裔可以使用[cdol_awaken_succubus_ancestry_decision|E]决议。不仅如此，十分强大的魅魔还可以通过[cdol_succubus_conversion_interaction|E]互动来把其他人类变为魅魔。\n\n#weak 魅魔，又叫做$cdol_yakshi_plural$，$cdol_qarinah_plural$，$cdol_leannan_sidhe_plural$，或$cdol_demoness_plural$，是一种与人类共存了几千年的美丽女性种族。由于被视作超自然生物而受到畏惧，魅魔往往要藏身于普通人群之中以生存下去。#!"
+
+  game_concept_cdol_cambion: "恶魔受胎"
+  game_concept_cdol_nephilim: "奈菲"
+  game_concept_cdol_wisselkind: "调换儿"
+  game_concept_cdol_wechselkind: "调换儿"
+  game_concept_cdol_dhampir: "半吸血鬼"
+  game_concept_cdol_siofra: "精灵"
+  game_concept_cdol_xanin: "妖怪"
+  game_concept_cdol_demon_child: "魔裔"
+  game_concept_cdol_cambion_desc: "在#EMP 欲望之女#!中，[GetTrait('cdol_cambion').GetName( GetNullCharacter )]是与恶魔发生不洁关系而产生的后代，或被认为是恶魔孕育的后代。"
+
+  game_concept_cdol_succubus_conversion_interaction: "魅魔转化"
+  game_concept_cdol_succubus_conversion_interaction_desc: "达到了[EmptyScope.ScriptValue('cdol_succubus_conversion_succubus_mastery_level')|0][cdol_succubus_mastery_level|E]的[cdol_succubus|E]可以使用这个[character_interaction|E]来把另一个女性[character|E]变为魅魔。"
+
+  game_concept_cdol_succubus_mastery: "魅魔成长"
+  game_concept_cdol_succubus_mastery_level: "魅魔成长等级"
+  game_concept_cdol_succubus_mastery_desc: "每次[cdol_succubus|E]在通过性爱吸收[cdol_sexual_power_i][cdol_sexual_power|E]之后，她都会得到一层[GetModifier( 'cdol_succubus_mastery' ).GetNameWithTooltip|L]。达到了特定的魅魔成长等级后，她还会解锁新的[decisions|E]和[interactions|E]：\n\n$EFFECT_LIST_BULLET$$cdol_drain_life_list_tooltip$\n$EFFECT_LIST_BULLET$$cdol_fascinate_list_tooltip$\n$EFFECT_LIST_BULLET$$cdol_mesmerize_list_tooltip$\n$EFFECT_LIST_BULLET$$cdol_alter_self_list_tooltip$\n$EFFECT_LIST_BULLET$$cdol_alter_sexuality_list_tooltip$\n$EFFECT_LIST_BULLET$$cdol_regenerate_list_tooltip$\n$EFFECT_LIST_BULLET$$cdol_torment_list_tooltip$\n$EFFECT_LIST_BULLET$$cdol_succubus_conversion_list_tooltip$"
+
+  game_concept_cdol_suspicion: "怀疑度"
+  game_concept_cdol_suspicious: "起疑"
+  game_concept_cdol_suspicion_desc: "当[cdol_succubus|E]使用[cdol_sexual_power_i][cdol_sexual_power|E]来发动[decisions|E]或[interactions|E]时，她就可能提高怀疑度。\n\n如果怀疑度过高，其他[characters|E]就可能调查她并揭露她的[secret|E]。"
+
+  game_concept_cdol_torment_interaction: "$cdol_torment_interaction$"
+  game_concept_cdol_torment_interaction_desc: "达到了[EmptyScope.ScriptValue('cdol_torment_succubus_mastery_level')|0][cdol_succubus_mastery_level|E]的[cdol_succubus|E]可以使用这个[character_interaction|E]来给另一名[character|E]施加巨大的[stress|E]。"
+
+  game_concept_cdol_incite_rivalry_interaction: "$cdol_incite_rivalry_interaction$"
+  game_concept_cdol_incite_rivalry_interaction_desc: "一名具有[EmptyScope.ScriptValue('cdol_incite_rivalry_succubus_mastery_level')|0][cdol_succubus_mastery_level|E]的[cdol_succubus|E]能够使用这个[character_interaction|E]让两名[characters|E]成为[rivals|E]或[nemeses|E]。"
+
+  game_concept_cdol_incite_lust_interaction: "$cdol_incite_lust_interaction$"
+  game_concept_cdol_incite_lust_interaction_desc: "一名具有[EmptyScope.ScriptValue('cdol_incite_lust_succubus_mastery_level')|0][cdol_succubus_mastery_level|E]的[cdol_succubus|E]能够使用这个[character_interaction|E]让两名[characters|E]成为[lovers|E]。"
+
+  game_concept_cdol_inspire_interaction: "$cdol_inspire_interaction$"
+  game_concept_cdol_inspire_interaction_desc: "一名具有[EmptyScope.ScriptValue('cdol_inspire_succubus_mastery_level')|0][cdol_succubus_mastery_level|E]的[cdol_succubus|E]能够使用这个[character_interaction|E]让[character|E]获得临时增益。"
+
+  game_concept_cdol_hypnotize_interaction: "$cdol_hypnotize_interaction$"
+  game_concept_cdol_hypnotize_interaction_desc: "一名具有[EmptyScope.ScriptValue('cdol_hypnotize_succubus_mastery_level')|0][cdol_succubus_mastery_level|E]的[cdol_succubus|E]能够使用这个[character_interaction|E]来取得针对[characters|E]的强牵制。"
+
+  game_concept_cdol_alter_personality_interaction: "$cdol_alter_personality_interaction$"
+  game_concept_cdol_alter_personality_interaction_desc: "一名具有[EmptyScope.ScriptValue('cdol_alter_personality_succubus_mastery_level')|0][cdol_succubus_mastery_level|E]的[cdol_succubus|E]能够使用这个[character_interaction|E]让[character|E]的人格随机转变。"
+
+  game_concept_cdol_mindbreak_interaction: "$cdol_mindbreak_interaction$"
+  game_concept_cdol_mindbreak_interaction_desc: "一名具有[EmptyScope.ScriptValue('cdol_mindbreak_succubus_mastery_level')|0][cdol_succubus_mastery_level|E]的[cdol_succubus|E]能够使用这个[character_interaction|E]让[character|E]的人格全方位随机转变。"
+
+  game_concept_cdol_sense_secrets_interaction: "$cdol_sense_secrets_interaction$"
+  game_concept_cdol_sense_secrets_interaction_desc: "一名具有[EmptyScope.ScriptValue('cdol_sense_secrets_succubus_mastery_level')|0][cdol_succubus_mastery_level|E]的[cdol_succubus|E]能够使用这个[character_interaction|E]来取得[character|E]的所有秘密。"
+
+  game_concept_cdol_unsoul_interaction: "$cdol_unsoul_interaction$"
+  game_concept_cdol_unsoul_interaction_desc: "一名具有[EmptyScope.ScriptValue('cdol_unsoul_succubus_mastery_level')|0][cdol_succubus_mastery_level|E]的[cdol_succubus|E]能够使用这个[character_interaction|E]让[character|E]无能或死亡，但会花费巨大的代价。"
+
+  game_concept_cdol_succubus_adventurers: "魅魔冒险家"
+  game_concept_cdol_succubus_adventurers_desc: "当魅魔暴露自己或被揭穿时，魅魔冒险者会定期展开公国级征服，开辟属于自己的领地。"
+
+  game_concept_cdol_escalating_suspicion: "紧张升级"
+  game_concept_cdol_escalating_suspicion_desc: "当对魅魔的怀疑达到沸点时，该魅魔很可能会暴露。 “紧张升级” 代表着随着恶意谣言和阴谋的滋生，人们对魅魔身份的怀疑与日俱增。当怀疑程度达到最高时，通过转移事件的失败可以获得“紧张升级”。达到三次“紧张升级”后，魅魔的身份将自动暴露。"
+
+  # 0.9 ADDITIONS
+  game_concept_cdol_miracle_birth: "奇迹孕育"
+  game_concept_cdol_miracle_birth_desc: "所谓「奇迹孕育」，是指无需男性参与、仅通过两名女性结合即可诞育子嗣的特殊现象。[cdol_succubus|E]在与女性伴侣交合时，可消耗大量[cdol_sexual_power_i][cdol_sexual_power|E]创造新生命。"
+
+  game_concept_cdol_demonology: "@demonology_icon! 恶魔学"
+  game_concept_cdol_demonology_desc: "恶魔学模块允许通过密谋召唤恶魔（或地域文化对应的精怪）附身廷臣与封臣，为[cdol_succubus|E]效命。\n\n不同等级的召唤物提供不同增益，但宿主会因附身负担承受压力，且需定期献祭以维持召唤物存续。\n\n恶魔学模块是「欲望之女」的可选内容，可通过游戏规则关闭。"
+  #[Select_CString( EqualTo_string('current_futa_trait_name','trait_futa_immersive'), Localize('trait_futa_immersive') , Localize('trait_futa'))]
+  #[SelectLocalization( GetScriptedGui('futa_naming_check').IsValid( GuiScope.End ), 'trait_futa_immersive' , 'trait_futa')]
+  # current_futa_trait_name: "[GetTrait('futa_genetic').GetNameNoTooltip( GetNullCharacter )]"
+  # 0.11 ADDITIONS
+  game_concept_cdol_grand_debauch: "纵欲大会"
+  game_concept_grand_debauch: "纵欲大会"
+  game_concept_orgy: "淫宴"
+  game_concept_masked_orgy: "蒙面淫宴"
+  game_concept_cdol_grand_debauch_desc: "一场纵欲大会，或更通俗地说一场#emp 淫宴#!，是大量充满欲望的成年男女自由参与开放且无拘束性行为的大规模聚会。"
+
+  game_concept_cdol_pantheon: "万神殿"
+  game_concept_religious_pantheon: "宗教万神殿"
+  game_concept_venerated: "受敬仰的"
+  game_concept_cdol_pantheon_desc: "万神殿是一个个体多神教、神话或传统中所有神灵的独特集合。例如希腊、古埃及和北欧等地区的神系。在《欲望之女》中，统治者可以选择最多四位神灵进行敬仰，并获得不同的增益效果。开拓某些地区将允许统治者接纳该地区的古代神灵进入自己的万神殿。"
+
+  game_concept_cdol_aspiration: "野心"
+  game_concept_cdol_aspiration_desc: "一个短期使命或目标，特别是在欲望之女书签角色的语境下。一些抱负可能附带独特的奖励。"
+  game_concept_cdol_goals: "目标"
+  game_concept_cdol_mission: "使命"
+
+  # 0.13 ADDITIONS
+  game_concept_cdol_outerworld: "@lustmark_clean_icon!$outerworld_name$"
+  game_concept_outerworld: "@lustmark_clean_icon!#D 外域#!"
+  game_concept_autervelt: "@lustmark_clean_icon!#D 外域#!"
+  game_concept_cdol_autervelt: "$game_concept_autervelt$"
+  game_concept_cdol_outerworld_desc: "$outerworld_name$是一个地图外的势力，通过左侧的#D 外域#!按钮以及专属界面进行互动。$outerworld_name$的不同阶段会对$outerworld_name$统治者在地球产生不同效果，而一个[cdol_succubus|E]可以通过其代表——[cdol_outerworld_regent|E]与$outerworld_name$进行多种互动。通过这些互动，一个[cdol_succubus|E]可以获得[dol_grace_i]$outerworld_name$恩泽，可用于换取各种增益。$outerworld_name$的阶段会随着时间逐渐变化，包括以下几种：\N\n$EFFECT_LIST_BULLET$[Glossary('欢愉','OUTERWORLD_PHASE_EPICUREAN_TOOLTIP')]\n$EFFECT_LIST_BULLET$[Glossary('稳定','OUTERWORLD_PHASE_STABLE_TOOLTIP')]\n$EFFECT_LIST_BULLET$[Glossary('不和','OUTERWORLD_PHASE_DISCORD_TOOLTIP')]\n$EFFECT_LIST_BULLET$[Glossary('纷争','OUTERWORLD_PHASE_STRIFE_TOOLTIP')]\n$EFFECT_LIST_BULLET$[Glossary('日蚀','OUTERWORLD_PHASE_ECLIPSE_TOOLTIP')]\n$EFFECT_LIST_BULLET$[Glossary('黄昏','OUTERWORLD_PHASE_DUSK_TOOLTIP')]\n$EFFECT_LIST_BULLET$[Glossary('黎明','OUTERWORLD_PHASE_DAWN_TOOLTIP')]\n$EFFECT_LIST_BULLET$[Glossary('极乐','OUTERWORLD_PHASE_BLISS_TOOLTIP')]\n\n[cdol_outerworld|E]模块是《欲望之女》的可选部分，可以在游戏规则中关闭。"
+
+  game_concept_cdol_outerworld_regent: "@lustmark_clean_icon!$outerworld_name$摄政王"
+  game_concept_outerworld_regent: "@lustmark_clean_icon!$outerworld_name$摄政王"
+  game_concept_autervelt_regent: "@lustmark_clean_icon!$outerworld_name$摄政王"
+  game_concept_cdol_outerworld_regent_desc: "摄政王$outerworld_name$的对外代表，会回应地球上的[cdol_succubus|E]对她的询问。.[dol_grace_i][dol_outerworld_grace|E]是针对特定角色的，如果当前摄政王在外域的内战阶段被推翻，[dol_outerworld_grace|E]将会重置。"
+
+  game_concept_cdol_lustborne_commander_modifier: "欲孽指挥官"
+  game_concept_succubus_legacy_commander: "欲孽命运指挥官"
+  game_concept_cdol_lustborne_commander_modifier_desc: "解锁[GetDynastyPerk('cdol_lustborn_destiny_4').GetName]后，来自[dynasty|E]的[cdol_succubus|E]子女，若该[dynasty|E]统治者也是[cdol_succubus|E]，可以获得五种独特的欲孽指挥官角色特质，如下：\n$EFFECT_LIST_BULLET$[martial_i][GetModifier('cdol_succubus_legacy_warmaiden').GetNameWithTooltip]\n$EFFECT_LIST_BULLET$[diplomacy_i][GetModifier('cdol_succubus_legacy_motivator').GetNameWithTooltip]\n$EFFECT_LIST_BULLET$[stewardship_i][GetModifier('cdol_succubus_legacy_procurer').GetNameWithTooltip]\n$EFFECT_LIST_BULLET$[intrigue_i][GetModifier('cdol_succubus_legacy_heartbreaker').GetNameWithTooltip]\n$EFFECT_LIST_BULLET$[learning_i][GetModifier('cdol_succubus_legacy_sanctifier').GetNameWithTooltip]"
+
+  # 0.14 ADDITIONS
+  game_concept_dol_reliquary: "圣物箱"
+  game_concept_dol_reliquaries: "圣物箱"
+  game_concept_dol_reliquary_i: "@reliquary_icon!"
+  game_concept_dol_reliquary_desc: "@reliquary_icon! 圣物箱是来自异世界的宝箱，可能包含随机奖励，如[gold_i][gold|E]，[prestige_i][prestige|E]、饰品，以及如果足够幸运的话，一件罕见独特的[artifact|E]欲孽遗物。\n\n@reliquary_icon! 圣物箱可以通过每年雇佣一位[GetCourtPositionType( 'antiquarian_court_position' ).GetName]（几率随[aptitude|E]增高）时偶然获得，也可以通过持续臣服并友好对待$outerworld_name$、或是在[dol_expeditions|E]中发现它们。此外，在启用[autervelt|E]模块的情况下，还可以使用[gold_i][gold|E]，[prestige_i][prestige|E]，[piety_i][piety|E]或[dol_grace_i] [dol_outerworld_grace|E]直接购买它们，但价格相当昂贵。\n\n@reliquary_icon! 圣物箱可以通过一个[decision|E]购买并开启。一旦获得稀有的[artifact|E]大奖后，可以 “重置”循环以再次尝试获取大奖。"
+  game_concept_dol_expedition: "远征"
+  game_concept_dol_expeditions: "远征"
+  game_concept_dol_expedition_i: "@expedition_activity_icon!"
+  game_concept_dol_expedition_desc: "@expedition_activity_icon! 远征是你可以进行的伪活动，用于探索远征地点并发掘巨大奖励，包括[gold_i][gold|E]，[prestige_i][prestige|E]， @reliquary_icon! 圣物箱，或罕见的独特遗物。此伪活动可以在拥有[GetModifier('dol_expedition_site_modifier').GetNameWithTooltip]修饰符的任何伯爵领中进行，该修饰符会定期出现。要开始一次远征，请使用#high [GetPlayer.GetPlayerInteractionName('cdol_go_on_expedition_interaction')]#![interaction|E]在一位[ruler|E]上，其[domain|E]中至少包含一个拥有[GetModifier('dol_expedition_site_modifier').GetNameWithTooltip]修饰符的伯爵领。\n\n每个[GetModifier('dol_expedition_site_modifier').GetName]地点只能被探索有限次数（至少4次）后便会枯竭。你可以在某个特定[GetModifier('dol_expedition_site_modifier').GetName]地点每五年进行一次远征。\n\n远征包含两个核心机制：@expedition_risk_icon!#N 风险#!和@expedition_moves_icon!#E 回合#!:\n$EFFECT_LIST_BULLET$@expedition_risk_icon!#N;bold 风险#!是从0到100的度量，当你选择前进一回合以获得奖励时会增加，而在未有机会获得奖励的情况下消耗回合时会减少。如果@expedition_risk_icon!#N 风险#!达到100，远征将结束，无论剩余多少@expedition_moves_icon!#E 回合#!。\n$EFFECT_LIST_BULLET$@expedition_moves_icon!#E;bold 回合#!是固定值，但每个远征开始时的回合数取决于多种因素，并且通常会随着游戏进行而增加。每次行动，无论是否增加或减少@expedition_risk_icon!#N 风险#!都会消耗一个@expedition_moves_icon!#E 回合#!。一旦所有@expedition_moves_icon!#E 回合#!耗尽，远征将结束，无论当前@expedition_risk_icon!#N 风险#!水平如何。\n每次远征（不包括[dol_reliquaries|E]或[artifacts|E]）积累的奖励将在远征结束时添加到你的库存中。"
+
+  ## These down here are dummy GCs for GUI display
+  game_concept_dol_outerworld_grace: "恩惠"
+  game_concept_dol_grace_i: "@outerworld_grace_icon!"
+  game_concept_dol_outerworld_grace_desc: "@outerworld_grace_icon! 恩惠是与[cdol_autervelt|E]及其统治者互动的“货币”。 "
+
+  # Dummy ends
+  game_concept_dol_expedition_risk: "远征风险"
+  game_concept_dol_expedition_risk_i: "@expedition_risk_icon!"
+  game_concept_dol_expedition_risk_desc: "@expedition_risk_icon!#N;bold 风险#!表示正在进行的远征的危险程度。当#N 风险#!达到#N 100#!时，远征将结束，此时你将放弃当前远征的所有剩余#E 回合#!并返回家中。#N 风险#!越高，你或你的随从受伤、生病或失去部分战利品的可能性越高。\n\n地形[terrain|E]和冬季[winter|E]等因素会增加[dol_expedition|E]地点的初始风险值。熟悉特定地形的文化可能能够完全抵消[dol_expedition_risk_i][Concept('dol_expedition_risk','地形风险')|N]。\n\n[dol_expedition_risk_i][Concept('dol_expedition_risk','基础风险')|N]的最低值为#N 0#!。降低基础风险至负数的效果将失效，且组合环境因素导致[Concept('dol_expedition_risk','基础风险')|N]变为负数的情况将默认设为#N 0#!."
+
+  game_concept_dol_expedition_turn: "远征回合"
+  game_concept_dol_expedition_turns: "远征回合"
+  game_concept_dol_expedition_turn_i: "@expedition_moves_icon!"
+  game_concept_dol_expedition_move: "远征行动"
+  game_concept_dol_expedition_moves: "远征行动"
+  game_concept_dol_expedition_move_i: "@expedition_moves_icon!"
+  game_concept_dol_expedition_turn_desc: "@expedition_moves_icon!#E;bold 回合#!#emp 或#E;bold 行动#!)#!表示你在远征中剩余的行动机会次数。最大回合数随文化时代和某些增益而增加。一旦耗尽所有回合，无论当前#N 风险#!如何，远征都将结束。"
+  # 0.16
+  game_concept_cdol_forcefem_interaction: "诱导神秘转变"
+  game_concept_cdol_forcefem_interaction_desc: "拥有[EmptyScope.ScriptValue('cdol_forcefem_succubus_mastery_level')|0]级[cdol_succubus_mastery_level|E]的[cdol_succubus|E]可使用此[角色互动|E]将男性[角色|E]转变为女性。"
+  # 0.17
+  game_concept_cdol_pantheon_synergy_bonus: "协同加成"
+  game_concept_pantheon_bonus: "万神殿加成"
+  game_concept_cdol_pantheon_synergy_bonus_desc: "若满足特定条件，例如崇拜来自同一“万神殿”或群体，或特定的万神殿神祇/崇拜组合，[cdol_pantheon|E]将获得额外的崇拜加成。"
+  game_concept_cdol_major_revealed_succubus: "主要公开魅魔"
+  game_concept_cdol_major_revealed_succubi: "主要公开魅魔"
+  game_concept_cdol_major_revealed_succubus_desc: "主要公开[cdol_succubus|E]在游戏机制上指的是公爵级别或更高、或拥有至少100级[cdol_succubus_mastery_level|E]且身份公开的[cdol_succubus|E]。必须至少存在一个满足该条件的目标，诸如[cdol_succubus_adventurers|E]等特定机制才会生效。"

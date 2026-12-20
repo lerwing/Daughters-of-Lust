@@ -1,0 +1,24 @@
+﻿# Translated with Gemini
+l_japanese:
+  cdol_succubus_crime: "既知の[GetTrait('cdol_succubus').GetName( GetNullCharacter )]"
+  cdol_succubus_intolerant: "既知の[GetTrait('cdol_succubus').GetName( GetNullCharacter )]"
+  cdol_fascinated_opinion: "魅了された"
+  # 0.11 ADDITIONS
+  cdol_restorer_of_eden_opinion: "楽園の修復者"
+  cdol_vanquisher_of_darkness_opinion: "闇の征服者"
+  cdol_inheritor_of_dunscaith: "ドゥーン・スカーアハの継承者"
+  # 0.13
+  cdol_succubus_culturally_tolerated: "[GetTrait('cdol_succubus').GetName( GetPlayer )|U]の受容度"
+  cdol_white_tsaritsa: "白きツァリーツァ"
+  cdol_daughter_of_evening: "西のニンフ"
+  cdol_succubus_marriage_heretical: "悪魔との交わり"
+  accused_of_harlotry_opinion: "淫売の嫌疑"
+  succubus_rapport_opinion: "姉妹の絆"
+  # 0.14
+  cdol_ruler_of_lust: "色欲の支配者"
+  # 0.16
+  attempted_transition_important_person: "超自然的に親密な関係を移行しようとした"
+  attempted_transition_me: "私を超常的に変質させようとした"
+  transition_important_person: "超自然的に変化した親密な関係"
+  transition_me: "超自然的に私を転換させた"
+  mystical_attraction: "神秘的な親和性"

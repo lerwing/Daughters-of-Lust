@@ -1,0 +1,22 @@
+﻿# Translated with Gemini
+l_korean:
+  # New in 0.17
+  autervelt_emissary_court_position: "#D 오터벨트 사절#!"
+  autervelt_emissary_court_position_desc: "[$autervelt_emissary_court_position$|E]는 지상의 [GetPlayer.Custom('CdolSuccubusName')]가 #D 오터벨트#!의 환심을 사고 관계를 개선하기 위한 수단입니다."
+  court_position_witch_trait: "[GetTrait('witch').GetName( ROOT.Char )]"
+  court_position_lifestyle_herbalist_trait: "[GetTrait('lifestyle_herbalist').GetName( ROOT.Char )]"
+  court_position_lifestyle_mystic_trait: "[GetTrait('lifestyle_mystic').GetName( ROOT.Char )]"
+  court_position_cdol_ars_goetia_trait: "[GetTrait('cdol_ars_goetia').GetName( ROOT.Char )]"
+  court_position_cdol_djinn_trait: "[GetTrait('cdol_djinn').GetName( ROOT.Char )]"
+  court_position_cdol_yakshi_trait: "[GetTrait('cdol_yakshi').GetName( ROOT.Char )]"
+  court_position_cdol_demon_generic_trait: "[GetTrait('cdol_demon_generic').GetName( ROOT.Char )]"
+  court_position_cdol_succubus_child_trait: "[GetTrait('cdol_succubus_child').GetName( ROOT.Char )]"
+  court_position_auterveltin_blood_trait: "[GetTrait('auterveltin_blood').GetName( ROOT.Char )]"
+  court_position_magically_transitioned_trait: "[GetTrait('magically_transitioned').GetName( ROOT.Char )]"
+  court_position_cdol_succubus_trait: "[GetTrait('cdol_succubus').GetName( ROOT.Char )]"
+  autervelt_emissary_terrible_desc: "[dol_grace_i] [dol_outerworld_grace|E]: #P +1#!"
+  autervelt_emissary_poor_desc: "[dol_grace_i] [dol_outerworld_grace|E]: #P +1#!"
+  autervelt_emissary_average_desc: "[dol_grace_i] [dol_outerworld_grace|E]: #P +2#!"
+  autervelt_emissary_good_desc: "[dol_grace_i] [dol_outerworld_grace|E]: #P +2#!"
+  autervelt_emissary_excellent_desc: "[dol_grace_i] [dol_outerworld_grace|E]: #P +3#!"
+  autervelt_emissary_range_desc: "[dol_grace_i] [dol_outerworld_grace|E]: #P +1#!에서 #P +3#! (능력치에 따라)"

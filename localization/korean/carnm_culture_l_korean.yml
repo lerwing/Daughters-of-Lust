@@ -1,0 +1,16 @@
+﻿l_korean: 
+
+ carnm_ethos_erotic_name: "에로틱"
+ carnm_ethos_erotic_desc: "이 문화에서는 성적 요소가 일상생활의 모든 측면에 스며들어 있습니다. 색욕은 이 문화권의 사람들에게 찬양받을 뿐만 아니라, 쾌락의 근원이자 존재의 핵심이자 영혼으로 여겨집니다."
+
+ carnm_tradition_courtesans_name: "고급 창녀"
+ carnm_tradition_courtesans_desc: "우리 문화에서 매춘은 유서 깊고 존경받는 직업입니다. 우리의 고급 창녀들은 숙련된 연인일 뿐만 아니라 재능 있는 예술가이며, 훌륭한 대화 상대이기도 합니다."
+
+ carnm_tradition_polyamorous_name: "다자요연(폴리아모리)"
+ carnm_tradition_polyamorous_desc: "이 문화에서는 성적인 개방성이 규범이며, 여러 명의 연인을 두는 것이 흔할 뿐만 아니라 당연하게 여겨집니다."
+
+ carnm_not_communal_or_erotic_desc: "해당 [culture|E]이(가) $ethos_communal_name$ 또는 $carnm_ethos_erotic_name$ [ethos|E]을(를) 가지고 있지 않습니다."
+ carnm_not_courtly_or_erotic_desc: "해당 [culture|E]이(가) $ethos_courtly_name$ 또는 $carnm_ethos_erotic_name$ [ethos|E]을(를) 가지고 있지 않습니다."
+
+ culture_parameter_carnm_lewd_trait_bonuses: "[GetTrait('lustful').GetName( GetNullCharacter )] 및 [GetTrait('rakish').GetName( GetNullCharacter )] [traits|E]이(가) 보너스를 제공합니다."
+ culture_parameter_carnm_prostitution_grants_lifestyle_experience: "[prostitution|E]이(가) [diplomacy_lifestyle|E] 및 [intrigue_lifestyle|E] [experience|E]을(를) 부여합니다."

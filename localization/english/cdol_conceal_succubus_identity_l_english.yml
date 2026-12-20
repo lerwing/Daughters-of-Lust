@@ -1,0 +1,9 @@
+﻿l_english:
+  cdol_conceal_succubus_identity_decision: "Temper Own Powers"
+  cdol_conceal_succubus_identity_decision_desc: "The air of suspicion around me is too great. I must temper down my powers to avoid suspicion."
+  cdol_conceal_succubus_identity_decision_tooltip: "Temporarily pause using your [GetPlayer.Custom('CdolSuccubusName')] powers."
+  cdol_conceal_succubus_identity_decision_confirm: "If I must..."
+  cdol_restore_succubus_identity_decision: "Restore Own Powers"
+  cdol_restore_succubus_identity_decision_desc: "Be it that suspicion has died down, or that the power of [GetPlayer.Custom('CdolSuccubusPatron')] tempting me, it is time to restore my powers."
+  cdol_restore_succubus_identity_decision_tooltip: "Resume using your [GetPlayer.Custom('CdolSuccubusName')] powers."
+  cdol_restore_succubus_identity_decision_confirm: "At last..."

@@ -1,0 +1,17 @@
+﻿# Translated with Gemini
+l_korean:
+  action_CDOL_full_sexual_power: "[cdol_sexual_power_i][cdol_sexual_power|E] 최대치"
+  action_CDOL_full_sexual_power_label: "억눌린 [cdol_sexual_power_i][cdol_sexual_power|E]를 사용하십시오."
+  action_CDOL_full_sexual_power_desc: "당신의 [cdol_sexual_power_i][cdol_sexual_power|E]이(가) 최대치에 도달했습니다! 능력을 사용하세요, 그렇지 않으면 [cdol_sexual_power_i][cdol_sexual_power|E]을(를) 낭비할 위험이 있습니다!"
+  # 0.12 EDIT
+  action_CDOL_full_sexual_power_click: "클릭하여 현재 [cdol_sexual_power_i][cdol_sexual_power|E] 최대 한도 및 잠금 해제된 능력들을 확인하세요."
+  action_CDOL_empty_pantheon: "비어있는 [cdol_pantheon|E] 자리"
+  action_CDOL_empty_pantheon_label: "당신은 개인적인 [cdol_pantheon|E]에 다른 신을 추가할 여유가 있습니다."
+  action_CDOL_empty_pantheon_desc: "당신의 [cdol_pantheon|E]에는 현재 신이 4명 미만입니다. 개인 판테온에 다른 신을 추가할 수 있습니다."
+  # 0.12 EDIT
+  action_CDOL_empty_pantheon_click: "판테온 창을 통해 판테온에 다른 신을 편입시키십시오."
+  # 0.13 ADDITION
+  action_CDOL_bookmark_active_aspiration: "[GetPlayer.Custom('CdolAspirationName')]"
+  action_CDOL_bookmark_active_aspiration_label: ""
+  action_CDOL_bookmark_active_aspiration_desc: "[GetPlayer.Custom('CdolAspirationDesc')]"
+  action_CDOL_bookmark_active_aspiration_click: ""

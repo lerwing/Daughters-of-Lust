@@ -1,0 +1,12 @@
+﻿l_german:
+  dol_succubus_lords_ius_carnalis: "Fleischlicher Tributär"
+  no_ius_carnalis: "Kein fleischlicher Tributär"
+  ius_carnalis: "Fleischlicher Tribut"
+  ius_carnalis_effects: "[AddLocalizationIf( GetScriptedGui('outerworld_enabled_check').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'outerworld_grace_bonus')]\nEin [cdol_succubus|E]-Lehensherr kann verlangen, dass [vassals|E] in seine Hauptstadt reisen und sich sexuell unterwerfen. Vasallen, die diesen Prozess nicht durchlaufen haben, erleiden einen Legitimitätsmalus."
+
+  dol_succubus_exact_tribute_interaction: "Fleischlichen Tribut fordern"
+  dol_succubus_exact_tribute_interaction_desc: "Verlangt von [recipient.GetNameNoTooltip], sich in Eurer Hauptstadt einzufinden und mit Euch den Beischlaf zu vollziehen."
+  dol_succubus_exact_tribute_interaction_for_subject: "Fleischlichen Tribut leisten"
+  dol_succubus_exact_tribute_interaction_for_subject_desc: "Fügt Euch den Forderungen von [recipient.GetNamePossessiveNoTooltip], um mit Eurem Körper fleischlichen Tribut zu leisten."
+
+  outerworld_grace_bonus: "$EFFECT_LIST_BULLET$Monatliche [dol_outerworld_grace|E]: [dol_grace_i] #P +2#!"

@@ -1,0 +1,10 @@
+﻿# Translated with Gemini 2.5
+l_german:
+  cdol_conceal_succubus_identity_decision: "Eigene Kräfte mäßigen"
+  cdol_conceal_succubus_identity_decision_desc: "Die Luft des Misstrauens um mich herum ist zu groß. Ich muss meine Kräfte zügeln, um Verdacht zu vermeiden."
+  cdol_conceal_succubus_identity_decision_tooltip: "Pausiere vorübergehend deine [GetPlayer.Custom('CdolSuccubusName')] Kräfte."
+  cdol_conceal_succubus_identity_decision_confirm: "Wenn es denn sein muss..."
+  cdol_restore_succubus_identity_decision: "Eigene Kräfte wiederherstellen"
+  cdol_restore_succubus_identity_decision_desc: "Sei es, dass der Verdacht nachgelassen hat, oder dass die Macht von [GetPlayer.Custom('CdolSuccubusPatron')] mich verführt, es ist Zeit, meine Kräfte wiederherzustellen."
+  cdol_restore_succubus_identity_decision_tooltip: "Fahre fort, deine [GetPlayer.Custom('CdolSuccubusName')]-Kräfte zu nutzen."
+  cdol_restore_succubus_identity_decision_confirm: "Endlich..."

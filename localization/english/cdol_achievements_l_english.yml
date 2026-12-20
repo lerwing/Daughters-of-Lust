@@ -1,0 +1,58 @@
+﻿l_english:
+  cdol_achievements_view_decision: "View Achievements"
+  cdol_achievements_view_decision_confirm: "The grind, the glory." # Reference to Worlds 2023 tagline
+  # 0.12 EDIT - Split out for more modularity #
+  cdol_achievements_view_decision_desc: "See how far you have come as a [GetPlayer.Custom('CdolSuccubusName')].\n\n$cdol_achievements_total_desc$\n$cdol_achievements_easy_desc$\n$cdol_achievements_medium_desc$\n$cdol_achievements_hard_desc$\n$cdol_achievements_very_hard_desc$"
+  cdol_achievements_total_desc: "#V;bold Unlocked Achievements:#! [EmptyScope.ScriptValue('cdol_total_achievements')|0]/13#!"
+  cdol_achievements_easy_desc: "#color_light_blue;bold Easy:#! [EmptyScope.ScriptValue('cdol_achievement_easy_unlocked')|0]/3"
+  cdol_achievements_medium_desc: "#P;bold Medium:#! [EmptyScope.ScriptValue('cdol_achievement_medium_unlocked')|0]/3"
+  cdol_achievements_hard_desc: "#aptitude_average;bold Hard:#! [EmptyScope.ScriptValue('cdol_achievement_hard_unlocked')|0]/3"
+  cdol_achievements_very_hard_desc: "#N;bold Very Hard:#! [EmptyScope.ScriptValue('cdol_achievement_very_hard_unlocked')|0]/4"
+  # 0.12 EDIT END
+  cdol_achievement_not_unlocked: "Achievement not unlocked."
+  cdol_achievements_view_decision_tooltip: "View achievements as a [GetPlayer.Custom('CdolSuccubusName')|U]."
+  decision_view_widget_cdol_achievements_view_decision: "View Achievements"
+  cdol_achievements_view_decision_type: "#bold View Achievements#!"
+  cdol_achievements_view_decision_type_gui: "#bold View Achievements#! ([EmptyScope.ScriptValue('cdol_total_achievements')|0]/13#!)"
+  cdol_achievements_01: "#color_light_blue;bold Confirmed Ancestry#!"
+  cdol_achievements_01_desc: "Acknowledge your ancestry of Lilith and embrace Her power."
+  cdol_achievements_01_option_tooltip: "Acknowledge your ancestry of Lilith and embrace Her power."
+  cdol_achievements_08: "#color_light_blue;bold At Your Fingertips#!"
+  cdol_achievements_08_desc: "Use a [cdol_sexual_power_i][cdol_sexual_power|E] ability."
+  cdol_achievements_08_option_tooltip: "This power - so intoxicating.."
+  cdol_achievements_02: "#P;bold Mother of Demons#!"
+  cdol_achievements_02_desc: "Sire a cambion."
+  cdol_achievements_02_option_tooltip: "Tip: Make love with a male character first, then with a female character within a month of each other. The female character will be implanted with corrupted semen and will give birth to a [GetPlayer.Custom('CdolCambionName')|U]"
+  cdol_achievements_09: "#P;bold Immaculate Conception#!" # Reference to the Virgin Mary
+  cdol_achievements_09_desc: "Use sexual power to produce a [GetTrait('cdol_succubus_child').GetName( GetNullCharacter )] with a female lover."
+  cdol_achievements_09_option_tooltip: "Transform like this, perform like this was Yeshua's new weapon." # Reference to DNA by Kendrick Lamar
+  cdol_achievements_03: "#aptitude_average;bold As Lilith Reborn#!"
+  cdol_achievements_03_desc: "Accumulate 100 levels of Sexual Mastery"
+  cdol_achievements_03_option_tooltip: "Accumulate 100 levels of Sexual Mastery"
+  cdol_achievements_04: "#N;bold Gehenna Bound#!"
+  cdol_achievements_04_desc: "Unveil yourself - or be exposed - as a succubus."
+  cdol_achievements_04_option_tooltip: "Unveil yourself - or be exposed - as a succubus."
+  cdol_achievements_05: "#aptitude_average;bold The Serpent's Coil#!"
+  cdol_achievements_05_desc: "Sponsor 3 succubus adventurers."
+  cdol_achievements_05_option_tooltip: "Sponsor 3 succubus adventurers."
+  cdol_achievements_10: "#aptitude_average;bold Seeds of Corruption#!"
+  cdol_achievements_10_desc: "Corrupt a woman into a succubus through sex as a [GetTrait('futa_genetic').GetName( GetNullCharacter )] [GetTrait('cdol_succubus').GetName( GetNullCharacter )]"
+  cdol_achievements_10_option_tooltip: "Fall into the dark side..."
+  cdol_achievements_06: "#P;bold Oh, The Misery#!" # Name and tooltip are references to Enemy by Imagine Dragons
+  cdol_achievements_06_desc: "Betray a succubus under threat."
+  cdol_achievements_06_option_tooltip: "...everybody wants to be my enemy."
+  cdol_achievements_07: "#N;bold Thicker Than Water#!"
+  cdol_achievements_07_desc: "Convert someone into a succubus."
+  cdol_achievements_07_option_tooltip: "Convert someone into a succubus."
+  # 0.10 ADDITIONS
+  cdol_achievements_11: "#N;bold Demonsbane#!"
+  cdol_achievements_11_desc: "Build a throne of succubus horns."
+  cdol_achievements_11_option_tooltip: "Heavy is the head that bears responsibility."
+  # 0.12 ADDITIONS
+  cdol_cheevo_button_tt: "#D;size:20;glow_color:{0.8,0.2,0.7,0.5} #font:Font_Milonga Daughters of Lust - Achievements#!#!\n$cdol_achievements_view_decision_desc$"
+  cdol_achievements_12: "#N;bold God-ish#!"
+  cdol_achievements_12_desc: "Proclaim yourself equal in divinity to Lilith."
+  cdol_achievements_13: "#color_light_blue;bold Most Devout#!"
+  cdol_achievements_13_desc: "Have no spare room for another deity in your personal pantheon."
+  # 0.14.3 - Add to localization for GUI elements for easier translation
+  dol_gui_header_achievement_text: "#D;size:20;glow_color:{0.8,0.2,0.7,0.5} #font:Font_Milonga Daughters of Lust - Achievements#!#!"

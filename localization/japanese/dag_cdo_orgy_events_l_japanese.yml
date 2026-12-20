@@ -1,0 +1,110 @@
+﻿l_english:
+  #~Regular sex event
+  cdol_grand_debauch_regular.1001.t: "楽しいひと時"
+  cdol_grand_debauch_regular.1001.start.desc: "宴会の間に足を踏み入れると、吐息と呻きの合唱が私を迎える――今夜、誰かの温もりを渇望しているのは私だけではないようだ。\n\n"
+  cdol_grand_debauch_regular.1001.new_guest.desc: "新しく知り合った[sex_partner.GetFirstName]と偶然出くわした。"
+  cdol_grand_debauch_regular.1001.regular.desc: "[sex_partner.Custom2('MyCharacterIntroduction', ROOT.Char)]を見つけた。"
+  cdol_grand_debauch_regular.1001.end.desc: "[sex_partner.GetHerHis]の目を見つめると、すべてがしっくりと収まった。[sex_partner.GetSheHe|U]は私を近くへと招き寄せる……"
+  cdol_grand_debauch_regular.1001.a: "獣のように貪り合おう。"
+  cdol_grand_debauch_regular.1001.b: "私は……他の誰かを探していたのだ。"
+  cdol_grand_debauch_regular.1001.b.tt: "あなたは一人で夜を過ごす"
+  #~Lover/spouse sex event
+  cdol_grand_debauch_regular.1002.t: "星々の巡り合わせ"
+  cdol_grand_debauch_regular.1002.end.desc: "宴会の間に足を踏み入れると、聞き覚えのある声が私を呼び止める――[sex_partner.Custom2('MyCharacterIntroductionNoComma', ROOT.Char)]だ。振り向いて[sex_partner.GetHerHis]の視線と交わると、すべてがしっくりと収まった。私たち二人は……結ばれる運命なのだ。"
+  cdol_grand_debauch_regular.1002.a: "永遠に。"
+  cdol_grand_debauch_regular.1002.b: "私は……まだ心の準備ができていない。"
+  cdol_grand_debauch_regular.1002.b.tt: "あなたは一人で夜を過ごす"
+  #~Soulmate sex event
+  cdol_grand_debauch_regular.1003.end.desc: "[sex_partner.GetFirstName]がどこへ行ったのか見えなかったが、その必要はない。磁石が鉄に吸い寄せられるように、私は[sex_partner.GetHerHim]に惹きつけられている。[sex_partner.GetHerHim]を見つけたとき、その美しい瞳に驚きの色はなかった――ただ愛と欲望だけがそこにあった。"
+  cdol_grand_debauch_regular.1003.a: "どれほどお前を待ち望んでいたことか。"
+  cdol_grand_debauch_regular.1003.b: "私は……忘れ物をした! すまない!"
+  cdol_grand_debauch_regular.1003.b.tt: "あなたは一人で夜を過ごす"
+  #~Threesome
+  cdol_grand_debauch_regular.1006.t: "三人での行為"
+  cdol_grand_debauch_regular.1006.desc: "今夜の獲物を探して大広間を大股で歩いていると、[primary_seducee.Custom2('MyCharacterIntroduction', ROOT.Char)]と[secondary_seducee.Custom2('MyCharacterIntroduction', ROOT.Char)]の双方が私の名を呼びかけてきた。\n\n"
+  cdol_grand_debauch_regular.1006.a: "[primary_seducee.GetShortUINameNoTooltip]を選ぶ"
+  cdol_grand_debauch_regular.1006.b: "[secondary_seducee.GetShortUINameNoTooltip]を選ぶ"
+  cdol_grand_debauch_regular.1006.c: "両方を手に入れられるのに、なぜ選ぶ必要がある？"
+  cdol_grand_debauch_regular.1006.d: "これは間違いだったかもしれない……"
+  cdol_grand_debauch_regular.1006.b.tt: "あなたは一人で夜を過ごす"
+  #~Blowjob Competition
+  cdol_grand_debauch_regular.2001.t: "口淫の競い合い"
+  cdol_grand_debauch_regular.2001.start.desc: "玉座に座り、大広間のいたるところで行われている肉欲の営みを眺めていると、近づいてくる者がいた。"
+  cdol_grand_debauch_regular.2001.vassals.desc: "我が封臣である[sex_partner_one.GetTitledFirstName]と[sex_partner_two.GetTitledFirstName]だ"
+  cdol_grand_debauch_regular.2001.vassalandcourtier.desc: "我が封臣である[sex_partner_one.GetTitledFirstName]と、[sex_partner_two.Custom2('MyCharacterIntroduction', ROOT.Char)]だ"
+  cdol_grand_debauch_regular.2001.end.desc: "。二人は互いの口技の優劣を競い合って勝負を挑んだようで、私に判定を下してほしいらしい。\n\nこの状況を調停の訓練として扱うこともできれば、単にどちらか望む方の口内へと我が種を解き放つこともできる……"
+  cdol_grand_debauch_regular.2001.a: "二人の双方に我が精液を浴びせることを試みよう……"
+  cdol_grand_debauch_regular.2001.a.success.tt: "二人の双方に浴びせることに成功し、結果として彼らはお互いの顔から我が精液を舐め合うことになります。"
+  cdol_grand_debauch_regular.2001.a.failure.tt: "床を汚すだけに終わります"
+  cdol_grand_debauch_regular.2001.b: "[sex_partner_one.GetFirstNameNoTooltip]の口内に射精する。"
+  cdol_grand_debauch_regular.2001.c: "[sex_partner_two.GetFirstNameNoTooltip]の口内に射精する。"
+  cdol_grand_debauch_regular_2001_mediation_success.tt: "[sex_partner_one.GetShortUIName|U]と[sex_partner_two.GetShortUIName]はお互いに対する[opinion|e]を獲得します"
+  #~A Disobedient Slave
+  cdol_grand_debauch_regular.2002.t: "不従順な奴隷"
+  cdol_grand_debauch_regular.2002.desc: "我が奴隷[disobedient_slave.GetFirstName]を使って自らを慰めようと試みていた、我が[ROOT.Char.Custom2('RelationToMe', SCOPE.sC('powerful_guest'))]である[powerful_guest.GetTitledFirstName]が私に注意を求めてきた。\n\nしかし、[disobedient_slave.GetFirstNameNoTooltip]は[powerful_guest.GetFirstNameNoTooltip]のアプローチを拒絶したため、[powerful_guest.GetHerHim]を大いに苛立たせることになりました。"
+  cdol_grand_debauch_regular.2002.a: "鞭の味を教えれば、[disobedient_slave.GetFirstNameNoTooltip]もおとなしくなるだろう。"
+  cdol_grand_debauch_regular.2002.b: "[disobedient_slave.GetFirstNameNoTooltip]は、求められたことには何でも同意するだろう。"
+  cdol_grand_debauch_regular.2002.d: "[disobedient_slave.GetFirstNameNoTooltip]は明らかにここには不適格であるため、免除されます。"
+  #~Demanding Service
+  cdol_grand_debauch_regular.2008.t: "奉仕の要求"
+  cdol_grand_debauch_regular.2008.desc: "色欲の苦悶に囚われた[rapist_character.Custom2('MyCharacterIntroduction', ROOT.Char )]が私のもとへ大股で歩み寄り、我が給仕スタッフが乱交への完全な参加を拒否していると怒りに満ちて不満を訴えてきた……\n\n"
+  cdol_grand_debauch_regular.2008.a: "明らかに我がスタッフに分をわきまえさせる必要があるな……"
+  cdol_grand_debauch_regular.2008.a.tt: "あなたはスタッフと共にする。"
+  cdol_grand_debauch_regular.2008.b: "我がスタッフはお前が望むいかなる方法でも奉仕するだろう。"
+  cdol_grand_debauch_regular.2008.b.tt: "[rapist_character.GetFirstNameNoTooltip]はスタッフと共にする。"
+  cdol_grand_debauch_regular.2008.c: "我が承認なしに我が使用人たちと交わることは許さん!"
+  cdol_grand_debauch_regular.2008.d: "我がスタッフに何をしているのだ、[rapist_character.GetFirstNameNoTooltip]？! 今すぐ立ち去るが良い!"
+  cdol_grand_debauch_regular.2008.d.tt: "[rapist_character.GetFirstNameNoTooltip]は$activity_cdol_grand_debauch$を立ち去ります。"
+  #~Three is a crowd
+  cdol_grand_debauch_regular.2009.t: "三人では多すぎる"
+  cdol_grand_debauch_regular.2009.start.desc: "大広間はほんのりと照らされ、[sex_partner.GetTitledFirstName]と私は身を寄せ合い、唇が今にも重なり合おうとしている。夜の空気は冷ややかだが、[sex_partner.GetSheHe]は触れると溶けてしまいそうなほど熱く、[sex_partner.GetHerHis]の息遣いは短く、荒く乱れている。\n\n"
+  cdol_grand_debauch_regular.2009.regular.desc: "Atこれ以上ないほど最悪な瞬間に、[sex_gate_crasher.Custom2('MyCharacterIntroduction', ROOT.Char)]が色欲に満ちた顔で我々に向かって大股で歩いてきた。\n\n"
+  cdol_grand_debauch_regular.2009.end.desc: "「あぁ、[actor.GetFirstNameNoTooltip]……もう一人入る隙間はあるかい？」"
+  cdol_grand_debauch_regular.2009.a: "……まぁ、構わないだろう……"
+  cdol_grand_debauch_regular.2009.b: "あぁ、私たちはちょうど席を外すところだった。もっと #EMP 秘密の#! 場所へな。"
+  cdol_grand_debauch_regular.2009.b.tt_success: "[sex_partner.GetFirstNameNoTooltip]はにやりと笑ってあなたに付いていきます"
+  cdol_grand_debauch_regular.2009.b.tt_failure: "雰囲気がぶち壊しになります"
+  cdol_grand_debauch_regular.2009.c: "おやおや、[sex_gate_crasher.GetFirstNameNoTooltip]、お前ともっと時間を過ごしたくてたまらないところだ!"
+  cdol_grand_debauch_regular.2009.d: "実は、部屋に忘れ物をしてしまったようでな。"
+  cdol_grand_debauch_regular.2009.d.tt: "あなたは一人で夜を過ごす"
+  #~Marital Troubles
+  cdol_grand_debauch_regular.2010.t: "夫婦間のトラブル"
+  cdol_grand_debauch_regular.2010.start.desc: "乱交の参加者の大部分が素晴らしい時間を過ごしている一方で、絶え間ない口論が繰り広げられている。"
+  cdol_grand_debauch_regular.2010.vassals.desc: "我が封臣である[sex_partner.GetTitledFirstName]と[sex_partner_spouse.GetTitledFirstName]だ"
+  cdol_grand_debauch_regular.2010.vassalandcourtier.desc: "我が封臣である[sex_partner.GetTitledFirstName]と、[sex_partner.GetHerHis]の[sex_partner_spouse.Custom('WifeHusband')]である[sex_partner_spouse.GetShortUIName]だ"
+  cdol_grand_debauch_regular.2010.end.desc: "これはいかなる[ROOT.Char.GetWomanMan]をも狂わせるのに十分である――何か手を打たねばならん!\n\n何をすべきか決定できさえすれば……"
+  cdol_grand_debauch_regular.2010.a: "おそらく三人で交われば解決するかもしれない……"
+  cdol_grand_debauch_regular.2010.a.success.tt: "調停に成功します"
+  cdol_grand_debauch_regular.2010.a.tt_success.lovers: "[sex_partner.GetShortUIName|U]と[sex_partner_spouse.GetShortUIName]はお互いに対する[opinion|e]を獲得します"
+  cdol_grand_debauch_regular.2010.a.failure.tt: "無神経な余計なお節介者として映ってしまいます"
+  cdol_grand_debauch_regular.2010.b: "[sex_partner.GetHerHis]の[sex_partner_spouse.Custom('WifeHusband')]の目の前で、[sex_partner.GetFirstNameNoTooltip]を犯す"
+  cdol_grand_debauch_regular.2010.c: "[sex_partner_spouse.GetHerHis]の[sex_partner.Custom('WifeHusband')]の目の前で、[sex_partner_spouse.GetFirstNameNoTooltip]を犯す"
+  cdol_grand_debauch_regular.2010.d: "私はこれに関与しない。"
+  cdol_grand_debauch_regular.2010.d.tt: "あなたは一人で夜を過ごす"
+  #~generic event for a guest wanting to fuck the player:
+  cdol_grand_debauch_regular.3001.t: "[sex_partner.GetTitledFirstNameNoTooltip]"
+  cdol_grand_debauch_regular.3001.start.desc: "宴会の間に足を踏み入れると、吐息と呻きの合唱が私を迎える――今夜、誰かの温もりを渇望しているのは私だけではないようだ。\n\n"
+  cdol_grand_debauch_regular.3001.middle.desc: "こちらに向かって大股で歩きながら私に微笑みかけている、[sex_partner.Custom2('MyCharacterIntroduction', ROOT.Char)]の姿が見える。\n\n"
+  cdol_grand_debauch_regular.3001.end.desc: "「私を犯してほしいんだ、[orgy_player.GetFirstNameNoTooltip]」"
+  cdol_grand_debauch_regular.3001.a: "喜んで。"
+  cdol_grand_debauch_regular.3001.b: "私は……他の誰かを探していたのだ。"
+  cdol_grand_debauch_regular.3001.b.tt: "あなたは一人で夜を過ごす"
+  #~anal (2)
+  cdol_grand_debauch_regular.3002.giving.desc: "「私を犯してほしいんだ、[orgy_player.GetFirstNameNoTooltip]。アナルを激しく犯して」"
+  cdol_grand_debauch_regular.3002.receiving.desc: "「お前を犯したいんだ、[orgy_player.GetFirstNameNoTooltip]。アナルを激しく犯させてくれ」"
+  #~sadism (3)
+  #~masochism (4)
+  #~bestiality (5)
+  #~watersports (6)
+  cdol_grand_debauch_regular.3006.giving.desc: "「私におしっこをかけてほしいんだ、[orgy_player.GetFirstNameNoTooltip]。あなたのおしっこを飲みたい」"
+  cdol_grand_debauch_regular.3006.receiving.desc: "「お前におしっこをかけたいんだ、[orgy_player.GetFirstNameNoTooltip]。私のおしっこを飲んでくれ」" 
+  #~scat (7)
+  #~gore (8)
+  #~foot_play (9)
+  #~bondage (10)
+  #~domination (11)
+  #~submission (12)
+  #~raping (13)
+  #~being_raped (14)
+  #~lactation_fetish (15)
+  #~unknown_fetish (16)

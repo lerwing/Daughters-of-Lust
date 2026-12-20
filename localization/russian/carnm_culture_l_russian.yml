@@ -1,0 +1,16 @@
+﻿l_russian: 
+
+ carnm_ethos_erotic_name: "Эротичность"
+ carnm_ethos_erotic_desc: "В этой культуре сексуальность пронизывает каждый аспект повседневной жизни. Похоть здесь не просто прославляется, но и считается корнем всех удовольствий, а также сердцем и душой самого существования."
+
+ carnm_tradition_courtesans_name: "Куртизанки"
+ carnm_tradition_courtesans_desc: "Проституция в нашей культуре — почтенная и уважаемая профессия. Наши куртизанки — не только искусные любовницы, но и талантливые художницы, а также прекрасные собеседницы."
+
+ carnm_tradition_polyamorous_name: "Полиаморность"
+ carnm_tradition_polyamorous_desc: "Сексуальная открытость является нормой в этой культуре; иметь нескольких любовников здесь не просто обычное дело, а вполне ожидаемое явление."
+
+ carnm_not_communal_or_erotic_desc: "[culture|E] не имеет [ethos|E] «$ethos_communal_name$» или «$carnm_ethos_erotic_name$»"
+ carnm_not_courtly_or_erotic_desc: "[culture|E] не имеет [ethos|E] «$ethos_courtly_name$» или «$carnm_ethos_erotic_name$»"
+
+ culture_parameter_carnm_lewd_trait_bonuses: "[traits|E] «[GetTrait('lustful').GetName( GetNullCharacter )]» и «[GetTrait('rakish').GetName( GetNullCharacter )]» дают бонусы"
+ culture_parameter_carnm_prostitution_grants_lifestyle_experience: "[prostitution|E] дает [experience|E] образа жизни («[diplomacy_lifestyle|E]» и «[intrigue_lifestyle|E]»)"

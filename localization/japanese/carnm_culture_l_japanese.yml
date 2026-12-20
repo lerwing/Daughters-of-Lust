@@ -1,0 +1,16 @@
+﻿l_japanese: 
+
+ carnm_ethos_erotic_name: "エロティック"
+ carnm_ethos_erotic_desc: "この文化では、性の営みが日常生活のあらゆる側面に浸透しています。色欲は人々の間で賛美されるだけでなく、快楽の根源であり、存在の心髄であると考えられています。"
+
+ carnm_tradition_courtesans_name: "高級娼婦"
+ carnm_tradition_courtesans_desc: "この文化において、売春は由緒正しく尊敬される職業です。私たちの高級娼婦は洗練された愛人であるだけでなく、才能ある芸術家であり、優れた話し相手でもあります。"
+
+ carnm_tradition_polyamorous_name: "ポリアモリー"
+ carnm_tradition_polyamorous_desc: "この文化では性的な開放性が規範であり、複数の恋人を持つことは一般的であるだけでなく、当然のこととして期待されています。"
+
+ carnm_not_communal_or_erotic_desc: "この[culture|E]は [ethos|E]の $ethos_communal_name$ または $carnm_ethos_erotic_name$ を持っていません"
+ carnm_not_courtly_or_erotic_desc: "この[culture|E]は [ethos|E]の $ethos_courtly_name$ または $carnm_ethos_erotic_name$ を持っていません"
+
+ culture_parameter_carnm_lewd_trait_bonuses: "[traits|E]の [GetTrait('lustful').GetName( GetNullCharacter )] と [GetTrait('rakish').GetName( GetNullCharacter )] がボーナスを付与します"
+ culture_parameter_carnm_prostitution_grants_lifestyle_experience: "[prostitution|E]によって、[diplomacy_lifestyle|E]と[intrigue_lifestyle|E]の[experience|E]が獲得できます"

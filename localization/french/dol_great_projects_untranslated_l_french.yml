@@ -1,0 +1,72 @@
+﻿l_french:
+  # introduced in v0.18.3, 31-Jan-2026
+  # GPs
+  great_project_type_babylon_hanging_gardens: "Planifier les Jardins suspendus"
+  great_project_type_babylon_hanging_gardens_desc: "Les Jardins suspendus sont une merveille du monde antique, symbole de l'opulence et de la décadence babylonienne. Un souverain défendant les vertus de la luxure devrait chercher à restaurer ce symbole de la cité antique."
+
+  # GP contributions
+  great_project_type_babylon_hanging_gardens_contribution_stone_foundations: "Fondations en pierre"
+  great_project_type_babylon_hanging_gardens_contribution_stone_foundations_desc: "Aucun [great_project|E] ne peut résister à l'épreuve du temps sans des fondations solides - ces bases et piliers de pierre supporteront le poids de notre jardin."
+  great_project_type_babylon_hanging_gardens_contribution_brick_walls: "Murs de briques"
+  great_project_type_babylon_hanging_gardens_contribution_brick_walls_desc: "Pour des jardins en terrasses, les murs sont une partie intégrante de la structure."
+  great_project_type_babylon_hanging_gardens_contribution_aqueducts_and_canals: "Aqueducs et canaux"
+  great_project_type_babylon_hanging_gardens_contribution_aqueducts_and_canals_desc: "Les immenses besoins en eau du jardin nécessiteront des ouvrages hydrauliques complexes."
+  great_project_type_babylon_hanging_gardens_contribution_walkways_and_pathways: "Allées et sentiers"
+  great_project_type_babylon_hanging_gardens_contribution_walkways_and_pathways_desc: "Pour accéder à notre grand jardin et s'y promener."
+  great_project_type_babylon_hanging_gardens_contribution_fruit_trees: "Arbres fruitiers"
+  great_project_type_babylon_hanging_gardens_contribution_fruit_trees_desc: "Les fruits de la nature."
+  great_project_type_babylon_hanging_gardens_contribution_woody_trees: "Arbres forestiers"
+  great_project_type_babylon_hanging_gardens_contribution_woody_trees_desc: "Le bois d'œuvre qui bâtit nos cités."
+  great_project_type_babylon_hanging_gardens_contribution_floral_gardens: "Jardins floraux"
+  great_project_type_babylon_hanging_gardens_contribution_floral_gardens_desc: "Les fleurs que nous admirons."
+  great_project_type_babylon_hanging_gardens_contribution_automatic_sluice_gates: "Vannes automatiques"
+  great_project_type_babylon_hanging_gardens_contribution_automatic_sluice_gates_desc: "Des technologies hydrauliques avancées permettront un transport encore plus efficace de l'eau vers notre grand jardin."
+  great_project_type_babylon_hanging_gardens_contribution_bountiful_orchards: "Vergers généreux"
+  great_project_type_babylon_hanging_gardens_contribution_bountiful_orchards_desc: "$great_project_type_babylon_hanging_gardens_contribution_fruit_trees_desc$"
+  great_project_type_babylon_hanging_gardens_contribution_abundant_woody_trees: "Bois à feuillage persistant"
+  great_project_type_babylon_hanging_gardens_contribution_abundant_woody_trees_desc: "$great_project_type_babylon_hanging_gardens_contribution_woody_trees_desc$"
+  great_project_type_babylon_hanging_gardens_contribution_exotic_flowers: "Fleurs exotiques"
+  great_project_type_babylon_hanging_gardens_contribution_exotic_flowers_desc: "$great_project_type_babylon_hanging_gardens_contribution_floral_gardens_desc$"
+  great_project_type_babylon_hanging_gardens_contribution_work_force: "$great_project_type_mandala_capital_01_contribution_work_force$"
+  great_project_type_babylon_hanging_gardens_contribution_work_force_desc: "$great_project_type_mandala_capital_01_contribution_work_force_desc$"
+  great_project_type_babylon_hanging_gardens_contribution_ornate_reliefs: "$great_project_type_mandala_capital_01_contribution_ornate_reliefs$"
+  great_project_type_babylon_hanging_gardens_contribution_ornate_reliefs_desc: "$great_project_type_mandala_capital_01_contribution_ornate_reliefs_desc$"
+
+  # Modifiers
+  dol_hanging_gardens_paved_roads: "Arpenteur des routes"
+  dol_hanging_gardens_paved_roads_desc: "L'expérience acquise dans la construction de routes et d'allées pour un grand projet de construction a donné à ce personnage de nouvelles connaissances pour voyager rapidement et en toute sécurité."
+  dol_renowned_builder: "Bâtisseur de renom"
+  dol_renowned_builder_desc: "L'expérience accumulée lors de la construction d'un grand projet a donné à ce personnage une nouvelle expertise — et quelques matériaux excédentaires à réinvestir — dans la construction locale."
+  dol_floral_connoisseur: "Connaisseur floral"
+  dol_floral_connoisseur_desc: "Ce personnage est connu pour son appréciation des fleurs et son aura propice au romantisme."
+
+  # Effect loc
+  contributed_stone_foundations: "Vous avez contribué aux #high $great_project_type_babylon_hanging_gardens_contribution_stone_foundations$#!."
+  contributed_brick_walls: "Vous avez contribué aux #high $great_project_type_babylon_hanging_gardens_contribution_brick_walls$#!."
+  contributed_aqueducts_and_canals: "Vous avez contribué aux #high $great_project_type_babylon_hanging_gardens_contribution_aqueducts_and_canals$#!."
+  contributed_walkways_and_pathways: "Vous avez contribué aux #high $great_project_type_babylon_hanging_gardens_contribution_walkways_and_pathways$#!."
+  contributed_fruit_trees: "Vous avez contribué aux #high $great_project_type_babylon_hanging_gardens_contribution_fruit_trees$#!."
+  contributed_woody_trees: "Vous avez contribué aux #high $great_project_type_babylon_hanging_gardens_contribution_woody_trees$#!."
+  contributed_floral_gardens: "Vous avez contribué aux #high $great_project_type_babylon_hanging_gardens_contribution_floral_gardens$#!."
+  contributed_automatic_sluice_gates: "Vous avez contribué aux #high $great_project_type_babylon_hanging_gardens_contribution_automatic_sluice_gates$#!."
+  contributed_bountiful_orchards: "Vous avez contribué aux #high $great_project_type_babylon_hanging_gardens_contribution_bountiful_orchards$#!."
+  contributed_abundant_woody_trees: "Vous avez contribué aux #high $great_project_type_babylon_hanging_gardens_contribution_abundant_woody_trees$#!."
+  contributed_exotic_flowers: "Vous avez contribué aux #high $great_project_type_babylon_hanging_gardens_contribution_exotic_flowers$#!."
+
+  # Points of Interest
+  TRAVEL_POINT_OF_INTEREST_TT_poi_dol_hanging_gardens: "[GetDistrictType('cdol_hanging_gardens_great_project_01_district').GetName|V]"
+  poi_dol_hanging_gardens: "[GetDistrictType('cdol_hanging_gardens_great_project_01_district').GetName|V]"
+  poi_dol_hanging_gardens.visit: "Visite de $poi_dol_hanging_gardens$"
+
+  # in eden_struggle actually.
+  cdol_hanging_gardens_great_project: "$cdol_hanging_gardens_02$"
+  building_type_cdol_hanging_gardens_great_project: "$building_type_cdol_hanging_gardens_01$"
+  cdol_hanging_gardens_great_project_desc: "$cdol_hanging_gardens_02_desc$"
+
+  # Events
+  cdol_building.0100.t: "Une merveille du monde"
+  cdol_building.0100.desc: "Les célèbres Jardins suspendus qui éblouissaient les peuples de l'Antiquité ont été ramenés dans la ville qui les a vus naître, tandis que les regards curieux des quatre coins du monde affluent pour contempler le monument. Avec son achèvement, la grande ville de Babylone renaît véritablement."
+  cdol_building.0100.a: "Et Sémiramis sourit."
+  cdol_building.0110.t: "$cdol_building.0100.t$"
+  cdol_building.0110.desc: "$cdol_building.0110.desc$"
+  cdol_building.0110.a: "Glorieux."

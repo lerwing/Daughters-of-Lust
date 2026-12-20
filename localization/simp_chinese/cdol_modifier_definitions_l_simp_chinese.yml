@@ -1,0 +1,27 @@
+﻿l_simp_chinese:
+  # 0.12
+  cdol_dust_affliction_xp_degradation_mult: "每月[GetTrait('cdol_dust_affliction').GetName( GetNullCharacter )][trait_level_track_xp|E]衰减"
+  cdol_dust_affliction_xp_gain_mult: "[GetTrait('cdol_dust_affliction').GetName( GetNullCharacter )][trait_level_track_xp|E]恢复"
+  cdol_dust_affliction_xp_loss_mult: "[GetTrait('cdol_dust_affliction').GetName( GetNullCharacter )][trait_level_track_xp|E]恶化"
+  trait_track_cdol_matriarch_xp_degradation_mult: "$trait_track_cdol_matriarch$#weak （[GetTrait('cdol_succubus').GetName( GetNullCharacter )]）#![trait_level_track_xp|E]衰减"
+  trait_track_cdol_matriarch_xp_gain_mult: "$trait_track_cdol_matriarch$#weak （[GetTrait('cdol_succubus').GetName( GetNullCharacter )]）#![trait_level_track_xp|E]增长"
+  trait_track_cdol_matriarch_xp_loss_mult: "$trait_track_cdol_matriarch$#weak （[GetTrait('cdol_succubus').GetName( GetNullCharacter )]）#![trait_level_track_xp|E]流失"
+  trait_track_cdol_vanquisher_xp_degradation_mult: "$trait_track_cdol_vanquisher$#weak （[GetTrait('cdol_succubus').GetName( GetNullCharacter )]）#![trait_level_track_xp|E]衰减"
+  trait_track_cdol_vanquisher_xp_gain_mult: "$trait_track_cdol_vanquisher$#weak （[GetTrait('cdol_succubus').GetName( GetNullCharacter )]）#![trait_level_track_xp|E]增长"
+  trait_track_cdol_vanquisher_xp_loss_mult: "$trait_track_cdol_vanquisher$#weak （[GetTrait('cdol_succubus').GetName( GetNullCharacter )]）#![trait_level_track_xp|E]流失"
+  trait_track_cdol_fautress_xp_degradation_mult: "$trait_track_cdol_fautress$#weak （[GetTrait('cdol_succubus').GetName( GetNullCharacter )]）#![trait_level_track_xp|E]衰减"
+  trait_track_cdol_fautress_xp_gain_mult: "$trait_track_cdol_fautress$#weak （[GetTrait('cdol_succubus').GetName( GetNullCharacter )]）#![trait_level_track_xp|E]增长"
+  trait_track_cdol_fautress_xp_loss_mult: "$trait_track_cdol_fautress$#weak （[GetTrait('cdol_succubus').GetName( GetNullCharacter )]）#![trait_level_track_xp|E]流失"
+  trait_track_cdol_temptress_xp_degradation_mult: "$trait_track_cdol_temptress$#weak （[GetTrait('cdol_succubus').GetName( GetNullCharacter )]）#![trait_level_track_xp|E]衰减"
+  trait_track_cdol_temptress_xp_gain_mult: "$trait_track_cdol_temptress$#weak （[GetTrait('cdol_succubus').GetName( GetNullCharacter )]）#![trait_level_track_xp|E]增长"
+  trait_track_cdol_temptress_xp_loss_mult: "$trait_track_cdol_temptress$#weak （[GetTrait('cdol_succubus').GetName( GetNullCharacter )]）#![trait_level_track_xp|E]流失"
+  trait_track_cdol_sorceress_xp_degradation_mult: "$trait_track_cdol_sorceress$#weak （[GetTrait('cdol_succubus').GetName( GetNullCharacter )]）#![trait_level_track_xp|E]衰减"
+  trait_track_cdol_sorceress_xp_gain_mult: "$trait_track_cdol_sorceress$#weak （[GetTrait('cdol_succubus').GetName( GetNullCharacter )]）#![trait_level_track_xp|E]增长"
+  trait_track_cdol_sorceress_xp_loss_mult: "$trait_track_cdol_sorceress$#weak （[GetTrait('cdol_succubus').GetName( GetNullCharacter )]）#![trait_level_track_xp|E]流失"
+  max_succubus_conversion_schemes_add: "最大[GetScheme('succubus_conversion').GetTypeName][schemes|E]数"
+  succubus_conversion_scheme_phase_duration_add: "[GetScheme('succubus_conversion').GetTypeName][scheme_speed_single|E]速度"
+  succubus_conversion_enemy_scheme_phase_duration_add: "敌方[GetScheme('succubus_conversion').GetTypeName][scheme_speed_single|E]速度"
+
+  # 0.18
+  monthly_dol_ntls_lifestyle_xp_gain_add: "$monthly_dol_ntls_lifestyle_xp_gain_mult$"
+  monthly_dol_ntls_lifestyle_xp_gain_mult: "每月$dol_ntls_lifestyle_name$ [lifestyle|E]经验"

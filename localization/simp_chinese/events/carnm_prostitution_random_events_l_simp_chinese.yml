@@ -1,0 +1,10 @@
+﻿l_simp_chinese:
+
+ carnm_prostitution_random_events.0001.t: "卖淫：人民的[ROOT.Char.GetWomanMan|U]"
+ carnm_prostitution_random_events.0001.desc: "当我妩媚诱人地走过城镇广场时，所有人的目光都集中在我身上。我的臣民们知道，只要出得起足够的钱，他们中的任何一个人都可以与他们的[ROOT.Char.GetTitleAsNameNoTooltip]共度一夜春宵。但，他们真的可以吗？\n\n事实上，对大多数[ROOT.Char.Custom('AttractionWomanManMultiple')]而言，我是他们可望不可及的梦中情人、是一个遥不可及的幻想。\n\n无论是由于我的社会地位，还是我收取的高昂费用，我的客户主要来自贵族世家与富商家族。作为如此尊贵的交际花，当然有其优势，但倘若我对平民也敞开门户，他们必定会感激涕零……"
+ carnm_prostitution_random_events.0001.a: "身为[ROOT.Char.GetTitleAsNameNoTooltip]的职责是服务[ROOT.Char.GetHerHis]#EMP 所有#!的臣民。"
+ carnm_prostitution_random_events.0001.b: "让他们继续意淫他们得不到的东西吧。"
+
+ carnm_prostitution_random_events.0003.t: "卖淫：紧闭的门后"
+ carnm_prostitution_random_events.0003.desc: "在温暖的烛光下，我的许多客户向我倾诉他们的烦恼。我不仅擅长床笫之事，也是绝佳的倾听者；毕竟，一个交际花不仅应该是一个好情人，也应该是一个好伴侣。\n\n我认真倾听那些进出我寝宫的[ROOT.Char.Custom('AttractionWomanManMultiple')]们的故事，我既抚慰了他们的心灵，也了解了一些关于[discovered_secret_owner.Custom2('MyCharacterIntroductionNoComma', ROOT.Char)]的有趣事情……"
+ carnm_prostitution_random_events.0003.a: "这些情报将派上大用场。"

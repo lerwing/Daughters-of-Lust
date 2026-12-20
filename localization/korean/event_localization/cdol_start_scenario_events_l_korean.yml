@@ -1,0 +1,13 @@
+﻿# Translated with Gemini
+l_korean:
+  cdol_start_scenario.0100.t: "욕망의 딸"
+  cdol_start_scenario.0100.intro: "내 귀족 가문의 조상을 연구하던 중, 나는 불안한 사실을 발견했다. [ROOT.Char.GetPrimaryTitle.GetNameNoTierNoTooltip]의 민담은 매혹적인 [ROOT.Char.Custom( 'CdolSuccubusName' )]이 여성적인 교활함으로 남자들을 유혹한다고 전한다. 일부 이야기에 따르면, 그녀는 자신의 속임수가 발각되기 전에 많은 혼혈 자녀를 낳았다. 이제야 나는 이 이야기 속 그녀의 자손 중 한 명이 [ROOT.Char.GetDynasty.GetBaseNameNoTooltip] 왕조의 창시자와 이름을 공유한다는 것을 깨달았다!"
+  cdol_start_scenario.0100.negative: "이 모든 세월이 흐른 뒤에도 [ROOT.Char.Custom( 'CdolSuccubusPatron' )]의 어두운 영향이 우리 혈통에 흐르는 것일까?"
+  cdol_start_scenario.0100.positive: "이 모든 세월이 흐른 뒤에도 [ROOT.Char.Custom( 'CdolSuccubusPatron' )]의 힘이 우리 피 속에 흐르는 것일까?"
+  cdol_start_scenario.0100.a: "부디 [ROOT.Char.GetFaith.HighGodName]께서 저희에게 자비를 베푸소서!"
+  cdol_start_scenario.0100.b: "내 혈통은 [ROOT.Char.Custom( 'CdolSuccubusPatron' )]에게 축복받았다!"
+  cdol_start_scenario.0100.a.t: "당신은 자신의 [THIS.Char.Custom( 'CdolSuccubusNameGameConcept' )] 혈통을 발견합니다"
+  cdol_start_scenario.0100.c: "그것은 우연의 일치일 뿐, 그 이상은 아니다."
+  cdol_start_scenario.0100.c.t: "가문의 과거를 깊이 파고들지 않기로 결정합니다"
+  cdol_start_scenario.0100.d: "나는 릴리스의 환생이다!"
+  cdol_start_scenario.0100.d.t: "#D 디버그 전용: 즉시 서큐버스로 변신합니다.#!"

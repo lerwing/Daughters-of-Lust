@@ -1,0 +1,21 @@
+﻿# Translated with Gemini
+l_korean:
+  # 0.13
+  tradition_cdol_homosexual_marriage_name: "동종혼"
+  tradition_cdol_homosexual_marriage_desc: "이 문화에서는 동성 간의 관계가 정상화되어 있습니다. 동성 간의 결혼이 허용됩니다."
+  tradition_cdol_homosexual_marriage_samesex_lover_req: "동성 [lover|E] 또는 [soulmate|E]가 있거나, 동성 관계를 허용하는 신앙을 따릅니다."
+  not_faith_accept_homosexuality_desc: "[culture_head|E]는 동성 관계를 받아들이는 [신앙|E]을 따르지 않습니다."
+  culture_parameter_homosexuality_marriage_tradition_parameter: "동성 [marriage|E]이 허용됩니다"
+  tradition_cdol_succubus_acceptance_name: "[GetPlayer.Custom('CdolSuccubusName')|U] 수용"
+  tradition_cdol_succubus_acceptance_desc: "In this culture, [GetPlayer.Custom('CdolSuccubusNamePlural')]는 인간 공동체와 함께 살아가며, 그들의 존재는 자연스러운 것으로 여겨집니다."
+  tradition_cdol_succubus_acceptance_req: "문화 수장은 [GetPlayer.Custom('CdolSuccubusName')]이거나, 가까운 가족 구성원이나 [spouse|E]가 [GetPlayer.Custom('CdolSuccubusName')]이어야 합니다."
+  tradition_cdol_lustborne_warriors_name: "욕망의 전사들"
+  tradition_cdol_lustborne_warriors_desc: "많은 이들에게 있어, 색욕은 충동이자 죄악입니다. 이 문화에 있어, 색욕은 그저 활용되어야 할 또 다른 형태의 힘일 뿐입니다."
+  culture_parameter_cdol_succubus_acceptance_tradition_parameter: "[GetPlayer.Custom('CdolSuccubusNamePlural')|U] 이 문화에서 용인됩니다."
+  culture_parameter_cdol_succubus_prowess_buff: "[GetTrait('cdol_succubus').GetName( GetPlayer )] [trait|E]은(는) 추가 @skill_prowess_icon! [prowess|E]를 부여합니다"
+  culture_adoption_not_succubus_tt: "문화 수장은 [GetTrait('cdol_succubus').GetName( GetPlayer )]이 아닙니다."
+  # Dummy for error-proofing - loc keys originally from Sappho's Daughter and Medieval Matriarchs
+  tradition_cdol_homosexual_marriage_dummy_name: "금지된 지식"
+  tradition_cdol_homosexual_marriage_dummy_desc: "이것을 봐서는 안 됩니다."
+  culture_parameter_mz_samesex_marriage_tradition_parameter: "동성 [marriage|E]이 허용됩니다"
+  culture_parameter_sd_samesex_marriage_tradition_parameter: "동성 [marriage|E]이 허용됩니다"

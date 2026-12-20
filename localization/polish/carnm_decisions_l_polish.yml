@@ -1,0 +1,14 @@
+﻿l_polish:
+
+ carnm_consider_sexuality_decision: "Przemyśl swoją orientację"
+ carnm_consider_sexuality_decision_desc: "Nie jestem już tą samą osobą, co kiedyś, a moje upodobania uległy zmianie. Być może nadszedł czas, abym to zaakceptował(a)."
+ carnm_consider_sexuality_decision_tooltip: "Wybierz nową [sexuality|E]"
+ carnm_not_considering_sexuality: "Nie rozważałeś(-aś) wcześniej swojej orientacji"
+ carnm_consider_sexuality_decision_confirm: "Przemyśl"
+ carnm_consider_sexuality_decision_effect_tooltip: "Otrzymasz możliwość wyboru nowej [sexuality|E] lub zachowania obecnej"
+
+ carnm_invite_waifus_decision: "Zaproś kurtyzany"
+ carnm_invite_waifus_decision_desc: "Dwór władcy ([ROOT.Char.GetPrimaryTitle.GetNameNoTierNoTooltip]) zawsze potrzebuje więcej uciech. Jednym pstryknięciem palców mogę wezwać rzeszę uroczych kurtyzan, by sięgnąć po jeszcze większe wyżyny rozkoszy."
+ carnm_invite_waifus_decision_tooltip: "Wezwij [characters|E] z cechami „[GetTrait('lustful').GetName( GetNullCharacter )]” oraz „[GetTrait('beauty_good_3').GetName( GetNullCharacter )]”, aby odwiedzili Twój dwór"
+ carnm_invite_waifus_decision_confirm: "Wyślij herolda"
+ carnm_invite_waifus_decision_effect_tooltip: "Grupa [characters|E] z cechami „[GetTrait('lustful').GetName( GetNullCharacter )]” oraz „[GetTrait('beauty_good_3').GetName( GetNullCharacter )]” przybędzie na Twój dwór"

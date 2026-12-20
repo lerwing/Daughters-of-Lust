@@ -1,0 +1,46 @@
+﻿l_polish:
+  # dol_tgp_house_aspirations_l_english.yml
+  dol_jpn_sensuality_house_power_tt: "Requires the #V $dol_jpn_sensuality_house_power$#! [house_aspiration|E]"
+
+  # dol_ntls_l_english
+  game_concept_dol_ntls_devour_prisoner_interaction: "$dol_ntls_esoteric_cannibalism_interaction$"
+  game_concept_dol_ntls_devour_prisoner_interaction_desc: "A [dol_ntls_fox_spirit|E] can use the $dol_ntls_esoteric_cannibalism_interaction$ ability to execute a prisoner for [dol_ntls_essence_i] [dol_ntls_essence|E], [dol_ntls_lifestyle|E] experience and expediting progress to gain a new tail."
+  game_concept_dol_ntls_devour_lover_interaction: "$dol_esoteric_cannibalism_lover_drain$"
+  game_concept_dol_ntls_devour_lover_interaction_desc: "A [dol_ntls_fox_spirit|E] can use the $dol_esoteric_cannibalism_lover_drain$ ability to cause great bodily harm for a recent sexual partner for [dol_ntls_essence_i] [dol_ntls_essence|E], [dol_ntls_lifestyle|E] experience and expediting progress to gain a new tail."
+
+  death_foxfire_killer: "died by incineration from [TARGET_CHARACTER.GetUINamePossessive] foxfire"
+  death_soul_devoured_killer: "died having [CHARACTER.GetHerHis] soul extracted and devoured by [TARGET_CHARACTER.GetUIName]"
+  death_floof_killer: "died suffocated by [TARGET_CHARACTER.GetUINamePossessive] especially fluffy fox tails"
+
+  dol_ntls_esoteric_cannibalism_interaction: "Devour Prisoner Essence"
+  dol_ntls_esoteric_cannibalism_interaction_desc: "Devour a prisoner to consume their life essence, replenishing your [dol_ntls_essence_i] [dol_ntls_essence|E] and further your tail progression."
+  dol_msg_devoured_prisoner: "Prisoner Devoured"
+
+  dol_esoteric_cannibalism_lover_drain: "Devour Lover"
+  dol_esoteric_cannibalism_lover_drain_desc: "Cause great and potentially lethal bodily harm to a recent sexual partner, replenishing your [dol_ntls_essence_i] [dol_ntls_essence|E] and further your tail progression."
+  dol_msg_devoured_lover: "Lover Devoured"
+
+  dol_ntls_devour_prisoner_interaction_list: "#ninetails [GetPerk('kitsune_centre_right_2_perk').GetName( GetNullCharacter )] [perk|E]: [dol_ntls_devour_prisoner_interaction|E]"
+  dol_ntls_devour_lover_interaction_list: "#ninetails [GetPerk('kitsune_centre_right_2_perk').GetName( GetNullCharacter )] [perk|E]: [dol_ntls_devour_lover_interaction|E]"
+
+  dol_ntls.0005.t: "$dol_ntls.0010.t$: New Paradigms"
+  dol_ntls.0005.desc: "As you understand the newly bestowed powers upon you, a voice rung in your head. Could it be [GetPlayer.Custom('CdolFoxSpiritPatron')]?\n\nThe gist is: As the ranks of [GetPlayer.Custom('CdolFoxSpiritName')] are rather depleted, those who chose to embrace their true nature will be allowed a faster track to ascend to heaven than as remembered in the myths. Rather than taking a full century, one now only requires twenty years on earth, and completing a trial afterwards, to attain a new tail. Moreover, progress towards attaining tails can now be gained through sexual union with a human, as well as devouring souls for a partiularly powerful [GetPlayer.Custom('CdolFoxSpiritName')]."
+  dol_ntls.0005.a: "I see."
+
+  # cdol_modifiers_l_english
+  cdol_life_drained_massive_modifier: "Life Devoured"
+  cdol_life_drained_massive_modifier_desc: "This character is stricken by a bout of illness, as if part of them has been devoured away."
+
+  # cdol_game_rules_l_english
+  rule_dol_religions_scatter: "@cdol_icon! #D Daughters of Lust:#! Lilithist Faith Scattering"
+  setting_dol_religions_scatter_disabled: "Disabled (default)"
+  setting_dol_religions_scatter_disabled_desc: "Lilithist faiths will not be randomly scattered on the map at the start of the game."
+  setting_dol_religions_scatter_enabled: "Enabled"
+  setting_dol_religions_scatter_enabled_desc: "Each faith added by #D Daughters of Lust:#! will appear on the map in the vicinity of a random faith holy site, numbering 4-6 counties. #X Life may be slightly more difficult for the Byzantine emperor.#!"
+
+  # cdol_decisions_l_english
+  dol_drain_all_prisoners_decision: "Drain All Prisoners"
+  dol_drain_all_prisoners_decision_confirm: "Your vitalities are mine."
+  dol_drain_all_prisoners_decision_desc: "I have many souls at my mercy, rotting away in my jail cells. They could serve to be more useful for my needs, instead."
+  dol_drain_all_prisoners_decision_tooltip: "Quickly drain all prisoners (or as many as needed to reach your [cdol_sexual_power_i][cdol_sexual_power|E] limit) through the [cdol_drain_prisoner_interaction|E] [character_interaction|E]."
+  dol_drain_all_prisoners_decision_req: "Have at least one prisoner who has not been drained recently."

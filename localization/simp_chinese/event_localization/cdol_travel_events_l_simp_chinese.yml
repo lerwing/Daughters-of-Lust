@@ -1,0 +1,59 @@
+﻿l_simp_chinese:
+
+  cdol_travel.0001.t: "珍馐美馔"
+  cdol_travel.0001.desc: "在[location.GetName]停留时，我们品尝了当地特色美食，风味尤为独特。同行的旅人告知，这些食物中添加了一种名为#italic [ROOT.Char.Custom('CdolSuccubusName')]粉尘#!的特殊调料。\n\n[ROOT.Char.Custom('CdolSuccubusName')|U]粉尘？这种荒谬的说法简直是无稽之谈。但食物的确异常美味，若能带回宫廷必能引起轰动。当然，多逗留几日细细品味也是个不错的选择。"
+  cdol_travel.0001.a: "尽情享用美食"
+  cdol_travel.0001.b: "我一定要得到这#italic [ROOT.Char.Custom('CdolSuccubusName')]粉尘#!"
+  cdol_travel.0001.b.tt: "#d 由于这种所谓香料的稀缺性，当地人要价不菲。#!"
+  cdol_travel.0001.c: "邪魔外道之物，我们即刻离开"
+
+  cdol_travel.0002.t: "恶兽之墓"
+  cdol_travel.0002.desc: "在[location.GetName]时，我听闻附近有座属于某种凶恶野兽的古墓。当地居民邀请我与随从一同前往发掘。"
+  cdol_travel.0002.a: "何乐而不为？"
+  cdol_travel_0002_good.tt: "你们发现了非凡之物"
+  cdol_travel_0002_bad.tt: "一无所获"
+  cdol_travel.0002.b: "无稽之谈"
+
+  cdol_travel.0003.t: "暗巷春阁"
+  cdol_travel.0003.desc: "在[location.GetName]误入歧途后，我们来到了城镇外围。夜幕降临之际，唯一可投宿的是一间远离[location.GetName]居民视线的可疑建筑。\n\n一位女子迎上前来：\n\n“需要过夜吗？”她问道，“我们这里还提供……更#italic 特别#!的娱乐，只要您的随从们有兴趣。”\n\n楼上隐约传来暧昧的呻吟声。这莫非是……青楼？"
+  cdol_travel.0003.a: "春宵一刻值千金！"
+  cdol_travel.0003.b: "我宁愿露宿野外"
+  cdol_travel.0003.c: "虽然诱人，但我们只需借宿"
+
+  cdol_travel.0004.t: "魅影石雕"
+  cdol_travel.0004.desc: "途经[location.GetName]郊外时，我们在路边发现一尊栩栩如生的雕像。其雕刻技艺精湛，呈现出一位妩媚女子的形象，竟让部分随从为之倾倒。见此情形，队伍中较为清醒的成员认为这恐怕是[ROOT.Char.Custom('CdolSuccubusName')]的雕像，会蛊惑人心。"
+  cdol_travel.0004.a: "摧毁它"
+  cdol_travel.0004.b: "这#italic 确实#!是尊杰作"
+  cdol_travel.0004.c: "置之不理继续赶路"
+
+  # 0.12 ADDITION
+  cdol_travel.0005.t: "迷途妖女"
+  cdol_travel.0005.desc: "在前往[location.GetName]途中，我遭遇奇遇：一个自称“[ROOT.Char.Custom('CdolSuccubusName')]”的神秘身影突然接近仪仗队。她声称自从被逐出[location.GetName]后，已多日未尝#emp 人间温存#!，恳求我能否#emp 喂食#!她……"
+  cdol_travel.0005.a: "令人心动……"
+  cdol_travel.0005.tt: "或许能从中获益……"
+  cdol_travel.0005.fallback: "我已耽搁太久"
+  cdol_travel.0006.t: "$cdol_travel.0005.t$：余韵"
+  cdol_travel.0006.desc: "云雨过后，翌日清晨那身影已杳然无踪——枕边只余一个匣子：莫非是谢礼？"
+  cdol_travel.0006.a: "你轻轻打开匣子……"
+
+  # 0.18 - sexual tribute stuff
+  ## These two sets are effectively the same - only that actor and recipient are swapped around
+  cdol_travel.1000.opening: "[recipient.Custom2('AppropriateGreeting', ROOT.Char )]"
+  cdol_travel.1000.desc: "当然，我将以最性感、最精致、最诱人的身体作为贡品来献给我的[actor.GetTitleAsNameNoTooltip]。\n\n旅程已启；我期待着待在[actor.GetCapitalLocation.GetName]的时光。"
+  cdol_travel.1000.a: "太棒了。"
+  cdol_travel.1001.t: "在[actor.GetShortUINamePossessiveNoTooltip]的城门前"
+  cdol_travel.1001.desc: "我已抵达[actor.GetCapitalLocation.GetTitle.GetNameNoTierNoTooltip]，我的领主[actor.GetShortUINameNoTooltip]的都城，前来朝觐。与寻常的金银财宝不同，[actor.GetShortUINameNoTooltip]以[actor.GetHerHis]... #emp 独特#!的本性，要求[actor.GetHerHis]所有的封臣以交媾作为贡品。"
+  cdol_travel.1001.a: "若必须如此……"
+  cdol_travel.1002.t: "[recipient.GetShortUINamePossessiveNoTooltip]的肉体贡品"
+  cdol_travel.1002.desc: "[recipient.GetShortUINameNoTooltipNoFormat], 我在[recipient.GetPrimaryTitle.GetNameNoTooltip]的封臣，已抵达我城门前，准备依我国律法向我献上肉体贡品。我的侍女将[recipient.GetFirstNameNoTooltip]领至寝宫；当我们终于独处时，[recipient.GetSheHe]饥渴地望着我，开始缓缓褪去衣裳……"
+  cdol_travel.1002.a: "身为[ROOT.Char.GetTitleTierName]的感觉真好。"
+
+  cdol_travel.1010.opening: "[actor.Custom2('AppropriateGreeting', ROOT.Char )]"
+  cdol_travel.1010.desc: "当然，我将以最性感、最精致、最诱人的身体作为贡品来献给我的[recipient.GetTitleAsNameNoTooltip]。\n\n旅程已启；我期待着待在[recipient.GetCapitalLocation.GetName]的时光。"
+  cdol_travel.1010.a: "太棒了。"
+  cdol_travel.1011.t: "在[recipient.GetShortUINamePossessiveNoTooltip]的城门前"
+  cdol_travel.1011.desc: "我已抵达[recipient.GetCapitalLocation.GetTitle.GetNameNoTierNoTooltip]，我的领主[recipient.GetShortUINameNoTooltip]的都城，前来朝觐。与寻常的金银财宝不同， [recipient.GetShortUINameNoTooltip]以[recipient.GetHerHis]...#emp 独特#!的本性，要求[recipient.GetHerHis]所有的封臣以交媾作为贡品。"
+  cdol_travel.1011.a: "若必须如此……"
+  cdol_travel.1012.t: "[actor.GetShortUINamePossessiveNoTooltip]的肉体贡品"
+  cdol_travel.1012.desc: "[actor.GetShortUINameNoTooltipNoFormat], 我在[actor.GetPrimaryTitle.GetNameNoTooltip]的封臣，已抵达我城门前，准备依我国律法向我献上肉体贡品。我的侍女将[actor.GetFirstNameNoTooltip]领至寝宫；当我们终于独处时，[actor.GetSheHe]饥渴地望着我，开始缓缓褪去衣裳……"
+  cdol_travel.1012.a: "身为[ROOT.Char.GetTitleTierName]的感觉真好。"

@@ -1,0 +1,14 @@
+﻿l_german:
+
+ carnm_consider_sexuality_decision: "Sexualität überdenken"
+ carnm_consider_sexuality_decision_desc: "Ich bin nicht mehr die Person, die ich einst war, und mein Geschmack ist nicht mehr derselbe. Vielleicht ist es an der Zeit, dass ich das akzeptiere."
+ carnm_consider_sexuality_decision_tooltip: "Wählt eine neue [sexuality|E]"
+ carnm_not_considering_sexuality: "Ihr habt Eure Sexualität zuvor noch nicht überdacht"
+ carnm_consider_sexuality_decision_confirm: "Überdenken"
+ carnm_consider_sexuality_decision_effect_tooltip: "Ihr erhaltet die Gelegenheit, eine neue [sexuality|E] zu wählen oder Eure aktuelle beizubehalten"
+
+ carnm_invite_waifus_decision: "Courtesanen einladen"
+ carnm_invite_waifus_decision_desc: "Der Hof von [ROOT.Char.GetPrimaryTitle.GetNameNoTierNoTooltip] verlangt stets nach mehr Freuden. Mit einem Fingerdrehen kann ich eine Schar lieblicher Courtesanen herbeirufen, um noch größere Höhen des Vergnügens zu erreichen."
+ carnm_invite_waifus_decision_tooltip: "Ruft [characters|E] mit den Merkmalen [GetTrait('lustful').GetName( GetNullCharacter )] und [GetTrait('beauty_good_3').GetName( GetNullCharacter )] an Euren Hof"
+ carnm_invite_waifus_decision_confirm: "Herold aussenden"
+ carnm_invite_waifus_decision_effect_tooltip: "Eine Gruppe von [characters|E] mit den Merkmalen [GetTrait('lustful').GetName( GetNullCharacter )] und [GetTrait('beauty_good_3').GetName( GetNullCharacter )] wird an Eurem Hof eintreffen"

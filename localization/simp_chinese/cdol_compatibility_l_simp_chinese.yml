@@ -1,0 +1,18 @@
+﻿l_simp_chinese:
+  # Mostly stuff from MM and SD, here for localization reasons.
+  mz_female_preference_law_faith_or_culture_trigger: "#E 中世纪母系社会：#!你的[faith|E]没有[GetFaithDoctrine('doctrine_gender_equal').GetBaseName]或[GetFaithDoctrine('doctrine_gender_female_dominated').GetBaseName][doctrines|E]，并且你的[culture|E]没有允许[GetLaw('female_preference_law').GetName]的[culture_tradition|E]\n你也可以通过你的[dynasty|E]拥有[GetModifier('mz_matriarchy_modifier').GetNameWithTooltip]家族修正来绕过上述要求"
+  ## 0.14.1 Modify this to include DOL and SD's own
+  mz_female_only_law_faith_or_culture_trigger: "#E 中世纪母系社会：#!你的[faith|E]没有[GetFaithDoctrine('doctrine_gender_female_dominated').GetBaseName][doctrines|E]，并且你的[culture|E]没有允许[GetLaw('female_only_law').GetName]的[culture_tradition|E]\n你也可以通过你的[dynasty|E]拥有[GetModifier('mz_matriarchy_modifier').GetNameWithTooltip]家族修正来绕过上述要求"
+  ## 0.14.1 end
+  mz_amazon_culture_block_tt: "#E 中世纪母系社会：#!亚马逊母系传统#bold 不允许#![rulers|E]授予男性[titles|E]"
+  mz_admin_female_favored_tt: "#E 中世纪母系社会：#!你的[house_head|E]正在使用女性优先的[gender_law|E]，你必须使用相同的法律"
+  mz_amazon_culture_forbidden: "#E 中世纪母系社会：#!在你的[culture|E]中，只允许[GetLaw('female_only_law').GetName][gender_law|E]"
+
+  mz_matriarchy_modifier: "母系社会"
+  mz_matriarchy_modifier_desc: "可以在非[administrative|E]领域中仅需有限权威即可实施#high $female_preference_law$#![gender_law|E]和#high $female_only_law$#![gender_law|E]\n此[dynasty|E]的女性成员可以被授予[titles|E]并被任命为[councillors|E]，即使违反了$doctrine_gender_name$[doctrines|E]\n当女性[家族成员|E]获得她从未拥有过的等级头衔时，此[dynasty|E]会获得[dynasty_prestige|E]\n拥有女性优先的$succession_gender_laws$领域法律的女性[家族成员|E]可以支付[prestige|E]强制她的[dynasty|E]成员采用相同的法律\n此家族的女性统治者在信仰具有[GetFaithDoctrine('doctrine_gender_male_dominated').GetBaseName][doctrines|E]的信仰时，每月获得的[piety_i][piety|E]、[influence_i][influence|E]和[legitimacy_i][legitimacy]减少#N -20%#!\n允许选择母系社会[dynasty_perks|E]"
+
+  mz_ep3_matriarchy_admin_modifier: "特殊母系豁免"
+  mz_ep3_matriarchy_admin_modifier_desc: "这个贵族家族被允许根据其母系传统选择女性优先的[gender_law|E]，即使违反了标准程序。当[house_head|E]使用$female_preference_law$或$female_only_law$法律时，同一[dynasty|E]内的所有其他成员在[administrative|E]领域中必须使用相同的法律。"
+
+  sd_matriarchy_modifier: "萨菲主义"
+  sd_matriarchy_modifier_desc: "可以在仅需有限权威的情况下实施#high $female_preference_law$#![gender_law|E]和#high $female_only_law$#![gender_law|E]\n此[dynasty|E]的女同性恋成员可以被授予[titles|E]并被任命为[councillors|E]，即使违反了$doctrine_gender_name$[doctrines|E]\n当女同性恋[dynasty|E]成员获得她从未拥有过的等级头衔时，此[dynasty|E]会获得[dynasty_prestige|E]\n拥有女性优先的$succession_gender_laws$领域法律的女同性恋[家族成员|E]可以支付[prestige|E]强制她的[dynasty|E]成员采用相同的法律\n此家族的女同性恋统治者在信仰具有[GetFaithDoctrine('doctrine_gender_male_dominated').GetBaseName][doctrines|E]的信仰时，每月获得的[piety_i][piety|E]减少#N -50%#!\n允许选择母系社会[dynasty_perks|E]"

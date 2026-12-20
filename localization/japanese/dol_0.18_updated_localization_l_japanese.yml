@@ -1,0 +1,230 @@
+﻿### Lyskorie: This file contains localization added or updated *in already existing files* for Daughters of Lust version 0.18
+### Entirely new files (such as the Ninetails one) will still be its own discrete file.
+
+l_japanese:
+
+  # casus_belli/depose_succubus_l_english.yml
+  # 0.18 addition
+  turkic_invasion_war: "突厥大遠征"
+  TURKIC_INVASION_WAR_NAME: "[TITLE.GetNameNoTier]に対する大遠征"
+  TURKIC_INVASION_KINGDOM_CB_NAME: "[TITLE.GetNameNoTier]に対する大遠征"
+
+  ## 0.18 REPLACEMENT
+  ###-- bookmark_cdol_libuse_subheading: "Lady of $b_vysehrad$"
+
+  # cdol_culture_l_english.yml
+  # 0.18 add
+  tradition_cdol_succubus_lords_name: "[GetPlayer.Custom('CdolSuccubusName')|U]の領主たち"
+  tradition_cdol_succubus_lords_desc: "この文化において、 [GetPlayer.Custom('CdolSuccubusNamePlural')] は顕著に指導的な役割を担っています。性関係は快楽の表現であると同時に、一種の通貨であり、この官能的で異世界的な支配階級に対する敬意と服従を示す手段でもあります。"
+  three_succubus_rulers_desc: "この [culture|E] （文化）の他の3人の [rulers|E] （統治者）も、 [duchy|E] （公爵）級以上の [GetPlayer.Custom('CdolSuccubusNamePlural')] です。"
+  culture_parameter_cdol_succubus_lords_sexual_tributary: "[GetPlayer.Custom('CdolSuccubusName')|U] である [independent|E] （独立） [rulers|E] （統治者）は、 @law_icon![GetLaw('ius_carnalis').GetName] の [realm|E] [law|E] （直轄領の法）を採用することができ、主君が [vassals|E] （封臣）または [tributaries|E] （朝貢国）に性的な貢ぎ物を要求できるようになり、双方に [legitimacy_i][legitimacy|E] が与えられます。\nこの法を持つ最上位の主君に仕える [GetPlayer.Custom('CdolSuccubusNamePlural')|U] の封臣も、たとえこの文化伝統を持っていなくても、その法を順番に採用することができます。"
+  culture_parameter_cdol_succubus_lords_succubus_renown_on_title_gain: "[GetPlayer.Custom('CdolSuccubusName')|U] のキャラクターは、初めて上位の階級に昇進したときに [dynasty_prestige_i][dynasty_prestige|E] を獲得し、それが [GetPlayer.Custom('CdolSuccubusName')] の [liege|El] （主君）によって授けられたものであれば、 [legitimacy_i][legitimacy|E] も獲得します。"
+
+  # cdol_decisions_l_english.yml
+  ## 0.18
+  ### Both changes are only really here to track changes - these can be made manually and does not require a  translation pass.
+  ###-- cdol_alter_self_decision_type_gui: "Use [cdol_sexual_power_i][cdol_sexual_power|E] or [dol_ntls_essence|E] to purchase a [physical_trait|E]"
+  ###-- decision_group_type_cdol: "@cdol_icon! #lustborne Daughters of Lust#!"
+  ## 0.18 change end
+
+  # cdol_important_Actions_l_english
+  # 0.18 ADDITION
+  ## Strictly this (and everything else in the Ninetails module) should be in the dol_ntls_l_english.yml
+  action_dol_ntls_full_essence: "[dol_ntls_essence_i] [dol_ntls_essence|E] が最大に達した"
+  action_dol_ntls_full_essence_label: "溜まった [dol_ntls_essence_i] [dol_ntls_essence|E] を使用してください。"
+  action_dol_ntls_full_essence_desc: "あなたの [dol_ntls_essence_i] [dol_ntls_essence|E] は最大です!能力を使用しなければ、 [dol_ntls_essence|E] を無駄にするリスクがあります!"
+  action_dol_ntls_full_essence_click: "クリックして、現在の [dol_ntls_essence_i] [dol_ntls_essence|E] の上限と解放された能力を確認します。"
+  # cdol_modifiers_l_english.yml
+  cdol_health_drained_big_modifier: "大いなる倦怠"
+  cdol_health_drained_big_modifier_desc: "$cdol_health_drained_modifier_desc$"
+  dol_steppe_throne_modifier: "無限の空の玉座"
+  dol_steppe_throne_modifier_desc: "ここは再統一された突厥の覇権の首都であり、異論の余地のないステップの大都市です。"
+  ####### TODO - replace all loose mention of "Lilitya" as just "Lilit"
+
+  # religion/cdol_holy_sites_l_english.yml
+  holy_site_phi_laguna_name: "ラグナ"
+  holy_site_thai_chaiya_name: "チャイヤ"
+  holy_site_besakih_name: "ブサキ"
+  # 0.19
+  holy_site_cdol_babylonia_redrose_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_ebonrose_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_eosphoros_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_serpentine_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_khadimiyya_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_madeleinist_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_maromil_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_hermaphrodite_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_siddiqa_name: "$holy_site_cdol_babylonia_name$"
+  # cdol_game_rules_l_english.yml
+  rule_cdol_succubus_revelation_hard_mode: "@cdol_icon! #D Daughters of Lust:#! 暴露の危機"
+  setting_cdol_succubus_revelation_hard_mode_enabled: "有効"
+  setting_cdol_succubus_revelation_hard_mode_enabled_desc: "不信仰者の間での暴露は、あなたを失脚させようとする敵対的で攻撃的な近隣住民や、手に負えない民衆からの極端な軽蔑をもたらします。"
+  setting_cdol_succubus_revelation_hard_mode_enabled_player: "有効 (プレイヤーのみ)"
+  setting_cdol_succubus_revelation_hard_mode_enabled_player_desc: "不信仰者の間でのプレイヤーのサキュバスの暴露は、あなたを失脚させようとする敵対的で攻撃的な近隣住民や、手に負えない民衆からの極端な軽蔑をもたらします。"
+  setting_cdol_succubus_revelation_hard_mode_enabled_ai: "有効 (AIのみ)"
+  setting_cdol_succubus_revelation_hard_mode_enabled_ai_desc: "不信仰者の間でのAIのサキュバスの暴露は、彼らを失脚させようとする敵対的で攻撃的な近隣住民や、手に負えない民衆からの極端な軽蔑をもたらします。プレイヤーは影響を受けません。"
+  setting_cdol_succubus_revelation_hard_mode_disabled: "無効 (デフォルト)"
+  setting_cdol_succubus_revelation_hard_mode_disabled_desc: "Daughters of Lustの以前のバージョンのように、暴露の瞬間に暴露されたサキュバスに追加の危機が科されることはありません。"
+
+  rule_cdol_poi_holy_site: "@cdol_icon! #D Daughters of Lust:#! [holy_site|E] [points_of_interest|E]"
+  setting_cdol_poi_holy_site_disabled: "$setting_cdol_ic_disabled$"
+  setting_cdol_poi_holy_site_disabled_desc: " [holy_site|E] の [points_of_interest|E] （興味深い場所）が生成されなくなります。"
+  setting_cdol_poi_holy_site_enabled: "$setting_cdol_ic_enabled$"
+  setting_cdol_poi_holy_site_enabled_desc: "すべてのリリス信条の [holy_site|E] に [points_of_interest|E] （興味深い場所）が用意されます。"
+
+  rule_cdol_poi_expedition: "@cdol_icon! #D Daughters of Lust:#! [Concept('dol_expedition','Expedition Site')|E] [points_of_interest|E]"
+  setting_cdol_poi_expedition_disabled: "$setting_cdol_ic_disabled$"
+  setting_cdol_poi_expedition_disabled_desc: " [Concept('dol_expedition','Expedition Site')|E] の [points_of_interest|E] （興味深い場所）が生成されなくなります。"
+  setting_cdol_poi_expedition_enabled: "$setting_cdol_ic_enabled$"
+  setting_cdol_poi_expedition_enabled_desc: "すべての [Concept('dol_expedition','Expedition Site')|E] に [points_of_interest|E] （興味深い場所）が用意されます。"
+
+  # cdol_grand_debauch_l_english.yml
+  # 0.18 
+  activity_feast_province_desc_palace_of_the_five_kings: "#P +++ $building_type_carnd_special_palace_of_sodom_and_gomorrah_01$#!\n"
+  activity_feast_province_desc_dar_al_izz: "#P +++ $building_type_cdol_dar_al_izz$#!\n"
+
+  # cdol_immaculate_conception_l_english.yml
+  # 0.18
+  cdol_transformation.0011.b: "彼らの転換者として、私は自身を [carn_sex_partner.GetHerHim] に知らせるべきだ。"
+  cdol_transformation.0012.t: "$cdol_transformation.0011.t$"
+  cdol_transformation.0012.desc: "$cdol_transformation.0011.intro$"
+  cdol_transformation.0012.a: "私は [carn_sex_partner.GetFirstName] を私のような [GetPlayer.Custom('CdolSuccubusName')] に変貌させることができる……"
+  cdol_transformation.0012.a.tt: "[carn_sex_partner.GetFirstName] は、あなたの [GetPlayer.Custom('CarnFutaTraitName')] [GetPlayer.Custom('CdolSuccubusName')] の種を繰り返し受け取ることで、彼ら自身が [GetPlayer.Custom('CdolSuccubusName')] として目覚めることになります。"
+  cdol_transformation.0012.b: "私はただ [carn_sex_partner.GetHerHim] とこの夜を楽しみたかっただけだ"
+  cdol_transformation.0012.c: "私は自分の力を悪用してはならない。"
+  cdol_transformation.0012.c.tt: "#X あなたは [GetPlayer.Custom('CarnFutaTraitName')] として性交渉を通じて人間の女性を転換しようと試みることは二度とありません。#!"
+
+  # cdol_interactions_l_english.yml
+  # 0.18 addition
+  cdol_succubus_awakening_interaction: "[GetPlayer.Custom('CdolSuccubusName')|U]の覚醒"
+  cdol_succubus_awakening_interaction_desc: "[cdol_sexual_power_i][cdol_sexual_power|E] を消費して、 [recipient.GetShortUINamePossessiveNoTooltip] の潜在的な [cdol_succubus|E] の遺産を目覚めさせます。"
+
+  # cdol_modifier_definitions_l_english.yml
+  # 0.18
+  monthly_dol_ntls_lifestyle_xp_gain_add: "$monthly_dol_ntls_lifestyle_xp_gain_mult$"
+  monthly_dol_ntls_lifestyle_xp_gain_mult: "毎月の $dol_ntls_lifestyle_name$ [lifestyle|E] 経験値"
+
+  # cdol_modifiers_l_english.yml
+  # 0.18 new
+  cdol_revelation_perils_modifier: "暴露の危機"
+  cdol_revelation_perils_modifier_desc: "このキャラクターは悪魔的な存在であることが露呈しており、敵対的な関係者から地上の世界において多くの危機と反発に直面することは確実です。"
+  cdol_has_not_paid_ius_carnalis_modifier: "未払いの肉体権"
+  cdol_has_not_paid_ius_carnalis_modifier_desc: "このキャラクターは、その土地の法律に従い、成人に達した際に主君に性的に服従していません。"
+  cdol_has_paid_ius_carnalis_modifier: "肉体の[dol_outerworld_grace|E]"
+  cdol_has_paid_ius_carnalis_modifier_desc: "このキャラクターは、その土地の法律に従い、成人に達した際に主君に性的に服従しており、その報いを受けています。"
+
+  cdol_tgp_libidinist_aspect: "官能の側面"
+  cdol_tgp_libidinist_aspect_desc: "このキャラクターは、自らの一族の官能的な側面を体現しており、多くの恋人をその指先に巻き付けています。"
+  cdol_tgp_libidinist_aspect_count_desc: " [lover|E] （恋人）1人ごとに加算 (最大 [GetPlayer.MakeScope.ScriptValue('cdol_tgp_libidinist_aspect_lover_count_max')|V0])"
+
+  # cdol_outerworld_l_english
+  outerworld_ius_carnalis_desc: "@law_icon![GetLaw('ius_carnalis').GetName]"
+
+  # cdol_pod_l_english.yml
+  # 0.18 
+  PORTRAIT_MODIFIER_dol_pod_tails: "@cdol_icon! 尾"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_no_tail_accessory: "@cdol_icon! 尾なし"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_fox_tail_accessory: "@cdol_icon! 狐の尾 (1)"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_fox_tail_2_accessory: "@cdol_icon! 狐の尾 (2)"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_fox_tail_3_accessory: "@cdol_icon! 狐の尾 (3)"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_fox_tail_4_accessory: "@cdol_icon! 狐の尾 (4)"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_fox_tail_5_accessory: "@cdol_icon! 狐の尾 (5)"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_fox_tail_6_accessory: "@cdol_icon! 狐の尾 (6)"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_fox_tail_7_accessory: "@cdol_icon! 狐の尾 (7)"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_fox_tail_8_accessory: "@cdol_icon! 狐の尾 (8)"
+  PORTRAIT_MODIFIER_dol_pod_tails_POD_fox_tail_9_accessory: "@cdol_icon! 狐の尾 (9)"
+  PORTRAIT_MODIFIER_dol_pod_tails_succubus_tail_accessory: "@cdol_icon! サキュバスの尾"
+
+  # cdol_reveal_true_colors_l_english.yml
+  ## This line here is changed from `succubus` to `true nature` to make it work with fox spirits.
+  cdol_irreversible_decision: "#warning 自身の真の性質を暴露することは不可逆的な行動であり、魔術を受け入れない者たちから悪人視されることになります!#!"
+
+  # cdol_triggers_l_english
+  # 0.18
+  cdol_you_are_succubus: "あなたは [GetTrait('cdol_succubus').GetName( GetNullCharacter )] です"
+  cdol_you_are_not_succubus: "あなたは [GetTrait('cdol_succubus').GetName( GetNullCharacter )] ではありません"
+  cdol_they_are_succubus: "[CHARACTER.GetShortUIName|U]は [GetTrait('cdol_succubus').GetName( GetNullCharacter )] です"
+  cdol_they_are_not_succubus: "[CHARACTER.GetShortUIName|U]は [GetTrait('cdol_succubus').GetName( GetNullCharacter )] ではありません"
+  cdol_is_succubus: "[GetTrait('cdol_succubus').GetName( GetNullCharacter )] である"
+  cdol_is_not_succubus: "[GetTrait('cdol_succubus').GetName( GetNullCharacter )] ではない"
+
+  # cdol_artifact_events_l_english.yml
+  cdol_suspicion.2509.t: "不可思議なヨーグルト"
+  cdol_suspicion.2509.desc: "美味しそうなヨーグルトがしばらくの間、私の倉庫に保管されており、私が消費するのを待っている。食べるべきだろうか？"
+  cdol_suspicion.2509.a: "どうしてその味に抗えるだろうか？"
+  cdol_suspicion.2509.b: "今はやめておく。"
+  cdol_suspicion.2510.t: "不可思議な酥山"
+  cdol_suspicion.2510.desc: "魅力的な食感を持つ、美味しそうな酥山（スーシャン）は、魅力的なご馳走だ。特に強化された酥山のバッチが倉庫にあるので、急に少し食べたくなってきた……"
+  cdol_suspicion.2510.a: "$cdol_suspicion.2509.a$"
+  cdol_suspicion.2510.b: "今はやめておく。"
+  cdol_suspicion.2510.t: "不可思議なクミス"
+  cdol_suspicion.2510.desc: "倉庫にある美味しそうなクミスは、伝統的な馬乳の代わりに [GetPlayer.Custom('CdolSuccubusName')] の乳で作られているにもかかわらず、劣らず美味しい、いやそれ以上に美味しい飲み物だ。美味しいクミスを一杯楽しみたいという衝動に駆られる……"
+  cdol_suspicion.2510.a: "$cdol_suspicion.2509.a$"
+  cdol_suspicion.2510.b: "今はやめておく。"
+
+  artifact_dol_weapon_generic_name: "#D アウターヴェルト武器#!"
+  artifact_dol_weapon_generic_desc: " $outerworld_name$ のオーラを纏った、詳細不明の武器"
+
+  # cdol_travel_events_l_english.yml
+  # 0.18 - sexual tribute stuff
+  ## These two sets are effectively the same - only that actor and recipient are swapped around
+  cdol_travel.1000.opening: "[recipient.Custom2('AppropriateGreeting', ROOT.Char )]"
+  cdol_travel.1000.desc: "当然、我が [actor.GetTitleAsNameNoTooltip] に対し、我が肉体の最も官能的で極上の貢ぎ物を捧げましょう。\n\n私たちの旅が始まります。 [actor.GetCapitalLocation.GetName] での時間を楽しみにしています。"
+  cdol_travel.1000.a: "素晴らしい。"
+  cdol_travel.1001.t: "[actor.GetShortUINamePossessiveNoTooltip]の門にて"
+  cdol_travel.1001.desc: "私は主君 [actor.GetShortUINameNoTooltip] の首都である [actor.GetCapitalLocation.GetTitle.GetNameNoTierNoTooltip] に到着し、敬意を表した。通常の金貨や宝物の贈り物とは異なり、 [actor.GetShortUINameNoTooltip] はその…… #emp 独特の#! 性質から、臣下に性交渉を行うよう要求した。"
+  cdol_travel.1001.a: "そうしなければならないのなら。"
+  cdol_travel.1002.t: "[recipient.GetShortUINamePossessiveNoTooltip]の肉体的貢ぎ物"
+  cdol_travel.1002.desc: "[recipient.GetPrimaryTitle.GetNameNoTooltip] の我が封臣である [recipient.GetShortUINameNoTooltipNoFormat] が、この土地の法律に従って私に性的に服従するために我が門に到着した。我が侍女たちが [recipient.GetFirstNameNoTooltip] を我が寝室へと案内した。そして私たちがついに二人きりになったとき、 [recipient.GetSheHe] は飢えたように私を見つめ、衣服を脱ぎ始めた……"
+  cdol_travel.1002.a: " [ROOT.Char.GetTitleTierName] であることは良いものだ。"
+
+  cdol_travel.1010.opening: "[actor.Custom2('AppropriateGreeting', ROOT.Char )]"
+  cdol_travel.1010.desc: "当然、我が [recipient.GetTitleAsNameNoTooltip] に対し、我が肉体の最も官能的で極上の貢ぎ物を捧げましょう。\n\n私たちの旅が始まります。 [recipient.GetCapitalLocation.GetName] での時間を楽しみにしています。"
+  cdol_travel.1010.a: "素晴らしい。"
+  cdol_travel.1011.t: "[recipient.GetShortUINamePossessiveNoTooltip]の門にて"
+  cdol_travel.1011.desc: "私は主君 [recipient.GetShortUINameNoTooltip] の首都である [recipient.GetCapitalLocation.GetTitle.GetNameNoTierNoTooltip] に到着し、敬意を表した。通常の金貨や宝物の贈り物とは異なり、 [recipient.GetShortUINameNoTooltip] はその…… #emp 独特の#! 性質から、臣下に性交渉を行うよう要求した。"
+  cdol_travel.1011.a: "そうしなければならないのなら。"
+  cdol_travel.1012.t: "[actor.GetShortUINamePossessiveNoTooltip]の肉体的貢ぎ物"
+  cdol_travel.1012.desc: "[actor.GetPrimaryTitle.GetNameNoTooltip] の我が封臣である [actor.GetShortUINameNoTooltipNoFormat] が、この土地の法律に従って私に性的に服従するために我が門に到着した。我が侍女たちが [actor.GetFirstNameNoTooltip] を我が寝室へと案内した。精度私たちがついに二人きりになったとき、 [actor.GetSheHe] は飢えたように私を見つめ、衣服を脱ぎ始めた……"
+  cdol_travel.1012.a: " [ROOT.Char.GetTitleTierName] であることは良いものだ。"
+
+  # cdol_succubus_conversion_scheme_l_english.yml
+  ## 0.18
+  succubus_awakening: "サキュバスの覚醒"
+  succubus_awakening_action: "のサキュバスの血統を目覚めさせる"
+  start_cdol_succubus_awakening_title: "$succubus_awakening$ が開始された"
+  succubus_conversion.2101.t: "新たな [target.Custom('CdolSuccubusName')|U]の覚醒"
+  succubus_conversion.2101.desc: " [owner.Custom('CdolSuccubusPatron')] に祈りと賛美の言葉を唱えながら、私は [target.GetShortUIName] が身じろぎし、変貌していくのを見守った。 [target.GetSheHe] はほんの一瞬戸惑っているようだったが、自らの新たな [target.Custom('CdolSuccubusName')] の現実を、飢えたように、そして熱切に受け入れた。"
+  succubus_conversion.2101.a: "$succubus_conversion.2003.a$"
+  succubus_conversion.2101.b: "$succubus_conversion.2003.b$"
+  succubus_conversion.2101.b.tt: "$succubus_conversion.2003.b.tt$"
+  succubus_conversion.2101.message: "$succubus_conversion.2003.message$"
+  succubus_conversion.2101.c: "$succubus_conversion.2003.c$"
+  succubus_conversion.2102.t: "$succubus_conversion$: [owner.Custom('CdolSuccubusPatron')|U]の不興"
+  succubus_conversion.2102.desc: "最善の努力を尽くしたにもかかわらず、 [target.GetShortUIName] の中に [target.Custom('CdolSuccubusName')] の存在を感じることができなかったようだ。私の努力が的外れだったのか、それとも [target.GetShortUIName] が単に [target.Custom('CdolSuccubusPatron')] に適していなかったのかは分からないが――この失敗は時間の無駄だった。"
+  succubus_conversion.2102.a: " [target.GetSheHe|U] は、やがて自らの遺産を受け入れなければならなくなるだろう。"
+  succubus_conversion.2102.b: " [target.GetShortUIName] は未だ [target.Custom('CdolSuccubusName')] になる運命なのだ!"
+  succubus_conversion.2103.t: "$succubus_awakening$: [owner.Custom('CdolSuccubusPatron')|U]の招き"
+  succubus_conversion.2103.desc: "何ヶ月もの間、私は自分の中で [owner.Custom('CdolSuccubusPatron')] の招きの脈動を感じており、まるで目に見えない力によって血が沸き立つようだった。その血統が揺り動かされているかのように、時に圧倒的な愛欲と肉欲の感覚が私を圧倒した。時として、私は [owner.Custom('CdolSuccubusPatron')] の呼び声さえ聞いたと思い、おそらく私が [owner.Custom('CdolSuccubusNamePlural')] の一人になるよう手招きしているのだろう。やはり、これが私の運命なのだろうか？"
+  succubus_conversion.2103.a: " [owner.Custom('CdolSuccubusPatron')] の呼び声を無視することはできない。"
+  succubus_conversion.2103.b: "私に [target.Custom('CdolSuccubusName')] の血が流れているからといって、私がそれであるとは限らない。"
+
+  # cdol_ars_goetia_l_english.yml
+  SCHEME_LUNATIC_TRAIT: "[GetTrait('lunatic_1').GetName( owner.Self )]: $VALUE|+0=$"
+  DEMONOLOGY_CURRENT_DEMON_XP: "現在の悪魔の同調度: $VALUE|+0=$"
+  demonology_ascension: "悪魔の昇天"
+  demonology_ascension_action: "内の悪魔を昇天させる"
+  demonology_ascension_desc: "力と高度な知識を通じて、経験豊富な [GetPlayer.Custom('CdolSuccubusName')] は儀式を執り行い、自身の雇用下にある悪魔の同調度と能力を向上させることができます。"
+  demonology_ascension_desc_general: "力と高度な知識を通じて、経験豊富な [GetPlayer.Custom('CdolSuccubusName')] は儀式を執り行い、自身の雇用下にある悪魔の同調度と能力を向上させることができます。"
+  demonology_ascension_invalidated_title: "$demonology_ascension$ が無効化された"
+  ars_goetia_outcomes.1011.t: "$demonology_ascension$: 成功!"
+  ars_goetia_outcomes.1011.desc: "私の儀式と召喚を通じて、 [target.GetShortUIName] 内に宿る悪魔の同調度と威力が増大したようだ!"
+  ars_goetia_outcomes.1011.a: "興味深い!"
+  ars_goetia_outcomes.1012.t: "$demonology_ascension$: 失敗!"
+  ars_goetia_outcomes.1012.desc: "私の儀式と召喚にもかかわらず、 [target.GetShortUIName] 内に宿る悪魔は私の祈祷に応えることができなかったようだ。その威力に関しては何も変わっていない。"
+  ars_goetia_outcomes.1012.a: "忌々しい!"
+  ars_goetia_outcomes.1012.b: "私は成功しなければならない。"
+
+  start_cdol_demonology_ascension_title: "$demonology_ascension$ が開始された"
+  cdol_demonology_ascension_interaction: "悪魔学の昇天を執り行う"
+  cdol_demonology_ascension_interaction_desc: " [recipient.GetShortUIName] 内の悪魔の同調度を高めることを試みます"

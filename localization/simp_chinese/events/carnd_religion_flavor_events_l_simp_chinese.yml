@@ -1,0 +1,14 @@
+﻿l_simp_chinese:
+  carnd_religion_flavor.0002.t.goddess: "人间女神"
+  carnd_religion_flavor.0002.t.god: "人间之神"
+  carnd_religion_flavor.0002.desc: "多年来，我穷究黑暗与纯净之道，只为探寻永生之秘。我与无数爱侣共度欢愉，使身与精气交融合一。\n\n在我一百零八次修炼成就中，我淬炼躯体，调和气脉，净化灵魂。虽未得飞行、召唤或占卜之能，却仿佛窥见了自身于宇宙中的真位。\n\n我的修行令我成为[ROOT.Char.GetFaith.GetName]中最受尊崇的宗师之一，吾名必将回响于史册，历久不灭。"
+  carnd_religion_flavor.0002.a: "我的灵魂将永存于蓬莱仙山。"
+
+  carnd_religion_flavor.0003.t: "罗特之民的复兴"
+  carnd_religion_flavor.0003.desc.opening: "两千多年前，所多玛与蛾摩拉这两座辉煌之城，曾为西亭谷的明珠。它们以奢靡与华丽闻名于世，直至被神之怒焚灭，湮没于岁月的尘埃之中。"
+  carnd_religion_flavor.0003.desc.restorer: "\n\n如今，我推翻了《圣书》暴君，重建了属于[restorer.GetFaith.GetReligion.GetAdjectiveNoTooltip]信信徒的辉煌之城。今日，标志着压迫的终结与新时代的黎明。"
+  carnd_religion_flavor.0003.desc.holy: "\n\n如今，[restorer.GetTitledFirstNameNoTooltip]已推翻《圣书》暴君，重建了我族的光辉之城。今日，压迫终结，新时代自此开启。"
+  carnd_religion_flavor.0003.desc.unholy: "\n\n无惧[THIS.Char.GetFaith.PantheonTerm]的审判，[restorer.GetTitledFirstNameNoTooltip]大胆宣告“第二伊甸”的复兴，并重建了那古老而罪孽的经书之城。"
+  carnd_religion_flavor.0003.desc.ending: "\n\n自此，死海之滨将再度矗立所多玛与蛾摩拉的尖塔。"
+  carnd_religion_flavor.0003.a: "为了贝拉与比尔沙！"
+  carnd_religion_flavor.0003.b: "他们这是在向命运挑衅……"

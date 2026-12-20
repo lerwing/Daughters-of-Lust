@@ -1,0 +1,16 @@
+﻿l_german: 
+
+ carnm_ethos_erotic_name: "Erotisch"
+ carnm_ethos_erotic_desc: "In dieser Kultur durchringt Sexualität jeden Aspekt des täglichen Lebens. Lust wird von den Menschen nicht nur gefeiert, sondern gilt als die Wurzel des Vergnügens sowie als Herz und Seele der Existenz."
+
+ carnm_tradition_courtesans_name: "Courtesanen"
+ carnm_tradition_courtesans_desc: "Prostitution ist in unserer Kultur ein ehrbarer und angesehener Beruf. Unsere Courtesanen sind nicht nur geschickte Liebhaberinnen, sondern auch talentierte Künstlerinnen und exzellente Gesprächspartnerinnen."
+
+ carnm_tradition_polyamorous_name: "Polyamorös"
+ carnm_tradition_polyamorous_desc: "Sexuelle Offenheit ist die Norm in dieser Kultur, und es wird nicht nur häufig vorkommen, sondern geradezu erwartet, mehrere Liebhaber zu haben."
+
+ carnm_not_communal_or_erotic_desc: "Die [culture|E] hat nicht das [ethos|E] $ethos_communal_name$ oder $carnm_ethos_erotic_name$"
+ carnm_not_courtly_or_erotic_desc: "Die [culture|E] hat nicht das [ethos|E] $ethos_courtly_name$ oder $carnm_ethos_erotic_name$"
+
+ culture_parameter_carnm_lewd_trait_bonuses: "Die [traits|E] [GetTrait('lustful').GetName( GetNullCharacter )] und [GetTrait('rakish').GetName( GetNullCharacter )] gewähren Boni"
+ culture_parameter_carnm_prostitution_grants_lifestyle_experience: "[prostitution|E] gewährt [experience|E] für [diplomacy_lifestyle|E] und [intrigue_lifestyle|E]"

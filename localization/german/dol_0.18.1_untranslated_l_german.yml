@@ -1,0 +1,46 @@
+﻿l_german:
+  # dol_tgp_house_aspirations_l_english.yml
+  dol_jpn_sensuality_house_power_tt: "Erfordert das [house_aspiration|E] #V $dol_jpn_sensuality_house_power$#!"
+
+  # dol_ntls_l_english
+  game_concept_dol_ntls_devour_prisoner_interaction: "$dol_ntls_esoteric_cannibalism_interaction$"
+  game_concept_dol_ntls_devour_prisoner_interaction_desc: "Ein [dol_ntls_fox_spirit|E] kann die Fähigkeit $dol_ntls_esoteric_cannibalism_interaction$ nutzen, um einen Gefangenen für [dol_ntls_essence_i] [dol_ntls_essence|E] und [dol_ntls_lifestyle|E]-Erfahrung hinzurichten und den Fortschritt zum Erhalt eines neuen Schwanzes zu beschleunigen."
+  game_concept_dol_ntls_devour_lover_interaction: "$dol_esoteric_cannibalism_lover_drain$"
+  game_concept_dol_ntls_devour_lover_interaction_desc: "Ein [dol_ntls_fox_spirit|E] kann die Fähigkeit $dol_esoteric_cannibalism_lover_drain$ nutzen, um einem jüngsten Sexualpartner schweren körperlichen Schaden für [dol_ntls_essence_i] [dol_ntls_essence|E] und [dol_ntls_lifestyle|E]-Erfahrung zuzufügen und den Fortschritt zum Erhalt eines neuen Schwanzes zu beschleunigen."
+
+  death_foxfire_killer: "starb durch Einäscherung durch das Fuchsfeuer von [TARGET_CHARACTER.GetUINamePossessive]"
+  death_soul_devoured_killer: "starb, nachdem [CHARACTER.GetHerHis]e Seele von [TARGET_CHARACTER.GetUIName] entzogen und verschlungen wurde"
+  death_floof_killer: "starb durch Erstickung durch die besonders flauschigen Fuchsschwänze von [TARGET_CHARACTER.GetUINamePossessive]"
+
+  dol_ntls_esoteric_cannibalism_interaction: "Gefangenen-Essenz verschlingen"
+  dol_ntls_esoteric_cannibalism_interaction_desc: "Verschlingt einen Gefangenen, um seine Lebensessenz zu konsumieren, Eure [dol_ntls_essence_i] [dol_ntls_essence|E] wiederaufzufüllen und Euren Schwanzfortschritt voranzutreiben."
+  dol_msg_devoured_prisoner: "Gefangener verschlungen"
+
+  dol_esoteric_cannibalism_lover_drain: "Liebhaber verschlingen"
+  dol_esoteric_cannibalism_lover_drain_desc: "Fügt einem jüngsten Sexualpartner schweren und potenziell tödlichen körperlichen Schaden zu, um Eure [dol_ntls_essence_i] [dol_ntls_essence|E] wiederaufzufüllen und Euren Schwanzfortschritt voranzutreiben."
+  dol_msg_devoured_lover: "Liebhaber verschlungen"
+
+  dol_ntls_devour_prisoner_interaction_list: "#ninetails Vorzug [GetPerk('kitsune_centre_right_2_perk').GetName( GetNullCharacter )] [perk|E]: [dol_ntls_devour_prisoner_interaction|E]"
+  dol_ntls_devour_lover_interaction_list: "#ninetails Vorzug [GetPerk('kitsune_centre_right_2_perk').GetName( GetNullCharacter )] [perk|E]: [dol_ntls_devour_lover_interaction|E]"
+
+  dol_ntls.0005.t: "$dol_ntls.0010.t$: Neue Paradigmen"
+  dol_ntls.0005.desc: "Als Ihr die neu verliehenen Kräfte versteht, ertönt eine Stimme in Eurem Kopf. Könnte es [GetPlayer.Custom('CdolFoxSpiritPatron')] sein?\n\nDas Wesentliche ist: Da die Ränge der [GetPlayer.Custom('CdolFoxSpiritName')] ziemlich dezimiert sind, wird denjenigen, die sich entscheiden, ihre wahre Natur anzunehmen, ein schnellerer Weg zum Aufstieg in den Himmel gewährt als in den Mythen überliefert. Anstatt ein ganzes Jahrhundert zu dauern, benötigt man jetzt nur noch zwanzig Jahre auf der Erde und das anschließende Bestehen einer Prüfung, um einen neuen Schwanz zu erlangen. Darüber hinaus kann der Fortschritt zum Erreichen von Schwänzen nun durch die sexuelle Vereinigung mit einem Menschen sowie durch das Verschlingen von Seelen für eine besonders mächtige [GetPlayer.Custom('CdolFoxSpiritName')] erzielt werden."
+  dol_ntls.0005.a: "Ich verstehe."
+
+  # cdol_modifiers_l_english
+  cdol_life_drained_massive_modifier: "Leben verschlungen"
+  cdol_life_drained_massive_modifier_desc: "Dieser Charakter ist von einem Krankheitsschub befallen, als ob ein Teil von ihm weggefressen worden wäre."
+
+  # cdol_game_rules_l_english
+  rule_dol_religions_scatter: "@cdol_icon! #D Töchter der Wollust:#! Lilithistische Glaubensstreuung"
+  setting_dol_religions_scatter_disabled: "Deaktiviert (Standard)"
+  setting_dol_religions_scatter_disabled_desc: "Lilithistische Glaubensrichtungen werden zu Beginn des Spiels nicht zufällig auf der Karte verstreut."
+  setting_dol_religions_scatter_enabled: "Aktiviert"
+  setting_dol_religions_scatter_enabled_desc: "Jeder durch #D Töchter der Wollust:#! hinzugefügte Glaube erscheint auf der Karte in der Nähe einer zufälligen heiligen Stätte des Glaubens, bestehend aus 4-6 Grafschaften. #X Das Leben könnte für den byzantinischen Kaiser etwas schwieriger werden.#!"
+
+  # cdol_decisions_l_english
+  dol_drain_all_prisoners_decision: "Alle Gefangenen aussaugen"
+  dol_drain_all_prisoners_decision_confirm: "Eure Lebenskraft gehört mir."
+  dol_drain_all_prisoners_decision_desc: "Ich habe viele Seelen in meiner Gewalt, die in meinen Gefängniszellen verrotten. Sie könnten stattdessen meinen Bedürfnissen nützlicher sein."
+  dol_drain_all_prisoners_decision_tooltip: "Saugt schnell alle Gefangenen (oder so viele wie nötig, um Euer [cdol_sexual_power_i][cdol_sexual_power|E]-Limit zu erreichen) durch die [character_interaction|E] [cdol_drain_prisoner_interaction|E] aus."
+  dol_drain_all_prisoners_decision_req: "Besitzt mindestens einen Gefangenen, der in letzter Zeit nicht ausgesaugt wurde."

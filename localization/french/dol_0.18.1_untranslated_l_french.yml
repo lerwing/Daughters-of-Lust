@@ -1,0 +1,46 @@
+﻿l_french:
+  # dol_tgp_house_aspirations_l_english.yml
+  dol_jpn_sensuality_house_power_tt: "Nécessite l'aspiration de maison [house_aspiration|E] #V $dol_jpn_sensuality_house_power$#!"
+
+  # dol_ntls_l_english
+  game_concept_dol_ntls_devour_prisoner_interaction: "$dol_ntls_esoteric_cannibalism_interaction$"
+  game_concept_dol_ntls_devour_prisoner_interaction_desc: "Un [dol_ntls_fox_spirit|E] peut utiliser la capacité $dol_ntls_esoteric_cannibalism_interaction$ pour exécuter un prisonnier afin d'obtenir de l'essence [dol_ntls_essence_i] [dol_ntls_essence|E], de l'expérience de mode de vie [dol_ntls_lifestyle|E] et accélérer sa progression pour gagner une nouvelle queue."
+  game_concept_dol_ntls_devour_lover_interaction: "$dol_esoteric_cannibalism_lover_drain$"
+  game_concept_dol_ntls_devour_lover_interaction_desc: "Un [dol_ntls_fox_spirit|E] peut utiliser la capacité $dol_esoteric_cannibalism_lover_drain$ pour infliger de graves blessures corporelles à un partenaire sexuel récent afin d'obtenir de l'essence [dol_ntls_essence_i] [dol_ntls_essence|E], de l'expérience de mode de vie [dol_ntls_lifestyle|E] et accélérer sa progression pour gagner une nouvelle queue."
+
+  death_foxfire_killer: "mort incinéré par le feu de renard de [TARGET_CHARACTER.GetUINamePossessive]"
+  death_soul_devoured_killer: "est mort après que son âme a été extraite et dévorée par [TARGET_CHARACTER.GetUIName]"
+  death_floof_killer: "est mort étouffé par les queues de renard particulièrement duveteuses de [TARGET_CHARACTER.GetUINamePossessive]"
+
+  dol_ntls_esoteric_cannibalism_interaction: "Dévorer l'essence du prisonnier"
+  dol_ntls_esoteric_cannibalism_interaction_desc: "Dévorer un prisonnier pour consommer son essence vitale, reconstituant votre essence [dol_ntls_essence_i] [dol_ntls_essence|E] et faisant progresser le développement de votre queue."
+  dol_msg_devoured_prisoner: "Prisonnier dévoré"
+
+  dol_esoteric_cannibalism_lover_drain: "Dévorer l'amant"
+  dol_esoteric_cannibalism_lover_drain_desc: "Infliger de graves et potentiellement mortelles blessures corporelles à un partenaire sexuel récent, reconstituant votre essence [dol_ntls_essence_i] [dol_ntls_essence|E] et faisant progresser le développement de votre queue."
+  dol_msg_devoured_lover: "Amant dévoré"
+
+  dol_ntls_devour_prisoner_interaction_list: "#ninetails Atout [GetPerk('kitsune_centre_right_2_perk').GetName( GetNullCharacter )] [perk|E] : [dol_ntls_devour_prisoner_interaction|E]"
+  dol_ntls_devour_lover_interaction_list: "#ninetails Atout [GetPerk('kitsune_centre_right_2_perk').GetName( GetNullCharacter )] [perk|E] : [dol_ntls_devour_lover_interaction|E]"
+
+  dol_ntls.0005.t: "$dol_ntls.0010.t$: Nouveaux paradigmes"
+  dol_ntls.0005.desc: "Alors que vous appréhendez les nouveaux pouvoirs qui vous ont été conférés, une voix résonne dans votre esprit. S'agirait-il de [GetPlayer.Custom('CdolFoxSpiritPatron')] ?\n\nEn substance : les rangs des [GetPlayer.Custom('CdolFoxSpiritName')] étant plutôt décimés, ceux qui choisissent d'embrasser leur véritable nature se verront accorder une voie plus rapide pour s'élever vers les cieux que ce que rappellent les mythes. Au lieu de nécessiter un siècle complet, il ne faut désormais que vingt ans sur terre, suivis d'une épreuve, pour obtenir une nouvelle queue. De plus, la progression vers l'obtention de nouvelles queues peut désormais être acquise par l'union sexuelle avec un humain, ainsi qu'en dévorant des âmes pour les [GetPlayer.Custom('CdolFoxSpiritName')] particulièrement puissants."
+  dol_ntls.0005.a: "Je vois."
+
+  # cdol_modifiers_l_english
+  cdol_life_drained_massive_modifier: "Vie dévorée"
+  cdol_life_drained_massive_modifier_desc: "Ce personnage est frappé par un accès de maladie, comme si une partie de son être avait été consumée."
+
+  # cdol_game_rules_l_english
+  rule_dol_religions_scatter: "@cdol_icon! #D Filles de la luxure :#! Dispersion de la foi lilithiste"
+  setting_dol_religions_scatter_disabled: "Désactivé (par défaut)"
+  setting_dol_religions_scatter_disabled_desc: "Les fois lilithistes ne seront pas dispersées aléatoirement sur la carte au début de la partie."
+  setting_dol_religions_scatter_enabled: "Activé"
+  setting_dol_religions_scatter_enabled_desc: "Chaque foi ajoutée par #D Filles de la luxure :#! apparaîtra sur la carte à proximité d'un lieu saint d'une foi aléatoire, couvrant environ 4 à 6 comtés. #X La vie risque d'être un peu plus difficile pour l'empereur byzantin.#!"
+
+  # cdol_decisions_l_english
+  dol_drain_all_prisoners_decision: "Siphonner tous les prisonniers"
+  dol_drain_all_prisoners_decision_confirm: "Vos énergies vitales m'appartiennent."
+  dol_drain_all_prisoners_decision_desc: "J'ai de nombreuses âmes à ma merci, dépérissant dans mes geôles. Elles pourraient s'avérer bien plus utiles pour répondre à mes besoins."
+  dol_drain_all_prisoners_decision_tooltip: "Siphonner rapidement tous les prisonniers (ou autant que nécessaire pour atteindre votre limite de puissance sexuelle [cdol_sexual_power_i][cdol_sexual_power|E]) via l'interaction de personnage [cdol_drain_prisoner_interaction|E] [character_interaction|E]."
+  dol_drain_all_prisoners_decision_req: "Avoir au moins un prisonnier qui n'a pas été siphonné récemment."

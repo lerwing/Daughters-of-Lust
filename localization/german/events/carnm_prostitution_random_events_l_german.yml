@@ -1,0 +1,10 @@
+﻿l_german:
+
+carnm_prostitution_random_events.0001.t: "Prostitution: Eine [ROOT.Char.GetWomanMan|U] des Volkes"
+ carnm_prostitution_random_events.0001.desc: "Alle Augen sind auf mich gerichtet, während ich verführerisch über den Marktplatz schreite. Meine Untertanen wissen, dass für genug Münzen jeder von ihnen eine Nacht voller Leidenschaft mit ihrem [ROOT.Char.GetTitleAsNameNoTooltip] verbringen könnte. Oder etwa doch?\n\nDie Wahrheit ist, dass ich für die meisten [ROOT.Char.Custom('AttractionWomanManMultiple')] eine unerreichbare Fantasie bin. Sei es wegen meines sozialen Standes oder der fürstlichen Preise, die ich verlange – meine Kundschaft stammt hauptsächlich aus Adelshäusern und wohlhabenden Kaufmannsfamilien.\n\nEine Prostituierte von solcher Exklusivität zu sein, hat zwar seine Vorteile, aber das gemeine Volk würde die Geste sicherlich zu schätzen wissen, wenn ich meine Türen für sie öffnen würde..."
+ carnm_prostitution_random_events.0001.a: "Die Pflicht eines [ROOT.Char.GetTitleAsNameNoTooltip] gilt #EMP allen#! [ROOT.Char.GetHerHis] Untertanen."
+ carnm_prostitution_random_events.0001.b: "Lass sie von dem fantasieren, was sie nicht haben können."
+
+ carnm_prostitution_random_events.0003.t: "Prostitution: Hinter verschlossenen Türen"
+ carnm_prostitution_random_events.0003.desc: "Im warmen Kerzenschein vertrauen mir viele meiner Kunden ihre Sorgen an. Schließlich wird von einer Kurtisane erwartet, dass sie sowohl eine gute Gefährtin als auch eine gute Liebhaberin ist.\n\nWährend ich den [ROOT.Char.Custom('AttractionWomanManMultiple')], die in meinen Gemächern ein- und ausgehen, aufmerksam zuhöre, habe ich nicht nur ihre Herzen erleichtert, sondern auch einige interessante Dinge über [discovered_secret_owner.Custom2('MyCharacterIntroductionNoComma', ROOT.Char)] erfahren..."
+ carnm_prostitution_random_events.0003.a: "Diese Information wird nützlich sein."

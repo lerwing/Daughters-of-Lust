@@ -1,0 +1,21 @@
+﻿# Translated with Gemini
+l_japanese:
+  # Succubus Aspirants - 0.10 ADDITION
+  SUCCUBUS_ASPIRANT_CB_NAME: "新たな[duchy|E]への渇望"
+  SUCCUBUS_ASPIRANT_CB_SPECIFIC_NAME: "[TITLE.GetBaseName]への志願者侵攻"
+  SUCCUBUS_ASPIRANT_WAR_NAME: "$ORDER$ [ATTACKER.GetPrimaryTitle.GetAdjective]志願兵による[TITLE.GetBaseName]侵攻"
+  SUCCUBUS_ASPIRANT_WAR_NAME_BASE: "[ATTACKER.GetPrimaryTitle.GetAdjective][DEFENDER.GetPrimaryTitle.GetName]"
+  cdol_transformation.2000.t: "幕の裏の誘惑"
+  cdol_transformation.2000.desc: "男性が通常支配する領域を統治する女性として、私は不安を感じずにはいられなかった。戦争の脅威や請求者が私を取り囲んでいるが、より穏やかな手段でこの領土を失う危険性も同様にある。生き残り、私の領地を守り抜くには、おそらく狡猾さ以上のものが必要だ。ある日、自室に戻ると、声が響いた。#d;italic \"あなたの恐れと苦悩…私たちはよく知っています、[ROOT.GetCharacter.GetTitledFirstNameNoTooltip]。私たちが誰であるかは重要ではありませんが、もし知りたいのであれば、私たちは[ROOT.GetCharacter.Custom('CdolSuccubusPatron')]の使者です。\"#![ROOT.GetCharacter.Custom('CdolSuccubusPatron')]？これは確かに奇妙だ。「私たちはあなたに協定を提案します。私たちの守護者の手には、あなた自身の遺産を築き上げるための絶大な力があります。しかし、もしあなたが受け入れることを選ぶなら、あなたは人間界ののけ者となるでしょう。」"
+  cdol_transformation.2000.a: "遺産のために支払うには高すぎる代償だ。"
+  succubus_conqueror_flavor: "#d あなたは声の申し出を受け入れ、[ROOT.GetCharacter.Custom('CdolSuccubusName')]へと転身します!この変身は永続的であり、あなた自身の領域を切り開くための支援を受けます。声は、この目標が達成されたと見なすと去っていきます。それまでに、あなたの領域とあなたの[ROOT.GetCharacter.Custom('CdolSuccubusName')]としての本質を守ることは、あなた自身の責任となります。#!"
+  cdol_transformation.2000.b: "悪魔と踊る価値はない。"
+  cdol_transformation.2001.t: "死にゆく誘惑"
+  cdol_transformation.2001.desc: "どういうわけか、[ROOT.GetCharacter.Custom('CdolSuccubusPatron')]の使者を名乗る者たちの存在が薄れてしまったようだ。その日、私の一部が自分自身から離れていったかのように感じられた。#d;italic \"[ROOT.GetCharacter.GetTitledFirstNameNoTooltip]、我らの守護者たる[ROOT.GetCharacter.Custom('CdolSuccubusPatron')]はあなたに計り知れない力をもたらしたが、あなたはその全てを浪費してしまった。あなたがこれまでに手にしたものはあなたのものとして残るだろうが、我らがもたらす恩恵はもはやあなたのものとはならない。\"#!"
+  cdol_transformation.2001.a: "よかろう。"
+  succubus_conqueror_end_flavor: "#n もう独りだ。#!"
+  cdol_transformation.2002.t: "満たされた誘惑"
+  cdol_transformation.2002.desc: "試練と苦難を乗り越え、そして[ROOT.GetCharacter.Custom('CdolSuccubusPatron')]の支援を得て、私は自身の王国――[ROOT.Char.GetPrimaryTitle.GetBaseNameNoTooltip]――を築き上げた。自身の権力基盤を得て、私の遺産は、少なくとも今のところは安泰だ。#d;italic \"[ROOT.GetCharacter.GetTitledFirstNameNoTooltip]よ、あなたは我らの後援者[ROOT.GetCharacter.Custom('CdolSuccubusPatron')]を失望させなかった、\"#!と声が私に語りかけた。#d;italic \"あなたは与えられたこれらの恩恵に値することを証明した。\"#!この力は私に広大な領地をもたらしたが、まだまだ先があるかもしれない。おそらく私は[ROOT.GetCharacter.Custom('CdolSuccubusName')]の大義を擁護できるだろうか？"
+  cdol_transformation.2002.a: "世界はすべて順調だ。"
+  cdol_transformation.2002.b: "私は[ROOT.GetCharacter.Custom('CdolSuccubusNamePlural')]のために新時代を切り開く!"
+  succubus_conqueror_good_end_flavor: "#p [ROOT.GetCharacter.Custom('CdolSuccubusPatron')]がよろしくと伝えている。よくやった。#!"

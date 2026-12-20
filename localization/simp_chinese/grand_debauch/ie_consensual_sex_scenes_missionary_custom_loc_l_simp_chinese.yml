@@ -1,0 +1,45 @@
+﻿l_simp_chinese:
+
+  ie_consensual_sex_scene.missionary.first_1_giving: "我将[second.Custom2('MyCharacterIntroduction', ROOT.Char)]放倒在[second.GetHerHis]背上，分开[second.GetHerHis]双腿"
+  ie_consensual_sex_scene.missionary.first_2_giving: "[second.Custom2('MyCharacterIntroduction', ROOT.Char)]满怀期待地躺在我面前，仰望着我"
+  ie_consensual_sex_scene.missionary.first_3_giving: "我俯视着[second.GetHerHim]，看着[second.GetHerHis]张开的双腿和[second.GetHerHis]渴望的[second.Custom('GetVaginaAnus')]"
+  ie_consensual_sex_scene.missionary.first_lustful_giving: "我将[second.GetHerHim]推倒在[second.GetHerHis]背上，带着膨胀的欲望俯视着[second.GetHerHim]"
+
+  ie_consensual_sex_scene.missionary.first_1_receiving: "[second.Custom2('MyCharacterIntroduction', ROOT.Char)]让我仰面躺下，分开我的双腿"
+  ie_consensual_sex_scene.missionary.first_2_receiving: "我躺在[second.Custom2('MyCharacterIntroduction', ROOT.Char)]面前，充满渴望地仰望着[second.GetHerHim]"
+  ie_consensual_sex_scene.missionary.first_3_receiving: "[second.GetSheHe]俯视着我，[second.GetHerHis]目光在我身体上游移……"
+  ie_consensual_sex_scene.missionary.first_lustful_receiving: "[second.GetSheHe]将我推倒在床上，带着膨胀的欲望俯视着我"
+
+  ie_consensual_sex_scene.missionary.second_1_giving: "我用[ROOT.Char.Custom('GetPenetratingAppendage')]摩擦着[second.GetHerHis][second.Custom('GetVaginaAnus')]，先试探性地触碰"
+  ie_consensual_sex_scene.missionary.second_2_giving: "我在[second.GetHerHis][Select_CString( second.IsFemale, '', '后庭' )]入口处轻轻试探[Select_CString( ROOT.Char.IsFemale, '', '用龟头' )][Select_CString( second.IsFemale, ', 润湿我的', '')][Select_CString( second.IsFemale, ROOT.Char.Custom('GetPenetratingAppendage'), '' )]"
+  ie_consensual_sex_scene.missionary.second_3_giving: "我一只手分开[second.GetHerHis][Select_CString( ROOT.Char.IsFemale, '阴唇', '臀瓣' )]，另一只手引导着我的$genitals_penis_name$缓缓进入"
+  ie_consensual_sex_scene.missionary.second_3_giving_fem: "我一只手分开[second.GetHerHis][Select_CString( ROOT.Char.IsFemale, '阴唇', '臀瓣' )]，另一只手的手指缓缓探入"
+  ie_consensual_sex_scene.missionary.second_4_giving: "我[Select_CString( ROOT.Char.IsFemale, '推入', '引导' )]我的[ROOT.Char.Custom('GetPenetratingAppendage')]，[second.GetFirstNameNoTooltip]因为这侵入而[Select_CString( second.IsFemale, '轻叹', '呻吟' )]出声"
+
+  ie_consensual_sex_scene.missionary.second_1_receiving: "[second.GetSheHe]用[second.GetHerHis][second.Custom('GetPenetratingAppendage')]摩擦着我的[ROOT.Char.Custom('GetVaginaAnus')]，先试探性地触碰"
+  ie_consensual_sex_scene.missionary.second_2_receiving: "[second.GetSheHe]用[second.GetHerHis]龟头在我的[Select_CString( ROOT.Char.IsFemale, '', '后庭' )]入口处轻轻试探，让我浑身战栗"
+  ie_consensual_sex_scene.missionary.second_3_receiving: "[second.GetSheHe]一只手分开我的阴唇，另一只手引导着[second.GetHerHis]$genitals_penis_name$缓缓进入"
+  ie_consensual_sex_scene.missionary.second_3_receiving_fem: "[second.GetSheHe]一只手分开我的阴唇，另一只手的手指缓缓探入"
+  ie_consensual_sex_scene.missionary.second_4_receiving: "[second.GetSheHe]将[second.GetHerHis][second.Custom('GetPenetratingAppendage')]滑入，迫使我唇间溢出一声轻柔的[Select_CString( ROOT.Char.IsFemale, '叹息', '呻吟' )]"
+
+  ie_consensual_sex_scene.missionary.third_1_giving: "我开始摆动[ROOT.Char.Custom('GetArmHips')]，[second.GetHerHis][second.Custom('GetVaginaAnus')]顺从地接纳着我"
+  ie_consensual_sex_scene.missionary.third_2_giving: "我开始抽送我的[ROOT.Char.Custom('GetPenetratingAppendage')]，在[second.GetHerHim]体内时隐时现"
+  ie_consensual_sex_scene.missionary.third_3_giving: "很快我开始有节奏地摆动[ROOT.Char.Custom('GetArmHips')]，每次深入都让[second.GetHerHis]全身随之摇晃"
+
+  ie_consensual_sex_scene.missionary.third_1_receiving: "[second.GetSheHe]开始摆动[second.GetHerHis][second.Custom('GetArmHips')]，我的[ROOT.Char.Custom('GetVaginaAnus')]顺从地接纳着[second.GetHerHim]"
+  ie_consensual_sex_scene.missionary.third_2_receiving: "[second.GetSheHe]开始在我的[ROOT.Char.Custom('GetVaginaAnus')]中抽送[second.GetHerHis][second.Custom('GetPenetratingAppendage')]，带来被填满又放空的淫靡感觉……"
+  ie_consensual_sex_scene.missionary.third_3_receiving: "很快[second.GetSheHe]开始有节奏地摆动[second.GetHerHis][second.Custom('GetArmHips')]，每次深入都让我的全身随之摇晃"
+
+  ie_consensual_sex_scene.missionary.escalation_1_giving: "我开始真正地抽插[second.GetHerHim]，越来越用力，越来越快"
+  ie_consensual_sex_scene.missionary.escalation_2_giving: "我越来越快、越来越深，空气中充满了激情交合的声音"
+  ie_consensual_sex_scene.missionary.escalation_3_giving: "我急切地加快节奏，[Select_CString( ROOT.Char.IsFemale, '让她呻吟', '粗重喘息' )]伴随着每一次有力的深入"
+  ie_consensual_sex_scene.missionary.escalation_4_giving: "我加快节奏，深深插入[second.GetHerHis][second.Custom('GetVaginaAnus')]"
+
+  ie_consensual_sex_scene.missionary.escalation_1_receiving: "[second.GetSheHe]开始真正地抽插我，越来越用力，越来越快"
+  ie_consensual_sex_scene.missionary.escalation_2_receiving: "[second.GetSheHe]越来越快、越来越深，空气中充满了激情交合的声音"
+  ie_consensual_sex_scene.missionary.escalation_3_receiving: "[second.GetSheHe]急切地加快节奏，[Select_CString( second.IsFemale, '让我呻吟', '粗重喘息' )]伴随着每一次有力的深入"
+  ie_consensual_sex_scene.missionary.escalation_4_receiving: "[second.GetSheHe]加快节奏，深深插入我的[ROOT.Char.Custom('GetVaginaAnus')]"
+  ie_consensual_sex_scene.missionary.escalation_1_receiving: "[second.GetSheHe|U]开始真正地干我，更加用力，更加快速。"
+  ie_consensual_sex_scene.missionary.escalation_2_receiving: "[second.GetSheHe]动作越来越快，越来越深，空气中充满了激情性爱的声响。"
+  ie_consensual_sex_scene.missionary.escalation_3_receiving: "[second.GetSheHe]急切地加速，每一次有力的挺进都[Select_CString( second.IsFemale, '让我呻吟', '伴随着低吼' )]。"
+  ie_consensual_sex_scene.missionary.escalation_4_receiving: "[second.GetSheHe|U]进一步加快节奏，更深地顶入我的[ROOT.Char.Custom('GetVaginaAnus')]。"

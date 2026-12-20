@@ -1,0 +1,16 @@
+﻿l_simp_chinese:
+  #cdol_unsoul.title: "To Unsoul"
+  #cdol_unsoul.desc: "desc"
+  #cdol_unsoul_0001.a: "[CharYourHerHis(CHARACTER)]life is mine to take."
+  #cdol_unsoul_0001.b: "[CHARACTER.GetShortUINameNoTooltipNoFormat|U]shall become a burden to the world."
+  #cdol_unsoul_0001.c: "I must reconsider this."
+
+  cdol_unsoul_interaction_notification: "失魂"
+  death_unsoul: "在某个肉欲之夜数次高潮之后死去"
+
+  cdol_unsoul_backfire_heavy: "事后失魂（严重）"
+  cdol_unsoul_backfire_light: "事后失魂（轻微）"
+  unsoul_death_choice: "致死"
+  unsoul_death_choice_desc: "我将取走[CharYourHerHis(CHARACTER)]性命。"
+  unsoul_incapable_choice: "致残"
+  unsoul_incapable_choice_desc: "[CHARACTER.GetShortUINameNoTooltipNoFormat|U]将成为世上的负担。"

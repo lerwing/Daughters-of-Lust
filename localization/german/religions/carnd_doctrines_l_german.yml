@@ -1,0 +1,16 @@
+﻿l_german:
+
+carnd_doctrine_lust_name:1 "Sexualität"
+carnd_doctrine_lust_shunned_name:1 "Sexuelle Unterdrückung"
+carnd_doctrine_lust_shunned_desc:1 "Die fleischlichen Begierden sind die barbarischsten und niederträchtigsten Impulse. Um wirklich tugendhaft zu sein, müssen wir uns zuerst von solcherlei unreinen Gedanken reinigen."
+carnd_doctrine_lust_accepted_name:1 "Natürliches Verlangen"
+carnd_doctrine_lust_accepted_desc:1 "Es gehört zur natürlichen Ordnung der Dinge, dass Menschen einander begehren sollten. Im Guten wie im Schlechten ist unsere Sexualität ein Teil dessen, wer wir sind."
+carnd_doctrine_lust_exalted_name:1 "$tenet_carnal_exaltation_name$"
+carnd_doctrine_lust_exalted_desc:1 "$tenet_carnal_exaltation_desc$"
+# New
+ carnd_doctrine_lust_mystical_name: "Fleischliche Mystik"
+ carnd_doctrine_lust_mystical_desc: "$carnd_tenet_tantric_sex_desc$"
+
+ carnd_tenet_tantric_sex_name:1 "Tantrischer Sex"
+ carnd_tenet_tantric_sex_desc:1 "Sex ist nicht nur ein Akt der Leidenschaft, sondern ein Ritual tiefer Spiritualität und Kraft. Indem wir unsere Körper beherrschen und unsere sexuellen Fähigkeiten perfektionieren, können auch wir von der Essenz des Göttlichen durchdrungen werden."
+ doctrine_parameter_carnd_tantric_sex_active:1 "Sex verschafft [piety|E], [learning_lifestyle|E] [experience|E] und vorübergehenden Bonus bei [health|E]"

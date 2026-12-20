@@ -1,0 +1,121 @@
+﻿l_simp_chinese:
+
+  #~Regular sex event
+  cdol_grand_debauch_regular.1001.t: "良宵共度"
+  cdol_grand_debauch_regular.1001.start.desc: "当我步入宴会厅，此起彼伏的喘息与呻吟迎面而来——今夜渴求陪伴的不止我一人。\n\n"
+  cdol_grand_debauch_regular.1001.new_guest.desc: "我与新相识[sex_partner.GetFirstName]不期而遇"
+  cdol_grand_debauch_regular.1001.regular.desc: "我遇见了[sex_partner.Custom2('MyCharacterIntroduction', ROOT.Char)]"
+  cdol_grand_debauch_regular.1001.end.desc: "当我凝视[sex_partner.GetHerHis]双眸，一切水到渠成。[sex_partner.GetSheHe|U]正向我款款而来……"
+  cdol_grand_debauch_regular.1001.a: "让我们如野兽般交媾"
+  cdol_grand_debauch_regular.1001.b: "我……在找别人"
+  cdol_grand_debauch_regular.1001.b.tt: "你独自度过长夜"
+
+  #~Lover/spouse sex event
+  cdol_grand_debauch_regular.1002.t: "星辰交汇"
+  cdol_grand_debauch_regular.1002.end.desc: "步入宴会厅时，熟悉的嗓音唤住我——是[sex_partner.Custom2('MyCharacterIntroductionNoComma', ROOT.Char)]。转身迎上[sex_partner.GetHerHis]目光的刹那，命运已然明朗。我们……注定相属"
+  cdol_grand_debauch_regular.1002.a: "至死不渝"
+  cdol_grand_debauch_regular.1002.b: "我……还没准备好"
+  cdol_grand_debauch_regular.1002.b.tt: "你独自度过长夜"
+
+  #~Soulmate sex event
+  cdol_grand_debauch_regular.1003.end.desc: "虽未见[sex_partner.GetFirstName]踪影，但我无需寻觅。如磁石吸铁般被牵引至[sex_partner.GetHerHim]身旁时，[sex_partner.GetHerHis]美丽的眼眸中毫无讶异——唯有爱欲交织"
+  cdol_grand_debauch_regular.1003.a: "我渴望你已久"
+  cdol_grand_debauch_regular.1003.b: "我……忘了东西！抱歉！"
+  cdol_grand_debauch_regular.1003.b.tt: "你独自度过长夜"
+
+  #~Threesome
+  cdol_grand_debauch_regular.1006.t: "三人成欢"
+  cdol_grand_debauch_regular.1006.desc: "当我穿行大厅寻觅今夜良伴时，[primary_seducee.Custom2('MyCharacterIntroduction', ROOT.Char)]与[secondary_seducee.Custom2('MyCharacterIntroduction', ROOT.Char)]同时唤我姓名\n\n"
+  cdol_grand_debauch_regular.1006.a: "我选择[primary_seducee.GetShortUINameNoTooltip]"
+  cdol_grand_debauch_regular.1006.b: "我选择[secondary_seducee.GetShortUINameNoTooltip]"
+  cdol_grand_debauch_regular.1006.c: "既得双姝，何必取舍？"
+  cdol_grand_debauch_regular.1006.d: "这或许是个错误……"
+  cdol_grand_debauch_regular.1006.b.tt: "你独自度过长夜"
+
+  #~Blowjob Competition
+  cdol_grand_debauch_regular.2001.t: "唇舌争锋"
+  cdol_grand_debauch_regular.2001.start.desc: "当我高坐王座观赏厅内淫戏时，"
+  cdol_grand_debauch_regular.2001.vassals.desc: "封臣[sex_partner_one.GetTitledFirstName]与[sex_partner_two.GetTitledFirstName]"
+  cdol_grand_debauch_regular.2001.vassalandcourtier.desc: "封臣[sex_partner_one.GetTitledFirstName]与[sex_partner_two.Custom2('MyCharacterIntroduction', ROOT.Char)]"
+  cdol_grand_debauch_regular.2001.end.desc: "前来觐见。二人欲以口技较量，邀我裁决\n\n我可居中调停，亦可任选朱唇倾泻精华……"
+  cdol_grand_debauch_regular.2001.a: "我要让二人皆沾雨露……"
+  cdol_grand_debauch_regular.2001.a.success.tt: "成功让二人彼此舔净面上白浊"
+  cdol_grand_debauch_regular.2001.a.failure.tt: "仅溅湿地板"
+  cdol_grand_debauch_regular.2001.b: "射入[sex_partner_one.GetFirstNameNoTooltip]口中"
+  cdol_grand_debauch_regular.2001.c: "射入[sex_partner_two.GetFirstNameNoTooltip]口中"
+  cdol_grand_debauch_regular_2001_mediation_success.tt: "[sex_partner_one.GetShortUIName|U]与[sex_partner_two.GetShortUIName]彼此[opinion|e]提升"
+
+  #~A Disobedient Slave
+  cdol_grand_debauch_regular.2002.t: "叛逆奴隶"
+  cdol_grand_debauch_regular.2002.desc: "我的[ROOT.Char.Custom2('RelationToMe', SCOPE.sC('powerful_guest'))][powerful_guest.GetTitledFirstName]正试图用我的奴隶[disobedient_slave.GetFirstName]取悦[powerful_guest.GetHerselfHimself]，此刻正向我求助。\n\n然而[disobedient_slave.GetFirstNameNoTooltip]拒绝了[powerful_guest.GetFirstNameNoTooltip]的求欢，这让[powerful_guest.GetHerHim]十分恼火。"
+  cdol_grand_debauch_regular.2002.a: "让[disobedient_slave.GetFirstNameNoTooltip]尝尝鞭子的滋味，学学规矩"
+  cdol_grand_debauch_regular.2002.b: "[disobedient_slave.GetFirstNameNoTooltip]必须答应任何要求"
+  cdol_grand_debauch_regular.2002.d: "[disobedient_slave.GetFirstNameNoTooltip]显然不适合待在这里，让她退下"
+
+  #~Demanding Service
+  cdol_grand_debauch_regular.2008.t: "强制服务"
+  cdol_grand_debauch_regular.2008.desc: "沉浸在情欲中的[rapist_character.Custom2('MyCharacterIntroduction', ROOT.Char)]怒气冲冲地向我走来，抱怨我的侍从拒绝全面参与这场淫乱盛宴……\n\n"
+  cdol_grand_debauch_regular.2008.a: "看来需要让下人们认清自己的位置……"
+  cdol_grand_debauch_regular.2008.a.tt: "你亲自临幸了侍从们"
+  cdol_grand_debauch_regular.2008.b: "我的仆从将满足你的一切需求"
+  cdol_grand_debauch_regular.2008.b.tt: "[rapist_character.GetFirstNameNoTooltip]享用了侍从们"
+  cdol_grand_debauch_regular.2008.c: "未经我允许，不得碰我的仆人！"
+  cdol_grand_debauch_regular.2008.d: "[rapist_character.GetFirstNameNoTooltip]！你在对我的仆人做什么？！你最好立刻离开！"
+  cdol_grand_debauch_regular.2008.d.tt: "[rapist_character.GetFirstNameNoTooltip]离开了$dag_cdo_activity_orgy$。"
+
+  #~Three is a crowd
+  cdol_grand_debauch_regular.2009.t: "三人成欢"
+  cdol_grand_debauch_regular.2009.start.desc: "大厅里灯光幽暗，[sex_partner.GetTitledFirstName]与我紧紧相贴，双唇几乎交叠。夜风微凉，但[sex_partner.GetSheHe]的肌肤却灼热如火，[sex_partner.GetHerHis]呼吸急促而紊乱。\n\n"
+  cdol_grand_debauch_regular.2009.regular.desc: "就在这最不合时宜的时刻，[sex_gate_crasher.Custom2('MyCharacterIntroduction', ROOT.Char)]向我们走来，[sex_gate_crasher.GetHerHis]脸上写满欲望。\n\n"
+  cdol_grand_debauch_regular.2009.end.desc: ""啊，[actor.GetFirstNameNoTooltip]……加我一个如何？""
+  cdol_grand_debauch_regular.2009.a: "……我想可以……"
+  cdol_grand_debauch_regular.2009.b: "我们正要离开，找个#emp 私密#!的地方"
+  cdol_grand_debauch_regular.2009.b.tt_success: "[sex_partner.GetFirstNameNoTooltip]媚笑着跟随你离开"
+  cdol_grand_debauch_regular.2009.b.tt_failure: "气氛被破坏了"
+  cdol_grand_debauch_regular.2009.c: "[sex_gate_crasher.GetFirstNameNoTooltip]，我正渴望与你共度良宵呢！"
+  cdol_grand_debauch_regular.2009.d: "我突然想起房间里有东西忘了拿"
+  cdol_grand_debauch_regular.2009.d.tt: "你独自度过长夜"
+
+  #~Marital Troubles — getting involved in a married couple rowing at an orgy, you mad bastard
+  cdol_grand_debauch_regular.2010.t: "婚姻危机"
+  cdol_grand_debauch_regular.2010.start.desc: "当纵欲盛宴中的宾客们尽享欢愉时，"
+  cdol_grand_debauch_regular.2010.vassals.desc: "我的封臣[sex_partner.GetTitledFirstName]与[sex_partner_spouse.GetTitledFirstName]"
+  cdol_grand_debauch_regular.2010.vassalandcourtier.desc: "我的封臣[sex_partner.GetTitledFirstName]与其[sex_partner_spouse.Custom('WifeHusband')][sex_partner_spouse.GetShortUIName]"
+  cdol_grand_debauch_regular.2010.end.desc: "的持续争吵足以逼疯任何[ROOT.Char.GetWomanMan]——必须做点什么！\n\n要是我能决定怎么做的话……"
+  cdol_grand_debauch_regular.2010.a: "或许三人行能解决问题……"
+  cdol_grand_debauch_regular.2010.a.success.tt: "调解成功"
+  cdol_grand_debauch_regular.2010.a.tt_success.lovers: "[sex_partner.GetShortUIName|U]与[sex_partner_spouse.GetShortUIName]对彼此[opinion|e]提升"
+  cdol_grand_debauch_regular.2010.a.failure.tt: "我的干预显得粗鲁无礼"
+  cdol_grand_debauch_regular.2010.b: "当着[sex_partner.GetHerHis]的[sex_partner_spouse.Custom('WifeHusband')]面干[sex_partner.GetFirstNameNoTooltip]"
+  cdol_grand_debauch_regular.2010.c: "当着[sex_partner_spouse.GetHerHis]的[sex_partner.Custom('WifeHusband')]面干[sex_partner_spouse.GetFirstNameNoTooltip]"
+  cdol_grand_debauch_regular.2010.d: "我不想掺和这事"
+  cdol_grand_debauch_regular.2010.d.tt: "你独自度过长夜"
+
+  #~generic event for a guest wanting to fuck the player:
+  cdol_grand_debauch_regular.3001.t: "[sex_partner.GetTitledFirstNameNoTooltip]"
+  cdol_grand_debauch_regular.3001.start.desc: "当我步入宴会厅，迎接我的是此起彼伏的喘息与呻吟——看来今晚渴求陪伴的不止我一人。\n\n"
+  cdol_grand_debauch_regular.3001.middle.desc: "我看见[sex_partner.Custom2('MyCharacterIntroduction', ROOT.Char)]正朝我走来，脸上带着意味深长的微笑。\n\n"
+  cdol_grand_debauch_regular.3001.end.desc: "“我要你上我，[orgy_player.GetFirstNameNoTooltip]”"
+  cdol_grand_debauch_regular.3001.a: "求之不得"
+  cdol_grand_debauch_regular.3001.b: "我……在找别人"
+  cdol_grand_debauch_regular.3001.b.tt: "你独自度过了这个夜晚"
+
+  #~anal (2)
+  cdol_grand_debauch_regular.3002.giving.desc: ""我要你上我，[orgy_player.GetFirstNameNoTooltip]，操我的屁股。""
+  cdol_grand_debauch_regular.3002.receiving.desc: ""我想要上你，[orgy_player.GetFirstNameNoTooltip]，操你的屁股。""
+  #~sadism (3)
+  #~masochism (4)
+  #~bestiality (5)
+  #~watersports (6)
+  cdol_grand_debauch_regular.3006.giving.desc: "“我要你尿在我身上，[orgy_player.GetFirstNameNoTooltip]，我要喝你的尿。”"
+  cdol_grand_debauch_regular.3006.receiving.desc: "“我要尿在你身上，[orgy_player.GetFirstNameNoTooltip]，我要你喝我的尿。”"
+  #~scat (7)
+  #~gore (8)
+  #~foot_play (9)
+  #~bondage (10)
+  #~domination (11)
+  #~submission (12)
+  #~raping (13)
+  #~being_raped (14)
+  #~lactation_fetish (15)
+  #~unknown_fetish (16)

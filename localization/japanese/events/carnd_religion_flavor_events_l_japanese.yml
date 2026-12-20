@@ -1,0 +1,15 @@
+﻿l_japanese:
+
+ carnd_religion_flavor.0002.t.goddess: "人の世に現れし女神"
+ carnd_religion_flavor.0002.t.god: "人の世に現れし男神"
+ carnd_religion_flavor.0002.desc: "長年、私は「陰陽調和と純潔の術」を通じて不老不死を追い求めてきた。多くの愛人たちと情熱と快楽を分かち合い、私たちの肉体と「精（ジン）」は調和して一つとなった。\n\n108の功業において、私は肉体を研ぎ澄まし、「気（キ）」のバランスを整え、魂を清めてきた。空を飛んだり、召喚したり、占ったりする超常的な力を得たわけではないが、宇宙における自分の立ち位置を深く理解できたように感じている。\n\n私の偉業は、私を[ROOT.Char.GetFaith.GetName]の最も尊敬される現世の達人の一人たらしめ、私の名が歴史を通じて永遠に響き渡ることは疑いようがない。"
+ carnd_religion_flavor.0002.a: "我が魂は蓬莱山で永遠に生き続けるだろう。"
+
+ carnd_religion_flavor.0003.t: "ロトの民の復興"
+ carnd_religion_flavor.0003.desc.opening: "二千年以上前、ソドムとゴモラの街はシディムの谷の宝石として君臨し、その栄華で悪名を馳せていたが、神の怒りによって破壊され、時の彼方に失われた。"
+ carnd_religion_flavor.0003.desc.restorer: "\n\nついに、私は「聖書の暴君たち」を打ち倒し、[restorer.GetFaith.GetReligion.GetAdjectiveNoTooltip]の信徒たちの輝かしい街を再建した。今日という日は、我らの抑圧の終焉であり、新時代の幕開けである。"
+ carnd_religion_flavor.0003.desc.holy: "\n\nついに、[restorer.GetTitledFirstNameNoTooltip]は「聖書の暴君たち」を打ち倒し、我らの民の輝かしい街を再建した。今日という日は、我らの抑圧の終焉であり、新時代の幕開けである。"
+ carnd_religion_flavor.0003.desc.unholy: "\n\n[THIS.Char.GetFaith.PantheonTerm]の裁きに背き、[restorer.GetTitledFirstNameNoTooltip]は「第二のエデン」の復興を大胆にも宣言し、聖書に記された罪深き古代都市を再興した。"
+ carnd_religion_flavor.0003.desc.ending: "\n\n今後、死海の岸辺には再びソドムとゴモラの尖塔がそびえ立つことになるだろう。"
+ carnd_religion_flavor.0003.a: "ベラとビルシャのために!"
+ carnd_religion_flavor.0003.b: "彼らは運命を試しているのだろうか……"

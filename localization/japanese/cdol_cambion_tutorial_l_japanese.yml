@@ -1,0 +1,16 @@
+﻿# Translated with Gemini
+l_japanese:
+  cdol_cambion.0005.t: "[ROOT.Char.Custom('CdolCambionName')|U]誕生"
+  cdol_cambion.0005.desc: "私が[mother.GetFirstName]に植え付けた堕落した種は実を結び、[child.GetFirstName]が生まれた。"
+  cdol_cambion.0005.a: "良い!"
+  cdol_cambion.0100.t: "奇妙な提案"
+  cdol_cambion.0100.desc: "「ある夜、[ROOT.Char.Custom('CdolSuccubusName')]への変身儀式を終えた後、見知らぬ女に声をかけられた。彼女は魔女だと名乗り、魔力の急上昇を感じてすぐに来たと言った。「[ROOT.Char.GetFirstName]、あなたは[ROOT.Char.Custom('CdolSuccubusName')]でしょう？そうではありませんか？」彼女は尋ねた。彼女は知っているのか？「ご心配なく、あなたの秘密は私と一緒なら安全です。実は、あなたに提案があるのです彼女は言葉を切った。そう、私の名は[cambion_witch.GetFirstName]です。」私は彼女の提案を期待して待った。「あなたの力で私にチェンジリングを調達してくれるなら、喜んで報酬を提供しましょう。精液を採取するための立派な農民を用意しましたので、その穢れた種を私に植え付けてほしいのです。」"
+  cdol_cambion.0100.a: "なぜだめなのだ？"
+  cdol_cambion.0100.b: "この提案は受け入れられません。"
+  cdol_cambion.0101.t: "魔女を寝取る"
+  cdol_cambion.0101.desc: "農民との短い交わりを終えると、内臓が熱くなるのを感じた。魔女は服を脱ぎ終え、私を見つめた。\n\n「すぐ後にやるから問題ないが、他人に悪魔の種を植え付けるなら、あなたの核が腐敗した精液を保持できる時間は限られていると理解しておきなさい」\n\n一体[ROOT.Char.Custom('CdolSuccubusPatron')]の名において、なぜ彼女がこんなことを知っているんだ？\n魔女はベッドに横たわり、誘うように私を指さした。「さあ、[ROOT.Char.GetFirstName]、[ROOT.Char.Custom('CdolSuccubusName')]のやり方を見せてくれ」"
+  cdol_cambion.0101.a: "もちろんです。"
+  cdol_cambion.0101.a.tt: "#italic [GetTrait('cdol_succubus').GetName( GetNullCharacter )]として、あなたは自身の性質によって堕落した男性の愛人の精液を、その後の女性の愛人に植え付け、彼女を[GetTrait('cdol_cambion').GetName( GetNullCharacter )]で妊娠させることができます。これを行うには、男性の愛人と愛を交わした後、30日以内に女性の愛人と愛を交わす必要があります。その女性の愛人は堕落した種子を宿し、キャンビオンを出産するでしょう。あなたは生まれたキャンビオンに対してフックを得ます。#!"
+  cdol_cambion.0102.t: "$cdol_cambion.0100.t$: 結合"
+  cdol_cambion.0102.desc: "しばらくして、魔女[cambion_witch.GetFirstName]が赤子を抱いて戻ってきた。「約束通り、あなたの努力に報いましょう」彼女は私に金貨の袋を手渡した。「ここでの私の仕事は終わりましたが、もし私の存在が必要だとお思いなら……しばらく滞在しても構いません」私は赤子を見る。本当に悪魔の子なのか？そして、あの夜の私たちの結合の結果なのか？"
+  cdol_cambion.0102.a: "承知した"

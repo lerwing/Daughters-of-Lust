@@ -1,0 +1,21 @@
+﻿# Translated with Gemini
+l_russian:
+  # Succubus Aspirants - 0.10 ADDITION
+  SUCCUBUS_ASPIRANT_CB_NAME: "Стремление к [duchy|E]"
+  SUCCUBUS_ASPIRANT_CB_SPECIFIC_NAME: "Вторжение претендента в [TITLE.GetBaseName]"
+  SUCCUBUS_ASPIRANT_WAR_NAME: "$ORDER$ [ATTACKER.GetPrimaryTitle.GetAdjective] Претендентскоевторжение в [TITLE.GetBaseName]"
+  SUCCUBUS_ASPIRANT_WAR_NAME_BASE: "[ATTACKER.GetPrimaryTitle.GetAdjective][DEFENDER.GetPrimaryTitle.GetName]"
+  cdol_transformation.2000.t: "Соблазн за завесой"
+  cdol_transformation.2000.desc: "Как женщина, правящая королевством, где обычно правят мужчины, я не могла не чувствовать беспокойства. Меня окружают угрозы войны и претенденты на трон, но есть и риск потерять эту территорию менее жестокими способами. Чтобы выжить и удержать свои владения, возможно, требуется нечто большее, чем просто хитрость. \n\n\Однажды, когда я ушла в свои покои, раздался голос.\n\n#d;italic \"Твои страхи и борьба... мы слишком хорошо их знаем, [ROOT.GetCharacter.GetTitledFirstNameNoTooltip]. Что касается того, кто мы такие — это не имеет значения, но если вам так нужно знать, мы — посланники [ROOT.GetCharacter.Custom('CdolSuccubusPatron')].\"#!\n\n[ROOT.GetCharacter.Custom('CdolSuccubusPatron')]? Это действительно странно.\n\n\"Мы предлагаем вам соглашение. В руках нашего покровителя огромная сила, позволяющая создать собственное наследие, но если вы решите принять его, вы станете изгоем в мире смертных\""
+  cdol_transformation.2000.a: "Тяжкая цена за наследие."
+  succubus_conqueror_flavor: "#d Вы принимаете предложение голоса и будете преобразованыв [ROOT.GetCharacter.Custom('CdolSuccubusName')]! Эта трансформация постоянна,и вы получите помощь, чтобы вырезать себе собственное владение. Голос уйдет, кактолько посчитает эту цель достигнутой - к тому времени ваше владение и ваша [ROOT.GetCharacter.Custom('CdolSuccubusName')] природа станут вашей собственной ответственностью, которую нужно защищать.#!"
+  cdol_transformation.2000.b: "Не стоит танцевать с дьяволом."
+  cdol_transformation.2001.t: "Умирающее искушение"
+  cdol_transformation.2001.desc: "Похоже, по той или иной причине, присутствие тех,кто называл себя посланниками [ROOT.GetCharacter.Custom('CdolSuccubusPatron')] исчезло. Казалось, будто часть меня покинула мое существо в тот день. #d;italic\"[ROOT.GetCharacter.GetTitledFirstNameNoTooltip], наш покровитель [ROOT.GetCharacter.Custom('CdolSuccubusPatron')] принес тебе непостижимую силу, но ты растратил ее всю. То, что ты имеешь сейчас,останется при тебе, но дары, которые мы приносим, больше не будут твоими.\"#!\""
+  cdol_transformation.2001.a: "Да будет так."
+  succubus_conqueror_end_flavor: "#n Теперь ты сам по себе.#!"
+  cdol_transformation.2002.t: "Насыщенное искушение"
+  cdol_transformation.2002.desc: "Через испытания и невзгоды, и при поддержке [ROOT.GetCharacter.Custom('CdolSuccubusPatron')],я вырезала себе собственное королевство - [ROOT.Char.GetPrimaryTitle.GetBaseNameNoTooltip].Имея собственную базу власти, мое наследие, по крайней мере на данный момент,в безопасности.#d;italic \"[ROOT.GetCharacter.GetTitledFirstNameNoTooltip], выне разочаровали нашего покровителя [ROOT.GetCharacter.Custom('CdolSuccubusPatron')],\"#! голос обратился ко мне.#d;italic \"Вы оказались достойны этих даров, дарованныхвам.\"#!Эта сила принесла мне обширные владения, но всегда может быть что-то большее.Возможно, я могла бы отстаивать дело [ROOT.GetCharacter.Custom('CdolSuccubusName')]?"
+  cdol_transformation.2002.a: "Всё хорошо в этом мире."
+  cdol_transformation.2002.b: "Я провозглашу новую эру для [ROOT.GetCharacter.Custom('CdolSuccubusNamePlural')]!"
+  succubus_conqueror_good_end_flavor: "#p [ROOT.GetCharacter.Custom('CdolSuccubusPatron')] передает свои приветствия. Отлично.#!"

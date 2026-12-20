@@ -1,0 +1,12 @@
+﻿l_polish:
+  dol_succubus_lords_ius_carnalis: "Zwierzchnictwo cielesne"
+  no_ius_carnalis: "Brak zwierzchnictwa cielesnego"
+  ius_carnalis: "Zwierzchnictwo cielesne"
+  ius_carnalis_effects: "[AddLocalizationIf( GetScriptedGui('outerworld_enabled_check').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'outerworld_grace_bonus')]\nSenior typu [cdol_succubus|E] może zażądać, aby [vassals|E] udali się do jego stolicy i podporządkowali się seksualnie. Wasale, którzy nie poddali się temu procesowi, ponoszą karę do legitymizacji."
+
+  dol_succubus_exact_tribute_interaction: "Zażądaj daniny cielesnej"
+  dol_succubus_exact_tribute_interaction_desc: "Zażądaj, aby [recipient.GetNameNoTooltip] stawił(a) się w Twojej stolicy i podjął(ęła) z Tobą współżycie."
+  dol_succubus_exact_tribute_interaction_for_subject: "Podporządkuj się cielesnej daninie"
+  dol_succubus_exact_tribute_interaction_for_subject_desc: "Podporządkuj się żądaniom postaci [recipient.GetNamePossessiveNoTooltip], aby złożyć cielesną daninę swoim ciałem."
+
+  outerworld_grace_bonus: "$EFFECT_LIST_BULLET$Miesięczna łaska: [dol_grace_i] #P +2#!"

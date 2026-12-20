@@ -1,0 +1,17 @@
+﻿l_korean: 
+
+ carnd_doctrine_lust_name:1 "성생활"
+ carnd_doctrine_lust_shunned_name:1 "성 억압"
+ carnd_doctrine_lust_shunned_desc:1 "육체의 욕망은 가장 조악하고 원초적인 충동입니다. 진정한 고결함을 위해서는 먼저 그러한 불순한 생각에서 벗어나야 합니다."
+ carnd_doctrine_lust_accepted_name:1 "자연적 욕구"
+ carnd_doctrine_lust_accepted_desc:1 "인간이 서로를 갈망하는 것은 자연적인 질서의 일부입니다. 우열을 떠나, 성적 취향은 우리 자신의 일부입니다."
+ carnd_doctrine_lust_exalted_name:1 "$tenet_carnal_exaltation_name$"
+ carnd_doctrine_lust_exalted_desc:1 "$tenet_carnal_exaltation_desc$"
+
+ # New
+ carnd_doctrine_lust_mystical_name: "육욕의 신비주의"
+ carnd_doctrine_lust_mystical_desc: "$carnd_tenet_tantric_sex_desc$"
+
+ carnd_tenet_tantric_sex_name:1 "탄트라 섹스"
+ carnd_tenet_tantric_sex_desc:1 "섹스는 정열의 행위일 뿐만 아니라, 심오한 영성과 권능의 의식입니다. 몸을 단련하고 성행위 기술을 갈고닦음으로써, 우리 또한 신성의 본질로 채울 수 있습니다."
+ doctrine_parameter_carnd_tantric_sex_active:1 "섹스를 하면 [piety|E], [learning_lifestyle|E] [experience|E], 임시 [health|E] 보너스를 획득함" 

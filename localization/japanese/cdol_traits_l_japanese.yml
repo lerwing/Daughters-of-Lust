@@ -1,0 +1,57 @@
+﻿# Translated with Gemini
+l_japanese:
+  trait_cdol_succubus: "サキュバス"
+  trait_cdol_succubus_desc: "このキャラクターは、性交から力を得る超自然的な誘惑者として知られています。"
+  trait_cdol_succubus_character_desc: "性交から力を得る超自然的な誘惑者として、[ROOT.GetCharacter.GetFirstNameNoTooltip]は知られている。"
+  trait_cdol_cambion: "カンビオン"
+  trait_cdol_cambion_desc: "このキャラクターは、性から力を引き出す悪意ある超自然的な存在によって生み出された、あるいは悪魔によって受胎したと考えられている。"
+  trait_cdol_cambion_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip]は、性から力を引き出す悪意ある超自然的な存在によって生まれた、あるいは悪魔によって受胎したと考えられている。\n\nこれらは取り替え子としても知られている。"
+  #trait_cdol_nephilim: "Naphil"
+  trait_cdol_nephilim_desc: "このキャラクターは、堕天使と人間の女性の間に生まれた子であるとされている。"
+  trait_cdol_nephilim_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip]は、堕天使と人間の女性の間に生まれた子であるとされている。"
+  # 0.9 ADDITIONS
+  ## 0.17 CHANGES
+  trait_track_cdol_matriarch: "女家長"
+  trait_track_cdol_matriarch_desc: "悪魔の母、そしてすべてを統べる偉大な血統。\n\n$trait_track_cdol_matriarch$ [trait_level_track_xp|E] を以下で獲得:\n$EFFECT_LIST_BULLET$ (秘密裏および公に) 父親の [cdol_cambion|E] および [cdol_miracle_birth|E] の称号。\n$EFFECT_LIST_BULLET$ (公に) 他のキャラクターと友好的になる。\n$EFFECT_LIST_BULLET$ (公に) 多くの生きている娘を持つ (毎年受動的にXPを獲得)。"
+  trait_track_cdol_vanquisher: "女征服者"   
+  trait_track_cdol_vanquisher_desc: "全てが終われば、誰もが頭を垂れるだろう。\n\n$trait_track_cdol_vanquisher$ [trait_level_track_xp|E] を得る方法：\n$EFFECT_LIST_BULLET$ (秘密) 啓示の時点で王国または帝国級の称号を保持している。\n$EFFECT_LIST_BULLET$ (公開) 勝利した戦闘で敵軍に損害を与える。\n$EFFECT_LIST_BULLET$ (公開) 領地を包囲することに成功する。"
+  trait_track_cdol_fautress: "恩人"
+  trait_track_cdol_fautress_desc: "冒険者の後援者であり、同胞の擁護者。\n\n$trait_track_cdol_fautress$ [trait_level_track_xp|E] を得る方法：\n$EFFECT_LIST_BULLET$ (秘密) 顕現時に多くの個人領地を所有している。\n$EFFECT_LIST_BULLET$ (顕現済み) サキュバス冒険者の侵攻を後援する。\n$EFFECT_LIST_BULLET$ (顕現済み) 年間金収入が高い（年間最大 #P +1000#! @gold_icon! ゴールド）。"
+  trait_track_cdol_temptress: "誘惑者"
+  trait_track_cdol_temptress_desc: "恐怖を生むのは欲望であり、欲望を生むのはおぞましいものだ。\n\n$trait_track_cdol_temptress$ [trait_level_track_xp|E]を獲得する手段：\n$EFFECT_LIST_BULLET$ (秘密) 啓示の時に多くの愛人がいる。\n$EFFECT_LIST_BULLET$ (公開) 性行為を行う。\n$EFFECT_LIST_BULLET$ (公開) 誘惑計画を成功させる ([Glossary( 'with exceptions', 'DOL_TEMPTRESS_XP_SEDUCE_EXCEPTIONS' )])"  #For any loccer I took this quote from a translation of a quote on the French wiki article for succubus.
+  trait_track_cdol_sorceress: "魔女"
+  trait_track_cdol_sorceress_desc: "古の悪魔が彼女の意のままに。\n\n$trait_track_cdol_temptress$ [trait_level_track_xp|E] を獲得する方法：\n$EFFECT_LIST_BULLET$ [cdol_succubus_conversion_interaction|E] 計画、[cdol_demonology|E] 計画、および [cdol_forcefem_interaction|E] 計画を成功裏に実行する。"
+  DOL_TEMPTRESS_XP_SEDUCE_EXCEPTIONS: "パラドックス側の誘惑スキームのコーディングにおける特定の制限により、教皇（カトリック教徒として）、近親者、ライバル、または配偶者を誘惑しても、この集計にはカウントされません。"
+  ## 0.17 CHANGES
+  cdol_will_gain_track_xp_after_revealing: "現在の進捗状況に応じて、特性トラックの経験値を獲得します。"
+  # 0.10 ADDITIONS
+  trait_cdol_succubus_aspirant: "志願者"
+  trait_cdol_succubus_aspirant_desc: "より高き力が、このキャラクターに自らの王国を築くよう霊感を与えたようだ。"
+  trait_cdol_succubus_aspirant_character_desc: "より高き力が[ROOT.GetCharacter.GetFirstNameNoTooltip]に、[ROOT.GetCharacter.GetHerHis]自身の領域を切り開くよう霊感を与えたようだ。"
+  trait_cdol_dust_affliction: "砂塵の疫病"
+  trait_track_cdol_dust_affliction: "禁欲"
+  trait_track_cdol_dust_affliction_desc: "キャラクターが粉塵を摂取してからどれくらい経ったか。"
+  trait_cdol_dust_affliction_desc: "このキャラクターは神秘の粉末に依存しています。"
+  trait_cdol_dust_affliction_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip]は神秘の粉への依存症に苦しんでいる。"
+  trait_cdol_slumbering: "眠れる"
+  trait_cdol_slumbering_desc: "幾多の生が過ぎ去った後、このキャラクターは眠りにつき、帰還の日を待っている。"
+  trait_cdol_slumbering_character_desc: "幾多の生が過ぎ去りし後、[ROOT.GetCharacter.GetFirstNameNoTooltip]は帰還の日を待ちながら眠りについた。"
+  # 0.13
+  trait_outerworld_auterveltin_arts: "#D オートヴェルティン戦略#!"
+  trait_outerworld_auterveltin_arts_desc: "このキャラクターは#D オートヴェルティン#!の戦術に精通している。"
+  trait_outerworld_auterveltin_arts_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip]は$outerworld_name$の住人によって#D オウテルヴェルティン#!の戦術を訓練されている。"
+  trait_outerworld_auterveltin_arts_character_native_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip]は$outerworld_name$の住人であり、#D オウテルヴェルティン#!の戦術に長けている。"
+  trait_track_auterveltin_marauder: "#D オウテルフェルティン略奪者#!"
+  trait_track_auterveltin_marauder_desc: "襲撃し、略奪し、盗む――純粋な恐怖の戦術。"
+  trait_track_auterveltin_commander: "#D オートヴェルティン司令官#!"
+  trait_track_auterveltin_commander_desc: "戦場で向き合う――そして#D オートヴェルティン#!は驚きをもたらす。"
+  # 0.14
+  trait_auterveltin_blood: "#D オートヴェルティン家の血筋#!"
+  trait_cdol_auterveltin_blood_desc: "このキャラクターの血筋には$outerworld_name$の血が流れています。\n\n$trait_auterveltin_blood$の[trait|E]を持つキャラクターは、[dol_expeditions|E]中に#P [dol_expedition_turn_i] +1#!の[dol_expedition_turn|E]を獲得します。"
+  trait_cdol_auterveltin_blood_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip]の血筋には$outerworld_name$の血が流れている。\n\n[ROOT.GetCharacter.GetFirstNameNoTooltip]は[dol_expeditions|E]中に#P [dol_expedition_turn_i] +1#! [dol_expedition_turn|E]を獲得する。"
+
+  # 0.16
+  trait_magically_transitioned: "#D 魔法的に転移した#!"
+  trait_cdol_magically_transitioned_desc: "超自然的または秘術的な手段により、自らの意思であろうとなかろうと、このキャラクターは男性の器を捨て、女性の器を得た。"
+  trait_cdol_magically_transitioned_character_desc: "超自然的あるいは秘術的な手段により、自らの意思であろうとなかろうと、[ROOT.GetCharacter.GetFirstNameNoTooltip]は男性の器を捨て、女性の器を得た。"
+  trait_cdol_magically_transitioned_character_preserved_desc: "超自然的あるいは秘術的な手段により、自らの意思であろうとなかろうと、[ROOT.GetCharacter.GetFirstNameNoTooltip]は、以前は[ROOT.Var('previous_life').Char.GetTitledFirstName]として知られていたが、男性の器を捨て、女性の器となった。"

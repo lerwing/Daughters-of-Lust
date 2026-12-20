@@ -1,0 +1,72 @@
+﻿l_japanese:
+  # introduced in v0.18.3, 31-Jan-2026
+  # GPs
+  great_project_type_babylon_hanging_gardens: "空中庭園の設計"
+  great_project_type_babylon_hanging_gardens_desc: "空中庭園は古代の世界の七不思議であり、バビロニアの豊かさと退廃の象徴です。肉欲の美徳を支持する統治者は、この古代都市の象徴の復元を目指すべきです。"
+
+  # GP contributions
+  great_project_type_babylon_hanging_gardens_contribution_stone_foundations: "石造りの土台"
+  great_project_type_babylon_hanging_gardens_contribution_stone_foundations_desc: "強固な基礎なしには、いかなる[great_project|E]も時の試練に耐えることはできません。これらの石造りの土台と柱が、私たちの庭園の重量を支えることになります。"
+  great_project_type_babylon_hanging_gardens_contribution_brick_walls: "煉瓦の壁"
+  great_project_type_babylon_hanging_gardens_contribution_brick_walls_desc: "段々畑の庭園にとって、壁は構造の不可欠な一部です。"
+  great_project_type_babylon_hanging_gardens_contribution_aqueducts_and_canals: "導水路と運河"
+  great_project_type_babylon_hanging_gardens_contribution_aqueducts_and_canals_desc: "庭園の膨大な水需要を満たすためには、複雑な給水施設が必要不可欠です。"
+  great_project_type_babylon_hanging_gardens_contribution_walkways_and_pathways: "歩道と小路"
+  great_project_type_babylon_hanging_gardens_contribution_walkways_and_pathways_desc: "私たちの偉大なる庭園へと至り、そこを散策するために。"
+  great_project_type_babylon_hanging_gardens_contribution_fruit_trees: "果樹"
+  great_project_type_babylon_hanging_gardens_contribution_fruit_trees_desc: "大自然の実り。"
+  great_project_type_babylon_hanging_gardens_contribution_woody_trees: "高木"
+  great_project_type_babylon_hanging_gardens_contribution_woody_trees_desc: "私たちの都市を築くための木材。"
+  great_project_type_babylon_hanging_gardens_contribution_floral_gardens: "花畑"
+  great_project_type_babylon_hanging_gardens_contribution_floral_gardens_desc: "私たちが称賛する咲き誇る花々。"
+  great_project_type_babylon_hanging_gardens_contribution_automatic_sluice_gates: "自動水門"
+  great_project_type_babylon_hanging_gardens_contribution_automatic_sluice_gates_desc: "先進的な導水技術により、偉大なる庭園へさらに効率よく水を運ぶことができるようになります。"
+  great_project_type_babylon_hanging_gardens_contribution_bountiful_orchards: "豊かな果樹園"
+  great_project_type_babylon_hanging_gardens_contribution_bountiful_orchards_desc: "$great_project_type_babylon_hanging_gardens_contribution_fruit_trees_desc$"
+  great_project_type_babylon_hanging_gardens_contribution_abundant_woody_trees: "常緑の森"
+  great_project_type_babylon_hanging_gardens_contribution_abundant_woody_trees_desc: "$great_project_type_babylon_hanging_gardens_contribution_woody_trees_desc$"
+  great_project_type_babylon_hanging_gardens_contribution_exotic_flowers: "異国の花々"
+  great_project_type_babylon_hanging_gardens_contribution_exotic_flowers_desc: "$great_project_type_babylon_hanging_gardens_contribution_floral_gardens_desc$"
+  great_project_type_babylon_hanging_gardens_contribution_work_force: "$great_project_type_mandala_capital_01_contribution_work_force$"
+  great_project_type_babylon_hanging_gardens_contribution_work_force_desc: "$great_project_type_mandala_capital_01_contribution_work_force_desc$"
+  great_project_type_babylon_hanging_gardens_contribution_ornate_reliefs: "$great_project_type_mandala_capital_01_contribution_ornate_reliefs$"
+  great_project_type_babylon_hanging_gardens_contribution_ornate_reliefs_desc: "$great_project_type_mandala_capital_01_contribution_ornate_reliefs_desc$"
+
+  # Modifiers
+  dol_hanging_gardens_paved_roads: "道路測量士"
+  dol_hanging_gardens_paved_roads_desc: "一大建設プロジェクトのために道路や歩道を敷設した経験により、このキャラクターは迅速かつ安全な旅に関する新たな知見を得ました。"
+  dol_renowned_builder: "高名な建築家"
+  dol_renowned_builder_desc: "一大プロジェクトにおける建築経験により、このキャラクターは新たな専門知識を獲得し、余剰資材を地域の建設に再投資できるようになりました。"
+  dol_floral_connoisseur: "花飾りの鑑定家"
+  dol_floral_connoisseur_desc: "このキャラクターは花に対する高い審美眼と、ロマンチックなオーラを持っていることで知られています。"
+
+  # Effect loc
+  contributed_stone_foundations: "あなたは#high $great_project_type_babylon_hanging_gardens_contribution_stone_foundations$#!の建設に貢献しました。"
+  contributed_brick_walls: "あなたは#high $great_project_type_babylon_hanging_gardens_contribution_brick_walls$#!の建設に貢献しました。"
+  contributed_aqueducts_and_canals: "あなたは#high $great_project_type_babylon_hanging_gardens_contribution_aqueducts_and_canals$#!の建設に貢献しました。"
+  contributed_walkways_and_pathways: "あなたは#high $great_project_type_babylon_hanging_gardens_contribution_walkways_and_pathways$#!の建設に貢献しました。"
+  contributed_fruit_trees: "あなたは#high $great_project_type_babylon_hanging_gardens_contribution_fruit_trees$#!の植樹に貢献しました。"
+  contributed_woody_trees: "あなたは#high $great_project_type_babylon_hanging_gardens_contribution_woody_trees$#!の植樹に貢献しました。"
+  contributed_floral_gardens: "あなたは#high $great_project_type_babylon_hanging_gardens_contribution_floral_gardens$#!の造園に貢献しました。"
+  contributed_automatic_sluice_gates: "あなたは#high $great_project_type_babylon_hanging_gardens_contribution_automatic_sluice_gates$#!の設置に貢献しました。"
+  contributed_bountiful_orchards: "あなたは#high $great_project_type_babylon_hanging_gardens_contribution_bountiful_orchards$#!の造成に貢献しました。"
+  contributed_abundant_woody_trees: "あなたは#high $great_project_type_babylon_hanging_gardens_contribution_abundant_woody_trees$#!の植樹に貢献しました。"
+  contributed_exotic_flowers: "あなたは#high $great_project_type_babylon_hanging_gardens_contribution_exotic_flowers$#!の造園に貢献しました。"
+
+  # Points of Interest
+  TRAVEL_POINT_OF_INTEREST_TT_poi_dol_hanging_gardens: "[GetDistrictType('cdol_hanging_gardens_great_project_01_district').GetName|V]"
+  poi_dol_hanging_gardens: "[GetDistrictType('cdol_hanging_gardens_great_project_01_district').GetName|V]"
+  poi_dol_hanging_gardens.visit: "$poi_dol_hanging_gardens$を訪れた"
+
+  # in eden_struggle actually.
+  cdol_hanging_gardens_great_project: "$cdol_hanging_gardens_02$"
+  building_type_cdol_hanging_gardens_great_project: "$building_type_cdol_hanging_gardens_01$"
+  cdol_hanging_gardens_great_project_desc: "$cdol_hanging_gardens_02_desc$"
+
+  # Events
+  cdol_building.0100.t: "世界の七不思議"
+  cdol_building.0100.desc: "古代の人々を魅了した名高き空中庭園が、かつて所属していた都市へと蘇り、世界中のあらゆる場所から好奇の目がこのモニュメントを見ようと集まっています。その完成により、偉大なる都市バビロンは真の復活を遂げました。"
+  cdol_building.0100.a: "そしてセミラミスは微笑む。"
+  cdol_building.0110.t: "$cdol_building.0100.t$"
+  cdol_building.0110.desc: "$cdol_building.0110.desc$"
+  cdol_building.0110.a: "栄光あれ。"

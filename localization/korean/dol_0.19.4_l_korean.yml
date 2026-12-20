@@ -1,0 +1,96 @@
+﻿l_korean: 
+# Lyskorie: For additional content in 0.19.4
+ # Big thanks to Talski
+ 
+ # cdol_ability_tooltips_l_english.yml
+ cdol_bestow_plague_unlocked_tooltip: "$cdol_you_unlocked$[cdol_bestow_plague_interaction|E]"
+ cdol_bestow_plague_list_tooltip: "[EmptyScope.ScriptValue('cdol_bestow_plague_succubus_mastery_level')|0]: [cdol_bestow_plague_interaction|E]"
+ cdol_purify_realm_unlocked_tooltip: "$cdol_you_unlocked$[cdol_purify_realm_decision|E]"
+ cdol_purify_realm_list_tooltip: "[EmptyScope.ScriptValue('cdol_purify_realm_succubus_mastery_level')|0]: [cdol_purify_realm_decision|E]"
+ cdol_cleanse_court_unlocked_tooltip: "$cdol_you_unlocked$[cdol_cleanse_court_decision|E]"
+ cdol_cleanse_court_list_tooltip: "[EmptyScope.ScriptValue('cdol_cleanse_court_succubus_mastery_level')|0]: [cdol_cleanse_court_decision|E]"
+
+ # cdol_decisions_l_english.yml
+ # Purify Realm
+ cdol_purify_realm_decision: "영지 정화"
+ cdol_purify_realm_decision_desc: "역병은 양날의 검이다. 내 힘을 영지의 토양에 불어넣어 그 안에서 곪아가는 모든 역병을 박멸하고, 자연의 소산이든 경쟁자인 [GetPlayer.Custom('CdolSuccubusName')]의 소행이든, 향후 수년간 전염병으로부터 내 땅을 보호할 수 있다."
+ cdol_purify_realm_decision_tooltip: "[cdol_sexual_power_i][cdol_sexual_power|E] 를 사용하여 영지 내의 모든 역병을 억제하고 새로운 발병으로부터 보호하십시오"
+ cdol_purify_realm_decision_notification: "귀하의 영지가 정화되었으며, 역병으로부터 보호받고 있습니다."
+ cdol_purify_realm_decision_confirm: "내 것은 그 어떤 역병도 건드리지 못하게 하리라."
+ cdol_purify_realm_effect_tt: "영지 내의 모든 활성 역병을 가장 약한 상태로 강제 전환하고, 자연적이든 부여된 것이든 새로운 발병으로부터 #V [EmptyScope.ScriptValue('cdol_purify_realm_cooldown_years')|0]#! 년 동안 영지를 보호하십시오."
+ cdol_purify_realm_on_cooldown_tt: "귀하의 영지는 이미 정화되었습니다."
+ # Cleanse Court
+ cdol_cleanse_court_decision: "궁정 정화"
+ cdol_cleanse_court_decision_desc: "질병은 궁정 내에서 퍼지는 천천히 침식하는 독이다. 내 궁정은 썩어가기엔 아깝다. 힘을 발산해 열병을 깨뜨리듯 궁정을 씻어내리라. 모든 병, 모든 쇠락, 남의 침대에서 얻은 모든 pox 를 단 한 번의 따뜻한 흐름으로 깨끗이 태워버리리라. 모두가 다시 건강한 모습으로 깨어나리니, 그리고 그들은 감사할 것이다."
+ cdol_cleanse_court_decision_tooltip: "[cdol_sexual_power_i][cdol_sexual_power|E] 를 사용하여 궁정의 모든 인원을 모든 질병, 역병, pox 로부터 치유하십시오"
+ cdol_cleanse_court_decision_confirm: "깨끗해져라, 그리고 나의 것이 되어라."
+ cdol_cleanse_court_decision_notification: "귀하의 궁정이 정화되었습니다 — 모든 질병, 역병, pox 가 씻겨 나갔습니다."
+ cdol_cleanse_court_effect_tt: "귀하 자신과 궁정 내 모든 [courtier|E] 를 모든 질병, 역병, 성병으로부터 치유하십시오."
+
+ # cdol_game_concepts_l_english.yml
+ game_concept_cdol_bestow_plague_interaction: "$cdol_bestow_plague_interaction$"
+ game_concept_cdol_bestow_plague_interaction_desc: "[cdol_succubus_mastery_level|E] 가 [EmptyScope.ScriptValue('cdol_bestow_plague_succubus_mastery_level')|0] 인 [cdol_succubus|E] 는 이 [character_interaction|E] 를 사용하여 다른 [character|E] 의 영지에 원하는 치명적인 역병을 퍼뜨릴 수 있습니다."
+ game_concept_cdol_purify_realm_decision: "$cdol_purify_realm_decision$"
+ game_concept_cdol_purify_realm_decision_desc: "[cdol_succubus_mastery_level|E] 가 [EmptyScope.ScriptValue('cdol_purify_realm_succubus_mastery_level')|0] 인 [cdol_succubus|E] 는 이 [decision|E] 를 사용하여 영지에서 역병을 씻어내고, [EmptyScope.ScriptValue('cdol_purify_realm_cooldown_years')|0] 년 동안 자연적이든 부여된 것이든 새로운 발병으로부터 영지를 보호할 수 있습니다."
+ game_concept_cdol_cleanse_court_decision: "$cdol_cleanse_court_decision$"
+ game_concept_cdol_cleanse_court_decision_desc: "[cdol_succubus_mastery_level|E] 가 [EmptyScope.ScriptValue('cdol_cleanse_court_succubus_mastery_level')|0] 인 [cdol_succubus|E] 는 이 [decision|E] 를 사용하여 자신을 포함한 궁정 내 모든 구성원을 성병을 포함한 모든 질병, 역병, pox 로부터 치유할 수 있습니다."
+
+ # cdol_game_rules_l_english.yml
+ rule_dol_succubus_artifact_availability: "@cdol_icon! #D 욕망의 딸들:# 고유 [artifact|E] 가용성"
+ setting_dol_succubus_artifact_availability_succonly: "제한됨"
+ setting_dol_succubus_artifact_availability_succonly_desc: "[cdol_succubi|E] 및 [dol_ntls_fox_spirit|E] 만이 [Concept('dol_expedition','원정')|E] 및 [dol_reliquary_i] [dol_reliquaries|E] 을 통해 고유 [artifacts|E] 를 찾을 수 있습니다"
+ setting_dol_succubus_artifact_availability_all: "모두 (기본값)"
+ setting_dol_succubus_artifact_availability_all_desc: "모든 캐릭터가 [Concept('dol_expedition','원정')|E] 및 [dol_reliquary_i] [dol_reliquaries|E] 을 통해 고유 [artifacts|E] 를 찾을 수 있습니다"
+
+ # cdol_interactions_l_english.yml
+ cdol_bestow_plague_interaction: "역병 부여"
+ cdol_bestow_plague_interaction_desc: "[cdol_sexual_power_i][cdol_sexual_power|E] 를 사용하여 [recipient.GetShortUINamePossessiveNoTooltip] 의 영지에 치명적인 역병을 퍼뜨리십시오 — 신체 접촉이나 밀회는 필요 없습니다. 조심하십시오: 역병이 귀하의 영지로 되돌아올 수 있으며, 영지가 가까울수록, 발병이 맹렬할수록 그 위험은 커집니다. 흑사병의 종말론적 분노는 더욱 높은 숙련도를 요구합니다."
+ cdol_bestow_plague_interaction_notification: "[actor.GetTitledFirstName] 님께서 [recipient.GetTitledFirstNamePossessive] 의 영지에 역병을 퍼뜨렸습니다."
+ cdol_bestow_plague_must_be_witch_tt: "마녀 특성이나 마녀 비밀을 가지고 있어야 합니다."
+ cdol_bestow_plague_target_purified_tt: "[recipient.GetShortUINamePossessiveNoTooltip] 의 영지는 정화되었으며 역병으로부터 보호받고 있습니다."
+ cdol_bestow_plague_warded_off: "귀하의 역병은 아무런 영향을 주지 못했습니다 — [recipient.GetShortUIName] 의 영지는 이에 대해 정화되었습니다."
+ cdol_bestow_plague_on_cooldown_tt: "최근에 이미 역병을 부여하셨습니다."
+ cdol_bestow_plague_target_recently_plagued_tt: "[recipient.GetShortUINamePossessiveNoTooltip] 의 영지는 최근 부여된 역병으로 고통받은 적이 있습니다."
+
+# 0.19.5
+ rule_cdol_expedition_site_locs_setting: "@cdol_icon! #D 욕망의 딸들:#! 영구적인 [Concept('dol_expedition','Expedition Site')|E] 분산"
+ setting_cdol_expedition_site_locs_setting_vanilla: "바닐라/지구형 (기본값)"
+ setting_cdol_expedition_site_locs_setting_vanilla_desc: "[Concept('dol_expedition','Expedition Sites')|E]가 바닐라 Crusader Kings III 지도를 기반으로 배치됩니다. 바닐라 플레이는 물론, Princes of Darkness나 The Fallen Eagle 같이 지구를 배경으로 하는 대형 모드(Total Conversion)에 추천됩니다. 대체 설정으로도 사용됩니다."
+ setting_cdol_expedition_site_locs_setting_ate: "After The End"
+ setting_cdol_expedition_site_locs_setting_ate_desc: "[Concept('dol_expedition','Expedition Sites')|E]가 After the End에 묘사된 아메리카 대륙 지도를 기반으로 배치됩니다."
+ setting_cdol_expedition_site_locs_setting_agot: "A Game of Thrones"
+ setting_cdol_expedition_site_locs_setting_agot_desc: "[Concept('dol_expedition','Expedition Sites')|E]가 A Game of Thrones에 묘사된 웨스테로스와 에소스 지도를 기반으로 배치됩니다."
+ setting_cdol_expedition_site_locs_setting_lotr: "반지의 제왕"
+ setting_cdol_expedition_site_locs_setting_lotr_desc: "[Concept('dol_expedition','Expedition Sites')|E]가 LotR: Realms in Exile에 묘사된 중간계 지도를 기반으로 배치됩니다."
+ setting_cdol_expedition_site_locs_setting_warcraft: "Warcraft: Guardians of Azeroth"
+ setting_cdol_expedition_site_locs_setting_warcraft_desc: "[Concept('dol_expedition','Expedition Sites')|E]가 Warcraft: Guardians of Azeroth에 묘사된 아제로스 지도를 기반으로 배치됩니다."
+ setting_cdol_expedition_site_locs_setting_caldaria: "Calradian Kings"
+ setting_cdol_expedition_site_locs_setting_caldaria_desc: "[Concept('dol_expedition','Expedition Sites')|E]가 Calradian Kings에 묘사된 마운트 앤 블레이드의 칼라디아 지도를 기반으로 배치됩니다."
+ setting_cdol_expedition_site_locs_setting_shogunate: "Shogunate"
+ setting_cdol_expedition_site_locs_setting_shogunate_desc: "[Concept('dol_expedition','Expedition Sites')|E]가 Shogunate에 묘사된 일본 지도를 기반으로 배치됩니다."
+ setting_cdol_expedition_site_locs_setting_godherja: "Godherja"
+ setting_cdol_expedition_site_locs_setting_godherja_desc: "[Concept('dol_expedition','Expedition Sites')|E]가 Godherja 세계관의 지도를 기반으로 배치됩니다."
+ setting_cdol_expedition_site_locs_setting_ek2: "Elder Kings II"
+ setting_cdol_expedition_site_locs_setting_ek2_desc: "[Concept('dol_expedition','Expedition Sites')|E]가 Elder Kings II에 묘사된 탐리엘 지도를 기반으로 배치됩니다."
+ game_rule_category_dol_spatioquake: "@cdol_icon! #D DOL: [dol_spatioquake_i][dol_spatioquake|E]#!"
+  rule_cdol_spatioquake_timing: "@cdol_icon! #D Daughters of Lust:#! [dol_spatioquake_i][dol_spatioquake|E] 발생 주기"
+  setting_cdol_spatioquake_timing_short_short: "짧음 - 짧음"
+  setting_cdol_spatioquake_timing_short_short_desc: "[dol_spatioquake_i][dol_spatioquakes|E]는 알림을 받은 후 #V 365-1000#!일 사이에 발생하며, 마지막으로 예측된 진동 발생 후 최소 #V 1500#!일의 재사용 대기시간이 적용됩니다."
+  setting_cdol_spatioquake_timing_short_normal: "짧음 - 보통"
+  setting_cdol_spatioquake_timing_short_normal_desc: "[dol_spatioquake_i][dol_spatioquakes|E]는 알림을 받은 후 #V 365-1500#!일 사이에 발생하며, 마지막으로 예측된 진동 발생 후 최소 #V 2500#!일의 재사용 대기시간이 적용됩니다."
+  setting_cdol_spatioquake_timing_short_long: "짧음 - 김"
+  setting_cdol_spatioquake_timing_short_long_desc: "[dol_spatioquake_i][dol_spatioquakes|E]는 알림을 받은 후 #V 365-2000#!일 사이에 발생하며, 마지막으로 예측된 진동 발생 후 최소 #V 3650#!일의 재사용 대기시간이 적용됩니다."
+  setting_cdol_spatioquake_timing_default: "기본값"
+  setting_cdol_spatioquake_timing_default_desc: "[dol_spatioquake_i][dol_spatioquakes|E]는 알림을 받은 후 #V 500-1500#!일 사이에 발생하며, 마지막으로 예측된 진동 발생 후 최소 #V 2500#!일의 재사용 대기시간이 적용됩니다."
+  setting_cdol_spatioquake_timing_long_short: "김 - 짧음"
+  setting_cdol_spatioquake_timing_long_short_desc: "[dol_spatioquake_i][dol_spatioquakes|E]는 알림을 받은 후 #V 720-1000#!일 사이에 발생하며, 마지막으로 예측된 진동 발생 후 최소 #V 1500#!일의 재사용 대기시간이 적용됩니다."
+  setting_cdol_spatioquake_timing_long_normal: "김 - 보통"
+  setting_cdol_spatioquake_timing_long_normal_desc: "[dol_spatioquake_i][dol_spatioquakes|E]는 알림을 받은 후 #V 720-1500#!일 사이에 발생하며, 마지막으로 예측된 진동 발생 후 최소 #V 2500#!일의 재사용 대기시간이 적용됩니다."
+  setting_cdol_spatioquake_timing_long_long: "김 - 김"
+  setting_cdol_spatioquake_timing_long_long_desc: "[dol_spatioquake_i][dol_spatioquakes|E]는 알림을 받은 후 #V 720-2000#!일 사이에 발생하며, 마지막으로 예측된 진동 발생 후 최소 #V 3650#!일의 재사용 대기시간이 적용됩니다."
+
+  rule_cdol_asena_power: "@cdol_icon! #D Daughters of Lust:#! 아세나의 힘"
+  setting_cdol_asena_power_default: "기본값"
+  setting_cdol_asena_power_default_desc: "아세나의 위력 수준에는 아무런 변화가 없습니다."
+  setting_cdol_asena_power_nerfed: "약화"
+  setting_cdol_asena_power_nerfed_desc: "아세나는 더 낮은 능력치로 시작하며 지원을 덜 받게 되어, 다소 약해지기를 기대할 수 있습니다."

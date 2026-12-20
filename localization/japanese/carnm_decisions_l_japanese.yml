@@ -1,0 +1,14 @@
+﻿l_japanese:
+
+ carnm_consider_sexuality_decision: "性的指向を顧みる"
+ carnm_consider_sexuality_decision_desc: "私はもはやかつての自分ではなく、好みも昔のままではない。おそらく、それを受け入れる時が来たのだろう。"
+ carnm_consider_sexuality_decision_tooltip: "新しい[sexuality|E]を選択する"
+ carnm_not_considering_sexuality: "これまで自身の性的指向について考え直したことはありません"
+ carnm_consider_sexuality_decision_confirm: "顧みる"
+ carnm_consider_sexuality_decision_effect_tooltip: "新しい[sexuality|E]を選択するか、現在のものを維持する機会が得られます"
+
+ carnm_invite_waifus_decision: "高級娼婦を招待する"
+ carnm_invite_waifus_decision_desc: "[ROOT.Char.GetPrimaryTitle.GetNameNoTierNoTooltip]の宮廷は常にさらなる歓喜を求めている。指を一つ鳴らせば、さらなる快楽の頂みへと至るために、愛らしい高級娼婦たちの一団を召喚することができる。"
+ carnm_invite_waifus_decision_tooltip: "[GetTrait('lustful').GetName( GetNullCharacter )] と [GetTrait('beauty_good_3').GetName( GetNullCharacter )] の[characters|E]を宮廷に招待します"
+ carnm_invite_waifus_decision_confirm: "使者を送る"
+ carnm_invite_waifus_decision_effect_tooltip: "[GetTrait('lustful').GetName( GetNullCharacter )] と [GetTrait('beauty_good_3').GetName( GetNullCharacter )] の特徴を持つ[characters|E]の一団があなたの宮廷に到着します"

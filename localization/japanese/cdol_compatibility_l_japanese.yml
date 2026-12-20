@@ -1,0 +1,16 @@
+﻿# Translated with Gemini
+l_japanese:
+  # Mostly stuff from MM and SD, here for localization reasons.
+  mz_female_preference_law_faith_or_culture_trigger: "[mz_matriarchy_flavor_text|E]: あなたの[faith|E]は[GetFaithDoctrine('doctrine_gender_equal').GetBaseName]または[GetFaithDoctrine('doctrine_gender_female_dominated').GetBaseName]の[doctrines|E]を持っておらず、あなたの[culture|E]は[GetLaw('female_preference_law').GetName]を許可する[culture_tradition|E]を持っていません。^あなたの[dynasty|E]が[GetModifier('mz_matriarchy_modifier').GetNameWithTooltip]の王朝修正を持っている場合、上記の要件を回避することもできます。"
+  ## 0.14.1 Modify this to include DOL and SD's own
+  mz_female_only_law_faith_or_culture_trigger: "あなたの[faith|E]には[GetFaithDoctrine('doctrine_gender_female_dominated').GetBaseName]の[doctrine|E]がなく、あなたの[culture|E]には[GetLaw('female_only_law').GetName]を許可する[culture_tradition|E]がありません。あなたの[dynasty|E]が以下のいずれかの王朝修正を所持している場合、上記の要件を回避することもできます。$EFFECT_LIST_BULLET$[GetModifier('mz_matriarchy_modifier').GetNameWithTooltip] (#E Medieval Matriarchs#!) $EFFECT_LIST_BULLET$[GetModifier('sd_matriarchy_modifier').GetNameWithTooltip] (#E Sappho's Daughter#!) $EFFECT_LIST_BULLET$[GetModifier('cdol_succubus_dynasty').GetNameWithTooltip] (#D 淫欲の娘たち#!)"
+  ## 0.14.1 end
+  mz_amazon_culture_block_tt: "#E 中世の女家長たち:#! アマゾネス女家長制の伝統は、[rulers|E]が男性に[titles|E]を授与することを#bold 許可しません#!"
+  mz_admin_female_favored_tt: "中世の女家長:#! あなたの[house_head|E]は女性優遇の[gender_law|E]を使用しており、あなたも同じものを使用しなければなりません"
+  mz_amazon_culture_forbidden: "#E 中世の女家長:#! あなたの[culture|E]では[GetLaw('female_only_law').GetName]の[gender_law|E]のみが許可されています"
+  mz_matriarchy_modifier: "女系社会"
+  mz_matriarchy_modifier_desc: "#high $female_preference_law$#! [gender_law|E]および#high $female_only_law$#! [gender_law|E]を、非[administrative|E]領地において限定的な権限のみで制定できる。この[dynasty|E]の女性は、$doctrine_gender_name$ [doctrine|E]に反して[titles|E]を授与され、[councillors|E]に任命されることができる。この[dynasty|E]は、女性の[dynasty|E]メンバーがこれまで保持したことのない階級の[title|E]を獲得するたびに[dynasty_prestige|E]を獲得する。女性優遇の$succession_gender_laws$領地法を持つ女性の[dynast|E]は、[prestige|E]を支払って彼女の[dynasty|E]メンバーに同じ法を採用するよう強制できる。この[dynasty|E]の女性統治者は、[GetFaithDoctrine('doctrine_gender_male_dominated').GetBaseName] [doctrine|E]を持つ信仰に従っている場合、毎月の[piety_i][piety|E]が#N -20%#!少なくなり、毎月の[influence_i][influence|E]が#N -20%#!少なくなり、そして[legitimacy_i][legitimacy]が#N -20%#!少なくなる。母権制[dynasty_perks|E]の選択を許可する。"
+  mz_ep3_matriarchy_admin_modifier: "特別な女家長特免"
+  mz_ep3_matriarchy_admin_modifier_desc: "この貴族の家系は、家母長制の伝統に従い、標準的な手続きに反して女性優遇の[gender_law|E]を選択することが許されている。[house_head|E]が$female_preference_law$または$female_only_law$のいずれかの法律を使用している場合、[administrative|E]領域内の同じ[house|E]の他のすべてのメンバーも同じ法律を使用しなければならない。"
+  sd_matriarchy_modifier: "女性同性愛"
+  sd_matriarchy_modifier_desc: "限定的な権威しか持たずとも、#high $female_preference_law$#! [gender_law|E]と#high $female_only_law$#! [gender_law|E]の[gender_law|E]を制定できる。この[dynasty|E]のレズビアンは、$doctrine_gender_name$の[doctrine|E]に反して[titles|E]を与えられ、[councillors|E]に任命されることができる。この[dynasty|E]は、レズビアンの[dynasty|E]メンバーがこれまで保持したことのない階級の称号を得るたびに、[dynasty_prestige|E]を獲得する。女性優遇の$succession_gender_laws$の領域法を持つレズビアンの[dynast|E]は、[prestige|E]を支払って、彼女の[dynasty|E]メンバーに同じ法律を採用させることができる。この王朝のレズビアンの統治者は、[GetFaithDoctrine('doctrine_gender_male_dominated').GetBaseName]の[doctrine|E]を持つ信仰に従っている場合、毎月の[piety_i][piety|E]が#N -50%#!少なくなる。母系制の[dynasty_perks|E]の選択を許可する"

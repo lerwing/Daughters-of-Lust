@@ -1,0 +1,23 @@
+﻿l_simp_chinese:
+  action_CDOL_full_sexual_power: "[cdol_sexual_power_i][cdol_sexual_power|E]已达上限"
+  action_CDOL_full_sexual_power_label: "使用积攒的[cdol_sexual_power_i][cdol_sexual_power|E]"
+  action_CDOL_full_sexual_power_desc: "你的[cdol_sexual_power_i][cdol_sexual_power|E]已达上限！请使用能力否则可能浪费[cdol_sexual_power_i][cdol_sexual_power|E]！"
+  # 0.12 EDIT
+  action_CDOL_full_sexual_power_click: "点击查看当前[cdol_sexual_power_i][cdol_sexual_power|E]上限及已解锁能力"
+  action_CDOL_empty_pantheon: "[cdol_pantheon|E]空缺位"
+  action_CDOL_empty_pantheon_label: "可向个人[cdol_pantheon|E]新增神明"
+  action_CDOL_empty_pantheon_desc: "你的[cdol_pantheon|E]当前神明数量未达四位，可向个人万神殿新增神明"
+  # 0.12 EDIT
+  action_CDOL_empty_pantheon_click: "通过万神殿界面册封新神明"
+  # 0.13 ADDITION
+  action_CDOL_bookmark_active_aspiration: "[GetPlayer.Custom('CdolAspirationName')]"
+  action_CDOL_bookmark_active_aspiration_label: ""
+  action_CDOL_bookmark_active_aspiration_desc: "[GetPlayer.Custom('CdolAspirationDesc')]"
+  action_CDOL_bookmark_active_aspiration_click: ""
+
+  # 0.18 ADDITION
+  ## Strictly this (and everything else in the Ninetails module) should be in the dol_ntls_l_english.yml
+  action_dol_ntls_full_essence: "[dol_ntls_essence_i] [dol_ntls_essence|E] 已满"
+  action_dol_ntls_full_essence_label: "释放你积攒的[dol_ntls_essence_i] [dol_ntls_essence|E]。"
+  action_dol_ntls_full_essence_desc: "你的[dol_ntls_essence_i] [dol_ntls_essence|E]已达上限！赶紧使用力量，否则将浪费[dol_ntls_essence|E]！"
+  action_dol_ntls_full_essence_click: "点击查看当前[dol_ntls_essence_i] [dol_ntls_essence|E]上限及已解锁能力。"

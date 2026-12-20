@@ -1,0 +1,57 @@
+﻿# Translated with Gemini
+l_korean:
+  cdol_achievements_view_decision: "업적 보기"
+  cdol_achievements_view_decision_confirm: "고난, 영광." # Reference to Worlds 2023 tagline
+  # 0.12 EDIT - Split out for more modularity #
+  cdol_achievements_view_decision_desc: "당신이 [GetPlayer.Custom('CdolSuccubusName')]으로서 얼마나 멀리 왔는지 확인하세요.\n\n$cdol_achievements_total_desc$\n$cdol_achievements_easy_desc$\n$cdol_achievements_medium_desc$\n$cdol_achievements_hard_desc$\n$cdol_achievements_very_hard_desc$"
+  cdol_achievements_total_desc: "#V;bold 잠금 해제된 업적:#! [EmptyScope.ScriptValue('cdol_total_achievements')|0]/13#!"
+  cdol_achievements_easy_desc: "#color_light_blue;bold 쉬움:#! [EmptyScope.ScriptValue('cdol_achievement_easy_unlocked')|0]/3"
+  cdol_achievements_medium_desc: "#P;bold 중간:#! [EmptyScope.ScriptValue('cdol_achievement_medium_unlocked')|0]/3"
+  cdol_achievements_hard_desc: "#aptitude_average;bold 어려움:#! [EmptyScope.ScriptValue('cdol_achievement_hard_unlocked')|0]/3"
+  cdol_achievements_very_hard_desc: "#N;bold 매우 어려움:#! [EmptyScope.ScriptValue('cdol_achievement_very_hard_unlocked')|0]/4"
+  # 0.12 EDIT END
+  cdol_achievement_not_unlocked: "업적 잠금 해제 안 됨."
+  cdol_achievements_view_decision_tooltip: "업적을 [GetPlayer.Custom('CdolSuccubusName')|U]로 보기."
+  decision_view_widget_cdol_achievements_view_decision: "업적 보기"
+  cdol_achievements_view_decision_type: "#bold 업적 보기#!"
+  cdol_achievements_view_decision_type_gui: "#bold 업적 보기#! ([EmptyScope.ScriptValue('cdol_total_achievements')|0]/13#!)"
+  cdol_achievements_01: "#color_light_blue;bold 확인된 혈통#!"
+  cdol_achievements_01_desc: "릴리스의 혈통을 인정하고 그분의 힘을 포용하십시오."
+  cdol_achievements_01_option_tooltip: "릴리스의 혈통을 인정하고 그분의 힘을 포용하십시오."
+  cdol_achievements_08: "#color_light_blue;bold 손끝에서#!"
+  cdol_achievements_08_desc: "[cdol_sexual_power_i][cdol_sexual_power|E] 능력을 사용합니다."
+  cdol_achievements_08_option_tooltip: "이 힘은 너무나 황홀하네요."
+  cdol_achievements_02: "#P;bold 악마의 어머니#!"
+  cdol_achievements_02_desc: "캄비온을 낳다."
+  cdol_achievements_02_option_tooltip: "먼저 남성 캐릭터와 사랑을 나누고, 한 달 이내에 여성 캐릭터와 사랑을 나누세요. 여성 캐릭터는 오염된 정액을 이식받아 [GetPlayer.Custom('CdolCambionName')|U]를 낳을 것입니다."
+  cdol_achievements_09: "#P;bold 무염시태#!"   # Reference to the Virgin Mary
+  cdol_achievements_09_desc: "성적 능력을 이용해 여성 연인과 [GetTrait('cdol_succubus_child').GetName( GetNullCharacter )] 관계를 맺으세요."
+  cdol_achievements_09_option_tooltip: "이렇게 변신하고, 이렇게 행동하는 것이 예수의 새로운 무기였다."    # Reference to DNA by Kendrick Lamar
+  cdol_achievements_03: "#aptitude_average;bold 릴리스의 환생#!"
+  cdol_achievements_03_desc: "성적 숙련도 100 레벨을 축적하십시오."
+  cdol_achievements_03_option_tooltip: "성적 숙련도 100 레벨 축적"
+  cdol_achievements_04: "#N;bold 게헨나에 속박된#!"
+  cdol_achievements_04_desc: "서큐버스임을 밝히거나, 정체가 드러날 것입니다."
+  cdol_achievements_04_option_tooltip: "서큐버스 정체를 밝히십시오 - 아니면 폭로되십시오."
+  cdol_achievements_05: "#aptitude_average;bold 뱀의 똬리#!"
+  cdol_achievements_05_desc: "서큐버스 모험가 3명을 후원하십시오."
+  cdol_achievements_05_option_tooltip: "서큐버스 모험가 3명을 후원하십시오."
+  cdol_achievements_10: "#aptitude_average;bold 부패의 씨앗#!"
+  cdol_achievements_10_desc: "[GetTrait('futa_genetic').GetName( GetNullCharacter )] [GetTrait('cdol_succubus').GetName( GetNullCharacter )]로 성관계를 통해 여성을 서큐버스로 타락시키세요."
+  cdol_achievements_10_option_tooltip: "어둠에 빠져들다..."
+  cdol_achievements_06: "#P;bold 오, 비참함이여!#!"   # Name and tooltip are references to Enemy by Imagine Dragons
+  cdol_achievements_06_desc: "위협받는 서큐버스를 배신하다."
+  cdol_achievements_06_option_tooltip: "...모두가 나의 적이 되기를 원한다."
+  cdol_achievements_07: "#N;bold 피는 물보다 진하다#!"
+  cdol_achievements_07_desc: "누군가를 서큐버스로 만들기"
+  cdol_achievements_07_option_tooltip: "누군가를 서큐버스로 전환시키기" # 0.10 ADDITIONS
+  cdol_achievements_11: "#N;bold 악마 학살자#!"
+  cdol_achievements_11_desc: "서큐버스 뿔로 만든 왕좌를 건설하라."
+  cdol_achievements_11_option_tooltip: "책임을 짊어진 머리는 무겁다." # 0.12 ADDITIONS
+  cdol_cheevo_button_tt: "#D;size:20;glow_color:{0.8,0.2,0.7,0.5} #font:Font_Milonga 욕망의 딸들 - 업적#!#!\n$cdol_achievements_view_decision_desc$"
+  cdol_achievements_12: "#N;bold 신적인#!"
+  cdol_achievements_12_desc: "릴리스와 신성함이 동등하다고 선언하십시오."
+  cdol_achievements_13: "#color_light_blue;bold 가장 독실한#!"
+  cdol_achievements_13_desc: "당신의 개인 신전에 다른 신을 위한 여유 공간이 없어야 합니다."
+  # 0.14.3 - Add to localization for GUI elements for easier translation
+  dol_gui_header_achievement_text: "#D;size:20;glow_color:{0.8,0.2,0.7,0.5} #font:Font_Milonga 욕망의 딸들 - 업적#!#!"
