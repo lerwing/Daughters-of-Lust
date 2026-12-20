@@ -82,9 +82,22 @@ class KitTest(unittest.TestCase):
                     self.assertEqual(static(source), static(translated))
                     if source.startswith('[Glossary('):
                         self.assertEqual(source.split(',', 1)[1], translated.split(',', 1)[1])
-                    changed = source.replace('IsFemale', 'IsMale').replace('GEHENNA_GLOSS', 'OTHER')
+                    changed = source.replace('IsFemale', 'IsMale').replace('_GLOSS', '_OTHER')
                     self.assertNotEqual(changed, source)
                     self.assertEqual(expected_tokens(key, changed), toks(changed))
+
+    def test_unmatched_event_closers(self):
+        sys.path.insert(0, str(TOOLS))
+        self.addCleanup(sys.path.pop, 0)
+        from common import expected_tokens, toks, _EXTRA_CLOSERS
+        for key, fragment in _EXTRA_CLOSERS.items():
+            source = fragment + ' text#!'
+            corrected = source.replace('#!', '', 1)
+            self.assertEqual(expected_tokens(key, source), toks(corrected))
+            self.assertEqual(expected_tokens(key, corrected), toks(corrected))
+            self.assertEqual(expected_tokens('other', source), toks(source))
+            balanced = '#bold ' + source
+            self.assertEqual(expected_tokens(key, balanced), toks(balanced))
 
     def test_roundtrip(self):
         self.tool('rebuild')

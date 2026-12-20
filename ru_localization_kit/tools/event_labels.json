@@ -48,5 +48,15 @@
   },
   "ie_consensual_sex_scene.missionary.second_4_receiving": {
     "[Select_CString( ROOT.Char.IsFemale, 'sigh', 'groan' )]": "[Select_CString( ROOT.Char.IsFemale, 'вздох', 'стон' )]"
+  },
+  "djinn_outcome.1001.desc": {
+    "[Glossary('at-Talīq', 'TAYLEQ_GLOSS')]": "[Glossary('вольный джинн', 'TAYLEQ_GLOSS')]",
+    "[Glossary('Nār as samūm', 'NAR_AS_SAMUM_GLOSS')]": "[Glossary('бездымное пламя', 'NAR_AS_SAMUM_GLOSS')]"
+  },
+  "djinn_outcome.2100.desc": {
+    "[Glossary('Nār as samūm', 'NAR_AS_SAMUM_GLOSS')]": "[Glossary('бездымное пламя', 'NAR_AS_SAMUM_GLOSS')]"
+  },
+  "yakshi_outcome.1001.desc": {
+    "[Glossary('Yakshirani', 'YAKSHIRANI_GLOSS')]": "[Glossary('царица якши', 'YAKSHIRANI_GLOSS')]"
   }
 }

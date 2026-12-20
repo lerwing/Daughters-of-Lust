@@ -139,6 +139,15 @@ def display_labels(key, text):
     return localize_labels(text)
 
 
+# Original narrative/GUI text has one unmatched closer at these exact positions.
+_EXTRA_CLOSERS = {
+    'demon_generic_outcome.1001.desc': r'spoke.#!\n\n#N;bold',
+    'djinn_outcome.1001.desc': r'before continuing.#!\n\n#N;bold',
+    'yakshi_outcome.1001.desc': r'before continuing.#!\n\n#N;bold',
+    'cdol_gui_sexual_power_tooltip': r"ScriptValue('cdol_gui_sexual_mastery')|V0]#!\n\n#P;italic",
+}
+
+
 def expected_tokens(key, english):
     """Derive required Russian tokens from the English baseline."""
     if key == 'cdol_major_decisions.0063.opening' and english == 'cdol_major_decisions.0083.opening':
@@ -152,6 +161,11 @@ def expected_tokens(key, english):
     if key == 'cdol_reliquary.0001.desc.havsarsan_zud':
         english = english.replace("[Glossary('Havsarsan Zud','situation_steppe_havsarsan_zud_season_desc')]",
                                   "[Glossary('Хавсарсан Зуд','situation_steppe_havsarsan_zud_season_desc')]")
+    fragment = _EXTRA_CLOSERS.get(key)
+    if fragment and fragment in english:
+        tags = re.findall(r'#(?:!|\w+)', english)
+        if tags.count('#!') * 2 == len(tags) + 1:
+            english = english.replace(fragment, fragment.replace('#!', '', 1), 1)
     english = display_labels(key, english)
     if key in {
         'dol_ntls_fox_spirit_patron_article', 'dol_ntls_awaken_fox_ancestry_decision_desc',
@@ -169,6 +183,7 @@ def expected_tokens(key, english):
 
 # Literal display text only. Keep the concept ID, scope and formatting intact.
 CONCEPT_LABELS = {
+    ('cdol_depose_succubus_war', 'Deposition'): 'Свержение',
     ('cdol_succubus_mastery_level', 'Succubus Mastery'): 'Уровень мастерства суккуба',
     ('dol_colonization', 'Colony'): 'Колония',
     ('dol_colonization_success', 'Success'): 'Успех',

@@ -21,7 +21,7 @@
   cdol_alter_self_decision_confirm: "Зеркало, зеркало, на стене..."
   cdol_alter_self_decision_type: "Зеркальце, зеркальце, на стене..."
   ## 0.18 change - accomodate fox spirit shapeshift
-  cdol_alter_self_decision_type_gui: "Использовать [cdol_sexual_power_i][cdol_sexual_power|E], чтобы приобрести [physical_trait|E]"
+  cdol_alter_self_decision_type_gui: "Чтобы приобрести [physical_trait|E], потратьте [cdol_sexual_power_i][cdol_sexual_power|E] или [dol_ntls_essence_i][dol_ntls_essence|E]."
   ## 0.18 change end
   cdol_check_succubus_stats_decision: "Проверить характеристики суккуба"
 
@@ -37,7 +37,7 @@
 # #high [ROOT.Var('cdol_succubus_suspicion').GetValue|V0]/[SCOPE.ScriptValue('cdol_succubus_suspicion_threshold_doomsday')|V0]#!
   cdol_start_succubus_birth_control_decision: "Запечатать утробу"
   cdol_start_succubus_birth_control_decision_desc: "Как [ROOT.Char.Custom('CdolSuccubusName')],я могу точно контролировать свой цикл фертильности, гарантируя, что мои свиданияникогда не приведут к беременности."
-  cdol_start_succubus_birth_control_decision_tooltip: "Предотвратить нежелательныебеременности"
+  cdol_start_succubus_birth_control_decision_tooltip: "Предотвратить нежелательную беременность"
   cdol_start_succubus_birth_control_decision_confirm: "Тепло разливается по мне..."
   msg_cdol_started_succubus_birth_control: "Запечатанная утроба"
   cdol_start_succubus_birth_control_decision_effect_tooltip: "Вы больше не можетезабеременеть"
@@ -69,7 +69,7 @@
   cdol_fix_succubus_initialization_decision_tooltip: "Сбрасывает ваше внутреннее «я»,чтобы стать суккубом, которым вы всегда хотели быть"
   cdol_fix_succubus_initialization_decision_confirm: "Почини меня"
   ## 0.18 - add color - fine if not re-done
-  decision_group_type_cdol: "@cdol_icon! Дочери Похоти"
+  decision_group_type_cdol: "@cdol_icon! #lustborne Дочери Похоти#!"
   # 0.10 ADDITIONS
   cdol_enter_into_slumber: "Погрузиться в сон"
   cdol_enter_into_slumber_desc: "Жить вечно может быть как благословением, так и проклятием.На этой земле можно сделать так много, прежде чем иссякнут дела. Возможно, уместно,чтобы я погрузился в глубокий сон и пробудился заново в изменившемся мире."
@@ -83,7 +83,7 @@
   decision_group_type_cdol_pantheon: "@cdol_icon! Дочери Похоти - [cdol_pantheon|E]"
   # 0.12 ADDITIONS
   ## Scoping differences mean the GUI one must be scoped differently, and hence requires a different loc key.
-  cdol_gui_sexual_power_tooltip: "#size:20;D;glow_color:{0.8,0.2,0.7,0.5};font:Font_Milonga [GetPlayer.Custom('CdolSuccubusName')|U] Статистика#!\n[cdol_sexual_power_i][cdol_sexual_power|E]: [GetPlayer.MakeScope.Var('cdol_sexual_power' ).GetValue|V0]/[GetPlayer.MakeScope.ScriptValue('cdol_sexual_power_maximum')|V0]\n[cdol_succubus_mastery_level|E]: [GetPlayer.MakeScope.ScriptValue('cdol_gui_sexual_mastery')|V0]#!\n\n#P;italic Нажмите, чтобы открыть подробный просмотр [GetDecisionWithKey('cdol_check_succubus_stats_decision').GetName].#!"
+  cdol_gui_sexual_power_tooltip: "#D;size:20;glow_color:{0.8,0.2,0.7,0.5};font:Font_Milonga [GetPlayer.Custom('CdolSuccubusName')|U] — показатели#!\n[cdol_sexual_power_i][cdol_sexual_power|E]: [GetPlayer.MakeScope.Var( 'cdol_sexual_power' ).GetValue|V0]/[GetPlayer.MakeScope.ScriptValue('cdol_sexual_power_maximum')|V0]\n[cdol_succubus_mastery_level|E]: [GetPlayer.MakeScope.ScriptValue('cdol_gui_sexual_mastery')|V0]\n\n#P;italic Нажмите, чтобы открыть подробные сведения в окне «[GetDecisionWithKey('cdol_check_succubus_stats_decision').GetName]».#!"
   cdol_carn_lactation_gui_tooltip: "[milk_production|E]: [SCOPE.ScriptValue('cdol_milk_production')|V0] #weak ([SCOPE.Custom('CarnShortMilkProductionDescription')|U])#!"
   cdol_irrigate_land_decision: "Обогатить землю"
   cdol_irrigate_land_decision_desc: "С моей силой, бьющей через край, кажется, я могуподтолкнуть земли, которыми я правлю, чтобы они стали #emp немного#! более продуктивными..."
@@ -113,8 +113,8 @@
   cdol_establish_lustborne_dynasty_desc_2: "Династия [ROOT.Char.GetDynasty.GetBaseNameNoTooltip] может похвастаться скромным числом правителей, среди которых, возможно, необычномного женщин. Более того, я, династ, также являюсь женщиной, а также [ROOT.Char.Custom('CdolSuccubusName')].Таким образом, в моей власти провозгласить [ROOT.Char.GetDynasty.GetBaseNameNoTooltip] династией [ROOT.Char.Custom('CdolSuccubusNamePlural')], предоставив женщинам —и особенно [ROOT.Char.Custom('CdolSuccubusNamePlural')] — власть и авторитет правитьтак, как они считают нужным."
   cdol_establish_lustborne_dynasty_desc_3: "Очень немногие члены династии [ROOT.Char.GetDynasty.GetBaseNameNoTooltip] занимают властные позиции, и как самому могущественному и влиятельному члену династии,мне предстоит решить, как мы будем править. Если я того пожелаю, я могу объявить [ROOT.Char.GetDynasty.GetBaseNameNoTooltip] династией [ROOT.Char.Custom('CdolSuccubusNamePlural')],предоставив женщинам — и особенно [ROOT.Char.Custom('CdolSuccubusNamePlural')] — власть в династических и правовых вопросах по мере роста и процветания нашихдомов."
   cdol_establish_lustborne_dynasty_confirm: "Узаконить матриархат Рождённых в Похоти"
-  cdol_establish_lustborne_dynasty_tooltip: "Ваша династия навсегда изменится, следуяматриархальным обычаям, во главе с порожденными похотью."
-  cdol_dynasty_renown_gain_effect_desc: "Ваша [dynasty|E] получит дополнительно #P300#! [dynasty_prestige_i][dynasty_prestige] за каждую [GetPlayer.Custom('CdolSuccubusName')] правительницу [empire|E] -уровня, #P 150#! [dynasty_prestige_i][dynasty_prestige] за каждую [GetPlayer.Custom('CdolSuccubusName')] правительницу [kingdom|E] -уровня,#P 80#! [dynasty_prestige_i][dynasty_prestige] за каждую [GetPlayer.Custom('CdolSuccubusName')] правительницу [duchy|E] -уровня, #P 20#! [dynasty_prestige_i][dynasty_prestige] за каждую [GetPlayer.Custom('CdolSuccubusName')] правительницу [county|E] -уровня,и #P 2#! [dynasty_prestige_i][dynasty_prestige] за каждую [GetPlayer.Custom('CdolSuccubusName')] правительницу [baron|E] -уровня."
+  cdol_establish_lustborne_dynasty_tooltip: "Ваша династия навсегда примет матриархальный уклад. Во главе рода встанут Порождённые Похотью."
+  cdol_dynasty_renown_gain_effect_desc: "Ваша [dynasty|E] получает дополнительную славу за каждую правительницу ([ruler|E]) по рангу её высшего титула. Награды по рангам: [GetPlayer.Custom('CdolSuccubusName')] ([empire|E]) — #P 300#! [dynasty_prestige_i][dynasty_prestige], [GetPlayer.Custom('CdolSuccubusName')] ([kingdom|E]) — #P 150#! [dynasty_prestige_i][dynasty_prestige], [GetPlayer.Custom('CdolSuccubusName')] ([duchy|E]) — #P 80#! [dynasty_prestige_i][dynasty_prestige], [GetPlayer.Custom('CdolSuccubusName')] ([county|E]) — #P 20#! [dynasty_prestige_i][dynasty_prestige], [GetPlayer.Custom('CdolSuccubusName')] ([baron|E]) — #P 2#! [dynasty_prestige_i][dynasty_prestige]."
   cdol_dynasty_matriarchy_tyranny_gain_effect_desc: "Поскольку один или несколько [powerful_vassals|E] имеют о вас негативное [opinion|E] мнение, блокируя изменения [succession_law|E], вы получаете:"
   cdol_male_dynasty_opinion_loss: "Каждый член вашей [dynasty|E], который либо является мужчиной, либо не принимает колдовство и [GetPlayer.Custom('CdolSuccubusNamePlural')|l]"
   cdol_for_every_hegemoness: "Каждая гегемонесса вашей [dynasty|E]"
@@ -125,9 +125,9 @@
   cdol_for_every_baroness: "Каждая баронесса вашей [dynasty|E]"
   cdol_is_succubus_trigger_currently_concealing_aura: "В настоящее время скрывает [GetPlayer.Custom('CdolSuccubusName')] личность"
   cdol_is_succubus_trigger_currently_not_concealing_aura: "В настоящее время не скрывает [GetPlayer.Custom('CdolSuccubusName')] личность"
-  dynast_stack_count_max_20: "За каждые 10 [cdol_succubus_mastery|E] уровней (максимум 200), которые имеет [dynast|E], [GetPlayer.GetDynasty.GetBaseName] [dynasty|E] получает #P 50#! [dynasty_prestige_i][dynasty_prestige] (#emp В настоящее время: [Select_int32( GreaterThanOrEqualTo_int32(Multiply_int32(Subtract_int32(FixedPointToInt(GetPlayer.MakeScope.ScriptValue('cdol_succubus_mastery_level_script_value')),Modulo_int32(FixedPointToInt(GetPlayer.MakeScope.ScriptValue('cdol_succubus_mastery_level_script_value')),'(int32)10')),'(int32)5'),'(int32)1000'),'(int32)1000', Multiply_int32(Subtract_int32(FixedPointToInt(GetPlayer.MakeScope.ScriptValue('cdol_succubus_mastery_level_script_value')),Modulo_int32(FixedPointToInt(GetPlayer.MakeScope.ScriptValue('cdol_succubus_mastery_level_script_value')),'(int32)10')),'(int32)5'))|+0][dynasty_prestige_i] [dynasty_prestige], максимум до 1000 [dynasty_prestige_i]#!)"
+  dynast_stack_count_max_20: "За каждые 10 полных уровней мастерства ([cdol_succubus_mastery|E]), которых достиг [dynast|E], [dynasty|E] «[GetPlayer.GetDynasty.GetBaseName]» получает #P 50#! [dynasty_prestige_i][dynasty_prestige]. Учитываются первые 200 уровней (#emp сейчас: [Select_int32( GreaterThanOrEqualTo_int32(Multiply_int32(Subtract_int32(FixedPointToInt(GetPlayer.MakeScope.ScriptValue('cdol_succubus_mastery_level_script_value')),Modulo_int32(FixedPointToInt(GetPlayer.MakeScope.ScriptValue('cdol_succubus_mastery_level_script_value')),'(int32)10')),'(int32)5'), '(int32)1000'),'(int32)1000', Multiply_int32(Subtract_int32(FixedPointToInt(GetPlayer.MakeScope.ScriptValue('cdol_succubus_mastery_level_script_value')),Modulo_int32(FixedPointToInt(GetPlayer.MakeScope.ScriptValue('cdol_succubus_mastery_level_script_value')),'(int32)10')),'(int32)5'))|+0] [dynasty_prestige_i] [dynasty_prestige], максимум — 1000 [dynasty_prestige_i]#!)."
   cdol_transformation.0006.t: "Матриархат, порождённый похотью"
-  cdol_transformation.0006.desc: "С преобладающим правлением [ROOT.Char.Custom('CdolSuccubusNamePlural')] среди нашей династии, как её династ, я принял монументальное решение закрепитьдоминирование рождённых от похоти [ROOT.Char.Custom('CdolSuccubusNamePlural')],предоставив им, а также не- [ROOT.Char.Custom('CdolSuccubusNamePlural')] женщинамвласть и право править."
+  cdol_transformation.0006.desc: "В нашей династии уже давно первенствуют [ROOT.Char.Custom('CdolSuccubusNamePlural')]. Как глава династии, я принимаю судьбоносное решение. Отныне рождённые похотью [ROOT.Char.Custom('CdolSuccubusNamePlural')] будут первенствовать по закону. Править смогут и [ROOT.Char.Custom('CdolSuccubusNamePlural')], и все остальные женщины нашего рода."
   cdol_transformation.0006.a: "Всё есть воля [ROOT.Char.Custom('CdolSuccubusPatron')]"
   # 0.14
   cdol_is_succubus_trigger_currently_secret: "В настоящее время у вас есть [GetSecretType('cdol_secret_succubus').GetName][secret|E]"
@@ -141,13 +141,13 @@
   dol_converted_culture_this_lifetime_reset: "Принять новую культуру"
   dol_converted_culture_this_lifetime_reset_tooltip: "Вы сможете снова принять местную [culture|E] при жизни."
   dol_used_lifetime_subjugation_reset: "Объявить кампанию по подчинению"
-  dol_used_lifetime_subjugation_reset_tooltip: "Вы сможете объявить еще одну [войну|E] за порабощение при жизни."
+  dol_used_lifetime_subjugation_reset_tooltip: "При вашей жизни вам вновь будет доступна [war|E] за подчинение."
   dol_has_created_a_faith_reset: "Создать новую веру"
   dol_has_created_a_faith_reset_tooltip: "Вы сможете создать ещё одну веру за свою жизнь."
   dol_has_edited_a_rite_reset: "Изменить обряд"
   dol_has_edited_a_rite_reset_tooltip: "Вы сможете снова изменить свой [rite|E] в течение своей жизни."
   dol_declared_major_religious_war_flag_reset: "Объявить новую священную войну"
-  dol_declared_major_religious_war_flag_reset_tooltip: "Вы сможете объявить ещё одну крупную религиозную [войну|E] при вашей жизни."
+  dol_declared_major_religious_war_flag_reset_tooltip: "При вашей жизни вам вновь будет доступна большая священная [war|E]."
 
   # 0.17
   tgp_dol_mandala_devotion_decision: "Возвышение девараджи"
