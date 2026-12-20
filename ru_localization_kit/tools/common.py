@@ -6,7 +6,7 @@ import re
 ROOT = Path('localization')
 EXTRA = ROOT / 'russian/dol_legacy_l_russian.yml'
 LINE = re.compile(r'^(\s*([^#\s:]+):\s*\d*\s*")(.*)("\s*(?:#.*)?)$')
-TOK = re.compile(r"\[[^\]]*\]|\$[^$\s]*\$|@\w+!|#\w+|#!|\\n")
+TOK = re.compile(r"\[[^\]]*\]|\$[^$\s]*\$|@\w+!|#color:\{[\d., ]+\}(?:;\w+)*|#\w+|#!|\\n")
 CYR = re.compile('[А-Яа-яЁё]')
 
 

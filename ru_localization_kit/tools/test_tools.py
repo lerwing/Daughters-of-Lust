@@ -65,6 +65,17 @@ class KitTest(unittest.TestCase):
         self.tool('rebuild')
         self.assertIn('restore_original', (self.root / 'todo.json').read_text(encoding='utf8'))
 
+    def test_house_color(self):
+        tag = '#color:{0.27,0.58,0.35};bold'
+        self.en.write_text(f'l_english:\n  house: "{tag} Zoryushka#!"\n', encoding='utf-8-sig')
+        self.tool('rebuild', '--write')
+        text = self.ru.read_text(encoding='utf-8-sig').replace('Zoryushka', 'Зорюшка')
+        self.ru.write_text(text, encoding='utf-8-sig')
+        self.tool('check', '--strict')
+        for bad in (text.replace('0.27', '0.72'), text.replace(';bold', '')):
+            self.ru.write_text(bad, encoding='utf-8-sig')
+            self.tool('check', '--strict', fail=True)
+
     def test_format(self):
         self.tool('rebuild', '--write')
         original = self.ru.read_bytes()
