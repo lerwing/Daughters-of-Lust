@@ -1,12 +1,12 @@
 ﻿l_russian:
-  CDOL_MAPMODE_DESC: "$EFFECT_LIST_BULLET$#D;bold Фиолетовый#! отмечает баронства, управляемыенераскрытой суккубой.\n$EFFECT_LIST_BULLET$#N;bold Красный#! отмечает баронства, управляемыераскрытой суккубой.\n$EFFECT_LIST_BULLET$#E;bold шрифт синего цвета#! обозначает баронства, в которых ощущается присутствие суккусов."
+  CDOL_MAPMODE_DESC: "$EFFECT_LIST_BULLET$#D;bold Фиолетовым#! отмечены баронства, где правит суккуб, скрывающий свою природу.\n$EFFECT_LIST_BULLET$#N;bold Красным#! отмечены баронства, где правит открыто заявивший о себе суккуб.\n$EFFECT_LIST_BULLET$#E;bold Голубым#! отмечены баронства, где замечены суккубы."
   # 0.12 EDIT
-  CDOL_MAP_LEGEND: "#D;glow_color:{0.8,0.2,0.7,0.5};size:18;font:Font_Milonga Legend#!"
+  CDOL_MAP_LEGEND: "#D;glow_color:{0.8,0.2,0.7,0.5};size:18;font:Font_Milonga Условные обозначения#!"
   # 0.12 EDIT END
   CDOL_HIDDEN_TT: "Скрытый"
   CDOL_PUBLIC_TT: "Раскрыто"
   CDOL_NOT_TT: "Не суккуб"
-  CDOL_PRESENCE_TT: "Found Presence"
+  CDOL_PRESENCE_TT: "Обнаружено присутствие суккуба"
   # 0.12 EDIT
   cdol_mapmode: "#D;glow_color:{0.8,0.2,0.7,0.5};size:20;font:Font_Milonga Царство суккубов#!"
   cdol_mapmode_desc: "#T $cdol_mapmode$#! Показывает, какие владения, если таковыеимеются, управляются суккубом."
@@ -54,14 +54,14 @@
   DOL_PROVINCE_TOOLTIP_NO_HOLDER: "$PROVINCE_TOOLTIP_NO_HOLDING$"
   SUCCUBUS_MAPMODE_HEADER: "#D Владения Суккубов#!"
   EXPEDITIONS_MAPMODE_HEADER: "[Concept('dol_expedition','Места экспедиций')|E]"
-  EXPEDITIONS_RUINTYPE_MAPMODE_HEADER: "Showing: [Concept('dol_expedition','Expedition Sites')|E] Types"
-  DOL_LIST_OF_SITES: "[Concept('dol_expedition','List of Места экспедиций')|E] ([GetGlobalVariable('expedition_site_count').GetValue|V0])"
+  EXPEDITIONS_RUINTYPE_MAPMODE_HEADER: "[Concept('dol_expedition','Места экспедиций')|E] по типу руин"
+  DOL_LIST_OF_SITES: "[Concept('dol_expedition','Список мест экспедиций')|E] ([GetGlobalVariable('expedition_site_count').GetValue|V0])"
   DOL_EXPEDITION_LISTING_TT: "[SelectLocalization(Title.GetHolder.IsPlayer,'DOL_EXPEDITION_LISTING_YOUR_DOMAIN','DOL_EXPEDITION_LISTING_NOT_DOMAIN')]"
   DOL_EXPEDITION_LISTING_YOUR_DOMAIN: "[Title.GetNameNoTier] находится в вашем [domain|E]"
   DOL_EXPEDITION_LISTING_NOT_DOMAIN: "[Title.GetNameNoTier] находится в [Title.GetHolder.GetNamePossessive][domain|E]"
   dol_expedition_site_not_available_interaction: "Место уже недавно исследовано ине может быть повторно посещено в течение следующих пяти лет."
   # 0.17 change
-  DOL_EXPEDITIONS_MAPMODE_INDICATOR_TT: "#emp #P Левый клик#! чтобы вызвать список [provinces|E] в настоящее время содержащих активный [Concept('dol_expedition','Место экспедиции')|E], отсортированных по развитию графства. Провинции с желтым фоном обозначаютте, что находятся в вашем собственном владении.#!\n\n#emp #P Щелкните правой кнопкой мыши#! , чтобы переключиться на [Concept('dol_expedition','Expedition Sites')|E] Типы mapmode, которые выделят [Concept('dol_expedition','Expedition Sites')|E] по типу руин.#!"
+  DOL_EXPEDITIONS_MAPMODE_INDICATOR_TT: "#emp #P Щёлкните левой кнопкой мыши#!, чтобы открыть список провинций ([provinces|E]), где есть действующее [Concept('dol_expedition','Место экспедиции')|E]. Список отсортирован по развитию графств. Жёлтым фоном отмечены ваши личные владения.#!\n\n#emp #P Щёлкните правой кнопкой мыши#!, чтобы перейти в режим карты «[Concept('dol_expedition','Места экспедиций')|E]». В нём [Concept('dol_expedition','Места экспедиций')|E] выделены по типу руин.#!"
   # 0.17 change end
   # 0.14 ADDITION END
   # 0.12 ADDITION - Other GUI stuff

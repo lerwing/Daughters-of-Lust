@@ -1,7 +1,7 @@
 ﻿l_russian:
   cdol_succubus_mastery: "Мастерство Суккуба"
   cdol_succubus_mastery_desc: "Бонусы за [cdol_succubus_mastery_level|E]:"
-  cdol_diplomacy_drained_modifier: "Exhausted"
+  cdol_diplomacy_drained_modifier: "Истощение"
   cdol_diplomacy_drained_modifier_desc: "Истощение сильно давит на этого персонажа."
   cdol_martial_drained_modifier: "Ослаблен"
   cdol_martial_drained_modifier_desc: "Долгие ночи сделали этого персонажа слабым и неустойчивым."
@@ -126,10 +126,10 @@
   dol_ld3_succubus_sancta_modifier_desc: ""
 
   # 0.18
-  cdol_lilitya_kalmallkinam: "Lilitya Kalmallkinam"
-  cdol_lilitya_kalmallkinam_desc: "This character has proclaimed themselves to be the Kalmallkinam, vanquisher of darkness, and derived their authority from the figure of Lilit, the elegant and sensual one."
-  dol_shambhala_hegemony_encouragement: "Enticed Development"
-  dol_shambhala_hegemony_encouragement_desc: "The ruler of these lands have spent a heavy stipend, attracting peoples to these lands to grow and develop the towns and cities."
+  cdol_lilitya_kalmallkinam: "Лилитья Калмаллкинам"
+  cdol_lilitya_kalmallkinam_desc: "Этот персонаж провозгласил себя Калмаллкинам, победителем тьмы. Источником своей власти он называет Лилит, воплощение изящества и чувственности."
+  dol_shambhala_hegemony_encouragement: "Приток поселенцев"
+  dol_shambhala_hegemony_encouragement_desc: "Правитель этих земель не пожалел средств на привлечение новых жителей, чтобы здешние города и поселения росли и процветали."
   cdol_health_drained_big_modifier: "Великое недомогание"
   cdol_health_drained_big_modifier_desc: "$cdol_health_drained_modifier_desc$"
   dol_steppe_throne_modifier: "Трон Бескрайнего Неба"
@@ -148,9 +148,9 @@
   cdol_tgp_libidinist_aspect_count_desc: "Добавляется за каждого персонажа в статусе [lover|E] (макс. [GetPlayer.MakeScope.ScriptValue('cdol_tgp_libidinist_aspect_lover_count_max')|V0])"
 
   # 0.18.1
-  cdol_life_drained_massive_modifier: "Life Devoured"
-  cdol_life_drained_massive_modifier_desc: "This character is stricken by a bout of illness, as if part of them has been devoured away."
+  cdol_life_drained_massive_modifier: "Поглощённая жизнь"
+  cdol_life_drained_massive_modifier_desc: "Этот персонаж тяжело болен. Кажется, будто кто-то поглотил часть его жизненной силы."
 
   #0.18.5.3
-  cdol_old_age_succubus_prowess_offset: "Renewed Vitality"
+  cdol_old_age_succubus_prowess_offset: "Прилив жизненных сил"
   cdol_old_age_succubus_prowess_offset_desc: ""

@@ -60,8 +60,8 @@
   cdol_transformation.0012.c: "Я не должна злоупотреблять своими силами."
   cdol_transformation.0012.c.tt: "#X Вы больше никогда не будете пытаться обращать человеческих женщин через секс, будучи [GetPlayer.Custom('CarnFutaTraitName')].#!"
   # 0.19
-  cdol_transformation.0012.c.soft: "I cannot entertain the thought of doing this to [carn_sex_partner.GetFirstName]."
-  cdol_transformation.0012.c.soft.tt: "You will no longer be prompted of possible corruption of [carn_sex_partner.GetFirstName] through the use of [GetPlayer.Custom('CarnFutaTraitName')] [GetPlayer.Custom('CdolSuccubusName')] seed. Other paramours can still be corrupted."
+  cdol_transformation.0012.c.soft: "Даже думать не хочу о том, что придётся сделать с таким человеком, как [carn_sex_partner.GetFirstName]."
+  cdol_transformation.0012.c.soft.tt: "Вы больше не будете получать предложения развратить персонажа по имени [carn_sex_partner.GetFirstName] с помощью семени существа со свойствами «[GetPlayer.Custom('CarnFutaTraitName')]» и «[GetPlayer.Custom('CdolSuccubusName')]». Других возлюбленных по-прежнему можно развратить."
 
   cdol_pregnancy.0007.title: "$cdol_pregnancy.0004.title$"
   cdol_pregnancy.0007.desc.opening: "Похоже, вопреки всему, жизнь действительно зародилась. У нас с [succubus.GetShortUINameNoTooltip], несмотря на то что мы обе женщины, чудесным образом действительно родился ребенок."

@@ -65,7 +65,7 @@
 
   # 0.16 - Forcefem
   cdol_forcefem_interaction: "Мистический Переход"
-  cdol_forcefem_interaction_desc: "Use your wellspring of [actor.Custom('CdolSuccubusName')] power to forcefully fundamentally and irreversibly reshape the flesh of [recipient.GetFirstName] into a feminine form.\n\n@warning_icon! #X If you are a secret [actor.Custom('CdolSuccubusName')], should you fail in your schemes and is discovered by your target, your true nature may be exposed!#!\n\n@cdol_icon! #D;emp [cdol_sexual_power_i][cdol_sexual_power|E] Cost: 10 per phase, 100 on scheme execution.#!"
+  cdol_forcefem_interaction_desc: "Использовать силу, которой обладает [actor.Custom('CdolSuccubusName')], чтобы против воли персонажа по имени [recipient.GetFirstName] навсегда придать его телу женский облик.\n\n@warning_icon! #X Если вы скрываете, что вы [actor.Custom('CdolSuccubusName')], провал происков грозит разоблачением. Жертва может узнать вашу тайну, если выяснит, кто стоит за происками!#!\n\n@cdol_icon! #D;emp Расход силы ([cdol_sexual_power_i][cdol_sexual_power|E]) — 10 за каждый этап и 100 при осуществлении происков.#!"
   cdol_forcefem: "Вызвать мистический переход"
   cdol_forcefem_desc: ""
   cdol_forcefem_action: "Вызвать мистический переход в"

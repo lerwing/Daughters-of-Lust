@@ -23,7 +23,7 @@
   tradition_cdol_lust_initiations_name: "Похотливые посвящения"
   tradition_cdol_lust_initiations_desc: "Принятие плотских желаний — основная часть жизни в этой культуре. Взрослые встают на путь похоти и гедонизма — если они ещё не сделали этого."
   culture_parameter_adulthood_lust_initiation_rites: "[characters|E] этой культуры получают [personality_trait|E] [GetTrait('lustful').GetName( GetNullCharacter )] по достижении совершеннолетия, если у них его еще нет, при условии, что на момент инициации у них есть максимум три других [personality_trait|E]."
-  tradition_cdol_lust_initiations_reqs: "Culture head is [GetTrait('lustful').GetName( GetPlayer )], is a [GetTrait('cdol_succubus').GetName( GetPlayer )], or has unlocked this tradition through other means."
+  tradition_cdol_lust_initiations_reqs: "Глава культуры обладает свойством «[GetTrait('lustful').GetName( GetPlayer )]» или «[GetTrait('cdol_succubus').GetName( GetPlayer )]» либо получил доступ к этой традиции иным путём."
   dol_adulthood_lust_initiation_rites: "Прошла обряды похотливой инициации"
   culture_parameter_cdol_succubus_intrigue_buff: "Черта [GetTrait('cdol_succubus').GetName( GetPlayer )] [trait|E] даёт дополнительную @skill_intrigue_icon! [intrigue|E]"
   lust_initiation_guardian_reason: "[TARGET_CHARACTER.GetShortUIName|U] направил [CHARACTER.GetShortUIName] на путь похоти и гедонизма"

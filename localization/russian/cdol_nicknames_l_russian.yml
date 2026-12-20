@@ -2,7 +2,7 @@
   nick_cdol_the_succubus: "[CHARACTER.Custom('CdolSuccubusName')|U]"
   nick_cdol_the_succubus_of_location: "[CHARACTER.Custom('CdolSuccubusName')|U] из [CHARACTER.GetCapitalLocation.GetTitle.GetBaseNameNoTierNoTooltip]"
   nick_cdol_the_queen_of_succubi: "[CHARACTER.Custom('GetQueenKing')|U] [CHARACTER.Custom('CdolSuccubusNamePlural')|U]"
-  nick_cdol_the_ordogszereto: "Ördögszerető"
+  nick_cdol_the_ordogszereto: "Дьявольский любовник"
   nick_cdol_the_yakshirani: "Якширани"
   nick_cdol_the_daughter_of_patron: "[CHARACTER.Custom('GetDaughterSon')|U] [CHARACTER.Custom('CdolSuccubusPatron')|U]"
   nick_cdol_the_reincarnation_of_patron: "Воплощение [CHARACTER.Custom('CdolSuccubusPatron')|U]"
@@ -50,7 +50,7 @@
   nick_romanslayer: "Ромайоктонос"
   nick_romanslayer_desc: "Такова была [CHARACTER.GetShortUINamePossessiveNoTooltipNoFormat|U] жажда мести, что [CHARACTER.GetHerHis] подвиги против латинян Италии были единственным,о чем говорили."
   nick_nikateira: "Никатейра"
-  nick_nikateira_desc: "Претендуя на наследие Селевкидов через далёкие брачные узы,[CHARACTER.GetShortUINameNoTooltipNoFormat|U] уподобил [CHARACTER.GetHerHim] selfдругому диадоху, именуя [CHARACTER.GetHerHim] self #emp Победоносным#!."
+  nick_nikateira_desc: "Ссылаясь на дальнее родство через брачные союзы, [CHARACTER.GetShortUINameNoTooltipNoFormat|U] притязает на наследие Селевкидов. Для [CHARACTER.GetHerHim] примером служит другой диадох, в честь которого [CHARACTER.GetHerHim] и зовут #emp Победоносной#!."
   nick_ozymandias: "Озимандия"
   nick_ozymandias_desc: "Подтверждая положение Египта на мировой арене и укрепляяего мощь, [CHARACTER.GetShortUINamePossessiveNoTooltipNoFormat] мог быть толькодуховным преемником великого фараона древности."
   # 0.12

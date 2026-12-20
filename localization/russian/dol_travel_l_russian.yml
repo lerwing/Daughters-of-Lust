@@ -1,11 +1,11 @@
 ﻿l_russian:
   poi_lilithic_knowledge_hub: "Лилититское святое место"
   poi_lilithic_knowledge_hub.visit: "Посещено Лилититское святое место"
-  poi_dol_expedition_site: "[Concept('dol_expedition','Expedition Site')|E]"
-  poi_dol_expedition_site.visit: "Посещено место: [Concept('dol_expedition','Expedition Site')|E]"
+  poi_dol_expedition_site: "[Concept('dol_expedition','Место экспедиции')|E]"
+  poi_dol_expedition_site.visit: "Посещено [Concept('dol_expedition','Место экспедиции')|E]"
 
   # Dedicated locs for these later - I'm tired.
-  TRAVEL_POINT_OF_INTEREST_TT_poi_dol_expedition_site: "[Concept('dol_expedition','Expedition Site')|E]"
+  TRAVEL_POINT_OF_INTEREST_TT_poi_dol_expedition_site: "[Concept('dol_expedition','Место экспедиции')|E]"
   TRAVEL_POINT_OF_INTEREST_TT_poi_lilithic_knowledge_hub: "#T $TRAVEL_POINT_OF_INTEREST_TT_poi_lilithic_knowledge_hub_name$#!\n$TRAVEL_POINT_OF_INTEREST_TT_poi_lilithic_knowledge_hub_desc$\n\n"
   TRAVEL_POINT_OF_INTEREST_TT_poi_lilithic_knowledge_hub_name: "[Province.Custom('LilithHSPoiNameHistorical')]"
   TRAVEL_POINT_OF_INTEREST_TT_poi_lilithic_knowledge_hub_desc: "[Province.Custom('LilithHSPoIDescriptionHistorical')]"

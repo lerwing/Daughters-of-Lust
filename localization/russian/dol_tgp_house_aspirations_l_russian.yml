@@ -10,10 +10,10 @@
   dol_succubus_exact_tribute_not_accepting_males_desc: "Только женщинам из числа пожелавших вассалов и данников будет дозволено явиться в вашу столицу для принесения плотской дани."
   dol_succubus_exact_tribute_not_accepting_all: "Отвергать всех"
   dol_succubus_exact_tribute_not_accepting_all_desc: "Никому из вассалов и данников не будет дозволено являться в столицу ради плотской дани, за исключением случаев, когда вы лично этого потребуете."
-  dol_succubus_exact_tribute_popup: "Toggle Popup"
-  dol_succubus_exact_tribute_popup_desc: "Toggle whether to be informed of carnal tribute via event or via message feed. #emp ([SelectLocalization( GetGlobalVariable('dol_carnal_tribute_msg_feed').IsSet, 'dol_succubus_exact_tribute_popup_msg_feed', 'dol_succubus_exact_tribute_popup_event')])#!"
-  dol_succubus_exact_tribute_popup_event: "Currently receiving carnal tribute notifications through letter events"
-  dol_succubus_exact_tribute_popup_msg_feed: "Currently receiving carnal tribute notifications through message feed"
+  dol_succubus_exact_tribute_popup: "Способ уведомления"
+  dol_succubus_exact_tribute_popup_desc: "Выберите, как узнавать о получении плотской дани — из писем или через ленту сообщений. #emp ([SelectLocalization( GetGlobalVariable('dol_carnal_tribute_msg_feed').IsSet, 'dol_succubus_exact_tribute_popup_msg_feed', 'dol_succubus_exact_tribute_popup_event')])#!"
+  dol_succubus_exact_tribute_popup_event: "Сейчас уведомления о плотской дани приходят в письмах"
+  dol_succubus_exact_tribute_popup_msg_feed: "Сейчас уведомления о плотской дани появляются в ленте сообщений"
 
   aspect_of_lust_house_power: "Аспект вожделения"
   aspect_of_lust_house_power_level_01: "Похоть"
@@ -90,7 +90,7 @@
   asobi_gloss: "#emp Асоби#! (遊) — жрицы синто, преданные богине Амэ-но-Удзумэ; первоначально они выступали в ритуалах для умиротворения душ усопших, но приход буддизма и конфуцианства вытеснил их из этой профессии. К периоду Хэйан они стали известны своими песнями #emp имаё#!, а также как искусные куртизанки и блудницы, принимающие дары."
   aruki_miko_gloss: "#emp Аруки-мико#! (歩き巫女) — бродячие жрицы синто, не привязанные к какому-либо конкретному храму или святилищу, исполнявшие свои религиозные обязанности в различных местах, а также подрабатывавшие поэтессами или занимавшиеся проституцией."
   domicile_building_parameter_japanese_manor_may_hit_up_brothel: "Можно использовать действия [GetDecisionWithKey('cdol_hit_up_brothel_decision').GetName] и [GetDecisionWithKey('cdol_recruit_courtesans_for_brothel_decision').GetName]"
-  dol_jpn_sensuality_house_power_tt: "Requires the #V $dol_jpn_sensuality_house_power$#! [house_aspiration|E]"
+  dol_jpn_sensuality_house_power_tt: "Требуется [house_aspiration|E] «#V $dol_jpn_sensuality_house_power$#!»"
   japanese_pleasure_house_01_domicile_building: "Сёкан" # 娼館
   japanese_pleasure_house_02_domicile_building: "$japanese_pleasure_house_01_domicile_building$"
   japanese_pleasure_house_03_domicile_building: "$japanese_pleasure_house_01_domicile_building$"

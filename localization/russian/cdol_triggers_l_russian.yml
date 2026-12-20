@@ -82,5 +82,5 @@
   cdol_is_not_succubus: "Не является персонажем [GetTrait('cdol_succubus').GetName( GetNullCharacter )]"
 
   PROSTITUTION_MUST_BE_FULLY_ACCEPTED: "[prostitution|E] должна быть полностью принята."
-  NOT_PROSTITUTION_MUST_BE_FULLY_ACCEPTED: "[prostitution|E] must be fully accepted."
+  NOT_PROSTITUTION_MUST_BE_FULLY_ACCEPTED: "Ваша конфессия должна полностью допускать занятие проституцией ([prostitution|E])."
   doctrine_parameter_clergy_can_whore: "Члены духовенства ([clergy|E]) служат в качестве блудников/блудниц."

@@ -20,6 +20,6 @@
   succubus_conqueror_good_end_flavor: "#p [ROOT.GetCharacter.Custom('CdolSuccubusPatron')] передает свои приветствия. Отлично.#!"
 
   # 0.19
-  story_succubus_aspirant: "Lustborne Aspirant"
-  story_succubus_aspirant_desc: "A higher power has called for you to conquer in Her name."
-  SUCCUBUS_ASPIRANT_CUSTOM: "Ambitious, or merely gullible? Whatever the case, you have entrusted yourself to [GetPlayer.Custom('CdolSuccubusPatron')] and the boons and banes of becoming a [GetPlayer.Custom('CdolSuccubusName')], in exchange for securing a lasting legacy for yourself and your progeny. Whether it is a deal with the Devil or divine inspiration remains to be seen.\n\n#emp Aspirant blessings will persist until the aspirant forms a [kingdom|E]-tier title.#!"
+  story_succubus_aspirant: "Претендент из числа рождённых в похоти"
+  story_succubus_aspirant_desc: "Высшая сила призвала вас завоёвывать земли во имя Её."
+  SUCCUBUS_ASPIRANT_CUSTOM: "Что вами движет — честолюбие или простая доверчивость? Так или иначе, теперь ваша судьба в руках божества по имени [GetPlayer.Custom('CdolSuccubusPatron')]. Ради наследия, которое переживёт вас и ваших потомков, вы приняли и дары, и тяготы, которые несёт в себе природа существа, именуемого «[GetPlayer.Custom('CdolSuccubusName')]». Лишь время покажет, что это было — сделка с дьяволом или божественное наитие.\n\n#emp Благословения претендента действуют до создания титула ранга «[kingdom|E]».#!"

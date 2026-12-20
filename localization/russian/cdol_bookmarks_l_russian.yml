@@ -15,7 +15,7 @@
   k_cdol_kush: "Куш"
   k_cdol_kush_adj: "Кушит"
   nick_cdol_syra: "Сура"
-  nick_cdol_syra_desc: "[CHARACTER.GetShortUINameNoTooltipNoFormat|U] известна какSúra, или #italic Сирийка#!."
+  nick_cdol_syra_desc: "[CHARACTER.GetShortUINameNoTooltipNoFormat|U] известна под именем Сура, что значит #italic Сирийка#!."
   nick_cdol_philometer_soteira: "Филометор Сотейра"
   nick_cdol_philometer_soteira_desc: "[CHARACTER.GetShortUINameNoTooltipNoFormat|U] был(а) титулован(а) #italic Philometer Soteira#!, что означает #italic любящиймать спаситель.#!"
   nick_cdol_kokke: "Кокке"
@@ -41,7 +41,7 @@
   dynn_Antonia: "Антоний"
   dynn_Dendritis: "Дендрит"
   Gaius-Caesar: "Гай Цезарь"
-  dynn_Jarawa: "Jrāwa"
+  dynn_Jarawa: "Джарава"
   Dihya: "Дихья"
   dynn_Wu: "У"
   dynn_Ptolemy: "Птолемей"
@@ -242,7 +242,7 @@
   cdol_completely_converted_scotland: "Поскольку вся Альба следует вашей вере: $DYNASTY_GAINS_PRESTIGE_EFFECT$"
   cdol_completely_converted_britain: "Поскольку вся [GetTitleByKey('e_britannia').GetNameNoTierNoTooltip] следует вашей вере: $DYNASTY_GAINS_PRESTIGE_EFFECT$"
   cdol_start_scenario.1026.t: "Расширение охвата"
-  cdol_start_scenario.1026.desc: "As I solidified a realm of my own, some of my morevocal subjects have called for a complete reconquest of the entire region, reassertingthe old dominion of the Celts and kick out these foreign usurpers. Is this somethingI should aspire to?"
+  cdol_start_scenario.1026.desc: "Едва моя власть в новой державе окрепла, как самые решительные из моих подданных призвали меня отвоевать весь край, изгнать чужеземных захватчиков и вернуть кельтам былое господство. Стоит ли мне стремиться к этому?"
   cdol_start_scenario.1026.a: "Эти острова принадлежат кельтам!"
   cdol_start_scenario.1026.b: "Я сделал достаточно."
   cdol_start_scenario.1027.t: "$cdol_start_scenario.1026.t$"
@@ -572,7 +572,7 @@
   USING_SEX: "[actor.GetShortUIName|U] обещают секс: $VALUE|=+0$"
   USING_SEX_POWER: "[actor.GetShortUIName|U] используют [cdol_sexual_power_i][cdol_sexual_power|E]: $VALUE|=+0$"
   PROSPECTIVE_FAITH_VENERATES_FUTA: "[actor.GetShortUINamePossessive|U] [faith|E] почитает [GetPlayer.Custom(„CarnFutaTraitNamePlural“)]: $VALUE|=+0$"
-  cdol_attempt_conversion_of_local_ruler_interaction_desc: "Попытаться обратить [recipient.GetUIName] в свою [faith|E] и убедить [recipient.GetHerHim] в добром слове [GetFaithByKey('cdol_hermaphrodite').GetName].#emp;I;medium_glowЭто улучшенное взаимодействие по обращению доступно только Странствующему Оракулуво время его/её квеста по возрождению [GetFaithByKey('cdol_hermaphrodite').GetName].#!"
+  cdol_attempt_conversion_of_local_ruler_interaction_desc: "Попытаться обратить персонажа по имени [recipient.GetUIName] в свою веру ([faith|E]) и убедить [recipient.GetHerHim] в истинности учения «[GetFaithByKey('cdol_hermaphrodite').GetName]».\n\n#emp;I;medium_glow Это особое обращение доступно только странствующему оракулу во время похода за возрождение веры «[GetFaithByKey('cdol_hermaphrodite').GetName]».#!"
   # 0.14
   cdol_start_scenario.1201.t: "Моя несчастная дочь"
   cdol_start_scenario.1201.desc: "Моя дочь [gisele_karling.GetFirstNameNoTooltip] уже несколько лет находится в монастыре Сан-Сальваторе, поскольку я намеревалсяоградить ее от тайны, которую она никогда не должна была знать. Но однажды ночью,когда я ложился спать, меня осенило – не был ли я слишком суров со своей дочерью?"
@@ -692,8 +692,8 @@
   cdol_start_scenario.1255.b: "Не стоит обострять этот вопрос."
   # 0.17
   ## For custom mandala/tributary stuff
-  request_sex_tribute: "Request @lover_icon! Sex as [tribute|E]"
-  exact_tribute_interaction_sex_tt: "[recipient.GetName|U] will lay with you, in accordance with [recipient.GetHerHis] duty."
+  request_sex_tribute: "Потребовать @lover_icon! близость как [tribute|E]"
+  exact_tribute_interaction_sex_tt: "[recipient.GetName|U] разделит с вами ложе. Таков [recipient.GetHerHis] долг."
 
   # 0.17.1.1
   bookmark_cdol_libuse_subheading: "$BOOKMARK_SUBHEADING_DEFAULT$"
@@ -764,7 +764,7 @@
   cdol_UMAYIST_COUNTIES_COUNTER_reason: "На основании числа графств веры [GetFaithByKey('cdol_tengri_umayism').GetName]: $DYNASTY_GAINS_PRESTIGE_EFFECT$"
   cdol_succubus_children_count_reason: "На основании общего числа детей: $DYNASTY_GAINS_PRESTIGE_EFFECT$"
 
-  artifact_asena_kokbori_sword_name: "#color_porple Kökböri#!"
+  artifact_asena_kokbori_sword_name: "#color_porple Кёкбёри#!"
   artifact_asena_kokbori_sword_desc: "#X;bold Этот артефакт сможет совершать Подвиги для своего улучшения, пока он остается в руках Асены, отмечая каждый шаг на ее тропе войны.#!\nСерый Волк часто является священным символом для народов степи, которые вели от него свое происхождение или шли за ним как за проводником. Асена, мать-волчица тюрков, несомненно, является таковой для своего потомства; поэтому совершенно справедливо, что по мере того, как силы ее потомков крепли или угасали, серый волк возвращается вновь, чтобы направить свой народ на истинный путь — ее путь."
   story_asena: "Волчица степей"
   story_asena_desc: " Пока судьбы степных каганатов то крепли, то угасали, мать всех тюрков вернулась, чтобы вернуть себе наследие небес."
@@ -775,7 +775,7 @@
   DOL_KOKBORI_FEATS_LIST: "Совершенные подвиги"
   cdol_start_scenario.1381.t: "Клинок Серого Волка"
   cdol_start_scenario.1381.desc: "С каждым моим удивительным подвигом в степи моя мощь как Серого Волка крепла все сильнее. Вместе с этим клинок, знаменующий мой мандат, становится все более священным и славным. Шаманы предложили вырезать на клинке новый знак силы — знамение растущего могущества."
-  cdol_start_scenario.1381.num.tt: "#emp Вы совершили в общей сложности [Add_CFixedPoint(GetPlayer.MakeScope.Var('kokbori_buffs').GetValue,'(CFixedPoint)1')|V0] из #V 18#! [Concept('dol_kokbori_upgrades','Feats')|E]#!"
+  cdol_start_scenario.1381.num.tt: "#emp [Concept('dol_kokbori_upgrades','Подвиги')|E] — [Add_CFixedPoint(GetPlayer.MakeScope.Var('kokbori_buffs').GetValue,'(CFixedPoint)1')|V0] из #V 18#!#!"
   cdol_start_scenario.1381.a: "Руна [GetModifier(Concatenate(Concatenate(Concatenate(Concatenate('dol_',ROOT.Var('selected_modifier_1').GetFlagName),'_'),GuiScope.AddScope( 'number', MakeScopeValue(ROOT.Var('level_1').GetValue)).Custom('NumberToString')),'_modifier')).GetNameWithTooltip] наделит силой серого волка."
   cdol_start_scenario.1381.a.tt: "#size:18 [GetModifier(Concatenate(Concatenate(Concatenate(Concatenate('dol_',ROOT.Var('selected_modifier_1').GetFlagName),'_'),GuiScope.AddScope( 'number', MakeScopeValue(ROOT.Var('level_1').GetValue)).Custom('NumberToString')),'_modifier')).GetName]#!\n[GetModifier(Concatenate(Concatenate(Concatenate(Concatenate('dol_',ROOT.Var('selected_modifier_1').GetFlagName),'_'),GuiScope.AddScope( 'number', MakeScopeValue(ROOT.Var('level_1').GetValue)).Custom('NumberToString')),'_modifier')).GetDescWithEffects]"
   # cdol_start_scenario.1381.a: "[ROOT.Var('selected_modifier_1').GetFlagName]"
@@ -804,7 +804,7 @@
   dol_kokbori_martial_1_modifier: "#bold;dol_martial Стратегия I#!"
   dol_kokbori_martial_2_modifier: "#bold;dol_martial Стратегия II#!"
   dol_kokbori_martial_3_modifier: "#bold;dol_martial Стратегия III#!"
-  dol_kokbori_martial_4_modifier: "#bold;dol_martial Strategia IV#!"
+  dol_kokbori_martial_4_modifier: "#bold;dol_martial Стратегия IV#!"
   dol_kokbori_martial_5_modifier: "#bold;dol_martial Стратегия V#!"
   dol_kokbori_martial_6_modifier: "#bold;dol_martial Стратегия ◎#!"
   dol_kokbori_stewardship_1_modifier: "#bold;dol_stewardship Богатство I#!"
