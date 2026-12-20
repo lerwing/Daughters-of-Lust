@@ -183,6 +183,8 @@ def expected_tokens(key, english):
 
 # Literal display text only. Keep the concept ID, scope and formatting intact.
 CONCEPT_LABELS = {
+    ('dol_expedition', 'Expedition'): 'Экспедиция',
+    ('dol_expedition', 'Expeditions'): 'экспедиции',
     ('cdol_depose_succubus_war', 'Deposition'): 'Свержение',
     ('cdol_succubus_mastery_level', 'Succubus Mastery'): 'Уровень мастерства суккуба',
     ('dol_colonization', 'Colony'): 'Колония',
