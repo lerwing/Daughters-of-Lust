@@ -111,6 +111,28 @@ _COUNTER_ENDINGS = {
 }
 
 
+PHASE_CAPTIONS = {
+    'Epicurean': 'Эпикурейство', 'Stable': 'Стабильность',
+    'Discord': 'Раздор', 'Strife': 'Междоусобица',
+    'Eclipse': 'Затмение', 'Dusk': 'Сумерки',
+    'Dawn': 'Рассвет', 'Bliss': 'Блаженство',
+}
+
+
+def display_labels(key, text):
+    """Translate literal display text only in recognized calls."""
+    if key == 'CURRENT_SORT':
+        selector = "[Select_CString( GetGlobalVariable('cdol_finder_sort_by_ascending').IsSet, "
+        text = text.replace(selector + "'Ascending', 'Descending' )]",
+                            selector + "'по возрастанию', 'по убыванию' )]")
+    if key == 'game_concept_cdol_outerworld_desc':
+        for name, label in PHASE_CAPTIONS.items():
+            tooltip = f'OUTERWORLD_PHASE_{name.upper()}_TOOLTIP'
+            text = text.replace(f"[Glossary('{name}','{tooltip}')]",
+                                f"[Glossary('{label}','{tooltip}')]")
+    return localize_labels(text)
+
+
 def expected_tokens(key, english):
     """Derive required Russian tokens from the English baseline."""
     if key == 'cdol_major_decisions.0063.opening' and english == 'cdol_major_decisions.0083.opening':
@@ -124,7 +146,7 @@ def expected_tokens(key, english):
     if key == 'cdol_reliquary.0001.desc.havsarsan_zud':
         english = english.replace("[Glossary('Havsarsan Zud','situation_steppe_havsarsan_zud_season_desc')]",
                                   "[Glossary('Хавсарсан Зуд','situation_steppe_havsarsan_zud_season_desc')]")
-    english = localize_labels(english)
+    english = display_labels(key, english)
     if key in {
         'dol_ntls_fox_spirit_patron_article', 'dol_ntls_awaken_fox_ancestry_decision_desc',
         'dol_ntls.0004.desc.start', 'dol_ntls.0004.desc.start.exposed',

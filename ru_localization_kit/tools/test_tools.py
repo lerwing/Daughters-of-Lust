@@ -51,6 +51,22 @@ class KitTest(unittest.TestCase):
         self.assertEqual(expected_tokens('GAIN_MOVE', changed), toks(changed))
         self.assertNotEqual(expected_tokens('GAIN_MOVE', en), toks(ru.replace('$VALUE|+0$', '')))
 
+    def test_display_labels(self):
+        sys.path.insert(0, str(TOOLS))
+        self.addCleanup(sys.path.pop, 0)
+        from common import expected_tokens, toks
+        phase = "[Glossary('Stable','OUTERWORLD_PHASE_STABLE_TOOLTIP')]"
+        sort = "[Select_CString( GetGlobalVariable('cdol_finder_sort_by_ascending').IsSet, 'Ascending', 'Descending' )]"
+        for key, original, localized, selector in [
+            ('game_concept_cdol_outerworld_desc', phase, phase.replace('Stable', 'Стабильность'), 'STABLE_TOOLTIP'),
+            ('CURRENT_SORT', sort, sort.replace('Ascending', 'по возрастанию').replace('Descending', 'по убыванию'), 'IsSet'),
+        ]:
+            self.assertEqual(expected_tokens(key, original), toks(localized))
+            self.assertEqual(expected_tokens('other', original), toks(original))
+            changed = original.replace(selector, 'other')
+            self.assertEqual(expected_tokens(key, changed), toks(changed))
+            self.assertNotEqual(expected_tokens(key, original), toks(localized.replace(selector, 'other')))
+
     def test_roundtrip(self):
         self.tool('rebuild')
         self.assertTrue(self.old.exists())
