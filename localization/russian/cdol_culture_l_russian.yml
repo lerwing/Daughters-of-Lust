@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   # 0.13
   tradition_cdol_homosexual_marriage_name: "Гомогамия"
   tradition_cdol_homosexual_marriage_desc: "В этой культуре отношения между представителямиодного пола нормализованы. Представителям одного пола разрешено вступать в брак."
@@ -19,3 +18,37 @@ l_russian:
   tradition_cdol_homosexual_marriage_dummy_desc: "Вы не должны это видеть."
   culture_parameter_mz_samesex_marriage_tradition_parameter: "Однополые [marriage|E] разрешены"
   culture_parameter_sd_samesex_marriage_tradition_parameter: "Однополые [marriage|E] разрешены"
+
+  # 0.17 add
+  tradition_cdol_lust_initiations_name: "Похотливые посвящения"
+  tradition_cdol_lust_initiations_desc: "Принятие плотских желаний — основная часть жизни в этой культуре. Взрослые встают на путь похоти и гедонизма — если они ещё не сделали этого."
+  culture_parameter_adulthood_lust_initiation_rites: "[characters|E] этой культуры получают [personality_trait|E] [GetTrait('lustful').GetName( GetNullCharacter )] по достижении совершеннолетия, если у них его еще нет, при условии, что на момент инициации у них есть максимум три других [personality_trait|E]."
+  tradition_cdol_lust_initiations_reqs: "Culture head is [GetTrait('lustful').GetName( GetPlayer )], is a [GetTrait('cdol_succubus').GetName( GetPlayer )], or has unlocked this tradition through other means."
+  dol_adulthood_lust_initiation_rites: "Прошла обряды похотливой инициации"
+  culture_parameter_cdol_succubus_intrigue_buff: "Черта [GetTrait('cdol_succubus').GetName( GetPlayer )] [trait|E] даёт дополнительную @skill_intrigue_icon! [intrigue|E]"
+  lust_initiation_guardian_reason: "[TARGET_CHARACTER.GetShortUIName|U] направил [CHARACTER.GetShortUIName] на путь похоти и гедонизма"
+  lust_initiation_guardian_reason_corresponding: "[CHARACTER.GetShortUIName|U] был(а) направлен(а) на путь похоти и гедонизма [TARGET_CHARACTER.GetShortUIName]"
+
+  # 0.18 add
+  tradition_cdol_succubus_lords_name: "Повелители-[GetPlayer.Custom('CdolSuccubusName')]"
+  tradition_cdol_succubus_lords_desc: "В этой культуре роли лидеров преимущественно занимают [GetPlayer.Custom('CdolSuccubusNamePlural')]. Сексуальные отношения являются здесь как выражением удовольствия, так и своего рода валютой, а также проявлением почтения и повиновения этой чувственной и потусторонней правящей касте."
+  three_succubus_rulers_desc: "Три других правителя ([rulers|E]) этой культуры ([culture|E]) также являются существами [GetPlayer.Custom('CdolSuccubusNamePlural')] ранга не ниже герцогства ([duchy|E])."
+  culture_parameter_cdol_succubus_lords_sexual_tributary: "Независимые ([independent|E]) правители ([rulers|E]) типа [GetPlayer.Custom('CdolSuccubusName')|U] могут принять закон царства ([realm|E] [law|E]) @law_icon![GetLaw('ius_carnalis').GetName], позволяющий сюзеренам ([lieges|E]) требовать плотскую дань со своих вассалов ([vassals|E]) или данников ([tributaries|E]), что дарует обеим сторонам легитимность ([legitimacy_i][legitimacy|E]).\nВассалы ([vassals|E]) типа [GetPlayer.Custom('CdolSuccubusNamePlural')|U], чей верховный сюзерен принял этот указ, также могут утвердить его у себя, даже если у них нет данной культурной традиции."
+  culture_parameter_cdol_succubus_lords_succubus_renown_on_title_gain: "Персонажи [GetPlayer.Custom('CdolSuccubusName')|U] получают признание ([dynasty_prestige_i][dynasty_prestige|E]) при первом восхождении на более высокий ранг титула, а если он дарован сюзереном ([liege|El]) типа [GetPlayer.Custom('CdolSuccubusName')], то они также приобретают легитимность ([legitimacy_i][legitimacy|E])."
+
+  # 0.19?
+  tradition_cdol_succubus_primacy_name: "Изоляционизм [GetPlayer.Custom('CdolSuccubusName')|U]"
+  tradition_cdol_succubus_primacy_desc: "Жизнь в этой культуре диктуется [GetPlayer.Custom('CdolSuccubusNamePlural')] во всех слоях общества — они либо сами являются ими, либо имеют больше общего с допотопными культурами [GetPlayer.Custom('CdolSuccubusName')], чем с любыми земными аналогами."
+  tradition_lyskorian_gardening_name: "Райские обители наслаждений"
+  tradition_lyskorian_gardening_desc: "Освоив иномирную парадигму планирования садов, изящные обнесенные стеной сады стали не просто ценной культурной практикой, но и центром земных наслаждений."
+  tradition_tgp_lyskorian_gardening_name: "Эфемерные райские обители"
+  tradition_tgp_lyskorian_gardening_desc: "Эстетическая философия #EMP Моно-но аварэ#! воспевает преходящую красоту мимолетных мгновений, переплетенную с иномирной парадигмой планирования садов."
+  culture_parameter_dol_unlocks_fourth_tier_brothel: "Правители могут строить четвертый уровень здания [GetDistrictType('cdol_grand_brothel_district').GetName|V] [duchy_district|E]"
+  heritage_lustborne_name: "Лилим"
+  language_lilithic_name: "Лилитский"
+
+  primeval_lilithic: "Лилим"
+  primeval_lilithic_adj: "Лилимский"
+  primeval_lilithic_collective_noun: "Лилим"
+  primeval_lilithic_prefix: "Лилим-"
+  name_list_lustborne: "Лилим"

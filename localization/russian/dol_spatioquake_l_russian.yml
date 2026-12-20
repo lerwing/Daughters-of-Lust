@@ -1,4 +1,5 @@
 ﻿l_russian:
+  # Experimental (???)
   name_list_wastes: ""
   WasteBlank: ""
   WasteBlank1: ""
@@ -163,6 +164,8 @@
   trait_track_dol_colonization_progress_xp_gain_mult: "Прирост [dol_colonization_progress|E]"
   trait_track_dol_colonization_progress_xp_loss_mult: "Потеря [dol_colonization_progress|E]"
   trait_track_dol_colonization_progress_xp_degradation_mult: ""
+
+  # Events
   dol_colonization.0001.t: "Те, кто были до нас"
   dol_colonization.0001.desc.intro: "Пока наша колония в [colony.GetNameNoTierNoTooltip] развивалась, наши дозорные заметили нечто — вернее, ко#emp го-то#!. Хотя сообщения о разорении [colony.GetNameNoTooltip] правдивы, разрозненные группы прежних жителей, переживших давнюю катастрофу, всё еще цепляются за жизнь."
   dol_colonization.0001.desc: "Они ведут совершенно иной образ жизни и поклоняются чужим богам, в отличие от нас, обосновавшихся на этих брошенных землях."
@@ -195,12 +198,15 @@
   colony_gains_dev_on_completion: "Колония дополнительно #P получит#! @development_icon![county_development|E] по завершении"
   colony_loses_control_on_completion: "Колония дополнительно #N потеряет#! @control_icon![county_control|E] по завершении"
   colony_loses_dev_on_completion: "Колония дополнительно #N потеряет#! @development_icon![county_development|E] по завершении"
+
+
   dol_colonization.1000.t: "Колониальный подъем"
   dol_colonization.1000.desc: "Блестящие перспективы колонии в [colony.GetNameNoTierNoTooltip] привлекли волну новых переселенцев из наших развитых земель."
   dol_colonization.1001.t: "Мороз сковал [colony.GetNameNoTierNoTooltip]!"
   dol_colonization.1001.desc: "Суровая непогода в [colony.GetNameNoTierNoTooltip] унесла жизни многих колонистов."
   dol_colonization.1002.t: "Очаг болезни"
   dol_colonization.1002.desc: "Болезни и эпидемии замедлили развитие колонии в [colony.GetNameNoTierNoTooltip]."
+
   COLONY_GAINED_PROGRESS_EFFECT: "Колония получила $VALUE|+0$ [dol_colonization_progress|E]"
   COLONY_LOST_PROGRESS_EFFECT: "Колония потеряла $VALUE|-0$ [dol_colonization_progress|E]"
   COLONY_GAIN_PROGRESS_EFFECT: "Колония получает $VALUE|+0$ [dol_colonization_progress|E]"
@@ -209,15 +215,18 @@
   COLONY_LOST_MONTHLY_PROGRESS_EFFECT: "Колония потеряла $VALUE|-2$ от ежемесячного прогресса [dol_colonization_progress|E] до [GetCurrentDateWithDiff( GetVarTimeRemaining( GetPlayer.MakeScope, 'temp_date_') )]"
   COLONY_GAIN_MONTHLY_PROGRESS_EFFECT: "Колония получает $VALUE|+2$ к ежемесячному прогрессу [dol_colonization_progress|E] до [GetCurrentDateWithDiff( GetVarTimeRemaining( GetPlayer.MakeScope, 'temp_date_') )]"
   COLONY_LOSE_MONTHLY_PROGRESS_EFFECT: "Колония теряет $VALUE|-2$ от ежемесячного прогресса [dol_colonization_progress|E] до [GetCurrentDateWithDiff( GetVarTimeRemaining( GetPlayer.MakeScope, 'temp_date_') )]"
+
   cdol_reliquary.2000.t: "Сокрушитель Миров"
   cdol_reliquary.2000.desc: "При раскопках в [target.GetNameNoTier] наши исследователи обнаружили нечто странное. Следы древнейшего катаклизма изуродовали это место, и здесь всё еще ощущалось присутствие [cdol_sexual_power]. Древние надписи повествовали о сокрушительной мощи, которую существа моего рода едва ли способны помыслить, и которая превосходит силы любого отдельного [cdol_succubus|l].\n\nХотя мои растущие силы помогли понять основы явления, известного как [dol_spatioquake_i][dol_spatioquakes|E], мне нужно стать могущественнее, чтобы постичь эту тайну и подчинить ее своей воле."
   cdol_reliquary.2000.a: "Мы должны познать тайны сокрушения миров."
   cdol_reliquary.2000.tt: "При значении [cdol_succubus_mastery_level|E] не ниже [GetPlayer.MakeScope.ScriptValue('dol_nuke_sexmastery_unlock_req')|V0] вы сможете постичь сокрушительную мощь [dol_spatioquake_i][dol_spatioquakes|E] и научиться обращать ее себе на пользу."
+
   dol_spatioquake.0001.t: "Отголоски космотряса"
   dol_spatioquake.0001.desc: "Словно предвещая возвышение силы [GetPlayer.Custom('CdolSuccubusNamePlural')] в мире, возвращение космотрясов пробудило древнюю разрушительную силу, испепеляющую наш мир.\n\nПо прогнозам, в скором времени разразится новый катаклизм с эпицентром в [spatioquake_epicenter.GetNameNoTier]."
   dol_spatioquake.0001.desc.affected: "Похоже, часть моих владений пострадает от этого космотряса."
   dol_spatioquake.0001.desc.unaffected: "К счастью, мои земли останутся нетронутыми, но это повод воздержаться от экспансии в ту сторону."
   dol_spatioquake.0001.desc.end: ""
+  # "The powers of a [GetPlayer.Custom('CdolSuccubusName')|l] can diminish it, or harness part of it for personal gain, or ward against its effects - I must see what to do before it strikes."
   dol_spatioquake.0001.a: "Я должен внимательно следить за этим явлением."
   dol_spatioquake.0011.t: "Космотряс!"
   dol_spatioquake.0011.desc: "Как и было предсказано, космотряс с эпицентром в [spatioquake_epicenter.GetNameNoTierNoTooltip] разразился во всей мощи, уничтожив жизнь в округе и оставив лишь пепел и редкие группы уцелевших."
@@ -232,6 +241,7 @@
   action_CDOL_pending_spatioquake: "Грядущий [dol_spatioquake|E]"
   action_CDOL_pending_spatioquake_desc: "Космотряс обрушится на владение [GetGlobalVariable('spatioquake_epicenter').Title.GetNameNoTier] через [GetVarTimeRemaining( GetPlayer.MakeScope, 'dol_spatioquake_days')] дн. ([GetCurrentDateWithDiff( GetVarTimeRemaining( GetPlayer.MakeScope, 'dol_spatioquake_days') )])."
   action_CDOL_pending_spatioquake_click: "#P Нажмите, чтобы просмотреть варианты взаимодействия с грядущим [dol_spatioquake_i] [dol_spatioquake|E]#!"
+
   decision_group_type_dol_spatioquake: "[dol_spatioquake_i][dol_spatioquake|E]"
   dol_spatioquake_preparation_decision: "Управление космотрясом"
   dol_spatioquake_preparation_decision_confirm: "Управление космотрясом"
@@ -251,11 +261,13 @@
   dol_spatioquake_nuke_opp_county_req: "Нет хотя бы #V 4#! [counties|E], затронутых [dol_spatioquake_i] [dol_spatioquake|E], помимо эпицентра."
   strike_opponent_cleanse_county_effect_tt: "#V 4#! [counties|E], затронутых [dol_spatioquake_i] [dol_spatioquake|E], помимо эпицентра, будут спасены."
   nuke_opp_effect_tt: "Вы получаете #color_yellow заряд#! [dol_spatioquake_i] [dol_spatioquake|E], который можно обрушить на [county|E] любого [ruler|E] в вашей дипломатической дальности через [character_interaction|E], пока ожидается [dol_spatioquake|E]. Каждый последующий заряд стоит дополнительно #V 20#! [cdol_sexual_power_i][cdol_sexual_power|E] или #V 4#![dol_ntls_essence_i][dol_ntls_essence|E], вплоть до #V 4#! раз."
+
   dol_spatioquake_study_decision: "Постичь Сокрушителя Миров"
   dol_spatioquake_study_decision_desc: "Тайна [dol_spatioquake_i][dol_spatioquakes|E] не давала мне покоя с момента первой встречи с ней; теперь, обретя истинное могущество, я должен раскрыть ее до конца."
   dol_spatioquake_study_decision_effect_tt: "Вы вернетесь туда, где впервые узнали о космотрясах, чтобы разгадать эту древнюю тайну раз и навсегда."
   dol_spatioquake_study_decision_confirm: "Сила, способная испепелить мир..."
   dol_spatioquake_study_decision_tooltip: "Вернитесь к останкам космотряса и раскройте древнюю тайну."
+
   dol_spatioquake_nuke_interaction: "Высвободить космотряс"
   dol_spatioquake_nuke_interaction_desc: "Используя мощь надвигающегося [dol_spatioquake_i] [dol_spatioquake|E] ценой огромных затрат энергии, можно направить локализованную ударную волну на выбранное графство с той же сокрушительной силой, что и основной катаклизм."
   dol_spatioquake_nuke_interaction_tooltip: "$dol_spatioquake_nuke_interaction_desc$"

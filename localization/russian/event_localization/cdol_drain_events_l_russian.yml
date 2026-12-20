@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   cdol_drain.0001.notification: "Сексуальная энергия поглощена"
   cdol_drain.generic_title: "[succubus.Custom('CdolSuccubusName')|U]: The Hunger"
   cdol_drain.generic_opening: "Когда [carn_sex_partner.GetShortUINameNoTooltip] содрогаетсяв экстазе, электрическое наслаждение охватывает меня, и я чувствую, как [carn_sex_partner.GetHerHis] сила вливается в мое тело."
@@ -50,3 +49,7 @@ l_russian:
   cdol_drain.0091.a: "Что!? Как это могло произойти!?"
   cdol_drain.0101.ending: "В своих повседневных обязанностях я чувствую себя уставшими апатичным, без мотивации что-либо делать."
   cdol_drain.0101.a: "Может, мне стоит немного прилечь..."
+
+  # 0.16.1
+  cdol_drain.generic_opening_hidden: "Когда мой сексуальный партнер содрогается в экстазе, электрическое удовольствие охватывает меня, и я чувствую, как [carn_sex_partner.GetHerHis] сила вливается в мое тело."
+  cdol_drain.generic_refusal_hidden: "Нет, [carn_sex_partner.GetSheHe] заслуживает лучшего."

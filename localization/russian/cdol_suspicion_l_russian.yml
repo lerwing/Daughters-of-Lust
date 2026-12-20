@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   cdol_suspicion_none: "#E [cdol_suspicion|U]#! Изменилось"
   cdol_suspicion_none_desc: "Напряжение, кажется, спало. #E [cdol_suspicion|U]#! уровеньтеперь #high Утихший#!."
   cdol_suspicion_light: "#E [cdol_suspicion|U]#! Изменилось"
@@ -29,7 +28,7 @@ l_russian:
   cdol_suspicion_pulse_increased_sus: "\n\nВы потеряли немного престижа, и подозрениявокруг вас возросли."
 # Depreciated
   #cdol_suspicion.0004.t: "To End All [ROOT.Char.Custom('CdolSuccubusNamePlural')|U]"
-  #cdol_suspicion.0004.desc: "For a time now, a pervasive energy has polutted the land. Though never truly acknowledged, everyone from the peasant to the royal could tell something was off. In recent weeks one [ROOT.Char.GetFaith.PriestMale] has proclaimed that this is due to the existence of the so-thought mystical ' [ROOT.Char.Custom('CdolSuccubusNamePlural')] ', a species of temptresses descended from [ROOT.Char.Custom('CdolSuccubusPatron')|U]. It is said that as [ROOT.Char.Custom('CdolSuccubusNamePlural')] walked among humans, they infected the world with their lust and carnal desire, and if left unchecked, can lead to humanity's demise.\n\n A few scant nobles here and there have made an oath to exterminate every last [ROOT.Char.Custom('CdolSuccubusName')] from the face of the Earth to purify the land. While few shared their fervor for now, the knowledge of [ROOT.Char.Custom('CdolSuccubusNamePlural')] is already out there, and the daughters of [ROOT.Char.Custom('CdolSuccubusPatron')|U] 's days are surely numbered."
+  #cdol_suspicion.0004.desc: "For a time now, a pervasive energy has polutted the land. Though never truly acknowledged, everyone from the peasant to the royal could tell something was off. In recent weeks one [ROOT.Char.GetFaith.PriestMale] has proclaimed that this is due to the existence of the so-thought mystical '[ROOT.Char.Custom('CdolSuccubusNamePlural')]', a species of temptresses descended from [ROOT.Char.Custom('CdolSuccubusPatron')|U]. It is said that as [ROOT.Char.Custom('CdolSuccubusNamePlural')] walked among humans, they infected the world with their lust and carnal desire, and if left unchecked, can lead to humanity's demise.\n\n A few scant nobles here and there have made an oath to exterminate every last [ROOT.Char.Custom('CdolSuccubusName')] from the face of the Earth to purify the land. While few shared their fervor for now, the knowledge of [ROOT.Char.Custom('CdolSuccubusNamePlural')] is already out there, and the daughters of [ROOT.Char.Custom('CdolSuccubusPatron')|U]'s days are surely numbered."
   #cdol_suspicion.0004.a: "A mysterious time we live in."
   #cdol_suspicion.0004.b: "Oh [ROOT.Char.Custom('CdolSuccubusPatron')|U], save us from this calamity!"
   #cdol_succubus_peril_placeholder: "Demons of lust will face an unprecedented time of peril, and any publicly known [GetTrait('cdol_succubus').GetName( GetNullCharacter )] may even be specifically targeted. May She protect her daughters."

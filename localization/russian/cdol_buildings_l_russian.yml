@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   prostitution_not_accepted_vassal_disapproves_building: "Каждый вассал, чья веране приемлет проституцию ([holder_scope.MakeScope.ScriptValue('number_of_prostitute_not_accepting_vassals')|V0])теряет #N 20#! [opinion|E] к [holder_scope.GetShortUIName] на #V 10 years#! #weak(Disapproves of Brothel)#!"
   prostitution_unaccepted_brothel_opinion: "Не одобряет бордель"
   building_type_cdol_grand_brothel: "Бордель"
@@ -25,8 +24,29 @@ l_russian:
   cdol_building.0002.a: "[sex_worker_1.GetName] выглядит очень соблазнительно..."
   cdol_building.0002.b: "...но я думаю [sex_worker_2.GetName] привлекла мое внимание."
   cdol_building.0002.c: "Возможно, мне стоит вернуться в другой раз."
+  cdol_building.0002.d: "Only the priest who served me is worthy."
+  # 0.15
+  building_type_cdol_dar_al_izz: "Дворец Благородной Королевы"
+  building_type_cdol_dar_al_izz_desc: "Также известный как Дар аль-Изз, этот дворец, расположенный в Джибле, был резиденцией легендарной королевы Арвы ас-Сулайхи во время её правления в Сулайхидском Йемене. Сообщается, что во дворце было 365 комнат — по одной на каждый день года. Рядом с дворцом стояла мечеть, носящая имя этой королевы."
+  cdol_dar_al_izz: "Дворец благородной королевы"
+  cdol_dar_al_izz_desc: "Также известный как Дар аль-Изз, этот дворец, расположенный в Джибле, был резиденцией легендарной королевы Арвы ас-Сулайхи во время её правления в Сулайхидском Йемене. Сообщается, что во дворце было 365 комнат — по одной на каждый день года. Рядом с дворцом стояла мечеть, носящая имя этой королевы."
 
+  # 0.18
+  cdol_recruit_courtesans_for_brothel_decision: "Нанять куртизанок в публичный дом"
+  cdol_recruit_courtesans_for_brothel_decision_desc: "Мой публичный дом — прекрасное заведение, но нам не хватает рук — и тел — чтобы удовлетворить спрос. От музыкально одаренных дев [Glossary('asobi', 'asobi_gloss')] до бродячих жриц [Glossary('aruki-miko', 'aruki_miko_gloss')] и даже отчаявшихся душ, возможно, я смогу нанять кого-то присоединиться к нам."
+  cdol_recruit_courtesans_for_brothel_decision_tooltip: "Нанять женщин-придворных в свой двор для работы в местном публичном доме"
+  cdol_recruit_courtesans_for_brothel_decision_effect_tt: "Вы наберете от 2 до 3 куртизанок, в зависимости от уровня вашего существующего герцогского строения ([duchy_district|E]) [GetDistrictType('cdol_grand_brothel_district').GetName|V] или постройки [japanese_manor_building|E] [GetDomicileBuilding('japanese_pleasure_house_01').GetName|V]"
+  dol_brothel_courtesans_recruited_tt: "Куртизанка нанята"
+  cdol_recruit_courtesans_for_brothel_decision_confirm: "Самое время поискать дам для заведения."
+
+  # 0.19
+  cdol_grand_brothel_04: "$cdol_grand_brothel_03$"
+  cdol_grand_brothel_04_desc: "$cdol_grand_brothel_03_desc$"
+  dol_grand_brothel_04_req: "Культура ([culture|E]) персонажа [GetPlayer.GetCulture.GetName] имеет традицию ([tradition|E]), позволяющую возведение этой постройки."
+
+  # 0.21.1
   building_type_specialized_apothecary_01: "$specialized_apothecary_01$"
+  # building_type_specialized_apothecary_01_desc: "$specialized_apothecary_01_desc$"
   building_type_specialized_apothecary_01_desc: "Специализированная аптека, удовлетворяющая особые медицинские потребности посетителей квартала утех — от укрепления бодрости до лечения болезней. Аптека открыта и для тех, кто не является завсегдатаем заведения."
   specialized_apothecary_01: "Специализированная аптека"
   specialized_apothecary_02: "$specialized_apothecary_01$ II"
@@ -35,6 +55,7 @@ l_russian:
   specialized_apothecary_05: "$specialized_apothecary_01$ V"
 
   building_type_pleasure_district_budgetary_01: "$pleasure_district_budgetary_01$"
+  # building_type_pleasure_district_budgetary_01_desc: "$pleasure_district_budgetary_01_desc$"
   building_type_pleasure_district_budgetary_01_desc: "Писари в этой счетной палате ведут учет каждой собранной или причитающейся монеты, а также каждого посетителя, который оставил или задолжал хотя бы грош."
   pleasure_district_budgetary_01: "Счетные палаты"
   pleasure_district_budgetary_02: "$pleasure_district_budgetary_01$ II"
@@ -43,6 +64,7 @@ l_russian:
   pleasure_district_budgetary_05: "$pleasure_district_budgetary_01$ V"
 
   building_type_pleasure_inns_01: "$pleasure_inns_01$"
+  # building_type_pleasure_inns_01_desc: "$pleasure_inns_01_desc$"
   building_type_pleasure_inns_01_desc: "Множество постоялых дворов и таверн, раскинувшихся вокруг и на окраинах заведений утех, позволяющих гостям выпить и переночевать — до или после того, как они предадутся плотским радостям квартала."
   pleasure_inns_01: "Постоялые дворы и таверны"
   pleasure_inns_02: "$pleasure_inns_01$ II"
@@ -51,6 +73,7 @@ l_russian:
   pleasure_inns_05: "$pleasure_inns_01$ V"
 
   building_type_aspasia_scriptorium_01: "$aspasia_scriptorium_01$"
+  # building_type_aspasia_scriptorium_01_desc: "$aspasia_scriptorium_01_desc$"
   building_type_aspasia_scriptorium_01_desc: "Ученые дамы трудятся в скриптории, переписывая тексты и сочиняя труды от руки."
   aspasia_scriptorium_01: "Салонный скрипторий"
   aspasia_scriptorium_02: "$aspasia_scriptorium_01$ II"
@@ -59,6 +82,7 @@ l_russian:
   aspasia_scriptorium_05: "$aspasia_scriptorium_01$ V"
 
   building_type_salon_herb_garden_01: "$salon_herb_garden_01$"
+  # building_type_salon_herb_garden_01_desc: "$salon_herb_garden_01_desc$"
   building_type_salon_herb_garden_01_desc: "$building_type_herbal_gardens_1_desc$"
   salon_herb_garden_01: "$herbal_gardens_1$"
   salon_herb_garden_02: "$herbal_gardens_1$ II"

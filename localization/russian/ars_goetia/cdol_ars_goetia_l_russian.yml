@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   # Traits
   trait_cdol_ars_goetia: "Гоэтический демон"
   trait_cdol_ars_goetia_desc: "Этот персонаж одержим одним из демонов, вызванных царемСоломоном."
@@ -324,3 +323,30 @@ l_russian:
   ars_goetia_outcome.2101.fallback: "Страшный недуг одолел [demon_possessed.GetName]!"
   ars_goetia_outcome.2101.outro: "Может быть, нам стоило подумать о жертвоприношении..."
   ars_goetia_outcome.2101.a: "Проклятие!"
+
+  # 0.18
+  SCHEME_LUNATIC_TRAIT: "[GetTrait('lunatic_1').GetName( owner.Self )]: $VALUE|+0=$"
+  DEMONOLOGY_CURRENT_DEMON_XP: "Текущая гармония с демоном: $VALUE|+0=$"
+  demonology_ascension: "Вознесение демона"
+  demonology_ascension_action: "Вознесение демона в персонаже"
+  demonology_ascension_desc: "Обладая силой и передовыми знаниями, опытная [GetPlayer.Custom('CdolSuccubusName')] может провести ритуал, дабы улучшить гармонию и силы демона, находящегося у нее на службе."
+  demonology_ascension_desc_general: "Обладая силой и передовыми знаниями, опытная [GetPlayer.Custom('CdolSuccubusName')] может провести ритуал, дабы улучшить гармонию и силы демона, находящегося у нее на службе."
+  demonology_ascension_invalidated_title: "Действие $demonology_ascension$ утратило силу"
+  ars_goetia_outcomes.1011.t: "$demonology_ascension$: Успех!"
+  ars_goetia_outcomes.1011.desc: "Благодаря моим ритуалам и заклинаниям кажется, что демон, вселившийся в персонажа [target.GetShortUIName], укрепил свою гармонию и силу!"
+  ars_goetia_outcomes.1011.a: "Завораживающе!"
+  ars_goetia_outcomes.1012.t: "$demonology_ascension$: Неудача!"
+  ars_goetia_outcomes.1012.desc: "Несмотря на мои ритуалы и заклинания, демон, вселившийся в персонажа [target.GetShortUIName], похоже, не ответил на мои призывы. Ничего не изменилось в отношении его силы."
+  ars_goetia_outcomes.1012.a: "Проклятие!"
+  ars_goetia_outcomes.1012.b: "Я обязана преуспеть."
+
+  start_cdol_demonology_ascension_title: "Начато действие: $demonology_ascension$"
+  cdol_demonology_ascension_interaction: "Провести вознесение демона"
+  cdol_demonology_ascension_interaction_desc: "Попытаться увеличить гармонию демона внутри персонажа [recipient.GetShortUIName]"
+
+  cdol_demon_generic_summon_desc_general: ""
+  cdol_djinn_summon_desc_general: ""
+  cdol_forcefem_desc_general: ""
+  succubus_conversion_desc_general: ""
+  succubus_awakening_desc_general: ""
+  cdol_yakshi_summon_desc_general: ""

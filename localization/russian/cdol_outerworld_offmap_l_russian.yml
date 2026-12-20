@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   outerworld_name: "#D;bold Аутэрвельт#!"
   outerworld_current_phase_ticker: "#bold Текущая фаза#!\n[GetPlayer.Custom('CdolOuterworldPhaseName')]"
   outerworld_predicted_phase_ticker: "#bold Следующий этап#!\n[GetPlayer.Custom('CdolOuterworldNextPhaseName')]"
@@ -8,7 +7,11 @@ l_russian:
   outerworld_aspiring_regent_tooltip: "$outerworld_aspiring_regent_name$ является претендентом на место Регента и Представителя $outerworld_name$, в борьбе против действующего, $outerworld_current_regent_name$"
   current_phase_progress_hastened: "Поскольку текущая фаза #bold [GetPlayer.Custom('CdolOuterworldPhaseName')]#!, это действие ускорит прогресс фазы."
   # 0.14 Change - added Auterveltin Heart condition
+  ## 0.17 change -
+  ### 0.18 change rahhhhh
+  ### change to GetScriptValueDesc and just remove the values from the original desc entirely
   outerworld_grace_tooltip: "Это ваша текущая [dol_grace_i] [dol_outerworld_grace|E] у #D;отважных Порождений Похоти#! $outerworld_name$.\n\n[dol_outerworld_grace|E] можно получить, совершая действия, выгодные $outerworld_name$, и потратить, чтобы просить о милостях у Регента Порождений Похоти. [dol_outerworld_grace|E] #X НЕ#! передается через правителей и может быть потеряна, если новый Регент придет к власти во время фазы Раздора.\n\nУ вас [dol_grace_i] $outerworld_current_grace_amount$ Милости, и вы в настоящее время получаете [dol_grace_i] [GetPlayer.MakeScope.ScriptValue('outerworld_passive_grace_value')|=+2] Милости каждый месяц.[SelectLocalization(Not(GetScriptedGui('outerworld_become_tributary_req').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End)), SelectLocalization(GetScriptedGui('outerworld_punished_for_failed_revoke_tributary').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ),'outerworld_grace_gain_outerworld_tributary_price_failed','outerworld_grace_gain_outerworld_tributary_price') , '')][SelectLocalization( GetScriptedGui('outerworld_grace_gain_outerworld_carnal_subject').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'outerworld_grace_gain_outerworld_carnal_subject' , '')][SelectLocalization( GetScriptedGui('outerworld_grace_gain_outerworld_carnal_subject_2').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'outerworld_grace_gain_outerworld_carnal_subject_2' , '')][SelectLocalization( GetScriptedGui('outerworld_grace_gain_outerworld_respects_paid').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'outerworld_grace_gain_outerworld_respects_paid' , '')][SelectLocalization( GetScriptedGui('outerworld_grace_gain_outerworld_respects_paid_3').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'outerworld_grace_gain_outerworld_respects_paid_3' , '')][SelectLocalization( GetScriptedGui('outerworld_grace_gain_outerworld_respects_paid_5').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'outerworld_grace_gain_outerworld_respects_paid_5' , '')][SelectLocalization( GetScriptedGui('outerworld_grace_gain_outerworld_leylines_gimped').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'outerworld_grace_gain_outerworld_leylines_gimped' , '')][SelectLocalization( GetScriptedGui('outerworld_grace_gain_outerworld_leylines_gimped_3').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'outerworld_grace_gain_outerworld_leylines_gimped_3' , '')][SelectLocalization( GetScriptedGui('outerworld_grace_gain_outerworld_leylines_gimped_5').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'outerworld_grace_gain_outerworld_leylines_gimped_5' , '')][SelectLocalization( GetScriptedGui('outerworld_grace_gain_victorious_auterveltin').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'outerworld_grace_gain_victorious_auterveltin' , '')][SelectLocalization( GetScriptedGui('outerworld_grace_gain_succubus_dynasty').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'outerworld_grace_gain_succubus_dynasty' , '')][SelectLocalization( GetScriptedGui('outerworld_grace_gain_auterveltin_heart').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'outerworld_grace_gain_auterveltin_heart' , '')][SelectLocalization( GetScriptedGui('outerworld_grace_gain_auterveltin_heir').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'outerworld_grace_gain_auterveltin_heir' , '')][SelectLocalization( GetScriptedGui('outerworld_grace_gain_emissary_aptitude_check').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('aptitude_check', MakeScopeFlag('five')).End), 'autervelt_emissary_excellent_tooltip_desc' , '')][SelectLocalization( GetScriptedGui('outerworld_grace_gain_emissary_aptitude_check').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('aptitude_check', MakeScopeFlag('four')).End), 'autervelt_emissary_average_tooltip_desc' , '')][SelectLocalization( GetScriptedGui('outerworld_grace_gain_emissary_aptitude_check').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('aptitude_check', MakeScopeFlag('three')).End), 'autervelt_emissary_average_tooltip_desc' , '')][SelectLocalization( GetScriptedGui('outerworld_grace_gain_emissary_aptitude_check').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('aptitude_check', MakeScopeFlag('two')).End), 'autervelt_emissary_terrible_tooltip_desc' , '')][SelectLocalization( GetScriptedGui('outerworld_grace_gain_emissary_aptitude_check').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('aptitude_check', MakeScopeFlag('one')).End), 'autervelt_emissary_terrible_tooltip_desc' , '')]"
+  ## 0.17 end
   # 0.14 END
   cdol_outerworld_offmap_button_tt: "#D;size:20;font:Font_Milonga $outerworld_name$#!\nВзаимодействовать с параллельным $outerworld_name$, владением Порождённых Похотью.\nВ настоящее время $outerworld_current_regent_name$ служит Регентом и Представителем $outerworld_name$, который в настоящее время находится в периоде [GetPlayer.Custom('CdolOuterworldPhaseName')].\n\n$outerworld_current_grace$: $outerworld_current_grace_amount$ ([GetPlayer.MakeScope.ScriptValue('outerworld_passive_grace_value')|=+2]/месяц)"
   outerworld_current_grace: "[dol_grace_i] [dol_outerworld_grace|E]"
@@ -34,6 +37,15 @@ l_russian:
   outerworld_grace_gain_auterveltin_heart: "Обладает как минимум одним $artifact_cdol_auterveltin_heart$ Артефактом"
   outerworld_grace_gain_auterveltin_heir: "[GetPlayer.MakeScope.ScriptValue('outerworld_grace_outerworld_heir_monthly')|=P2]: Наследники Аутервельтина (#P +1.00#! за каждого)"
   # 0.14 end
+  # 0.17
+  autervelt_emissary_terrible_tooltip_desc: "\n#P +1.00#!: [court_position_i] [GetCourtPositionType('autervelt_emissary_court_position').GetName()] [aptitude|E]"
+  autervelt_emissary_average_tooltip_desc: "\n#P +2.00#!: [court_position_i] [GetCourtPositionType('autervelt_emissary_court_position').GetName()] [aptitude|E]"
+  autervelt_emissary_excellent_tooltip_desc: "\n#P +3.00#!: [court_position_i] [GetCourtPositionType('autervelt_emissary_court_position').GetName()] [aptitude|E]"
+  # 0.17 end
+  # 0.18 start
+  outerworld_ius_carnalis_desc: "@law_icon![GetLaw('ius_carnalis').GetName]"
+  # 0.18 end
+  ### 0.18 change rahhhh end
   # Gain grace
   outerworld_duskdawn_grace_gain_boost: "#P Поскольку Внешний Мир в настоящее время находится в фазе $OUTERWORLD_PHASE_DUSK$ или $OUTERWORLD_PHASE_DAWN$, [dol_grace_i] прирост Благодати увеличен на 20%#!"
   outerworld_eclipse_grace_gain_boost: "#P Поскольку Внешний Мир в настоящее время находится в $OUTERWORLD_PHASE_ECLIPSE$ фазе, прирост [dol_grace_i] Благодати увеличен на 40%#!"
@@ -162,7 +174,7 @@ l_russian:
   outerworld_request_artifact_action_desc: ""
   outerworld_request_artifact_action_tooltip: "$outerworld_name$ наверняка является домом для множества артефактов, которых наше плотское царство почти не видело. Возможно, мы можем что-то запросить.\n#emp Вы тратите [dol_grace_i] [EmptyScope.ScriptValue('outerworld_request_outerworld_artifact_cost_base')|V0] Благодати, чтобы запросить артефакт Аутервельтина [artifact|E] у Регента, $outerworld_current_regent_name$.#![SelectLocalization( GetScriptedGui('outerworld_grace_requirement').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('grace_amount', MakeScopeFlag('outerworld_request_outerworld_artifact_cost_base')).End), '' , 'double_line_break')][SelectLocalization( GetScriptedGui('outerworld_grace_requirement').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('grace_amount', MakeScopeFlag('outerworld_request_outerworld_artifact_cost_base')).End), '' , 'outerworld_request_artifact_action_cost_tooltip')][SelectLocalization( GetScriptedGui('outerworld_has_strife').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'double_line_break' , '')][SelectLocalization( GetScriptedGui('outerworld_has_strife').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'outerworld_has_strife_tooltip' , '')][SelectLocalization( GetScriptedGui('outerworld_asked_for_artifact_action_tooltip_cooldown').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'double_line_break' , '')][SelectLocalization( GetScriptedGui('outerworld_asked_for_artifact_action_tooltip_cooldown').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'outerworld_request_artifact_action_tooltip_cooldown' , '')]"
   outerworld_request_artifact_action_cost_tooltip: "@warning_icon! #X У вас нет [dol_grace_i] [EmptyScope.ScriptValue('outerworld_request_outerworld_artifact_cost_base')|V0] Благодати ([dol_grace_i] Текущая Благодать: $outerworld_current_grace_amount$)#!"
-  outerworld_request_artifact_action_tooltip_cooldown: "@warning_icon! #X You can only $outerworld_request_artifact_action_name$ once every [EmptyScope.ScriptValue('outerworld_action_cooldown')|V0] years.#!"  #Untranslated
+  outerworld_request_artifact_action_tooltip_cooldown: "@warning_icon! #X You can only $outerworld_request_artifact_action_name$ once every [EmptyScope.ScriptValue('outerworld_action_cooldown')|V0] years.#!"
   dol_outerworld_artifact_request_result: "$outerworld_name$ Отправил артефакт"
   outerworld_asked_for_artifact_action_open_title: "$outerworld_request_artifact_action_name$"
   outerworld_asked_for_artifact_action_open_text: "Вы запросите низкоуровневый Артефакт Рождённых Похотью из $outerworld_name$.\nСтоимость: [dol_grace_i]#high [GetPlayer.MakeScope.ScriptValue('outerworld_request_outerworld_artifact_cost_base')|0]#! Благодать"
@@ -173,6 +185,16 @@ l_russian:
   outerworld_asked_for_heir_action_open_title: "$outerworld_request_heir_action_name$"
   outerworld_asked_for_heir_action_open_text: "Вы запросите наследника крови #D Auterveltin#! для вашего мирского владения.\n#emp;E Вы будете вынашивать этого ребенка девять месяцев, и когда ребенок появится на свет, он будет назначен вашим [heir|E]#!\n\nСтоимость: [dol_grace_i]#high [GetPlayer.MakeScope.ScriptValue('outerworld_request_outerworld_heir_cost_base')|0]#! Благодати"
   outerworld_request_heir_fertility_tt: "@alert_icon! #alert_trial Вы в настоящее время неспособны иметь детей.#!"
+  outerworld_asked_for_augment_interaction: "Запросить аугмент"
+  outerworld_asked_for_augment_interaction_desc: ""
+  outerworld_request_augment_action_name: "$outerworld_asked_for_augment_interaction$"
+  outerworld_request_augment_action_desc: ""
+  outerworld_request_augment_action_tooltip: "[dol_augment_i][dol_augments|E] — это мощные улучшения, которые мы можем использовать для улучшения наших лучших артефактов ([artifacts|E]). Иномир ($outerworld_name$) может за некоторое проявление доброй воли предоставить нам одно.[SelectLocalization( GetScriptedGui('outerworld_grace_requirement').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('grace_amount', MakeScopeFlag('outerworld_request_augment_cost_base')).End), '' , 'double_line_break')][SelectLocalization( GetScriptedGui('outerworld_grace_requirement').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('grace_amount', MakeScopeFlag('outerworld_request_augment_cost_base')).End), '' , 'outerworld_request_augment_action_cost_tooltip')][SelectLocalization( GetScriptedGui('outerworld_has_strife').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'double_line_break' , '')][SelectLocalization( GetScriptedGui('outerworld_has_strife').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'outerworld_has_strife_tooltip' , '')][SelectLocalization( GetScriptedGui('outerworld_asked_for_augment_action_tooltip_cooldown').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'double_line_break' , '')][SelectLocalization( GetScriptedGui('outerworld_asked_for_augment_action_tooltip_cooldown').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'outerworld_request_augment_action_tooltip_cooldown' , '')]"
+  outerworld_asked_for_augment_action_open_title: "$outerworld_asked_for_augment_interaction$"
+  outerworld_asked_for_augment_action_open_text: "Вы запросите [dol_augment_i][dol_augment|E] у $outerworld_name$.\n\nСтоимость: [dol_grace_i]#high [GetPlayer.MakeScope.ScriptValue('outerworld_request_augment_cost_base')|0]#! Благоволения"
+  outerworld_request_augment_action_cost_tooltip: "@warning_icon! #X У вас нет [dol_grace_i] [EmptyScope.ScriptValue('outerworld_request_augment_cost_base')|V0] Благоволения ([dol_grace_i] Текущее благоволение: $outerworld_current_grace_amount$)#!"
+  outerworld_request_augment_action_tooltip_cooldown: "@warning_icon! #X Вы можете совершать действие «$outerworld_request_augment_action_name$» только раз в #V 2#! года.#!"
+  dol_outerworld_augment_request_result: "$outerworld_name$ дарует [dol_augment|E]"
   # 0.14 ADDITIONS END
   # Phase names
   ## Give these game concept/gloss tooltips later, so that they have tooltip to describe each phase
@@ -220,7 +242,7 @@ l_russian:
   PHASE_DAWN_PROGRESS_LOC: "#bold $OUTERWORLD_PHASE_DAWN$:#! [GetGlobalVariable('outerworld_dawn_phase_progress').GetValue|V0] / [EmptyScope.ScriptValue('outerworld_max_phase_progress')|V0]\n"
   PHASE_STRIFE_TICKER_LOC: "#X;bold $OUTERWORLD_PHASE_STRIFE$ Преимущество:#! #N -50#! / [GetGlobalVariable('outerworld_strife_struggle_ticker').GetValue|V0] / #P 50#!\n#P Положительное#! значение указывает на преимущество в пользу действующего, в то время как #N отрицательное#! значение указывает на преимущество в пользу претендента."
   # Toast message
-  ## Incoming phase (3 month warning) 
+  ## Incoming phase (3 month warning)
   outerworld_phase_change_incoming_epicurean: "$outerworld_name$ Переход к $OUTERWORLD_PHASE_EPICUREAN$"
   outerworld_phase_change_incoming_epicurean_desc: "$outerworld_name$ перейдет в фазу $OUTERWORLD_PHASE_EPICUREAN$ через #V 90#! дней."
   outerworld_phase_change_incoming_stable: "$outerworld_name$ Переход к $OUTERWORLD_PHASE_STABLE$"
@@ -235,7 +257,7 @@ l_russian:
   outerworld_phase_change_incoming_dusk_desc: "$outerworld_name$ перейдет в фазу $OUTERWORLD_PHASE_DUSK$ через #V 90#! дней."
   outerworld_phase_change_incoming_dawn: "$outerworld_name$ Переход к $OUTERWORLD_PHASE_DAWN$"
   outerworld_phase_change_incoming_dawn_desc: "$outerworld_name$ перейдет в фазу $OUTERWORLD_PHASE_DAWN$ через #V 90#! дней."
-  ## Phase transition complete 
+  ## Phase transition complete
   outerworld_phase_change_completed_stable: "$outerworld_name$ Фаза теперь $OUTERWORLD_PHASE_STABLE$"
   outerworld_phase_change_completed_stable_desc: "$outerworld_name$ перешел в новую фазу, и весь предыдущий прогресс фазы был сброшен."
   outerworld_phase_change_completed_epicurean: "$outerworld_name$ Фаза теперь $OUTERWORLD_PHASE_EPICUREAN$"
@@ -307,13 +329,20 @@ l_russian:
   cdol_subject_to_invasion_from_outerworld: "Вся мощь $outerworld_name$ обрушится на [secondary_actor.GetFirstNamePossessive] владения!"
   learn_auterveltin_arts_interaction: "Изучить Искусства Аутервельтина"
   learn_auterveltin_arts_desc: "Обучите женщину-командира вашего двора искусству войны из $outerworld_name$."
+  dol_auterveltin_tutelage: "Получено обучение из Иного мира"
+  actor_secondary_learn_auterveltin_arts_interaction: "#D Наставник из Иного мира#!"
+  learn_auterveltin_arts_outcome: "$learn_auterveltin_arts_interaction$"
+  learn_auterveltin_arts_auterveltin_marauder_xp_tt: "Изучен навык мародера Иного мира"
+  learn_auterveltin_arts_auterveltin_commander_xp_tt: "Изучен навык командира Иного мира"
+  auterveltin_marauder_xp_range: "Получает #V 10-25#! [trait_level_track_xp|E] в шкале $trait_track_auterveltin_marauder$ #weak ([GetTrait('outerworld_auterveltin_arts').GetName( GetNullCharacter )])#!"
+  auterveltin_commander_xp_range: "Получает #V 10-25#! [trait_level_track_xp|E] in $trait_track_auterveltin_commander$ #weak ([GetTrait('outerworld_auterveltin_arts').GetName( GetNullCharacter )])#!"
   # Effect Localization
   GAIN_GRACE: "Получить [dol_grace_i] $VALUE|+0$ Благодати"
   GAIN_GRACE_PAST: "Gained [dol_grace_i] $VALUE|+0$ Благодати"
   LOSE_GRACE: "Теряете [dol_grace_i] $VALUE|-0$ Благодати"
   LOSE_GRACE_PAST: "Потеряно [dol_grace_i] $VALUE|-0$ Благодати"
-  # Regent names 
-  ## This will be the (outward) name for the representative of Аутэрвельт. The actual ruler is obviously Lilith, but she's beyond this world.
+  # Regent names
+  ## This will be the (outward) name for the representative of Autervelt. The actual ruler is obviously Lilith, but she's beyond this world.
   OUTERWORLD_REGENT_LILITH: "Лилит"
   OUTERWORLD_REGENT_MORGAN: "Морган"
   OUTERWORLD_REGENT_BRISVEILLE: "Брисвейль"
@@ -378,7 +407,6 @@ l_russian:
   OUTERWORLD_REGENT_LILLENNE: "Лилленн"
   OUTERWORLD_REGENT_ASTRAPHIRA: "Астрафира"
   OUTERWORLD_REGENT_KASTORIHHI: "Касторихи"
-  OUTERWORLD_REGENT_FALLBACK: "Свободно"
   ## 0.16.1
   OUTERWORLD_REGENT_ABEKO: "Абеко"
   OUTERWORLD_REGENT_ABITO: "Абито"
@@ -396,7 +424,25 @@ l_russian:
   OUTERWORLD_REGENT_THILTHO: "Тилто"
   OUTERWORLD_REGENT_KAKASH: "Какаш"
   OUTERWORLD_REGENT_GYLO: "Гило"
-  ## 0.16.1 end
+  # 0.19.1
+  OUTERWORLD_REGENT_LYSKE: "Лиске"
+  OUTERWORLD_REGENT_KORIE: "Кори"
+  OUTERWORLD_REGENT_ARHI: "Архи"
+  OUTERWORLD_REGENT_CLIONA: "Клиона"
+  OUTERWORLD_REGENT_RIRI: "Рири"
+  OUTERWORLD_REGENT_LEMUEL: "Лемуэль"
+  OUTERWORLD_REGENT_LEMUEN: "Лемуэн"
+  OUTERWORLD_REGENT_LIRECEA: "Лиресея"
+  OUTERWORLD_REGENT_LOVIENNE: "Ловиенн"
+  OUTERWORLD_REGENT_LASIELLE: "Ласиэль"
+  OUTERWORLD_REGENT_LYSSIETH: "Лиссиет"
+  OUTERWORLD_REGENT_LUNETTE: "Люнетт"
+  OUTERWORLD_REGENT_LYXIAS: "Ликсиас"
+  OUTERWORLD_REGENT_LISOPHIA: "Лисофия"
+  OUTERWORLD_REGENT_LILAYA: "Лилайя"
+  #
+  ##
+  OUTERWORLD_REGENT_FALLBACK: "Свободно"
   # War
   OUTERWORLD_REIN_IN_NAME: "$outerworld_name$ Война Неповиновения"
   OUTERWORLD_REIN_IN_NAME_BASE: "$OUTERWORLD_REIN_IN_NAME$"
@@ -486,3 +532,41 @@ l_russian:
   dol_gui_autervelt_name_header_text: "#D;glow_color:{0.8,0.2,0.7,0.5};font:Font_Milonga Аутэрвельт#!"
   CDOL_easy_achievements_title: "" # Dummy loc - translation unneccessary
   ACHIEVEMENT: "" # Dummy loc - translation unnecessary
+
+  # 0.19.1
+  cdol_you_have_outerworld_grace: "У вас есть $VALUE|V0$ благодати [dol_grace_i][dol_outerworld_grace|E] $cdol_current_outerworld_grace_note$"
+  cdol_you_do_not_have_outerworld_grace: "У вас нет $VALUE|V0$ благодати [dol_grace_i][dol_outerworld_grace|E] $cdol_current_outerworld_grace_note$"
+  cdol_they_has_outerworld_grace: "[CHARACTER.MakeScope.GetShortUIName|U] имеет $VALUE|V0$ благодати [dol_grace_i][dol_outerworld_grace|E] $cdol_current_outerworld_grace_note$"
+  cdol_they_do_not_have_outerworld_grace: "[CHARACTER.GetShortUIName|U] не имеет $VALUE|V0$ благодати [dol_grace_i][dol_outerworld_grace|E] $cdol_current_outerworld_grace_note$"
+  cdol_has_outerworld_grace: "Имеет $VALUE|V0$ благодати [dol_grace_i][dol_outerworld_grace|E] $cdol_current_outerworld_grace_note$"
+  cdol_does_not_have_outerworld_grace: "Не имеет $VALUE|V0$ благодати [dol_grace_i][dol_outerworld_grace|E] $cdol_current_outerworld_grace_note$"
+  cdol_current_outerworld_grace_note: "#weak (Сейчас: $outerworld_current_grace_amount$)#!"
+
+  cdol_outerworld.0054.t: "Расколотая корона"
+  cdol_outerworld.0054.desc: "Вторжение Аутервельта в земли державы [former_empire.GetNameNoTooltip] увенчалось успехом, и прежнее королевство [defender.GetShortUINamePossessive] распалось на куски. [attacker.GetShortUIName] провозгласил [attacker.GetPrimaryTitle.GetNameNoTierNoTooltip] своим личным владением, в то время как вассалы и подданные [defender.GetShortUINamePossessive] спорят из-за остатков павшего королевства. В бывшей империи [former_empire.GetNameNoTierNoTooltip] дела в будущем наверняка примут бурный оборот."
+  cdol_outerworld.0054.a: "Quelle horreur!"
+  cdol_outerworld.0054.b: "Великолепно!"
+  cdol_outerworld.0054.c: "Интересно, как победоносный Аутервелтин будет править [attacker.GetPrimaryTitle.GetNameNoTierNoTooltip]..."
+  cdol_outerworld.0054.d: "Возможно, [defender.GetShortUINameNoTooltip] еще сможет когда-нибудь восстановить это королевство..."
+
+  cdol_outerworld.0055.t: "Непреклонность перед Аутервельтом"
+  cdol_outerworld.0055.desc: "Вторжение Аутервельта в земли державы [former_empire.GetNameNoTooltip] провалилось. Пока [defender.GetShortUIName] собирает осколки и восстанавливает [defender.GetHerHis] королевство, [attacker.GetShortUIName] исчез, и больше его никто не видел."
+  cdol_outerworld.0055.a: "Долой демонов!"
+  cdol_outerworld.0055.b: "Наши грандиозные планы сорваны...!"
+
+  # name
+  dynamic_autervelt_korie_name: "Кори"
+  dynamic_autervelt_lyske_name: "Лиске"
+  dynamic_autervelt_arkeris_name: "Флёр"
+  dynamic_autervelt_autia_name: "Аутия"
+  dynamic_autervelt_lilja_name: "Лилья"
+  dynamic_autervelt_lysithea_name: "Лиситея"
+  dynamic_autervelt_zorya_name: "Зоря"
+  dynamic_autervelt_dihya_name: "Дихия"
+  dynamic_autervelt_hawwah_name: "Хавва"
+  dynamic_autervelt_rati_name: "Рати"
+  dynamic_autervelt_aigerim_name: "Айгерим"
+  dynamic_autervelt_altan_name: "Алтан"
+  dynamic_autervelt_sunu_name: "Сюню"
+  dynamic_autervelt_uzume_name: "Удзумэ"
+  dynamic_autervelt_nagarani_name: "Нагарани"

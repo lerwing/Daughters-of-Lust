@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   # Num to string courtesy of the CK3 Wiki. Thank you Agami!
   number_to_string: "[SCOPE.GetValue('number')|0]"
   # The logic here is that a date for a non-character is global_var:<bloodline_trait>_date = YYYYMMDD, with last two digits being the day, next two last digits being month (which will be encoded into proper text form as below), and everything behind it is year

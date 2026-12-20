@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
 
   carnd_youthful_rulership_abdicate_decision: "Отречься от престола"
   carnd_youthful_rulership_abdicate_decision_desc: "Пришло время передать свои обязанности наследнику, который продолжит править с юношеским огнём вместо меня."
@@ -12,6 +11,7 @@ l_russian:
   carnd_xuansu_immortality_decision_confirm: "Я буду жить десять тысяч лет!"
   carnd_had_sex_108_times: "Вы возлежали с другими персонажами 108 раз"
   carnd_had_sex_times_counter_tooltip: "#weak (Количество раз, проведённых с другими персонажами: [THIS.Var('carnd_times_had_sex').GetValue|0])#!"
+
   carnd_restore_sodom_and_gomorrah_decision: "Восстановить Содом и Гоморру"
   carnd_restore_sodom_and_gomorrah_decision_desc: "Более двух тысяч лет назад священные города равнины были уничтожены огнем и серой. Восстановление Содома и Гоморры положит конец тысячелетиям иеговистского угнетения и послужит призывом к объединению для всех [ROOT.Char.GetFaith.GetReligion.GetNameNoTooltip]."
   carnd_restore_sodom_and_gomorrah_decision_tooltip: "Восстановите священные города равнины"

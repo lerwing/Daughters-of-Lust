@@ -1,7 +1,6 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   cdol_achievements_view_decision: "Просмотреть достижения"
-  cdol_achievements_view_decision_confirm: "Труд, слава."          # Reference to Worlds 2023 tagline
+  cdol_achievements_view_decision_confirm: "Труд, слава." # Reference to Worlds 2023 tagline
   # 0.12 EDIT - Split out for more modularity #
   cdol_achievements_view_decision_desc: "Посмотрите, как далеко вы продвинулись вкачестве [GetPlayer.Custom('CdolSuccubusName')].\n$cdol_achievements_total_desc$$cdol_achievements_easy_desc$\n$cdol_achievements_medium_desc$\n$cdol_achievements_hard_desc$\n$cdol_achievements_very_hard_desc$"
   cdol_achievements_total_desc: "#V;bold Разблокированные достижения:#! [EmptyScope.ScriptValue('cdol_total_achievements')|0]/13\n"
@@ -24,9 +23,9 @@ l_russian:
   cdol_achievements_02: "#P;bold Мать Демонов#!"
   cdol_achievements_02_desc: "Породить камбиона."
   cdol_achievements_02_option_tooltip: "Сначала займитесь любовью с мужским персонажем,затем с женским персонажем в течение месяца друг от друга. Женский персонаж будетоплодотворен испорченной спермой и родит [GetPlayer.Custom('CdolCambionName')|U]"
-  cdol_achievements_09: "#P;bold Непорочное Зачатие#!"    # Reference to the Virgin Mary
+  cdol_achievements_09: "#P;bold Непорочное Зачатие#!" # Reference to the Virgin Mary
   cdol_achievements_09_desc: "Use sexual power to produce a [GetTrait('cdol_succubus_child').GetName(GetNullCharacter )] with a female lover."
-  cdol_achievements_09_option_tooltip: "Преображаться так, действовать так было новыморужием Иешуа."        # Reference to DNA by Kendrick Lamar
+  cdol_achievements_09_option_tooltip: "Преображаться так, действовать так было новыморужием Иешуа." # Reference to DNA by Kendrick Lamar
   cdol_achievements_03: "#aptitude_average;bold Как Лилит Возрождённая#!"
   cdol_achievements_03_desc: "Накопите 100 уровней Сексуального Мастерства"
   cdol_achievements_03_option_tooltip: "Накопить 100 уровней сексуального мастерства"
@@ -39,15 +38,17 @@ l_russian:
   cdol_achievements_10: "#aptitude_average;bold Семена Разложения#!"
   cdol_achievements_10_desc: "Испортить женщину, превратив её в суккуба через секс,будучи [GetTrait('futa_genetic').GetName( GetNullCharacter )] [GetTrait('cdol_succubus').GetName(GetNullCharacter )]"
   cdol_achievements_10_option_tooltip: "Пасть на темную сторону..."
-  cdol_achievements_06: "#P;bold О, горе#!"        # Name and tooltip are references to Enemy by Imagine Dragons
+  cdol_achievements_06: "#P;bold О, горе#!" # Name and tooltip are references to Enemy by Imagine Dragons
   cdol_achievements_06_desc: "Предать суккуба под угрозой."
   cdol_achievements_06_option_tooltip: "...все хотят быть моим врагом."
   cdol_achievements_07: "#N;bold Кровь гуще воды#!"
   cdol_achievements_07_desc: "Обратить кого-либо в суккуба."
-  cdol_achievements_07_option_tooltip: "Обратить кого-либо в суккуба." # 0.10 ADDITIONS
+  cdol_achievements_07_option_tooltip: "Обратить кого-либо в суккуба."
+  # 0.10 ADDITIONS
   cdol_achievements_11: "#N;bold Демонсбэйн#!"
   cdol_achievements_11_desc: "Построить трон из рогов суккуба."
-  cdol_achievements_11_option_tooltip: "Тяжела голова, что несет ответственность." # 0.12 ADDITIONS
+  cdol_achievements_11_option_tooltip: "Тяжела голова, что несет ответственность."
+  # 0.12 ADDITIONS
   cdol_cheevo_button_tt: "#D;size:20;glow_color:{0.8,0.2,0.7,0.5} #font:Font_Milonga Дочери Похоти - Достижения#!#!\n$cdol_achievements_view_decision_desc$"
   cdol_achievements_12: "#N;bold Божественный#!"
   cdol_achievements_12_desc: "Провозгласите себя равным Лилит в божественности."

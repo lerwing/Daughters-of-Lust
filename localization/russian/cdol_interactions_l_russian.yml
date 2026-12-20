@@ -1,5 +1,12 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
+  cdol_bestow_plague_interaction: "Наслать чуму"
+  cdol_bestow_plague_interaction_desc: "Направьте [cdol_sexual_power_i][cdol_sexual_power|E], чтобы обрушить смертельную эпидемию на родные земли [recipient.GetShortUINamePossessiveNoTooltip] — не требуется ни прикосновений, ни свиданий. Берегитесь: зараза может перекинуться и на ваши собственные земли, и тем вероятнее, чем ближе лежат ваши владения и чем яростнее вспышка. Апокалиптическая ярость Черной смерти требует еще большего мастерства."
+  cdol_bestow_plague_interaction_notification: "[actor.GetTitledFirstName] наслал(а) мор на владения [recipient.GetTitledFirstNamePossessive]."
+  cdol_bestow_plague_must_be_witch_tt: "Необходимо иметь особенность «Ведьма» или секрет ведьмы."
+  cdol_bestow_plague_target_purified_tt: "Владения [recipient.GetShortUINamePossessiveNoTooltip] были очищены и защищены от мора."
+  cdol_bestow_plague_warded_off: "Ваш мор не нашел опоры — владения [recipient.GetShortUIName] были очищены от него."
+  cdol_bestow_plague_on_cooldown_tt: "Вы слишком недавно насылали чуму."
+  cdol_bestow_plague_target_recently_plagued_tt: "Владения [recipient.GetShortUINamePossessiveNoTooltip] недавно пострадали от насланного мора."
   cdol_alter_sexuality_interaction: "Изменить сексуальность"
   cdol_alter_sexuality_interaction_desc: "Использовать [cdol_sexual_power_i][cdol_sexual_power|E], чтобыизменить [recipient.GetShortUINamePossessiveNoTooltip] [sexuality|E]"
   cdol_drain_life_interaction: "Высасывание жизни"
@@ -68,4 +75,18 @@ l_russian:
   cdol_succubus_conversion_interaction_desc: "Использовать [cdol_sexual_power_i][cdol_sexual_power|E],чтобы превратить [recipient.GetShortUINameNoTooltip] в [cdol_succubus|E]"
   # 0.12 ADDITION
   cdol_succubus_adopt_interaction: "[GetPlayer.Custom('CdolSuccubusName')|U] Усыновление"
-  cdol_succubus_adopt_interaction_desc: "Принять [GetPlayer.Custom('CdolSuccubusName')] незнатного или неизвестного происхождения в свою [dynasty|E], под их собственным [house|E]."
+  ## 0.16.1 - no longer true
+  cdol_succubus_adopt_interaction_desc: "Прими [GetPlayer.Custom('CdolSuccubusName')] низкого или неизвестного происхождения в свою [dynasty|E]."
+  ## 0.16.1 edit end
+  # 0.16 ADDITION
+  succubus_adopt_house_choice: "[GetPlayer.Custom('CdolSuccubusName')|U] Варианты Дома Усыновления"
+  succubus_adopt_cadet_house: "Принять в младший дом"
+  succubus_adopt_cadet_house.tt: "Приёмный ребёнок станет частью младшего дома в [dynasty|E] приёмного родителя, названного в честь имени приёмного родителя и изначального [house|E] приёмного ребёнка (если он из малоизвестного дворянства) или сгенерированного имени дома (если он низкого происхождения)."
+  succubus_adopt_cadet_house2.tt: "Приёмный ребёнок станет частью младшего дома в [dynasty|E] приёмного родителя, названного в честь приёмного родителя и изначального [house|E] приёмного ребёнка (если он знатный, но малоизвестный) или сгенерированного названия дома (если он низкого происхождения)."
+  succubus_adopt_cadet_house2: "Принять в младший дом (альтернатива)"
+  succubus_adopt_own_house: "Принять в свой дом"
+  succubus_adopt_own_house.tt: "Приемный ребенок станет частью [house|E] приемного родителя."
+
+  # 0.18 addition
+  cdol_succubus_awakening_interaction: "Пробуждение существа [GetPlayer.Custom('CdolSuccubusName')|U]"
+  cdol_succubus_awakening_interaction_desc: "Использовать сексуальную силу ([cdol_technical_power_i][cdol_sexual_power|E]), дабы пробудить скрытое наследие суккуба ([cdol_succubus|E]) у персонажа [recipient.GetShortUINamePossessiveNoTooltip]."

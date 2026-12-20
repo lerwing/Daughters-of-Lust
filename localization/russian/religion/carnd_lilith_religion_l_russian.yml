@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   carnd_lilith_religion: "Лилитизм"
   carnd_lilith_religion_adj: "Лилитист"
   carnd_lilith_religion_adherent: "Лилитист"
@@ -60,3 +59,17 @@ l_russian:
   carnd_emperor_theocracy_male_lilith_religion: "$emperor_theocracy_male_christianity_religion$"
   carnd_emperor_theocracy_female_lilith_religion: "$emperor_theocracy_female_christianity_religion$"
   carnd_empire_theocracy_lilith_religion: "$empire_theocracy_christianity_religion$"
+
+  ### 0.15
+  carnd_lilith_pagan_religion: "Языческий $carnd_lilith_religion$"
+  carnd_lilith_pagan_religion_adj: "Языческий $carnd_lilith_religion_adj$"
+  carnd_lilith_pagan_religion_adherent: "Язычник $carnd_lilith_religion_adherent$"
+  carnd_lilith_pagan_religion_adherent_plural: "Языческие $carnd_lilith_religion_adherent_plural$"
+  carnd_lilith_pagan_religion_desc: "Языческий $carnd_lilith_religion_desc$"
+
+  ### 0.17
+  carnd_lilith_sinitic_religion: "Фанчжун"
+  carnd_lilith_sinitic_religion_adj: "Фанчжун"
+  carnd_lilith_sinitic_religion_adherent: "Фанчжунжэнь"
+  carnd_lilith_sinitic_religion_adherent_plural: "Фанчжунжэнь"
+  carnd_lilith_sinitic_religion_desc: "Происходящие из даосских сексуальных практик, восходящих к династии Хань, практикующие считают, что, выполняя эти сексуальные искусства, можно сохранить хорошее здоровье и достичь долголетия или духовного развития."

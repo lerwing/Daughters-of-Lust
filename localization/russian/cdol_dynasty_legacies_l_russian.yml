@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   cdol_lustborn_progeny_track_name: "Порождение похоти"
   cdol_lustborn_progeny_track_desc: "Рождены от [GetPlayer.Custom('CdolSuccubusPatron')],мы упиваемся похотью. @warning_icon! #warning Must be a [GetTrait('cdol_succubus').GetName(GetPlayer )] to unlock [dynasty_perks|E] of this track.#!"
   cdol_lustborn_progeny_1_name: "Манящее потомство"
@@ -24,3 +23,19 @@ l_russian:
   cdol_lustborn_destiny_4_effect: "Каждая женщина-член этой [dynasty|E] получает мощный [cdol_lustborne_commander_modifier|E] [modifier|E], основанный на их [education|E],по достижении совершеннолетия. Каждая живая женщина-член этой [dynasty|E] получаетмощный [cdol_lustborne_commander_modifier|E] [modifier|E], основанный на их [education|E],сразу после получения этой способности."
   cdol_lustborn_destiny_5_name: "Повелители Похоти"
   cdol_lustborn_destiny_5_effect: "Открывает [casus_belli|E], который позволяет земельным [GetPlayer.Custom('CdolSuccubusNamePlural')] правителям завоевывать титулы у не- [GetPlayer.Custom('CdolSuccubusNamePlural')] правителей. @warning_icon! #warning Должен быть [independent|E] [ruler|E] королевскогоили имперского [rank|E], чтобы разблокировать этот [dynasty_perk|E].#!"
+
+  # 0.18.5
+  cdol_lustborn_divinity_track_name: "Божественность рожденных похотью"
+  cdol_lustborn_divinity_track_desc: "По праву крови мы претендуем на божественность.\n\n@warning_icon! #warning Чтобы открыть [dynasty_perks|E] этой ветки, персонаж должен быть [GetTrait('cdol_succubus').GetName( GetPlayer )].#!"
+  cdol_lustborn_divinity_1_name: "Зарождающееся божество"
+  cdol_lustborn_divinity_1_effect: ""
+  cdol_lustborn_divinity_2_name: "Обряды [GetPlayer.Custom('CdolSuccubusName')|U]"
+  cdol_lustborn_divinity_2_effect: "Автоматически выполняет одно из условий для [decisions|E] [GetDecision('faith_accept_witchcraft_decision').GetName] и [GetDecision('integrate_lilith_into_faith_visitor_decision').GetName]"
+  cdol_lustborn_divinity_legacy_2_modifier_name: "[GetDynastyPerk('cdol_lustborn_divinity_2').GetName]"
+  cdol_lustborn_divinity_3_name: "Прикосновение святости"
+  cdol_lustborn_divinity_3_effect: ""
+  cdol_lustborn_divinity_4_name: "Дом богинь"
+  cdol_lustborn_divinity_4_effect: "@warning_icon! #warning [dynasty|E] должна иметь как минимум #V 4#! [GetPlayer.Custom('CdolSuccubusNamePlural')|U], включая главу династии, чтобы открыть это [dynasty_perk|E].#!"
+  cdol_lustborn_divinity_5_name: "Божественное правление похоти"
+  cdol_lustborn_divinity_5_effect: "Можно принять [law|E] @law_icon![GetLaw('ius_carnalis').GetName], не будучи [GetPlayer.Custom('CdolSuccubusName')].\nДарует[dol_grace_i][dol_outerworld_grace|E] при принятии плотской дани через [law|E] @law_icon![GetLaw('ius_carnalis').GetName].\n\n@warning_icon! #warning Чтобы открыть это [dynasty_perk|E], нужно быть [independent|E] [ruler|E] с [piety_level|E] не ниже $PIETY_LEVEL_LABEL_5$.#!"
+  cdol_lustborn_divinity_5_no_grace_effect: "Can adopt the @law_icon![GetLaw('ius_carnalis').GetName] [law|E] without having to be a [GetPlayer.Custom('CdolSuccubusName')] or having the requiring cultural traditions.\nGains [prestige|E] on accepting carnal tribute through the @law_icon![GetLaw('ius_carnalis').GetName] [law|E].\n\n@warning_icon! #warning Must be an [independent|E] [ruler|E] of a [piety_level|E] of $PIETY_LEVEL_LABEL_5$ or higher to unlock this [dynasty_perk|E].#!"

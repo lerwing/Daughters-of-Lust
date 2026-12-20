@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   cdol_start_scenario.0100.t: "Дочь Похоти"
   cdol_start_scenario.0100.intro: "Изучая родословную моего благородного дома, я обнаружилтревожное откровение. Народные сказки [ROOT.Char.GetPrimaryTitle.GetNameNoTierNoTooltip] рассказывают о соблазнительной [ROOT.Char.Custom( 'CdolSuccubusName' )], котораязаманивает мужчин своими женскими чарами. В некоторых преданиях она рожает многополукровок, прежде чем ее уловки раскрываются. Только сейчас я понял, что одиниз ее потомков в этих сказках носит то же имя, что и основатель династии [ROOT.Char.GetDynasty.GetBaseNameNoTooltip]!"
   cdol_start_scenario.0100.negative: "Может ли быть, что тёмное влияние [ROOT.Char.Custom('CdolSuccubusPatron' )] течёт в нашей крови, спустя столько лет?"

@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   cdol_gain_sexual_power_effect_first: "Вы получаете $VALUE|V0$ [cdol_sexual_power_i][cdol_sexual_power|E]$cdol_current_sexual_power_note$"
   cdol_gain_sexual_power_effect_first_past: "Вы получили $VALUE|V0$ [cdol_sexual_power_i][cdol_sexual_power|E]$cdol_current_sexual_power_note$"
   cdol_gain_sexual_power_effect_third: "[CHARACTER.GetShortUIName|U] получает $VALUE|V0$[cdol_sexual_power_i][cdol_sexual_power|E] $cdol_current_sexual_power_note$"
@@ -27,10 +26,17 @@ l_russian:
   cdol_current_sexual_power_description: "[cdol_sexual_power_i][cdol_sexual_power|E]: #high [CHARACTER.MakeScope.Var('cdol_sexual_power').GetValue|V0]/[CHARACTER.Custom('CdolSexualPowerMaximumDescription')]#!"
   cdol_current_succubus_mastery_level_description: "[cdol_succubus_mastery_level|E]: #high [CHARACTER.MakeScope.Var('cdol_succubus_mastery_level').GetValue|V0]#!"
   cdol_unlocked_abilities_text: "Разблокированные способности:"
-  # ADDED IN 0.10
-  carn_change_milk_production_effect_first: "Ваша [milk_production|E] изменяется на$VALUE|V0$ $carn_current_lactation_note$"
-  carn_change_milk_production_effect_first_past: "Ваша [milk_production|E] измениласьна $VALUE|V0$ $carn_current_lactation_note$"
-  carn_change_milk_production_effect_third: "[CHARACTER.GetShortUINamePossessive|U][milk_production|E] изменяется на $VALUE|V0$ $carn_current_lactation_note$"
-  carn_change_milk_production_effect_third_past: "[CHARACTER.GetShortUINamePossessive|U][milk_production|E] изменилось на $VALUE|V0$  $carn_current_lactation_note$"
-  carn_change_milk_production_effect: "[milk_production|E] изменяется на $VALUE|V0$$carn_current_lactation_note$"
-  carn_change_milk_production_past: "[milk_production|E] изменилось на $VALUE|V0$$carn_current_lactation_note$"
+  ## ADDED IN 0.10
+  #carn_change_milk_production_effect_first: "Your [milk_production|E] increases by $VALUE|V0$ $carn_current_lactation_note$"
+  #carn_change_milk_production_effect_first_past: "Your [milk_production|E] increased by $VALUE|V0$ $carn_current_lactation_note$"
+  #carn_change_milk_production_effect_third: "[CHARACTER.GetShortUINamePossessive|U] [milk_production|E] increases by $VALUE|V0$ $carn_current_lactation_note$"
+  #carn_change_milk_production_effect_third_past: "[CHARACTER.GetShortUINamePossessive|U] [milk_production|E] increased by $VALUE|V0$ $carn_current_lactation_note$"
+  #carn_change_milk_production_effect: "[milk_production|E] increases by $VALUE|V0$ $carn_current_lactation_note$"
+  #carn_change_milk_production_past: "[milk_production|E] increased by $VALUE|V0$ $carn_current_lactation_note$"
+  ## ADDED IN 0.16
+  #carn_change_milk_production_effect_first_neg: "Your [milk_production|E] decreases by $VALUE|V0$ $carn_current_lactation_note$"
+  #carn_change_milk_production_effect_first_past_neg: "Your [milk_production|E] decreased by $VALUE|V0$ $carn_current_lactation_note$"
+  #carn_change_milk_production_effect_third_neg: "[CHARACTER.GetShortUINamePossessive|U] [milk_production|E] decreases by $VALUE|V0$ $carn_current_lactation_note$"
+  #carn_change_milk_production_effect_third_past_neg: "[CHARACTER.GetShortUINamePossessive|U] [milk_production|E] decreased by $VALUE|V0$ $carn_current_lactation_note$"
+  #carn_change_milk_production_effect_neg: "[milk_production|E] decreases by $VALUE|V0$ $carn_current_lactation_note$"
+  #carn_change_milk_production_past_neg: "[milk_production|E] decreased by $VALUE|V0$ $carn_current_lactation_note$"

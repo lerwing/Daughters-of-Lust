@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   holy_site_smyrna_name: "Смирна"
   holy_site_dilmun_name: "Дильмун"
   holy_site_syracusa_name: "Сиракузы"
@@ -29,6 +28,30 @@ l_russian:
   holy_site_cdol_homs_name: "Эмеса"
   holy_site_cdol_mount_ida_name: "Гора Ида"
   # 0.12 ADDITIONS END
+  # 0.15
+  holy_site_cdol_veles_name: "Гора Бабуна"
+  # 0.15 END
+  # 0.18
+  holy_site_phi_laguna_name: "Лагуна"
+  holy_site_thai_chaiya_name: "Чайя"
+  holy_site_besakih_name: "Бесаких"
+  # 0.19
+  holy_site_cdol_babylonia_redrose_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_ebonrose_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_eosphoros_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_serpentine_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_khadimiyya_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_madeleinist_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_maromil_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_hermaphrodite_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_babylonia_valfreya_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_dol_ama_no_iwato_name: "Ама-но-Ивато"
+  holy_site_cdol_babylonia_siddiqa_name: "$holy_site_cdol_babylonia_name$"
+  holy_site_cdol_kairouan_name: "Кайруан"
+  holy_site_valfreya_constantinople_name: "Миклагард"
+  holy_site_valfreya_thingvellir_name: "Тингведлир"
+  holy_site_valfreya_trelleborg_name: "Треллеборг"
+
   holy_site_smyrna_effect_name: "Из [holy_site|E] #weak ($holy_site_smyrna_name$)#!"
   holy_site_dilmun_effect_name: "Из [holy_site|E] #weak ($holy_site_dilmun_name$)#!"
   holy_site_syracusa_effect_name: "Из [holy_site|E] #weak ($holy_site_syracusa_name$)#!"
@@ -57,3 +80,17 @@ l_russian:
   holy_site_cdol_homs_effect_name: "Из [holy_site|E] #weak ($holy_site_cdol_homs_name$)#!"
   holy_site_cdol_mount_ida_effect_name: "Из [holy_site|E] #weak ($holy_site_cdol_mount_ida_name$)#!"
   # 0.12 ADDITIONS END
+  # 0.15
+  holy_site_cdol_veles_effect_name: "Из [holy_site|E] #weak ($holy_site_cdol_veles_name$)#!"
+  # 0.15 END
+
+  # 0.18
+  holy_site_phi_laguna_effect_name: "От святого места ([holy_site|E]) #weak ($holy_site_phi_laguna_name$)#!"
+  holy_site_thai_chaiya_effect_name: "От святого места ([holy_site|E]) #weak ($holy_site_thai_chaiya_name$)#!"
+  holy_site_besakih_effect_name: "От святого места ([holy_site|E]) #weak ($holy_site_besakih_name$)#!"
+
+  # 0.19
+  holy_site_dol_ama_no_iwato_effect_name: "От [holy_site|E] #weak ($holy_site_dol_ama_no_iwato_name$)#!"
+  holy_site_valfreya_constantinople_effect_name: "От [holy_site|E] #weak ($holy_site_valfreya_constantinople_name$)#!"
+  holy_site_valfreya_thingvellir_effect_name: "От [holy_site|E] #weak ($holy_site_valfreya_thingvellir_name$)#!"
+  holy_site_valfreya_trelleborg_effect_name: "От [holy_site|E] #weak ($holy_site_valfreya_trelleborg_name$)#!"

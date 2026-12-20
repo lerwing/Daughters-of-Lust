@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   cdol_ability.0100.t: "Обещание во тьме"
   cdol_ability.0100.desc: "каждая ночь с ней — это вихрь плотского наслаждения и неописуемого удовольствия. Однажды ночью, после того как она доставила тебе самый невероятный оргазм, который ты испытывал за последние недели, твоя [recipient.Custom('LoverPetName')] сворачивается рядом с тобой и что-то шепчет своим шелковистым голосом. Пока ты наслаждаешься ощущением ее прикосновения, ты понимаешь, что она ждет ответа."
   cdol_ability.0100.a: "Да, конечно, моя дорогая. Всё для тебя..."
@@ -21,13 +20,19 @@ l_russian:
   cdol_ability.0201.dick_up: "Я желаю себе большего мужского достоинства."
   cdol_ability.0201.dick_down: "Я желаю меньший член."
   cdol_ability.0201.milk_up: "Я желаю, чтобы мои груди наполнились обильным молоком."
-  cdol_ability.0201.milk_stop: "Я желаю быть очищенным от молока доброты."
+  cdol_ability.0201.milk_stop: "Я желаю быть очищенным от молока доброты." # Translators: This is a reference to Lady Macbeth's line in Shakespeare's Macbeth, Act 1, Scene 5
   cdol_ability.0201.gain_futa: "Я желаю мужского достоинства."
   cdol_ability.0201.lose_futa: "Я хочу стать полноценной женщиной."
   # 0.12
   cdol_ability.0200.infirm: "Я хочу снова стать целым."
   # 0.12 END
-  # 0.13 
+  # 0.18.6
+  cdol_ability.0200.withering_mind: "Я желаю, чтобы моя память осталась со мной."
+  cdol_ability.0200.faltering_heart: "Я желаю, чтобы мое сердце не ослабевало."
+  cdol_ability.0200.fragile_bones: "Я желаю, чтобы мои кости срослись."
+  cdol_ability.0200.clouded_eyes: "Я снова желаю ясного взора."
+  # 0.18.6 end
+  # 0.13
   cdol_ability.0201.gain_weight: "Я хочу стать более полноватым"
   cdol_ability.0201.lose_weight: "Я хочу стать стройнее"
   # 0.13 END
@@ -53,10 +58,10 @@ l_russian:
   # 0.12
   infirm_tooltip: "Вы расходуете [cdol_sexual_power_i][cdol_sexual_power|E], чтобы излечиться от немощи."
   # 0.12 END
-  # 0.13 
+  # 0.13
   gain_weight_tooltip: "Вы тратите [cdol_sexual_power_i][cdol_sexual_power|E], чтобы набрать вес."
   lose_weight_tooltip: "Вы тратите [cdol_sexual_power_i][cdol_sexual_power|E], чтобы похудеть."
-  # 0.13 END 
+  # 0.13 END
   cdol_ability.0200.other: "У меня есть другие желания..."
   cdol_ability.0200.cancel: "Возможно, в другой раз."
   cdol_ability.0300.t: "Струны желания"
@@ -80,3 +85,38 @@ l_russian:
   cdol_ability.0400.t: "Кошмар наяву"
   cdol_ability.0400.desc: "Я просыпаюсь в холодном поту. Мои мысли отягощены тревожными видениями и насмешливым шепотом... Ужас... Ужас...! Я пытаюсь успокоиться, но стены, кажется, сжимаются, а тени, кажется, впиваются в мою плоть. Нет спасения от ужасных кошмаров, что таятся за моими веками. Неужели меня проклял [ROOT.Char.GetFaith.DevilName]? Мир сходит с ума?"
   cdol_ability.0400.a: "О [ROOT.Char.GetFaith.HighGodName], избавь меня от этих мучений!"
+
+  # 0.19.1
+  cdol_ability.0200.fsb_beauty_good: "Я желаю обладать очарованием, понятным в глазах этого мира."
+  fsb_beauty_good_tooltip: "Вы расходуете [cdol_sexual_power_i][cdol_sexual_power|E], чтобы обрести мирскую красоту."
+  ntls_fsb_beauty_good_tooltip: "$fsb_beauty_good_tooltip$"
+  cdol_ability.0200.fsb_beauty_good_unconventional: "Я желаю обладать необычным, но притягательным очарованием."
+  fsb_beauty_good_unconventional_tooltip: "Вы расходуете [cdol_sexual_power_i][cdol_sexual_power|E], чтобы обрести необычную красоту."
+  ntls_fsb_beauty_good_unconventional_tooltip: "$fsb_beauty_good_unconventional_tooltip$"
+  cdol_ability.0200.fsb_beauty_good_exotic: "Я желаю обладать настолько экзотическим очарованием, чтобы все взгляды были устремлены на меня."
+  fsb_beauty_good_exotic_tooltip: "Вы расходуете [cdol_sexual_power_i][cdol_sexual_power|E], чтобы обрести экзотическую красоту."
+  ntls_fsb_beauty_good_exotic_tooltip: "$fsb_beauty_good_exotic_tooltip$"
+  # 0.19.4
+  # Bestow Plague
+  cdol_ability.0600.t: "Наслать чуму"
+  cdol_ability.0600.desc: "Я собираю гниль и гибель на кончиках своих пальцев, готовый обрушить мор на владения, которыми правит [recipient.GetTitledFirstNamePossessive]. Какая же это будет зараза?"
+  cdol_ability.0600.smallpox: "Натуральная оспа"
+  cdol_ability.0600.bubonic_plague: "Бубонная чума"
+  cdol_ability.0600.typhus: "Сыпной тиф"
+  cdol_ability.0600.consumption: "Чахотка"
+  cdol_ability.0600.measles: "Корь"
+  cdol_ability.0600.dysentery: "Кровавый понос"
+  cdol_ability.0600.cancel: "Возможно, в другой раз."
+  cdol_ability.0601.t: "Наслать чуму"
+  cdol_ability.0601.desc_close: "Насколько заразной мне её сделать? Наши владения находятся #X опасно близко#! — жестокая вспышка почти наверняка перешагнет границу и укоренится в моих собственных землях."
+  cdol_ability.0601.desc_medium: "Насколько заразной мне её сделать? Владения, которыми правит [recipient.GetTitledFirstNamePossessive], находятся #high довольно далеко#!, но мощная чума всё же может долететь обратно до моего дома."
+  cdol_ability.0601.desc_far: "Насколько заразной мне её сделать? Владения, которыми правит [recipient.GetTitledFirstNamePossessive], находятся #weak очень далеко#! — риск того, что зараза достигнет моих собственных владений, невелик, хотя и никогда не исключен."
+  cdol_ability.0601.minor: "Малая вспышка"
+  cdol_ability.0601.major: "Крупная вспышка"
+  cdol_ability.0601.apocalyptic: "Апокалиптическая вспышка"
+  cdol_ability.0601.cancel: "Я передумал."
+  cdol_bestow_plague_minor_tt: "Вызвать #weak малую#! вспышку. Стоимость: #V [GetPlayer.MakeScope.ScriptValue('cdol_bestow_plague_minor_sexual_power_cost')|V0]#! [cdol_sexual_power_i][cdol_sexual_power|E]. #weak Низкий#! риск распространения обратно на ваши собственные владения."
+  cdol_bestow_plague_major_tt: "Вызвать #high крупную#! вспышку. Стоимость: #V [GetPlayer.MakeScope.ScriptValue('cdol_bestow_plague_major_sexual_power_cost')|V0]#! [cdol_sexual_power_i][cdol_sexual_power|E]. #high Умеренный#! риск распространения обратно на ваши собственные владения."
+  cdol_bestow_plague_apocalyptic_tt: "Вызвать #X апокалиптическую#! вспышку. Стоимость: #V [GetPlayer.MakeScope.ScriptValue('cdol_bestow_plague_apocalyptic_sexual_power_cost')|V0]#! [cdol_sexual_power_i][cdol_sexual_power|E]. #X Высокий#! риск распространения обратно на ваши собственные владения."
+  cdol_bestow_plague_title: "Вспышка распространяется!"
+  cdol_bestow_plague_blowback: "Вспышка ударила рикошетом!"

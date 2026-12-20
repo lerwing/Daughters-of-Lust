@@ -17,6 +17,14 @@
   setting_dol_ntls_succubus_exclusivity_enabled_desc: "Статус [cdol_succubus|E] и [dol_ntls_fox_spirit|E] будут взаимоисключающими."
   setting_dol_ntls_succubus_exclusivity_disabled: "Выключено"
   setting_dol_ntls_succubus_exclusivity_disabled_desc: "Персонаж может одновременно являться и [cdol_succubus|E], и [dol_ntls_fox_spirit|E]."
+
+  rule_dol_ntls_years_to_tail_asc_duration: "@cdol_icon! #D DOL:#! #ninetails Девятихвостые:#! Скорость получения хвостов"
+  setting_dol_ntls_years_to_tail_asc_halved: "Половина"
+  setting_dol_ntls_years_to_tail_asc_halved_desc: "[dol_ntls_fox_spirit|E] будет получать достаточно хвостатого опыта для обретения нового хвоста каждые #V 5#! лет."
+  setting_dol_ntls_years_to_tail_asc_normal: "Обычная (по умолчанию)"
+  setting_dol_ntls_years_to_tail_asc_normal_desc: "[dol_ntls_fox_spirit|E] будет получать đủ хвостатого опыта для обретения нового хвоста каждые #V 10#! лет."
+  setting_dol_ntls_years_to_tail_asc_doubled: "Удвоенная"
+  setting_dol_ntls_years_to_tail_asc_doubled_desc: "[dol_ntls_fox_spirit|E] будет получать достаточно хвостатого опыта для обретения нового хвоста каждые #V 20#! лет, как это было в старых версиях."
   ## Traits - and dynamic desc, if applicable
   cdol_ntls_secret_fox: "Дух-лиса"
   cdol_ntls_secret_fox_type_desc: "Является персонажем [GetTrait('dol_ntls_fox_spirit').GetName( GetNullCharacter )]"
@@ -28,11 +36,11 @@
   dol_ntls_fox_spirit_cap: "Дух-лиса"
   ## If we're being pedantic - it should technically be "Yōko"                   ##
   ## But everyone knows Japanese fox spirts in popular media as 'kitsune' anyway ##
-  dol_ntls_kitsune_cap: "Кицунэ" 
+  dol_ntls_kitsune_cap: "Кицунэ"
   dol_ntls_yeowoo_cap: "Ёу" # alt: Yeo'u
   dol_ntls_hulijing_cap: "Хули-цзин"
   dol_ntls_ho_ly_tinh_cap: "Холи Тинь"
-  dol_ntls_kitsune: "кицунэ" 
+  dol_ntls_kitsune: "кицунэ"
   dol_ntls_yeowoo: "ёу" # alt: Yeo'u
   dol_ntls_hulijing: "хули-цзин"
   dol_ntls_ho_ly_tinh: "холи тинь"
@@ -71,6 +79,7 @@
   dol_ntls_fox_stats_decision_confirm: "Хорошо"
   dol_ntls_essence_gui: "#D;size:20;glow_color:{0.8,0.2,0.7,0.5};font:Font_Milonga Статистика лисы [GetPlayer.Custom('CdolFoxSpiritName')|U]#!\n[dol_ntls_essence_i] [dol_ntls_essence|E]: [GetPlayer.MakeScope.Var( 'dol_ntls_essence' ).GetValue|V0]/[GetPlayer.MakeScope.ScriptValue('ntls_essence_max')|V0]\n\n#P;italic Нажмите, чтобы открыть подробный обзор [GetDecisionWithKey('dol_ntls_fox_stats_decision').GetName].#!"
 
+
   dol_ntls_shapeshift_decision: "Тайная смена облика"
   dol_ntls_shapeshift_decision_desc: "Я могу вылепить свою податливую мирскую плоть в форму, более привлекательную для людей, избавить себя от смертных недугов или стать настолько красивой и одаренной, насколько пожелаю."
   dol_ntls_shapeshift_decision_tooltip: "Потратить [dol_ntls_essence_i] [dol_ntls_essence|E], чтобы приобрести [physical_trait|E]"
@@ -98,6 +107,10 @@
   ntls_lose_futa_tooltip: "Вы расходуете [dol_ntls_essence_i] [dol_ntls_essence|E], чтобы убрать пенис."
   ntls_gain_weight_tooltip: "Вы расходуете [dol_ntls_essence_i] [dol_ntls_essence|E], чтобы набрать вес."
   ntls_lose_weight_tooltip: "Вы расходуете [dol_ntls_essence_i] [dol_ntls_essence|E], чтобы сбросить вес."
+  ntls_withering_mind_tooltip: "Вы тратите [dol_ntls_essence_i] [dol_ntls_essence|E], чтобы обратить вспять деградацию разума."
+  ntls_faltering_heart_tooltip: "Вы тратите [dol_ntls_essence_i] [dol_ntls_essence|E], чтобы восстановить ритм своего сердца."
+  ntls_fragile_bones_tooltip: "Вы тратите [dol_ntls_essence_i] [dol_ntls_essence|E], чтобы вернуть прочность своим костям."
+  ntls_clouded_eyes_tooltip: "Вы тратите [dol_ntls_essence_i] [dol_ntls_essence|E], чтобы развеять туман, застеливший ваши глаза."
 
   dol_ntls_seek_enlightenment_decision: "Начать испытание ради хвоста"
   dol_ntls_seek_enlightenment_decision_desc: "Когда [dol_ntls_fox_spirit|E] достигает достаточного возраста, она может получить новые хвосты, но не без преодоления суровых испытаний."
@@ -164,10 +177,16 @@
   dol_ntls_lose_all_essence_effect_global: "Потерять всю эссенцию ([dol_ntls_essence_i] [dol_ntls_essence|E])."
   dol_ntls_lose_all_essence_effect_first: "Вы теряете всю эссенцию ([dol_ntls_essence_i] [dol_ntls_essence|E])."
   dol_ntls_lose_all_essence_effect_third: "[CHARACTER.GetShortUIName|U] теряет всю эссенцию ([dol_ntls_essence_i] [dol_ntls_essence|E])."
+  dol_ntls_lose_all_essence_effect_global_past: "Lost all [dol_ntls_essence_i] [dol_ntls_essence|E]."
+  dol_ntls_lose_all_essence_effect_first_past: "You lost all [dol_ntls_essence_i] [dol_ntls_essence|E]."
+  dol_ntls_lose_all_essence_effect_third_past: "[CHARACTER.GetShortUIName|U] lost all [dol_ntls_essence_i] [dol_ntls_essence|E]."
 
   dol_ntls_max_out_essence_effect_global: "Эссенция ([dol_ntls_essence_i] [dol_ntls_essence|E]) восполнена до максимума."
+  dol_ntls_max_out_essence_effect_global_past: "[dol_ntls_essence_i] [dol_ntls_essence|E] was maxed out."
   dol_ntls_max_out_essence_effect_first: "Ваша эссенция ([dol_ntls_essence_i] [dol_ntls_essence|E]) восполнена до максимума."
+  dol_ntls_max_out_essence_effect_first_past: "Your [dol_ntls_essence_i] [dol_ntls_essence|E] was maxed out."
   dol_ntls_max_out_essence_effect_third: "Эссенция ([dol_ntls_essence_i] [dol_ntls_essence|E]) персонажа [CHARACTER.GetShortUINamePossessive|U] восполнена до максимума."
+  dol_ntls_max_out_essence_effect_third_past: "[CHARACTER.GetShortUINamePossessive|U] [dol_ntls_essence_i] [dol_ntls_essence|E] was maxed out."
 
   dol_ntls_change_essence_effect_global: "Ресурс [dol_ntls_essence_i] [dol_ntls_essence|E] увеличивается на $VALUE|+0$."
   dol_ntls_change_essence_effect_global_past: "Ресурс [dol_ntls_essence_i] [dol_ntls_essence|E] увеличился на $VALUE|+0$."
@@ -182,6 +201,15 @@
   dol_ntls_change_essence_effect_third_neg: "Ресурс [dol_ntls_essence_i] [dol_ntls_essence|E] персонажа [CHARACTER.GetShortUINamePossessive|U] уменьшается на $VALUE|-0$."
   dol_ntls_change_essence_effect_third_past_neg: "Ресурс [dol_ntls_essence_i] [dol_ntls_essence|E] персонажа [CHARACTER.GetShortUINamePossessive|U] уменьшился на $VALUE|-0$."
 
+  # 0.18 NEW
+  GAINS_DOL_NTLS_LIFESTYLE_XP: "Gains $VALUE|V0$ [dol_ntls_lifestyle|E] Experience"
+  GAINED_DOL_NTLS_LIFESTYLE_XP: "Gained $VALUE|V0$ [dol_ntls_lifestyle|E] Experience"
+  I_GAIN_DOL_NTLS_LIFESTYLE_XP: "You gain $VALUE|V0$ [dol_ntls_lifestyle|E] Experience"
+  I_GAINED_DOL_NTLS_LIFESTYLE_XP: "You gained $VALUE|V0$ [dol_ntls_lifestyle|E] Experience"
+  TARGET_GAINS_DOL_NTLS_LIFESTYLE_XP: "[CHARACTER.GetShortUIName|U] gains $VALUE|V0$ [dol_ntls_lifestyle|E] Experience"
+  TARGET_GAINED_DOL_NTLS_LIFESTYLE_XP: "[CHARACTER.GetShortUIName|U] gained $VALUE|V0$ [dol_ntls_lifestyle|E] Experience"
+  # 0.18 NEW END
+
   ## Game concepts
   game_concept_dol_ntls_fox_spirit: "Дух-лиса"
   game_concept_dol_ntls_fox_spirit_desc: "Духи-лисы — это как благожелательные, так и зловредные легендарные существа, наиболее заметные в восточноазиатском фольклоре и литературе. Они часто выступают в роли трикстеров, способных принимать человеческий облик, чтобы склонять к сексуальным отношениям или обманывать людей. Считается, что духи-лисы получают больше хвостов по мере старения, а лиса преклонных лет с девятью хвостами способна вознестись на небеса и стать небесной лисой.\n\n#emp В различных культурах они известны как #emp $dol_ntls_hulijing_cap$#! по-китайски, #emp $dol_ntls_kitsune_cap$#! (или #emp ёко#!) по-японски, #emp $dol_ntls_yeowoo_cap$#! по-корейски и #emp $dol_ntls_ho_ly_tinh_cap$#! по-вьетнамски.#!"
@@ -190,15 +218,41 @@
   game_concept_gumiho: "$dol_ntls_gumiho_cap$"
   game_concept_yeowoo: "$dol_ntls_yeowoo_cap$"
   game_concept_kyubi: "$dol_ntls_kyubi_cap$"
-  game_concept_jiuweihu: "$dol_ntls_jiuweihu_cap$"  
+  game_concept_jiuweihu: "$dol_ntls_jiuweihu_cap$"
   game_concept_dol_ntls_essence: "Эссенция"
   game_concept_dol_ntls_essence_i: "@dol_ntls_essence!"
   game_concept_dol_ntls_essence_desc: "[dol_ntls_essence_i] Эссенция — это средство накопления и сотворения сил для существа [dol_ntls_fox_spirit|E], подобно тому, как [dol_ntls_essence_i] [dol_ntls_essence|E] служит для [cdol_succubi|E].\n\nОднако накопление ресурса [dol_ntls_essence_i] [dol_ntls_essence|E] является более пассивным процессом — половые связи с людьми служат лишь незначительным средством восстановления Эссенции, если вообще служат."
 
+  # 0.18 NEW
+  game_concept_dol_ntls_lifestyle: "Fox Spirit Lifestyle"
+  game_concept_dol_ntls_lifestyle_desc: "The $game_concept_dol_ntls_lifestyle$ is suitable for a [dol_ntls_fox_spirit|E] looking to unlock skills and become a more powerful being."
+  game_concept_dol_ntls_charm_interaction: "$dol_ntls_charm_interaction$"
+  game_concept_dol_ntls_charm_interaction_desc: "A [dol_ntls_fox_spirit|E] can use the $dol_ntls_charm_interaction$ ability to improve the relation of another character, and with a later skill, progressively gain a [hook|E]"
+  game_concept_dol_ntls_shapeshift_decision: "$dol_ntls_shapeshift_decision$"
+  game_concept_dol_ntls_shapeshift_decision_desc: "A [dol_ntls_fox_spirit|E] can use the $dol_ntls_shapeshift_decision$ ability can take this [decision|E] to gain or lose a [physical_trait|E].\n\nNegative [congenital_traits|E] can be removed this way."
+  game_concept_dol_ntls_splitting_image: "$dol_ntls_splitting_image$"
+  game_concept_dol_ntls_splitting_image_desc: "A [dol_ntls_fox_spirit|E] can use the $dol_ntls_splitting_image$ ability to temporarily copy the appearance of another female character."
+  game_concept_dol_ntls_fox_fire: "$dol_ntls_fox_fire$"
+  game_concept_dol_ntls_fox_fire_desc: "A [dol_ntls_fox_spirit|E] can use the $dol_ntls_fox_fire$ ability to cause stress or harm to a character, or decimate a hostile army."
+  game_concept_dol_ntls_possession_secret_interaction: "$dol_ntls_possession_secret_interaction$"
+  game_concept_dol_ntls_possession_secret_interaction_desc: "A [dol_ntls_fox_spirit|E] can use the $dol_ntls_possession_secret_interaction$ ability to learn another character's [secrets|E] and inflict great stress on them."
+  game_concept_dol_ntls_bestow_plague: "$dol_ntls_bestow_plague$"
+  game_concept_dol_ntls_bestow_plague_desc: "A [dol_ntls_fox_spirit|E] can use the $dol_ntls_bestow_plague$ ability to start a minor epidemic in another character's realm."
+  game_concept_dol_ntls_imbibitor_animae_interaction: "$dol_ntls_imbibitor_animae_interaction$"
+  game_concept_dol_ntls_imbibitor_animae_interaction_desc: "A [dol_ntls_fox_spirit|E] can use the $dol_ntls_imbibitor_animae_interaction$ ability to devour a recent sexual partner's soul for [dol_ntls_essence_i] [dol_ntls_essence|E], [dol_ntls_lifestyle|E] experience and expediting progress to gain a new tail."
+  game_concept_dol_ntls_devour_prisoner_interaction: "$dol_ntls_esoteric_cannibalism_interaction$"
+  game_concept_dol_ntls_devour_prisoner_interaction_desc: "A [dol_ntls_fox_spirit|E] can use the $dol_ntls_esoteric_cannibalism_interaction$ ability to execute a prisoner for [dol_ntls_essence_i] [dol_ntls_essence|E], [dol_ntls_lifestyle|E] experience and expediting progress to gain a new tail."
+  game_concept_dol_ntls_devour_lover_interaction: "$dol_esoteric_cannibalism_lover_drain$"
+  game_concept_dol_ntls_devour_lover_interaction_desc: "A [dol_ntls_fox_spirit|E] can use the $dol_esoteric_cannibalism_lover_drain$ ability to cause great bodily harm for a recent sexual partner for [dol_ntls_essence_i] [dol_ntls_essence|E], [dol_ntls_lifestyle|E] experience and expediting progress to gain a new tail."
+  # 0.18 NEW END
+
   ## Death reason(s)
   death_foxfire: "погиб от испепеления лисьим огнем"
+  death_foxfire_killer: "died by incineration from [TARGET_CHARACTER.GetUINamePossessive] foxfire"
   death_soul_devoured: "умер после того, как его душа была извлечена и пожрана"
+  death_soul_devoured_killer: "died having [CHARACTER.GetHerHis] soul extracted and devoured by [TARGET_CHARACTER.GetUIName]"
   death_floof: "задохнулся в особенно пушистых лисьих хвостах"
+  death_floof_killer: "died suffocated by [TARGET_CHARACTER.GetUINamePossessive] especially fluffy fox tails"
 
   ## Modifiers
   dol_ntls_libidinist_diplo: "Распутник"
@@ -269,6 +323,18 @@
   dol_ntls_bestow_plague: "Наслать чуму"
   dol_ntls_bestow_plague_desc: "Использовать свои могучие лисьи огни, чтобы вызвать вспышку эпидемии на землях другого правителя."
 
+  cdol_toggle_fox_ear_interaction: "Toggle Fox Features"
+  cdol_toggle_fox_ear_interaction_enabled: "Show Fox Features"
+  cdol_toggle_fox_ear_interaction_disabled: "Hide Fox Features"
+  cdol_toggle_fox_ear_interaction_desc: "Decide whether to show or hide your fox features."
+
+  dol_ntls_esoteric_cannibalism_interaction: "Devour Prisoner Essence"
+  dol_ntls_esoteric_cannibalism_interaction_desc: "Devour a prisoner to consume their life essence, replenishing your [dol_ntls_essence_i] [dol_ntls_essence|E] and further your tail progression."
+  dol_msg_devoured_prisoner: "Prisoner Devoured"
+
+  dol_esoteric_cannibalism_lover_drain: "Devour Lover"
+  dol_esoteric_cannibalism_lover_drain_desc: "Cause great and potentially lethal bodily harm to a recent sexual partner, replenishing your [dol_ntls_essence_i] [dol_ntls_essence|E] and further your tail progression."
+  dol_msg_devoured_lover: "Lover Devoured"
   ## Misc effects stuff
   dol_ntls_fox_charmed_reason: "Красота и харизма персонажа [CHARACTER.GetShortUINamePossessive|U] очаровали [TARGET_CHARACTER.GetShortUIName]."
   dol_ntls_fox_charmed_reason_corresponding: "[TARGET_CHARACTER.GetShortUIName|U] был(а) очарован(а) красотой и харизмой персонажа [CHARACTER.GetShortUINamePossessive]."
@@ -283,6 +349,8 @@
   dol_ntls_possession_interaction_list: "#ninetails Достоинство ([perk|E]): [GetPerk('kitsune_right_5_perk').GetName( GetNullCharacter )] -> $dol_ntls_possession_secret_interaction$#!"
   dol_ntls_plague_interaction_list: "#ninetails Достоинство ([perk|E]): [GetPerk('kitsune_right_6_perk').GetName( GetNullCharacter )] -> $dol_ntls_bestow_plague$#!"
   dol_ntls_imbibitor_animae_interaction_list: "#ninetails Достоинство ([perk|E]): [GetPerk('kitsune_right_7_perk').GetName( GetNullCharacter )] -> $dol_ntls_imbibitor_animae_interaction$#!"
+  dol_ntls_devour_prisoner_interaction_list: "#ninetails [GetPerk('kitsune_centre_right_2_perk').GetName( GetNullCharacter )] [perk|E]: [dol_ntls_devour_prisoner_interaction|E]"
+  dol_ntls_devour_lover_interaction_list: "#ninetails [GetPerk('kitsune_centre_right_2_perk').GetName( GetNullCharacter )] [perk|E]: [dol_ntls_devour_lover_interaction|E]"
 
   ## Lifestyle & Lifestyle Perks (finally!)
   dol_ntls_lifestyle_name: "Дух-лиса"
@@ -356,7 +424,6 @@
   trait_dol_ntls_left_4_3_dummy_desc: "$kitsune_left_4_3_perk_effect$"
   trait_dol_ntls_right_4_3_dummy: "$kitsune_right_4_3_perk_name$"
   trait_dol_ntls_right_4_3_dummy_desc: "$kitsune_right_4_3_perk_effect$"
-  max_seduce_schemes_add: "Макс. количество происков типа [GetScheme('seduce').GetTypeName|E] ([schemes|E])"
   requires_3_tails_req: "#X Требуется, чтобы [GetTrait('dol_ntls_fox_spirit').GetName( GetNullCharacter )] имел не менее 3 хвостов#!"
   requires_5_tails_req: "#X Требуется, чтобы [GetTrait('dol_ntls_fox_spirit').GetName( GetNullCharacter )] имел не менее 5 хвостов#!"
   requires_7_tails_req: "#X Требуется, чтобы [GetTrait('dol_ntls_fox_spirit').GetName( GetNullCharacter )] имел не менее 7 хвостов#!"
@@ -389,7 +456,7 @@
   dol_ntls.0201.a.crit_fail: "Лисий огонь едва наносит урон"
   dol_ntls.0201.b: "Оно не стоит усилий."
   dol_ntls.0202.t: "$dol_ntls.0201.t$"
-  dol_ntls.0202.indigo: "Я погрузилась в медитацию и призвала чары; пламя материализовалось, обрушившись на войско у ворот поселения [concerned_location.GetBaronyNameExplicitly]."
+  dol_ntls.0202.intro: "I meditated, and conjured, as the fires manifested, storming the army at the gates of [concerned_location.GetBaronyNameExplicitly]."
   dol_ntls.0202.attack_success: "Огни застали армию персонажа [invading_commander.GetShortUINamePossessive] врасплох, мгновенно испепелив большую часть ополчения. Теперь они вряд ли представляют угрозу."
   dol_ntls.0202.attack_fail: "Примерно каждый второй муж погиб в пламени, что сделало войско куда менее эффективным."
   dol_ntls.0202.attack_crit_fail: "Огонь лишь слегка опалил ряды, уничтожив малую долю войска."
@@ -440,5 +507,43 @@
   dol_ntls.0301.desc: "За свое время на Земле я обретала хвост за хвостом, накапливая опыт, и стала великой в своей мудрости и глубине познания. У столь мудрой и могучей [GetPlayer.Custom('CdolFoxSpiritName')], как я, есть лишь один путь — небесное вознесение. Да будет так, и я обрету вечную жизнь."
   dol_ntls.0301.a: "Покровитель ($dol_ntls_fox_spirit_patron_article$[GetPlayer.Custom('CdolFoxSpiritPatron')]) будет весьма доволен моим вознесением."
 
+  ### 0.18.1
+  dol_ntls.0005.t: "$dol_ntls.0010.t$: New Paradigms"
+  dol_ntls.0005.desc: "As you understand the newly bestowed powers upon you, a voice rung in your head. Could it be [GetPlayer.Custom('CdolFoxSpiritPatron')]?\n\nThe gist is: As the ranks of [GetPlayer.Custom('CdolFoxSpiritName')] are rather depleted, those who chose to embrace their true nature will be allowed a faster track to ascend to heaven than as remembered in the myths. Rather than taking a full century, one now only requires twenty years on earth, and completing a trial afterwards, to attain a new tail. Moreover, progress towards attaining tails can now be gained through sexual union with a human, as well as devouring souls for a partiularly powerful [GetPlayer.Custom('CdolFoxSpiritName')]."
+  dol_ntls.0005.a: "I see."
+
+  # Secrets
+  secret_exposed_notification_effect_message_dol_ntls_fox: "[secret_owner.GetTitledFirstNamePossessive] [secret_exposer.Custom( 'CdolFoxSpiritName' )] nature was exposed by [secret_exposer.GetTitledFirstName]!"
+  secret_exposed_notification_effect_message_dol_ntls_fox.i_exposed: "I have exposed [secret_owner.GetTitledFirstNamePossessive] [secret_exposer.Custom( 'CdolFoxSpiritName' )] nature!"
+  dol_ntls_secret.0001.desc: "[secret_exposer.Custom2('MyCharacterIntroduction', ROOT.Char)|U] has publicly revealed my true nature as a [ROOT.Char.Custom( 'CdolFoxSpiritName' )]!\n\nMy human acquaintances now regard me with desire and fear, having realized the full extent of my powers..."
+  dol_ntls_secret.0001.a: "I will never be seen the same way again."
+  dol_ntls_secret.0002.negative.desc: "[secret_exposer.Custom2('MyCharacterIntroduction', ROOT.Char)|U] has accused [owner.Custom2('MyCharacterIntroduction', ROOT.Char)] of being a [ROOT.Char.Custom( 'CdolFoxSpiritName' )]! Who knows what this wicked temptress has wrought with her schemes?"
+  dol_ntls_secret.0002.positive_1.desc: "[secret_exposer.Custom2('MyCharacterIntroduction', ROOT.Char)|U] has accused [owner.Custom2('MyCharacterIntroduction', ROOT.Char)] of being a [ROOT.Char.Custom( 'CdolFoxSpiritName' )]!"
+  dol_ntls_secret.0002.worried.desc: "\n\nThere is nothing I can do to help my fellow kindred in of $dol_ntls_fox_spirit_patron_article$[GetPlayer.Custom('CdolFoxSpiritPatron')]. If I did, I fear they would turn on me next..."
+  dol_ntls_secret.0002.positive_2.desc: "\n\nI cannot help but feel awe and desire for the creature who has been living in our midst..."
+  dol_ntls_secret.0002.likes_negative: "I never... I never would have thought!"
+  dol_ntls_secret.0002.dislikes_negative: "This vile agent of [ROOT.Char.GetFaith.DevilName] must be destroyed!"
+  dol_ntls_secret.0002.likes_positive: "This persecution is not right!"
+  dol_ntls_secret.0002.dislikes_positive: "It is unfortunate that things turned out this way."
+  dol_ntls_secret.0002.b: "Guards! Arrest this woman!"
+  dol_ntls_secret.0002.c: "This woman is clearly [ROOT.Char.Custom( 'CdolSuccubusPositiveDescription' )]!"
+
+  dol_ntls.0004.t: "[GetPlayer.Custom('CdolFoxSpiritName')|U] Announced to the World"
+  dol_ntls.0004.t.exposed: "[cdol_fox_public.GetShortUINamePossessive|U] [GetPlayer.Custom('CdolFoxSpiritName')|U] Nature Exposed"
+  dol_ntls.0004.desc.start: "In a shocking revelation, [cdol_fox_public.GetShortUIName|U] [CharHaveHas(cdol_fox_public)] announced that [CharYouSheHe(cdol_fox_public)] [CharAreIs(cdol_fox_public)] a [GetPlayer.Custom('CdolFoxSpiritName')] and a child of [AddLocalizationIf(EqualTo_string( cdol_fox_public.Custom('CdolFoxSpiritPatron'), '$dol_ntls_fox_spirit_patron|q$' ),'the ')][cdol_fox_public.Custom('CdolFoxSpiritPatron')]!"
+  dol_ntls.0004.desc.start.exposed: "In a shocking revelation, [secret_exposer.GetShortUIName|U] [CharHaveHas(secret_exposer)] exposed [cdol_fox_public.GetShortUIName|U] to be a [GetPlayer.Custom('CdolFoxSpiritName')] and a child of [AddLocalizationIf(EqualTo_string( cdol_fox_public.Custom('CdolFoxSpiritPatron'), '$dol_ntls_fox_spirit_patron|q$' ),'the ')][cdol_fox_public.Custom('CdolFoxSpiritPatron')]!"
+  dol_ntls.0004.desc.standard: "\n\n[cdol_fox_public.GetShortUIName|U] and [CharYourHerHis(cdol_fox_public)] ancestors are rumoured to have been cursed by the magic of [AddLocalizationIf(EqualTo_string( cdol_fox_public.Custom('CdolFoxSpiritPatron'), '$dol_ntls_fox_spirit_patron|q$' ),'the ')][cdol_fox_public.Custom('CdolFoxSpiritPatron')], a powerful patron of their kind, and forebodingly warned that there are others out there that are also [AddLocalizationIf(EqualTo_string( cdol_fox_public.Custom('CdolFoxSpiritPatron'), '$dol_ntls_fox_spirit_patron|q$' ),'the ')][cdol_fox_public.Custom('CdolFoxSpiritPatron')]'s children!"
+  dol_ntls.0004.desc.succubus: "\n\n[cdol_fox_public.GetShortUIName|U] [CharHaveHas(cdol_fox_public)] claimed that [CharYouSheHe(cdol_fox_public)] [CharWereWas(cdol_fox_public)] blessed by the magic of [AddLocalizationIf(EqualTo_string( cdol_fox_public.Custom('CdolFoxSpiritPatron'), '$dol_ntls_fox_spirit_patron|q$' ),'the ')][cdol_fox_public.Custom('CdolFoxSpiritPatron')], and proclaimed that there are others out there who are also fellow children of [AddLocalizationIf(EqualTo_string( cdol_fox_public.Custom('CdolFoxSpiritPatron'), '$dol_ntls_fox_spirit_patron|q$' ),'the ')][cdol_fox_public.Custom('CdolFoxSpiritPatron')]!"
+  dol_ntls.0004.desc.end: "\n\nWhat will this mean to the world?"
+  dol_ntls.0004.desc.endsucc: "\n\nHas the age of [GetPlayer.Custom('CdolFoxSpiritName')] finally arrived?"
+  dol_ntls.0004.desc.succlead: "\n\nWill you usher the [GetPlayer.Custom('CdolFoxSpiritName')] into a new age?"
+  dol_ntls.0004.a: "Preposterous!"
+  dol_ntls.0004.b: "#italic Oh, to be a [GetPlayer.Custom('CdolFoxSpiritName')] herself... #!"
+  dol_ntls.0004.c: "Am #italic I #!also tainted with the magic of $dol_ntls_fox_spirit_patron_article$[GetPlayer.Custom('CdolFoxSpiritPatron')] too?"
+  dol_ntls.0004.d: "May $dol_ntls_fox_spirit_patron_article$[GetPlayer.Custom('CdolFoxSpiritPatron')|U]'s will be done!"
   #####  ##### Debug ##### #####
-  dol_ntls_on_seduce_xp_tt: "Получено [dol_ntls_on_seduce_xp] XP"
+  dol_ntls_on_seduce_xp_tt: "Получено [dol_ntls_on_seduce_xp] опыта"
+
+  # 0.19
+  CDOL_NTLS_CUSTOM: ""
+  dol_ntls_0021_title: "Опыт, полученный после успешного соблазнения"

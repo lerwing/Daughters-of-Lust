@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   trait_cdol_succubus: "Суккуб"
   trait_cdol_succubus_desc: "Этот персонаж известен как сверхъестественная искусительница,черпающая силу из секса."
   trait_cdol_succubus_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] известнакак сверхъестественная искусительница, которая черпает силу из секса."
@@ -10,6 +9,7 @@ l_russian:
   trait_cdol_nephilim_desc: "Этот персонаж предположительно является дитя союза падшегоангела с человеческой женщиной."
   trait_cdol_nephilim_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] предположительноявляется дитя павшего ангела и человеческой женщины."
   # 0.9 ADDITIONS
+  ## 0.17 CHANGES
   trait_track_cdol_matriarch: "Матриарх"
   trait_track_cdol_matriarch_desc: "Мать демонов и великий род, чтобы править ими всеми. Получайте $trait_track_cdol_vanquisher$ [trait_level_track_xp|E] через: $EFFECT_LIST_BULLET$ (Тайные и раскрытые) Отцовство [cdol_cambion|E] и [cdol_miracle_birth|E] титулы. $EFFECT_LIST_BULLET$ (Раскрытые) Подружитесь с другими персонажами. $EFFECT_LIST_BULLET$ (Раскрытые) Имейте много живых дочерей (пассивно получайте Опыт ежегодно)."
   trait_track_cdol_vanquisher: "Завоевательница" # ignore the fact that the loc and code says vanquisher i want it to all be feminine nouns.
@@ -17,10 +17,11 @@ l_russian:
   trait_track_cdol_fautress: "Благодетельница"
   trait_track_cdol_fautress_desc: "Покровительница авантюристов и защитница своих сородичей.\n\nПолучите $trait_track_cdol_fautress$ [trait_level_track_xp|E] через:\n$EFFECT_LIST_BULLET$ (Секретно) Имейте много личных владений на момент раскрытия.\n$EFFECT_LIST_BULLET$ (Раскрыто) Спонсируйте вторжения авантюристок-суккубов.\n$EFFECT_LIST_BULLET$ (Раскрыто) Имейте высокий годовой доход золота (максимум #P +1000#! @gold_icon! золота в год)."
   trait_track_cdol_temptress: "Искусительница"
-  trait_track_cdol_temptress_desc: "Что порождает ужас, то и есть желание, а что порождает желание, то чудовищно. Получите $trait_track_cdol_temptress$ [trait_level_track_xp|E] посредством: $EFFECT_LIST_BULLET$ (Секретно) Иметь много любовников на момент раскрытия. $EFFECT_LIST_BULLET$ (Раскрыто) Заниматься сексом. $EFFECT_LIST_BULLET$ (Раскрыто) Успешно завершать схемы соблазнения ([Glossary( 'with exceptions', 'DOL_TEMPTRESS_XP_SEDUCE_EXCEPTIONS' )])" 
+  trait_track_cdol_temptress_desc: "Что порождает ужас, то и есть желание, а что порождает желание, то чудовищно. Получите $trait_track_cdol_temptress$ [trait_level_track_xp|E] посредством: $EFFECT_LIST_BULLET$ (Секретно) Иметь много любовников на момент раскрытия. $EFFECT_LIST_BULLET$ (Раскрыто) Заниматься сексом. $EFFECT_LIST_BULLET$ (Раскрыто) Успешно завершать схемы соблазнения ([Glossary( 'with exceptions', 'DOL_TEMPTRESS_XP_SEDUCE_EXCEPTIONS' )])" #For any loccer I took this quote from a translation of a quote on the French wiki article for succubus.
   trait_track_cdol_sorceress: "Колдунья"
   trait_track_cdol_sorceress_desc: "По ее зову являются демоны древности.\n\nПолучайте $trait_track_cdol_temptress$ [trait_level_track_xp|E] посредством:\n$EFFECT_LIST_BULLET$ Успешного выполнения интриг [cdol_succubus_conversion_interaction|E], интриг [cdol_demonology|E] и интриг [cdol_forcefem_interaction|E]."
   DOL_TEMPTRESS_XP_SEDUCE_EXCEPTIONS: "Из-за определенных ограничений в коде схемы соблазнения со стороны Paradox, соблазнение Папы (будучи католиком), близких родственников, соперников или супругов не будет засчитываться в этот счетчик."
+  ## 0.17 CHANGES
   cdol_will_gain_track_xp_after_revealing: "Вы получите опыт для путей черт характерав зависимости от вашего текущего прогресса."
   # 0.10 ADDITIONS
   trait_cdol_succubus_aspirant: "Аспирант"
@@ -47,3 +48,37 @@ l_russian:
   trait_auterveltin_blood: "#D Кровь Аутервельтина#!"
   trait_cdol_auterveltin_blood_desc: "У этого персонажа кровь $outerworld_name$ течетв его наследии. Персонажи с [trait|E] $trait_auterveltin_blood$ получают #P [dol_expedition_turn_i] +1#! [dol_expedition_turn|E] во время [dol_expeditions|E]."
   trait_cdol_auterveltin_blood_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] в жилах течет кровь $outerworld_name$ по их наследию. [ROOT.GetCharacter.GetFirstNameNoTooltip] получает #P [dol_expedition_turn_i] +1#! [dol_expedition_turn|E] во время [dol_expeditions|E]."
+
+  # 0.16
+  trait_magically_transitioned: "#D Магически Перешел#!"
+  trait_cdol_magically_transitioned_desc: "Посредством сверхъестественных или эзотерических средств, по своей воле или нет, этот персонаж сменил мужское тело на женское."
+  trait_cdol_magically_transitioned_character_desc: "Посредством сверхъестественных или эзотерических средств, по своей воле или нет, [ROOT.GetCharacter.GetFirstNameNoTooltip] сменил мужское тело на женское."
+  trait_cdol_magically_transitioned_character_preserved_desc: "Посредством сверхъестественных или эзотерических средств, по своей воле или нет, [ROOT.GetCharacter.GetFirstNameNoTooltip], ранее известный как [ROOT.Var('previous_life').Char.GetTitledFirstName], сменил мужское тело на женское."
+
+  # 0.19
+  trait_track_seduction: "Соблазнение"
+  trait_track_seduction_desc: "Очаровывать и пленять тела."
+  trait_track_romance: "Романтика"
+  trait_track_romance_desc: "Стойко держать себя и завоевывать сердца."
+  trait_track_carnality: "Плотские утехи"
+  trait_track_carnality_desc: "Поддаваться искушению и предаваться плотским наслаждениям."
+
+  trait_cdol_abberant_deity: "Аберрантное божество"
+  trait_cdol_abberant_deity_desc: "Этот персонаж — божество чувственности, пришедшее в земной мир благодаря силе Лилит и могущественной суккуба, дабы направлять духовные и чувственные пути верующих."
+  trait_cdol_abberant_deity_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] — божество чувственности в вере [ROOT.GetCharacter.GetFaith.GetName], пришедшее в земной мир благодаря силе [ROOT.GetCharacter.Custom('CdolSuccubusPatron')] и могущественной [ROOT.GetCharacter.Custom('CdolSuccubusName')], дабы направлять духовные и чувственные пути верующих [ROOT.GetCharacter.GetFaith.GetNameNoTooltip]."
+
+  trait_dol_dragonewt: "Драконид"
+  trait_dol_dragonette: "Драконетта"
+  trait_dol_dragonewt_desc: "Этот персонаж — потомок Слепого Дракона, и потому унаследовал определенные драконьи качества."
+  trait_dol_dragonewt_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] — потомок Слепого Дракона, и потому унаследовал определенные драконьи качества."
+  trait_dol_papiliodaemon: "Папилиодемон"
+  trait_dol_papiliodaemon_desc: "Этот персонаж — существо, питающееся кровью, подобно бабочке, пьющей нектар."
+  trait_dol_papiliodaemon_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] — существо, питающееся кровью, подобно бабочке, пьющей нектар."
+  trait_track_dragonewt_experience: "Опыт драконида"
+  trait_track_dragonewt_experience_desc: "Битвы и войны закаляют клинок демона."
+  trait_track_dragonewt_maturity: "Зрелость драконида"
+  trait_track_dragonewt_maturity_desc: "Со временем драконид становится сильнее."
+  trait_track_papiliodaemon_experience: "Опыт папилиодемона"
+  trait_track_papiliodaemon_experience_desc: "Битвы и войны закаляют клинок демона."
+  trait_track_papiliodaemon_thirst: "Жажда папилиодемона"
+  trait_track_papiliodaemon_thirst_desc: "Без пропитания папилиодемон страдает."

@@ -1,0 +1,20 @@
+﻿l_russian:
+  # 0.15 - these are edited because it'll be in DOL with a different implementation
+  carnd_madeleinist: "Мадленизм"
+  carnd_madeleinist_adj: "Мадленист"
+  carnd_madeleinist_adherent: "Мадленист"
+  carnd_madeleinist_adherent_plural: "Мадленцы"
+  carnd_madeleinist_desc: "Мадленцы верят, что Мария Магдалина была возлюбленной Иисуса и единственной ученицей, которая по-настоящему поняла Его божественную истину. Отвергая писания апостолов как ошибочные, мадленцы стремятся приблизиться к Богу, подражая мудрости и чувственности своей святой покровительницы."
+  # \n\n@alert_icon! #color_porple As Daughters of Lust is loaded, usage of the mod's implementation of the [GetFaithByKey('carnd_madeleinist').GetName] [faith|E] in the [GetReligionByKey('carnd_lilith_religion').GetName] [religion|E] is recommended.#!
+
+  #carnd_mary_magdalene: "Mary Magdalene"
+  #carnd_mary_magdalene_possessive: "Mary Magdalene's"
+
+  #carnd_ialdabaoth: "Ialdabaoth"
+  #carnd_authades: "Authades"
+  #carnd_sabaoth: "Sabaoth the Adamas"
+
+  #carnd_holy_order_order_of_preachers: "Order of Preachers"
+
+  carnd_xuansu_desc: "Сюаньсу, Искусство Тьмы и Чистоты, — это даосская школа, сильно подверженная влиянию индуистских и буддийских тантрических практик. Её учения вращаются вокруг культивации сексуальной энергии, или цзин, которая, как считается, дарует долголетие, сверхъестественные силы и, в конечном итоге, духовное превосходство."
+  # \n\n@alert_icon! #color_porple As Daughters of Lust is loaded, usage of the mod's implementation of the [GetFaithByKey('carnd_xuansu').GetName] [faith|E] in the [GetReligionByKey('carnd_lilith_sinitic_religion').GetName] [religion|E] is recommended.#!

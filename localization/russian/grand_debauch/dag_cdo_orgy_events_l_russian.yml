@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   #~Regular sex event
   cdol_grand_debauch_regular.1001.t: "Приятное время"
   cdol_grand_debauch_regular.1001.start.desc: "Когда я вхожу в пиршественный зал,меня встречает хор вздохов и стонов — я не единственный, кто жаждет общества сегоднявечером."
@@ -68,7 +67,7 @@ l_russian:
   cdol_grand_debauch_regular.2009.c: "Ох, [sex_gate_crasher.GetFirstNameNoTooltip],я так жажду провести с тобой больше времени!"
   cdol_grand_debauch_regular.2009.d: "Вообще-то, кажется, я что-то забыл в своей комнате."
   cdol_grand_debauch_regular.2009.d.tt: "Вы проводите ночь в одиночестве"
-  #~Marital Troubles — getting involved in a married couple rowing at an orgy, you mad bastard 
+  #~Marital Troubles — getting involved in a married couple rowing at an orgy, you mad bastard
   cdol_grand_debauch_regular.2010.t: "Семейные проблемы"
   cdol_grand_debauch_regular.2010.start.desc: "Хотя большинство участников оргии прекраснопровели время, постоянные препирательства"
   cdol_grand_debauch_regular.2010.vassals.desc: "мои вассалы [sex_partner.GetTitledFirstName] и [sex_partner_spouse.GetTitledFirstName]"
@@ -76,7 +75,7 @@ l_russian:
   cdol_grand_debauch_regular.2010.end.desc: "достаточно, чтобы свести с ума любого [ROOT.Char.GetWomanMan] — что-то нужно делать! Если бы только я мог(ла) решить,что делать..."
   cdol_grand_debauch_regular.2010.a: "Может быть, тройничок поможет..."
   cdol_grand_debauch_regular.2010.a.success.tt: "Моё посредничество успешно"
-  cdol_grand_debauch_regular.2010.a.tt_success.lovers: "[sex_partner.GetShortUIName|U] и [sex_partner_spouse.GetShortUIName] получают [opinion|e] друг к другу"   #~pretty sure this is a lie
+  cdol_grand_debauch_regular.2010.a.tt_success.lovers: "[sex_partner.GetShortUIName|U] и [sex_partner_spouse.GetShortUIName] получают [opinion|e] друг к другу" #~pretty sure this is a lie
   cdol_grand_debauch_regular.2010.a.failure.tt: "Я кажусь бесчувственным назойливымчеловеком"
   cdol_grand_debauch_regular.2010.b: "Выебать [sex_partner.GetFirstNameNoTooltip] прямо перед [sex_partner.GetHerHis] [sex_partner_spouse.Custom('WifeHusband')]"
   cdol_grand_debauch_regular.2010.c: "Выебать [sex_partner_spouse.GetFirstNameNoTooltip] прямо на глазах у [sex_partner_spouse.GetHerHis] [sex_partner.Custom('WifeHusband')]"

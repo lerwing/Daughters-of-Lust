@@ -1,13 +1,30 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
+  # Purify Realm
+  cdol_purify_realm_decision: "Очистить владения"
+  cdol_purify_realm_decision_desc: "Мор — обоюдоострый меч. Я могу влить свою силу в саму почву моих владений, выжигая любой недуг, что гниет внутри, и оберегая свои земли от заразы — будь то порождение природы или козни [GetPlayer.Custom('CdolSuccubusName')] соперницы — на долгие годы вперед."
+  cdol_purify_realm_decision_tooltip: "Используйте [cdol_sexual_power_i][cdol_sexual_power|E], чтобы подавить любой мор в ваших владениях и защитить их от новых вспышек"
+  cdol_purify_realm_decision_notification: "Ваши владения очищены и защищены от мора."
+  cdol_purify_realm_decision_confirm: "Пусть никакой мор не коснется того, что принадлежит мне."
+  cdol_purify_realm_effect_tt: "Принудительно сведите любой активный мор в ваших владениях к его слабейшему состоянию и защитите свои владения от новых вспышек — естественных или насланных — на #V [EmptyScope.ScriptValue('cdol_purify_realm_cooldown_years')|0]#! лет."
+  cdol_purify_realm_on_cooldown_tt: "Ваши владения уже очищены."
+  # Cleanse Court
+  cdol_cleanse_court_decision: "Очистить двор"
+  cdol_cleanse_court_decision_desc: "Болезнь — это медленный яд в любом зале, и мой двор достоин лучшего, чем гнить. Я могу позволить своей силе омыть эти покои, словно сбивая жар: любая болезнь, любая тлетворная гниль, любая оспа, подхваченная в чьей-то постели, будут выжжены дотла в едином теплом порыве. Пусть все они проснутся здоровыми — и благодарными."
+  cdol_cleanse_court_decision_tooltip: "Используйте [cdol_sexual_power_i][cdol_sexual_power|E], чтобы излечить весь свой двор от всех болезней, хворей и оспы"
+  cdol_cleanse_court_decision_confirm: "Будьте чисты, и будьте моими."
+  cdol_cleanse_court_decision_notification: "Ваш двор очищен — все болезни, хвори и оспа смыты."
+  cdol_cleanse_court_effect_tt: "Излечите себя и каждого [courtier|E] при вашем дворе от всех болезней, хворей и венерических заболеваний."
   cdol_alter_self_decision: "Изменить себя"
   cdol_alter_self_decision_desc: "Я обрела такое мастерство над плотью, что могу менятьсвою форму, как змея сбрасывает кожу, становясь такой прекрасной или одаренной,как пожелаю."
   cdol_alter_self_decision_tooltip: "Использовать [cdol_sexual_power_i][cdol_sexual_power|E], чтобы приобрести [physical_trait|E]"
   cdol_alter_self_decision_effect_tooltip: "Просмотреть каждую [physical_trait|E],которую вы можете приобрести"
   cdol_alter_self_decision_confirm: "Зеркало, зеркало, на стене..."
   cdol_alter_self_decision_type: "Зеркальце, зеркальце, на стене..."
+  ## 0.18 change - accomodate fox spirit shapeshift
   cdol_alter_self_decision_type_gui: "Использовать [cdol_sexual_power_i][cdol_sexual_power|E], чтобы приобрести [physical_trait|E]"
+  ## 0.18 change end
   cdol_check_succubus_stats_decision: "Проверить характеристики суккуба"
+
   cdol_check_succubus_stats_decision_desc: "[cdol_sexual_power_i][cdol_sexual_power|E]: #high [ROOT.Var('cdol_sexual_power').GetValue|V0]/[SCOPE.ScriptValue('cdol_sexual_power_maximum')|V0]#!\n[cdol_major_revealed_succubi|E]: [GetPlayer.MakeScope.ScriptValue('major_succubus_count')|V0]\n[cdol_suspicion|E]:"
   cdol_check_succubus_stats_decision_tooltip: "[cdol_sexual_power_i][cdol_sexual_power|E]: #high [ROOT.Var('cdol_sexual_power').GetValue|V0]/[SCOPE.ScriptValue('cdol_sexual_power_maximum')|V0]#!\n[cdol_major_revealed_succubi|E]: [GetPlayer.MakeScope.ScriptValue('major_succubus_count')|V0]\n[cdol_succubus_mastery_level|E]: #high [ROOT.Var('cdol_succubus_mastery_level').GetValue|V0]#!"
   cdol_check_succubus_stats_decision_confirm: "ОК"
@@ -51,6 +68,7 @@ l_russian:
   cdol_fix_succubus_initialization_decision_desc: "Ваша внутренняя суккуба не былаполностью пробуждена. Осмелитесь ли вы сделать это сейчас?"
   cdol_fix_succubus_initialization_decision_tooltip: "Сбрасывает ваше внутреннее «я»,чтобы стать суккубом, которым вы всегда хотели быть"
   cdol_fix_succubus_initialization_decision_confirm: "Почини меня"
+  ## 0.18 - add color - fine if not re-done
   decision_group_type_cdol: "@cdol_icon! Дочери Похоти"
   # 0.10 ADDITIONS
   cdol_enter_into_slumber: "Погрузиться в сон"
@@ -113,3 +131,37 @@ l_russian:
   cdol_transformation.0006.a: "Всё есть воля [ROOT.Char.Custom('CdolSuccubusPatron')]"
   # 0.14
   cdol_is_succubus_trigger_currently_secret: "В настоящее время у вас есть [GetSecretType('cdol_secret_succubus').GetName][secret|E]"
+  # 0.15
+  cdol_reassert_personal_destiny: "Подтвердить личную судьбу"
+  cdol_reassert_personal_destiny_desc: "С моей благословенной долгой жизнью и огромной мощью, почему мои амбиции должны быть ограничены стремлениями ничтожных смертных?"
+  cdol_reassert_personal_destiny_confirm: "Мир мой!"
+  cdol_reassert_personal_destiny_tooltip: "Вновь заявите о своей мощи и великолепии на мировой арене, что позволит вам повторно совершить некоторые уникальные действия."
+  dol_used_lifetime_invasion_reset: "Объявить новое вторжение"
+  dol_used_lifetime_invasion_reset_tooltip: "Вы сможете объявить еще одну $invasion_war$ [war|E] при жизни."
+  dol_converted_culture_this_lifetime_reset: "Принять новую культуру"
+  dol_converted_culture_this_lifetime_reset_tooltip: "Вы сможете снова принять местную [culture|E] при жизни."
+  dol_used_lifetime_subjugation_reset: "Объявить кампанию по подчинению"
+  dol_used_lifetime_subjugation_reset_tooltip: "Вы сможете объявить еще одну [войну|E] за порабощение при жизни."
+  dol_has_created_a_faith_reset: "Создать новую веру"
+  dol_has_created_a_faith_reset_tooltip: "Вы сможете создать ещё одну веру за свою жизнь."
+  dol_has_edited_a_rite_reset: "Изменить обряд"
+  dol_has_edited_a_rite_reset_tooltip: "Вы сможете снова изменить свой [rite|E] в течение своей жизни."
+  dol_declared_major_religious_war_flag_reset: "Объявить новую священную войну"
+  dol_declared_major_religious_war_flag_reset_tooltip: "Вы сможете объявить ещё одну крупную религиозную [войну|E] при вашей жизни."
+
+  # 0.17
+  tgp_dol_mandala_devotion_decision: "Devaraja Ascendancy"
+  tgp_dol_mandala_devotion_decision_desc: "As the aura of power around me grows, so has whispers and rumours of my god-like powers."
+  tgp_dol_mandala_devotion_decision_tooltip: "Unlock new [piety_levels|E] as a Mandala [ROOT.Char.Custom('CdolSuccubusName')] ruler."
+  tgp_dol_mandala_devotion_decision_confirm: "All under heaven shall recognise my godhood!"
+  tgp_dol_mandala_devotion_decision_proclaimed_divinity: "Has already proclaimed divinity and equation to Lilith."
+  tgp_dol_mandala_devotion_decision_lovers_three: "Have 3 [lovers|E]"
+  tgp_dol_mandala_devotion_decision_lovers_seven: "Have 7 [lovers|E]"
+  dol_is_liliyadharma_faith_or_offshoot: "Принадлежит к конфессии [GetFaithByKey('cdol_lilithachakra').GetName] или её ответвлению."
+
+  # 0.18
+  dol_drain_all_prisoners_decision: "Drain All Prisoners"
+  dol_drain_all_prisoners_decision_confirm: "Your vitalities are mine."
+  dol_drain_all_prisoners_decision_desc: "I have many souls at my mercy, rotting away in my jail cells. They could serve to be more useful for my needs, instead."
+  dol_drain_all_prisoners_decision_tooltip: "Quickly drain all prisoners (or as many as needed to reach your [cdol_sexual_power_i][cdol_sexual_power|E] limit) through the [cdol_drain_prisoner_interaction|E] [character_interaction|E]."
+  dol_drain_all_prisoners_decision_req: "Have at least one prisoner who has not been drained recently."

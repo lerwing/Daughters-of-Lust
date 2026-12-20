@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   # 0.12
   cdol_dust_affliction_xp_degradation_mult: "Ежемесячная [GetTrait('cdol_dust_affliction').GetName(GetNullCharacter )] [trait_level_track_xp|E] деградация"
   cdol_dust_affliction_xp_gain_mult: "[GetTrait('cdol_dust_affliction').GetName( GetNullCharacter)] [trait_level_track_xp|E] восстановление"
@@ -22,3 +21,7 @@ l_russian:
   max_succubus_conversion_schemes_add: "Максимальное количество [GetScheme('succubus_conversion').GetTypeName][schemes|E]"
   succubus_conversion_scheme_phase_duration_add: "[GetScheme('succubus_conversion').GetTypeName][scheme_speed_single|E]"
   succubus_conversion_enemy_scheme_phase_duration_add: "Вражеская [GetScheme('succubus_conversion').GetTypeName][scheme_speed_single|E]"
+
+  # 0.18
+  monthly_dol_ntls_lifestyle_xp_gain_add: "$monthly_dol_ntls_lifestyle_xp_gain_mult$"
+  monthly_dol_ntls_lifestyle_xp_gain_mult: "Ежемесячный опыт образа жизни ([lifestyle|E]) ветки $dol_ntls_lifestyle_name$"

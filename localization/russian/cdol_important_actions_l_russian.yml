@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   action_CDOL_full_sexual_power: "[cdol_sexual_power_i][cdol_sexual_power|E] Максимум"
   action_CDOL_full_sexual_power_label: "Используйте свою сдерживаемую [cdol_sexual_power_i][cdol_sexual_power|E]."
   action_CDOL_full_sexual_power_desc: "Ваша [cdol_sexual_power_i][cdol_sexual_power|E] достигла максимума!Используйте свои силы или рискуете растратить [cdol_sexual_power_i][cdol_sexual_power|E]!"
@@ -15,3 +14,10 @@ l_russian:
   action_CDOL_bookmark_active_aspiration_label: ""
   action_CDOL_bookmark_active_aspiration_desc: "[GetPlayer.Custom('CdolAspirationDesc')]"
   action_CDOL_bookmark_active_aspiration_click: ""
+
+  # 0.18 ADDITION
+  ## Strictly this (and everything else in the Ninetails module) should be in the dol_ntls_l_english.yml
+  action_dol_ntls_full_essence: "Эссенция ([dol_ntls_essence_i] [dol_ntls_essence|E]) полна"
+  action_dol_ntls_full_essence_label: "Дайте волю скопившейся эссенции ([dol_ntls_essence_i] [dol_ntls_essence|E])."
+  action_dol_ntls_full_essence_desc: "Ваш ресурс [dol_ntls_essence_i] [dol_ntls_essence|E] заполнен до предела! Используйте свои силы, иначе накопляемая эссенция ([dol_ntls_essence|E]) пропадет зря!"
+  action_dol_ntls_full_essence_click: "Нажмите, чтобы просмотреть текущий лимит максимума эссенции ([dol_ntls_essence_i] [dol_ntls_essence|E]) и открытые способности."

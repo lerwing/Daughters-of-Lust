@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   cdol_you_unlocked: "Вы разблокировали"
   cdol_drain_life_unlocked_tooltip: "$cdol_you_unlocked$[cdol_drain_life_interaction|E]"
   cdol_fascinate_unlocked_tooltip: "$cdol_you_unlocked$[cdol_fascinate_interaction|E]"
@@ -19,6 +18,14 @@ l_russian:
   cdol_turn_into_lover_unlocked_tooltip: "$cdol_you_unlocked$[cdol_turn_into_lover_interaction|E]"
   cdol_unsoul_unlocked_tooltip: "$cdol_you_unlocked$[cdol_unsoul_interaction|E]"
   cdol_succubus_conversion_unlocked_tooltip: "$cdol_you_unlocked$[cdol_succubus_conversion_interaction|E]"
+  cdol_demonology_unlocked_tooltip: "$cdol_you_unlocked$[cdol_demonology|E]"
+  cdol_forcefem_unlocked_tooltip: "$cdol_you_unlocked$[cdol_forcefem_interaction|E]"
+  cdol_bestow_plague_unlocked_tooltip: "$cdol_you_unlocked$[cdol_bestow_plague_interaction|E]"
+  cdol_bestow_plague_list_tooltip: "[EmptyScope.ScriptValue('cdol_bestow_plague_succubus_mastery_level')|0]: [cdol_bestow_plague_interaction|E]"
+  cdol_purify_realm_unlocked_tooltip: "$cdol_you_unlocked$[cdol_purify_realm_decision|E]"
+  cdol_purify_realm_list_tooltip: "[EmptyScope.ScriptValue('cdol_purify_realm_succubus_mastery_level')|0]: [cdol_purify_realm_decision|E]"
+  cdol_cleanse_court_unlocked_tooltip: "$cdol_you_unlocked$[cdol_cleanse_court_decision|E]"
+  cdol_cleanse_court_list_tooltip: "[EmptyScope.ScriptValue('cdol_cleanse_court_succubus_mastery_level')|0]: [cdol_cleanse_court_decision|E]"
   cdol_drain_life_list_tooltip: "[EmptyScope.ScriptValue('cdol_drain_life_succubus_mastery_level')|0]: [cdol_drain_life_interaction|E]"
   cdol_fascinate_list_tooltip: "[EmptyScope.ScriptValue('cdol_fascinate_succubus_mastery_level')|0]: [cdol_fascinate_interaction|E]"
   cdol_mesmerize_list_tooltip: "[EmptyScope.ScriptValue('cdol_mesmerize_succubus_mastery_level')|0]: [cdol_mesmerize_interaction|E]"
@@ -37,3 +44,5 @@ l_russian:
   cdol_turn_into_lover_list_tooltip: "[EmptyScope.ScriptValue('cdol_turn_into_lover_succubus_mastery_level')|0]: [cdol_turn_into_lover_interaction|E]"
   cdol_unsoul_list_tooltip: "[EmptyScope.ScriptValue('cdol_unsoul_succubus_mastery_level')|0]: [cdol_unsoul_interaction|E]"
   cdol_succubus_conversion_list_tooltip: "[EmptyScope.ScriptValue('cdol_succubus_conversion_succubus_mastery_level')|0]: [cdol_succubus_conversion_interaction|E]"
+  cdol_demonology_list_tooltip: "[EmptyScope.ScriptValue('cdol_succubus_conversion_succubus_mastery_level')|0]: [cdol_demonology|E] (с включенным модулем)"
+  cdol_forcefem_list_tooltip: "[EmptyScope.ScriptValue('cdol_forcefem_succubus_mastery_level')|0]: [cdol_forcefem_interaction|E]"

@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   cdol_reveal_true_colors_decision: "Раскрыть свои истинные цвета"
   cdol_reveal_true_colors_decision_powerful_desc: "Я стала могущественной [GetPlayer.Custom('CdolSuccubusName')],достойной благословений [GetPlayer.Custom('CdolSuccubusPatron')]. Мир будет боятьсяи трепетать передо мной и моими сородичами [GetPlayer.Custom('CdolSuccubusNamePlural')]!"
   cdol_reveal_true_colors_decision_acceptance_desc: "Поскольку моя вера терпимо относитсяк моему роду, кажется, больше нет нужды скрывать моё [GetPlayer.Custom('CdolSuccubusName')] наследие. Теперь я наконец-то могу показать миру свою истинную сущность."
@@ -10,7 +9,9 @@ l_russian:
   cdol_sexual_power_high.t: "Иметь более 100 [cdol_sexual_power_i][cdol_sexual_power|E]"
   cdol_succubi_not_accepted: "Религиозная доктрина враждебна к [GetPlayer.Custom('CdolSuccubusNamePlural')]."
   cdol_succubi_accepted: "Религиозная доктрина благосклонна к [GetPlayer.Custom('CdolSuccubusNamePlural')]."
+  # 0.18 change
   cdol_irreversible_decision: "#warning Раскрытие себя как суккуба будет необратимымдействием и сделает вас злодеем в глазах тех, кто не приемлет колдовства!#!"
+  # 0.18 change end.
   cdol_reveal_true_colors_effect: "Вы раскроете свою истинную сущность как [GetTrait('cdol_succubus').GetName(GetNullCharacter )] миру!"
   cdol_revelation.0001.t: "[GetPlayer.Custom('CdolSuccubusName')|U] Объявлено миру"
   cdol_revelation.0001.t.exposed: "[cdol_succubus_public.GetShortUINamePossessive|U][GetPlayer.Custom('CdolSuccubusName')|U] Природа раскрыта"
@@ -87,3 +88,42 @@ l_russian:
   cdol_revelation.0201.f: "Я влюблен, но мое сердце принадлежит другому..."
   cdol_revelation.0201.g: "Жизнь в кабале притупит [GetPlayer.Custom('CdolSuccubusName')] гордость."
   cdol_enslave_succubus_tt_b: "Вы поработите [attacker.GetShortUIName|U]."
+
+  # 0.18
+  cdol_revelation.0004.desc.budding_godhood_modifier: "With my unignorable greatness and strength, the masses have come to proclaim me as godlike, my rule a reflection of divinity in the flesh."
+  cdol_revelation.0004.desc.budding_deity_modifier: "With my house's, and my own growing powers and piety, my subjects have come to see me as a budding deity in the flesh."
+  cdol_revelation.0004.desc.budding_divinity_modifier: "With my growing powers and piety, my subjects have come to see me as more than just mere flesh, but as an embodiment of divinity itself."
+  cdol_revelation.0004.desc.fallback: "With my growing powers and piety, my subjects have come to see me as more than just mere flesh, but as an embodiment of divinity itself."
+  cdol_revelation.0004.a.budding_godhood_modifier: "To the masses, I am truly [GetModifier( 'piety_level_8' ).GetNameWithTooltip|L]."
+  cdol_revelation.0004.a.budding_deity_modifier: "The masses now see me as a [GetModifier( 'piety_level_7' ).GetNameWithTooltip|L]."
+  cdol_revelation.0004.a.budding_divinity_modifier: "And so I have become [GetModifier( 'piety_level_6' ).GetNameWithTooltip|L]."
+  cdol_revelation.0004.a.fallback: "My godhood increases."
+
+  cdol_revelation.0010.t: "Perils Abound"
+  cdol_revelation.0010.desc: "With my revelation as a [GetPlayer.Custom('CdolSuccubusName')], petty and great kings alike around me have come to see me in a much more negative light. It will be much more a struggle to hold on to power - yet these fools must be made to see the superiority of [succubus.Custom('CdolSuccubusName')]-kind."
+  cdol_revelation.0010.low_opinion: "Every [ruler|E] within diplomatic range will lose #N 200#! opinion of you. #X The news will ripple beyond your diplomatic range in due time.#!"
+  cdol_revelation.0010.murderschemes: "Powerful [rulers|E] will seek to take you down."
+  ## Yes, Green Day reference in big 2026, I know.
+  cdol_revelation.0010.a: "I walk a lonely road..."
+  cdol_revelation.0010.a.flavor: "...the only one that I've ever known."
+  cdol_revelation.0011.t: "A [succubus.Custom('CdolSuccubusName')|U] Amidst"
+  cdol_revelation.0011.desc: "It has come to light that [succubus.GetShortUIName], a vassal of mine, has shown [succubus.GetHerHim]self to be a [succubus.Custom('CdolSuccubusName')]! Letting such a #emp thing#! rule under my banner will surely dismay many of my other vassals - I must do something!"
+  cdol_revelation.0011.a: "[succubus.GetShortUIName] must be banished from my lands."
+  cdol_revelation.0011.b: "Only the oubliette is fitting for such a reviled thing."
+  cdol_revelation.0011.c: "A [succubus.Custom('CdolSuccubusName')] has no business ruling human domains."
+  cdol_revelation.0011.d: "I cannot bring myself to take action, despite all that."
+  cdol_revelation.0012.opening: "To [succubus.GetShortUIName], most reviled [succubus.Custom('CdolSuccubusName')],"
+  cdol_revelation.0012.desc: ""
+  cdol_revelation.0012.banish: "Your demonic heritage, which is of great disgust to my realm, cannot be tolerated. I regret to inform you that you will be banished from [scoped_liege.GetPrimaryTitle.GetNameNoTooltip], effective immediately."
+  cdol_revelation.0012.imprison: "Your demonic heritage, which is of great disgust to my realm, cannot be tolerated. I regret to inform you that you must submit yourself to my dungeons, for only such a place is fitting for your kind."
+  cdol_revelation.0012.revoke: "Your demonic heritage, which is of great disgust to my realm, cannot be tolerated. I regret to inform you that your lands and titles are to be confiscated, effective immediately."
+  cdol_revelation.0012.fallback: "Your demonic heritage is unacceptable."
+  cdol_revelation.0012.a: "I guess I do not have any other choice..."
+  cdol_revelation.0012.b: "Time to show this upstart human who rules."
+  dol_revelation_0010.evict_adventurer_interaction.tt.contracts_invalidated: "Cancels and nullifies any and all [task_contracts|E] you were taking, or might have taken, in the immediate vicinity. You #X will not#! receive contracts in hostile lands, except for criminal ones and ones of those sympathetic to your true nature, and you #X will not#! be able to spawn [task_contracts|E] via holdings at counties whose populace or ruler is hostile."
+  dol_peril_contracts.good: "Contract Bulletin Available"
+  dol_peril_contracts.good.tt: "As you have arrived at a locale sympathetic - or at least not openly hostile to your kind - you can find new contracts at the [holding|E] again."
+  dol_peril_contracts.bad: "Contract Bulletin Unavailable"
+  dol_peril_contracts.bad.tt: "As you have arrived at a locale unsympathetic to your kind, you find that contracts have dried up - at least for you."
+
+  cdol_revelation.0011.flavor.accept: "If [succubus.GetShortUIName] does not agree to your demands, [succubus.GetSheHe] will declare a revolt against you!\nIf [succubus.GetShortUIName] agrees to your demands, the effects below will happen:"

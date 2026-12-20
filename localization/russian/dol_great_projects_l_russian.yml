@@ -58,11 +58,6 @@
   poi_dol_hanging_gardens: "[GetDistrictType('cdol_hanging_gardens_great_project_01_district').GetName|V]"
   poi_dol_hanging_gardens.visit: "Visited $poi_dol_hanging_gardens$"
 
-  # in eden_struggle actually.
-  cdol_hanging_gardens_great_project: "$cdol_hanging_gardens_02$"
-  building_type_cdol_hanging_gardens_great_project: "$building_type_cdol_hanging_gardens_01$"
-  cdol_hanging_gardens_great_project_desc: "$cdol_hanging_gardens_02_desc$"
-
   # Events
   cdol_building.0100.t: "A Wonder of the World"
   cdol_building.0100.desc: "The renowned Hanging Gardens that dazzled peoples of antiquity have been brought back to the city it belonged, as curious eyes from all four corners of the world flocked to see the monument. With its completion, the great city of Babylon is truly reborn."

@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   cdol_succubus_mastery: "Мастерство Суккуба"
   cdol_succubus_mastery_desc: "Бонусы за [cdol_succubus_mastery_level|E]:"
   cdol_diplomacy_drained_modifier: "Exhausted"
@@ -56,7 +55,7 @@ l_russian:
   cdol_succubus_legacy_sanctifier: "#D;font:Font_Milonga Благочестивый Освятитель#!"
   cdol_succubus_legacy_sanctifier_desc: "Непоколебимый и с твёрдой верой, Благочестивый Освятитель не остановится, пока каждый неверующий не будет поставлен на колени."
   # 0.12 ADDITIONS END
-  # 0.13 ADDITIONS 
+  # 0.13 ADDITIONS
   cdol_distracted_commander: "Рассеянный командир"
   cdol_distracted_commander_desc: "Будь то из-за рассеянности или физической неспособности, способность этого персонажа непосредственно командовать войсками значительно снизилась."
   cdol_distracted_commander_minor: "Рассеянный командир"
@@ -111,3 +110,47 @@ l_russian:
   dol_sealed_womb_desc: "Этот персонаж контролировал свой цикл фертильности, чтобы предотвратить нежелательные беременности."
   abbess_of_san_salvatore_modifier: "Игуменья Сан-Сальваторе"
   abbess_of_san_salvatore_modifier_desc: "В юном возрасте став аббатисой монастыря Сан-Сальваторе в Брешии, этот персонаж был явно отправлен в духовенство, чтобы тайно скрыть его от глаз общественности. @alert_icon! #emp;color_yellow Этот модификатор можно удалить только отказавшись исследовать свое наследие, или завершив тайну своего наследия и решив отправиться навстречу своей судьбе.#!"
+  # 0.16
+  scheme_target_infertile_modifier: "Отсутствие мужественности"
+  scheme_target_infertile_modifier_desc: "Плодовитость цели была истощена, что облегчило достижение мистического перехода."
+  target_infertile_modifier: "Внезапное бесплодие"
+  target_infertile_modifier_desc: "Этот персонаж обнаруживает, что лишен сексуальной энергии."
+  scheme_target_feminine_mannerisms_modifier: "Женственные манеры"
+  scheme_target_feminine_mannerisms_modifier_desc: "Цель переняла некоторые женские манеры от придворных дам, что облегчает процесс мистического перехода."
+  target_feminine_mannerisms_modifier: "Принял женственные манеры"
+  target_feminine_mannerisms_modifier_desc: "Этот персонаж перенял некоторые манеры, часто считающиеся женственными, к большому недоумению окружающих."
+  cdol_succubus_reinforce_secrecy_bonus_modifier: "Покров тайны"
+  cdol_succubus_reinforce_secrecy_bonus_modifier_desc: "#D;emp Мастерство инициатора в использовании силы обеспечивает дополнительную секретность его интриг.#!"
+  # 0.17.1.1
+  dol_ld3_succubus_sancta_modifier: "Плотская Санкта"
+  dol_ld3_succubus_sancta_modifier_desc: ""
+
+  # 0.18
+  cdol_lilitya_kalmallkinam: "Lilitya Kalmallkinam"
+  cdol_lilitya_kalmallkinam_desc: "This character has proclaimed themselves to be the Kalmallkinam, vanquisher of darkness, and derived their authority from the figure of Lilit, the elegant and sensual one."
+  dol_shambhala_hegemony_encouragement: "Enticed Development"
+  dol_shambhala_hegemony_encouragement_desc: "The ruler of these lands have spent a heavy stipend, attracting peoples to these lands to grow and develop the towns and cities."
+  cdol_health_drained_big_modifier: "Великое недомогание"
+  cdol_health_drained_big_modifier_desc: "$cdol_health_drained_modifier_desc$"
+  dol_steppe_throne_modifier: "Трон Бескрайнего Неба"
+  dol_steppe_throne_modifier_desc: "Это столица объединенной тюркской гегемонии, неоспоримый мегаполис степных просторов."
+
+  # 0.18 new
+  cdol_revelation_perils_modifier: "Опасности откровения"
+  cdol_revelation_perils_modifier_desc: "Этот персонаж был разоблачен как демоническая сущность и неминуемо столкнется с множеством опасностей и негативной реакцией со стороны враждебных сил земного мира."
+  cdol_has_not_paid_ius_carnalis_modifier: "Плотская дань не уплачена"
+  cdol_has_not_paid_ius_carnalis_modifier_desc: "Этот персонаж не подчинился своему сюзерену сексуально по достижении совершеннолетия, вопреки законам этой земли."
+  cdol_has_paid_ius_carnalis_modifier: "Плотская благодать"
+  cdol_has_paid_ius_carnalis_modifier_desc: "Этот персонаж подчинился своему сюзерену сексуально по достижении совершеннолетия, как велят законы этой земли, и получил за это награду."
+
+  cdol_tgp_libidinist_aspect: "Аспект чувственности"
+  cdol_tgp_libidinist_aspect_desc: "Этот персонаж воплощает собой чувственные аспекты своего дома, обвивая множество любовников вокруг своих пальцев."
+  cdol_tgp_libidinist_aspect_count_desc: "Добавляется за каждого персонажа в статусе [lover|E] (макс. [GetPlayer.MakeScope.ScriptValue('cdol_tgp_libidinist_aspect_lover_count_max')|V0])"
+
+  # 0.18.1
+  cdol_life_drained_massive_modifier: "Life Devoured"
+  cdol_life_drained_massive_modifier_desc: "This character is stricken by a bout of illness, as if part of them has been devoured away."
+
+  #0.18.5.3
+  cdol_old_age_succubus_prowess_offset: "Renewed Vitality"
+  cdol_old_age_succubus_prowess_offset_desc: ""

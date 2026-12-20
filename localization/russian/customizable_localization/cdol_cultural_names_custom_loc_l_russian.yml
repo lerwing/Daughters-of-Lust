@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   cdol_succubus: "суккуб"
   cdol_succubus_cap: "Суккуб"
   cdol_succubus_plural: "суккубы"
@@ -28,8 +27,18 @@ l_russian:
   cdol_baobhan_sith: "баобхан ситх"
   cdol_baobhan_sith_cap: "Баобхан Сит"
   cdol_baobhan_sith_plural: "баобхан ситх"
-  cdol_baobhan_sith_patron: "глушь"          # idfk tbh it's the scottish highlands
+  cdol_baobhan_sith_patron: "глушь" # idfk tbh it's the scottish highlands
   cdol_baobhan_sith_game_concept: "[cdol_baobhan_sith|E]"
+  cdol_huldra: "хульдра"
+  cdol_huldra_cap: "Хульдра"
+  cdol_huldra_plural: "хульдры"
+  cdol_huldra_patron: "$cdol_succubus_patron$" # Etymology wise, Huld - but Lilith is a much funnier choice + actually attested by certain legends (albeit definitely outside of CK3 timeframe)
+  cdol_huldra_game_concept: "[cdol_huldra|E]"
+  cdol_ulda: "ульда"
+  cdol_ulda_cap: "Ульда"
+  cdol_ulda_plural: "ульды"
+  cdol_ulda_patron: "$cdol_succubus_patron$" # Etymology wise, Huld - but Lilith is a much funnier choice + actually attested by certain legends (albeit definitely outside of CK3 timeframe)
+  cdol_ulda_game_concept: "[cdol_ulda|E]"
   cdol_demoness: "демоница"
   cdol_demoness_cap: "Демоница"
   cdol_demoness_plural: "демоницы"

@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   nick_cdol_the_succubus: "[CHARACTER.Custom('CdolSuccubusName')|U]"
   nick_cdol_the_succubus_of_location: "[CHARACTER.Custom('CdolSuccubusName')|U] из [CHARACTER.GetCapitalLocation.GetTitle.GetBaseNameNoTierNoTooltip]"
   nick_cdol_the_queen_of_succubi: "[CHARACTER.Custom('GetQueenKing')|U] [CHARACTER.Custom('CdolSuccubusNamePlural')|U]"

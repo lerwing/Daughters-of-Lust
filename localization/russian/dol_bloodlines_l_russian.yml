@@ -1,7 +1,7 @@
 ﻿l_russian:
   # Compatibility with the Bloodlines mod by Saltfish, zswzxc and 放生莲 (https://steamcommunity.com/sharedfiles/filedetails/?id=3121464709)
   dol_bloodline_desc_invisible: "血脉" # Do not change/translate - breaks scripted gui otherwise
-  dol_bloodline_desc_no: ""  
+  dol_bloodline_desc_no: ""
   # DOL's localization starts here
   ## Additional localization so that these "traits" show up with desc if Bloodlines are not loaded.
   ### The scripted GUI here is necessary to parse the condition to check for the global var of Historical Bloodlines - parsing it directly in traits cause CTD

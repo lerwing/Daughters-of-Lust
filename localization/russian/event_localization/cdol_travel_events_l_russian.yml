@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   cdol_travel.0001.t: "Восхитительное лакомство"
   cdol_travel.0001.desc: "Остановившись в [location.GetName], нас угостили местнымиделикатесами, которые были особенно вкусны. Попутчики сообщили мне, что использовалсяособый ингредиент, так называемая #italic [ROOT.Char.Custom( 'CdolSuccubusName')] пыль#!, которая усиливала вкус.\n\n[ROOT.Char.Custom( 'CdolSuccubusName' )|U] пыль? Нелепая мысль, даже намекать на их существование. Но еда действительно особенновосхитительна, и если бы я мог привезти это домой, я бы определенно поразил двор.В качестве альтернативы, я мог бы просто задержаться подольше и насладиться едой."
   cdol_travel.0001.a: "Насладиться и попробовать еду."
@@ -31,3 +30,25 @@ l_russian:
   cdol_travel.0006.t: "Последствия"
   cdol_travel.0006.desc: "В конце концов, на следующее утро вы обнаружили, что фигура исчезла — рядом с вами лежала лишь коробка: возможно, в знак благодарности?"
   cdol_travel.0006.a: "Вы осторожно открываете коробку..."
+
+  # 0.18 - sexual tribute stuff
+  ## These two sets are effectively the same - only that actor and recipient are swapped around
+  cdol_travel.1000.opening: "[recipient.Custom2('AppropriateGreeting', ROOT.Char )]"
+  cdol_travel.1000.desc: "Разумеется, я принесу своему правителю ([actor.GetTitleAsNameNoTooltip]) самую чувственную и изысканную дань своего тела.\n\nНаше путешествие начинается, и я с нетерпением жду возможности провести время в локации [actor.GetCapitalLocation.GetName]."
+  cdol_travel.1000.a: "Превосходно."
+  cdol_travel.1001.t: "У ворот персонажа [actor.GetShortUINamePossessiveNoTooltip]"
+  cdol_travel.1001.desc: "Я прибыла в локацию [actor.GetCapitalLocation.GetTitle.GetNameNoTierNoTooltip], столицу моего сюзерена [actor.GetShortUINameNoTooltip], чтобы выразить почтение. В отличие от обычных подношений золотом или сокровищами, [actor.GetShortUINameNoTooltip] в силу своей... #emp уникальной#! природы потребовал от вассалов вступить с ним в соитие."
+  cdol_travel.1001.a: "Если я обязана."
+  cdol_travel.1002.t: "Плотская дань вассала [recipient.GetShortUINamePossessiveNoTooltip]"
+  cdol_travel.1002.desc: "[recipient.GetShortUINameNoTooltipNoFormat], мой вассал в землях [recipient.GetPrimaryTitle.GetNameNoTooltip], прибыл(а) к моим воротам, дабы подчиниться мне сексуально в соответствии с законами моей страны. Мои фрейлины проводили его(ее) ([recipient.GetFirstNameNoTooltip]) в мои покои; и когда мы наконец остались наедине, он(а) взглянул(а) на меня с вожделением и начал(а) разоблачаться..."
+  cdol_travel.1002.a: "Хорошо быть правителем ранга [ROOT.Char.GetTitleTierName]."
+
+  cdol_travel.1010.opening: "[actor.Custom2('AppropriateGreeting', ROOT.Char )]"
+  cdol_travel.1010.desc: "Разумеется, я принесу своему правителю ([recipient.GetTitleAsNameNoTooltip]) самую чувственную и изысканную дань своего тела.\n\nНаше путешествие начинается, и я с нетерпением жду возможности провести время в локации [recipient.GetCapitalLocation.GetName]."
+  cdol_travel.1010.a: "Превосходно."
+  cdol_travel.1011.t: "У ворот персонажа [recipient.GetShortUINamePossessiveNoTooltip]"
+  cdol_travel.1011.desc: "Я прибыла в локацию [recipient.GetCapitalLocation.GetTitle.GetNameNoTierNoTooltip], столицу моего сюзерена [recipient.GetShortUINameNoTooltip], чтобы выразить почтение. В отличие от обычных подношений золотом или сокровищами, [recipient.GetShortUINameNoTooltip] в силу своей... #emp unique#! природы потребовал от вассалов вступить с ним в соитие."
+  cdol_travel.1011.a: "Если я обязана."
+  cdol_travel.1012.t: "Плотская дань вассала [actor.GetShortUINamePossessiveNoTooltip]"
+  cdol_travel.1012.desc: "[actor.GetShortUINameNoTooltipNoFormat], мой вассал в землях [actor.GetPrimaryTitle.GetNameNoTooltip], прибыл к моим воротам, дабы подчиниться мне сексуально в соответствии с законами моей страны. Мои фрейлины проводили его ([actor.GetFirstNameNoTooltip]) в мои покои; и когда мы наконец остались наедине, он взглянул на меня с вожделением и начал разоблачаться..."
+  cdol_travel.1012.a: "Хорошо быть правителем ранга [ROOT.Char.GetTitleTierName]."

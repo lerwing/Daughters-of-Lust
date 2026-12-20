@@ -1,6 +1,5 @@
-﻿#! Translated with Gemini
-l_russian:
-  #! 0.13 CHANGE - Changed color from #X (red) to #D (debug pink)
+﻿l_russian:
+  # 0.13 CHANGE - Changed color from #X (red) to #D (debug pink)
   game_rule_category_cdol: "@cdol_icon! #D Daughters of Lust#!"
   rule_cdol_start_scenario: "@cdol_icon! #D Daughters of Lust:#! Начальный сценарий"
   setting_cdol_start_scenario_none: "Нет"
@@ -43,7 +42,7 @@ l_russian:
   setting_cdol_demonology_disabled_desc: "Модуль #D Демонологии#! не будет активен."
   setting_cdol_demonology_enabled: "#high Включено#!"
   setting_cdol_demonology_enabled_desc: "Модуль #D Демонология#! будет активен, позволяяпризывать именованных демонов, джиннов и якши (и безымянных духов для других)для вселения в придворных."
-  #! 0.10 ADDITIONS
+  # 0.10 ADDITIONS
   rule_cdol_game_setting: "@cdol_icon! #D Daughters of Lust:#! Настройки игры"
   setting_cdol_game_setting_vanilla: "Ванильный/Землеподобный"
   setting_cdol_game_setting_vanilla_desc: "Выберите эту настройку, если вы играетев стандартном историческом средневековом сеттинге Crusader Kings 3, или в другихсеттингах, происходящих на Земле (таких как The Fallen Eagle), при условии, чтоэто не сильно изменяет карту."
@@ -92,7 +91,8 @@ l_russian:
   setting_cdol_outerworld_phase_limit_default_desc: "Без изменений. Фаза изменитсяв среднем через 30 лет при стандартной скорости фазы и пределе прогресса."
   setting_cdol_outerworld_phase_limit_more: "Быстрее"
   setting_cdol_outerworld_phase_limit_more_desc: "Лимит накопления прогресса уменьшенна 50%."
-  #! 0.14
+  # 0.14
+  ## 0.17 edits for these - translation notes
   rule_cdol_expedition_site_cap: "@cdol_icon! #D Daughters of Lust:#! [dol_expedition|E] Лимит мест"
   setting_cdol_expedition_site_cap_none: "Нет порождений"
   setting_cdol_expedition_site_cap_none_desc: "[Concept('dol_expedition','Места экспедиций')|E] не появляются. Приобрести [dol_reliquary_i] [dol_reliquaries|E] будетвозможно только путем покупки за очень большую цену."
@@ -119,7 +119,7 @@ l_russian:
   setting_cdol_expedition_site_expedition_count_much_more_desc: "У [Concept('dol_expedition','Место экспедиции')|E] есть шанс обрушиться после #V 12#! попыток экспедиции."
   setting_cdol_expedition_site_expedition_count_uncapped: "Без ограничений"
   setting_cdol_expedition_site_expedition_count_uncapped_desc: "[Concept('dol_expedition','Места экспедиций')|E] всегда будут доступны. Это также означает, что новые объекты никогдане будут найдены после достижения лимита, установленного правилом $rule_cdol_expedition_site_cap$."
-  #! TEST
+  # TEST
   game_rule_category_cdol_outerworld: "@cdol_icon! #D Daughters of Lust:#! #D Аутэрвельт #!"
   game_rule_category_cdol_rne: "@cdol_icon! #D Daughters of Lust:#! #E Экспедиции #!"
   game_rule_category_cdol_compat: "@cdol_icon! #D Daughters of Lust:#! #D Совместимость#!"
@@ -133,3 +133,188 @@ l_russian:
   setting_cdol_sd2_comp_check_no_desc: "Sappho's Daughter II не включен в плейсете"
   setting_cdol_sd2_comp_check_yes: "Активно"
   setting_cdol_sd2_comp_check_yes_desc: "Sappho's Daughter II включен в плейсете"
+
+  # 0.18.6
+  rule_cdol_cambion_creation: "@cdol_icon! #D Дочери Похоти:#! Создание камбионов"
+  setting_cdol_cambion_creation_enabled: "#high Включено (По умолчанию)#!"
+  setting_cdol_cambion_creation_enabled_desc: "[Concept('cdol_cambion','Cambions')|E] могут быть созданы путем вступления в сексуальные отношения в быстрой последовательности сначала с мужчиной, а затем с женщиной."
+  setting_cdol_cambion_creation_disabled: "Отключено"
+  setting_cdol_cambion_creation_disabled_desc: "[Concept('cdol_cambion','Cambions')|E] не будут создаваться."
+
+  # 0.15
+  rule_cdol_cambion_negative: "@cdol_icon! #D Daughters of Lust:#! Камбионское разложение"
+  setting_cdol_cambion_negative_enabled: "#high Включено (По умолчанию)#!"
+  setting_cdol_cambion_negative_enabled_desc: "Камбионы имеют шанс унаследовать отрицательные генетические черты, отсутствующие у изначального родителя (родителей)."
+  setting_cdol_cambion_negative_disabled: "Отключено"
+  setting_cdol_cambion_negative_disabled_desc: "Камбионы, несущие отрицательные генетические черты, отсутствующие у исходного родителя (родителей), значительно уменьшаются. Из-за особенностей работы CK3 это не может гарантировать 100% отключение, так как отрицательные черты все еще могут появляться случайным образом."
+
+  rule_cdol_heresy_timer: "@cdol_icon! #D Daughters of Lust:#! Частота ереси"
+  setting_cdol_heresy_timer_disabled: "Отключено"
+  setting_cdol_heresy_timer_disabled_desc: "Некоторые лилитистские веры никогда не будут появляться как ереси."
+  setting_cdol_heresy_timer_default: "Пылкий"
+  setting_cdol_heresy_timer_default_desc: "Некоторые лилитистские веры могут появляться как ереси, с интервалом не менее #V 10#! лет между каждой для каждой веры, при соблюдении обычных условий низкой набожности. #X Это может сделать большинство, если не все, ереси лилитистскими.#!"
+  setting_cdol_heresy_timer_long: "Чаще"
+  setting_cdol_heresy_timer_long_desc: "Некоторые лилитистские веры могут появляться как ереси, с интервалом не менее #V 20#! лет между каждой для каждой веры, при условии обычных низких условий рвения. #X Это может сделать большинство, если не все, ереси лилитистскими.#!"
+  setting_cdol_heresy_timer_very_long: "По умолчанию"
+  setting_cdol_heresy_timer_very_long_desc: "Некоторые лилитистские веры могут появляться как ереси, с интервалом не менее #V 30#! лет между каждой для каждой веры, при условии обычных низких условий рвения."
+  setting_cdol_heresy_timer_astronomically_long: "Реже"
+  setting_cdol_heresy_timer_astronomically_long_desc: "Некоторые лилитистские веры могут появляться как ереси, с интервалом не менее #V 50#! лет между каждой для каждой веры, при условии обычных низких условий рвения."
+  setting_cdol_heresy_timer_ridiculously_long: "Редкий"
+  setting_cdol_heresy_timer_ridiculously_long_desc: "Некоторые лилитистские веры могут появляться как ереси, с интервалом не менее #V 100#! лет между каждой для каждой веры, при соблюдении обычных условий низкой набожности."
+
+  rule_cdol_arwa_content: "Арва ас-Сулайхи (Закладка 1066)"
+  setting_cdol_arwa_content_enabled: "Включено"
+  setting_cdol_arwa_content_enabled_desc: "Цепочка событий, ускоряющая смерть Али и Ахмада ас-Сулайхи, всегда будет происходить, позволяя Арве ас-Сулайхи прийти к власти в течение десятилетия (если она жива)."
+  setting_cdol_arwa_content_enabled_player: "Включено (без ИИ)"
+  setting_cdol_arwa_content_enabled_player_desc: "Цепочка событий для ускорения смерти Али и Ахмада ас-Сулайхи произойдет только в том случае, если игрок выберет правителя Таиза в 1066 году, что позволит Арве ас-Сулайхи прийти к власти в течение десятилетия (если она жива)."
+  setting_cdol_arwa_content_disabled: "Отключено"
+  setting_cdol_arwa_content_disabled_desc: "Цепочка событий для ускорения смерти Али и Ахмада ас-Сулайхи никогда не произойдет. #N Не рекомендуется, если вы хотите играть за Арву ас-Сулайхи.#!"
+
+  # 0.16
+  rule_cdol_carn_dt_epidemics: "@cdol_icon! #D Daughters of Lust:#! Эпидемии частей тела"
+  setting_cdol_carn_dt_epidemics_enabled: "Включено"
+  setting_cdol_carn_dt_epidemics_enabled_desc: "Эпидемии, вызывающие увеличение или уменьшение размера груди или пенисов, могут иногда случаться."
+  setting_cdol_carn_dt_epidemics_disabled: "Отключено"
+  setting_cdol_carn_dt_epidemics_disabled_desc: "Эпидемии, вызывающие увеличение или уменьшение размера груди или пенисов, не будут происходить."
+
+  # 0.17
+  rule_cdol_expedition_site_expedition_cooldown: "@cdol_icon! #D Daughters of Lust:#! [dol_expedition|E] Перезарядка места"
+  setting_cdol_expedition_site_expedition_cooldown_none: "Нет"
+  setting_cdol_expedition_site_expedition_cooldown_none_desc: "Не будет задержки перед повторным посещением места экспедиции после последней экспедиции."
+  setting_cdol_expedition_site_expedition_cooldown_muchmuch_less: "Значительно уменьшено"
+  setting_cdol_expedition_site_expedition_cooldown_muchmuch_less_desc: "Экспедиция [dol_expedition|E] не может быть проведена на том же месте экспедиции в течение #V 12 месяцев#! после последней экспедиции."
+  setting_cdol_expedition_site_expedition_cooldown_much_less: "Умеренно уменьшено"
+  setting_cdol_expedition_site_expedition_cooldown_much_less_desc: "Экспедиция [dol_expedition|E] не может быть проведена на том же месте #V 18 месяцев#! после последней экспедиции."
+  setting_cdol_expedition_site_expedition_cooldown_less: "Уменьшено"
+  setting_cdol_expedition_site_expedition_cooldown_less_desc: "Экспедиция [dol_expedition|E] не может быть проведена на том же месте #V 24 месяца#! после последней экспедиции."
+  setting_cdol_expedition_site_expedition_cooldown_default: "По умолчанию"
+  setting_cdol_expedition_site_expedition_cooldown_default_desc: "Экспедиция [dol_expedition|E] не может быть проведена на том же месте экспедиции в течение #V 30 месяцев#! после последней экспедиции, как это было по умолчанию в DOL."
+  setting_cdol_expedition_site_expedition_cooldown_more: "Увеличено"
+  setting_cdol_expedition_site_expedition_cooldown_more_desc: "Экспедиция [dol_expedition|E] не может быть проведена на том же месте #V 36 месяцев#! после последней экспедиции."
+  setting_cdol_expedition_site_expedition_cooldown_much_more: "Умеренно увеличено"
+  setting_cdol_expedition_site_expedition_cooldown_much_more_desc: "Экспедиция [dol_expedition|E] не может быть проведена на том же месте экспедиции в течение #V 48 месяцев#! после последней экспедиции."
+  setting_cdol_expedition_site_expedition_cooldown_muchmuch_more: "Значительно увеличено"
+  setting_cdol_expedition_site_expedition_cooldown_muchmuch_more_desc: "Экспедиция [dol_expedition|E] не может быть проведена на том же месте #V 60 месяцев#! после последней экспедиции."
+
+  rule_cdol_khadimiyya_alignment: "@cdol_icon! #D Daughters of Lust:#! Выравнивание веры Хадимистов"
+  setting_cdol_khadimiyya_alignment_default: "По умолчанию"
+  setting_cdol_khadimiyya_alignment_default_desc: "Хадимизм/аль-Хадимийя будет считаться шиитской верой и использовать Шиитский халифат в качестве религиозного главы."
+  setting_cdol_khadimiyya_alignment_own_hof: "Шииты с собственным религиозным главой"
+  setting_cdol_khadimiyya_alignment_own_hof_desc: "Хадимизм/аль-Хадимийя будет считаться шиитской верой, но будет использовать свой собственный титул религиозного главы."
+  setting_cdol_khadimiyya_alignment_zandaqa: "Зандака"
+  setting_cdol_khadimiyya_alignment_zandaqa_desc: "Хадимизм/аль-Хадимийя будет считаться верой Зандака."
+
+  rule_cdol_ic: "@cdol_icon! #D Daughters of Lust:#! [GetTrait('cdol_succubus_child').GetName( GetNullCharacter )]"
+  setting_cdol_ic_disabled: "Отключено"
+  setting_cdol_ic_disabled_desc: "[GetTrait('cdol_succubus_child').GetName( GetNullCharacter )] не будет происходить."
+  setting_cdol_ic_enabled: "Включено"
+  setting_cdol_ic_enabled_desc: "[GetTrait('cdol_succubus_child').GetName( GetNullCharacter )] произойдет."
+
+  # 0.18
+  rule_cdol_succubus_revelation_hard_mode: "@cdol_icon! #D Дочери похоти:#! Опасности откровения"
+  setting_cdol_succubus_revelation_hard_mode_enabled: "Включено"
+  setting_cdol_succubus_revelation_hard_mode_enabled_desc: "Раскрытие сущности среди неверных вызовет крайнее презрение, появление воинственных и враждебных соседей, а также непокорное население, и все они будут стремиться свергнуть вас."
+  setting_cdol_succubus_revelation_hard_mode_enabled_player: "Включено (Только для игрока)"
+  setting_cdol_succubus_revelation_hard_mode_enabled_player_desc: "Раскрытие сущности суккуба-игрока среди неверных вызовет крайнее презрение, появление воинственных и враждебных соседей, а также непокорное население, и все они будут стремиться свергнуть вас."
+  setting_cdol_succubus_revelation_hard_mode_enabled_ai: "Включено (Только для ИИ)"
+  setting_cdol_succubus_revelation_hard_mode_enabled_ai_desc: "Раскрытие сущности суккуба-ИИ среди неверных вызовет крайнее презрение, появление воинственных и враждебных соседей, а также непокорное население, и все они будут стремиться свергнуть их. Игроки не затронуты."
+  setting_cdol_succubus_revelation_hard_mode_disabled: "Выключено (По умолчанию)"
+  setting_cdol_succubus_revelation_hard_mode_disabled_desc: "Никаких дополнительных опасностей не будет наложено на раскрытого суккуба в момент разоблачения, как и в предыдущих версиях мод Daughters of Lust."
+
+  rule_cdol_poi_holy_site: "@cdol_icon! #D Дочери похоти:#! Интересные места ([points_of_interest|E]) возле святых мест ([holy_site|E])"
+  setting_cdol_poi_holy_site_disabled: "$setting_cdol_ic_disabled$"
+  setting_cdol_poi_holy_site_disabled_desc: "Интересные места ([points_of_interest|E]) возле святых мест ([holy_site|E]) не будут появляться."
+  setting_cdol_poi_holy_site_enabled: "$setting_cdol_ic_enabled$"
+  setting_cdol_poi_holy_site_enabled_desc: "Объект типа [point_of_interest|E] будет доступен для каждого святого места ([holy_site|E]) лилититской веры."
+
+  rule_cdol_poi_expedition: "@cdol_icon! #D Дочери похоти:#! Интересные места ([points_of_interest|E]) локации [Concept('dol_expedition','Expedition Site')|E]"
+  setting_cdol_poi_expedition_disabled: "$setting_cdol_ic_disabled$"
+  setting_cdol_poi_expedition_disabled_desc: "Интересные места ([points_of_interest|E]) локации [Concept('dol_expedition','Expedition Site')|E] не будут появляться."
+  setting_cdol_poi_expedition_enabled: "$setting_cdol_ic_enabled$"
+  setting_cdol_poi_expedition_enabled_desc: "Объект типа [point_of_interest|E] будет доступен для каждой локации [Concept('dol_expedition','Expedition Site')|E]."
+
+  ## 0.18.1
+  rule_dol_religions_scatter: "@cdol_icon! #D Daughters of Lust:#! Lilithist Faith Scattering"
+  setting_dol_religions_scatter_disabled: "Disabled (default)"
+  setting_dol_religions_scatter_disabled_desc: "Lilithist faiths will not be randomly scattered on the map at the start of the game."
+  setting_dol_religions_scatter_enabled: "Enabled"
+  setting_dol_religions_scatter_enabled_desc: "Each faith added by #D Daughters of Lust:#! will appear on the map in the vicinity of a random faith holy site, numbering 4-6 counties. #X Life may be slightly more difficult for the Byzantine emperor.#!"
+
+  # 0.18.6
+  game_rule_category_dol_aug: "@cdol_icon! #D DOL:#! [dol_augment_i] [dol_augments|E]"
+  rule_cdol_augments_fail_chance: "@cdol_icon! #D Дочери Похоти:#! Шанс неудачи [dol_augment_i] аугмента ([dol_augment|E])"
+  setting_cdol_augments_fail_chance_disabled: "Отключено"
+  setting_cdol_augments_fail_chance_disabled_desc: "[dol_augments|E] всегда будут успешными."
+  setting_cdol_augments_fail_chance_enabled: "Включено (По умолчанию)"
+  setting_cdol_augments_fail_chance_enabled_desc: "[dol_augments|E] имеют шанс провалиться или завершиться #X критической неудачей#!, который увеличивается с количеством существующих [dol_augments|E] в артефакте ([artifact|E])."
+
+  rule_building_religion_restrictions: "Религиозное требование для [special_district|E]"
+  setting_building_no_religion_restrictions_enabled: "Не требуется"
+  setting_building_no_religion_restrictions_enabled_desc: "Особые постройки, обычно требующие правильной религии или наличия у графства статуса святого места, больше не будут их требовать."
+  setting_building_no_religion_restrictions_disabled: "Требуется"
+  setting_building_no_religion_restrictions_disabled_desc: "Особые постройки с требованиями, связанными с религией, сохраняют свои требования."
+  rule_building_tech_restrictions: "Требование инноваций для [special_district|E]"
+  setting_building_no_tech_restrictions_enabled: "Не требуется"
+  setting_building_no_tech_restrictions_enabled_desc: "Особые постройки, обычно требующие определенных инноваций ([innovations|E]), больше не будут требовать указанную инновацию."
+  setting_building_no_tech_restrictions_disabled: "Требуется"
+  setting_building_no_tech_restrictions_disabled_desc: "Особые постройки, обычно требующие определенных инноваций ([innovations|E]), сохраняют свои требования."
+
+  # 0.19.1
+  rule_cdol_ic_target: "@cdol_icon! #D Daughters of Lust:#! Выбор цели для [GetTrait('cdol_succubus_child').GetName( GetNullCharacter )]"
+  setting_cdol_ic_target_allow_self: "Разрешить на себя (по умолчанию)"
+  setting_cdol_ic_target_allow_self_desc: "После открытия взаимодействия $cdol_immaculate_conception_usable_interaction$ [cdol_succubus|E] сможет использовать его на себе, чтобы зачать ребенка с чертой [GetTrait('cdol_succubus_child').GetName( GetNullCharacter )], но с задержкой на восстановление. Прежнее поведение."
+  setting_cdol_ic_target_forbid_self: "Запретить на себя"
+  setting_cdol_ic_target_forbid_self_desc: "[cdol_succubus|E] ни при каких обстоятельствах не сможет использовать взаимодействие $cdol_immaculate_conception_usable_interaction$ на себе. Самопроизвольная беременность детьми с чертой [GetTrait('cdol_succubus_child').GetName( GetNullCharacter )] происходить не будет."
+  cdol_immaculate_conception_interaction_selfpreg_tt: "#X Вы уже недавно зачали ребенка в одиночку и не сможете сделать это снова до [GetCurrentDateWithDiff( GetVarTimeRemaining( GetPlayer.MakeScope, 'recently_impregnated_self') )|V] (осталось [RemainingTime('recently_impregnated_self')|V])#!"
+
+  # 0.19.4
+  rule_dol_succubus_artifact_availability: "@cdol_icon! #D Дочери похоти:# Доступность уникальных [artifact|E]"
+  setting_dol_succubus_artifact_availability_succonly: "Ограниченная"
+  setting_dol_succubus_artifact_availability_succonly_desc: "Только [cdol_succubi|E] и [dol_ntls_fox_spirit|E] смогут находить уникальные [artifacts|E] через [Concept('dol_expedition','Экспедиции')|E] и [dol_reliquary_i] [dol_reliquaries|E]"
+  setting_dol_succubus_artifact_availability_all: "Все (по умолчанию)"
+  setting_dol_succubus_artifact_availability_all_desc: "Все персонажи смогут находить уникальные [artifacts|E] через [Concept('dol_expedition','Экспедиции')|E] и [dol_reliquary_i] [dol_reliquaries|E]"
+
+  # 0.19.5
+  rule_cdol_expedition_site_locs_setting: "@cdol_icon! #D Дочери похоти:#! Постоянное распределение [Concept('dol_expedition','Expedition Site')|E]"
+  setting_cdol_expedition_site_locs_setting_vanilla: "Ваниль/Земной тип (по умолчанию)"
+  setting_cdol_expedition_site_locs_setting_vanilla_desc: "[Concept('dol_expedition','Expedition Sites')|E] распределяются на основе ванильной карты Crusader Kings III. Рекомендуется для обычной игры, а также для тотальных конверсий на основе Земли, таких как Princes of Darkness или The Fallen Eagle. Используется по умолчанию в случае сбоя."
+  setting_cdol_expedition_site_locs_setting_ate: "After The End"
+  setting_cdol_expedition_site_locs_setting_ate_desc: "[Concept('dol_expedition','Expedition Sites')|E] распределяются на основе карты Америк, представленной в модификации After the End."
+  setting_cdol_expedition_site_locs_setting_agot: "A Game of Thrones"
+  setting_cdol_expedition_site_locs_setting_agot_desc: "[Concept('dol_expedition','Expedition Sites')|E] распределяются на основе карты Вестероса и Эссоса, представленной в модификации A Game of Thrones."
+  setting_cdol_expedition_site_locs_setting_lotr: "Властелин колец"
+  setting_cdol_expedition_site_locs_setting_lotr_desc: "[Concept('dol_expedition','Expedition Sites')|E] распределяются на основе карты Средиземья, представленной в модификации LotR: Realms in Exile."
+  setting_cdol_expedition_site_locs_setting_warcraft: "Warcraft: Guardians of Azeroth"
+  setting_cdol_expedition_site_locs_setting_warcraft_desc: "[Concept('dol_expedition','Expedition Sites')|E] распределяются на основе карты Азерота, представленной в модификации Warcraft: Guardians of Azeroth."
+  setting_cdol_expedition_site_locs_setting_calradian: "Calradian Kings"
+  setting_cdol_expedition_site_locs_setting_calradian_desc: "[Concept('dol_expedition','Expedition Sites')|E] are spread based on the map of Calradia of Mount & Blade as depicted in Calradian Kings"
+  setting_cdol_expedition_site_locs_setting_shogunate: "Shogunate"
+  setting_cdol_expedition_site_locs_setting_shogunate_desc: "[Concept('dol_expedition','Expedition Sites')|E] распределяются на основе карты Японии, представленной в модификации Shogunate."
+  setting_cdol_expedition_site_locs_setting_godherja: "Godherja"
+  setting_cdol_expedition_site_locs_setting_godherja_desc: "[Concept('dol_expedition','Expedition Sites')|E] распределяются на основе карты мира Godherja."
+  setting_cdol_expedition_site_locs_setting_ek2: "Elder Kings II"
+  setting_cdol_expedition_site_locs_setting_ek2_desc: "[Concept('dol_expedition','Expedition Sites')|E] распределяются на основе карты Тамриэля, представленной в модификации Elder Kings II."
+
+  # 0.20
+  game_rule_category_dol_spatioquake: "@cdol_icon! #D DOL: [dol_spatioquake_i][dol_spatioquake|E]#!"
+  rule_cdol_spatioquake_timing: "@cdol_icon! #D Daughters of Lust:#! Время появления [dol_spatioquake_i][dol_spatioquake|E]"
+  setting_cdol_spatioquake_timing_short_short: "Короткий - Короткий"
+  setting_cdol_spatioquake_timing_short_short_desc: "[dol_spatioquake_i][dol_spatioquakes|E] происходят в течение #V 365-1000#! дней после уведомления и имеют время восстановления не менее #V 1500#! дней после последнего прогнозируемого толчка."
+  setting_cdol_spatioquake_timing_short_normal: "Короткий - Обычный"
+  setting_cdol_spatioquake_timing_short_normal_desc: "[dol_spatioquake_i][dol_spatioquakes|E] происходят в течение #V 365-1500#! дней после уведомления и имеют время восстановления не менее #V 2500#! дней после последнего прогнозируемого толчка."
+  setting_cdol_spatioquake_timing_short_long: "Короткий - Длинный"
+  setting_cdol_spatioquake_timing_short_long_desc: "[dol_spatioquake_i][dol_spatioquakes|E] происходят в течение #V 365-2000#! дней после уведомления и имеют время восстановления не менее #V 3650#! дней после последнего прогнозируемого толчка."
+  setting_cdol_spatioquake_timing_default: "По умолчанию"
+  setting_cdol_spatioquake_timing_default_desc: "[dol_spatioquake_i][dol_spatioquakes|E] происходят в течение #V 500-1500#! дней после уведомления и имеют время восстановления не менее #V 2500#! дней после последнего прогнозируемого толчка."
+  setting_cdol_spatioquake_timing_long_short: "Длинный - Короткий"
+  setting_cdol_spatioquake_timing_long_short_desc: "[dol_spatioquake_i][dol_spatioquakes|E] происходят в течение #V 720-1000#! дней после уведомления и имеют время восстановления не менее #V 1500#! дней после последнего прогнозируемого толчка."
+  setting_cdol_spatioquake_timing_long_normal: "Длинный - Обычный"
+  setting_cdol_spatioquake_timing_long_normal_desc: "[dol_spatioquake_i][dol_spatioquakes|E] происходят в течение #V 720-1500#! дней после уведомления и имеют время восстановления не менее #V 2500#! дней после последнего прогнозируемого толчка."
+  setting_cdol_spatioquake_timing_long_long: "Длинный - Длинный"
+  setting_cdol_spatioquake_timing_long_long_desc: "[dol_spatioquake_i][dol_spatioquakes|E] происходят в течение #V 720-2000#! дней после уведомления и имеют время восстановления не менее #V 3650#! дней после последнего прогнозируемого толчка."
+
+  rule_cdol_asena_power: "@cdol_icon! #D Daughters of Lust:#! Сила Асены"
+  setting_cdol_asena_power_default: "По умолчанию"
+  setting_cdol_asena_power_default_desc: "Уровень силы Асены останется без изменений."
+  setting_cdol_asena_power_nerfed: "Ослабленный"
+  setting_cdol_asena_power_nerfed_desc: "Асена начнет с более низкими характеристиками и будет получать меньше подачек, что, как ожидается, сделает ее немного слабее."

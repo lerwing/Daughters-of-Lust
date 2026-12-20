@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   cdol_toggle_drain_interaction: "Переключить режим истощения"
   cdol_toggle_drain_interaction_desc: "Выберите, всегда ли истощать, никогда не истощатьили истощать в каждом конкретном случае после секса."
   cdol_toggle_drain_manual: "Руководство"
@@ -18,3 +17,8 @@ l_russian:
   cdol_drain_intellect_auto_tooltip: "Вы истощили @scheme_icon! интеллект из вашегосексуального партнера."
   cdol_drain_titsdick_auto_tooltip: "Вы истощили @soulmate_icon! размер части телау вашего сексуального партнера."
   cdol_drain_health_auto_tooltip: "Вы выкачали @health_green_icon! здоровье из вашегосексуального партнера."
+
+  # 0.17
+  cdol_toggle_revelation_interaction_enabled: "Receive Succubus Revelation Events"
+  cdol_toggle_revelation_interaction_disabled: "Suppress Succubus Revelation Events"
+  cdol_toggle_revelation_interaction_desc: "Toggle whether to be shown the full-screen event whenever a succubus is exposed/revealed or not."

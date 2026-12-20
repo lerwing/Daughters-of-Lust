@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   # Decisions
   # Activity
   cdol_excited_to_start_title: "В предвкушении $activity_cdol_grand_debauch$"
@@ -115,3 +114,6 @@ l_russian:
   activity_invite_rule_remove_women: "Исключить женщин"
   activity_invite_rule_remove_men_desc: ""
   activity_invite_rule_remove_women_desc: ""
+  # 0.18
+  activity_feast_province_desc_palace_of_the_five_kings: "#P +++ $building_type_carnd_special_palace_of_sodom_and_gomorrah_01$#!\n"
+  activity_feast_province_desc_dar_al_izz: "#P +++ $building_type_cdol_dar_al_izz$#!\n"

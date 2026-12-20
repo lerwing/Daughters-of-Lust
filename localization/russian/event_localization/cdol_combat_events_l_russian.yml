@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   cdol_combat_event.0003.t: "Неубиваемый Демон [ROOT.GetCharacter.Custom('GetQueenKing')|U]"
   cdol_combat_event.0003.desc.opening: "Сто битв, сто побед!"
   cdol_combat_event.0003.desc.commander: "С моей последней победой над [enemy_commander.GetTitledFirstName] и [enemy_commander.GetHerHis] солдатами,"
@@ -19,7 +18,7 @@ l_russian:
   cdol_combat_event.0005.a: "[friendly_commander.GetSheHe|U] заслуживает признанияза победу над таким, как я."
   cdol_combat_event.0005.b: "Неприемлемо! [friendly_commander.GetSheHe|U] будет сожалетьо дне, когда они перешли мне дорогу!"
   cdol_combat_event.0005.message: "Разъяренный [enemy_commander.GetHerHis] потерейв битве, [enemy_commander.GetTitledFirstName] поклялся отомстить мне!"
-  # 0.13 
+  # 0.13
   cdol_combat_event.0200.t: "Удачное начало"
   cdol_combat_event.0200.desc: "Когда мои войска сталкиваются с [succ_enemy_commander.GetNamePossessive],открылось окно возможностей, позволившее мне пробраться в [succ_enemy_commander.GetNamePossessive] лагерь. Или, может быть, [succ_enemy_commander.GetNamePossessive] стойкий чемпион,[succ_enemy_knight.GetName]?"
   cdol_combat_event.0200.a: "Разобраться с [succ_enemy_commander.GetName] поможетделу пойти глаже."
@@ -49,3 +48,6 @@ l_russian:
   cdol_combat_event.0202.body.abduct: "Я оказался в плену у [succ_commander.GetName],который, кажется, захватил меня! Моя армия и мои люди погибли!"
   cdol_combat_event.0202.body.fallback: "Со мной приключилась какая-то ерунда, и яоказался в худшем положении на поле боя!"
   cdol_combat_event.0202.fallback: "Проклятие!"
+
+  # 0.17
+  cdol_combat_event_0102_xp_gained: "[GetTrait('cdol_succubus').GetNameNoTooltip( ROOT.Char )]: Завоевательница [trait_level_track_xp|E] получено"

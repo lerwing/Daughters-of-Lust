@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   CDOL_MAPMODE_DESC: "$EFFECT_LIST_BULLET$#D;bold Фиолетовый#! отмечает баронства, управляемыенераскрытой суккубой.\n$EFFECT_LIST_BULLET$#N;bold Красный#! отмечает баронства, управляемыераскрытой суккубой.\n$EFFECT_LIST_BULLET$#E;bold шрифт синего цвета#! обозначает баронства, в которых ощущается присутствие суккусов."
   # 0.12 EDIT
   CDOL_MAP_LEGEND: "#D;glow_color:{0.8,0.2,0.7,0.5};size:18;font:Font_Milonga Legend#!"
@@ -7,6 +6,7 @@ l_russian:
   CDOL_HIDDEN_TT: "Скрытый"
   CDOL_PUBLIC_TT: "Раскрыто"
   CDOL_NOT_TT: "Не суккуб"
+  CDOL_PRESENCE_TT: "Found Presence"
   # 0.12 EDIT
   cdol_mapmode: "#D;glow_color:{0.8,0.2,0.7,0.5};size:20;font:Font_Milonga Царство суккубов#!"
   cdol_mapmode_desc: "#T $cdol_mapmode$#! Показывает, какие владения, если таковыеимеются, управляются суккубом."
@@ -31,7 +31,11 @@ l_russian:
   ##
   cdol_expeditions_mapmode: "#D;glow_color:{0.8,0.2,0.7,0.5};size:20;font:Font_Milonga Места экспедиций#!"
   cdol_expeditions_mapmode_desc: "#T $cdol_expeditions_mapmode$#! Показывает расположение [Concept('dol_expedition','Места экспедиций')|E] по всему миру и их статусы."
-  CDOL_OPEN_EXPEDITION_MAP_TOOLTIP: "#T $cdol_expeditions_mapmode$#!\nПоказывает расположениемест экспедиций по всему миру и их статусы.\n$EFFECT_LIST_BULLET$#D;bold Фиолетовый#! отмечает баронства, на которых находится #E Постоянное Место#!, где ранее былобнаружен #D @expedition_great_reward! Редкий Артефакт#!.\n$EFFECT_LIST_BULLET$#color_yellow;bold Желтый#! отмечает баронства, на которых находится Место Экспедиции и которое всееще доступно для Экспедиций.\n$EFFECT_LIST_BULLET$#N;bold Красный#! отмечает баронства,на которых существует Место Экспедиции, которое недавно было исследовано и куданельзя вернуться в течение еще пяти лет с момента последней попытки.\n$EFFECT_LIST_BULLET$#Color_Black;bold Черный#! отмечает баронства, на которых когда-то существовало Место Экспедиции,которое теперь больше недоступно для экспедиций.\n#P;italic Нажмите, чтобы включитьили выключить режим карты.\nЩелкните правой кнопкой мыши, чтобы включить или выключить уведомления о новых местах экспедиции.#! #emp [SelectLocalization( GetScriptedGui('dol_expedition_site_notif_toggle'). IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End), 'CDOL_OPEN_EXPEDITION_MAP_TOOLTIP_DISCOVERY_SUPPRESSED' , 'CDOL_OPEN_EXPEDITION_MAP_TOOLTIP_DISCOVERY_UNSUPPRESSED')]\#!"
+  CDOL_OPEN_EXPEDITION_MAP_TOOLTIP: "#T $cdol_expeditions_mapmode$#!\nПоказывает расположениемест экспедиций по всему миру и их статусы.\n$EFFECT_LIST_BULLET$#D;bold Фиолетовый#! отмечает баронства, на которых находится #E Постоянное Место#!, где ранее былобнаружен #D @expedition_great_reward! Редкий Артефакт#!.\n$EFFECT_LIST_BULLET$#color_yellow;bold Желтый#! отмечает баронства, на которых находится Место Экспедиции и которое всееще доступно для Экспедиций.\n$EFFECT_LIST_BULLET$#N;bold Красный#! отмечает баронства,на которых существует Место Экспедиции, которое недавно было исследовано и куданельзя вернуться в течение еще пяти лет с момента последней попытки.\n$EFFECT_LIST_BULLET$#Color_Black;bold Черный#! отмечает баронства, на которых когда-то существовало Место Экспедиции,которое теперь больше недоступно для экспедиций.\n#P;italic Нажмите, чтобы включитьили выключить режим карты.\nЩелкните правой кнопкой мыши, чтобы включить или выключить уведомления о новых местах экспедиции.#! #emp [SelectLocalization( GetScriptedGui('dol_expedition_site_notif_toggle'). IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End), 'CDOL_OPEN_EXPEDITION_MAP_TOOLTIP_DISCOVERY_SUPPRESSED' , 'CDOL_OPEN_EXPEDITION_MAP_TOOLTIP_DISCOVERY_UNSUPPRESSED')]\#!" # 0.17 EDIT
+  # 0.17 additions
+  CDOL_OPEN_EXPEDITION_MAP_TOOLTIP_DISCOVERY_SUPPRESSED: "(Уведомления временно отключены)"
+  CDOL_OPEN_EXPEDITION_MAP_TOOLTIP_DISCOVERY_UNSUPPRESSED: "(В настоящее время получает уведомления)"
+  # 0.17 additions end
   DOL_EXPEDITIONS_PERMANENT: "Постоянное место"
   DOL_EXPEDITIONS_AVAILABLE: "Доступный участок"
   DOL_EXPEDITIONS_COOLDOWN: "Недавно исследовано"
@@ -50,12 +54,15 @@ l_russian:
   DOL_PROVINCE_TOOLTIP_NO_HOLDER: "$PROVINCE_TOOLTIP_NO_HOLDING$"
   SUCCUBUS_MAPMODE_HEADER: "#D Владения Суккубов#!"
   EXPEDITIONS_MAPMODE_HEADER: "[Concept('dol_expedition','Места экспедиций')|E]"
+  EXPEDITIONS_RUINTYPE_MAPMODE_HEADER: "Showing: [Concept('dol_expedition','Expedition Sites')|E] Types"
   DOL_LIST_OF_SITES: "[Concept('dol_expedition','List of Места экспедиций')|E] ([GetGlobalVariable('expedition_site_count').GetValue|V0])"
   DOL_EXPEDITION_LISTING_TT: "[SelectLocalization(Title.GetHolder.IsPlayer,'DOL_EXPEDITION_LISTING_YOUR_DOMAIN','DOL_EXPEDITION_LISTING_NOT_DOMAIN')]"
   DOL_EXPEDITION_LISTING_YOUR_DOMAIN: "[Title.GetNameNoTier] находится в вашем [domain|E]"
   DOL_EXPEDITION_LISTING_NOT_DOMAIN: "[Title.GetNameNoTier] находится в [Title.GetHolder.GetNamePossessive][domain|E]"
   dol_expedition_site_not_available_interaction: "Место уже недавно исследовано ине может быть повторно посещено в течение следующих пяти лет."
+  # 0.17 change
   DOL_EXPEDITIONS_MAPMODE_INDICATOR_TT: "#emp #P Левый клик#! чтобы вызвать список [provinces|E] в настоящее время содержащих активный [Concept('dol_expedition','Место экспедиции')|E], отсортированных по развитию графства. Провинции с желтым фоном обозначаютте, что находятся в вашем собственном владении.#!\n\n#emp #P Щелкните правой кнопкой мыши#! , чтобы переключиться на [Concept('dol_expedition','Expedition Sites')|E] Типы mapmode, которые выделят [Concept('dol_expedition','Expedition Sites')|E] по типу руин.#!"
+  # 0.17 change end
   # 0.14 ADDITION END
   # 0.12 ADDITION - Other GUI stuff
   cdol_title_icon_empire: "@empire_icon!"
@@ -71,9 +78,49 @@ l_russian:
   cdol_gui_skill_tooltip_stewardship: "[Character.GetSkillWithLevel( 'stewardship')|V]#!"
   cdol_gui_skill_tooltip_intrigue: "[Character.GetSkillWithLevel( 'intrigue' )|V]#!"
   cdol_gui_skill_tooltip_learning: "[Character.GetSkillWithLevel( 'learning' )|V]#!"
-  # 0.12 ADDITION END
   ## 0.17.1
   cdol_gui_skill_tooltip_sp: "#T [cdol_succubus_mastery_level|E]: [Character.MakeScope.Var( 'cdol_succubus_mastery_level' ).GetValue]#!"
+  # 0.12 ADDITION END
+
+  # 0.17 ADD
+  dol_expeditions_mapmode_ruin_type_is_court: "#size:16 [ROOT.Province.GetBaronyNameExplicitly|E] — это руины придворного типа, приносящие пользу персонажам с высоким @skill_diplomacy_icon! [дипломатией|E].#!"
+  dol_expeditions_mapmode_ruin_type_is_armory: "#size:16 [ROOT.Province.GetBaronyNameExplicitly|E] — это руины типа оружейной, приносящие пользу персонажам с высоким @skill_martial_icon! [martial|E].#!"
+  dol_expeditions_mapmode_ruin_type_is_urban: "#size:16 [ROOT.Province.GetBaronyNameExplicitly|E] — это руины городского типа, приносящие пользу персонажам с высоким @skill_stewardship_icon! [stewardship|E].#!"
+  dol_expeditions_mapmode_ruin_type_is_prison: "#size:16 [ROOT.Province.GetBaronyNameExplicitly|E] — это руины тюремного типа, приносящие пользу персонажам с высоким @skill_intrigue_icon! [интригой|E].#!"
+  dol_expeditions_mapmode_ruin_type_is_archive: "#size:16 [ROOT.Province.GetBaronyNameExplicitly|E] — это руины архивного типа, приносящие пользу персонажам с высоким @skill_learning_icon! [обучением|E].#!"
+  dol_expeditions_mapmode_ruin_type_is_outpost: "#size:16 [ROOT.Province.GetBaronyNameExplicitly|E] — это руины типа «аванпост», приносящие пользу персонажам с высокой @skill_prowess_icon! [prowess|E].#!"
+  dol_expeditions_mapmode_ruin_type_is_generic: "#size:16 [ROOT.Province.GetBaronyNameExplicitly|E] — это руины общего типа, приносящие пользу персонажам с высокими, всесторонними навыками.#!"
+  DOL_EXPEDITIONS_RUINTYPE_COURT: "@skill_diplomacy_icon! Двор"
+  DOL_EXPEDITIONS_RUINTYPE_ARMORY: "@skill_martial_icon! Оружейная"
+  DOL_EXPEDITIONS_RUINTYPE_URBAN: "@skill_stewardship_icon! Городской"
+  DOL_EXPEDITIONS_RUINTYPE_PRISON: "@skill_intrigue_icon! Тюрьма"
+  DOL_EXPEDITIONS_RUINTYPE_ARCHIVE: "@skill_learning_icon! Архив"
+  DOL_EXPEDITIONS_RUINTYPE_OUTPOST: "@skill_prowess_icon! Аванпост"
+  DOL_EXPEDITIONS_RUINTYPE_GENERIC: "@personality_icon! Общий"
+  single_line_newline: ""
+  ### These are, like above, intentionally left blank.
+  d_dol_expedition_diplo: ""
+  d_dol_expedition_diplo_adj: ""
+  d_dol_expedition_stewardship: ""
+  d_dol_expedition_stewardship_adj: ""
+  d_dol_expedition_learning: ""
+  d_dol_expedition_learning_adj: ""
+  d_dol_expedition_generic: ""
+  d_dol_expedition_generic_adj: ""
+  # 0.17 END
+
+  # 0.18
+  cdol_mapmode_has_non_ruler_succubus: "#size:16 [ROOT.Province.GetCounty.GetTitle.GetNameNoTierNoTooltip|E]: Здесь за зафиксировано присутствие как минимум одной сущности [ROOT.Province.GetCounty.GetTitle.GetHolder.Custom('CdolSuccubusName')|U], не являющейся правителем ([ruler|E])."
+
+  # 0.19
+  ## Empty by design
+  cdol_choose_barony_for_irrigation_tooltip: ""
+  cdol_claim_nubia_desc: ""
+  cdol_claim_palestine_desc: ""
+  cdol_claim_syria_desc: ""
+  cdol_mirror_cambion_command_option_desc: ""
+  cdol_mirror_skin_desc: ""
+  cdol_mirror_skin_alt_desc: ""
 
   # 0.19.2
   cdol_finder_sort_by_opinion: "$sort_by$ [opinion_i] [opinion|E]"

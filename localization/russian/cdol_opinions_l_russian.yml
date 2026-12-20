@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   cdol_succubus_crime: "Известный [GetTrait('cdol_succubus').GetName( GetNullCharacter)]"
   cdol_succubus_intolerant: "Известный [GetTrait('cdol_succubus').GetName( GetNullCharacter)]"
   cdol_fascinated_opinion: "Очарован"
@@ -16,3 +15,11 @@ l_russian:
   succubus_rapport_opinion: "Сестринское взаимопонимание"
   # 0.14
   cdol_ruler_of_lust: "Правитель Похоти"
+  # 0.16
+  attempted_transition_important_person: "Попытка сверхъестественного перехода близких отношений"
+  attempted_transition_me: "Попытался сверхъестественным образом изменить меня"
+  transition_important_person: "Сверхъестественно Изменившиеся Близкие Отношения"
+  transition_me: "Сверхъестественно изменил меня"
+  mystical_attraction: "Мистическое родство"
+  dol_heavy_handedness: "Heavyhandedness"
+  dol_solicited_help: "Solicited Help"

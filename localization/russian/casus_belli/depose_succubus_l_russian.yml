@@ -1,5 +1,4 @@
-﻿# Translated with Gemini
-l_russian:
+﻿l_russian:
   DEPOSE_SUCCUBUS_WAR_NAME: "[GetPlayer.Custom( 'CdolSuccubusName' )|U] Низложение [DEFENDER.GetShortUINameNotMe]"
   depose_succubus_war: "Свергнуть [GetPlayer.Custom( 'CdolSuccubusName' )|U]"
   depose_succubus_war_victory_desc_defender: "Вас [deposed|E] и [imprisoned|E] [attacker.GetShortUIName|U]."
@@ -21,3 +20,7 @@ l_russian:
   SUCCUBUS_INVASION_WAR_NAME: "[ATTACKER.Custom( 'CdolSuccubusName' )|U] Вторжениев [TITLE.GetNameNoTier]"
   SUCCUBUS_INVASION_EMPIRE_CB_NAME: "[ATTACKER.Custom( 'CdolSuccubusName' )|U] Вторжениев [empire|E]"
   # 0.14 END
+  # 0.18 addition
+  turkic_invasion_war: "Великий походо Гёктюрков"
+  TURKIC_INVASION_WAR_NAME: "Великий поход против государства [TITLE.GetNameNoTier]"
+  TURKIC_INVASION_KINGDOM_CB_NAME: "Великий поход против государства [TITLE.GetNameNoTier]"
