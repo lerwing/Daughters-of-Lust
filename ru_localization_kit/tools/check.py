@@ -13,6 +13,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--strict', action='store_true')
     ap.add_argument('--summary', action='store_true')
+    ap.add_argument('--balance', action='store_true', help='Report net open styles per string, including shared source issues')
     args = ap.parse_args()
     en, ru = source(), parse('russian')
     protected = protected_names(en)
@@ -35,6 +36,11 @@ def main():
             report('DUP', where, k)
         if p != (target(en[k][0]) if k in en else EXTRA):
             report('PATH', where, k)
+        if args.balance:
+            tags = toks(v)
+            depth = sum(n for token, n in tags.items() if token.startswith('#')) - 2 * tags['#!']
+            if depth:
+                report('OPEN_STYLE' if depth > 0 else 'EXTRA_CLOSE', where, k, depth)
         if k not in en:
             continue
         e = en[k][2]

@@ -150,7 +150,7 @@
   dol_wasteland_treacherous_terrain_modifier_cprog_tt: "Опасный ландшафт"
   dol_wasteland_good_terrain_modifier_cprog_tt: "Благоприятный ландшафт"
   dol_wasteland_borders_water_modifier_cprog_tt: "Близость к воде"
-  dol_wasteland_average_development: "Среднее [development|E] [counties|E] в [realm|E]"
+  dol_wasteland_average_development: "[development|E] в среднем по графствам ([county|E]) державы ([realm|E])"
   dol_wasteland_winter_mild_modifier_cprog_tt: "$winter_mild_icon$"
   dol_wasteland_winter_normal_modifier_cprog_tt: "$winter_normal_icon$"
   dol_wasteland_winter_harsh_modifier_cprog_tt: "$winter_harsh_icon$"
@@ -240,7 +240,7 @@
   dol_spatioquake.0101.b: "Я положу конец этому бессмысленному разрушению раз и навсегда."
   action_CDOL_pending_spatioquake: "Грядущий [dol_spatioquake|E]"
   action_CDOL_pending_spatioquake_desc: "Космотряс обрушится на владение [GetGlobalVariable('spatioquake_epicenter').Title.GetNameNoTier] через [GetVarTimeRemaining( GetPlayer.MakeScope, 'dol_spatioquake_days')] дн. ([GetCurrentDateWithDiff( GetVarTimeRemaining( GetPlayer.MakeScope, 'dol_spatioquake_days') )])."
-  action_CDOL_pending_spatioquake_click: "#P Нажмите, чтобы просмотреть варианты взаимодействия с грядущим [dol_spatioquake_i] [dol_spatioquake|E]#!"
+  action_CDOL_pending_spatioquake_click: "#P Нажмите, чтобы узнать, как можно отреагировать на приближающееся явление [dol_spatioquake_i] [dol_spatioquake|E]#!"
 
   decision_group_type_dol_spatioquake: "[dol_spatioquake_i][dol_spatioquake|E]"
   dol_spatioquake_preparation_decision: "Управление космотрясом"

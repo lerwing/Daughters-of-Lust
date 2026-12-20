@@ -19,7 +19,7 @@
   cdol_will_start_sponsored_invasion: "[recipient.GetFirstName] начнет вторжение."
   cdol_sponsor_succubus_adventurer_interaction_extra_icon: "$hook_extra_icon$"
   cdol_adventurers.0007.t: "[GetPlayer.Custom('CdolSuccubusNamePlural')|U] На горизонте"
-  cdol_adventurers.0007.desc: "Отряд бродячих [GetPlayer.Custom('CdolSuccubusNamePlural')] и других сочувствующих присоединился к [attacker.GetFirstName], воодушевлённыйпоявлением могущественной [GetPlayer.Custom('CdolSuccubusName')], в [attacker.GetHerHis] предполагаемом нападении на мои владения. Хотя численность сил внушительна, онишумны и беспокойны, и выглядят менее сплочёнными, чем есть на самом деле. Возможно,можно заключить сделку..."
+  cdol_adventurers.0007.desc: "Стоило разнестись вести о том, что могущественная [GetPlayer.Custom('CdolSuccubusName')] раскрыла свою природу, как бродячие [GetPlayer.Custom('CdolSuccubusNamePlural')] и те, кто им сочувствует, осмелели. Теперь их ведёт [attacker.GetFirstName], и в [attacker.GetHerHis] планы входит нападение на мои владения.\n\nВойско внушительное, но в лагере царят шум и беспорядок. Пожалуй, за этой суматохой легко недооценить их сплочённость.\n\nА что, если попробовать договориться?.."
   cdol_adventurers.0007.a: "Никогда! Обратно в [ROOT.Char.GetFaith.NegativeAfterLife|U],вы, твари!"
   cdol_adventurers.0007.b: "Если они хотят земли, почему бы не дать им ее?"
   cdol_adventurers.0007.c: "Никакая цена не слишком высока за мир."

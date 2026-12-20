@@ -61,5 +61,14 @@
   },
   "trait_track_cdol_temptress_desc": {
     "[Glossary( 'with exceptions', 'DOL_TEMPTRESS_XP_SEDUCE_EXCEPTIONS' )]": "[Glossary( 'есть исключения', 'DOL_TEMPTRESS_XP_SEDUCE_EXCEPTIONS' )]"
+  },
+  "MODDED_DLC_BUTTON_TOOLTIP": {
+    "[AddTextIf(Not(IsFakeDlc), '\\n#I Click to visit Store#!')]": "[AddTextIf(Not(IsFakeDlc), '\\n#I Нажмите, чтобы открыть магазин#!')]"
+  },
+  "ie_consensual_sex_scene.orgasm_male.inside_3_giving": {
+    "[Select_CString( second.IsFemale, 'womb', second.Custom('GetAnusName') )]": "[Select_CString( second.IsFemale, 'матку', second.Custom('GetAnusName') )]"
+  },
+  "ie_consensual_sex_scene.orgasm_male.inside_3_receiving": {
+    "[Select_CString( ROOT.Char.IsFemale, 'womb', ROOT.Char.Custom('GetAnusName') )]": "[Select_CString( ROOT.Char.IsFemale, 'матку', ROOT.Char.Custom('GetAnusName') )]"
   }
 }

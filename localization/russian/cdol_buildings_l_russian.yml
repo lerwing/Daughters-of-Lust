@@ -1,5 +1,5 @@
 ﻿l_russian:
-  prostitution_not_accepted_vassal_disapproves_building: "Каждый вассал, чья веране приемлет проституцию ([holder_scope.MakeScope.ScriptValue('number_of_prostitute_not_accepting_vassals')|V0])теряет #N 20#! [opinion|E] к [holder_scope.GetShortUIName] на #V 10 years#! #weak(Disapproves of Brothel)#!"
+  prostitution_not_accepted_vassal_disapproves_building: "Каждый вассал, чья вера не допускает проституцию ([holder_scope.MakeScope.ScriptValue('number_of_prostitute_not_accepting_vassals')|V0]), теряет #N 20#! [opinion|E] к [holder_scope.GetShortUIName] на #V 10 лет#! #weak (осуждает содержание борделя)#!"
   prostitution_unaccepted_brothel_opinion: "Не одобряет бордель"
   building_type_cdol_grand_brothel: "Бордель"
   building_type_cdol_grand_brothel_desc: "Здесь посетители по обоюдному согласию обменивают товары и услуги на интимную близость.\n\n#D Если конфессия допускает проституцию, здания этой линии в герцогстве дают больше преимуществ и меньше штрафов.#!"
@@ -9,9 +9,9 @@
   cdol_grand_brothel_02_desc: "Заведение, где клиенты могут участвовать всексуальных действиях с добровольными работниками в обмен на товары и услуги.При покровительстве власть имущих заведение развилось и расширилось."
   cdol_grand_brothel_03: "Квартал удовольствий"
   cdol_grand_brothel_03_desc: "Заведения, где клиенты могут участвовать всексуальных актах с добровольными работниками в обмен на товары и услуги. Большене ограничиваясь одним местом, возник целый район, посвященный оплачиваемой сексуальнойработе."
-  cdol_grand_brothel_effect_desc: "Может посещать бордель."
+  cdol_grand_brothel_effect_desc: "Открывает возможность:\nПосещать бордель."
   cdol_hit_up_brothel_decision: "Посетить бордель"
-  cdol_hit_up_brothel_decision_desc: "Бордель в моих владениях позволяет найти желающихсексуальных партнеров - конечно, за плату - когда мне нужно снять свои #emp frustrations#!."
+  cdol_hit_up_brothel_decision_desc: "Когда мне хочется снять #emp напряжение#!, в борделе на моих землях всегда найдётся желающая разделить со мной ложе. Разумеется, за плату."
   cdol_hit_up_brothel_decision_tooltip: "Отправиться на ночь секса, чтобы снять напряжение."
   cdol_hit_up_brothel_decision_confirm: "Вперед!"
   cdol_building.0001.t: "Посещение борделя"

@@ -7,7 +7,7 @@ import json
 ROOT = Path('localization')
 EXTRA = ROOT / 'russian/dol_legacy_l_russian.yml'
 LINE = re.compile(r'^(\s*([^#\s:]+):\s*\d*\s*")(.*)("\s*(?:#.*)?)$')
-TOK = re.compile(r"\[[^\]]*\]|\$[^$\s]*\$|@\w+!|#color:\{[\d., ]+\}(?:;\w+)*|#\w+|#!|\\n")
+TOK = re.compile(r"\[[^\]]*\]|\$[^$\s]*\$|@\w+!|#color:\{[\d., ]+\}(?:;\w+)*|#\w+(?::\d+)?(?:;\w+(?::\d+)?)*|#!|\\n")
 CYR = re.compile('[А-Яа-яЁё]')
 
 
@@ -165,6 +165,14 @@ def expected_tokens(key, english):
     if key == 'cdol_reliquary.0001.desc.havsarsan_zud':
         english = english.replace("[Glossary('Havsarsan Zud','situation_steppe_havsarsan_zud_season_desc')]",
                                   "[Glossary('Хавсарсан Зуд','situation_steppe_havsarsan_zud_season_desc')]")
+    if key in {'cdol_achievements_total_desc', 'cdol_achievements_view_decision_type_gui'}:
+        counter = "[EmptyScope.ScriptValue('cdol_total_achievements')|0]/13"
+        if english.count('#!') == 2 and english.count('#') == 3:
+            english = english.replace(counter + '#!', counter, 1)
+    if key == 'action_CDOL_pending_spatioquake_click' and english.startswith('#P ') and english.count('#') == 1:
+        english += '#!'
+    if key in {'cdol_mirror_horns_option_desc', 'cdol_mirror_horns_option_tooltip'}:
+        english = english.replace(r'\N\N#italic ', r'\n\n#italic ')
     fragment = _EXTRA_CLOSERS.get(key)
     if fragment and fragment in english:
         tags = re.findall(r'#(?:!|\w+)', english)

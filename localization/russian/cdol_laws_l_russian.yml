@@ -5,8 +5,8 @@
   ius_carnalis_effects: "[AddLocalizationIf( GetScriptedGui('outerworld_enabled_check').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'outerworld_grace_bonus')]\nСеньор-[cdol_succubus|E] может потребовать, чтобы [vassals|E] явились в его столицу и подчинились сексуально. Вассалы, не прошедшие через это, получают штраф к легитимности."
 
   dol_succubus_exact_tribute_interaction: "Потребовать плотскую дань"
-  dol_succubus_exact_tribute_interaction_desc: "Потребовать, чтобы [recipient.GetNameNoTooltip] явился в вашу столицу для вступления с вами в соитие."
+  dol_succubus_exact_tribute_interaction_desc: "Вызвать в столицу персонажа по имени [recipient.GetNameNoTooltip] и обязать [recipient.GetHerHim] разделить с вами ложе."
   dol_succubus_exact_tribute_interaction_for_subject: "Принести плотскую дань"
   dol_succubus_exact_tribute_interaction_for_subject_desc: "Подчиниться требованиям персонажа [recipient.GetNamePossessiveNoTooltip] и принести плотскую дань своим телом."
 
-  outerworld_grace_bonus: "$EFFECT_LIST_BULLET$Ежемесячное благоволение: [dol_grace_i] #P +2#!"
+  outerworld_grace_bonus: "$EFFECT_LIST_BULLET$ [dol_outerworld_grace|E] в месяц: [dol_grace_i] #P +2#!"

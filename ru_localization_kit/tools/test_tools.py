@@ -85,8 +85,36 @@ class KitTest(unittest.TestCase):
                     changed = source.replace('IsFemale', 'IsMale')
                     if source.startswith('[Glossary('):
                         changed = source.split(',', 1)[0] + ", 'OTHER_KEY' )]"
+                    if source.startswith('[AddTextIf('):
+                        changed = source.replace('IsFakeDlc', 'OtherFlag')
                     self.assertNotEqual(changed, source)
                     self.assertEqual(expected_tokens(key, changed), toks(changed))
+
+    def test_counter_warning_and_horns(self):
+        sys.path.insert(0, str(TOOLS))
+        self.addCleanup(sys.path.pop, 0)
+        from common import expected_tokens, toks
+        counter = "[EmptyScope.ScriptValue('cdol_total_achievements')|0]/13"
+        for key in ('cdol_achievements_total_desc', 'cdol_achievements_view_decision_type_gui'):
+            fixed = '#bold Title#! ' + counter
+            self.assertEqual(expected_tokens(key, fixed + '#!'), toks(fixed))
+            self.assertEqual(expected_tokens(key, fixed), toks(fixed))
+        for key, old, fixed in [
+            ('action_CDOL_pending_spatioquake_click', '#P Click', '#P Click#!'),
+            ('cdol_mirror_horns_option_desc', r'Grow\N\N#italic Tip#!', r'Grow\n\n#italic Tip#!'),
+        ]:
+            self.assertEqual(expected_tokens(key, old), toks(fixed))
+            self.assertEqual(expected_tokens(key, fixed), toks(fixed))
+            self.assertEqual(expected_tokens('other', old), toks(old))
+
+    def test_compound_styles(self):
+        sys.path.insert(0, str(TOOLS))
+        self.addCleanup(sys.path.pop, 0)
+        from common import toks
+        self.assertNotEqual(toks('#emp;I;medium_glow you#!'), toks('#emp;I;medium_glowyou#!'))
+        self.assertNotEqual(toks('#hindu;bold Hindu#!'), toks('#hindu;индуистский#!'))
+        self.assertEqual(toks('#size:20;bold Title#!'), toks('#size:20;bold Заголовок#!'))
+        self.assertNotEqual(toks('#size:20 Heading#!'), toks('#size:21 Heading#!'))
 
     def test_sorceress_track(self):
         sys.path.insert(0, str(TOOLS))

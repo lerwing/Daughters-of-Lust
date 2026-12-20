@@ -2,8 +2,8 @@
   cdol_achievements_view_decision: "Просмотреть достижения"
   cdol_achievements_view_decision_confirm: "Труд, слава." # Reference to Worlds 2023 tagline
   # 0.12 EDIT - Split out for more modularity #
-  cdol_achievements_view_decision_desc: "Посмотрите, как далеко вы продвинулись вкачестве [GetPlayer.Custom('CdolSuccubusName')].\n$cdol_achievements_total_desc$$cdol_achievements_easy_desc$\n$cdol_achievements_medium_desc$\n$cdol_achievements_hard_desc$\n$cdol_achievements_very_hard_desc$"
-  cdol_achievements_total_desc: "#V;bold Разблокированные достижения:#! [EmptyScope.ScriptValue('cdol_total_achievements')|0]/13\n"
+  cdol_achievements_view_decision_desc: "Вы — [GetPlayer.Custom('CdolSuccubusName')]. Узнайте, чего вам уже удалось добиться.\n\n$cdol_achievements_total_desc$\n$cdol_achievements_easy_desc$\n$cdol_achievements_medium_desc$\n$cdol_achievements_hard_desc$\n$cdol_achievements_very_hard_desc$"
+  cdol_achievements_total_desc: "#V;bold Получено достижений:#! [EmptyScope.ScriptValue('cdol_total_achievements')|0]/13"
   cdol_achievements_easy_desc: "#color_light_blue;bold Легкий уровень:#! [EmptyScope.ScriptValue('cdol_achievement_easy_unlocked')|0]/3"
   cdol_achievements_medium_desc: "#P;bold Средний уровень:#! [EmptyScope.ScriptValue('cdol_achievement_medium_unlocked')|0]/3"
   cdol_achievements_hard_desc: "#aptitude_average;bold Сложный уровень:#! [EmptyScope.ScriptValue('cdol_achievement_hard_unlocked')|0]/3"
@@ -13,7 +13,7 @@
   cdol_achievements_view_decision_tooltip: "Посмотреть достижения в роли [GetPlayer.Custom('CdolSuccubusName')|U]."
   decision_view_widget_cdol_achievements_view_decision: "Просмотреть достижения"
   cdol_achievements_view_decision_type: "#bold Просмотреть достижения#!"
-  cdol_achievements_view_decision_type_gui: "#bold Просмотреть достижения#! ([EmptyScope.ScriptValue('cdol_total_achievements')|0]/13#!)"
+  cdol_achievements_view_decision_type_gui: "#bold Посмотреть достижения#! ([EmptyScope.ScriptValue('cdol_total_achievements')|0]/13)"
   cdol_achievements_01: "#color_light_blue;bold Подтвержденная родословная#!"
   cdol_achievements_01_desc: "Признайте свое происхождение от Лилит и примите Ее силу."
   cdol_achievements_01_option_tooltip: "Признайте свое происхождение от Лилит и примитеЕё силу."
@@ -36,7 +36,7 @@
   cdol_achievements_05_desc: "Спонсировать 3 авантюристок-суккубов."
   cdol_achievements_05_option_tooltip: "Спонсировать 3 авантюристок-суккубов."
   cdol_achievements_10: "#aptitude_average;bold Семена Разложения#!"
-  cdol_achievements_10_desc: "Испортить женщину, превратив её в суккуба через секс,будучи [GetTrait('futa_genetic').GetName( GetNullCharacter )] [GetTrait('cdol_succubus').GetName(GetNullCharacter )]"
+  cdol_achievements_10_desc: "Обладая свойствами «[GetTrait('futa_genetic').GetName( GetNullCharacter )]» и «[GetTrait('cdol_succubus').GetName( GetNullCharacter )]», превратите женщину в суккуба во время близости."
   cdol_achievements_10_option_tooltip: "Пасть на темную сторону..."
   cdol_achievements_06: "#P;bold О, горе#!" # Name and tooltip are references to Enemy by Imagine Dragons
   cdol_achievements_06_desc: "Предать суккуба под угрозой."

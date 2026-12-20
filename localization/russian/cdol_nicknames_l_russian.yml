@@ -15,7 +15,7 @@
   nick_cdol_the_yakshirani_desc: "[CHARACTER.GetShortUINameNoTooltipNoFormat|U] [CharAreIs(CHARACTER)] признан(а) как [CHARACTER.Custom('GetQueenKing')|U] из [CHARACTER.Custom('CdolSuccubusNamePlural')|U],Кубера в женском обличье на земле."
   nick_cdol_the_daughter_of_patron_desc: "Такова была [CHARACTER.GetShortUINamePossessiveNoTooltipNoFormat] сила и влияние, что [CHARACTER.GetShortUINameNoTooltipNoFormat|U] [CharAreIs(CHARACTER)] почитался или боялся как законный потомок [CHARACTER.Custom('CdolSuccubusPatron')|U]"
   nick_cdol_the_reincarnation_of_patron_desc: "Такова была [CHARACTER.GetShortUINamePossessiveNoTooltipNoFormat] сила и влияние, что [CHARACTER.GetSheHe] [CharAreIs(CHARACTER)] почитается илибоится как второе пришествие [CHARACTER.Custom('CdolSuccubusPatron')|U]"
-  nick_cdol_the_changeling_desc: "[CHARACTER.GetShortUINameNoTooltipNoFormat|U] послухам, был(а) демонического происхождения, [CHARACTER.GetHerHis] мать якобы былаоплодотворена семенем демонов."
+  nick_cdol_the_changeling_desc: "[CHARACTER.GetShortUINameNoTooltipNoFormat|U] [CharAreIs(CHARACTER)], по слухам, дитя демона. Говорят, [CHARACTER.GetHerHis] мать зачала от демонического семени."
   nick_mother_of_demons_desc: "[CHARACTER.GetShortUINameNoTooltipNoFormat] [CharAreIs(CHARACTER)] известен как прародитель многих, подозреваемых в демоническом происхождении."
   #0.9 ADDITIONS
   nick_unkillable_demon_monarch: "Неубиваемый Демон [CHARACTER.Custom('GetQueenKing')|U]"
@@ -62,7 +62,7 @@
   nick_cdol_the_thearch_desc: "Только живая [CHARACTER.Custom('CdolGodGoddess')] достойнавести [CHARACTER.GetFaith.GetNameNoTooltip] верующих к их спасению на Земле."
   # 0.13
   nick_hesperid: "Гесперида"
-  nick_hesperid_desc: "Как восстановительница Садов Гесперид, [CHARACTER.GetShortUINameNoTooltipNoFormat|U] уподобила [CHARACTER.GetHerHim] self дочери Геспера — такой же Геспериде."
+  nick_hesperid_desc: "[CHARACTER.GetShortUINameNoTooltipNoFormat|U] восстановила сады Гесперид. Теперь [CHARACTER.GetHerHim] можно сравнить с одной из дочерей Геспера — гесперидой."
   nick_white_tsaritsa: "Белая Царица"
   nick_white_tsaritsa_desc: "[CHARACTER.GetShortUINameNoTooltipNoFormat|U] почитаетсякак #emp Белая Царица#!, легендарная правительница утопического Опонского Королевства."
   cdol_wandering_oracle: "Странствующий оракул"

@@ -1,13 +1,13 @@
 ﻿l_russian:
-  cdol_succubus_crime: "Известный [GetTrait('cdol_succubus').GetName( GetNullCharacter)]"
-  cdol_succubus_intolerant: "Известный [GetTrait('cdol_succubus').GetName( GetNullCharacter)]"
+  cdol_succubus_crime: "[GetTrait('cdol_succubus').GetName( GetNullCharacter )] — тайна раскрыта"
+  cdol_succubus_intolerant: "[GetTrait('cdol_succubus').GetName( GetNullCharacter )] — тайна раскрыта"
   cdol_fascinated_opinion: "Очарован"
   # 0.11 ADDITIONS
   cdol_restorer_of_eden_opinion: "Восстановитель Рая"
   cdol_vanquisher_of_darkness_opinion: "Победитель Тьмы"
   cdol_inheritor_of_dunscaith: "Наследник из Дун Скайт"
   # 0.13
-  cdol_succubus_culturally_tolerated: "[GetTrait('cdol_succubus').GetName( GetPlayer)|U] Принятие"
+  cdol_succubus_culturally_tolerated: "[GetTrait('cdol_succubus').GetName( GetPlayer )|U] — отношение в культуре"
   cdol_white_tsaritsa: "Белая Царица"
   cdol_daughter_of_evening: "Нимфа Запада"
   cdol_succubus_marriage_heretical: "Общение с демонами"
