@@ -1,35 +1,35 @@
 ﻿l_russian:
- forcefem_successful_roll_tt: "The transition takes hold"
+ forcefem_successful_roll_tt: "Преображение удалось"
 
  # Settings decision
- dtr_transition_settings_decision: "Mystical Transition Settings"
- dtr_transition_settings_decision_desc: "Choose how $cdol_forcefem$ works in this campaign."
- dtr_transition_settings_decision_tooltip: "Change how $cdol_forcefem$ is carried out."
- dtr_transition_settings_decision_confirm: "Open the settings"
+ dtr_transition_settings_decision: "Настройки мистического перехода"
+ dtr_transition_settings_decision_desc: "Выберите, как в этой кампании будет действовать решение «$cdol_forcefem$»."
+ dtr_transition_settings_decision_tooltip: "Изменить условия действия «$cdol_forcefem$»."
+ dtr_transition_settings_decision_confirm: "Открыть настройки"
 
- dtr_transition.0050.t: "Mystical Transition Settings"
- dtr_transition.0050.desc: "These settings apply to every $cdol_forcefem$ from now on.\n\n"
- dtr_transition.0050.memories_on: "#bold Memories (Classic):#! Copied. Memories will show date as the date of transition, as the game cannot retroactively modify memory dates.\n"
- dtr_transition.0050.memories_off: "#bold Memories (Classic):#! Not copied. The transitioned individual starts with only the memory of the change.\n"
- dtr_transition.0050.e: "Change the memory setting"
- dtr_transition.0050.children_rule: "#bold Children:#! Per child. Those who stand to inherit titles keep the post-transition individual as their parent; the others keep their real mother.\n"
- dtr_transition.0050.children_him: "#bold Children:#! Always keep as their parent, removing the real mother.\n"
- dtr_transition.0050.children_mother: "#bold Children:#! Always keep their real mother, removing the post-transition individual\n"
- dtr_transition.0050.cushion_full: "#bold Opinions (Classic):#! Maintain a similar opinion to the target post-transition, fading over five years."
- dtr_transition.0050.cushion_positive: "#bold Opinions (Classic):#! Only restore loss goodwill, positive opinions are not affected"
- dtr_transition.0050.cushion_off: "#bold Opinions (Classic):#! No cushioning of opinion is applied."
- dtr_transition.0050.b: "Change the rule for his children"
- dtr_transition.0050.c: "Change the opinion cushion"
- dtr_transition.0050.d: "Done"
+ dtr_transition.0050.t: "Настройки мистического перехода"
+ dtr_transition.0050.desc: "Эти настройки будут действовать при каждом последующем применении действия «$cdol_forcefem$».\n\n"
+ dtr_transition.0050.memories_on: "#bold Воспоминания (классический режим) —#! сохраняются. Игра не позволяет задним числом менять даты воспоминаний, поэтому все они будут датированы днём перехода.\n"
+ dtr_transition.0050.memories_off: "#bold Воспоминания (классический режим) —#! не сохраняются. После перехода персонаж помнит только само преображение.\n"
+ dtr_transition.0050.e: "Изменить настройки воспоминаний"
+ dtr_transition.0050.children_rule: "#bold Дети —#! отдельно для каждого ребёнка. У наследников титулов матерью будет считаться персонаж после перехода, у остальных — родная мать.\n"
+ dtr_transition.0050.children_him: "#bold Дети —#! у всех детей место родной матери в родословной займёт персонаж после перехода.\n"
+ dtr_transition.0050.children_mother: "#bold Дети —#! у всех детей в родословной останется родная мать, а персонаж после перехода исчезнет из неё.\n"
+ dtr_transition.0050.cushion_full: "#bold Мнение (классический режим) —#! после перехода мнение окружающих о персонаже останется близким к прежнему. Эффект постепенно исчезнет за пять лет."
+ dtr_transition.0050.cushion_positive: "#bold Мнение (классический режим) —#! компенсируется только потеря расположения. Если мнение улучшилось, оно не изменится."
+ dtr_transition.0050.cushion_off: "#bold Мнение (классический режим) —#! изменения мнения не сглаживаются."
+ dtr_transition.0050.b: "Изменить правила для детей"
+ dtr_transition.0050.c: "Изменить степень сглаживания мнения"
+ dtr_transition.0050.d: "Готово"
 
  # Classic opinion cushion
- dtr_remembers_him_opinion: "Remembered From Before the Change"
- dtr_continuous_reign_opinion: "Same Ruler, Same Reign"
+ dtr_remembers_him_opinion: "Память о прошлом облике"
+ dtr_continuous_reign_opinion: "Прежний правитель, прежнее правление"
 
  # Memory
  # Lysk: We obfuscate the fact that this was done by a succubus for plausible deniability reasons
  # The trait itself doesn't give a clear reason, and this is intentional.
- dtr_transitioned_memory: "Remade in Flesh" # Remade by a Succubus
- dtr_transitioned_memory_desc: "I went to sleep as a man and woke up a woman, remade in flesh." #  by a succubus's magic
- dtr_transitioned_memory_desc_second_perspective: "You went to sleep as a man and woke up a woman, remade in flesh." #  by a succubus's magic
- dtr_transitioned_memory_desc_third_perspective: "[owner.GetTitledFirstName] went to sleep as a man and woke up a woman, remade in flesh." #  by a succubus's magic
+ dtr_transitioned_memory: "Преображение плоти" # Remade by a Succubus
+ dtr_transitioned_memory_desc: "Перед сном я был мужчиной. Проснувшись, я обнаружила, что стала женщиной." #  by a succubus's magic
+ dtr_transitioned_memory_desc_second_perspective: "Вы заснули мужчиной, а проснулись женщиной. Ваше тело преобразилось." #  by a succubus's magic
+ dtr_transitioned_memory_desc_third_perspective: "За ночь [owner.GetTitledFirstName] из мужчины превратилась в женщину." #  by a succubus's magic

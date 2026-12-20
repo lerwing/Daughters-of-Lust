@@ -335,7 +335,7 @@
   cdol_start_scenario.1112.b: "Горе побеждённым."
   cdol_start_scenario.1113.t: "Соратник Диадох"
   cdol_start_scenario.1113.desc: "Селевкиды правили в своем сердце Месопотамии, нотакже и обширной империей от Сирии до Персии. Соратники #emp diadokhos#!, Птолемеии Селевкиды в прошлом имели брачные узы, и именно благодаря этим связям был выдвинут,хоть и надуманный, иск на Персию. Легитимность притязаний, однако, второстепенна— кто теперь Императрица Персии?"
-  cdol_completely_controls_syria_reason: ""
+  cdol_completely_controls_syria_reason: "Вы полностью контролируете [GetTitleByKey('k_syria').GetName]:"
   # --- 0.11.2 CHANGES ---
   cdol_personally_holds_antiocheia_reason: "Поскольку вы лично владеете [GetTitleByKey('c_antiocheia').GetName]: $DYNASTY_GAINS_PRESTIGE_EFFECT$"
   cdol_personally_holds_baghdad_reason: "Поскольку вы лично владеете [GetTitleByKey('c_baghdad').GetName]: $DYNASTY_GAINS_PRESTIGE_EFFECT$"
