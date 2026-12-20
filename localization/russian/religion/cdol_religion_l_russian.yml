@@ -21,15 +21,15 @@
   d_serpentine_order_adj: "Змеиный"
   cdol_lilithachakra: "Лилитьядхарма"
   cdol_lilithachakra_adj: "Лилитьядхарма"
-  cdol_lilithachakra_adherent: "Lilityadharman"
+  cdol_lilithachakra_adherent: "Лилитьядхарман"
   cdol_lilithachakra_adherent_plural: "Лилитьядхарманы"
   cdol_lilithachakra_desc: "Странная и эклектичная смесь греческого влияния и некоторыхэлементов буддизма Ваджраяны, по слухам, зародившаяся на земле Бактрии, Лилитьядхармаделает акцент на духовной земле Шамбалы, где #EMP Lilitya#!, как говорят, появитсяи возглавит силу, чтобы победить все зло и возвестить новую глобальную золотуюэру. Божество Кубера, и в частности якши, считаются ключевыми союзниками в этойгрядущей борьбе."
   cdol_holy_order_wheel_of_lust: "Колесо Похоти"
   # 0.12 CHANGES
   # cdol_lilithachakra_religion_high_god_name: "Lilit"
   cdol_lilitya: "Лилитья"
-  cdol_lilithachakra_religion_high_god_name_earthly: "[Concatenate(Localize('cdol_lilitya'),Concatenate('',Localize('carnd_lilith_name_proclaimed_divinity_person')))]"
-  cdol_lilithachakra_religion_high_god_name: "[SelectLocalization( GetScriptedGui('cdol_proclaimed_divinity_check_gui').IsValid(GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'cdol_lilithachakra_religion_high_god_name_earthly', 'cdol_lilitya')]"
+  cdol_lilithachakra_religion_high_god_name_earthly: "[Concatenate(Localize('cdol_lilitya'),Concatenate(' ',Localize('carnd_lilith_name_proclaimed_divinity_person')))]"
+  cdol_lilithachakra_religion_high_god_name: "[SelectLocalization( GetScriptedGui('cdol_proclaimed_divinity_check_gui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'cdol_lilithachakra_religion_high_god_name_earthly' , 'cdol_lilitya')]"
   # 0.12 CHANGES
   cdol_lilithachakra_religion_religious_head_title: "Будда"
   lilityadharma_knowledge_god_name: "Арья Тара"
@@ -38,7 +38,7 @@
   d_lilityadharma_sangha_adj: "Лилитядхарма Сангха"
   cdol_inward_perfection_name: "Доктрина внутреннего совершенства"
   cdol_inward_perfection_doctrine_name: "Внутреннее совершенство"
-  cdol_inward_perfection_doctrine_desc: "С более внутренним взглядом на веру, нашиблагочестивые посвящены евангелизации истинной веры в наших владениях.#weak Эта доктрина использует тот же параметр, что и [GetFaithDoctrine('tenet_mendicant_preachers').GetBaseName][core_tenet|E]. Из-за особенностей кодирования PDX эти бонусы не суммируются.#!"
+  cdol_inward_perfection_doctrine_desc: "Наши верующие сосредоточили усилия на проповеди истинной веры в пределах собственных владений.\n\n#weak Эта доктрина использует тот же параметр, что и [core_tenet|E] «[GetFaithDoctrine('tenet_mendicant_preachers').GetBaseName]». Из-за особенностей игры эти бонусы не складываются.#!"
   cdol_tengri_umayism: "Умаизм"
   cdol_tengri_umayism_old: "Старый Омейядизм"
   cdol_tengri_umayism_adj: "Умайист"
@@ -49,9 +49,9 @@
   cdol_tengri_umayism_old_adherent_plural: "Старые Омейяды"
   cdol_tengri_umayism_desc: "Религия степи, не слишком отличающаяся от их собратьев-тенгрианцев;однако, в этой секте Богиня Земли Умай почитается превыше всего."
   # CHANGED 0.12
-  umayism_high_god_name: "[SelectLocalization( GetScriptedGui('cdol_proclaimed_divinity_check_gui').IsValid(GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'umayism_high_god_name_earthly', 'umayism_high_god_name_switch')]"
+  umayism_high_god_name: "[SelectLocalization( GetScriptedGui('cdol_proclaimed_divinity_check_gui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'umayism_high_god_name_earthly' , 'umayism_high_god_name_switch')]"
   umayism_high_god_name_switch: "[GetTitleByKey('d_umay').GetNameNoTierNoTooltip]"
-  umayism_high_god_name_earthly: "[Concatenate(Localize('umayism_high_god_name_switch'),Concatenate('',Localize('carnd_lilith_name_proclaimed_divinity_person')))]"
+  umayism_high_god_name_earthly: "[Concatenate(Localize('umayism_high_god_name_switch'),Concatenate(' ',Localize('carnd_lilith_name_proclaimed_divinity_person')))]"
   special_doctrine_cdol_steppe_tolerance_name: "Толерантность к степи"
   special_doctrine_cdol_steppe_tolerance_desc: ""
   doctrine_parameter_hostility_override_special_doctrine_cdol_steppe_tolerance_2: "Считает [GetFaithByKey('tengri_pagan').GetReligion.GetName] веры $hostility_astray_tooltippable$"
@@ -78,7 +78,7 @@
   cdol_leananic_old_adherent: "Старая Леннан"
   cdol_leananic_adherent_plural: "Леннайн"
   cdol_leananic_old_adherent_plural: "Старая Леаннайн"
-  cdol_leananic_desc: "Неясная форма кельтской религиозной практики, включающая #empfair folk#!, с акцентом на #emp leannán sídhe#!, фею-любовницу гэльской традиции,способную вдохновлять художников, одновременно сводя их с ума. Друиды, проповедующиеэту эзотерическую форму веры, утверждали, что, почитая #emp leannán sídhe#!, художникимогут временно утолить аппетит феи-любовницы к жизненной силе и продлить своюжизнь."
+  cdol_leananic_desc: "Редкое кельтское верование, приверженцы которого чтут #emp дивный народ#! и прежде всего #emp леаннан ши#! — возлюбленную из мира фей. Согласно гэльским преданиям, она дарует творцам вдохновение, но может и свести их с ума. Друиды этого тайного культа утверждают, что, почитая #emp леаннан ши#!, творцы могут на время утолить её жажду жизненной силы и продлить собственную жизнь."
   # 0.12 CHANGE END
   # 0.12 ADDITION
   cdol_hermaphrodite: "Дети Гермафродита"
@@ -94,8 +94,8 @@
   hellenism_good_god_hermaphroditus: "Гермафродит"
   hellenism_good_god_agdistis: "Агдистис"
   hellenism_good_god_aphroditus: "Афродитус"
-  cdol_carnd_lilith_religion_high_god_name: "[SelectLocalization( GetScriptedGui('cdol_proclaimed_divinity_check_gui').IsValid(GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'carnd_lilith_religion_high_god_name_earthly', 'carnd_lilith_religion_high_god_name')]"
-  carnd_lilith_religion_high_god_name_earthly: "[Concatenate(Localize('carnd_lilith_religion_high_god_name'),Concatenate('',Localize('carnd_lilith_name_proclaimed_divinity_person')))]"
+  cdol_carnd_lilith_religion_high_god_name: "[SelectLocalization( GetScriptedGui('cdol_proclaimed_divinity_check_gui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'carnd_lilith_religion_high_god_name_earthly' , 'carnd_lilith_religion_high_god_name')]"
+  carnd_lilith_religion_high_god_name_earthly: "[Concatenate(Localize('carnd_lilith_religion_high_god_name'),Concatenate(' ',Localize('carnd_lilith_name_proclaimed_divinity_person')))]"
   # carnd_lilith_name_proclaimed_divinity_person: "[GetPlayer.GetFaith.MakeScope.Var('proclaimed_divinity_person').Char.GetFirstNameNoTooltip]"
   # 0.12 ADDITION END
   # 0.13 ADDITION
@@ -129,8 +129,8 @@
   cdol_celtic_devotee_neuter_plural: "посвященные"
   cdol_celtic_priest: "друид"
   cdol_celtic_priest_plural: "друиды"
-  cdol_celtic_priest_female: "bandruí"
-  cdol_celtic_priest_female_plural: "bandruïd"
+  cdol_celtic_priest_female: "друидесса"
+  cdol_celtic_priest_female_plural: "друидессы"
   cdol_celtic_priest_alternate_plural: "друидический орден"
   cdol_celtic_bishop_male: "старейшина друидов"
   cdol_celtic_bishop_male_plural: "старшие друиды"
@@ -170,7 +170,7 @@
   cdol_celtic_evil_god_findabair: "Финдабаир"
   cdol_celtic_evil_god_fand: "Фанд"
   cdol_celtic_evil_god_elatha: "Элата"
-  cdol_celtic_evil_god_oengus: "Óengus"
+  cdol_celtic_evil_god_oengus: "Энгус"
   cdol_celtic_evil_god_ethniu: "Этнию"
   cdol_celtic_evil_god_cethlenn: "Кетленн"
   cdol_celtic_evil_god_mug_ruith: "Муг Руит"
@@ -237,7 +237,7 @@
   cdol_succubus_opinion_doctrine_bad_desc: ""
   cdol_succubus_opinion_leanan_sidhe_name: "Муза от Волшебного Любовника"
   # Optional change to change color here - don't have to change if unnecessary.
-  cdol_succubus_opinion_leanan_sidhe_desc: "Народ Ирландии одарен в поэзии, музыке,писательстве и искусстве, и о многих его великих людях считалось, что у них былвозлюбленный-фейри в качестве музы. Но в обмен на эту высоко вдохновленную жизнь,эти творцы, как говорят, также страдают от безумия и умирают молодыми. #emp \"Гэльские поэты умирают молодыми, ибо она беспокойна и не позволит им долго оставатьсяна земле\"#!"
+  cdol_succubus_opinion_leanan_sidhe_desc: "Ирландия славится своими поэтами, музыкантами, писателями и художниками. Говорят, многим из них музой служила возлюбленная из мира фей. За дар вдохновения творцы расплачиваются безумием и ранней смертью.\n\n#emp;color_porple «Гэльские поэты умирают молодыми, ибо она не знает покоя и не даёт им надолго задержаться на земле».#!"
 # 0.12 ADDITION
   cdol_succubus_opinion_hermaphrodite_name: "Единство полов"
   cdol_succubus_opinion_hermaphrodite_desc: ""
@@ -254,11 +254,11 @@
   doctrine_parameter_sd_lesbian_marriage_parameter: "Последовательницы могут выходитьзамуж за женщин и брать женщин в качестве [concubines|E], если это разрешено [doctrine|E] или [culture|E]"
   doctrine_parameter_mz_homosexuality_embraced: "Мужчины-последователи могут женитьсяна мужчинах и брать мужчин в [concubines|E], если это разрешено [doctrine|E] или [culture|E]"
   doctrine_parameter_mz_lesbian_marriage_parameter: "Последовательницы могут выходитьзамуж за женщин и брать женщин в [concubines|E], если это разрешено [doctrine|E] или [culture|E]"
-  cdol_succubus_accepted_in_faith: "[GetTrait('cdol_succubus').GetName( Character.Self)] приняты."
-  cdol_succubus_unaccepted_in_faith: "[GetTrait('cdol_succubus').GetName( Character.Self)] категорически не принимаются."
+  cdol_succubus_accepted_in_faith: "Свойство «[GetTrait('cdol_succubus').GetName( Character.Self )]» допускается."
+  cdol_succubus_unaccepted_in_faith: "Свойство «[GetTrait('cdol_succubus').GetName( Character.Self )]» прямо осуждается."
   select_personal_deity_hermaphroditus_decision: "Определить личное божество"
   select_personal_deity_hermaphroditus_decision_tooltip: "Подумать о [ROOT.Char.GetFaith.PantheonTerm]"
-  select_personal_deity_hermaphroditus_decision_desc: "#F Нередко [ROOT.Char.GetFaith.GetAdherentNamePluralNoTooltip] выделяют одного из [ROOT.Char.GetFaith.PantheonTerm], кто по своим особым вкусами жизненным целям заслуживает особого внимания. Мне следует поразмыслить над этимибожественными существами и решить, кто из них зовет меня больше всего.#!"
+  select_personal_deity_hermaphroditus_decision_desc: "#F [ROOT.Char.GetFaith.GetAdherentNamePluralNoTooltip] нередко выбирают из числа тех, кто составляет [ROOT.Char.GetFaith.PantheonTerm], одно божество, особенно близкое им по духу, и воздают ему особые почести.\n\nСтоит поразмыслить о божествах и понять, чей зов звучит для меня сильнее всего.#!"
   select_personal_deity_hermaphroditus_decision_confirm: "Посвятить свое поклонениеопределенному Богу"
   select_personal_deity_hermaphroditus_decision_tt: "Вы начинаете жить своей жизньюв почитании"
   select_personal_deity_hermaphroditus_decision.select_hermaphroditus: "Гермафродит"
@@ -278,7 +278,7 @@
   cdol_khadimiyya_adj: "Хадимий"
   cdol_khadimiyya_adherent: "Хадимия"
   cdol_khadimiyya_adherent_plural: "Хадимийюн"
-  cdol_khadimiyya_desc: "Эзотерическая секта ислама, верящая, что дочь пророка Мухаммеда Фатима была избрана Служанкой (#emp хадим#!) Лилит, и что преемственность халифата должна идти через Фатиму и ее потомков. Через череду так называемых #emp откровений#!, данных Служанке, секта развила традиции, кардинально отличающиеся от мейнстримного ислама и потому обычно считающиеся им еретическими. Более радикальные убеждения включали утверждение, что смерть Фатимы была подстроена Абу Бакром, дабы скрыть эти откровения.\n\nНесмотря на то, что их не следует путать, хадимиты имеют схожие концепции со своим (в некотором роде) суннитским аналогом, [GetFaithByKey('cdol_siddiqa').GetName]. Обе секты считаются крайне кощунственными в ортодоксальных ветвях ислама и потому существуют преимущественно как подпольные тайные общества или на задворках Дар аль-Ислама."
+  cdol_khadimiyya_desc: "Последователи этого тайного течения ислама верят, что Лилит избрала Фатиму, дочь пророка Мухаммеда, своей служительницей (#emp хадим#!), а власть над халифатом по праву принадлежит Фатиме и её потомкам. На основе #emp откровений#!, якобы ниспосланных служительнице, сложились обычаи, которые большинство мусульман считает еретическими. Самые радикальные приверженцы учения полагают, что Абу Бакр устроил гибель Фатимы, дабы скрыть эти откровения.\n\nУ хадимитов много общего с их суннитскими собратьями, сиддиками, хотя это разные течения. Приверженцы основных направлений ислама считают оба учения святотатством, поэтому их последователи собираются тайно или живут на окраинах Дар аль-Ислама."
   cdol_khadimiyya_the_handmaiden: "служанка"
   cdol_khadimiyya_fatima_al_zahra: "Фатима аз-Захра"
 
@@ -286,7 +286,7 @@
   dol_maromil_adj: "Маромильскъ" # Plotskoslavnyj
   dol_maromil_adherent: "Маромиль" # Plotskoslavnyj
   dol_maromil_adherent_plural: "Маромилы" # Plotskoslavnyje
-  dol_maromil_desc: "Также известный как Саркикодокс или Плоцкославие, маромилизм является вариантом богомильства, распространяющимся вверх по Киевской Руси, принимая более женственный уклон с такими верованиями, как Мария Магдалина, являющаяся земной возлюбленной Иисуса и единственной ученицей, которая по-настоящему поняла Его учения. Вливание идей из других эзотерических источников также связывает ее с тем, что она является суккубом, а средневековые изображения ее как \"раскаявшейся блудницы\" используются для усиления этих утверждений. Приверженцы, называвшие себя \"друзьями Марии Магдалины\", поощряются к подражанию чувственным практикам своей главной покровительницы - в частности, женщины, которые считаются наиболее близкими к Марии Магдалине по божественности."
+  dol_maromil_desc: "Маромильство, известное также как саркикодоксия или плотскославие, — течение богомильства, которое распространилось на север по землям Киевской Руси. Особое место в нём отводится женщинам. Марию Магдалину считают земной возлюбленной Иисуса и единственной ученицей, постигшей истинный смысл Его учения. Под влиянием иных тайных учений возникло поверье, будто она была суккубом. В подтверждение приводят её средневековый образ «раскаявшейся блудницы».\n\nВерующих, именующих себя «друзьями Марии Магдалины», призывают следовать примеру своей святой покровительницы в чувственных наслаждениях. Особенно это касается женщин, которых считают наиболее близкими к Марии Магдалине по своей божественной природе."
   dol_maromil_matriarch: "Матриарх"
   dol_maromil_matriarch_title: "Марианское матриархатство"
 
@@ -306,7 +306,7 @@
   cdol_succubus_opinion_doctrine_good_mary_magdelene_desc: ""
   cdol_succubus_opinion_doctrine_good_fatima: "Сияющая Служанка"
   cdol_succubus_opinion_doctrine_good_fatima_desc: ""
-  cdol_succubus_opinion_doctrine_good_aisha: "The Truthful Woman"
+  cdol_succubus_opinion_doctrine_good_aisha: "Правдивая"
   cdol_succubus_opinion_doctrine_good_aisha_desc: ""
 
   dol_mend_the_great_schism_decision: "$mend_the_great_schism_decision$"
@@ -392,7 +392,7 @@
 
   # 0.18.4.1
   d_khadimist_hof: "Хадимистский Имамат"
-  d_khadimist_hof_adj: "Хадимистский"
+  d_khadimist_hof_adj: "$cdol_khadimiyya_adj$"
 
   # 0.18.5
   dol_himedo: "Химэдо" #姫道
@@ -408,7 +408,7 @@
   cdol_siddiqa_adj: "Сиддикский"
   cdol_siddiqa_adherent: "Сиддика"
   cdol_siddiqa_adherent_plural: "Сиддикийюн"
-  cdol_siddiqa_desc: "Эзотерическая секта ислама, верящая, что жена пророка Мухаммеда Аиша была благословлена Лилит, превознося ее великий интеллект как благословение этой непостоянной богини. Они почитают Лилит в различной степени, но в отличие от традиционных сект ислама, считают ее благодетельной богиней и отказываются осуждать поклонение ей. Путем предполагаемой расшифровки хадисов Аиши, а также изучения других трудов, которые, как утверждается, были сокрыты халифами, сиддикийюн заявляют, что можно также обуздать это благословение Лилит, если вести образ жизни, соответствующий ее природе.\n\nНесмотря на то, что их не следует путать, сиддикиты имеют схожие концепции со своим (в некотором роде) шиитским аналогом, [GetFaithByKey('cdol_khadimiyya').GetName]. Обе секты считаются крайне кощунственными в ортодоксальных ветвях ислама и потому существуют преимущественно как подпольные тайные общества или на задворках Дар аль-Ислама."
+  cdol_siddiqa_desc: "Последователи этого тайного течения ислама видят в выдающемся уме Аиши, жены пророка Мухаммеда, дар переменчивой богини Лилит. Взгляды на её природу у них различаются, но, в отличие от большинства мусульман, все они считают Лилит благой богиней и не осуждают её почитание. Сиддики утверждают, что разгадали скрытый смысл хадисов Аиши и изучили сочинения, якобы утаённые халифами. По их словам, благословение Лилит доступно каждому, кто живёт в согласии с её природой.\n\nУ сиддиков много общего с их шиитскими собратьями, хадимитами, хотя это разные течения. Приверженцы основных направлений ислама считают оба учения святотатством, поэтому их последователи собираются тайно или живут на окраинах Дар аль-Ислама."
   cdol_siddiqa_the_truthful_woman: "Правдивая женщина"
   special_doctrine_cdol_khadimist_tolerance: "Вдохновленные Лилит хадисы"
   special_doctrine_cdol_norse_tolerance: ""
@@ -418,11 +418,11 @@
   dol_valfreya_adj: "Фрейюкьёрит"
   dol_valfreya_adherent: "Кьёринн"
   dol_valfreya_adherent_plural: "Кьёринн"
-  dol_valfreya_old: "Old Freyjukjǫrinn"
-  dol_valfreya_old_adj: "Old Freyjukjǫrit"
-  dol_valfreya_old_adherent: "Kjǫrinn"
-  dol_valfreya_old_adherent_plural: "Kjǫrinn"
-  dol_valfreya_desc: "Воинственная германская языческая секта, почитающая преимущественно Фрейю. Под влиянием христианизации Скандинавии в учение проникли элементы более эзотерических источников, что привело к мысли, будто Фрейя, «Владычица» — это лишь эпитет Лилит, либо же она является той же фигурой, или божественно связана с ней. Поскольку христиане считают старых богов богохульством, эта связь с великим врагом авраамического бога вполне устраивает Избранных из $dol_valfreyja_freyja_switch$."
+  dol_valfreya_old: "Старый Фрейюкьёринн"
+  dol_valfreya_old_adj: "Старый Фрейюкьёрит"
+  dol_valfreya_old_adherent: "Кьёринн"
+  dol_valfreya_old_adherent_plural: "Кьёринн"
+  dol_valfreya_desc: "Воинственное течение германского язычества, почитающее прежде всего Фрейю. Во время христианизации Скандинавии сюда проникли тайные учения, и возникла мысль, что имя Фрейя, то есть «Госпожа», — лишь одно из прозваний Лилит. Одни считают их одной богиней, другие видят между ними божественное родство. Раз уж христиане объявили почитание старых богов кощунством, избранных Фрейи вполне устраивает такое родство с великой противницей Бога авраамических религий."
   dol_valfreyja_high_god_name: "[SelectLocalization( GetScriptedGui('cdol_proclaimed_divinity_check_gui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'dol_valfreyja_high_god_name_earthly' , 'dol_valfreyja_freyja_switch')]"
   dol_valfreyja_freyja_switch: "$dol_valfreyja_freyja$[SelectLocalization( GetScriptedGui('dol_valfreyja_lilith_check').IsValid( GuiScope.End ), Concatenate(' ',Localize('carnd_lilith_religion_high_god_name')) , '')]"
   dol_valfreyja_high_god_name_earthly: "[Concatenate(Localize('dol_valfreyja_freyja_switch'),Concatenate(' ',Localize('carnd_lilith_name_proclaimed_divinity_person')))]"
