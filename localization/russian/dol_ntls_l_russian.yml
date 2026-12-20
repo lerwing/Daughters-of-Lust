@@ -349,8 +349,8 @@
   dol_ntls_possession_interaction_list: "#ninetails [perk|E] «[GetPerk('kitsune_right_5_perk').GetName( GetNullCharacter )]» — [dol_ntls_possession_secret_interaction|E]#!"
   dol_ntls_plague_interaction_list: "#ninetails [perk|E] «[GetPerk('kitsune_right_6_perk').GetName( GetNullCharacter )]» — [dol_ntls_bestow_plague|E]#!"
   dol_ntls_imbibitor_animae_interaction_list: "#ninetails [perk|E] «[GetPerk('kitsune_right_7_perk').GetName( GetNullCharacter )]» — [dol_ntls_imbibitor_animae_interaction|E]#!"
-  dol_ntls_devour_prisoner_interaction_list: "#ninetails [perk|E] «[GetPerk('kitsune_centre_right_2_perk').GetName( GetNullCharacter )]» — [dol_ntls_devour_prisoner_interaction|E]"
-  dol_ntls_devour_lover_interaction_list: "#ninetails [perk|E] «[GetPerk('kitsune_centre_right_2_perk').GetName( GetNullCharacter )]» — [dol_ntls_devour_lover_interaction|E]"
+  dol_ntls_devour_prisoner_interaction_list: "#ninetails [perk|E] «[GetPerk('kitsune_centre_right_2_perk').GetName( GetNullCharacter )]» — [dol_ntls_devour_prisoner_interaction|E]#!"
+  dol_ntls_devour_lover_interaction_list: "#ninetails [perk|E] «[GetPerk('kitsune_centre_right_2_perk').GetName( GetNullCharacter )]» — [dol_ntls_devour_lover_interaction|E]#!"
 
   ## Lifestyle & Lifestyle Perks (finally!)
   dol_ntls_lifestyle_name: "Дух-лиса"

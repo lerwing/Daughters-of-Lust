@@ -114,7 +114,7 @@
   dol_expedition_site_modifier: "Обнаруженное место экспедиции"
   dol_expedition_site_modifier_desc: "В этой местности обнаружено место экспедиции, что открывает путь к сокровищам."
   dol_permanent_relic_site: "#lustborne Постоянное место поиска реликвий#!" # 0.17 - give it color
-  dol_permanent_relic_site_desc: "Здесь обнаружили редкое сокровище. Теперь поиски можно вести постоянно.\n\n#emp Если у места экспедиции есть [modifier|E] «[GetModifier('dol_permanent_relic_site').GetNameWithTooltip]», оно навсегда останется доступным."
+  dol_permanent_relic_site_desc: "Здесь обнаружили редкое сокровище. Теперь поиски можно вести постоянно.\n\n#emp Если у места экспедиции есть [modifier|E] «[GetModifier('dol_permanent_relic_site').GetNameWithTooltip]», оно навсегда останется доступным.#!"
   dol_expedition_cooldown: "Недавно исследованное место"
   dol_expedition_cooldown_desc: "Это место недавно было исследовано [dol_expedition|E] и не может быть исследовано в ближайшем будущем."
   # Events

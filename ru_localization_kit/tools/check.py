@@ -6,14 +6,14 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import expected_tokens, keep_original, protected_names, CYR, EXTRA, TOK, files, parse, source, target, toks
+from common import expected_tokens, keep_original, protected_names, CYR, EXTRA, TOK, files, parse, source, target, toks, style_errors
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--strict', action='store_true')
     ap.add_argument('--summary', action='store_true')
-    ap.add_argument('--balance', action='store_true', help='Report net open styles per string, including shared source issues')
+    ap.add_argument('--balance', action='store_true', help='Report unmatched styles in display order per string, including shared source issues')
     args = ap.parse_args()
     en, ru = source(), parse('russian')
     protected = protected_names(en)
@@ -37,10 +37,11 @@ def main():
         if p != (target(en[k][0]) if k in en else EXTRA):
             report('PATH', where, k)
         if args.balance:
-            tags = toks(v)
-            depth = sum(n for token, n in tags.items() if token.startswith('#')) - 2 * tags['#!']
-            if depth:
-                report('OPEN_STYLE' if depth > 0 else 'EXTRA_CLOSE', where, k, depth)
+            stack, extra = style_errors(v)
+            if stack:
+                report('OPEN_STYLE', where, k, *stack)
+            if extra:
+                report('EXTRA_CLOSE', where, k, *extra)
         if k not in en:
             continue
         e = en[k][2]

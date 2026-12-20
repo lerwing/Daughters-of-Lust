@@ -15,6 +15,55 @@ def toks(s):
     return Counter(TOK.findall(s))
 
 
+# Only standalone strings reviewed against their consumers. Never rebalance arbitrary fragments.
+_STYLE_RULES = {
+    key: rule for rule, keys in json.loads(
+        Path(__file__).with_name('style_repairs.json').read_text(encoding='utf-8')
+    ).items() for key in keys
+}
+
+
+def style_errors(text):
+    """Return unclosed tags and offsets of closers without an opener, in display order."""
+    stack, extra = [], []
+    for match in TOK.finditer(text):
+        token = match[0]
+        if token == '#!':
+            if stack:
+                stack.pop()
+            else:
+                extra.append(match.start())
+        elif token.startswith('#'):
+            stack.append(token)
+    return stack, extra
+
+
+def repair_styles(key, text):
+    rule = _STYLE_RULES.get(key)
+    if not rule:
+        return text
+    stack, extra = style_errors(text)
+    if rule == 'remove' and not stack and len(extra) == 1:
+        pos = extra[0]
+        return text[:pos] + text[pos + 2:]
+    if extra or len(stack) != 1:
+        return text
+    if rule == 'brand':
+        return text.replace(':# ', ':#! ', 1)
+    if rule == 'preview' and stack == ['#emp'] and text.endswith('])'):
+        return text + '#!'
+    if rule == 'end':
+        return text + '#!'
+    if rule in ('before_condition', 'before_debug'):
+        boundary = '[SelectLocalization('
+        if rule == 'before_debug':
+            boundary = r'\n\n' + boundary
+        pos = text.find(boundary)
+        if pos > 0 and style_errors(text[:pos]) == (stack, []):
+            return text[:pos] + '#!' + text[pos:]
+    return text
+
+
 def files(lang):
     return sorted(p for sub in (ROOT / lang, ROOT / 'replace' / lang)
                   for p in sub.rglob('*.yml'))
@@ -173,6 +222,7 @@ def expected_tokens(key, english):
         english += '#!'
     if key in {'cdol_mirror_horns_option_desc', 'cdol_mirror_horns_option_tooltip'}:
         english = english.replace(r'\N\N#italic ', r'\n\n#italic ')
+    english = repair_styles(key, english)
     fragment = _EXTRA_CLOSERS.get(key)
     if fragment and fragment in english:
         tags = re.findall(r'#(?:!|\w+)', english)

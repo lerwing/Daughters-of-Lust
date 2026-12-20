@@ -40,8 +40,8 @@
   DOL_EXPEDITIONS_AVAILABLE: "Доступное место"
   DOL_EXPEDITIONS_COOLDOWN: "Недавно исследовано"
   DOL_EXPEDITIONS_UNAVAILABLE: "Недоступно"
-  cdol_mapmode_is_revealed_succubus: "#size:16 [ROOT.Province.GetCounty.GetTitle.GetNameNoTierNoTooltip|E]: [ROOT.Province.GetCounty.GetTitle.GetHolder.GetName] — #N [ROOT.Province.GetCounty.GetTitle.GetHolder.Custom('CdolSuccubusName')|U] (тайна раскрыта)#!"
-  cdol_mapmode_is_hidden_succubus: "#size:16 [ROOT.Province.GetCounty.GetTitle.GetNameNoTierNoTooltip|E]: [ROOT.Province.GetCounty.GetTitle.GetHolder.GetName] — #D [ROOT.Province.GetCounty.GetTitle.GetHolder.Custom('CdolSuccubusName')|U] (тайна сохранена)#!"
+  cdol_mapmode_is_revealed_succubus: "#size:16 [ROOT.Province.GetCounty.GetTitle.GetNameNoTierNoTooltip|E]: [ROOT.Province.GetCounty.GetTitle.GetHolder.GetName] — #N [ROOT.Province.GetCounty.GetTitle.GetHolder.Custom('CdolSuccubusName')|U] (тайна раскрыта)#!#!"
+  cdol_mapmode_is_hidden_succubus: "#size:16 [ROOT.Province.GetCounty.GetTitle.GetNameNoTierNoTooltip|E]: [ROOT.Province.GetCounty.GetTitle.GetHolder.GetName] — #D [ROOT.Province.GetCounty.GetTitle.GetHolder.Custom('CdolSuccubusName')|U] (тайна сохранена)#!#!"
   cdol_mapmode_is_not_succubus: "#size:16 [ROOT.Province.GetCounty.GetTitle.GetNameNoTierNoTooltip|E]: [ROOT.Province.GetCounty.GetTitle.GetHolder.GetName] — #bold не#! [ROOT.Province.GetCounty.GetTitle.GetHolder.Custom('CdolSuccubusName')|U]#!"
   dol_expeditions_mapmode_is_cooldown: "#size:16 [Concept('dol_expedition','Место экспедиции')|E] в [ROOT.Province.GetBaronyNameExplicitly|E] недавно было исследовано.#!\n"
   dol_expeditions_mapmode_is_permanent: "#size:16 [Concept('dol_expedition','Место экспедиции')|E] в [ROOT.Province.GetBaronyNameExplicitly|E] постоянно доступен послеобнаружения #D @expedition_great_reward! Редкий артефакт#! на месте. #!\n"
@@ -110,7 +110,7 @@
   # 0.17 END
 
   # 0.18
-  cdol_mapmode_has_non_ruler_succubus: "#size:16 [ROOT.Province.GetCounty.GetTitle.GetNameNoTierNoTooltip|E]: Здесь за зафиксировано присутствие как минимум одной сущности [ROOT.Province.GetCounty.GetTitle.GetHolder.Custom('CdolSuccubusName')|U], не являющейся правителем ([ruler|E])."
+  cdol_mapmode_has_non_ruler_succubus: "#size:16 [ROOT.Province.GetCounty.GetTitle.GetNameNoTierNoTooltip|E]. Здесь обнаружен как минимум один персонаж, который относится к категории «[ROOT.Province.GetCounty.GetTitle.GetHolder.Custom('CdolSuccubusName')|U]», но не имеет статуса «[ruler|E]».#!"
 
   # 0.19
   ## Empty by design

@@ -107,6 +107,28 @@ class KitTest(unittest.TestCase):
             self.assertEqual(expected_tokens(key, fixed), toks(fixed))
             self.assertEqual(expected_tokens('other', old), toks(old))
 
+    def test_reviewed_styles(self):
+        sys.path.insert(0, str(TOOLS))
+        self.addCleanup(sys.path.pop, 0)
+        from common import repair_styles, style_errors
+        self.assertEqual(style_errors('#! #emp text'), (['#emp'], [0]))
+        self.assertEqual(style_errors("#P [Custom('#!')]#!"), ([], []))
+        for key, raw, fixed in [
+            ('cdol_pantheon_blessing_ausrine', '#baltic X', '#baltic X#!'),
+            ('bookmark_cdol_cleopatra_desc', '#bold A#! B#!', '#bold A#! B'),
+            ('rule_dol_succubus_artifact_availability', '#D A:# B', '#D A:#! B'),
+            ('outerworld_request_marriage_action_tooltip', '#P A[SelectLocalization(x)]',
+             '#P A#![SelectLocalization(x)]'),
+            ('OUTERWORLD_PHASE_EPICUREAN_STABLE', r'#size:16 A\n\n[SelectLocalization(x)]',
+             r'#size:16 A#!\n\n[SelectLocalization(x)]'),
+            ('theravada_tanhankara_tooltip', '#emp (Preview [X])', '#emp (Preview [X])#!'),
+        ]:
+            with self.subTest(key=key):
+                self.assertEqual(repair_styles(key, raw), fixed)
+                self.assertEqual(repair_styles(key, fixed), fixed)
+                self.assertEqual(repair_styles('unreviewed', raw), raw)
+                self.assertEqual(style_errors(fixed), ([], []))
+
     def test_compound_styles(self):
         sys.path.insert(0, str(TOOLS))
         self.addCleanup(sys.path.pop, 0)

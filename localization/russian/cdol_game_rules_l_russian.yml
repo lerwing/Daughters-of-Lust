@@ -268,7 +268,7 @@
   cdol_immaculate_conception_interaction_selfpreg_tt: "#X Вы уже недавно зачали ребенка в одиночку и не сможете сделать это снова до [GetCurrentDateWithDiff( GetVarTimeRemaining( GetPlayer.MakeScope, 'recently_impregnated_self') )|V] (осталось [RemainingTime('recently_impregnated_self')|V])#!"
 
   # 0.19.4
-  rule_dol_succubus_artifact_availability: "@cdol_icon! #D Дочери похоти:# Доступность уникальных [artifact|E]"
+  rule_dol_succubus_artifact_availability: "@cdol_icon! #D Дочери похоти:#! доступность уникальных артефактов ([artifact|E])"
   setting_dol_succubus_artifact_availability_succonly: "Ограниченная"
   setting_dol_succubus_artifact_availability_succonly_desc: "Только [cdol_succubi|E] и [dol_ntls_fox_spirit|E] могут находить уникальные [artifacts|E]. Источники находок — [Concept('dol_expedition','экспедиции')|E] и [dol_reliquary_i] [dol_reliquaries|E]."
   setting_dol_succubus_artifact_availability_all: "Все (по умолчанию)"

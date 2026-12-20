@@ -99,7 +99,7 @@
   accused_of_harlotry: "Обвинена в блуде"
   accused_of_harlotry_desc: "Этот персонаж недавно был обвинен в великом блуде и разврате, и даже подозревается в том, что является существом, которое питается похотью."
   cdol_succubus_dynasty: "#D Династия Порождения Похоти#!"
-  cdol_succubus_dynasty_desc: "Эта династия возглавляется и управляется порождёнными похотью, а любовь и похоть прославляются в их домах.\n\n[cdol_sexual_power_i][cdol_sexual_power|E] Прирост: #P +20%#!\n[cdol_sexual_power_i][cdol_sexual_power|E] Максимальный лимит#!: #P +20%#![SelectLocalization( GetScriptedGui('outerworld_enabled_check').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'cdol_succubus_dynasty_grace_bonus' , '')]"
+  cdol_succubus_dynasty_desc: "Этой династией правят рождённые похотью. В её домах славят любовь и вожделение.\n\n[cdol_sexual_power_i][cdol_sexual_power|E] — прирост: #P +20%#!\n[cdol_sexual_power_i][cdol_sexual_power|E] — максимум: #P +20%#![SelectLocalization( GetScriptedGui('outerworld_enabled_check').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'cdol_succubus_dynasty_grace_bonus' , '')]"
   cdol_succubus_dynasty_grace_bonus: "\n[dol_outerworld_grace|E] в месяц: [dol_grace_i] #P +2#!"
   cdol_nymph_of_salmakis: "#emp;I;medium_glow Нимфа Салмакис#!"
   cdol_nymph_of_salmakis_desc: "Водяная нимфа, старый враг Детей Гермофродита, и неожиданный союзник в эти неспокойные времена."

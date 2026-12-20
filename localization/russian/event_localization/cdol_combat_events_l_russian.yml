@@ -24,7 +24,7 @@
   cdol_combat_event.0200.a: "Разобраться с [succ_enemy_commander.GetName] поможетделу пойти глаже."
   cdol_combat_event.0200.b: "[succ_enemy_knight.GetName] — грозная угроза."
   cdol_combat_event.0200.c: "Я одолею своих врагов на поле боя как следует на этотраз."
-  cdol_combat_event.0200.risktt: "@warning_icon! #X Это рискованный курс действий.Если вы потерпите неудачу, для вас все может обернуться очень плохо."
+  cdol_combat_event.0200.risktt: "@warning_icon! #X Вы сильно рискуете. В случае неудачи последствия могут быть тяжёлыми.#!"
   cdol_combat_event.0201.t: "$cdol_combat_event.0200.t$ - В бою"
   cdol_combat_event.0201.desc: "Я добралась до лагеря [succ_battle_target.GetNamePossessive].Я могу так много сделать, чтобы дать своей стороне преимущество на поле боя, мнетолько нужно решить, что делать..."
   cdol_combat_event.0201.a: "Соблазнить и отвлечь — проверенный метод."
