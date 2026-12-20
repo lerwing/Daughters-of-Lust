@@ -3,24 +3,24 @@
   trait_cdol_succubus_desc: "Этот персонаж известен как сверхъестественная искусительница,черпающая силу из секса."
   trait_cdol_succubus_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] известнакак сверхъестественная искусительница, которая черпает силу из секса."
   trait_cdol_cambion: "Камбион"
-  trait_cdol_cambion_desc: "Этот персонаж предположительно порожден злобным сверхъестественнымсуществом, черпавшим силу из секса, или иным образом считается зачатым демонами."
-  trait_cdol_cambion_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] предположительнопорожден злобным сверхъестественным существом, черпающим силу из секса, или инымобразом считается зачатым демонами. Их также могут называть подменышами."
+  trait_cdol_cambion_desc: "Поговаривают, что этот персонаж — дитя злобного сверхъестественного существа, которое черпает силу в плотской близости. По другой версии, к зачатию приложили руку демоны."
+  trait_cdol_cambion_character_desc: "По слухам, [ROOT.GetCharacter.GetFirstNameNoTooltip] — дитя злобного сверхъестественного существа, которое черпает силу в плотской близости. Другие поговаривают, что к зачатию приложили руку демоны.\n\nТаких детей ещё называют подменышами."
   #trait_cdol_nephilim: "Naphil"
   trait_cdol_nephilim_desc: "Этот персонаж предположительно является дитя союза падшегоангела с человеческой женщиной."
   trait_cdol_nephilim_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] предположительноявляется дитя павшего ангела и человеческой женщины."
   # 0.9 ADDITIONS
   ## 0.17 CHANGES
   trait_track_cdol_matriarch: "Матриарх"
-  trait_track_cdol_matriarch_desc: "Мать демонов и великий род, чтобы править ими всеми. Получайте $trait_track_cdol_vanquisher$ [trait_level_track_xp|E] через: $EFFECT_LIST_BULLET$ (Тайные и раскрытые) Отцовство [cdol_cambion|E] и [cdol_miracle_birth|E] титулы. $EFFECT_LIST_BULLET$ (Раскрытые) Подружитесь с другими персонажами. $EFFECT_LIST_BULLET$ (Раскрытые) Имейте много живых дочерей (пассивно получайте Опыт ежегодно)."
+  trait_track_cdol_matriarch_desc: "Она — мать демонов и родоначальница великой династии, которой суждено править ими всеми.\n\n«$trait_track_cdol_matriarch$» — [trait_level_track_xp|E]\n$EFFECT_LIST_BULLET$ До и после раскрытия тайны опыт могут принести рождение ребёнка со свойством «[cdol_cambion|E]» и [cdol_miracle_birth|E].\n$EFFECT_LIST_BULLET$ После раскрытия тайны заводите друзей.\n$EFFECT_LIST_BULLET$ После раскрытия тайны правительница ежегодно получает по 0,1 опыта за каждую живую дочь своей династии, но не более 1 опыта в год."
   trait_track_cdol_vanquisher: "Завоевательница" # ignore the fact that the loc and code says vanquisher i want it to all be feminine nouns.
-  trait_track_cdol_vanquisher_desc: "Все преклонятся, когда все будет сказано и сделано.\n\nПолучите $trait_track_cdol_vanquisher$ [trait_level_track_xp|E] через:\n$EFFECT_LIST_BULLET$ (Секретно) Владейте титулами уровня королевства или империи на момент раскрытия.\n$EFFECT_LIST_BULLET$ (Раскрыто) Наносите потери вражеским армиям в победоносных битвах.\n$EFFECT_LIST_BULLET$ (Раскрыто) Успешно осаждайте владения."
+  trait_track_cdol_vanquisher_desc: "В конце концов перед ней склонятся все.\n\n«$trait_track_cdol_vanquisher$» — [trait_level_track_xp|E]\n$EFFECT_LIST_BULLET$ В момент раскрытия тайны учитываются ваши королевские и императорские титулы.\n$EFFECT_LIST_BULLET$ После раскрытия тайны наносите потери вражеским армиям в победных сражениях.\n$EFFECT_LIST_BULLET$ После раскрытия тайны берите владения в осаду и захватывайте их."
   trait_track_cdol_fautress: "Благодетельница"
-  trait_track_cdol_fautress_desc: "Покровительница авантюристов и защитница своих сородичей.\n\nПолучите $trait_track_cdol_fautress$ [trait_level_track_xp|E] через:\n$EFFECT_LIST_BULLET$ (Секретно) Имейте много личных владений на момент раскрытия.\n$EFFECT_LIST_BULLET$ (Раскрыто) Спонсируйте вторжения авантюристок-суккубов.\n$EFFECT_LIST_BULLET$ (Раскрыто) Имейте высокий годовой доход золота (максимум #P +1000#! @gold_icon! золота в год)."
+  trait_track_cdol_fautress_desc: "Она покровительствует авантюристкам и защищает своих сестёр.\n\n«$trait_track_cdol_fautress$» — [trait_level_track_xp|E]\n$EFFECT_LIST_BULLET$ В момент раскрытия тайны учитывается число ваших личных владений.\n$EFFECT_LIST_BULLET$ После раскрытия тайны поддерживайте вторжения авантюристок-суккубов.\n$EFFECT_LIST_BULLET$ После раскрытия тайны опыт зависит от годового дохода. Учитывается не более #P +1000#! @gold_icon! золота в год."
   trait_track_cdol_temptress: "Искусительница"
-  trait_track_cdol_temptress_desc: "Что порождает ужас, то и есть желание, а что порождает желание, то чудовищно. Получите $trait_track_cdol_temptress$ [trait_level_track_xp|E] посредством: $EFFECT_LIST_BULLET$ (Секретно) Иметь много любовников на момент раскрытия. $EFFECT_LIST_BULLET$ (Раскрыто) Заниматься сексом. $EFFECT_LIST_BULLET$ (Раскрыто) Успешно завершать схемы соблазнения ([Glossary( 'with exceptions', 'DOL_TEMPTRESS_XP_SEDUCE_EXCEPTIONS' )])" #For any loccer I took this quote from a translation of a quote on the French wiki article for succubus.
+  trait_track_cdol_temptress_desc: "Ужас рождается из желания, а само желание рождается из чего-то чудовищного.\n\n«$trait_track_cdol_temptress$» — [trait_level_track_xp|E]\n$EFFECT_LIST_BULLET$ В момент раскрытия тайны учитывается число ваших любовников, любовниц и родственных душ.\n$EFFECT_LIST_BULLET$ После раскрытия тайны предавайтесь плотским утехам.\n$EFFECT_LIST_BULLET$ После раскрытия тайны успешно завершайте происки по соблазнению ([Glossary( 'есть исключения', 'DOL_TEMPTRESS_XP_SEDUCE_EXCEPTIONS' )])." #For any loccer I took this quote from a translation of a quote on the French wiki article for succubus.
   trait_track_cdol_sorceress: "Колдунья"
-  trait_track_cdol_sorceress_desc: "По ее зову являются демоны древности.\n\nПолучайте $trait_track_cdol_temptress$ [trait_level_track_xp|E] посредством:\n$EFFECT_LIST_BULLET$ Успешного выполнения интриг [cdol_succubus_conversion_interaction|E], интриг [cdol_demonology|E] и интриг [cdol_forcefem_interaction|E]."
-  DOL_TEMPTRESS_XP_SEDUCE_EXCEPTIONS: "Из-за определенных ограничений в коде схемы соблазнения со стороны Paradox, соблазнение Папы (будучи католиком), близких родственников, соперников или супругов не будет засчитываться в этот счетчик."
+  trait_track_cdol_sorceress_desc: "По её зову являются древние демоны.\n\n«$trait_track_cdol_sorceress$» — [trait_level_track_xp|E]\n$EFFECT_LIST_BULLET$ Успешно завершайте происки «[cdol_succubus_conversion_interaction|E]», «[cdol_demonology|E]» и «[cdol_forcefem_interaction|E]»."
+  DOL_TEMPTRESS_XP_SEDUCE_EXCEPTIONS: "Из-за особенностей кода игры опыт за соблазнение близких родственников, соперников и супругов не начисляется. Для католиков это ограничение распространяется и на соблазнение Папы Римского."
   ## 0.17 CHANGES
   cdol_will_gain_track_xp_after_revealing: "Вы получите опыт для путей черт характерав зависимости от вашего текущего прогресса."
   # 0.10 ADDITIONS
@@ -46,8 +46,8 @@
   trait_track_auterveltin_commander_desc: "Лицом к лицу на поле боя - и #D Аутэрвельтэн#!таит сюрпризы."
   # 0.14
   trait_auterveltin_blood: "#D Кровь Аутервельтина#!"
-  trait_cdol_auterveltin_blood_desc: "У этого персонажа кровь $outerworld_name$ течетв его наследии. Персонажи с [trait|E] $trait_auterveltin_blood$ получают #P [dol_expedition_turn_i] +1#! [dol_expedition_turn|E] во время [dol_expeditions|E]."
-  trait_cdol_auterveltin_blood_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] в жилах течет кровь $outerworld_name$ по их наследию. [ROOT.GetCharacter.GetFirstNameNoTooltip] получает #P [dol_expedition_turn_i] +1#! [dol_expedition_turn|E] во время [dol_expeditions|E]."
+  trait_cdol_auterveltin_blood_desc: "В жилах этого персонажа течёт кровь выходцев из мира «$outerworld_name$».\n\n[dol_expeditions|E] — за [trait|E] «$trait_auterveltin_blood$» полагается #P [dol_expedition_turn_i] +1#! [dol_expedition_turn|E]."
+  trait_cdol_auterveltin_blood_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] ведёт свой род от выходцев из мира «$outerworld_name$».\n\nОтправляясь в [dol_expeditions|E], [ROOT.GetCharacter.GetFirstNameNoTooltip] получает #P [dol_expedition_turn_i] +1#! [dol_expedition_turn|E]."
 
   # 0.16
   trait_magically_transitioned: "#D Магически Перешел#!"

@@ -2,7 +2,7 @@
   # 0.13
   tradition_cdol_homosexual_marriage_name: "Гомогамия"
   tradition_cdol_homosexual_marriage_desc: "В этой культуре отношения между представителямиодного пола нормализованы. Представителям одного пола разрешено вступать в брак."
-  tradition_cdol_homosexual_marriage_samesex_lover_req: "Имеет [любовника|E] или [родственнуюдушу|E] того же пола, либо следует вере, которая принимает однополые отношения."
+  tradition_cdol_homosexual_marriage_samesex_lover_req: "У персонажа есть [lover|E] или [soulmate|E] того же пола, что и сам персонаж, либо его вера допускает однополые отношения."
   not_faith_accept_homosexuality_desc: "Глава [culture_head|E] не исповедует [faith|E],которая принимает однополые отношения"
   culture_parameter_homosexuality_marriage_tradition_parameter: "Однополые [marriage|E] разрешены"
   tradition_cdol_succubus_acceptance_name: "[GetPlayer.Custom('CdolSuccubusName')|U] Принятие"
@@ -11,8 +11,8 @@
   tradition_cdol_lustborne_warriors_name: "Воины Похоти"
   tradition_cdol_lustborne_warriors_desc: "Для многих похоть — это порыв, грех. Дляэтой культуры похоть — это всего лишь еще одна форма власти, которую нужно использовать."
   culture_parameter_cdol_succubus_acceptance_tradition_parameter: "[GetPlayer.Custom('CdolSuccubusNamePlural')|U] приняты в этой культуре."
-  culture_parameter_cdol_succubus_prowess_buff: "Черта [GetTrait('cdol_succubus').GetName(GetPlayer )] [trait|E] даёт дополнительную @skill_prowess_icon! [prowess|E]"
-  culture_adoption_not_succubus_tt: "Глава культуры не является [GetTrait('cdol_succubus').GetName(GetPlayer )]."
+  culture_parameter_cdol_succubus_prowess_buff: "[trait|E] «[GetTrait('cdol_succubus').GetName( GetPlayer )]» повышает @skill_prowess_icon! [prowess|E]"
+  culture_adoption_not_succubus_tt: "У главы культуры нет свойства «[GetTrait('cdol_succubus').GetName( GetPlayer )]»."
   # Dummy for error-proofing - loc keys originally from Sappho's Daughter and Medieval Matriarchs
   tradition_cdol_homosexual_marriage_dummy_name: "Запретное Знание"
   tradition_cdol_homosexual_marriage_dummy_desc: "Вы не должны это видеть."
@@ -30,7 +30,7 @@
   lust_initiation_guardian_reason_corresponding: "[CHARACTER.GetShortUIName|U] был(а) направлен(а) на путь похоти и гедонизма [TARGET_CHARACTER.GetShortUIName]"
 
   # 0.18 add
-  tradition_cdol_succubus_lords_name: "Повелители-[GetPlayer.Custom('CdolSuccubusName')]"
+  tradition_cdol_succubus_lords_name: "[GetPlayer.Custom('CdolSuccubusName')|U] у власти"
   tradition_cdol_succubus_lords_desc: "В этой культуре роли лидеров преимущественно занимают [GetPlayer.Custom('CdolSuccubusNamePlural')]. Сексуальные отношения являются здесь как выражением удовольствия, так и своего рода валютой, а также проявлением почтения и повиновения этой чувственной и потусторонней правящей касте."
   three_succubus_rulers_desc: "Три других правителя ([rulers|E]) этой культуры ([culture|E]) также являются существами [GetPlayer.Custom('CdolSuccubusNamePlural')] ранга не ниже герцогства ([duchy|E])."
   culture_parameter_cdol_succubus_lords_sexual_tributary: "Независимые ([independent|E]) правители ([rulers|E]) типа [GetPlayer.Custom('CdolSuccubusName')|U] могут принять закон царства ([realm|E] [law|E]) @law_icon![GetLaw('ius_carnalis').GetName], позволяющий сюзеренам ([lieges|E]) требовать плотскую дань со своих вассалов ([vassals|E]) или данников ([tributaries|E]), что дарует обеим сторонам легитимность ([legitimacy_i][legitimacy|E]).\nВассалы ([vassals|E]) типа [GetPlayer.Custom('CdolSuccubusNamePlural')|U], чей верховный сюзерен принял этот указ, также могут утвердить его у себя, даже если у них нет данной культурной традиции."

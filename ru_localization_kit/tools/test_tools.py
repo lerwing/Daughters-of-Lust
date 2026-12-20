@@ -82,9 +82,22 @@ class KitTest(unittest.TestCase):
                     self.assertEqual(static(source), static(translated))
                     if source.startswith('[Glossary('):
                         self.assertEqual(source.split(',', 1)[1], translated.split(',', 1)[1])
-                    changed = source.replace('IsFemale', 'IsMale').replace('_GLOSS', '_OTHER')
+                    changed = source.replace('IsFemale', 'IsMale')
+                    if source.startswith('[Glossary('):
+                        changed = source.split(',', 1)[0] + ", 'OTHER_KEY' )]"
                     self.assertNotEqual(changed, source)
                     self.assertEqual(expected_tokens(key, changed), toks(changed))
+
+    def test_sorceress_track(self):
+        sys.path.insert(0, str(TOOLS))
+        self.addCleanup(sys.path.pop, 0)
+        from common import expected_tokens, toks
+        key = 'trait_track_cdol_sorceress_desc'
+        old = '$trait_track_cdol_temptress$ [trait_level_track_xp|E]'
+        fixed = old.replace('temptress', 'sorceress')
+        self.assertEqual(expected_tokens(key, old), toks(fixed))
+        self.assertEqual(expected_tokens(key, fixed), toks(fixed))
+        self.assertEqual(expected_tokens('trait_track_cdol_temptress_desc', old), toks(old))
 
     def test_unmatched_event_closers(self):
         sys.path.insert(0, str(TOOLS))

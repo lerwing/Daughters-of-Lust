@@ -134,6 +134,10 @@ def display_labels(key, text):
             tooltip = f'OUTERWORLD_PHASE_{name.upper()}_TOOLTIP'
             text = text.replace(f"[Glossary('{name}','{tooltip}')]",
                                 f"[Glossary('{label}','{tooltip}')]")
+    # The English Sorceress tooltip points to Temptress despite cdol_sorceress XP.
+    if key == 'trait_track_cdol_sorceress_desc':
+        text = text.replace('$trait_track_cdol_temptress$ [trait_level_track_xp|E]',
+                            '$trait_track_cdol_sorceress$ [trait_level_track_xp|E]', 1)
     for original, translated in EVENT_LABELS.get(key, {}).items():
         text = text.replace(original, translated)
     return localize_labels(text)
