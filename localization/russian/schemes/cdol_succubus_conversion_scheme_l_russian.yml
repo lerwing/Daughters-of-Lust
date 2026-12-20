@@ -1,7 +1,7 @@
 ﻿l_russian: # A lot is lifted from the witch conversion bit because I'm bad at coding; some bits I can't get to work with custom loc so they stay as succubus
   succubus_conversion: "Обращение в суккуба"
   start_cdol_succubus_conversion_title: "$succubus_conversion$ началась"
-  succubus_conversion_desc: "[GetPlayer.Custom('CdolSuccubusName')] достаточного уровнявладения своей силой может попытаться превратить других женских персонажей в такихже [GetPlayer.Custom('CdolSuccubusNamePlural')], но ценой огромного расхода силыи большого риска быть обнаруженной."
+  succubus_conversion_desc: "[GetPlayer.Custom('CdolSuccubusName')] достаточного уровня владения своей силой может попытаться превратить других женских персонажей в таких же [GetPlayer.Custom('CdolSuccubusNamePlural')], но ценой огромного расхода силы и большого риска быть обнаруженной."
   succubus_conversion_action: "Обратить"
   scheme_interaction_cdol_succubus_conversion_desc: "Попытаться превратить [target.GetShortUINameNoTooltip] в [GetPlayer.Custom('CdolSuccubusName')|U]."
   succubus_conversion_successful_roll_tt: "Вы обращаете вашу цель в соратника [owner.Custom('CdolSuccubusName')]!"

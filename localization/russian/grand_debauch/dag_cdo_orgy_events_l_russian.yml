@@ -2,7 +2,7 @@
   #~Regular sex event
   cdol_grand_debauch_regular.1001.t: "Приятное время"
   cdol_grand_debauch_regular.1001.start.desc: "В пиршественном зале меня встречает хор вздохов и стонов. Похоже, сегодня многим хочется компании.\n\n"
-  cdol_grand_debauch_regular.1001.new_guest.desc: "Я натыкаюсь на своего нового знакомого,[sex_partner.GetFirstName]."
+  cdol_grand_debauch_regular.1001.new_guest.desc: "Я натыкаюсь на своего нового знакомого, [sex_partner.GetFirstName]."
   cdol_grand_debauch_regular.1001.regular.desc: "Мне встречается [sex_partner.Custom2('MyCharacterIntroduction', ROOT.Char)]."
   cdol_grand_debauch_regular.1001.end.desc: "Когда я смотрю в [sex_partner.GetHerHis] глаза, всё встаёт на свои места. [sex_partner.GetSheHe|U] манит меня ближе..."
   cdol_grand_debauch_regular.1001.a: "Давай трахаться как животные."
@@ -15,7 +15,7 @@
   cdol_grand_debauch_regular.1002.b: "Я... я не готов к этому."
   cdol_grand_debauch_regular.1002.b.tt: "Вы проводите ночь в одиночестве"
   #~Soulmate sex event
-  cdol_grand_debauch_regular.1003.end.desc: "Я не видел, куда [sex_partner.GetFirstName] ушел/ушла, но мне это и не нужно. Меня тянет к [sex_partner.GetHerHim], как магнитк железу. Когда я нахожу [sex_partner.GetHerHim], в [sex_partner.GetHerHis] прекрасныхглазах нет удивления — только любовь и желание."
+  cdol_grand_debauch_regular.1003.end.desc: "Я не видел, куда [sex_partner.GetFirstName] ушел/ушла, но мне это и не нужно. Меня тянет к [sex_partner.GetHerHim], как магнит к железу. Когда я нахожу [sex_partner.GetHerHim], в [sex_partner.GetHerHis] прекрасных глазах нет удивления — только любовь и желание."
   cdol_grand_debauch_regular.1003.a: "Как же я по тебе тосковал!"
   cdol_grand_debauch_regular.1003.b: "Я... что-то забыл! Простите!"
   cdol_grand_debauch_regular.1003.b.tt: "Вы проводите ночь в одиночестве"
@@ -24,7 +24,7 @@
   cdol_grand_debauch_regular.1006.desc: "Я иду по залу, высматривая, с кем бы провести эту ночь, и вдруг слышу своё имя. Меня одновременно окликают [primary_seducee.Custom2('MyCharacterIntroduction', ROOT.Char)] и [secondary_seducee.Custom2('MyCharacterIntroduction', ROOT.Char)].\n\n"
   cdol_grand_debauch_regular.1006.a: "Я выбираю [primary_seducee.GetShortUINameNoTooltip]"
   cdol_grand_debauch_regular.1006.b: "Я выбираю [secondary_seducee.GetShortUINameNoTooltip]"
-  cdol_grand_debauch_regular.1006.c: "Зачем мне выбирать, когда я могу иметь и то,и другое?"
+  cdol_grand_debauch_regular.1006.c: "Зачем мне выбирать, когда я могу иметь и то, и другое?"
   cdol_grand_debauch_regular.1006.d: "Это, возможно, было ошибкой..."
   cdol_grand_debauch_regular.1006.b.tt: "Вы проводите ночь в одиночестве"
   #~Blowjob Competition
@@ -34,7 +34,7 @@
   cdol_grand_debauch_regular.2001.vassalandcourtier.desc: "мой вассал [sex_partner_one.GetTitledFirstName] и [sex_partner_two.Custom2('MyCharacterIntroduction', ROOT.Char)]"
   cdol_grand_debauch_regular.2001.end.desc: ". Похоже, эти двое решили состязаться в искусстве оральных ласк, а меня выбрали судьёй.\n\nМожно потренироваться в улаживании споров. А можно просто выбрать один из двух услужливо раскрытых ртов и кончить в него…"
   cdol_grand_debauch_regular.2001.a: "Я попытаюсь осыпать их обоих своим семенем..."
-  cdol_grand_debauch_regular.2001.a.success.tt: "Я успешно покрываю их обоих, в результатечего они слизывают мою сперму с лиц друг друга."
+  cdol_grand_debauch_regular.2001.a.success.tt: "Я успешно покрываю их обоих, в результате чего они слизывают мою сперму с лиц друг друга."
   cdol_grand_debauch_regular.2001.a.failure.tt: "Я только пол покрываю"
   cdol_grand_debauch_regular.2001.b: "Кончить в рот [sex_partner_one.GetFirstNameNoTooltip]."
   cdol_grand_debauch_regular.2001.c: "Кончить в рот [sex_partner_two.GetFirstNameNoTooltip]."
@@ -43,17 +43,17 @@
   cdol_grand_debauch_regular.2002.t: "Непослушный раб"
   cdol_grand_debauch_regular.2002.desc: "Моего внимания добивается [ROOT.Char.Custom2('RelationToMe', SCOPE.sC('powerful_guest'))] по имени [powerful_guest.GetTitledFirstName]. Цель визита — развлечь [powerful_guest.GetHerselfHimself] в обществе кого-нибудь из моих рабов. Выбор пал на [disobedient_slave.GetFirstName].\n\nОднако [disobedient_slave.GetFirstNameNoTooltip] отвергает ухаживания гостя по имени [powerful_guest.GetFirstNameNoTooltip], и это ужасно [powerful_guest.GetHerHim] злит."
   cdol_grand_debauch_regular.2002.a: "Вкус плети научит [disobedient_slave.GetFirstNameNoTooltip] вести себя."
-  cdol_grand_debauch_regular.2002.b: "[disobedient_slave.GetFirstNameNoTooltip] согласитсяна все, что будет от [disobedient_slave.GetHerHim] потребовано."
-  cdol_grand_debauch_regular.2002.d: "[disobedient_slave.GetFirstNameNoTooltip] явноне подходит для этого места и отпускается"
+  cdol_grand_debauch_regular.2002.b: "[disobedient_slave.GetFirstNameNoTooltip] согласится на все, что будет от [disobedient_slave.GetHerHim] потребовано."
+  cdol_grand_debauch_regular.2002.d: "[disobedient_slave.GetFirstNameNoTooltip] явно не подходит для этого места и отпускается"
   #~Demanding Service
   cdol_grand_debauch_regular.2008.t: "Требовательная служба"
   cdol_grand_debauch_regular.2008.desc: "Ко мне решительно направляется [rapist_character.Custom2('MyCharacterIntroduction', ROOT.Char )]. Страсть кипит, а тут ещё эта досада — моя прислуга отказывается участвовать в оргии наравне со всеми! В мой адрес сыплются гневные жалобы…\n\n"
-  cdol_grand_debauch_regular.2008.a: "Очевидно, моим подчинённым нужно указать наих место..."
+  cdol_grand_debauch_regular.2008.a: "Очевидно, моим подчинённым нужно указать на их место..."
   cdol_grand_debauch_regular.2008.a.tt: "Ты переспал со слугами."
-  cdol_grand_debauch_regular.2008.b: "Мой персонал будет служить вам любым угоднымвам способом."
+  cdol_grand_debauch_regular.2008.b: "Мой персонал будет служить вам любым угодным вам способом."
   cdol_grand_debauch_regular.2008.b.tt: "[rapist_character.GetFirstNameNoTooltip] спит с прислугой."
   cdol_grand_debauch_regular.2008.c: "Вам нельзя трахать моих слуг без моего одобрения!"
-  cdol_grand_debauch_regular.2008.d: "Что ты делаешь с моим персоналом [rapist_character.GetFirstNameNoTooltip]?!Думаю, тебе лучше уйти!"
+  cdol_grand_debauch_regular.2008.d: "Что ты делаешь с моим персоналом [rapist_character.GetFirstNameNoTooltip]?! Думаю, тебе лучше уйти!"
   cdol_grand_debauch_regular.2008.d.tt: "[rapist_character.GetFirstNameNoTooltip] покидает $activity_cdol_grand_debauch$."
   #~Three is a crowd
   cdol_grand_debauch_regular.2009.t: "Трое — не компания"
@@ -61,10 +61,10 @@
   cdol_grand_debauch_regular.2009.regular.desc: "И в самый неподходящий момент к нам направляется [sex_gate_crasher.Custom2('MyCharacterIntroduction', ROOT.Char)]. На [sex_gate_crasher.GetHerHis] лице написана неприкрытая похоть.\n\n"
   cdol_grand_debauch_regular.2009.end.desc: "Ах, [actor.GetFirstNameNoTooltip] ...есть место для еще одного?"
   cdol_grand_debauch_regular.2009.a: "... Полагаю, это нормально..."
-  cdol_grand_debauch_regular.2009.b: "Ах, мы как раз уходили. В более #EMP уединённое#!место."
+  cdol_grand_debauch_regular.2009.b: "Ах, мы как раз уходили. В более #EMP уединённое#! место."
   cdol_grand_debauch_regular.2009.b.tt_success: "[sex_partner.GetFirstNameNoTooltip] ухмыляется и следует за вами"
   cdol_grand_debauch_regular.2009.b.tt_failure: "Настроение испорчено"
-  cdol_grand_debauch_regular.2009.c: "Ох, [sex_gate_crasher.GetFirstNameNoTooltip],я так жажду провести с тобой больше времени!"
+  cdol_grand_debauch_regular.2009.c: "Ох, [sex_gate_crasher.GetFirstNameNoTooltip], я так жажду провести с тобой больше времени!"
   cdol_grand_debauch_regular.2009.d: "Вообще-то, кажется, я что-то забыл в своей комнате."
   cdol_grand_debauch_regular.2009.d.tt: "Вы проводите ночь в одиночестве"
   #~Marital Troubles — getting involved in a married couple rowing at an orgy, you mad bastard
@@ -76,7 +76,7 @@
   cdol_grand_debauch_regular.2010.a: "Может быть, тройничок поможет..."
   cdol_grand_debauch_regular.2010.a.success.tt: "Моё посредничество успешно"
   cdol_grand_debauch_regular.2010.a.tt_success.lovers: "[sex_partner.GetShortUIName|U] и [sex_partner_spouse.GetShortUIName] получают [opinion|e] друг к другу" #~pretty sure this is a lie
-  cdol_grand_debauch_regular.2010.a.failure.tt: "Я кажусь бесчувственным назойливымчеловеком"
+  cdol_grand_debauch_regular.2010.a.failure.tt: "Я кажусь бесчувственным назойливым человеком"
   cdol_grand_debauch_regular.2010.b: "Выебать [sex_partner.GetFirstNameNoTooltip] прямо перед [sex_partner.GetHerHis] [sex_partner_spouse.Custom('WifeHusband')]"
   cdol_grand_debauch_regular.2010.c: "Выебать [sex_partner_spouse.GetFirstNameNoTooltip] прямо на глазах у [sex_partner_spouse.GetHerHis] [sex_partner.Custom('WifeHusband')]"
   cdol_grand_debauch_regular.2010.d: "Я не буду в это вмешиваться."
@@ -90,14 +90,14 @@
   cdol_grand_debauch_regular.3001.b: "Я... искал кого-то другого."
   cdol_grand_debauch_regular.3001.b.tt: "Вы проводите ночь в одиночестве"
   #~anal (2)
-  cdol_grand_debauch_regular.3002.giving.desc: "Я хочу, чтобы ты трахнул меня, [orgy_player.GetFirstNameNoTooltip],трахни меня в задницу."
-  cdol_grand_debauch_regular.3002.receiving.desc: "Я хочу трахнуть тебя, [orgy_player.GetFirstNameNoTooltip],трахнуть тебя в задницу."
+  cdol_grand_debauch_regular.3002.giving.desc: "Я хочу, чтобы ты трахнул меня, [orgy_player.GetFirstNameNoTooltip], трахни меня в задницу."
+  cdol_grand_debauch_regular.3002.receiving.desc: "Я хочу трахнуть тебя, [orgy_player.GetFirstNameNoTooltip], трахнуть тебя в задницу."
   #~sadism (3)
   #~masochism (4)
   #~bestiality (5)
   #~watersports (6)
-  cdol_grand_debauch_regular.3006.giving.desc: "Я хочу, чтобы ты пописал на меня,[orgy_player.GetFirstNameNoTooltip], я хочу выпить твою мочу."
-  cdol_grand_debauch_regular.3006.receiving.desc: "Я хочу пописать на тебя, [orgy_player.GetFirstNameNoTooltip],я хочу, чтобы ты выпил мою мочу."
+  cdol_grand_debauch_regular.3006.giving.desc: "Я хочу, чтобы ты пописал на меня, [orgy_player.GetFirstNameNoTooltip], я хочу выпить твою мочу."
+  cdol_grand_debauch_regular.3006.receiving.desc: "Я хочу пописать на тебя, [orgy_player.GetFirstNameNoTooltip], я хочу, чтобы ты выпил мою мочу."
   #~scat (7)
   #~gore (8)
   #~foot_play (9)

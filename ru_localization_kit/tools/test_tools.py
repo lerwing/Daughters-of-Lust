@@ -129,6 +129,20 @@ class KitTest(unittest.TestCase):
                 self.assertEqual(repair_styles('unreviewed', raw), raw)
                 self.assertEqual(style_errors(fixed), ([], []))
 
+    def test_spacing(self):
+        sys.path.insert(0, str(TOOLS))
+        self.addCleanup(sys.path.pop, 0)
+        from collections import Counter
+        from spacing import gaps, candidates, mask
+        self.assertEqual(list(gaps('Дом,сад')), [('PUNCT', 4)])
+        self.assertEqual(list(gaps('Дом,[GetName]')), [('PUNCT', 4)])
+        self.assertEqual(list(gaps('#emp Дом#!стоит')), [('AFTER', 10)])
+        self.assertEqual(list(gaps(r"н.э. 1,5 #P 3#!\n[Select_CString( X, 'а,б', 'в' )]")), [])
+        self.assertEqual(len(mask('$KEY$')), 5)
+        words = Counter({'дом': 10, 'стоит': 5, 'домстоит': 1})
+        self.assertEqual(list(candidates(words, {'дом', 'стоит'}.__contains__)),
+                         [('домстоит', 3, 10, 5)])
+
     def test_compound_styles(self):
         sys.path.insert(0, str(TOOLS))
         self.addCleanup(sys.path.pop, 0)

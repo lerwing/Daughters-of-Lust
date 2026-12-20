@@ -1,14 +1,14 @@
 ﻿l_russian:
   action_CDOL_full_sexual_power: "[cdol_sexual_power_i][cdol_sexual_power|E] Максимум"
   action_CDOL_full_sexual_power_label: "Используйте свою сдерживаемую [cdol_sexual_power_i][cdol_sexual_power|E]."
-  action_CDOL_full_sexual_power_desc: "Ваша [cdol_sexual_power_i][cdol_sexual_power|E] достигла максимума!Используйте свои силы или рискуете растратить [cdol_sexual_power_i][cdol_sexual_power|E]!"
+  action_CDOL_full_sexual_power_desc: "Ваша [cdol_sexual_power_i][cdol_sexual_power|E] достигла максимума! Используйте свои силы или рискуете растратить [cdol_sexual_power_i][cdol_sexual_power|E]!"
   # 0.12 EDIT
   action_CDOL_full_sexual_power_click: "Нажмите, чтобы увидеть ваш текущий [cdol_sexual_power_i][cdol_sexual_power|E] максимальный лимит и разблокированные способности."
   action_CDOL_empty_pantheon: "Пустое место в [cdol_pantheon|E]"
-  action_CDOL_empty_pantheon_label: "Вы можете позволить себе добавить еще одно божествов свой личный [cdol_pantheon|E]."
-  action_CDOL_empty_pantheon_desc: "Ваш [cdol_pantheon|E] сейчас имеет менее четырехбожеств. Вы можете добавить еще одно в свой личный пантеон."
+  action_CDOL_empty_pantheon_label: "Вы можете позволить себе добавить еще одно божество в свой личный [cdol_pantheon|E]."
+  action_CDOL_empty_pantheon_desc: "Ваш [cdol_pantheon|E] сейчас имеет менее четырех божеств. Вы можете добавить еще одно в свой личный пантеон."
   # 0.12 EDIT
-  action_CDOL_empty_pantheon_click: "Включите другое божество в свой пантеон черезокно Пантеона."
+  action_CDOL_empty_pantheon_click: "Включите другое божество в свой пантеон через окно Пантеона."
   # 0.13 ADDITION
   action_CDOL_bookmark_active_aspiration: "[GetPlayer.Custom('CdolAspirationName')]"
   action_CDOL_bookmark_active_aspiration_label: ""

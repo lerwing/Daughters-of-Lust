@@ -167,7 +167,7 @@
 
   # Events
   dol_colonization.0001.t: "Те, кто были до нас"
-  dol_colonization.0001.desc.intro: "Пока наша колония в [colony.GetNameNoTierNoTooltip] развивалась, наши дозорные заметили нечто — вернее, ко#emp го-то#!. Хотя сообщения о разорении [colony.GetNameNoTooltip] правдивы, разрозненные группы прежних жителей, переживших давнюю катастрофу, всё еще цепляются за жизнь."
+  dol_colonization.0001.desc.intro: "Пока наша колония в [colony.GetNameNoTierNoTooltip] развивалась, наши дозорные заметили нечто — вернее, #emp кого-то#!. Хотя сообщения о разорении [colony.GetNameNoTooltip] правдивы, разрозненные группы прежних жителей, переживших давнюю катастрофу, всё еще цепляются за жизнь."
   dol_colonization.0001.desc: "Они ведут совершенно иной образ жизни и поклоняются чужим богам, в отличие от нас, обосновавшихся на этих брошенных землях."
   dol_colonization.0001.faith: "Хотя их культура отличается, они кажутся истовыми [former_faith.GetAdherentNamePluralNoTooltip], как и мы."
   dol_colonization.0001.culture: "Их быт близок нам, [former_culture.GetCollectiveNounNoTooltip], пусть их духовная жизнь и отличается от нашей."

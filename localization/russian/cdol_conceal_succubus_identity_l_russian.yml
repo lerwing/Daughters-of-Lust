@@ -1,9 +1,9 @@
 ﻿l_russian:
   cdol_conceal_succubus_identity_decision: "Умерить свои силы"
-  cdol_conceal_succubus_identity_decision_desc: "Подозрения вокруг меня слишком велики.Я должна умерить свои силы, чтобы избежать подозрений."
-  cdol_conceal_succubus_identity_decision_tooltip: "Временно приостановить использованиесвоих [GetPlayer.Custom('CdolSuccubusName')] сил."
+  cdol_conceal_succubus_identity_decision_desc: "Подозрения вокруг меня слишком велики. Я должна умерить свои силы, чтобы избежать подозрений."
+  cdol_conceal_succubus_identity_decision_tooltip: "Временно приостановить использование своих [GetPlayer.Custom('CdolSuccubusName')] сил."
   cdol_conceal_succubus_identity_decision_confirm: "Если придется..."
   cdol_restore_succubus_identity_decision: "Восстановить свои силы"
-  cdol_restore_succubus_identity_decision_desc: "То ли подозрения улеглись, то лисила [GetPlayer.Custom('CdolSuccubusPatron')] искушает меня, пришло время восстановитьмои силы."
+  cdol_restore_succubus_identity_decision_desc: "То ли подозрения улеглись, то лисила [GetPlayer.Custom('CdolSuccubusPatron')] искушает меня, пришло время восстановить мои силы."
   cdol_restore_succubus_identity_decision_tooltip: "Возобновить использование своих [GetPlayer.Custom('CdolSuccubusName')] сил."
   cdol_restore_succubus_identity_decision_confirm: "Наконец-то..."
