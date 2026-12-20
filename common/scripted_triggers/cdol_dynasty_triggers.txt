@@ -1,0 +1,240 @@
+﻿### Dynasty triggers. Borrowed from MM
+cdol_no_male_rulers_in_dynasty = {
+	dynasty = {
+		any_dynasty_member = {
+			count <= 0
+			is_female = no
+			highest_held_title_tier >= tier_county
+		}
+	}
+}
+
+cdol_has_large_dynasty = {
+	dynasty = {
+		any_dynasty_member = {
+			count >= 15
+			highest_held_title_tier >= tier_county
+		}	
+	}
+}
+
+cdol_has_small_dynasty = {
+	dynasty = {
+		any_dynasty_member = {
+			count <= 5
+			highest_held_title_tier >= tier_county
+		}	
+	}
+}
+
+cdol_has_succubus_ruler = {
+	dynasty = {
+		any_dynasty_member = {
+			count >= 1
+			highest_held_title_tier >= tier_county
+			cdol_is_succubus_trigger = yes
+		}	
+	}
+}
+
+cdol_has_large_succubus_dynasty = {
+	dynasty = {
+		any_dynasty_member = {
+			count >= 5
+			highest_held_title_tier >= tier_county
+			cdol_is_succubus_trigger = yes
+		}	
+		any_dynasty_member = {
+			count >= 1
+			highest_held_title_tier >= tier_duchy
+			cdol_is_succubus_trigger = yes
+		}		
+	}
+}
+
+# Checks if the character is a child, grandchild, sibling, sibling's child, or spouse of the scope
+cdol_close_family_relation_of_trigger = {
+	OR = {
+		is_child_of = $CHARACTER$
+		is_grandchild_of = $CHARACTER$
+		is_great_grandchild_of = $CHARACTER$
+		is_sibling_of = $CHARACTER$
+		is_nibling_of = $CHARACTER$
+	}
+}
+
+# Compatibility with Medieval Matriarchs / Sappho's Daughter
+## Sappho's Daughter
+### NEW TRIGGERS: Female matriarchal dynastic vassals in the same realm as a ruler with a matriarchal dynasty should have female-favored succession laws if thier liege has same
+sd_should_have_female_favored_law = {
+	trigger_if = {
+		limit = { has_game_rule = cdol_sd2_comp_check_yes }
+		exists = dynasty
+		dynasty = { has_dynasty_modifier = sd_matriarchy_modifier }
+		is_female = yes
+		is_independent_ruler = no
+		OR = {
+			top_liege = {
+				exists = dynasty
+				dynasty = { has_dynasty_modifier = sd_matriarchy_modifier }
+				OR = {
+					has_realm_law = female_only_law
+					has_realm_law = female_preference_law
+				}
+			}
+			liege = {
+				exists = dynasty
+				dynasty = { has_dynasty_modifier = sd_matriarchy_modifier }
+				OR = {
+					has_realm_law = female_only_law
+					has_realm_law = female_preference_law
+				}
+			}		
+		}
+	}
+	trigger_else = { always = yes }
+}
+
+sd_can_enact_female_succession_special_trigger = { # Makes it easier to enact female-favored succession.
+	trigger_if = {
+		limit = { has_game_rule = cdol_sd2_comp_check_yes }
+		trigger_if = {
+			limit = { realm_law_use_crown_authority = no }
+			custom_description = {
+				text = "has_tribal_law_allowing_succession_law_change"
+				has_realm_law_flag = can_change_succession_laws
+			}
+		}
+		trigger_else = {
+			custom_description = {
+				text = "has_law_allowing_partition_succession_law_change"
+				has_realm_law_flag = can_change_partition_succession_laws
+			}
+		}
+		custom_description = {
+			text = "no_powerful_vassal_with_negative_opinion"
+			NOT = {
+				any_vassal = {
+					is_powerful_vassal = yes
+					opposes_law_change_trigger = yes
+				}
+			}
+		}
+	}
+	trigger_else = { always = yes }
+}
+
+## Medieval Matriarchs
+### NEW TRIGGERS
+# Intended for us with "should_start_with", identifies women in certain government types and starts them off with a female-favored succession law
+mz_should_have_female_favored_law = {
+	trigger_if = {
+		limit = { has_game_rule = cdol_mm_comp_check_yes }
+		dynasty ?= { has_dynasty_modifier = mz_matriarchy_modifier }
+		is_female = yes
+		OR = {
+			government_has_flag = government_is_tribal
+			government_has_flag = government_is_feudal
+			government_has_flag = government_is_clan
+			government_has_flag = government_is_landless_adventurer
+			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_mandala
+			government_has_flag = government_is_japan_feudal
+		}
+	}
+	trigger_else = { always = yes }
+}
+
+# Similar to the above, but for administrative realm types
+mz_should_have_female_favored_law_admin = {
+	trigger_if = {
+		limit = { has_game_rule = cdol_mm_comp_check_yes }
+		exists = house
+		house ?= { has_house_modifier = mz_ep3_matriarchy_admin_modifier }
+		house.house_head ?= { is_female = yes }
+		OR = {
+			house.house_head ?= { has_realm_law = female_preference_law }
+			house.house_head ?= { has_realm_law = female_only_law }
+		}
+	}
+	trigger_else = { always = yes }
+}
+
+mz_can_enact_female_succession_special_trigger = { # Makes it easier to enact female-favored succession.
+	trigger_if = {
+		limit = { has_game_rule = cdol_mm_comp_check_yes }
+		trigger_if = {
+			limit = { realm_law_use_tribal_authority = yes }
+			custom_description = {
+				text = "has_tribal_law_allowing_succession_law_change"
+				has_realm_law_flag = can_change_succession_laws
+			}
+		}
+		trigger_else = { always = yes }
+		custom_description = {
+			text = "no_powerful_vassal_with_negative_opinion"
+			NOT = {
+				any_vassal = {
+					is_powerful_vassal = yes
+					opposes_law_change_trigger = yes
+				}
+			}
+		}
+	}
+	trigger_else = { always = yes }
+}
+
+mz_female_only_inheritance_required = {
+	trigger_if = {
+		limit = { has_game_rule = cdol_mm_comp_check_yes }
+		OR = {
+			government_has_flag = government_is_tribal
+			government_has_flag = government_is_feudal
+			government_has_flag = government_is_clan
+			government_has_flag = government_is_landless_adventurer
+			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_mandala
+			government_has_flag = government_is_japan_feudal
+		}
+		culture = { has_cultural_parameter = mz_mandatory_female_only }
+	}
+	trigger_else = { always = yes }
+}
+
+## Same damn copy of the thing but for CDOL
+cdol_should_have_female_favored_law = {
+	exists = dynasty
+	dynasty ?= { has_dynasty_modifier = cdol_succubus_dynasty }
+	is_female = yes
+	OR = {
+		government_has_flag = government_is_tribal
+		government_has_flag = government_is_feudal
+		government_has_flag = government_is_clan
+		government_has_flag = government_is_landless_adventurer
+		government_has_flag = government_is_nomadic
+		government_has_flag = government_is_mandala
+		government_has_flag = government_is_japan_feudal
+	}
+}
+
+cdol_can_enact_female_succession_special_trigger = { # Makes it easier to enact female-favored succession.
+	trigger_if = {
+		limit = { realm_law_use_crown_authority = no }
+		custom_description = {
+			text = "has_tribal_law_allowing_succession_law_change"
+			has_realm_law_flag = can_change_succession_laws
+		}
+	}
+	trigger_else = {
+		always = yes
+	}
+	custom_description = {
+		text = "no_powerful_vassal_with_negative_opinion"
+		NOT = {
+			any_vassal = {
+				is_powerful_vassal = yes
+				opposes_law_change_trigger = yes
+			}
+		}
+	}
+}

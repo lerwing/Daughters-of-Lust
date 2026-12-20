@@ -1,0 +1,109 @@
+﻿dol_shambhala_hegemony_story = {
+	on_setup = {
+	}
+	on_owner_death = {
+		end_story = yes
+	}
+	on_end = {
+	}
+	effect_group = {
+		days = 30
+
+		triggered_effect = {
+			trigger = {
+				always = yes
+			}
+			effect = {
+				root.story_owner = {
+					# save_scope_as = story_owner
+					if = {
+						limit = { has_character_flag = dol_shambhala_hegemony_story_war }
+						set_variable = {
+							name = dol_shambhala_hegemony_month_progress
+							value = DOL_bellicose_progressbar_progress
+						}
+						change_variable = {
+							name = dol_shambhala_hegemony_war_progress
+							add = DOL_bellicose_progressbar_progress
+						}
+					}
+					if = {
+						limit = { has_character_flag = dol_shambhala_hegemony_story_inward }
+						set_variable = {
+							name = dol_shambhala_hegemony_month_progress
+							value = DOL_inward_progressbar_progress
+						}
+						change_variable = {
+							name = dol_shambhala_hegemony_inward_progress
+							add = DOL_inward_progressbar_progress
+						}
+					}	
+
+					# On success / 1000 Progresss
+					if = {
+						limit = { 
+							has_character_flag = dol_shambhala_hegemony_story_war 
+							has_variable = dol_shambhala_hegemony_war_progress
+							var:dol_shambhala_hegemony_war_progress >= 1000
+						}
+						remove_character_flag = dol_shambhala_hegemony_story_war
+						remove_variable = dol_shambhala_hegemony_war_progress
+						trigger_event = cdol_major_decisions.0015
+					}
+					if = {
+						limit = { 
+							has_character_flag = dol_shambhala_hegemony_story_inward 
+							has_variable = dol_shambhala_hegemony_inward_progress
+							var:dol_shambhala_hegemony_inward_progress >= 1000
+						}
+						remove_character_flag = dol_shambhala_hegemony_story_inward
+						remove_variable = dol_shambhala_hegemony_inward_progress
+						trigger_event = cdol_major_decisions.0015
+					}	
+					# On failure / 0 Progress 
+					if = {
+						limit = { 
+							has_character_flag = dol_shambhala_hegemony_story_war 
+							has_variable = dol_shambhala_hegemony_war_progress
+							var:dol_shambhala_hegemony_war_progress <= 0
+						}
+						remove_character_flag = dol_shambhala_hegemony_story_war
+						remove_variable = dol_shambhala_hegemony_war_progress
+						trigger_event = cdol_major_decisions.0016
+					}
+					if = {
+						limit = { 
+							has_character_flag = dol_shambhala_hegemony_story_inward 
+							has_variable = dol_shambhala_hegemony_inward_progress
+							var:dol_shambhala_hegemony_inward_progress <= 0
+						}
+						# Ideally these should be events.
+						remove_character_flag = dol_shambhala_hegemony_story_inward
+						remove_variable = dol_shambhala_hegemony_inward_progress
+						trigger_event = cdol_major_decisions.0016
+					}	
+				}
+			}
+		}	
+	}
+
+	
+	effect_group = {
+		years = 100
+	
+		triggered_effect = {
+			trigger = {
+				exists = story_owner
+			}
+			effect = {
+				story_owner = {
+					save_scope_as = timed_out
+					trigger_event = {
+						id = cdol_major_decisions.0016
+						days = 1
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,93 @@
+﻿carnm_female_unless_root_doesnt_like_women_chance = {
+	if = {
+		limit = {
+			has_game_rule = carnm_waifu_female_only
+		}
+		add = 100
+	}
+	else_if = {
+		limit = {
+			has_game_rule = carnm_waifu_male_only
+		}
+		add = 0
+	}
+	else = {
+		limit = {
+			has_game_rule = carnm_waifu_match_player_sexuality
+		}
+				if = {
+					limit = {
+						root = {
+							is_female = yes
+							has_sexuality = heterosexual
+						}
+					}
+					add = 0
+				}
+				else_if = {
+					limit = {
+						root = {
+							is_female = yes
+							has_sexuality = homosexual
+						}
+					}
+					# 0.18.4 (?) - fix
+ 					add = 100
+				}
+				else_if = {
+					limit = {
+						root = {
+							is_female = no
+							has_sexuality = heterosexual
+						}
+					}
+					add = 100
+				}
+				else_if = {
+					limit = {
+						root = {
+							is_female = no
+							has_sexuality = homosexual
+						}
+					}
+					add = 0
+				}
+				else = {
+					add = 50
+				}
+	}
+}
+
+carnm_prostitute_gender_or_root_attraction_gender_chance = {
+	if = {
+		limit = {
+			has_game_rule = carn_prostitution_content_female_only
+		}
+		add = 100
+	}
+	else_if = {
+		limit = {
+			has_game_rule = carn_prostitution_content_male_only
+		}
+		add = 0
+	}
+	else_if = {
+		limit = {
+			root = {
+				has_sexuality = bisexual
+			}
+		}
+		add = 50
+	}
+	else_if = {
+		limit = {
+			root = {
+				is_attracted_to_women = yes
+			}
+		}
+		add = 100
+	}
+	else = {
+		add = 0
+	}
+}

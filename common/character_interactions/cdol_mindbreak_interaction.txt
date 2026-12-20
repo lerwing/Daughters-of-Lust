@@ -1,0 +1,133 @@
+﻿cdol_mindbreak_interaction = {
+    category = interaction_category_hostile
+	interface_priority = 10
+    
+    desc = cdol_mindbreak_interaction_desc
+    use_diplomatic_range = yes
+
+    is_shown = {
+        scope:actor = {
+		    cdol_has_succubus_powers_trigger = yes
+            cdol_has_succubus_mastery_trigger = {
+                VALUE = cdol_mindbreak_succubus_mastery_level
+            }
+            NOT = { has_character_flag = concealing_succubus_identity }
+        }
+        scope:recipient = {
+		    cdol_has_succubus_powers_trigger = no
+        }
+    }
+#
+	# is_highlighted = {
+        # cdol_recent_succubus_sex_partner_is_recipient_trigger = yes
+        # scope:actor = {
+            # cdol_has_sexual_power_trigger = {
+                # VALUE = cdol_mindbreak_sexual_power_cost
+            # }
+        # }
+	# }
+
+    is_valid_showing_failures_only = {
+        cdol_recent_succubus_sex_partner_is_recipient_trigger = yes
+        scope:actor = {
+            cdol_has_sexual_power_trigger = {
+                VALUE = cdol_mindbreak_sexual_power_cost
+            }
+        }
+    }
+    cooldown = { years = 5 }
+
+    send_option = { # Guarantee Lustful trait, for obvious succubus reasons
+        flag = mindbreak_guarantee_lustful
+        localization = mindbreak_guarantee_lustful
+        current_description = mindbreak_guarantee_lustful_desc
+    } 
+
+    send_option = { # Invert traits (Eccentric/Fickle not affected)
+        flag = mindbreak_invert_personality
+        localization = mindbreak_invert_personality
+        current_description = mindbreak_invert_personality_desc
+    }    
+
+    send_option = { # Scramble!
+        flag = mindbreak_scramble
+        localization = mindbreak_scramble
+        current_description = mindbreak_scramble_desc
+    }        
+
+    on_accept = {
+            
+        if = {
+            limit = { always = scope:mindbreak_guarantee_lustful } # Flag for the trait, from option.
+            scope:recipient = {
+                hidden_effect = {
+                    yeet_all_traits_effect = yes
+                    add_trait = lustful
+                    cdol_add_random_trait_effect = yes
+                    cdol_add_random_trait_effect = yes
+                    cdol_mindbreak_side_effect_effect = yes
+                    add_character_modifier = {
+                        modifier = cdol_mindbroken_modifier
+                        years = 5
+                    }
+                }
+            }
+        }    
+
+        if = {
+            limit = { always = scope:mindbreak_invert_personality } # Flag for the trait, from option.
+            scope:recipient = {
+                hidden_effect = { 
+                    cdol_get_opposite_trait_effect = yes
+                    cdol_mindbreak_side_effect_effect = yes 
+                    add_character_modifier = {
+                        modifier = cdol_mindbroken_modifier
+                        years = 5
+                    }
+                }
+            }
+        }
+
+        if = {
+            limit = { always = scope:mindbreak_scramble } # Flag for the trait, from option.
+            scope:recipient = {
+                hidden_effect = {
+                    yeet_all_traits_effect = yes
+                    cdol_add_random_trait_effect = yes
+                    cdol_add_random_trait_effect = yes
+                    cdol_add_random_trait_effect = yes
+                    cdol_mindbreak_side_effect_effect = yes
+                    add_character_modifier = {
+                        modifier = cdol_mindbroken_modifier
+                        years = 5
+                    }
+                }
+            }
+        }  
+
+        scope:actor = {
+            cdol_lose_sexual_power_effect = {
+                VALUE = cdol_mindbreak_sexual_power_cost
+            }
+            hidden_effect = {
+                cdol_suspicion_counter_effect = {
+                    VALUE = cdol_mindbreak_succubus_suspicion
+                }            
+            }  
+            cdol_manipulation_stress_impact_effect = {
+                VICTIM = scope:recipient
+            }
+            cdol_on_ability_milk_production_effect = yes
+            if = {
+                limit = { is_ai = no }
+                set_global_variable = cdol_achievements_08
+            }
+        }
+    }
+    
+    auto_accept = yes
+
+    is_available = { is_ai = no } # For now. The AI using it will cause too much change to a player if afflicted to be fun
+
+    ai_frequency = 0
+}

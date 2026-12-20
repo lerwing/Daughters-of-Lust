@@ -1,0 +1,91 @@
+﻿
+special_genes = {
+	morph_genes = {
+		demon = {
+			not_demon = {
+				index = 0
+				male = {
+				}
+				female = male
+				boy = male
+				girl = male
+			}
+			demon = {
+				index = 1
+				female = {
+					skin_hsv_shift_curve = {
+						curve = {
+							{ 0.0   { 0.95 0.0 0.0 } }
+							{ 1.0   { 0.95 0.65 -0.15 } }
+						}
+					}
+				}
+				girl = {
+					skin_hsv_shift_curve = {
+						curve = {
+							{ 0.0   { 0.95 0.0 0.0 } }
+							{ 1.0   { 0.95 0.65 -0.15 } }
+						}
+					}
+				}
+			}
+			dunmer = {
+				index = 2
+				female = {
+					skin_hsv_shift_curve = {
+						curve = {
+							{ 0.0   { 0.3 0.0 0.0 } }
+							{ 1.0   { 0.6 0.1 0.75 } }
+						}
+					}
+				}
+				girl = {
+					skin_hsv_shift_curve = {
+						curve = {
+							{ 0.0   { 0.3 0.0 0.0 } }
+							{ 1.0   { 0.6 0.1 0.75 } }
+						}
+					}
+				}
+			}
+			ogre = {
+				index = 3
+				female = {
+					skin_hsv_shift_curve = {
+						curve = {
+							{ 0.0   { 0.25 0.0 0.0 } }
+							{ 1.0   { 0.25 0.35 -0.12 } }
+						}
+					}
+				}
+				girl = {
+					skin_hsv_shift_curve = {
+						curve = {
+							{ 0.0   { 0.25 0.0 0.0 } }
+							{ 1.0   { 0.25 0.35 -0.12 } }
+						}
+					}
+				}
+			}
+			lemuel = {
+				index = 4
+				female = {
+					hair_hsv_shift_curve = {
+						curve = {
+							{ 0.0   { 0.25 0.0 0.0 } }
+							{ 1.0   { -0.05 0.0 0.15 } }
+						}
+					}
+				}
+				girl = {
+					hair_hsv_shift_curve = {				
+						curve = {
+							{ 0.0   { 0.25 0.0 0.0 } }
+							{ 1.0   { 0.25 0.35 -0.12 } }
+						}
+					}
+				}
+			}
+		}
+	}
+}

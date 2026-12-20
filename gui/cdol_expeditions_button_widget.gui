@@ -1,0 +1,79 @@
+﻿# 0.17 - move this thing up to the lefthand panel where all the other DOL buttons leave because the place is getting a bit too crowded down in the character window corner.
+
+widget = {
+	name = "cdol_expeditions_button_widget"
+	parentanchor = left|vcenter
+	widgetanchor = left|vcenter
+	position = { -10 -235 }
+	size = { 60 60 }
+	# 0.16.1 - now properly hide the button if you open up something on the bottom left
+	#visible = "[And(Not( GetVariableSystem.Exists( 'hide_bottom_left_HUD' ) ),And(CanChangeMapMode, And( And( Not( IsPauseMenuShown ), IsDefaultGUIMode ), Not( GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('hide_ui_timeline').GetValue, '(CFixedPoint)0' ) ))))]"
+	visible = "[And(And(And( Not( IsPauseMenuShown ), And(And(IsDefaultGUIMode, Character.IsValid), Not(GetVariableSystem.Exists( 'hide_bottom_left_HUD')))), Not( GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('hide_ui_bottom_left_bar').GetValue, '(CFixedPoint)0' ) )), GetPlayer.IsValid)]"
+	# 0.16.1 end
+	layer = bottom
+
+	using = Animation_ShowHide_Standard
+
+	CustomMapModeLegends_Expeditions = {}
+	CustomMapModeLegends_Expeditions2 = {}
+	button_hud_character_bar = {
+		name = "cdol_expeditions_open_map_button"
+		tooltip = "CDOL_OPEN_EXPEDITION_MAP_TOOLTIP"
+		parentanchor = center
+		size = { 50 50 }
+		visible = "[And( And( And( Not( IsPauseMenuShown ), IsDefaultGUIMode ), GetPlayer.IsValid), Not(IsMapMode('cdol_expeditions_mapmode')))]"
+		highlight_icon = {
+			parentanchor = center
+			position = { 0 0 }
+			size = { 50 50 }
+			texture = "gfx/interface/icons/artifact/artifact_chest_unique.dds"
+			scale = 0.7
+			glow = {
+				color = { 0 0 0 0.8 }
+				glow_radius = 3
+				using = Glow_Standard
+			}
+		}
+
+		using = tooltip_es
+		tooltip_offset = { 20 0 }
+
+		onclick = "[SetMapMode('cdol_expeditions_mapmode')]"
+		button_ignore = none
+		onrightclick = "[GetScriptedGui('dol_expedition_site_notif_toggle').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		onclick = "[GetScriptedGui('cdol_expeditions_mapmode').Execute(GuiScope.End)]"
+		down = "[And( GetScriptedGui('cdol_expeditions_mapmode').IsShown(GuiScope.End), IsMapMode('cdol_expeditions_mapmode') )]"
+		enabled = "[Not(IsMapMode('cdol_expeditions_mapmode'))]"
+	}
+
+
+	button_hud_character_bar = {
+		name = "cdol_expeditions_test_map_button"
+		tooltip = "CDOL_OPEN_EXPEDITION_MAP_TOOLTIP"
+		parentanchor = center
+		size = { 50 50 }
+		visible = "[And(And( And( Not( IsPauseMenuShown ), IsDefaultGUIMode ), GetPlayer.IsValid),Or(IsMapMode('cdol_expeditions_mapmode'),IsMapMode('cdol_expeditions_ruintype_mapmode')))]"
+		highlight_icon = {
+			parentanchor = center
+			position = { 0 0 }
+			size = { 50 50 }
+			texture = "gfx/interface/icons/artifact/artifact_chest_unique.dds"
+			scale = 0.7
+			glow = {
+				color = { 0.8 0.2 0.7 1 }
+				glow_radius = 2
+				using = Glow_Standard
+			}
+		}
+
+		using = tooltip_es
+		tooltip_offset = { 20 0 }
+
+		onclick = "[SetMapMode('realms')]"
+		button_ignore = none
+		onrightclick = "[GetScriptedGui('dol_expedition_site_notif_toggle').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		down = "[IsMapMode('realms')]"
+		enabled = "[Or(IsMapMode('cdol_expeditions_mapmode'),IsMapMode('cdol_expeditions_ruintype_mapmode'))]"
+	}	
+}
+

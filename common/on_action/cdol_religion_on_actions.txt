@@ -1,0 +1,3575 @@
+﻿on_game_start = {
+	on_actions = {
+		cdol_religions_variable_setup
+		cdol_pantheon_variable_setup
+	}
+}
+
+cdol_religions_variable_setup = {
+	trigger = {
+		has_game_rule = cdol_game_setting_vanilla
+	}
+	effect = {
+		hidden_effect = {
+			every_religion_global = {
+				dol_disables_babylon_holy_site_effect = yes
+			}
+		}
+	}
+}
+
+on_game_start_after_lobby = {
+	on_actions = {
+		cdol_religions_post_lobby
+	}
+}
+
+cdol_religions_post_lobby = {
+	effect = {
+		# hidden_effect = {
+			# faith:tengri_pagan = {
+				# add_doctrine = special_doctrine_cdol_steppe_tolerance
+			# }
+		# }
+		# rite:cdol_leananic = { set_variable = { name = is_leananic_faith value = yes } }
+		# rite:cdol_lilithachakra = { set_variable = { name = is_dol_lilityadharma_faith value = yes } }
+		# rite:cdol_tengri_umayism = { set_variable = { name = is_umay_lilithist_faith value = yes } }
+		# rite:dol_valfreya = { set_variable = { name = is_valfreya_faith value = yes } }
+		rite:cdol_leananic = { set_variable = { name = ineligible_for_equal_to_lilith value = yes } }
+		rite:cdol_hermaphrodite = { set_variable = { name = ineligible_for_equal_to_lilith value = yes } }
+		rite:dol_himedo = { set_variable = { name = ineligible_for_equal_to_lilith value = yes } }
+
+		# rite:cdol_tengri_umayism = { set_variable = { name = is_lilithism_faith value = yes } }
+		# rite:cdol_leananic = { set_variable = { name = is_lilithism_faith value = yes } }
+		# rite:cdol_hermaphrodite = { set_variable = { name = is_lilithism_faith value = yes } }
+		# rite:dol_himedo = { set_variable = { name = is_lilithism_faith value = yes } }
+		# rite:dol_valfreya = { set_variable = { name = is_lilithism_faith value = yes } }
+		# rite:carnd_lilith_redrose = { set_variable = { name = is_lilithism_faith value = yes } }
+		# rite:carnd_lilith_ebonrose = { set_variable = { name = is_lilithism_faith value = yes } }
+		# rite:cdol_eosphoros = { set_variable = { name = is_lilithism_faith value = yes } }
+		# rite:cdol_serpentine = { set_variable = { name = is_lilithism_faith value = yes } }
+		# rite:cdol_khadimiyya = { set_variable = { name = is_lilithism_faith value = yes } }
+		# rite:cdol_siddiqa = { set_variable = { name = is_lilithism_faith value = yes } }
+		# rite:carnd_madeleinist = { set_variable = { name = is_lilithism_faith value = yes } }
+		# rite:dol_maromil = { set_variable = { name = is_lilithism_faith value = yes } }
+		# rite:carnd_xuansu = { set_variable = { name = is_lilithism_faith value = yes } }
+		# rite:cdol_lilithachakra = { set_variable = { name = is_lilithism_faith value = yes } }
+		# rite:cdol_lilitya_shaktism = { set_variable = { name = is_lilithism_faith value = yes } }
+		# rite:dol_wasteland_faith = { set_variable = { name = is_lilithism_faith value = yes } }
+		# Some other stuff, related to lack of doctrines
+		# If using Traditional Tenets (which maps the syncretism stuff into doctrines instead)
+		# faith:carnd_lilith_redrose = {
+			# add_tenet = tenet_gnosticism
+		# }
+		# faith:carnd_lilith_ebonrose = {
+			# if = {
+				# limit = { has_dlc_feature = legacy_of_persia }
+				# add_tenet = tenet_fp3_fedayeen
+			# }
+			# else = {
+				# add_tenet = tenet_struggle_submission
+			# }
+		# }
+		# faith:cdol_eosphoros = {
+			# add_tenet = tenet_unrelenting_faith
+		# }
+		# faith:carnd_madeleinist = {
+			# add_tenet = tenet_communal_identity
+		# }
+		# faith:cdol_lilitya_shaktism = {
+			# add_tenet = tenet_sacred_childbirth
+		# }
+		faith:cdol_tengri_umayism = { add_to_global_variable_list = { name = dol_faiths target = this } }
+		faith:cdol_leananic = { add_to_global_variable_list = { name = dol_faiths target = this } }
+		faith:cdol_hermaphrodite = { add_to_global_variable_list = { name = dol_faiths target = this } }
+		faith:dol_himedo = { add_to_global_variable_list = { name = dol_faiths target = this } }
+		faith:dol_valfreya = { add_to_global_variable_list = { name = dol_faiths target = this } }
+		faith:carnd_lilith_redrose = { add_to_global_variable_list = { name = dol_faiths target = this } }
+		faith:carnd_lilith_ebonrose = { add_to_global_variable_list = { name = dol_faiths target = this } }
+		faith:cdol_eosphoros = { add_to_global_variable_list = { name = dol_faiths target = this } }
+		faith:cdol_serpentine = { add_to_global_variable_list = { name = dol_faiths target = this } }
+		faith:cdol_khadimiyya = { add_to_global_variable_list = { name = dol_faiths target = this } }
+		faith:cdol_siddiqa = { add_to_global_variable_list = { name = dol_faiths target = this } }
+		faith:carnd_madeleinist = { add_to_global_variable_list = { name = dol_faiths target = this } }
+		faith:dol_maromil = { add_to_global_variable_list = { name = dol_faiths target = this } }
+		faith:carnd_xuansu = { add_to_global_variable_list = { name = dol_faiths target = this } }
+		faith:cdol_lilithachakra = { add_to_global_variable_list = { name = dol_faiths target = this } }
+		faith:cdol_lilitya_shaktism = { add_to_global_variable_list = { name = dol_faiths target = this } }
+		# Seed some generic holy relics into custom DOL eminent holy sites
+		every_in_global_list = {
+			variable = dol_faiths
+			save_scope_as = relic_faith
+			every_eminent_holy_site = {
+				limit = {
+					holy_site_has_artifact = no
+				}
+				save_scope_as = relic_site
+				holy_site_county = {
+					if = {
+						limit = {
+							exists = holder
+						}
+						# A temporary creator lets the relic inherit their faith
+						ordered_ruler = {
+							# faith_filter = scope:relic_faith
+							order_by = highest_held_title_tier
+							max = 1
+							save_scope_as = relic_owner
+							create_starting_generic_relic_effect = { RARITY = illustrious }
+						}
+					}
+				}
+			}
+		}
+		#
+		hidden_effect = { every_religion_global = { every_faith = { add_doctrine = special_doctrine_cdol_wasteland_reverse_tolerance } } }
+	}
+}
+# 0.15 
+# on_rite_created = {
+	# on_actions = {
+		# dol_on_faith_created_on_action
+	# }
+# }
+# 
+# dol_on_faith_created_on_action = {
+	# effect = {
+		# scope:old_rite = {
+			# if = {
+				# limit = { has_variable = is_leananic_faith }
+				# root.rite = {
+					# set_variable = {
+						# name = is_leananic_faith
+						# value = yes
+					# }
+				# }
+			# }
+			# if = {
+				# limit = { has_variable = is_umay_lilithist_faith }
+				# root.rite = {
+					# set_variable = {
+						# name = is_umay_lilithist_faith
+						# value = yes
+					# }
+				# }
+			# }
+			# if = {
+				# limit = { has_variable = is_valfreya_faith }
+				# root.rite = {
+					# set_variable = {
+						# name = is_valfreya_faith
+						# value = yes
+					# }
+				# }
+			# }			
+			# if = {
+				# limit = { has_variable = is_dol_lilityadharma_faith }
+				# root.rite = {
+					# set_variable = {
+						# name = is_dol_lilityadharma_faith
+						# value = yes
+					# }
+				# }
+			# }	
+			# if = {
+				# limit = { has_variable = is_lilithism_faith }
+				# root.rite = {
+					# set_variable = {
+						# name = is_lilithism_faith
+						# value = yes
+					# }
+				# }
+			# }	
+		# }
+	# }
+# }
+# 0.15 end
+
+random_yearly_playable_pulse = { # Eden tree stuff
+	on_actions = {
+		cdol_tree_of_knowledge_on_action
+		cdol_fake_tree_of_knowledge_on_action
+	}
+}
+
+cdol_tree_of_knowledge_on_action = {
+	trigger = {
+		any_held_county = {
+			any_county_province = {
+				has_holding = yes
+				num_buildings > 0
+				has_special_district = yes
+				province_has_district = cdol_tree_of_knowledge_01_district
+			}
+		}			
+	}
+	random_events = {
+		100 = cdol_suspicion.2617
+		200 = 0
+	}
+}
+
+cdol_fake_tree_of_knowledge_on_action = {
+	trigger = {
+		any_held_county = {
+			any_county_province = {
+				has_holding = yes
+				num_buildings > 0
+				has_special_district = yes
+				province_has_district = cdol_fake_tree_of_knowledge_01_district
+			}
+		}			
+	}
+	random_events = {
+		100 = cdol_suspicion.2618
+		300 = 0
+	}
+}
+
+# These are set up so that the newly optimised code of the pantheon window can actually dynamically display these.
+cdol_pantheon_variable_setup = {
+	effect = {
+		# Gaelic
+		add_to_global_variable_list = {
+			name = dol_pantheon_gaelic_deities
+			target = flag:danu
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gaelic_deities
+			target = flag:balor
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gaelic_deities
+			target = flag:eriu
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gaelic_deities
+			target = flag:nuada
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gaelic_deities
+			target = flag:brigid
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gaelic_deities
+			target = flag:morrigan
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gaelic_deities
+			target = flag:lugh
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gaelic_deities
+			target = flag:goibniu
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gaelic_deities
+			target = flag:dian_cecht
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gaelic_deities
+			target = flag:dagda
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gaelic_deities
+			target = flag:aine
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gaelic_deities
+			target = flag:ogma
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gaelic_deities
+			target = flag:mannannan
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gaelic_deities
+			target = flag:oengus
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gaelic_deities
+			target = flag:cliodhna
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gaelic_deities
+			target = flag:lir
+		}
+		
+		# Gallic
+		add_to_global_variable_list = {
+			name = dol_pantheon_gallic_deities
+			target = flag:lugus
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gallic_deities
+			target = flag:cicolluis
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gallic_deities
+			target = flag:taranis
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gallic_deities
+			target = flag:belinos
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gallic_deities
+			target = flag:belesama
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gallic_deities
+			target = flag:cernunnos
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gallic_deities
+			target = flag:nantosuelta
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gallic_deities
+			target = flag:artio
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gallic_deities
+			target = flag:icovellauna
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gallic_deities
+			target = flag:epona
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gallic_deities
+			target = flag:cathubodua
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gallic_deities
+			target = flag:litaui
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gallic_deities
+			target = flag:rosmerta
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gallic_deities
+			target = flag:glanis
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_gallic_deities
+			target = flag:arduinna
+		}
+
+		# Pretani
+		add_to_global_variable_list = {
+			name = dol_pantheon_prittanian_deities
+			target = flag:andraste
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_prittanian_deities
+			target = flag:coventina
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_prittanian_deities
+			target = flag:belatucadrus
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_prittanian_deities
+			target = flag:sulis
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_prittanian_deities
+			target = flag:nodens
+		}
+
+		# Treverian
+		add_to_global_variable_list = {
+			name = dol_pantheon_treverian_deities 
+			target = flag:camulus
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_treverian_deities 
+			target = flag:lenos
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_treverian_deities 
+			target = flag:intarabus
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_treverian_deities 
+			target = flag:ancamna
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_treverian_deities 
+			target = flag:nemetona
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_treverian_deities 
+			target = flag:sirona
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_treverian_deities 
+			target = flag:vosego
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_treverian_deities 
+			target = flag:xulsigiae
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_treverian_deities 
+			target = flag:nehalennia
+		}
+
+		# Celtiberian
+		add_to_global_variable_list = { 
+			name = dol_pantheon_celtiberian_deities
+			target = flag:berobreo
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_celtiberian_deities
+			target = flag:bandua
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_celtiberian_deities
+			target = flag:endovelicus
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_celtiberian_deities
+			target = flag:navia
+		}
+
+		# Brythonic
+		add_to_global_variable_list = { 
+			name = dol_pantheon_brythonic_deities
+			target = flag:efnysien
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_brythonic_deities
+			target = flag:arawn
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_brythonic_deities
+			target = flag:pryderi
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_brythonic_deities
+			target = flag:pwyll
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_brythonic_deities
+			target = flag:branwen
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_brythonic_deities
+			target = flag:blodeuwedd
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_brythonic_deities
+			target = flag:condatis
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_brythonic_deities
+			target = flag:rhiannon
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_brythonic_deities
+			target = flag:dylan_ail_don
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_brythonic_deities
+			target = flag:amaethon
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_brythonic_deities
+			target = flag:gwydion
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_brythonic_deities
+			target = flag:arianrhod
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_brythonic_deities
+			target = flag:lleu_llaw_gyffes
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_brythonic_deities
+			target = flag:nudd
+		}
+	
+		# Hellenic
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:eros
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:gaia
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:aphrodite
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:apollo
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:ares
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:artemis
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:athena
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:demeter
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:dionysus
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:hephaestus
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:hera
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:hermes
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:hestia
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:poseidon
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:zeus
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:hades
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:persephone
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:hecate
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:circe
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:eos
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:enyo
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:eris
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:helios 
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:heracles
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:nike
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:priapus
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:rhea
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:selene
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:thanatos
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:themis
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:triton
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:zephyrus
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:kronos
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:harmonia
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:hel_nemesis
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:moirai
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_deities
+			target = flag:alexander_the_great
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_roman_deities
+			target = flag:nyx
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_roman_deities
+			target = flag:asclepius
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_roman_deities
+			target = flag:cybele
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_roman_deities
+			target = flag:dioskouroi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hellenic_roman_deities
+			target = flag:psykhe
+		}
+	
+		# Roman
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:jupiter
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:juno
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:neptune
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:minerva
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:venus
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:mars
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:diana
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:vulcan
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:vesta
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:mercury
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:ceres
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:liber_pater
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:proserpina
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:cupid
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:terra
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:dis_pater
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:carmenta
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:aurora
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:bellona
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:concordia
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:discordia
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:sol
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:hercules
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:victoria
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:ops
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:luna
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:mors
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:saturn
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:quirinus
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:janus
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:divus_iulius
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:flora
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_roman_deities 
+			target = flag:volturnus
+		}
+
+		# Norse
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:odin
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:frigg
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:ymir
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:freyja
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:freyr
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:njordr
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:gullveig
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:skadi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:heimdallr
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:thor
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:sif
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:ullr
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:magni_modi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:vidarr
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:baldr
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:vali
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:hodr
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:loki
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:bragi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:idunn
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:forseti
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:tyr
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:hel
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:mani
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:sol_norse
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:nornir
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:snotra
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:yngvi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:kvasir
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:ger_saga
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:aegir
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:thrud
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:eir
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:brynhildr
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:hildr
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_norse_deities
+			target = flag:surtr
+		}
+
+		# Slavic (Common, West, East)
+		add_to_global_variable_list = {
+			name = dol_pantheon_slavic_deities
+			target = flag:perun
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_slavic_deities
+			target = flag:veles
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_slavic_deities
+			target = flag:dazhbog
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_slavic_deities
+			target = flag:svarozhits
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_slavic_deities
+			target = flag:zorya
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_slavic_deities
+			target = flag:rod
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_slavic_deities
+			target = flag:rozhanitsa
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_slavic_deities
+			target = flag:dennitsa
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_slavic_deities
+			target = flag:mat_zemlya
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_slavic_deities
+			target = flag:vila
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_slavic_deities
+			target = flag:moryana
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_slavic_deities
+			target = flag:marzanna
+		}
+
+		add_to_global_variable_list = {
+			name = dol_pantheon_slavic_west_deities
+			target = flag:svetovit
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_slavic_west_deities
+			target = flag:devana
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_slavic_west_deities
+			target = flag:podaga
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_slavic_west_deities
+			target = flag:triglav
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_slavic_west_deities
+			target = flag:radogost
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_slavic_west_deities
+			target = flag:niya
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_slavic_west_deities
+			target = flag:zhiva
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_slavic_west_deities
+			target = flag:yarovit
+		}
+
+		add_to_global_variable_list = {
+			name = dol_pantheon_slavic_east_deities
+			target = flag:yarilo
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_slavic_east_deities
+			target = flag:stribog
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_slavic_east_deities
+			target = flag:khors
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_slavic_east_deities
+			target = flag:mokosh
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_slavic_east_deities
+			target = flag:svarog
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_slavic_east_deities
+			target = flag:simargl
+		}
+
+		# Baltic
+		add_to_global_variable_list = {
+			name = dol_pantheon_baltic_deities
+			target = flag:perkunas
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_baltic_deities
+			target = flag:velnias
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_baltic_deities
+			target = flag:dievas
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_baltic_deities
+			target = flag:saule
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_baltic_deities
+			target = flag:usins
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_baltic_deities
+			target = flag:auseklis
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_baltic_deities
+			target = flag:laima
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_baltic_deities
+			target = flag:lauma
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_baltic_deities
+			target = flag:mara
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_baltic_deities
+			target = flag:jumis
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_baltic_deities
+			target = flag:gabija
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_baltic_deities
+			target = flag:zemyna
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_baltic_deities
+			target = flag:medeina
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_baltic_deities
+			target = flag:ausrine
+		}
+
+		# Tengri
+		add_to_global_variable_list = {
+			name = dol_pantheon_tengri_deities
+			target = flag:tengri
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_tengri_deities
+			target = flag:kayra
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_tengri_deities
+			target = flag:ulgen
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_tengri_deities
+			target = flag:erlik
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_tengri_deities
+			target = flag:umay
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_tengri_deities
+			target = flag:bai_baianai
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_tengri_deities
+			target = flag:ak_ana
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_tengri_deities
+			target = flag:mergen
+		}
+
+		# Finnic
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:ukko
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:akras
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:ahti
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:tapio
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:antero_vipunen
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:mielikki
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:kuutar
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:lempo
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:vainamoinen
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:ilmarinen
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:kaleva
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:rahko
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:liekkio
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:tursas
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:vedenemo
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:tonttu
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:kalevanpojat
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:runkateira
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:kekri
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:pekko
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:nyyrikki
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:paivatar
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:pellervo
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:tuoni
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:tuulikki
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:vellamo
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:ilmatar
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:loviatar
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:otso
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_finnic_deities
+			target = flag:nakki
+		}
+
+		# Christianity
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:apostle_peter
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:apostle_andrew
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:saint_mark
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:apostle_james_zebedee
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:apostle_john_zebedee
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:apostle_philip
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:saint_luke
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:apostle_bartholomew
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:apostle_thomas
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:apostle_matthew
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:apostle_james_alpheus
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:apostle_thaddeus
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:apostle_simon_caananite
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:apostle_matthias
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:barnabas
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:james_jesus_brother
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:apostle_paul
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:saint_stephen
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:virgin_mary
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:mary_magdelene
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:mary_bethany
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:lazarus_bethany
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:martha_bethany
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:nicodemus
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:pope_linus
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:pope_clement
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:polycarp
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:ambrose_of_milan
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:elizabeth_john_baptist
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:saint_marinus
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:john_baptist
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:saint_timothy
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:saint_alban
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:saint_george
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:saint_augustine
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:pope_gregory
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:moses_egyptian
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:saint_cyprian
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:archangel_michael_a
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:archangel_gabriel
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:archangel_raphael
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_christianity_deities
+			target = flag:archangel_uriel
+		}
+
+		# Judaism
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_abraham
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_isaac
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_jacob
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_moses
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_aaron
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_joshua
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_phinehas
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_eli
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_samuel
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_natan
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_david
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_solomon
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_jehu
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_azariah
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_jahaziel
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_elijah
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_elisha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_micaiah
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_jonah
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_isaiah
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_micah
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_joel
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_nahum
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_habakkuk
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_jeremiah
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_ezekiel
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_daniel
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_haggai
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_zechariah
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_mordechai
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_malachi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_ezra
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_miriam
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_deborah
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_huldah
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_judaism_deities
+			target = flag:judaism_esther
+		}
+
+		# Zoroastrian
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_ahura_mazda
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_vohu_manah
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_asha_vahishta
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_kshathra_vairya
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_spenta_armaiti
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_haurvatat
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_ameretat
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_akhshti
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_anahita
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_apam_natat
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_asman
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_atar
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_ashi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_arshtat
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_chisti
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_daena
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_dahman_afrin
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_drvaspa
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_fravashi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_haoma
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_hvare_khshaeta
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_khwarenah
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_manthra_spenta
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_maonghah
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_nairyosangha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_mithra
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_rashnu
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_sraosha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_tishtrya
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_vayu
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_verethraghna
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_zoroastrian_deities
+			target = flag:yzt_zamyad
+		}
+
+		# Jain
+		add_to_global_variable_list = {
+			name = dol_pantheon_jain_deities
+			target = flag:jain_rishabhanatha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_jain_deities
+			target = flag:jain_ajitanatha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_jain_deities
+			target = flag:jain_sambhavanatha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_jain_deities
+			target = flag:jain_abhinandananatha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_jain_deities
+			target = flag:jain_sumatinatha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_jain_deities
+			target = flag:jain_padmaprabha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_jain_deities
+			target = flag:jain_suparshvanatha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_jain_deities
+			target = flag:jain_chandraprabha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_jain_deities
+			target = flag:jain_pushpadanta
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_jain_deities
+			target = flag:jain_shitalanatha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_jain_deities
+			target = flag:jain_shreyanasanatha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_jain_deities
+			target = flag:jain_vasupujya
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_jain_deities
+			target = flag:jain_vimalanatha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_jain_deities
+			target = flag:jain_anantanatha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_jain_deities
+			target = flag:jain_dharmanatha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_jain_deities
+			target = flag:jain_shantinatha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_jain_deities
+			target = flag:jain_kunthunatha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_jain_deities
+			target = flag:jain_aranatha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_jain_deities
+			target = flag:jain_mallinatha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_jain_deities
+			target = flag:jain_munisuvrata
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_jain_deities
+			target = flag:jain_naminatha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_jain_deities
+			target = flag:jain_neminatha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_jain_deities
+			target = flag:jain_parshvanatha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_jain_deities
+			target = flag:jain_mahavira
+		}
+
+		# Hindu
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_brahma
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_vishnu
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_shiva
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_prajapati
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_agni
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_ashvins
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_chandra
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_dattatreya
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_ganesha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_hanuman
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_indra
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_kama
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_kartikeya
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_krishna
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_kubera
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_rama
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_shasta
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_surya
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_varuna
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_vayu
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_vishvakarma
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_yama
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_daksha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_shani
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_mangala
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_budha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_brihaspati
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_shukra
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_shani
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_saraswati
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_lakshmi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_parvati
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_aditi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_anumati
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_bhumi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_chhaya
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_durga
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_ganga
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_indrani
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_kali
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_mara
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_mahadevi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_matrikas
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_mohini
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_radha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_rati
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_rohini
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_rukmini
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_sanjna
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_sati
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_shakti
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_shashthi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_sita
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_devi_kumari
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_hindu_deities
+			target = flag:hindu_samudradeva
+		}
+
+		# Theravada
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_tanhankara
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_medhankara
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_saranankara
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_dipamkara
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_kondanna
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_mangala
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_sumana
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_revata
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_sobhita
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_anomadassi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_paduma
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_narada
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_padumuttara
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_sumedha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_sujata
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_piyadassi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_atthadassi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_dhammadassi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_siddhattha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_tissa
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_phussa
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_vipassi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_sikhi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_vessabhu
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_kakusandha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_konagamana
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_kassapa
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_gotama
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_theravada_deities
+			target = flag:theravada_metteyya
+		}
+
+		# Mahayana
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_gautama
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_ratnasambhava
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_amitabha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_vairocana
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_akshobhya
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_amoghasiddhi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_bhaisajyaguru
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_prabhutaratna
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_samantabhadra
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_lokesvararaja
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_nagarjuna
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_bhaisajyaraja
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_candraprabha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_nio
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_supratisthitacaritra
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_supuspacandra
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_suryaprabha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_vasudhara
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_visistacaritra
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_visuddhacaritra
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_vimalakirti
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_vajdrapani
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_avalokitesvara
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_manjusri
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_ksitigarbha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_maitreya
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_mahasthamaprapta
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_akasagarbha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_skanda
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_mahayana_deities
+			target = flag:mahayana_sangharama
+		}
+
+		# Vajrayana
+		add_to_global_variable_list = {
+			name = dol_pantheon_vajrayana_deities
+			target = flag:vajrayana_padmasambhava
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_vajrayana_deities
+			target = flag:vajrayana_mandarava
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_vajrayana_deities
+			target = flag:vajrayana_vajrasattva
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_vajrayana_deities
+			target = flag:vajrayana_sitatapatra
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_vajrayana_deities
+			target = flag:vajrayana_cundi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_vajrayana_deities
+			target = flag:vajrayana_mamaki
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_vajrayana_deities
+			target = flag:vajrayana_pandaravasini
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_vajrayana_deities
+			target = flag:vajrayana_akasadhatvisvari
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_vajrayana_deities
+			target = flag:vajrayana_locana
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_vajrayana_deities
+			target = flag:vajrayana_tara
+		}
+
+		# Kushite
+		add_to_global_variable_list = {
+			name = dol_pantheon_kushite_deities
+			target = flag:kushite_arensnuphis
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_kushite_deities
+			target = flag:kushite_anhur
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_kushite_deities
+			target = flag:kushite_wusa
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_kushite_deities
+			target = flag:kushite_bes
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_kushite_deities
+			target = flag:kushite_dedun
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_kushite_deities
+			target = flag:kushite_merul
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_kushite_deities
+			target = flag:kushite_re
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_kushite_deities
+			target = flag:kushite_sabomakal
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_kushite_deities
+			target = flag:kushite_atari
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_kushite_deities
+			target = flag:kushite_bastet
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_kushite_deities
+			target = flag:kushite_mehit
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_kushite_deities
+			target = flag:kushite_menhit
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_kushite_deities
+			target = flag:kushite_aman
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_kushite_deities
+			target = flag:kushite_amesemi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_kushite_deities
+			target = flag:kushite_apedemak
+		}
+
+		# Yoruba
+		add_to_global_variable_list = {
+			name = dol_pantheon_yoruba_deities
+			target = flag:yoruba_oduduwa
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_yoruba_deities
+			target = flag:yoruba_obatala
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_yoruba_deities
+			target = flag:yoruba_aganju
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_yoruba_deities
+			target = flag:yoruba_agemo
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_yoruba_deities
+			target = flag:yoruba_ajaka
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_yoruba_deities
+			target = flag:yoruba_ibeji
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_yoruba_deities
+			target = flag:yoruba_ayangalu
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_yoruba_deities
+			target = flag:yoruba_ayelala
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_yoruba_deities
+			target = flag:yoruba_babalu_aye
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_yoruba_deities
+			target = flag:yoruba_elegua
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_yoruba_deities
+			target = flag:yoruba_erinle
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_yoruba_deities
+			target = flag:yoruba_esu
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_yoruba_deities
+			target = flag:yoruba_iya_nla
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_yoruba_deities
+			target = flag:yoruba_ogun
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_yoruba_deities
+			target = flag:yoruba_olokun
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_yoruba_deities
+			target = flag:yoruba_ori
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_yoruba_deities
+			target = flag:yoruba_oko
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_yoruba_deities
+			target = flag:yoruba_osumare
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_yoruba_deities
+			target = flag:yoruba_oba
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_yoruba_deities
+			target = flag:yoruba_orunmila
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_yoruba_deities
+			target = flag:yoruba_osanyin
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_yoruba_deities
+			target = flag:yoruba_osoosi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_yoruba_deities
+			target = flag:yoruba_osun
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_yoruba_deities
+			target = flag:yoruba_oya
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_yoruba_deities
+			target = flag:yoruba_shango
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_yoruba_deities
+			target = flag:yoruba_yemoja
+		}
+
+		# Ancient Egyptian
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_nu
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_amun
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_heh
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_kek
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_atum
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_shu
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_tefnut
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_geb
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_nut
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_osiris
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_isis
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_set
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_nephthys
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_ra
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_mut
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_khonsu
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_khnum
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_satis
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_anuket
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_ptah
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_horus
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_anubis
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_bennu
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_bes
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_thoth
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_shai
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_sekhmet
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_bastet
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_hathor
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_mafdet
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_khepri
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_min
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_montu
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_onuris
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_sobek
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_heqet
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_maat
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_neith
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_nekhbet
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_pakhet
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_renenutet
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_serket
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_wadjet
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_wosret
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_sepdet
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_hapi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_werethekau
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_heka
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_hemen
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_wepwawet
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_mehetweret
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_hedjhotep
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_imhotep
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_egyptian_deities
+			target = flag:egypt_amenhotep
+		}
+
+		add_to_global_variable_list = {
+			name = dol_pantheon_greco_egyptian_deities
+			target = flag:egypt_hermanubis
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_greco_egyptian_deities
+			target = flag:egypt_hermes_trismegistus
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_greco_egyptian_deities
+			target = flag:egypt_harpokrates
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_greco_egyptian_deities
+			target = flag:egypt_serapis
+		}
+
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_shangdi 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_taiyi 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_fuxi 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_nuwa 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_shennong 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_huangdi 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_cangdi 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_heidi 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_chidi 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_baidi 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_tianguan 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_diguan 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_shuiguan 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_yuanshi_tianzun 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_daode_tianzun 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_lingbao_tianzun 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_wenchang_wang 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_guan_gong 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_jiutian_xuannu 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_sunu 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_yuhuang 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_doumu 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_pangu 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_xiwangmu 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_dongwanggong 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_hou_yi 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_chang_e 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_yanluo_wang 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_yinyanggong 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_houtu 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_wufang_longwang 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_sihai_longwang 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_leishen 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_dianmu 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_xihe 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_changxi 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_dijun 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_fengbo 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_hebo 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_canshen 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_caishen 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_yanshen 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_cangjie 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_chen_jinggu 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_erlang_shen 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_guanyin 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_yidi 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_longmu 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_lu_ban 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_mazu 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_tuotali_tianwang 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_muzha 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_jinzha 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_nezha 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_yuexia_laoren 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_zaoshen 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_zhong_kui 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_fu_lu_sho 
+		}
+		add_to_global_variable_list = { 
+			name = dol_pantheon_chinese_deities
+			target = flag:cn_huxian 
+		}
+
+		# Japanese
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_izanagi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_izanami
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_kuninotokotachi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_amaterasu
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_amenouzume
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_fujin
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_hachiman
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_inari
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_niniginomikoto
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_okuninushi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_omoikane
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_omononushi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_raijin
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_ryujin
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_suijin
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_susanoonomikoto
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_takemikazuchi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_takeminakata
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_toyotamahime
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_tsukuyominomikoto
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_yatagarasu
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_amenominakanushi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_takamimusubi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_kamimusubi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_amenokoyane
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_amenotajikarao
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_kuebiko
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_kojin
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_hoderi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_amenohoakari
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_amatsumikaboshi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_amatsumara
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_kukurihime
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_kuraokami
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_kuzuryu
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_sarutahiko
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_wakahirume
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_konohanasakuyahime
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_oyamatsumi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_myoken
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_aizen
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_amida
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_daruma
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_kannon
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_jizo
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_yakushi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_benzaiten
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_bishamonten
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_daikokuten
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_ebisu
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_fukurokuju
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_japanese_deities
+			target = flag:jp_kichijoten
+		}
+
+		# Arabic Pagan
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_al_ilah
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_al_uzza
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_al_lat
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_manat
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_dushara
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_manaf
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_nuha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_al_kutbay
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_asira
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_awal
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_azizos
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_quzah
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_ara
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_abgal
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_aglibol
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_al_qaum
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_atarsamain
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_baalshamin
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_bel
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_hubal
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_suwa
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_theandrios
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_wadd
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_malakbel
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_orotalt
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_ruda
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_sad
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_yarhibol
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_isaf_naila
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_kahl
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_almaqah
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_amm
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_anbay
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_athtar
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_dhat_badan
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_haubas
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_talab
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_qaynan
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_basamum
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_dhul_khalasa
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_haukim
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_nasr
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_sin
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_yauq
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_yaghuth
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_yatha
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_shams
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_arabic_deities
+			target = flag:arabic_dhu_samui
+		}
+
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_haneunim
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_hwanung
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_dangun
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_jumong
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_magohalmi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_barigongju
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_gangnim
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_pungbaek
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_yeongdeung_halmang
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_jacheongbi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_onari
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_duduri
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_gameunjang_ari
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_gunung
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_golmaegi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_gamang
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_hogubyeolseong
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_geollipsin
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_jeseok
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_yeonma
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_dokkaebi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_yeongdeung
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_mireuk
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_sejon
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_sansin
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_seonang
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_sugumaegi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_baeseonang
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_bonhyang
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_bugun
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_bulsahalmeoni
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_changbussi
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_seolmundaehalmang
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_seongju
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_teoju
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_jowang
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_samsin
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_daegam
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_chilseong
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_eop
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_yongwang
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_umasin
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_munsin
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_cheuksin
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_cheollyung
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_koreanic_deities
+			target = flag:koreanic_josang
+		}
+
+		# Special
+		add_to_global_variable_list = {
+			name = dol_pantheon_special_deities
+			target = flag:lilith
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_special_deities
+			target = flag:naamah
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_special_deities
+			target = flag:argat_bat_mahlat
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_special_deities
+			target = flag:eisheth_zenunim
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_special_deities
+			target = flag:tanin_iver
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_special_deities
+			target = flag:cheri
+		}
+		add_to_global_variable_list = {
+			name = dol_pantheon_special_deities
+			target = flag:lady_lyske
+		}
+	}
+}

@@ -1,0 +1,2599 @@
+﻿cdol_send_artifact_interaction = {
+	category = interaction_category_friendly
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	desc = cdol_send_artifact_interaction_desc
+	icon = artifact
+	interface_priority = 0
+	cooldown = { years = outerworld_action_cooldown }
+	target_type = artifact
+	target_filter = recipient_artifacts
+
+	is_shown = {
+		# debug_only = yes # Can't do this because it also annuls the thing
+		scope:recipient = {
+			any_character_artifact = { 
+				exists = this 
+				custom_tooltip = {
+					text = artifact_is_rarer_than_masterwork_tt
+					NOR = {
+						rarity = common
+						rarity = masterwork
+					}
+				}
+				custom_tooltip = {
+					text = artifact_is_not_lustborne_tt
+					NOR = {
+						scope:target ?= { artifact_type = cdol_succubus_lock_hair }
+						scope:target ?= { artifact_type = cdol_succubus_horns }
+						scope:target ?= { artifact_type = cdol_succubus_horn_throne }
+						scope:target ?= { artifact_type = cdol_dildo }
+						scope:target ?= { artifact_type = cdol_horn_powder }
+						scope:target ?= { artifact_type = cdol_miscellaneous }
+						scope:target ?= { artifact_type = cdol_hermaphroditus_herma }
+						scope:target ?= { artifact_type = cdol_succubus_auterveltin_heart  }
+						scope:target ?= { artifact_type = cdol_succubus_weapon }
+						scope:target ?= { artifact_type = cdol_succubus_regalia }
+						scope:target ?= { artifact_type = cdol_succubus_armor }
+						scope:target ?= { artifact_type = cdol_succubus_helmet }
+						scope:target ?= { artifact_type = cdol_succubus_book }
+						scope:target ?= { has_variable = succubus_weapon }
+					}
+				}
+				trigger_if = {
+					limit = { scope:recipient = { is_ai = yes } }
+					is_unique = no
+				}	
+			}
+			cdol_is_succubus_trigger = yes
+			NOT = { has_character_flag = recently_sent_artifact_to_outerworld }
+		}
+		scope:recipient = scope:actor
+		# 0.15 - Actually disables Autervelt interaction if Autervelt is disabled
+		NOT = { has_game_rule = cdol_outerworld_disabled }
+	}
+
+
+	on_accept = {
+		scope:actor = {
+			outerworld_increase_grace_effect = { VALUE = outerworld_grace_value_gain }
+			custom_tooltip = {
+				text = recently_used_outerworld_action_tt
+				add_character_flag = {
+					flag = recently_sent_artifact_to_outerworld
+					years = outerworld_action_cooldown
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						global_var:cdol_outerworld_phase ?= flag:ECLIPSE
+						global_var:cdol_outerworld_phase ?= flag:DUSK
+						global_var:cdol_outerworld_phase ?= flag:DAWN
+					}
+				}
+				custom_tooltip = { 
+					text = current_phase_progress_hastened
+					outerworld_hasten_eclipseduskdawn_effect = yes
+				}
+			}
+		}								
+		custom_tooltip = {
+			text = cdol_send_artifact_interaction_destroyed
+			destroy_artifact = scope:target 
+		} 
+	}
+
+	auto_accept = yes
+	ai_targets = {
+		ai_recipients = self
+	}	
+
+	ai_frequency = 20
+	ai_will_do = {
+		base = 20
+	}
+	# I would love for the AI to do it but it's also preferable that they don't destroy the Ark of the Covenant for some succubussy
+	is_available = { is_ai = no }
+}
+
+cdol_send_gift_interaction = {
+	category = interaction_category_friendly
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	desc = cdol_send_gift_interaction_desc
+	icon = icon_gold
+	interface_priority = 0
+	cooldown = { years = outerworld_action_cooldown }
+	is_shown = {
+		# debug_only = yes # Can't do this because it also annuls the thing
+		scope:recipient = {
+			AND = {
+				gold >= outerworld_gold_value_gift	
+				outerworld_gold_value_gift >= outerworld_gold_value_gift_baseline
+			}
+			cdol_is_succubus_trigger = yes
+		}
+		scope:recipient = scope:actor
+		# 0.15 - Actually disables Autervelt interaction if Autervelt is disabled
+		NOT = { has_game_rule = cdol_outerworld_disabled }
+	}
+
+
+	on_accept = {
+		scope:actor = {
+			custom_tooltip = {
+				text = outerworld_send_gift_value
+				add_gold = {
+					value = outerworld_gold_value_gift
+					multiply = -1
+				}
+			}
+			outerworld_increase_grace_effect = { VALUE = outerworld_grace_value_gold }
+			if = {
+				limit = {
+					OR = {
+						global_var:cdol_outerworld_phase ?= flag:ECLIPSE
+						global_var:cdol_outerworld_phase ?= flag:DUSK
+						global_var:cdol_outerworld_phase ?= flag:DAWN
+					}
+				}
+				custom_tooltip = { 
+					text = current_phase_progress_hastened
+					outerworld_hasten_eclipseduskdawn_effect = yes
+				}
+			}			
+			custom_tooltip = {
+				text = recently_used_outerworld_action_tt
+				add_character_flag = {
+					flag = recently_sent_gold_to_outerworld
+					years = outerworld_action_cooldown
+				}
+			}
+		}								
+	}
+
+	auto_accept = yes
+	ai_targets = {
+		ai_recipients = self
+	}	
+
+	ai_frequency = 20
+	ai_will_do = {
+		base = 20
+	}
+	is_available = { # Limit eligible AI succubi for less lag
+		trigger_if = {
+			limit = { is_ai = yes }
+			highest_held_title_tier >= tier_county
+		}
+		is_adult = yes
+	}
+}
+
+cdol_send_debutante_interaction = {
+	category = interaction_category_friendly
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	desc = cdol_send_debutante_interaction_desc
+	icon = icon_marriage
+	interface_priority = 0
+	cooldown = { years = outerworld_action_cooldown }
+	is_shown = {
+		# debug_only = yes # Can't do this because it also annuls the thing
+		scope:recipient = {
+			cdol_is_succubus_trigger = yes
+			OR = {
+				any_courtier = {
+					is_adult = yes
+					is_female = yes
+					age <= 45 
+					is_married = no
+					has_any_illness = no
+					has_permanent_physical_injury = no
+					has_interesting_portrait_altering_trait_trigger = no
+					NOT = { has_character_flag = outerworld_origin_courtier }
+				}
+				any_courtier_away = {
+					is_adult = yes
+					is_female = yes
+					age <= 45 
+					is_married = no
+					has_any_illness = no
+					has_permanent_physical_injury = no
+					has_interesting_portrait_altering_trait_trigger = no
+					NOT = { has_character_flag = outerworld_origin_courtier }
+				}
+			}		
+			NOT = { has_character_flag = recently_sent_debutante_to_outerworld }	
+		}
+		scope:recipient = scope:actor
+		# 0.15 - Actually disables Autervelt interaction if Autervelt is disabled
+		NOT = { has_game_rule = cdol_outerworld_disabled }
+	}
+
+	populate_actor_list = {
+		scope:actor = {
+			every_courtier = {
+				limit = {
+					is_adult = yes
+					is_female = yes
+					age <= 45 
+					is_married = no
+					has_any_illness = no
+					has_permanent_physical_injury = no
+					has_interesting_portrait_altering_trait_trigger = no
+					NOT = { has_character_flag = outerworld_origin_courtier }
+				}
+				add_to_list = characters
+			}
+			every_courtier_away = {
+				limit = {
+					is_adult = yes
+					is_female = yes
+					age <= 45 
+					is_married = no
+					has_any_illness = no
+					has_permanent_physical_injury = no
+					has_interesting_portrait_altering_trait_trigger = no
+					NOT = { has_character_flag = outerworld_origin_courtier }
+				}
+				add_to_list = characters
+			}
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			custom_tooltip = {
+				text = outerworld_send_debutante_tooltip
+				#add_gold = {
+				#	value = outerworld_gold_value_gift
+				#	multiply = -1
+				#}
+				scope:secondary_actor = {
+					death = {
+						death_reason = death_outerworld_sent
+					}
+				}
+			}
+			outerworld_increase_grace_effect = { VALUE = outerworld_grace_for_debutante }
+			if = {
+				limit = {
+					OR = {
+						global_var:cdol_outerworld_phase ?= flag:ECLIPSE
+						global_var:cdol_outerworld_phase ?= flag:DUSK
+						global_var:cdol_outerworld_phase ?= flag:DAWN
+					}
+				}
+				custom_tooltip = { 
+					text = current_phase_progress_hastened
+					outerworld_hasten_eclipseduskdawn_effect = yes
+				}
+			}			
+			custom_tooltip = {
+				text = recently_used_outerworld_action_tt
+				add_character_flag = {
+					flag = recently_sent_debutante_to_outerworld
+					years = outerworld_action_cooldown
+				}
+			}
+		}								
+	}
+
+	auto_accept = yes
+	ai_targets = {
+		ai_recipients = self
+	}	
+
+	ai_frequency = 20
+	ai_will_do = {
+		base = 10
+	}
+	is_available = { # Limit eligible AI succubi for less lag
+		trigger_if = {
+			limit = { is_ai = yes }
+			highest_held_title_tier >= tier_county
+		}
+		is_adult = yes
+	}
+}
+
+cdol_send_strategist_interaction = {
+	category = interaction_category_friendly
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	desc = cdol_send_strategist_interaction_desc
+	icon = alliance
+	interface_priority = 0
+	cooldown = { years = outerworld_action_cooldown }
+	is_shown = {
+		# debug_only = yes # Can't do this because it also annuls the thing
+		scope:recipient = {
+			cdol_is_succubus_trigger = yes
+			OR = {
+				any_courtier = {
+					is_adult = yes
+					can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:recipient }
+					age <= 45 
+					is_married = no
+					has_any_illness = no
+					has_permanent_physical_injury = no
+					has_interesting_portrait_altering_trait_trigger = no
+					NOT = { has_character_flag = outerworld_origin_courtier }
+				}
+				any_courtier_away = {
+					is_adult = yes
+					can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:recipient }
+					age <= 45 
+					is_married = no
+					has_any_illness = no
+					has_permanent_physical_injury = no
+					has_interesting_portrait_altering_trait_trigger = no
+					NOT = { has_character_flag = outerworld_origin_courtier }
+				}
+			}		
+			NOT = { has_character_flag = recently_sent_strategist_to_outerworld}	
+		}
+		scope:recipient = scope:actor
+		# 0.15 - Actually disables Autervelt interaction if Autervelt is disabled
+		NOT = { has_game_rule = cdol_outerworld_disabled }
+	}
+
+	populate_actor_list = {
+		scope:actor = {
+			every_courtier = {
+				limit = {
+					is_adult = yes
+					can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:recipient }
+					age <= 45 
+					is_married = no
+					has_any_illness = no
+					has_permanent_physical_injury = no
+					has_interesting_portrait_altering_trait_trigger = no
+					NOT = { has_character_flag = outerworld_origin_courtier }
+				}
+				add_to_list = characters
+			}
+			every_courtier_away = {
+				limit = {
+					is_adult = yes
+					can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:recipient }
+					age <= 45 
+					is_married = no
+					has_any_illness = no
+					has_permanent_physical_injury = no
+					has_interesting_portrait_altering_trait_trigger = no
+					NOT = { has_character_flag = outerworld_origin_courtier }
+				}
+				add_to_list = characters
+			}
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			custom_tooltip = {
+				text = outerworld_send_strategist_tooltip
+				#add_gold = {
+				#	value = outerworld_gold_value_gift
+				#	multiply = -1
+				#}
+				scope:secondary_actor = {
+					death = {
+						death_reason = death_outerworld_sent
+					}
+				}
+			}
+			outerworld_increase_grace_effect = { VALUE = outerworld_grace_for_strategist }
+			if = {
+				limit = {
+					OR = {
+						global_var:cdol_outerworld_phase ?= flag:ECLIPSE
+						global_var:cdol_outerworld_phase ?= flag:DUSK
+						global_var:cdol_outerworld_phase ?= flag:DAWN
+					}
+				}
+				custom_tooltip = { 
+					text = current_phase_progress_hastened
+					outerworld_hasten_eclipseduskdawn_effect = yes
+				}
+			}			
+			custom_tooltip = {
+				text = recently_used_outerworld_action_tt
+				add_character_flag = {
+					flag = recently_sent_strategist_to_outerworld
+					years = outerworld_action_cooldown
+				}
+			}
+		}
+		scope:secondary_actor = {
+
+		}								
+	}
+
+	auto_accept = yes
+	ai_targets = {
+		ai_recipients = self
+	}	
+
+	ai_frequency = 20
+	ai_will_do = {
+		base = 10
+	}
+	is_available = { # Limit eligible AI succubi for less lag
+		trigger_if = {
+			limit = { is_ai = yes }
+			highest_held_title_tier >= tier_county
+		}
+		is_adult = yes
+	}
+}
+
+cdol_become_tributary_interaction = {
+	category = interaction_category_friendly
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	desc = cdol_become_tributary_interaction_desc
+	icon = alliance
+	interface_priority = 0
+	cooldown = { years = outerworld_action_cooldown }
+	is_shown = {
+		# debug_only = yes # Can't do this because it also annuls the thing
+		scope:recipient = {
+			cdol_is_succubus_trigger = yes
+			NOT = { has_character_modifier = outerworld_tributary_price }		
+			NOT = { has_character_flag = recently_submitted_to_outerworld }	
+		}
+		scope:recipient = scope:actor
+		# 0.15 - Actually disables Autervelt interaction if Autervelt is disabled
+		NOT = { has_game_rule = cdol_outerworld_disabled }
+		NOR = {
+			global_var:cdol_outerworld_phase ?= flag:ECLIPSE
+			global_var:cdol_outerworld_phase ?= flag:DUSK
+			global_var:cdol_outerworld_phase ?= flag:DISCORD
+			global_var:cdol_outerworld_phase ?= flag:STRIFE
+		}		
+	}
+
+	on_accept = {
+		scope:actor = {
+			custom_tooltip = outerworld_become_tributary_tooltip
+			add_character_modifier = outerworld_tributary_price
+			#outerworld_increase_grace_effect = { VALUE = outerworld_grace_for_strategist }
+			custom_tooltip = {
+				text = recently_used_outerworld_action_tt
+				add_character_flag = {
+					flag = recently_submitted_to_outerworld
+					years = outerworld_action_cooldown
+				}
+			}
+		}							
+	}
+	cost = {
+		prestige = 500 
+	}
+	auto_accept = yes
+	ai_targets = {
+		ai_recipients = self
+	}	
+
+	ai_frequency = 1
+	ai_will_do = {
+		base = 1
+	}
+	
+	is_available = { # Limit eligible AI succubi for less lag
+		trigger_if = {
+			limit = { is_ai = yes }
+			highest_held_title_tier >= tier_duchy
+		}
+		is_adult = yes
+	}
+}
+
+cdol_revoke_tributary_interaction = {
+	category = interaction_category_friendly
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	desc = cdol_revoke_tributary_interaction_desc
+	icon = alliance
+	interface_priority = 0
+	cooldown = { years = 5 }
+	is_shown = {
+		# debug_only = yes # Can't do this because it also annuls the thing
+		scope:recipient = {
+			cdol_is_succubus_trigger = yes
+			has_character_modifier = outerworld_tributary_price 	
+			NOT = { has_character_flag = outerworld_recently_failed_revoke_tributary }
+			trigger_if = {
+				limit = { is_ai = yes }
+				is_independent_ruler = yes
+			}
+		}
+		scope:recipient = scope:actor
+		# 0.15 - Actually disables Autervelt interaction if Autervelt is disabled
+		NOT = { has_game_rule = cdol_outerworld_disabled }
+	}
+
+	on_accept = {
+		scope:actor = {
+			custom_tooltip = outerworld_revoked_tributary_tooltip
+			#remove_character_modifier = outerworld_tributary_price
+			#outerworld_increase_grace_effect = { VALUE = outerworld_grace_for_strategist }
+			custom_tooltip = {
+				text = recently_used_outerworld_action_tt
+				add_character_flag = {
+					flag = recently_defied_outerworld
+					years = 5
+				}
+			}
+			trigger_event = cdol_outerworld.0010
+		}							
+	}
+
+	auto_accept = yes
+	ai_targets = {
+		ai_recipients = self
+	}	
+
+	ai_frequency = 1
+	ai_will_do = {
+		base = 1
+		modifier = {
+			add = {
+				value = ai_boldness
+				multiply = 0.5
+			}
+		}
+		# More emboldened if the AI has high mil power
+		# Debug value, so god knows how much that translates into actual troops
+		modifier = {
+			add = {
+				value = military_power
+				divide = 50000
+				min = 0
+				max = 50
+			}
+		}
+	}
+	
+	is_available = { # Limit eligible AI succubi for less lag
+		trigger_if = {
+			limit = { is_ai = yes }
+			highest_held_title_tier >= tier_duchy
+		}
+		is_adult = yes
+		# 0.16 - forces the AI to be independent to be able to actually take this
+		# or else it causes too much problems for a human liege
+		trigger_if = {
+			limit = { is_ai = yes }
+			is_independent_ruler = yes
+		}
+	}
+}
+
+cdol_pay_respects_interaction = {
+	category = interaction_category_friendly
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	desc = cdol_pay_respects_interaction_desc
+	icon = icon_entrench_regency
+	interface_priority = 0
+	cooldown = { years = outerworld_action_cooldown }
+	is_shown = {
+		# debug_only = yes # Can't do this because it also annuls the thing
+		scope:recipient = {
+			cdol_is_succubus_trigger = yes
+			NOR = {
+				has_character_modifier = outerworld_respects_paid 
+				has_character_modifier = outerworld_respects_paid_3 
+				has_character_modifier = outerworld_respects_paid_5 
+			}
+			NOT = { has_character_modifier = outerworld_fugue }
+		}
+		scope:recipient = scope:actor
+		# 0.15 - Actually disables Autervelt interaction if Autervelt is disabled
+		NOT = { has_game_rule = cdol_outerworld_disabled }
+	}
+
+	on_accept = {
+		scope:actor = {
+			custom_tooltip = {
+				text = cdol_pay_respects_interaction_tooltip
+				add_character_modifier = {
+					modifier = outerworld_fugue
+					years = 1
+				}
+			}
+			#remove_character_modifier = outerworld_tributary_price
+			#outerworld_increase_grace_effect = { VALUE = outerworld_grace_for_strategist }
+			custom_tooltip = {
+				text = recently_used_outerworld_action_tt
+				add_character_flag = {
+					flag = recently_paid_respects
+					years = outerworld_action_cooldown
+				}
+			}
+			trigger_event = {
+				id = cdol_outerworld.0020
+				years = 1
+			}
+		}							
+	}
+
+	auto_accept = yes
+	ai_targets = {
+		ai_recipients = self
+	}	
+
+	ai_frequency = 20
+	ai_will_do = {
+		base = 20
+	}
+	is_available = { # Limit eligible AI succubi for less lag
+		trigger_if = {
+			limit = { is_ai = yes }
+			highest_held_title_tier >= tier_county
+		}
+		is_adult = yes
+	}
+}
+
+cdol_send_doctor_interaction = {
+	category = interaction_category_friendly
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	desc = cdol_send_doctor_interaction_desc
+	icon = alliance
+	interface_priority = 0
+	cooldown = { years = outerworld_action_cooldown }
+	is_shown = {
+		# debug_only = yes # Can't do this because it also annuls the thing
+		scope:recipient = {
+			cdol_is_succubus_trigger = yes
+			OR = {
+				any_courtier = {
+					is_adult = yes
+					OR = {
+						learning >= very_high_skill_rating
+						has_trait = lifestyle_herbalist
+						has_trait = lifestyle_mystic
+						has_trait = lifestyle_physician
+						has_trait = erudite
+						has_court_position = court_physician_court_position						
+					}
+					age <= 55 
+					is_married = no
+					has_any_illness = no
+					has_permanent_physical_injury = no
+					has_interesting_portrait_altering_trait_trigger = no
+					NOT = { has_character_flag = outerworld_origin_courtier }
+				}
+				any_courtier_away = {
+					is_adult = yes
+					OR = {
+						learning >= very_high_skill_rating
+						has_trait = lifestyle_herbalist
+						has_trait = lifestyle_mystic
+						has_trait = lifestyle_physician
+						has_trait = erudite
+						has_court_position = court_physician_court_position
+					}
+					age <= 55 
+					is_married = no
+					has_any_illness = no
+					has_permanent_physical_injury = no
+					has_interesting_portrait_altering_trait_trigger = no
+					NOT = { has_character_flag = outerworld_origin_courtier }
+				}
+			}			
+		}
+		scope:recipient = scope:actor
+		# 0.15 - Actually disables Autervelt interaction if Autervelt is disabled
+		NOT = { has_game_rule = cdol_outerworld_disabled }
+	}
+
+	populate_actor_list = {
+		scope:actor = {
+			every_courtier = {
+				limit = {
+					is_adult = yes
+					OR = {
+						learning >= very_high_skill_rating
+						has_trait = lifestyle_herbalist
+						has_trait = lifestyle_mystic
+						has_trait = lifestyle_physician
+						has_trait = erudite
+						has_court_position = court_physician_court_position						
+					}
+					age <= 55 
+					is_married = no
+					has_any_illness = no
+					has_permanent_physical_injury = no
+					has_interesting_portrait_altering_trait_trigger = no
+					NOT = { has_character_flag = outerworld_origin_courtier }
+				}
+				add_to_list = characters
+			}
+			every_courtier_away = {
+				limit = {
+					is_adult = yes
+					OR = {
+						learning >= very_high_skill_rating
+						has_trait = lifestyle_herbalist
+						has_trait = lifestyle_mystic
+						has_trait = lifestyle_physician
+						has_trait = erudite
+						has_court_position = court_physician_court_position						
+					}
+					age <= 55 
+					is_married = no
+					has_any_illness = no
+					has_permanent_physical_injury = no
+					has_interesting_portrait_altering_trait_trigger = no
+					NOT = { has_character_flag = outerworld_origin_courtier }
+				}
+				add_to_list = characters
+			}
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			custom_tooltip = {
+				text = cdol_send_doctor_interaction_tooltip
+				scope:secondary_actor = {
+					death = {
+						death_reason = death_outerworld_sent
+					}
+				}
+			}
+			outerworld_increase_grace_effect = { VALUE = outerworld_grace_for_doctor }
+			if = {
+				limit = {
+					OR = {
+						global_var:cdol_outerworld_phase ?= flag:ECLIPSE
+						global_var:cdol_outerworld_phase ?= flag:DUSK
+						global_var:cdol_outerworld_phase ?= flag:DAWN
+					}
+				}
+				custom_tooltip = { 
+					text = current_phase_progress_hastened
+					outerworld_hasten_eclipseduskdawn_effect = yes
+				}
+			}			
+			custom_tooltip = {
+				text = recently_used_outerworld_action_tt
+				add_character_flag = {
+					flag = recently_sent_doctor_to_outerworld
+					years = outerworld_action_cooldown
+				}
+			}
+		}
+		scope:secondary_actor = {
+
+		}								
+	}
+
+	auto_accept = yes
+	ai_targets = {
+		ai_recipients = self
+	}	
+
+	ai_frequency = 10
+	ai_will_do = {
+		base = 10
+	}
+	is_available = { # Limit eligible AI succubi for less lag
+		trigger_if = {
+			limit = { is_ai = yes }
+			highest_held_title_tier >= tier_county
+		}
+		is_adult = yes
+	}
+}
+
+cdol_carnal_sacrifice_interaction = {
+	category = interaction_category_friendly
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	desc = cdol_carnal_sacrifice_interaction_desc
+	icon = icon_entrench_regency
+	interface_priority = 0
+	cooldown = { years = outerworld_action_cooldown }
+	is_shown = {
+		# debug_only = yes # Can't do this because it also annuls the thing
+		scope:recipient = {
+			cdol_is_succubus_trigger = yes
+			NOR = {
+				has_character_modifier = outerworld_carnal_subject 
+				has_character_modifier = outerworld_carnal_subject_2 
+			}
+		}
+		scope:recipient = scope:actor
+		# 0.15 - Actually disables Autervelt interaction if Autervelt is disabled
+		NOT = { has_game_rule = cdol_outerworld_disabled }
+	}
+
+	on_accept = {
+		scope:actor = {
+			custom_tooltip = {
+				text = cdol_carnal_sacrifice_interaction_tooltip
+			}
+			custom_tooltip = {
+				text = recently_used_outerworld_action_tt
+				add_character_flag = {
+					flag = recently_offered_carnally
+					years = outerworld_action_cooldown
+				}
+			}
+			trigger_event = {
+				id = cdol_outerworld.0030
+			}
+		}							
+	}
+
+	auto_accept = yes
+	ai_targets = {
+		ai_recipients = self
+	}	
+
+	ai_frequency = 20
+	ai_will_do = {
+		base = 20
+	}
+	is_available = { # Limit eligible AI succubi for less lag
+		trigger_if = {
+			limit = { is_ai = yes }
+			highest_held_title_tier >= tier_county
+		}
+		is_adult = yes
+	}
+}
+
+cdol_leyline_sacrifice_interaction = {
+	category = interaction_category_friendly
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	desc = cdol_leyline_sacrifice_interaction_desc
+	icon = icon_entrench_regency
+	interface_priority = 0
+	cooldown = { years = outerworld_action_cooldown }
+	is_shown = {
+		# debug_only = yes # Can't do this because it also annuls the thing
+		scope:recipient = {
+			cdol_is_succubus_trigger = yes
+			NOR = {
+				has_character_modifier = outerworld_leylines_gimped 
+				has_character_modifier = outerworld_leylines_gimped_3
+				has_character_modifier = outerworld_leylines_gimped_5 
+			}
+		}
+		scope:recipient = scope:actor
+		# 0.15 - Actually disables Autervelt interaction if Autervelt is disabled
+		NOT = { has_game_rule = cdol_outerworld_disabled }
+	}
+
+	on_accept = {
+		scope:actor = {
+			custom_tooltip = {
+				text = cdol_leyline_sacrifice_interaction_tooltip
+			}
+			trigger_event = {
+				id = cdol_outerworld.0040
+			}
+		}							
+	}
+
+	auto_accept = yes
+	ai_targets = {
+		ai_recipients = self
+	}	
+
+	ai_frequency = 20
+	ai_will_do = {
+		base = 20
+	}
+	is_available = { # Limit eligible AI succubi for less lag
+		trigger_if = {
+			limit = { is_ai = yes }
+			highest_held_title_tier >= tier_county
+		}
+		is_adult = yes
+	}
+}
+
+cdol_send_relief_interaction = {
+	category = interaction_category_friendly
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	desc = cdol_send_relief_interaction_desc
+	icon = icon_gold
+	interface_priority = 0
+	cooldown = { years = outerworld_action_cooldown }
+	is_shown = {
+		# debug_only = yes # Can't do this because it also annuls the thing
+		scope:recipient = {
+			NOT = { has_character_modifier = outerworld_sending_relief }
+			cdol_is_succubus_trigger = yes
+			NOT = { has_character_flag = recently_sent_relief_to_outerworld }
+		}
+		OR = {
+			global_var:cdol_outerworld_phase ?= flag:ECLIPSE
+			global_var:cdol_outerworld_phase ?= flag:DUSK
+			global_var:cdol_outerworld_phase ?= flag:DAWN
+		}		
+		scope:recipient = scope:actor
+		# 0.15 - Actually disables Autervelt interaction if Autervelt is disabled
+		NOT = { has_game_rule = cdol_outerworld_disabled }
+	}
+
+
+	on_accept = {
+		scope:actor = {
+			custom_tooltip = {
+				text = outerworld_send_relief_tooltip
+				add_character_modifier = {
+					modifier = outerworld_sending_relief
+					years = 5
+				}				
+			}
+			outerworld_increase_grace_effect = { VALUE = outerworld_grace_value_relief }
+			if = {
+				limit = {
+					OR = {
+						global_var:cdol_outerworld_phase ?= flag:ECLIPSE
+						global_var:cdol_outerworld_phase ?= flag:DUSK
+						global_var:cdol_outerworld_phase ?= flag:DAWN
+					}
+				}
+				custom_tooltip = { 
+					text = current_phase_progress_hastened
+					outerworld_hasten_eclipseduskdawn_effect = yes
+				}
+			}			
+			custom_tooltip = {
+				text = recently_used_outerworld_action_tt
+				add_character_flag = {
+					flag = recently_sent_relief_to_outerworld
+					years = outerworld_action_cooldown
+				}
+			}
+		}								
+	}
+
+	auto_accept = yes
+	ai_targets = {
+		ai_recipients = self
+	}	
+
+	ai_frequency = 20
+	ai_will_do = {
+		base = 20
+	}
+	is_available = { # Limit eligible AI succubi for less lag
+		trigger_if = {
+			limit = { is_ai = yes }
+			highest_held_title_tier >= tier_county
+		}
+		is_adult = yes
+	}
+}
+
+outerworld_strife_backing_interaction = {
+	ai_targets = {
+		ai_recipients = self
+	}	
+
+	category = interaction_category_friendly
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	desc = outerworld_strife_backing_interaction_desc
+	icon = alliance
+	interface_priority = 0
+	cooldown = { years = outerworld_action_cooldown }
+	is_shown = {
+		# debug_only = yes # Can't do this because it also annuls the thing
+		global_var:cdol_outerworld_phase ?= flag:STRIFE
+		scope:recipient = {
+			NOR = {
+				has_character_flag = outerworld_strife_supported_incumbent
+				has_character_flag = outerworld_strife_supported_aspirant
+			}
+			cdol_is_succubus_trigger = yes
+		}
+		scope:recipient = scope:actor
+		# 0.15 - Actually disables Autervelt interaction if Autervelt is disabled
+		NOT = { has_game_rule = cdol_outerworld_disabled }
+	}
+
+	send_option = { 
+		flag = outerworld_strife_support_incumbent
+		localization = outerworld_strife_supported_incumbent_name
+	}
+
+	send_option = { 
+		flag = outerworld_strife_support_aspirant
+		localization = outerworld_strife_supported_aspirant_name
+	}
+	send_options_exclusive = yes
+
+	on_accept = {
+		scope:recipient = {
+			switch = {
+				trigger = yes
+				scope:outerworld_strife_support_incumbent = {
+					custom_tooltip = outerworld_strife_supported_incumbent_tooltip
+					add_character_flag = outerworld_strife_supported_incumbent
+					change_global_variable = {
+						name = outerworld_strife_struggle_ticker
+						add = 15
+					}						
+				}
+				scope:outerworld_strife_support_aspirant = {
+				 	custom_tooltip = outerworld_strife_supported_aspirant_tooltip
+				 	add_character_flag = outerworld_strife_supported_aspirant
+					change_global_variable = {
+						name = outerworld_strife_struggle_ticker
+						add = -15
+					} 	
+				}
+			}
+		}
+	}
+
+	auto_accept = yes
+	ai_targets = {
+		ai_recipients = self
+	}	
+
+	ai_frequency = 1000
+	ai_will_do = {
+		base = 1000
+	}
+	is_available = { # Limit eligible AI succubi for less lag
+		trigger_if = {
+			limit = { is_ai = yes }
+			highest_held_title_tier >= tier_county
+		}
+		is_adult = yes
+	}	
+}
+
+outerworld_asked_for_marriage_interaction = {
+	category = interaction_category_friendly
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	desc = outerworld_asked_for_marriage_interaction_desc
+	icon = icon_marriage
+	interface_priority = 0
+	cooldown = { years = outerworld_action_cooldown }
+	is_shown = {
+		# debug_only = yes # Can't do this because it also annuls the thing
+		scope:actor = {
+			cdol_is_succubus_trigger = yes
+			OR = {
+				any_courtier = {
+					is_adult = yes
+					OR = {
+						is_male = yes
+						AND = {
+							is_female = yes
+							allowed_to_marry_same_sex_trigger = yes
+						}					
+					}
+					age <= 35 
+					is_married = no
+					NOT = { has_character_flag = outerworld_origin_courtier }
+					dynasty = scope:recipient.dynasty
+					is_ruler = no
+				}
+				any_courtier_away = {
+					is_adult = yes
+					OR = {
+						is_male = yes
+						AND = {
+							is_female = yes
+							allowed_to_marry_same_sex_trigger = yes
+						}
+					}
+					age <= 35 
+					is_married = no
+					NOT = { has_character_flag = outerworld_origin_courtier }
+					dynasty = scope:recipient.dynasty
+					is_ruler = no
+				}
+				# For you, specifically
+				AND = {
+					OR = {
+						is_male = yes
+						AND = {
+							is_female = yes
+							allowed_to_marry_same_sex_trigger = yes
+						}
+					}
+					is_adult = yes
+					is_married = no
+				}				
+			}
+			NOT = { has_character_modifier = outerworld_wedding }						
+		}
+		scope:recipient = scope:actor
+		# 0.15 - Actually disables Autervelt interaction if Autervelt is disabled
+		NOT = { has_game_rule = cdol_outerworld_disabled }
+	}
+
+	is_valid = {
+		scope:actor = {
+			cdol_has_outerworld_grace_trigger = { VALUE = outerworld_request_marriage_cost_base }
+		}
+	}
+
+	populate_actor_list = {
+		scope:actor = {
+			every_courtier = {
+				limit = {
+					is_adult = yes
+					OR = {
+						is_male = yes
+						AND = {
+							is_female = yes
+							allowed_to_marry_same_sex_trigger = yes
+						}
+					}
+					age <= 35 
+					is_married = no
+					NOT = { has_character_flag = outerworld_origin_courtier }
+					dynasty = scope:recipient.dynasty
+					is_ruler = no
+				}
+				add_to_list = characters
+			}
+			every_courtier_away = {
+				limit = {
+					is_adult = yes
+					OR = {
+						is_male = yes
+						AND = {
+							is_female = yes
+							allowed_to_marry_same_sex_trigger = yes
+						}
+					}
+					age <= 35 
+					is_married = no
+					NOT = { has_character_flag = outerworld_origin_courtier }
+					dynasty = scope:recipient.dynasty
+					is_ruler = no
+				}
+				add_to_list = characters
+			}
+			if = {
+				limit = {
+					is_adult = yes
+					OR = {
+						is_male = yes
+						AND = {
+							is_female = yes
+							allowed_to_marry_same_sex_trigger = yes
+						}
+					}
+					is_married = no
+					NOT = { has_character_flag = outerworld_origin_courtier }		
+				}			
+				add_to_list = characters
+			}
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			custom_tooltip = {
+				text = cdol_requested_marriage_interaction_tooltip
+				create_character = {
+					location = scope:actor.location
+					template = outerworld_spouse_template
+					culture = culture:primeval_lilithic
+					faith = scope:actor.faith
+					save_scope_as = succ_spouse
+					dynasty = none
+				}		
+				scope:succ_spouse = {
+					set_house = character:dynamic_autervelt_autia.house
+					trigger_event = cdol_transformation.0001
+					if = {
+						limit = { has_trait = cdol_succubus }
+						remove_trait = cdol_succubus
+						add_secret = {
+							type = cdol_secret_succubus
+						}				
+					}
+					# random_list = {
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LILITH }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_MORGAN }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_BRISVEILLE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_SYLTHINE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_KELOVA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_ELINORIN }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_FYRELESHE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_CATORIE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LYSELLE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_NESSEA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_HARELORA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_PHISTILA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LILEVERA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_KATTYSE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_VYSORIE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_DRENVYRA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_HYRAYA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_VYELLE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_INANNA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_BRIZORA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_PHISOTH }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_THELYSS }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_ORIANA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_KARVIENE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_GWYNEVERA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LILYNORE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_ELRINESS }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_VYLLYTH }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_DENAKI }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_HALVOL }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_AORNETH }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_REISILYN }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_RUKHAMIRS }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LUNECLAIRE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_VENUS }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_AOIFE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_UDELTH }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_VELDREDEI }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_NINSYANA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_KYLYSTE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_ZELRITH }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_ALVRANJA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_PRISAJA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_MORRIGAN }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_XYLLYN }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_VLORA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_KELVIRA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_YSUKEA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_SOLEIVORN }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_HINAVA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_QUINE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_KRIVEIGE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_TYRENA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_VOLQUEMANE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_VESPE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_HESPE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_KLOVANYA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_VUROMERZ }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_KRENOHISE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_AZTYSE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_RHENIXI }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LILLENNE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_ASTRAPHIRA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_KASTORIHHI }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_ABEKO }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_ABITO }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_AMIZO }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_BATNA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_EILO }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_IZORPO }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_PARTASAH }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_PATROTA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_PODO }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_SATRINA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_TALTO }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_ZEFONITH }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_ZAHRIEL }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_THILTHO }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_KAKASH }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_GYLO }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LYSKE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_KORIE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_ARHI }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_CLIONA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_RIRI }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LEMUEL }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LEMUEN }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LIRECEA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LOVIENNE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LASIELLE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LYSSIETH }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LUNETTE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LYXIAS }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LISOPHIA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LILAYA }
+					# }
+				}	
+				# if = {
+					# limit = { NOT = { exists = global_var:outerworld_succubus_house } }
+					# scope:succ_spouse.house = { 
+						# generate_coa = cdol_succubus 
+						# set_house_name = "succubus_spouse_house_name"
+					# }				
+					# scope:succ_spouse.dynasty = { 
+						# generate_coa = cdol_succubus 
+						# set_dynasty_name = "succubus_spouse_house_name"
+					# }				
+					# set_global_variable = {
+						# name = outerworld_succubus_house
+						# value = scope:succ_spouse.house
+					# }
+				# }
+				# else = {
+					# scope:succ_spouse = { set_house = global_var:outerworld_succubus_house }
+				# }
+			}
+			outerworld_increase_grace_effect = { VALUE = outerworld_request_marriage_cost }
+			custom_tooltip = {
+				text = outerworld_wedding_terms_and_conditions
+				add_character_modifier = {
+					modifier = outerworld_wedding
+					years = outerworld_action_cooldown
+				}
+			}
+			custom_tooltip = {
+				text = recently_used_outerworld_action_tt
+				add_character_flag = {
+					flag = recently_requested_marriage_from_outerworld
+					years = outerworld_action_cooldown
+				}
+			}
+			trigger_event = cdol_outerworld.0052
+		}
+		scope:secondary_actor = {
+			custom_tooltip = {
+				text = cdol_requested_marriage_interaction_tooltip
+			}
+		}								
+	}
+
+	auto_accept = yes
+	ai_targets = {
+		ai_recipients = self
+	}	
+
+	ai_frequency = 30
+	ai_will_do = {
+		base = 30
+	}
+	is_available = { # Limit eligible AI succubi for less lag
+		trigger_if = {
+			limit = { is_ai = yes }
+			highest_held_title_tier >= tier_county
+		}
+		is_adult = yes
+	}	
+}
+
+outerworld_asked_for_invasion_interaction = {
+	category = interaction_category_friendly
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	desc = outerworld_asked_for_invasion_interaction_desc
+	icon = alliance
+	interface_priority = 0
+	cooldown = { years = outerworld_action_cooldown }
+	is_shown = {
+		# debug_only = yes # Can't do this because it also annuls the thing
+		scope:actor = {
+			cdol_is_succubus_trigger = yes
+			NOT = { has_character_flag = recently_requested_invasion_from_outerworld }
+		}
+		any_ruler = {
+			cdol_is_succubus_trigger = no				
+			highest_held_title_tier >= tier_kingdom
+			NOT = { has_character_modifier = outerworld_tributary_price }
+			in_diplomatic_range = scope:actor
+		}		
+		scope:recipient = scope:actor
+		# 0.15 - Actually disables Autervelt interaction if Autervelt is disabled
+		NOT = { has_game_rule = cdol_outerworld_disabled }
+	}
+
+	is_valid = {
+		scope:actor = {
+			cdol_has_outerworld_grace_trigger = { VALUE = outerworld_request_invasion_cost_base }
+		}
+	}
+
+	populate_actor_list = {
+		scope:actor = {
+			every_ruler = {
+				limit = {
+					cdol_is_succubus_trigger = no
+					highest_held_title_tier >= tier_kingdom
+					NOT = { has_character_modifier = outerworld_tributary_price }
+					in_diplomatic_range = scope:actor
+					any_held_title = {
+						tier = prev.highest_held_title_tier
+						is_titular = no
+					}
+				}
+				add_to_list = characters
+			}
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			custom_tooltip = {
+				text = cdol_requested_invasion_interaction_tooltip
+				create_character = {
+					location = scope:actor.location
+					template = outerworld_succubus_invader
+					culture = culture:primeval_lilithic
+					faith = scope:secondary_actor.faith
+					save_scope_as = succ_invader
+					dynasty = none
+				}		
+				scope:succ_invader = {
+					set_house = character:dynamic_autervelt_autia.house
+					trigger_event = cdol_transformation.0001
+					add_character_flag = outerworld_origin_courtier
+					# random_list = {
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LILITH }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_MORGAN }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_BRISVEILLE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_SYLTHINE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_KELOVA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_ELINORIN }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_FYRELESHE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_CATORIE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LYSELLE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_NESSEA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_HARELORA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_PHISTILA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LILEVERA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_KATTYSE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_VYSORIE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_DRENVYRA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_HYRAYA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_VYELLE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_INANNA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_BRIZORA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_PHISOTH }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_THELYSS }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_ORIANA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_KARVIENE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_GWYNEVERA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LILYNORE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_ELRINESS }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_VYLLYTH }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_DENAKI }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_HALVOL }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_AORNETH }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_REISILYN }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_RUKHAMIRS }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LUNECLAIRE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_VENUS }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_AOIFE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_UDELTH }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_VELDREDEI }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_NINSYANA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_KYLYSTE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_ZELRITH }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_ALVRANJA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_PRISAJA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_MORRIGAN }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_XYLLYN }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_VLORA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_KELVIRA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_YSUKEA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_SOLEIVORN }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_HINAVA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_QUINE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_KRIVEIGE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_TYRENA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_VOLQUEMANE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_VESPE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_HESPE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_KLOVANYA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_VUROMERZ }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_KRENOHISE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_AZTYSE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_RHENIXI }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LILLENNE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_ASTRAPHIRA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_KASTORIHHI }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_ABEKO }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_ABITO }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_AMIZO }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_BATNA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_EILO }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_IZORPO }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_PARTASAH }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_PATROTA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_PODO }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_SATRINA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_TALTO }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_ZEFONITH }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_ZAHRIEL }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_THILTHO }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_KAKASH }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_GYLO }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LYSKE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_KORIE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_ARHI }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_CLIONA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_RIRI }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LEMUEL }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LEMUEN }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LIRECEA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LOVIENNE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LASIELLE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LYSSIETH }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LUNETTE }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LYXIAS }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LISOPHIA }
+						# 1 = { change_first_name = OUTERWORLD_REGENT_LILAYA }
+					# }
+				}	
+				# if = {
+					# limit = { NOT = { exists = global_var:outerworld_succubus_house } }
+					# scope:succ_invader.house = { 
+						# generate_coa = cdol_succubus 
+						# set_house_name = "succubus_spouse_house_name"
+					# }				
+					# scope:succ_invader.dynasty = { 
+						# generate_coa = cdol_succubus 
+						# set_dynasty_name = "succubus_spouse_house_name"
+					# }				
+					# set_global_variable = {
+						# name = outerworld_succubus_house
+						# value = scope:succ_invader.house
+					# }
+				# }
+				# else = {
+					# scope:succ_invader = { set_house = global_var:outerworld_succubus_house }
+				# }
+			}
+			outerworld_increase_grace_effect = { VALUE = outerworld_request_invasion_cost }
+			custom_tooltip = {
+				text = recently_used_outerworld_action_tt
+				add_character_flag = {
+					flag = recently_requested_invasion_from_outerworld
+					years = outerworld_action_cooldown
+				}
+			}
+			hidden_effect = {
+				create_dynamic_title = {
+					tier = duchy
+					name = OUTERWORLD_GRAND_HOST
+				}
+				create_title_and_vassal_change = {
+					type = created
+					save_scope_as = change
+					add_claim_on_loss = no
+				}
+				scope:new_title = {
+					set_capital_county = scope:actor.location.barony.county
+					set_landless_title = yes
+					set_destroy_on_gain_same_tier = yes
+					set_no_automatic_claims = yes
+					set_can_be_named_after_dynasty = no
+					set_definitive_form = yes
+					change_title_holder = {
+						holder = scope:succ_invader
+						change = scope:change
+					}
+				}
+				resolve_title_and_vassal_change = scope:change
+				scope:new_title = {
+					generate_coa = cdol_succubus
+					set_variable = {
+						name = temporary_title
+						value = yes
+					}
+				}
+				#Declare the war.
+				scope:succ_invader = {
+					start_war = {
+						casus_belli = outerworld_shatter_cb
+						target = scope:secondary_actor
+					}
+					random_character_war = {
+						limit = { using_cb = outerworld_shatter_cb }
+						save_scope_as = war 
+					}
+				}
+				# Setup event troops.
+				scope:succ_invader = {
+					add_trait = outerworld_auterveltin_arts
+					add_random_tiered_trait_track_xp_effect = {
+						TRAIT = outerworld_auterveltin_arts
+						TRACK = auterveltin_marauder
+						LEVEL_1 = yes
+						LEVEL_3 = yes
+					}			
+					add_random_tiered_trait_track_xp_effect = {
+						TRAIT = outerworld_auterveltin_arts
+						TRACK = auterveltin_commander
+						LEVEL_1 = yes
+						LEVEL_3 = yes
+					}						
+					spawn_army = {
+						levies = {
+							add = {
+								#Base of 400.
+								add = scope:secondary_actor.max_military_strength
+								#Multiply that by the realm size of the target's top_liege.
+								multiply = 1.5
+								#Account for allies, adding more without just nullifying them.
+								scope:secondary_actor = {
+									every_ally = { add = this.max_military_strength }
+								}
+								#Cut it off so things don't get too ridiculous.
+								max = 4000
+								#Make sure all adventurers have a moderately respectable force.
+								min = 1000
+							}
+						}
+						men_at_arms = {
+							type = horse_archers
+							stacks = {
+								value = 5
+								multiply = scope:secondary_actor.primary_title.tier
+							}
+						}
+						men_at_arms = {
+							type = armored_footmen
+							stacks = {
+								value = 5
+								multiply = scope:secondary_actor.primary_title.tier
+							}
+						}
+						men_at_arms = {
+							type = mangonel
+							stacks = {
+								value = 4
+								add = {
+									value = scope:secondary_actor.primary_title.tier
+									multiply = 2
+								}
+							}
+						}
+						men_at_arms = {
+							type = cdol_wild_huntress
+							stacks = {
+								value = 6
+								multiply = {
+									value = scope:secondary_actor.primary_title.tier
+									divide = 2
+								}
+							}
+						}
+						men_at_arms = {
+							type = cdol_greater_lilin
+							stacks = {
+								value = 6
+								multiply = {
+									value = scope:secondary_actor.primary_title.tier
+									divide = 2
+								}
+							}
+						}
+						inheritable = no
+						war = scope:war
+						location =  scope:actor.location
+						name = outerworld_invader_troops
+					}					
+					# Suppress startup error false-positive				
+				}
+				# Loan a little gold in case they're in debt/to keep them going.
+				scope:succ_invader = { add_gold = scandinavian_adventurer_efficacy_loan_value }
+				scope:succ_invader = { add_gold = scandinavian_adventurer_efficacy_loan_value }
+			}	
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = outerworld_invasion_launched_with_grace
+				left_icon = scope:succ_invader
+				right_icon = scope:secondary_actor
+				show_as_tooltip = {
+					scope:succ_invader = {
+						start_war = {
+							casus_belli = outerworld_shatter_cb
+							target = scope:secondary_actor
+						}
+					}
+				}
+			}
+		}
+		scope:secondary_actor = {
+			custom_tooltip = {
+				text = cdol_subject_to_invasion_from_outerworld
+			}
+		}	
+		debug_log = "autervelt grand invasion launched!"							
+	}
+
+	auto_accept = yes
+	ai_targets = {
+		ai_recipients = self
+	}	
+
+	ai_frequency = 1
+	ai_will_do = {
+		base = 1
+		modifier = {
+			add = {
+				value = ai_honor
+				multiply = -0.5
+			}
+		}
+	}
+	
+	is_available = { # Limit eligible AI succubi for less lag
+		trigger_if = {
+			limit = { is_ai = yes }
+			highest_held_title_tier >= tier_duchy
+		}
+		is_adult = yes
+	}	
+}
+
+## Dummy Spend Grace interaction so that the AI can press. The AI can't be compelled to click custom GUI buttons but it can click dummy interactions.
+outerworld_asked_for_reinforcements_interaction = {
+	category = interaction_category_friendly
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	desc = outerworld_asked_for_reinforcements_interaction_desc
+	icon = icon_marriage
+	interface_priority = 0
+	cooldown = { years = outerworld_action_cooldown }
+	is_shown = {
+		# debug_only = yes # Can't do this because it also annuls the thing
+		scope:actor = {
+			cdol_is_succubus_trigger = yes
+			NOT = { has_character_flag = recently_requested_reinforcements_from_outerworld }	
+			is_ai = yes # Humans can use the button					
+		}
+		scope:recipient = scope:actor
+		# 0.15 - Actually disables Autervelt interaction if Autervelt is disabled
+		NOT = { has_game_rule = cdol_outerworld_disabled }
+	}
+
+	is_valid = {
+		scope:actor = {
+			cdol_has_outerworld_grace_trigger = { VALUE = scope:actor.outerworld_request_reinforcements_cost_base }
+		}
+	}
+
+
+	on_accept = {
+		scope:actor = {
+			outerworld_increase_grace_effect = { 
+				VALUE = outerworld_request_reinforcements_cost 
+			} 
+			random_list = {
+				100 = { 
+					spawn_army = {
+						men_at_arms = {
+							type = cdol_common_lilin
+							stacks = outerworld_request_reinforcements_troop_count
+						}	
+						location = this.location
+						uses_supply = no
+						inheritable = no
+						name = outerworld_reinforcement_retinue
+					}
+				}					
+				100 = { 
+					spawn_army = {
+						men_at_arms = {
+							type = cdol_greater_lilin
+							stacks = outerworld_request_reinforcements_troop_count
+						}	
+						location = this.location
+						uses_supply = no
+						inheritable = no
+						name = outerworld_reinforcement_retinue
+					}
+				}					
+				100 = { 
+					spawn_army = {
+						men_at_arms = {
+							type = cdol_ardat_lili
+							stacks = outerworld_request_reinforcements_troop_count
+						}	
+						location = this.location
+						uses_supply = no
+						inheritable = no
+						name = outerworld_reinforcement_retinue
+					}
+				}					
+				10 = { 
+					spawn_army = {
+						men_at_arms = {
+							type = cdol_wild_huntress
+							stacks = outerworld_request_reinforcements_troop_count
+						}	
+						location = this.location
+						uses_supply = no
+						inheritable = no
+						name = outerworld_reinforcement_retinue
+					}
+				}					
+				100 = { 
+					spawn_army = {
+						men_at_arms = {
+							type = cdol_common_yakshi
+							stacks = outerworld_request_reinforcements_troop_count
+						}				
+						location = this.location
+						uses_supply = no
+						inheritable = no
+						name = outerworld_reinforcement_retinue
+					}
+				}					
+			}
+			add_character_flag = {
+				flag = recently_requested_reinforcements_from_outerworld
+				years = outerworld_action_cooldown
+			}
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = outerworld_asked_for_reinforcements_accepted
+				custom_tooltip = outerworld_asked_for_reinforcements_accepted_desc
+			}
+		}						
+	}
+
+	auto_accept = yes
+	ai_targets = {
+		ai_recipients = self
+	}	
+
+	ai_frequency = 30
+	ai_will_do = {
+		base = 30
+	}
+	is_available = { # Limit eligible AI succubi for less lag
+		trigger_if = {
+			limit = { is_ai = yes }
+			highest_held_title_tier >= tier_county
+		}
+		is_adult = yes
+	}	
+}
+
+outerworld_asked_for_apothecary_interaction = {
+	category = interaction_category_friendly
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	desc = outerworld_asked_for_apothecary_interaction_desc
+	icon = icon_marriage
+	interface_priority = 0
+	cooldown = { years = outerworld_action_cooldown }
+	is_shown = {
+		# debug_only = yes # Can't do this because it also annuls the thing
+		scope:actor = {
+			cdol_is_succubus_trigger = yes
+			NOT = { has_character_flag = recently_requested_apothecary_from_outerworld }	
+			is_ai = yes # Humans can use the button					
+		}
+		scope:recipient = scope:actor
+		# 0.15 - Actually disables Autervelt interaction if Autervelt is disabled
+		NOT = { has_game_rule = cdol_outerworld_disabled }
+	}
+
+	is_valid = {
+		scope:actor = {
+			cdol_has_outerworld_grace_trigger = { VALUE = outerworld_request_apothecary_cost_base }
+		}
+	}
+
+
+	on_accept = {
+		create_character = {
+			# 0.15.2 - Change to scope:actor instead of ROOT, which kind of doesn't work in a character interaction.
+			location = scope:actor.location
+			culture = culture:primeval_lilithic
+			dynasty = none
+			faith = scope:actor.faith
+			# 0.15.2 END
+			template = outerworld_succubus_apothecary_character
+			save_scope_as = requested_succ_doctor
+		}
+		scope:requested_succ_doctor = {
+			add_character_flag = outerworld_origin_courtier
+			set_employer = scope:actor
+			trigger_event = cdol_transformation.0001
+			if = {
+				limit = { has_trait = cdol_succubus }
+				remove_trait = cdol_succubus
+				add_secret = {
+					type = cdol_secret_succubus
+				}				
+			}
+		}
+		# 0.15.2 - Change to scope:actor instead of ROOT, which kind of doesn't work in a character interaction.
+		scope:actor = { 
+			outerworld_increase_grace_effect = { 
+				VALUE = outerworld_request_apothecary_cost 
+			} 
+			add_character_flag = {
+				flag = recently_requested_apothecary_from_outerworld
+				years = outerworld_action_cooldown
+			}
+			trigger_event = cdol_outerworld.0051
+		}						
+		# 0.15.2 END
+	}
+
+	auto_accept = yes
+	ai_targets = {
+		ai_recipients = self
+	}	
+
+	ai_frequency = 30
+	ai_will_do = {
+		base = 30
+	}
+	is_available = { # Limit eligible AI succubi for less lag
+		trigger_if = {
+			limit = { is_ai = yes }
+			highest_held_title_tier >= tier_county
+		}
+		is_adult = yes
+	}	
+}
+
+outerworld_asked_for_strategist_interaction = {
+	category = interaction_category_friendly
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	desc = outerworld_asked_for_strategist_interaction_desc
+	icon = icon_marriage
+	interface_priority = 0
+	cooldown = { years = outerworld_action_cooldown }
+	is_shown = {
+		# debug_only = yes # Can't do this because it also annuls the thing
+		scope:actor = {
+			cdol_is_succubus_trigger = yes
+			NOT = { has_character_flag = recently_requested_strategist_from_outerworld }	
+			is_ai = yes # Humans can use the button					
+		}
+		scope:recipient = scope:actor
+		# 0.15 - Actually disables Autervelt interaction if Autervelt is disabled
+		NOT = { has_game_rule = cdol_outerworld_disabled }
+	}
+
+	is_valid = {
+		scope:actor = {
+			cdol_has_outerworld_grace_trigger = { VALUE = outerworld_request_strategist_cost_base }
+		}
+	}
+
+
+	on_accept = {
+		create_character = {
+			# 0.15.2 - Change to scope:actor instead of ROOT, which kind of doesn't work in a character interaction.
+			location = scope:actor.location
+			culture = culture:primeval_lilithic
+			faith = scope:actor.faith
+			dynasty = none
+			# 0.15.2 END
+			template = outerworld_succubus_strategist_character
+			save_scope_as = requested_succ_commander
+		}
+		scope:requested_succ_commander = {
+			add_character_flag = outerworld_origin_courtier
+			set_employer = scope:actor
+			add_trait = outerworld_auterveltin_arts
+			add_random_tiered_trait_track_xp_effect = {
+				TRAIT = outerworld_auterveltin_arts
+				TRACK = auterveltin_marauder
+				LEVEL_1 = yes
+				LEVEL_3 = yes
+			}			
+			add_random_tiered_trait_track_xp_effect = {
+				TRAIT = outerworld_auterveltin_arts
+				TRACK = auterveltin_commander
+				LEVEL_1 = yes
+				LEVEL_3 = yes
+			}				
+			trigger_event = cdol_transformation.0001
+			if = {
+				limit = { has_trait = cdol_succubus }
+				remove_trait = cdol_succubus
+				add_secret = {
+					type = cdol_secret_succubus
+				}				
+			}
+		}
+		scope:actor = { 
+			outerworld_increase_grace_effect = { 
+				VALUE = outerworld_request_strategist_cost 
+			} 
+			add_character_flag = {
+				flag = recently_requested_strategist_from_outerworld
+				years = outerworld_action_cooldown
+			}
+			trigger_event = cdol_outerworld.0050
+		}					
+	}
+
+	auto_accept = yes
+	ai_targets = {
+		ai_recipients = self
+	}	
+
+	ai_frequency = 30
+	ai_will_do = {
+		base = 30
+	}
+	is_available = { # Limit eligible AI succubi for less lag
+		trigger_if = {
+			limit = { is_ai = yes }
+			highest_held_title_tier >= tier_county
+		}
+		is_adult = yes
+	}	
+}
+
+outerworld_asked_for_augment_interaction = {
+	category = interaction_category_friendly
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	desc = outerworld_asked_for_augment_interaction_desc
+	icon = artifact
+	interface_priority = 0
+	cooldown = { years = 2 }
+	is_shown = {
+		# debug_only = yes # Can't do this because it also annuls the thing
+		scope:actor = {
+			cdol_is_succubus_trigger = yes
+			NOT = { has_character_flag = recently_requested_augment_from_outerworld }	
+			is_ai = yes # Humans can use the button					
+		}
+		scope:recipient = scope:actor
+		NOT = { has_game_rule = cdol_outerworld_disabled }
+	}
+
+	is_valid = {
+		scope:actor = {
+			cdol_has_outerworld_grace_trigger = { VALUE = outerworld_request_augment_cost_base }
+		}
+	}
+
+
+	on_accept = {
+		scope:actor = { 
+			outerworld_increase_grace_effect = { 
+				VALUE = outerworld_request_augment_cost 
+			} 
+			scope:actor = { dol_create_random_augment_effect = yes }
+			add_character_flag = {
+				flag = recently_requested_augment_from_outerworld
+				years = 2
+			}
+		}						
+	}
+
+	auto_accept = yes
+	ai_targets = {
+		ai_recipients = self
+	}	
+
+	ai_frequency = 30
+	ai_will_do = {
+		base = 30
+	}
+	is_available = { # Limit eligible AI succubi for less lag
+		trigger_if = {
+			limit = { is_ai = yes }
+			highest_held_title_tier >= tier_duchy
+		}
+		is_adult = yes
+	}	
+}
+
+# Here so that you can view "humours". Not a real interaction, it's just the most elegant place I can place it
+# cdol_humour_resonance_interaction = {
+	# category = interaction_category_diplomacy
+	# common_interaction = yes
+	# use_diplomatic_range = no
+	# ignores_pending_interaction_block = yes
+	# desc = {
+		# first_valid = {
+			# triggered_desc = {
+				# trigger = { 
+					# scope:recipient = {
+						# NOR = {
+							# has_character_flag = sanguine_resonance
+							# has_character_flag = melancholic_resonance
+							# has_character_flag = choleric_resonance
+							# has_character_flag = phlegmatic_resonance
+						# }
+					# }
+				# }
+				# desc = cdol_humour_resonance_humourless_desc
+			# }
+		# desc = cdol_humour_resonance_interaction_desc
+		# }
+	# }
+	# icon = {
+		# trigger = {
+			# scope:recipient = {
+				# has_character_flag = sanguine_resonance
+			# }
+		# }
+		# reference = alchemy_air
+	# }
+	# icon = {
+		# trigger = {
+			# scope:recipient = {
+				# has_character_flag = melancholic_resonance
+			# }
+		# }
+		# reference = alchemy_earth
+	# }
+	# icon = {
+		# trigger = {
+			# scope:recipient = {
+				# has_character_flag = choleric_resonance
+			# }
+		# }
+		# reference = alchemy_fire
+	# }
+	# icon = {
+		# trigger = {
+			# scope:recipient = {
+				# has_character_flag = phlegmatic_resonance
+			# }
+		# }
+		# reference = alchemy_water
+	# }			
+	# icon = alchemy_none
+	# interface_priority = 500
+	# is_shown = {
+		# # NOT = { has_game_rule = cdol_humours_resonance_disabled }
+	# }
+# 
+	# is_valid = {
+		# always = yes
+	# }
+# 
+	# auto_accept = yes
+	# is_available = { always = no }
+# }
+
+learn_auterveltin_arts_interaction = {
+	category = interaction_category_friendly
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	desc = learn_auterveltin_arts_desc
+	icon = alliance
+	interface_priority = 0
+	cooldown = { months = 3 }
+	is_shown = {
+		# debug_only = yes # Can't do this because it also annuls the thing
+		scope:recipient = {
+			#cdol_is_succubus_trigger = yes		
+			OR = {
+				NOT = { has_trait = outerworld_auterveltin_arts }
+				has_trait_xp = {
+					trait = outerworld_auterveltin_arts
+					track = auterveltin_marauder
+					value < 100
+				}
+				has_trait_xp = {
+					trait = outerworld_auterveltin_arts
+					track = auterveltin_commander
+					value < 100
+				}				
+			}
+			is_female = yes
+			OR = { 
+				is_courtier_of = scope:actor 
+				is_vassal_of = scope:actor
+				is_knight_of = scope:actor
+				this = scope:actor
+			}
+		}
+		scope:actor = {
+			OR = {
+				AND = {
+					has_trait = outerworld_auterveltin_arts
+					cdol_is_succubus_trigger = yes	
+				}
+				any_courtier = {
+					is_adult = yes
+					is_female = yes
+					has_trait = outerworld_auterveltin_arts
+				}
+				any_courtier_away = {
+					is_adult = yes
+					is_female = yes
+					has_trait = outerworld_auterveltin_arts
+				}
+				any_vassal = {
+					is_adult = yes
+					is_female = yes
+					has_trait = outerworld_auterveltin_arts
+				}
+				any_knight = {
+					is_adult = yes
+					is_female = yes
+					has_trait = outerworld_auterveltin_arts
+				}
+			}		
+		}
+	}
+
+	populate_actor_list = {
+		scope:actor = {
+			if = {
+				limit = { 
+					AND = {
+						has_trait = outerworld_auterveltin_arts
+						cdol_is_succubus_trigger = yes	
+					}
+				}
+				add_to_list = characters
+			}
+			every_courtier = {
+				limit = {
+					is_adult = yes
+					is_female = yes
+					has_trait = outerworld_auterveltin_arts
+				}
+				add_to_list = characters
+			}
+			every_courtier_away = {
+				limit = {
+					is_adult = yes
+					is_female = yes
+					has_trait = outerworld_auterveltin_arts
+				}
+				add_to_list = characters
+			}
+			every_vassal = {
+				limit = {
+					is_adult = yes
+					is_female = yes
+					has_trait = outerworld_auterveltin_arts
+				}
+				add_to_list = characters
+			}
+			every_knight = {
+				limit = {
+					is_adult = yes
+					is_female = yes
+					has_trait = outerworld_auterveltin_arts
+				}
+				add_to_list = characters
+			}
+		}
+	}
+
+	is_valid = {
+		scope:actor = {
+			cdol_has_outerworld_grace_trigger = { VALUE = outerworld_learn_auterveltin_arts_grace_value }
+		}
+	}
+
+	on_accept = {
+		scope:recipient = {
+			if = {
+				limit = { NOT = { has_character_flag = auterveltin_arts_trained } }
+				add_character_flag = auterveltin_arts_trained
+			}
+			save_scope_value_as = {
+				name = auterveltin_arts_xp
+				value = {
+					integer_range = { min = 10 max = 25 }
+				}
+			}
+			show_as_tooltip = {
+				if = {
+					limit = { NOT = { has_trait = outerworld_auterveltin_arts } }
+					add_trait = outerworld_auterveltin_arts
+				}
+				if = {
+					limit = { has_trait = outerworld_auterveltin_arts }
+					random_list = {
+						50 = {
+							show_chance = no
+							desc = learn_auterveltin_arts_auterveltin_marauder_xp_tt
+							trigger = {
+								has_trait_xp = {
+									trait = outerworld_auterveltin_arts
+									track = auterveltin_marauder
+									value < 100
+								}							
+							}
+							custom_tooltip = {
+								text = auterveltin_marauder_xp_range
+								add_trait_xp = {
+									trait = outerworld_auterveltin_arts
+									track = auterveltin_marauder
+									value = scope:auterveltin_arts_xp
+								}								
+							}								
+						}
+						50 = {
+							show_chance = no
+							desc = learn_auterveltin_arts_auterveltin_commander_xp_tt
+							trigger = {
+								has_trait_xp = {
+									trait = outerworld_auterveltin_arts
+									track = auterveltin_commander
+									value < 100
+								}							
+							}
+							custom_tooltip = {
+								text = auterveltin_commander_xp_range
+								add_trait_xp = {
+									trait = outerworld_auterveltin_arts
+									track = auterveltin_commander
+									value = scope:auterveltin_arts_xp
+								}							
+							}							
+						}
+					}
+				}
+				add_opinion = {
+					target = scope:secondary_actor
+					modifier = dol_auterveltin_tutelage
+				}
+			}
+			hidden_effect = { add_character_modifier = ignores_gender_army_rules }
+		}
+		scope:actor = {
+			outerworld_increase_grace_effect = { VALUE = outerworld_learn_auterveltin_arts_grace_cost }
+			hidden_effect = {
+				send_interface_message = {
+					type = cdol_succubus_event_good
+					title = learn_auterveltin_arts_outcome
+					left_icon = scope:secondary_actor
+					right_icon = scope:recipient
+					scope:recipient = {
+						if = {
+							limit = { NOT = { has_trait = outerworld_auterveltin_arts } }
+							add_trait = outerworld_auterveltin_arts
+						}
+						if = {
+							limit = { has_trait = outerworld_auterveltin_arts }
+							random_list = {
+								50 = {
+									show_chance = no
+									desc = learn_auterveltin_arts_auterveltin_marauder_xp_tt
+									trigger = {
+										has_trait_xp = {
+											trait = outerworld_auterveltin_arts
+											track = auterveltin_marauder
+											value < 100
+										}							
+									}
+									add_trait_xp = {
+										trait = outerworld_auterveltin_arts
+										track = auterveltin_marauder
+										value = scope:auterveltin_arts_xp
+									}								
+								}
+								50 = {
+									show_chance = no
+									desc = learn_auterveltin_arts_auterveltin_commander_xp_tt
+									trigger = {
+										has_trait_xp = {
+											trait = outerworld_auterveltin_arts
+											track = auterveltin_commander
+											value < 100
+										}							
+									}
+									add_trait_xp = {
+										trait = outerworld_auterveltin_arts
+										track = auterveltin_commander
+										value = scope:auterveltin_arts_xp
+									}							
+								}
+							}
+						}
+						add_opinion = {
+							target = scope:secondary_actor
+							modifier = dol_auterveltin_tutelage
+						}
+					}
+				}
+			}
+		}
+		scope:secondary_actor = {
+			if = {
+				limit = {
+					is_acclaimed = yes 
+					has_dlc_feature = accolades
+				}
+				accolade = {
+					add_glory = {
+						value = minor_glory_gain
+						add = {
+							value = scope:recipient.highest_held_title_tier
+							multiply = 4
+						}
+						if = {
+							limit = {
+								has_accolade_type = politicker_attribute
+							}
+							add = sub_minimal_glory_gain
+						}
+					}
+				}
+				add_prestige = 50
+			}
+		}
+	}
+
+	cost = {
+		gold = 50
+		prestige = 100
+	}
+
+	auto_accept = yes
+	ai_targets = {
+		ai_recipients = self
+		ai_recipients = courtiers
+		ai_recipients = vassals
+		max = 10
+	}	
+
+	ai_frequency = 10
+	ai_will_do = { base = 100 }
+}
+
+cdol_go_on_expedition_interaction = {
+	interface_priority = 100
+	common_interaction = yes
+	category = interaction_category_diplomacy
+	#cooldown_against_recipient = { years = 5 }
+
+	icon = artisan_inspiration
+	desc = cdol_go_on_expedition_interaction_desc
+
+	target_type = title
+	target_filter = recipient_domain_titles
+	ignores_pending_interaction_block = yes
+
+	use_diplomatic_range = no
+
+	is_shown = {
+		scope:recipient = {
+			any_held_title = {
+				tier = tier_county
+				any_county_province = {
+					has_province_modifier = dol_expedition_site_modifier
+					# NOT = { has_province_modifier = dol_expedition_cooldown }
+				}
+			}
+		}
+		scope:actor = {
+			trigger_if = {
+				limit = { is_ai = yes }
+				NOT = { has_character_flag = dol_recently_explored_ruins }
+			}
+		}
+	}
+
+	has_valid_target_showing_failures_only = {
+		scope:target = { 
+			tier = tier_county 
+			any_county_province = { 
+				has_province_modifier = dol_expedition_site_modifier 
+				# NOT = { has_province_modifier = dol_expedition_cooldown }
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+	}
+
+	can_be_picked_title = {
+		scope:target = {
+			tier = tier_county
+			custom_tooltip = {
+				text = dol_expedition_requirement_tt
+				any_county_province = { 
+					has_province_modifier = dol_expedition_site_modifier 
+					NOT = { has_province_modifier = dol_expedition_cooldown }
+				}
+			}
+		}						
+	}
+
+	is_highlighted = {
+		always = yes
+	}
+	
+	send_options_exclusive = no
+
+	cost = {
+		gold = {
+			value = {
+				add = 25
+				if = {
+					limit = { scope:actor = scope:recipient }
+					multiply = 0
+				}
+			}
+		}
+		prestige = {
+			value = {
+				add = 50
+				if = {
+					limit = { scope:actor = scope:recipient }
+					multiply = 0
+				}
+			}
+		}
+	}
+
+	on_accept = {
+		scope:target = {
+			random_county_province = {
+				limit = { has_province_modifier = dol_expedition_site_modifier }
+				save_scope_as = destination
+			}
+		}
+		scope:actor = {
+			location = { save_scope_as = original_location }
+			if = {
+				limit = { scope:original_location = scope:destination }
+				trigger_event = cdol_reliquary.0101
+			}
+			else = {
+				start_travel_plan = {
+					destination = scope:destination
+					on_arrival_event = cdol_reliquary.0101
+					on_arrival_destinations = all_but_last
+				} 
+			}			
+			if = {
+				limit = { is_ai = yes }
+				add_character_flag = {
+					flag = dol_recently_explored_ruins
+					years = 5
+				}
+			}
+		}
+	}
+
+	auto_accept = yes
+
+	ai_targets = {
+		ai_recipients = neighboring_rulers
+		ai_recipients = peer_vassals
+		ai_recipients = vassals
+		ai_recipients = tributaries
+		ai_recipients = liege
+		max = 10
+	}	
+
+	ai_frequency = 5
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 50
+			has_trait = reliquary_bonus_trait
+		}
+		modifier = {
+			add = 50
+			has_trait = adventurer
+		}
+		modifier = {
+			add = 30
+			has_trait = adventurer_follower
+		}
+		modifier = {
+			add = 20
+			has_trait = gallowsbait
+		}
+		modifier = {
+			add = {
+				value = ai_energy
+				multiply = 0.8
+			}
+		}
+	}
+}

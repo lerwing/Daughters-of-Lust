@@ -1,0 +1,604 @@
+﻿dol_colonize_wasteland_interaction = {
+	category = interaction_category_diplomacy
+	# hidden = yes
+	use_diplomatic_range = no
+	interface_priority = 500
+	common_interaction = yes
+	desc = colonize_wasteland_interaction_desc
+
+	target_type = title
+	target_filter = recipient_domain_titles
+	ignores_pending_interaction_block = yes
+	
+	auto_accept = yes
+	
+	is_shown = {
+		scope:actor = {
+			# is_ai = no
+			NOT = { government_has_flag = government_is_wasteland }
+			NOT = { has_trait = dol_wasteland }
+		}
+		scope:recipient = {
+			OR = {
+				government_has_flag = government_is_wasteland
+				has_trait = dol_wasteland
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = { 
+			trigger_if = { # Character colonizes with prestige
+				limit = { scope:actor = { government_has_flag = government_is_tribal } }
+				scope:actor.prestige >= dol_colonization_cost_value
+			}
+			trigger_else = { scope:actor.gold >= dol_colonization_cost_value }
+			trigger_if = { # Character colonizes with herd
+				limit = { scope:actor = { government_has_flag = government_is_nomadic } }
+				scope:actor.domicile.herd >= dol_colonization_herd_cost_value
+			}
+		}
+	}
+	
+	is_valid = {
+		scope:actor = { 
+			custom_tooltip = {
+				text = not_reached_concurrent_colonies_cap
+				dol_concurrent_colonies_count < dol_concurrent_colonies_cap 
+			}
+		}
+	}
+
+	can_be_picked_title = {
+		scope:target.holder = { 
+			OR = {
+				government_has_flag = government_is_wasteland 
+				has_trait = dol_wasteland
+			}
+		}
+		trigger_if = { # Laamps can only colonize the county they are in
+			limit = { scope:actor = { is_landed = no } }
+			custom_tooltip = {
+				text = "dol_colonize_wasteland_interaction_distant_landless"
+				scope:actor.location.county = scope:target
+			}
+		}
+		trigger_else_if = { # Target is landlocked and does not border actor's non-colonial realm
+			limit = { scope:target = { is_coastal_county = no } }
+			custom_tooltip = {
+				text = "dol_colonize_wasteland_interaction_no_land_connection"
+				scope:target = {
+					any_neighboring_county = {
+						holder = {
+							OR = {
+								this = scope:actor
+								any_liege_or_above = { this = scope:actor }
+							}
+						}
+						# title_province = { NOT = { has_holding_type = colony_holding } }
+						NOT = { has_county_modifier = dol_wasteland_county_modifier }
+					}
+				}
+			}
+		}
+		trigger_else_if = { # Target is overseas and actor is landlocked
+			limit = {
+				scope:actor = {
+					NOT = {
+						any_sub_realm_county = {
+							is_coastal_county = yes
+							# title_province = { NOT = { has_holding_type = colony_holding } }
+							NOT = { has_county_modifier = dol_wasteland_county_modifier }
+						}
+					}
+				}
+			}
+			custom_tooltip = {
+				text = "dol_colonize_wasteland_interaction_landlocked_actor"
+				# always = no
+				scope:target = {
+					any_neighboring_county = {
+						holder = {
+							OR = {
+								this = scope:actor
+								any_liege_or_above = { this = scope:actor }
+							}
+						}
+						NOT = { has_county_modifier = dol_wasteland_county_modifier }
+					}
+				}
+			}
+		}
+		trigger_else_if = { # Target is overseas and is beyond actor's colonization range
+			limit = {
+				NOT = {
+					scope:target = {
+						any_neighboring_county = {
+							holder = {
+								OR = {
+									this = scope:actor
+									any_liege_or_above = { this = scope:actor }
+								}
+							}
+							# title_province = { NOT = { has_holding_type = colony_holding } }
+							NOT = { has_county_modifier = dol_wasteland_county_modifier }
+						}
+					}
+				}
+			}
+			custom_tooltip = {
+				text = "dol_colonize_wasteland_interaction_beyond_colonization_range"
+				scope:actor = {
+					any_sub_realm_county = {
+						is_coastal_county = yes
+						# title_province = { NOT = { has_holding_type = colony_holding } }
+						NOT = { has_county_modifier = dol_wasteland_county_modifier }
+						squared_distance = {
+							target = scope:target
+							value <= 60000 # colonization_range_value_squared
+						}
+					}
+				}
+			}
+		}
+		trigger_else = { } # Error log negation
+	}
+
+	ai_set_target = {
+		scope:actor = {
+			if = {
+				limit = {
+					any_sub_realm_county = {
+						NOT = { has_county_modifier = dol_wasteland_county_modifier }
+						any_neighboring_county = {
+							has_county_modifier = dol_wasteland_county_modifier
+						}
+					}
+				}
+				random_sub_realm_county ?= {
+					limit = { 
+						NOT = { has_county_modifier = dol_wasteland_county_modifier } 
+						any_neighboring_county = {
+							has_county_modifier = dol_wasteland_county_modifier
+						}
+					}
+					random_neighboring_county ?= {
+						limit = { has_county_modifier = dol_wasteland_county_modifier }
+						save_scope_as = target
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					any_sub_realm_county = {
+						NOT = { has_county_modifier = dol_wasteland_county_modifier }
+						any_title_to_title_neighboring_and_across_water_county = {
+							has_county_modifier = dol_wasteland_county_modifier
+						}
+					}
+				}
+				random_sub_realm_county ?= {
+					limit = { 
+						NOT = { has_county_modifier = dol_wasteland_county_modifier } 
+						any_title_to_title_neighboring_and_across_water_county = {
+							has_county_modifier = dol_wasteland_county_modifier
+						}
+					}
+					random_title_to_title_neighboring_and_across_water_county ?= {
+						limit = { has_county_modifier = dol_wasteland_county_modifier }
+						save_scope_as = target
+					}
+				}
+			}
+			else = {
+				scope:recipient = {
+					every_realm_county = { 
+						limit = { "scope:actor.capital_province.squared_distance(this.title_province)" <= 60000 }
+						add_to_list = possible_colonization_targets 
+					}
+					ordered_in_list = {
+						list = possible_colonization_targets
+						order_by = {
+							value = 1
+							divide = "scope:actor.capital_province.squared_distance(this.title_province)"
+						}
+						save_scope_as = target
+					}
+				}
+			}
+		}
+	}
+	
+
+	has_valid_target_showing_failures_only = {
+		scope:target = { tier = tier_county }
+		trigger_if = {
+			limit = {
+				is_ai = yes
+			}
+		}
+	}
+	
+	cost = {
+		prestige = {
+			value = 0
+			if = {
+				limit = { scope:actor = { government_has_flag = government_is_tribal } }
+				add = scope:target.dol_colonization_cost_value
+			}
+			if = {
+				limit = { is_ai = yes }
+				multiply = 0.5
+			}
+		}
+		gold = {
+			value = 0
+			if = {
+				limit = { scope:actor = { NOT = { government_has_flag = government_is_tribal } } }
+				add = scope:target.dol_colonization_cost_value
+			}
+			if = {
+				limit = { is_ai = yes }
+				multiply = 0.5
+			}
+		}
+		herd = {
+			value = 0
+			if = {
+				limit = { scope:actor = { government_has_flag = government_is_nomadic } }
+				add = scope:target.dol_colonization_herd_cost_value
+			}
+			if = {
+				limit = { is_ai = yes }
+				multiply = 0.5
+			}
+		}
+	}
+
+	on_accept = {
+		scope:target = {
+			add_county_modifier = dol_wasteland_colony_in_progress_modifier
+			hidden_effect = {
+				set_county_faith = scope:actor.faith
+				set_county_culture = scope:actor.culture
+			}
+		}
+		scope:actor = {
+			if = {
+				limit = { is_landless_adventurer = yes }
+				set_variable = {
+					name = provisions_conversion
+					value = scope:actor.domicile.provisions
+				}
+				hidden_effect = { laamp_clear_domicile_buildings_liquidator_effect = yes }
+				custom_tooltip = dol_landless_will_settle_down_in_colony
+			}
+			custom_tooltip = dol_start_colonization
+			hidden_effect = {
+				# get_title = scope:target
+				send_interface_toast = {
+					title = dol_colonize_wasteland_title
+					left_icon = scope:target
+					custom_tooltip = dol_colonize_wasteland_tt
+					hidden_effect = { 
+						# get_title = scope:target 
+						create_title_and_vassal_change = {
+							type = granted
+							save_scope_as = change
+							add_claim_on_loss = yes
+						}
+		
+						scope:target = {
+							change_title_holder = {
+								holder = scope:actor
+								change = scope:change
+							}
+						}
+		
+						resolve_title_and_vassal_change = scope:change
+					}
+					set_variable = {
+						name = colonization_target
+						value = scope:target
+					}
+					create_story = story_cycle_dol_colonization
+				}
+			}
+		}
+		debug_log = "colonization of [target.GetNameNoTierNoTooltip] started by [actor.GetShortUINameNoTooltip]"
+	}
+
+	is_available = {
+		always = yes
+	}
+
+	ai_potential = { always = yes }
+
+	ai_targets = {
+		ai_recipients = neighboring_rulers_including_tributary_borders
+		max = 10
+	}
+
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 60
+		duchy = 36
+		kingdom = 36
+		empire = 24
+		hegemony = 24
+	}
+
+	ai_will_do = {
+		base = 168
+		modifier = {
+			scope:actor = {
+				highest_held_title_tier = tier_county
+				sub_realm_size < 2
+			}
+			add = -60
+		}
+		modifier = {
+			scope:actor = { gold >= 500 }
+			add = 50
+		}
+		modifier = {
+			scope:actor = { gold >= 1000 }
+			add = 100
+		}
+	}
+}
+
+dol_abandon_colony_interaction = {
+	category = interaction_category_diplomacy
+
+	desc = abandon_colony_interaction_desc
+	interface_priority = 499
+	common_interaction = yes
+	target_type = title
+	target_filter = actor_domain_titles
+	
+	auto_accept = yes
+	
+	is_shown = {
+		scope:recipient = {
+			OR = {
+				this = scope:actor
+				AND = {
+					highest_held_title_tier = tier_barony
+					is_vassal_of = scope:actor
+				}
+			}
+		}
+	}
+	
+	can_be_picked_title = {
+		scope:target = {
+			trigger_if = {
+				limit = { tier = tier_county }
+				# title_province = { has_holding_type = colony_holding }
+				has_county_modifier = dol_wasteland_colony_in_progress_modifier
+			}
+			trigger_else = {
+				custom_description = {
+					text = "colonize_holding_interaction_title_not_county_or_below"
+					always = no
+				}
+			}
+		}
+	}
+	
+	has_valid_target_showing_failures_only = {
+		scope:target = { 
+			tier = tier_county 
+			has_county_modifier = dol_wasteland_colony_in_progress_modifier
+		}
+	}
+
+	on_accept = {
+		# custom_tooltip = abandon_colonization
+		# hidden_effect = {
+			# spawn_ruin = { COUNTY = scope:target }
+			scope:actor = {
+				random_owned_story = {
+					limit = {
+						story_type = story_cycle_dol_colonization
+						var:county_being_colonized = scope:target
+					}
+					end_story = yes
+				}
+				send_interface_toast = {
+					title = dol_abandon_colony_title
+					left_icon = scope:target
+					custom_tooltip = dol_abandon_colony_tt
+					scope:target = { 
+						remove_county_modifier = dol_wasteland_colony_in_progress_modifier
+					}
+					# dol_spawn_ruin = { COUNTY = scope:target }
+					hidden_effect = {
+						if = {
+							limit = {
+								any_living_character = {
+									is_ai = yes
+									highest_held_title_tier < tier_county
+									has_variable = wasteland_ruler
+									location.kingdom = scope:target.kingdom
+								}
+							}
+							random_living_character ?= {
+								limit = {
+									is_ai = yes
+									highest_held_title_tier < tier_county
+									has_variable = wasteland_ruler
+									location.kingdom = scope:target.kingdom
+								}
+								save_scope_as = ruin
+							}
+						}
+						else = {
+							create_character = {
+								template = dol_ruin_template
+								location = scope:target.title_province
+								save_scope_as = ruin
+								dynasty_house = house:dol_wasteland
+							}
+							scope:ruin = { set_variable = wasteland_ruler }
+						}
+						if = {
+							limit = { NOT = { exists = scope:target.kingdom.var:kingdom_wasteland_title.holder } }
+							scope:ruin = { 
+								get_title = global_var:wasteland_utility_empire
+								get_title = scope:target
+								destroy_title = global_var:wasteland_utility_empire
+								every_ruler ?= {
+									limit = {
+										in_diplomatic_range = prev 
+										NOT = { has_truce = prev }
+										this != prev
+									}
+									add_to_list = diplo_range_rulers
+								}
+								every_in_list = {
+									list = diplo_range_rulers
+									add_truce_both_ways = {
+										character = scope:ruin
+										years = 999
+										name = wasteland_truce
+									}
+								}
+								set_variable = wasteland_ruler
+								every_courtier_or_guest = {
+									limit = { is_diarch = no }
+									silent_disappearance_effect = yes
+								}
+								scope:ruin ?= { change_government = tribal_government }
+								get_title = scope:target.kingdom.var:kingdom_wasteland_title 
+								create_title_and_vassal_change = {
+									type = independency
+									save_scope_as = change
+								}
+								change_liege_or_become_independent = {
+									CHANGE = scope:change
+									VASSAL = this
+								}
+								resolve_title_and_vassal_change = scope:change
+							}
+						}
+						else = { scope:target.kingdom.var:kingdom_wasteland_title.holder = { get_title = scope:target } }
+					}
+				}
+			}
+		# }
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}
+
+dol_spatioquake_nuke_interaction = {
+	interface_priority = 300
+	common_interaction = yes
+	category = interaction_category_diplomacy
+	cooldown_against_recipient = { years = 5 }
+
+	icon = dol_spatioquake
+	desc = dol_spatioquake_nuke_interaction_desc
+
+	target_type = title
+	target_filter = recipient_domain_titles
+	ignores_pending_interaction_block = yes
+
+	# use_diplomatic_range = no
+
+	is_shown = {
+		scope:recipient = {
+			NOT = { this = scope:actor }
+		}
+		scope:actor = {
+			OR = {
+				cdol_is_succubus_trigger = yes
+				dol_ntls_is_fox_spirit_trigger = yes
+			}
+			has_character_flag = available_spatioquake_nuke
+		}
+	}
+
+	has_valid_target_showing_failures_only = {
+		scope:target = { 
+			tier = tier_county 
+		}
+	}
+
+	is_valid_showing_failures_only = {
+	}
+
+	can_be_picked_title = {
+		scope:target = {
+			tier = tier_county
+		}						
+	}
+
+	is_highlighted = {
+		always = yes
+	}
+	
+	send_options_exclusive = no
+
+	cost = {
+		gold = {
+			value = 100
+		}
+	}
+
+	on_accept = {
+		switch = {
+			trigger = global_var:dol_spatioquake_intensity
+			1 = { dol_spawn_ruin = { COUNTY = scope:target SEVERITY = 1 } }
+			2 = { dol_spawn_ruin = { COUNTY = scope:target SEVERITY = 2 } }
+			3 = { dol_spawn_ruin = { COUNTY = scope:target SEVERITY = 3 } }
+			4 = { dol_spawn_ruin = { COUNTY = scope:target SEVERITY = 4 } }
+		}
+		scope:actor = {
+			location = { save_scope_as = original_location }
+			remove_character_flag = available_spatioquake_nuke
+		}
+	}
+
+	auto_accept = yes
+
+	ai_targets = {
+		ai_recipients = neighboring_rulers
+		ai_recipients = peer_vassals
+		ai_recipients = vassals
+		ai_recipients = tributaries
+		ai_recipients = liege
+		max = 10
+	}	
+
+	ai_frequency = 5
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 50
+			has_trait = wrathful
+		}
+		modifier = {
+			add = 50
+			has_trait = ambitious
+		}
+		modifier = {
+			add = 30
+			has_trait = callous
+		}
+		modifier = {
+			add = 20
+			has_trait = gallowsbait
+		}
+		modifier = {
+			add = {
+				value = ai_energy
+				multiply = 0.8
+			}
+		}
+	}
+}

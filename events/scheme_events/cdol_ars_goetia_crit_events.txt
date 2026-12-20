@@ -1,0 +1,85 @@
+﻿namespace = ars_goetia_critical_moments
+
+ars_goetia_critical_moments.0001 = {
+	hidden = yes
+
+	immediate = {
+		scope:scheme.scheme_owner = {
+			if = {
+				limit = {
+					has_character_flag = is_in_event_ars_goetia_outcome_0001
+				}
+				trigger_event = {
+					id = ars_goetia_outcome.0001
+					days = 1
+				}
+			}
+			else = {
+				trigger_event = ars_goetia_outcome.0001
+			}
+		}
+	}	
+}
+
+ars_goetia_critical_moments.0002 = { # for djinn, i'm not creating a second file for one event
+	hidden = yes
+
+	immediate = {
+		scope:scheme.scheme_owner = {
+			if = {
+				limit = {
+					has_character_flag = is_in_event_djinn_outcome_0001
+				}
+				trigger_event = {
+					id = djinn_outcome.0001
+					days = 1
+				}
+			}
+			else = {
+				trigger_event = djinn_outcome.0001
+			}
+		}
+	}	
+}
+
+ars_goetia_critical_moments.0003 = { # for yakshi, i'm not creating a second file for one event
+	hidden = yes
+
+	immediate = {
+		scope:scheme.scheme_owner = {
+			if = {
+				limit = {
+					has_character_flag = is_in_event_yakshi_outcome_0001
+				}
+				trigger_event = {
+					id = yakshi_outcome.0001
+					days = 1
+				}
+			}
+			else = {
+				trigger_event = yakshi_outcome.0001
+			}
+		}
+	}	
+}
+
+ars_goetia_critical_moments.0004 = { # for generic, i'm not creating a second file for one event
+	hidden = yes
+
+	immediate = {
+		scope:scheme.scheme_owner = {
+			if = {
+				limit = {
+					has_character_flag = is_in_event_demon_generic_outcome_0001
+				}
+				trigger_event = {
+					id = demon_generic_outcome.0001
+					days = 1
+				}
+			}
+			else = {
+				trigger_event = demon_generic_outcome.0001
+			}
+		}
+	}	
+}

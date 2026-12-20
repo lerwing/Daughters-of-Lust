@@ -1,0 +1,13 @@
+﻿# prostitution random events
+
+carnm_made_peasants_happy_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 10
+}
+
+# waifu events
+
+carnm_talked_diplomacy_modifier = {
+	icon = diplomacy_positive
+	diplomacy = 1
+}

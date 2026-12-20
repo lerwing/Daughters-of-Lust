@@ -1,0 +1,21 @@
+﻿dol_ntls_custom_loc_hulijing_trigger = {
+	OR = {
+		culture = { has_cultural_pillar = heritage_chinese }
+		culture = { has_cultural_pillar = heritage_qiangic }
+	}
+}
+
+dol_ntls_custom_loc_kitsune_trigger = {
+	culture = { has_cultural_pillar = heritage_japonic }
+}
+
+dol_ntls_custom_loc_yeowoo_trigger = {
+	OR = {
+		culture = { has_cultural_pillar = heritage_korean }
+		culture = { has_cultural_pillar = heritage_buyeo }
+	}
+}
+
+dol_ntls_custom_loc_ho_ly_tinh_trigger = {
+	culture = { has_cultural_pillar = heritage_viet }
+}

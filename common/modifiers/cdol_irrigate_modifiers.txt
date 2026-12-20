@@ -1,0 +1,135 @@
+﻿cdol_irrigated_dev = {
+	icon = county_modifier_development_positive
+	prosperity_growth_factor = 0.15
+}
+
+cdol_irrigated_tax = {
+	icon = economy_positive
+	all_tax_mult = 0.15
+}
+
+cdol_irrigated_manpower = {
+	icon = martial_positive
+	levy_size = 0.15
+}
+
+cdol_irrigated_maa = {
+	icon = prowess_positive
+	stationed_maa_damage_mult = 0.1
+}
+
+reliquary_site_modifier = {
+	icon = reliquary_positive
+	all_tax_mult = 0.25
+}
+
+dol_expedition_site_modifier = {
+	icon = reliquary_positive
+}
+
+dol_permanent_relic_site = {
+	icon = reliquary_positive
+	stationed_maa_damage_add = 2
+	supply_limit_mult = 0.05
+}
+
+dol_expedition_cooldown = {
+	icon = reliquary_positive
+}
+
+dol_shambhala_hegemony_encouragement = {
+	icon = economy_positive
+	prosperity_growth_factor = 0.25
+	monthly_control_change_when_below_baseline_add = 0.1
+	build_speed = -0.2
+	build_gold_cost = -0.2
+	all_tax_mult = 0.1
+}
+
+dol_steppe_throne_modifier = {
+	icon = economy_positive
+	build_speed = -2
+	prosperity_growth_factor = 2
+	prosperity_growth_factor = 0.1
+	all_tax_mult = 0.1
+}
+
+dol_otuken_valley_reclaimed_modifier = {
+	icon = stewardship_positive
+	all_tax_mult = 0.2
+	levy_size = 0.2
+	build_speed = -0.1
+}
+
+dol_wastelander_modifier = {
+	icon = magic_negative
+	diplomatic_range_mult = -0.99
+}
+
+dol_wasteland_county_modifier = {
+	icon = magic_negative
+	all_tax_mult = -10
+	levy_size = -10
+	build_speed = 100
+	prosperity_growth_factor = -10
+	monthly_county_control_decline_add = -100
+	building_slot_add = -10
+}
+
+dol_wasteland_afterquake_level_1_modifier = {
+	icon = dol_spatioquake_negative
+	trait_track_dol_colonization_progress_xp_gain_mult = -0.25
+}
+
+dol_wasteland_afterquake_level_2_modifier = {
+	icon = dol_spatioquake_negative
+	trait_track_dol_colonization_progress_xp_gain_mult = -0.4
+}
+
+dol_wasteland_afterquake_level_3_modifier = {
+	icon = dol_spatioquake_negative
+	trait_track_dol_colonization_progress_xp_gain_mult = -0.7
+}
+
+dol_wasteland_epicenter_modifier = {
+	icon = dol_spatioquake_negative
+	trait_track_dol_colonization_progress_xp_gain_mult = -1
+}
+
+dol_wasteland_failed_colony_modifier = {
+	icon = county_modifier_development_negative
+	trait_track_dol_colonization_progress_xp_gain_mult = -0.25
+}
+
+dol_wasteland_successful_colony_modifier = {
+	icon = county_modifier_development_positive
+	monthly_control_change_when_below_baseline_add = 0.25
+}
+
+dol_wasteland_colony_in_progress_modifier = {
+	icon = county_modifier_development_positive
+}
+	
+dol_wasteland_lust_embers = {
+	icon = dol_spatioquake_positive
+	trait_track_sexual_power_cap_xp_gain_mult = 5
+	trait_track_sexual_power_cap_xp_loss_mult = 2
+}
+
+dol_wasteland_lust_embers_2 = {
+	icon = dol_spatioquake_positive
+	trait_track_sexual_power_cap_xp_gain_mult = 10
+	trait_track_sexual_power_cap_xp_loss_mult = 4
+}
+
+dol_wasteland_lust_embers_percent = {
+	icon = dol_spatioquake_positive
+	trait_track_sexual_power_cap_mult_xp_gain_mult = 0.05
+	trait_track_sexual_power_cap_mult_xp_loss_mult = 0.05
+}
+
+dol_wasteland_lust_embers_percent_2 = {
+	icon = dol_spatioquake_positive
+	trait_track_sexual_power_cap_mult_xp_gain_mult = 0.1
+	trait_track_sexual_power_cap_mult_xp_loss_mult = 0.1
+}

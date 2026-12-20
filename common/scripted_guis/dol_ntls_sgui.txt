@@ -1,0 +1,16 @@
+﻿cdol_ntls_is_fox_spirit_trigger = {
+	scope = character 
+	is_shown = { root = { dol_ntls_is_fox_spirit_trigger = yes } }
+	is_valid = { root = { dol_ntls_is_fox_spirit_trigger = yes } }
+}
+
+cdol_ntls_essence_open_panel = {
+	scope = character 
+	effect = { 
+        open_view_data = {
+            view = decision_detail
+            data = decision:dol_ntls_fox_stats_decision
+            player = root
+        }
+	}
+}

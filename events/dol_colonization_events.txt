@@ -1,0 +1,537 @@
+﻿namespace = dol_colonization
+
+# Event concerning culture/faith of colonizing province
+dol_colonization.0001 = {
+	type = character_event
+	title = dol_colonization.0001.t
+	cooldown = { months = 48 }
+	desc = {
+		desc = dol_colonization.0001.desc.intro
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:colony.dol_original_culture_faith_stage = 1 }
+				desc = dol_colonization.0001.desc
+			}
+			triggered_desc = {
+				trigger = { scope:colony.dol_original_culture_faith_stage = 2 }
+				desc = dol_colonization.0001.faith
+			}
+			triggered_desc = {
+				trigger = { scope:colony.dol_original_culture_faith_stage = 3 }
+				desc = dol_colonization.0001.culture
+			}
+			triggered_desc = {
+				trigger = { scope:colony.dol_original_culture_faith_stage = 4 }
+				desc = dol_colonization.0001.both
+			}
+		}
+		desc = dol_colonization.0001.desc_outro
+	}
+	content_source = dlc_CDOL
+	theme = dol_colonization
+	left_portrait = {
+		character = scope:colony_owner
+		animation = personality_honorable
+	}
+
+	trigger = {
+		scope:colony = { NOT = { has_variable = has_dol_colonization_0001 } }
+	}
+
+	immediate = {
+		scope:colony.var:former_culture ?= { save_scope_as = former_culture }
+		scope:colony.var:former_faith ?= { save_scope_as = former_faith }
+		random_neighboring_and_across_water_top_liege_realm_owner = {
+			limit = { highest_held_title_tier >= tier_duchy }
+			save_scope_as = alt_neighbor
+		}
+		random_sub_realm_county = {
+			limit = { NOT = { has_county_modifier = dol_wasteland_county_modifier } }
+			save_scope_as = metropole
+		}
+		save_scope_value_as = {
+			name = metropole_resettle_dev_progress
+			value = {
+				value = scope:colony.var:former_development
+				subtract = 1
+				multiply = 10
+				max = 50
+			}
+		}
+		switch = {
+			trigger = scope:colony.dol_original_culture_faith_stage
+			1 = {
+
+			}
+			2 = {
+			
+			}
+			3 = {
+			
+			}
+			4 = {
+			
+			}
+		}
+	}
+
+	# Try to integrate them
+	option = {
+		name = dol_colonization.0001.a
+		random_list = {
+			50 = {
+				modifier = {
+					add = scope:colony_owner.diplomacy
+					add = scope:colony_owner.stewardship
+				}
+				dol_colonization_change_progress_in_colony_effect = { COLONY = scope:colony VALUE = 5 }
+			}
+			50 = {
+				remove_short_term_gold = 50
+				dol_colonization_change_progress_in_colony_effect = { COLONY = scope:colony VALUE = 2 }
+			}
+			10 = {}
+		}
+		custom_tooltip = colony_gains_dev_on_completion
+		scope:colony = {
+			set_variable = former_pops_integrated
+		}
+		scope:colony = {
+			remove_variable = former_culture
+			remove_variable = former_faith
+			set_variable = has_dol_colonization_0001
+		}
+	}
+
+	# Resettle them, and make them population instead
+	option = {
+		name = dol_colonization.0001.b
+		scope:colony = {
+			set_county_culture = var:former_culture
+			set_county_faith = var:former_faith
+		}
+		scope:colony.var:former_culture = {
+			if = {
+				limit = { this != scope:colony_owner.culture }
+				change_cultural_acceptance = {
+					target = scope:colony_owner.culture
+					value = miniscule_positive_culture_acceptance
+					desc = cultural_acceptance_gain_colony_autonomy
+				}
+			}
+		}
+		custom_tooltip = colony_loses_control_on_completion
+		scope:colony = {
+			set_variable = autonomy_granted
+		}
+		scope:colony = {
+			remove_variable = former_culture
+			remove_variable = former_faith
+			set_variable = has_dol_colonization_0001
+		}
+	}
+
+	# Arrange to have them move somewhere else
+	# option = {
+		# name = dol_colonization.0001.c
+	# }
+
+	# Resettle them in your metropolitan county
+	option = {
+		name = dol_colonization.0001.d
+		scope:colony_owner = { dol_colonization_change_progress_in_colony_effect = { COLONY = scope:colony VALUE = -5 } }
+		scope:metropole = {
+			change_province_size_progress = scope:metropole_resettle_dev_progress
+		}
+		scope:colony = {
+			remove_variable = former_culture
+			remove_variable = former_faith
+			set_variable = has_dol_colonization_0001
+		}
+	}
+
+	# Kill them all
+	option = {
+		name = dol_colonization.0001.e
+		custom_tooltip = colony_gains_control_on_completion
+		custom_tooltip = colony_loses_dev_on_completion
+		scope:colony = {
+			set_variable = slaughtered_former_inhabitants
+		}
+		scope:colony = {
+			remove_variable = former_culture
+			remove_variable = former_faith
+			set_variable = has_dol_colonization_0001
+		}
+	}
+
+	# Ignore them (allows event to re-fire)
+	option = {
+		name = dol_colonization.0001.f
+		custom_tooltip = dol_colonization.0001.f.tt
+	}
+}
+
+dol_colonization.0002 = {
+	type = character_event
+	title = dol_colonization.0002.t
+	desc = dol_colonization.0002.desc
+	cooldown = { months = 30 }
+	content_source = dlc_CDOL
+	theme = dol_colonization
+	left_portrait = {
+		character = scope:colony_owner
+		animation = personality_honorable
+	}
+
+	trigger = { scope:colony = { NOT = { has_variable = has_dol_colonization_0001 } } }
+
+	immediate = {
+		scope:colony_owner = { set_variable = { name = temp_date_variable years = 5 } }
+		scope:colony = { save_scope_as = current_county }
+		create_character = {
+			location = scope:colony.title_province
+			template = old_country_local_warlord_template
+			save_temporary_scope_as = local_warlord
+		}
+	}
+
+	option = {
+		name = dol_colonization.0002.a
+		scope:colony_owner = { add_courtier = scope:local_warlord }
+		remove_short_term_gold = medium_gold_value
+	}
+
+	option = {
+		name = dol_colonization.0002.b
+		custom_tooltip = colony_gains_control_on_completion
+		dol_colonization_change_monthly_progress_in_colony_effect = { VALUE = 0.2 }
+		scope:colony = { 
+			set_variable = { name = dol_colonization_0002_var years = 5 } 
+			set_variable = { name = dol_colonization_0002_control }
+		}
+	}
+
+	option = {
+		name = dol_colonization.0002.c
+		scope:colony_owner = { add_tyranny = minor_tyranny_gain }
+		custom_tooltip = colony_loses_control_on_completion
+		custom_tooltip = colony_gains_dev_on_completion
+		scope:colony = { set_variable = { name = dol_colonization_0002_expel } }
+	}
+
+	after = {
+		scope:colony_owner = { remove_variable = temp_date_variable }
+		scope:colony = { set_variable = has_dol_colonization_0002 }
+	}
+}
+
+dol_colonization.0003 = {
+	type = character_event
+	title = dol_colonization.0003.t
+	desc = dol_colonization.0003.desc
+	cooldown = { months = 30 }
+	content_source = dlc_CDOL
+	theme = dol_colonization
+	left_portrait = {
+		character = scope:colony_owner
+		animation = personality_honorable
+	}
+
+	trigger = {
+		scope:colony = { NOT = { has_variable = dol_colonization_0003_var } }
+		scope:story.var:colonization_progress < 50
+	}
+
+	immediate = {
+		scope:colony_owner = { set_variable = { name = temp_date_variable years = 5 } }
+	}
+
+	option = {
+		name = dol_colonization.0003.a
+		remove_short_term_gold = minor_gold_value
+		dol_colonization_change_monthly_progress_in_colony_effect = { VALUE = 0.15 }
+		scope:colony = { set_variable = { name = dol_colonization_0003_var years = 5 } }
+	}
+
+	option = {
+		name = dol_colonization.0003.b
+	}
+
+	after = {
+		scope:colony_owner = { remove_variable = temp_date_variable }
+	}
+}
+
+dol_colonization.0004 = {
+	type = character_event
+	title = dol_colonization.0004.t
+	desc = dol_colonization.0004.desc
+	cooldown = { months = 30 }
+	content_source = dlc_CDOL
+	theme = dol_colonization
+	left_portrait = {
+		character = scope:colony_owner
+		animation = personality_honorable
+	}
+
+	trigger = {
+		# scope:colony_holder = {
+			# any_sub_realm_county = {
+				# save_temporary_scope_as = county_check			
+				# culture = { NOT = { has_same_culture_heritage = scope:colony_holder.culture } }
+			# }
+		# }
+	}
+
+	immediate = {
+		scope:colony_owner ?= { set_variable = { name = temp_date_variable years = 5 } }
+		scope:colony_holder = {
+			random_sub_realm_county ?= {
+				limit = { 
+					culture = { 
+						NOT = { has_same_culture_heritage = scope:colony_holder.culture } 
+					} 
+				}
+				save_scope_as = minority_county
+				culture = { save_scope_as = minority_culture }
+			}
+		}
+		save_scope_value_as = {
+			name = dol_colonization_0004_value
+			value = {
+				integer_range = { min = 5 max = 10 }
+			}
+		}
+	}
+
+	option = {
+		name = dol_colonization.0004.a
+		scope:colony = {
+			set_county_culture = scope:minority_culture
+		}
+		scope:colony_owner = { dol_colonization_change_progress_in_colony_effect = { COLONY = scope:colony VALUE = scope:dol_colonization_0004_value } }
+	}
+
+	option = {
+		name = dol_colonization.0004.b
+	}
+
+	after = {
+		scope:colony_owner = { remove_variable = temp_date_variable }
+	}
+}
+
+# Passive pulses
+dol_colonization.1000 = {
+	hidden = yes
+	cooldown = { months = 30 }
+	# title = cdol_drain.generic_title
+	theme = dol_colonization
+
+	trigger = {
+		# scope:story = {
+			# var:colonization_progress < 85
+			# var:colonization_progress > 10
+			# # dol_monthly_colonization_progress_value >= 0.5
+		# }
+	}
+
+	immediate = {
+		send_interface_toast = {
+			type = event_toast_effect_good
+			title = dol_colonization.1000.t
+			custom_tooltip = dol_colonization.1000.desc
+			dol_colonization_change_progress_in_colony_effect = { COLONY = scope:colony VALUE = 5 }
+		}	
+	}
+}
+
+
+dol_colonization.1001 = {
+	hidden = yes
+	cooldown = { months = 30 }
+	# title = cdol_drain.generic_title
+	theme = dol_colonization
+
+	trigger = {
+		scope:colony = {
+			var:colonization_progress > 0
+			OR = {
+				title_province = { has_province_modifier = winter_mild_modifier }
+				title_province = { has_province_modifier = winter_normal_modifier }
+				title_province = { has_province_modifier = winter_harsh_modifier }
+			}
+		}
+	}
+
+	immediate = {
+		send_interface_toast = {
+			type = event_toast_effect_bad
+			title = dol_colonization.1001.t
+			custom_tooltip = dol_colonization.1001.desc
+			dol_colonization_change_progress_in_colony_effect = { COLONY = scope:colony VALUE = -5 }
+		}	
+	}
+}
+
+dol_colonization.1002 = {
+	hidden = yes
+	cooldown = { months = 30 }
+	# title = cdol_drain.generic_title
+	theme = dol_colonization
+
+	trigger = {
+		scope:story = {
+			var:colonization_progress > 5
+		}
+		scope:colony = { NOT = { has_variable = dol_colonization_1002_var } }
+	}
+
+	immediate = {
+		scope:colony_owner = { set_variable = { name = temp_date_variable years = 10 } }
+		send_interface_toast = {
+			type = event_toast_effect_bad
+			title = dol_colonization.1002.t
+			custom_tooltip = dol_colonization.1002.desc
+			dol_colonization_change_monthly_progress_in_colony_effect = { VALUE = -0.2 }
+			dol_colonization_change_progress_in_colony_effect = { COLONY = scope:colony VALUE = -2.5 }
+			scope:colony = {
+				set_variable = {
+					name = dol_colonization_1002_var
+					years = 10
+				}
+			}
+		}	
+	}
+
+	after = {
+		scope:colony_owner = { remove_variable = temp_date_variable }
+	}
+}
+# 
+# dol_colonization.1003 = {
+	# hidden = yes
+	# cooldown = { months = 30 }
+	# # title = cdol_drain.generic_title
+	# theme = dol_colonization
+# 
+	# trigger = {
+	# }
+# 
+	# immediate = {
+		# send_interface_toast = {
+			# type = event_toast_effect_good
+			# title = dol_colonization.1003.t
+			# custom_tooltip = dol_colonization.1003.desc
+		# }	
+	# }
+# }
+# 
+# dol_colonization.1004 = {
+	# hidden = yes
+	# cooldown = { months = 30 }
+	# # title = cdol_drain.generic_title
+	# theme = dol_colonization
+# 
+	# trigger = {
+	# }
+# 
+	# immediate = {
+		# send_interface_toast = {
+			# type = event_toast_effect_good
+			# title = dol_colonization.1004.t
+			# custom_tooltip = dol_colonization.1004.desc
+		# }	
+	# }
+# }
+# 
+# dol_colonization.1005 = {
+	# hidden = yes
+	# cooldown = { months = 30 }
+	# # title = cdol_drain.generic_title
+	# theme = dol_colonization
+# 
+	# trigger = {
+	# }
+# 
+	# immediate = {
+		# send_interface_toast = {
+			# type = event_toast_effect_good
+			# title = dol_colonization.1005.t
+			# custom_tooltip = dol_colonization.1005.desc
+		# }	
+	# }
+# }
+# 
+# dol_colonization.1006 = {
+	# hidden = yes
+	# cooldown = { months = 30 }
+	# # title = cdol_drain.generic_title
+	# theme = dol_colonization
+# 
+	# trigger = {
+	# }
+# 
+	# immediate = {
+		# send_interface_toast = {
+			# type = event_toast_effect_good
+			# title = dol_colonization.1006.t
+			# custom_tooltip = dol_colonization.1006.desc
+		# }	
+	# }
+# }
+# 
+# dol_colonization.1007 = {
+	# hidden = yes
+	# cooldown = { months = 30 }
+	# # title = cdol_drain.generic_title
+	# theme = dol_colonization
+# 
+	# trigger = {
+	# }
+# 
+	# immediate = {
+		# send_interface_toast = {
+			# type = event_toast_effect_good
+			# title = dol_colonization.1007.t
+			# custom_tooltip = dol_colonization.1007.desc
+		# }	
+	# }
+# }
+# 
+# dol_colonization.1008 = {
+	# hidden = yes
+	# cooldown = { months = 30 }
+	# # title = cdol_drain.generic_title
+	# theme = dol_colonization
+# 
+	# trigger = {
+	# }
+# 
+	# immediate = {
+		# send_interface_toast = {
+			# type = event_toast_effect_good
+			# title = dol_colonization.1008.t
+			# custom_tooltip = dol_colonization.1008.desc
+		# }	
+	# }
+# }
+# 
+# dol_colonization.1009 = {
+	# hidden = yes
+	# cooldown = { months = 30 }
+	# # title = cdol_drain.generic_title
+	# theme = dol_colonization
+# 
+	# trigger = {
+	# }
+# 
+	# immediate = {
+		# send_interface_toast = {
+			# type = event_toast_effect_good
+			# title = dol_colonization.1009.t
+			# custom_tooltip = dol_colonization.1009.desc
+		# }	
+	# }
+# }

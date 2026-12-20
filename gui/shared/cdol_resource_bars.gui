@@ -1,0 +1,164 @@
+﻿types CDOLResourceBarTypes
+{
+	type cdol_resource_bar = button
+	{
+		size = { 50 300 }
+
+
+		# progressbar_red = {
+			# block "progressbar" {}
+			# block "progressbar_dimensions" {
+				# size = { 15 218 }
+				# position = { 34 20 }
+			# }
+		# }
+		widget = {
+			parentanchor = center
+			# size = { 100% 100% }
+			# tooltip = "PLAYER_AROUSAL_TOOLTIP"
+			using = tooltip_ne
+			widget = {
+				name = "dol_progressbar"
+				parentanchor = center
+				widgetanchor = center
+				position = { 0 -13 }
+				size = { 20 255 }
+				background = {
+					texture = "gfx/interface/colors/white.dds"
+					color = { 0.1 0.1 0.1 0.8 }
+				}
+				hbox = {
+					progressbar_standard = {
+						name = "cdol_resource_bar"
+						block "progressbar_dimensions" {
+							size = { 15 218 }
+							position = { 34 20 }
+						}
+						layoutpolicy_vertical = expanding				
+						block "progressbar" {}
+						using = Animation_ShowHide_Standard				
+					}
+				}
+			}
+		}
+		# block "texture" {}
+		widget = {
+			size = { 100% 100% }
+			icon = {
+				size = { 100% 100% }
+				block "texture" { texture = "gfx/interface/skinned/hud_stress_bg.dds" }
+			}
+			icon = {
+				parentanchor = vcenter
+				block "icon" { 
+					position = { 0 127 }
+					size = { 50 50 }
+					texture = "gfx/interface/icons/faith/cdol_lustmark_clean.dds" 
+				}
+				modify_texture = {
+					block "dol_resource_icon_max_visible" {}
+					name = "lvl3_glow"
+					texture = "gfx/interface/colors/gold.dds"
+					blend_mode = colordodge
+					alpha = 0
+				}
+				state = {
+					name = a
+					next = b
+					duration = 0.6
+					trigger_on_create = yes
+					using = Animation_Curve_Default
+					modify_texture = {
+						name = "lvl3_glow"
+						alpha = 0.5
+					}
+				}
+				state = {
+					name = b
+					next = a
+					duration = 1.5
+					using = Animation_Curve_Default
+					modify_texture = {
+						name = "lvl3_glow"
+						alpha = 0
+					}
+				}
+			}
+		}
+		button_icon = {
+			size = { 100% 100% }
+			alpha = 0
+			using = tooltip_es
+
+			state = {
+				name = "_mouse_hierarchy_enter"
+				alpha = 1
+			}
+
+			state = {
+				name = "_mouse_hierarchy_leave"
+				alpha = 0
+			}
+			
+			block "button" {}
+		}
+	}
+
+	type cdol_resource_bar_sexual_power = cdol_resource_bar
+	{
+		blockoverride "texture" {
+			texture = "gfx/interface/skinned/icon_sexpwr_meter.dds"
+		}
+		blockoverride "progressbar" {
+			progresstexture = "gfx/interface/progressbars/progress_sexual_power.dds"
+			noprogresstexture = "gfx/interface/colors/sexpwr_dark.dds"
+			value = "[FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('cdol_gui_sexual_power'))]"
+			max = "[FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('cdol_sexual_power_maximum'))]"
+			direction = vertical
+		}
+		blockoverride "progressbar_dimensions" {
+			size = { 19 240 }
+			position = { 16 10 }
+		}
+		blockoverride "button" {
+			texture = "gfx/interface/hud/icon_resource_meter_glow.dds"
+			onclick = "[GetScriptedGui( 'cdol_sexual_power_open_panel' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			button_ignore = none
+			#onrightclick = "[GetVariableSystem.Toggle('cdol_skinwalker_panel')]"
+			tooltip = "cdol_gui_sexual_power_tooltip"
+		}
+		blockoverride "dol_resource_icon_max_visible" { visible = "[EqualTo_float(FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('cdol_gui_sexual_power')),FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('cdol_sexual_power_maximum')))]"}
+	}
+
+	type cdol_resource_bar_essence = cdol_resource_bar
+	{
+		layer = bottom_bottom
+		blockoverride "texture" {
+			texture = "gfx/interface/skinned/icon_ntls_meter.dds"
+		}
+		blockoverride "progressbar" {
+			progresstexture = "gfx/interface/progressbars/progress_essence.dds"
+			noprogresstexture = "gfx/interface/colors/essence_dark.dds"
+			value = "[FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('cdol_gui_ntls_essence'))]"
+			max = "[FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('ntls_essence_max'))]"
+			direction = vertical
+		}
+		blockoverride "progressbar_dimensions" {
+			size = { 19 240 }
+			position = { 16 10 }
+		}
+		blockoverride "icon" { 
+			position = { 4 123 }
+			size = { 45 45 }
+			texture = "gfx/interface/icons/message_feed/dol_ntls.dds"
+		}
+		blockoverride "button" {
+			texture = "gfx/interface/hud/icon_resource_meter_glow.dds"
+			onclick = "[GetScriptedGui( 'cdol_ntls_essence_open_panel' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			button_ignore = none
+			#onrightclick = "[GetVariableSystem.Toggle('cdol_skinwalker_panel')]"
+			tooltip = "dol_ntls_essence_gui"
+		}
+		blockoverride "dol_resource_icon_max_visible" { visible = "[EqualTo_float(FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('cdol_gui_ntls_essence')),FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('ntls_essence_max')))]"}
+	}
+}

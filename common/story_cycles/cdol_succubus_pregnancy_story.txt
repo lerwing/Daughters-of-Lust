@@ -1,0 +1,59 @@
+﻿story_succubus_pregnancy = { # Used for updating pregnancy duration variable for localization and body morphing
+	on_setup = {
+		story_owner = {
+			set_variable = {
+				name = succubus_pregnancy_days
+				value = 1
+			}
+		}
+	}
+	on_owner_death = {
+		end_story = yes
+	}
+	on_end = {
+		story_owner = {
+			remove_variable = succubus_pregnancy_days
+			remove_trait = cdol_succubus_pregnancy
+		}
+	}
+	effect_group = {
+		days = 10	
+		triggered_effect = {
+			trigger = {	
+				story_owner = {
+					is_pregnant = yes
+				}
+			}
+			effect = {
+				story_owner = {
+					end_pregnancy = yes
+				}
+			}
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				story_owner = {
+					change_variable = {
+						name = succubus_pregnancy_days
+						add = 10
+					}
+				}
+			}
+		}
+		triggered_effect = {	# Failsafe - If the pregnancy doesn't get triggered, it will terminate the pregnancy
+			trigger = {
+				story_owner = {
+					var:succubus_pregnancy_days >= 299
+				}
+			}
+			effect = {	
+				end_story = yes
+				# More cleanup
+				var:dummy_wife ?= {
+					silent_disappearance_effect = yes
+				}
+			}
+		}
+	}
+}

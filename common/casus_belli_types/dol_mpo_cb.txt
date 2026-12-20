@@ -1,0 +1,567 @@
+﻿#THE WAR THAT FORGES THE GREATEST OF KHANS
+dol_mpo_great_steppe_war_cb = {
+	icon = migration_cb
+	group = event
+
+	full_occupation_by_defender_gives_victory = no
+	attacker_capital_gives_war_score = no
+	check_all_defenders_for_ticking_war_score = yes
+	defender_ticking_warscore_delay = { months = 6 }
+	defender_ticking_warscore = 0.25
+	imprisonment_by_defender_give_war_score = no
+	defender_score_from_occupation_scale = 75
+	attacker_score_from_occupation_scale = 75
+	defender_score_from_battles_scale = 125
+	attacker_score_from_battles_scale = 125
+	ticking_war_score_targets_entire_realm = yes
+
+	occupation_participation_mult = 0.5
+	siege_participation_mult = 1
+	battle_participation_mult = 7.5
+
+	allow_hostages = no
+
+	allowed_against_character = {
+		is_landed = yes
+		any_character_situation = {
+			any_participant_group = {
+				participant_group_type = nomad_rulers_capital
+			}
+		}
+		government_has_flag = government_is_nomadic
+		highest_held_title_tier >= tier_empire
+	}
+
+	white_peace_possible = no
+
+	cost = {
+	}
+
+	target_titles = claim
+	target_title_tier = all
+
+	on_declaration = {
+		on_declared_war = yes
+	}
+
+	should_invalidate = {
+		scope:defender = {
+			OR = {
+				#Is vassal for some reason
+				is_independent_ruler = no
+				#Is landless nobody for some reason
+				NOR = {
+					is_landed = yes
+					is_landless_ruler = yes
+				}
+			}
+			
+		}
+	}
+
+	on_invalidated_desc = {
+		desc = msg_great_war_of_defiance_war_invalidated_message
+	}
+	
+	on_invalidated = {
+		scope:attacker = {
+			random_character_war = {
+				limit = {
+					using_cb = dol_mpo_great_steppe_war_cb
+				}
+				every_war_attacker = {
+					add_to_list = anti_gok_attackers
+				}
+			}
+		}
+		every_in_list = {
+			list = anti_gok_attackers
+			add_prestige = medium_prestige_gain
+			add_piety = medium_piety_gain
+		}
+		scope:defender = {
+			add_prestige = medium_prestige_gain
+			remove_decision_cooldown = mpo_become_greatest_of_khans_decision
+			remove_character_modifier = aspiring_great_khan_modifier
+		}
+		mpo_gok_war_of_defiance_cleanup_effect = yes
+		remove_global_variable = mpo_gok_war_ongoing
+
+	}
+
+	on_victory_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = mpo_war_of_defiance_gok_loses_defender
+			}
+			triggered_desc = {
+				trigger = { scope:attacker = { is_local_player = yes } }
+				desc = mpo_war_of_defiance_gok_loses_attacker
+			}
+			desc = mpo_war_of_defiance_gok_loses_other
+		}
+	}
+
+	on_victory = {
+		scope:attacker = {
+			random_character_war = {
+				limit = {
+					using_cb = dol_mpo_great_steppe_war_cb
+				}
+				save_scope_as = gok_war
+				every_war_attacker = {
+					add_to_list = anti_gok_attackers
+				}
+				every_war_defender = {
+					add_to_list = anti_gok_defenders
+				}
+			}
+		}
+		mpo_gok_war_of_defiance_cleanup_effect = yes
+
+		# Legitimacy
+		add_legitimacy_attacker_victory_effect = yes
+
+
+		scope:defender = {
+			#Vassals all become independent...
+			every_vassal = {
+				custom = custom.every_defender_vassal
+				limit = {
+					highest_held_title_tier >= tier_county
+				}
+				create_title_and_vassal_change = {
+					type = independency
+					save_scope_as = change
+					add_claim_on_loss = no
+				}
+				becomes_independent = { change = scope:change }
+				resolve_title_and_vassal_change = scope:change
+			}
+			#Tributaries piss off
+			every_tributary = {
+				custom = custom.every_defender_tributary
+				end_tributary = yes
+			}
+			#You lose your titles to... herders
+			give_domain_to_herders = yes
+			add_legitimacy = monumental_legitimacy_loss
+			if = {
+				limit = {
+					government_has_flag = government_is_nomadic 
+					exists = domicile
+				}
+				domicile = {
+					change_herd = negative_seventy_five_percent_herd_value
+				}
+			}
+			remove_short_term_gold = ninety_percent_gold_value
+			add_prestige = negative_seventy_five_percent_prestige_value
+			if = {
+				limit = {
+					government_has_flag = government_is_nomadic
+					has_realm_law = nomadic_authority_2
+					NOT = {
+						has_realm_law = nomadic_authority_1
+					}
+				}
+				add_realm_law = nomadic_authority_1
+			}
+			else_if = {
+				limit = {
+					government_has_flag = government_is_nomadic
+					NOT = {
+						has_realm_law = nomadic_authority_1
+					}
+				}
+				add_realm_law = nomadic_authority_2
+			}
+		}
+
+		custom_tooltip = mpo_war_of_defiance_gold_herd_tt
+		custom_tooltip = accolade_attackers_all_gain_glory_tt
+		hidden_effect = {
+			every_in_list = {
+				list = anti_gok_attackers
+				add_short_term_gold = medium_gold_value
+				if = {
+					limit = {
+						government_has_flag = government_is_nomadic
+						exists = domicile
+					}
+					domicile = {
+						change_herd = medium_herd_gain
+					}
+				}
+				if = {
+					limit = {
+						has_dlc_feature = accolades
+					}
+					accolade_attacker_war_end_glory_gain_very_high_effect = yes
+				}
+			}
+		}
+		scope:attacker = {
+			hidden_effect = {
+				add_opinion = {
+					modifier = tried_to_become_gok_opinion
+					target = scope:defender
+				}
+			}
+			rightfully_imprison_character_less_verbose_effect = { 
+				TARGET = scope:defender
+				IMPRISONER = scope:attacker
+			}
+		}
+
+		# Prestige level progress for the attacker
+		scope:attacker = {
+			add_prestige_experience = {
+				value = major_prestige_value
+			}
+		}
+
+		# Prestige loss for the defender
+		scope:defender = {
+			add_prestige_level = -1
+		}
+
+		scope:attacker = { show_pow_release_message_effect = yes }
+
+		#Memories
+		#Memory for Gurkhan
+		scope:defender = {
+			create_character_memory = {
+				type = gok_defeated_defiance_war
+				participants = {
+					opponent = scope:attacker
+				}
+			}
+		}
+		#Memory for Gurkhan vassals
+		every_in_list = {
+			list = anti_gok_defenders
+			limit = {
+				NOT = {
+					this = scope:defender
+				}
+			}
+			create_character_memory = {
+				type = gok_defeated_defiance_war_defenders
+				participants = {
+					gurkhan = scope:defender
+				}
+			}
+		}
+		#Memory for coalition
+		every_in_list = {
+			list = anti_gok_attackers
+			create_character_memory = {
+				type = gok_defeated_defiance_war_attackers
+				participants = {
+					gurkhan = scope:defender
+				}
+			}
+		}
+		
+
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker
+			FAME_BASE = major_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 10
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+		remove_global_variable = mpo_gok_war_ongoing
+
+		# EP3: note gold gained from military assistance/join war contracts and their war contribution threshold
+		laamp_as_mercenary_payout_tooltip_effect = yes
+
+		# Truce
+		add_truce_attacker_victory_effect = yes
+
+		#Notification event that Gurkhan is defeated
+		every_player = {
+			limit = {
+				OR = {
+					any_character_war = {
+						this = scope:gok_war
+					}
+					scope:defender = {
+						save_temporary_scope_as = root
+					}
+					mpo_war_of_defiance_notified_player_trigger = yes
+				}
+			}
+			trigger_event = {
+				id = mpo_greatest_of_khans.0103
+				days = 2
+			}
+		}
+	}
+
+	on_white_peace_desc = {}
+
+	on_defeat_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = mpo_war_of_defiance_gok_wins_defender
+			}
+			desc = mpo_war_of_defiance_gok_wins_other
+		}
+		
+	}
+
+	on_defeat = {
+		scope:defender = {
+			random_character_war = {
+				limit = {
+					using_cb = dol_mpo_great_steppe_war_cb
+				}
+				every_war_attacker = {
+					add_to_list = anti_gok_attackers
+				}
+				every_war_defender = {
+					add_to_list = anti_gok_defenders
+				}
+			}
+		}
+		
+		scope:defender = {
+			custom_tooltip = will_become_greatest_of_khans_tt
+			primary_title = {
+				save_scope_as = defender_title
+			}
+			custom_tooltip = every_new_vassal_becomes_obedient_tt
+			every_in_list = {
+				list = anti_gok_attackers
+				limit = {
+					OR = {
+						government_has_flag = government_is_nomadic
+						government_has_flag = government_is_herder
+					}
+					is_independent_ruler = yes
+				}
+				hidden_effect = {
+					add_opinion = {
+						modifier = obedience_opinion
+						target = scope:defender
+						years = 10
+					}
+				}
+				if = {
+					limit = {
+						highest_held_title_tier < scope:defender.highest_held_title_tier
+					}
+					create_title_and_vassal_change = {
+						type = swear_fealty
+						save_scope_as = change
+						add_claim_on_loss = no
+					}
+					change_liege = {
+						liege = scope:defender
+						change = scope:change
+					}
+					resolve_title_and_vassal_change = scope:change
+				}
+				#They're the same rank... which is annoying 
+				else_if = {
+					limit = {
+						highest_held_title_tier = scope:defender.highest_held_title_tier
+					}
+					hidden_effect = {
+						#Vassalize their vassals that are one rank lower than them
+						every_vassal = {
+							limit = {
+								highest_held_title_tier = prev.highest_held_title_tier_minus_one
+							}
+							hidden_effect = {
+								add_opinion = {
+									modifier = obedience_opinion
+									target = scope:defender
+									years = 10
+								}
+							}
+							create_title_and_vassal_change = {
+								type = swear_fealty
+								save_scope_as = change
+								add_claim_on_loss = no
+							}
+							change_liege = {
+								liege = scope:defender
+								change = scope:change
+							}
+							resolve_title_and_vassal_change = scope:change
+						}
+						#Destroy all their same tier titles
+						every_held_title = {
+							limit = {
+								tier = scope:defender_title.tier
+							}
+							scope:attacker = { destroy_title = prev }
+						}
+					}
+					#Vassalize them
+					create_title_and_vassal_change = {
+						type = swear_fealty
+						save_scope_as = change
+						add_claim_on_loss = no
+					}
+					change_liege = {
+						liege = scope:defender
+						change = scope:change
+					}
+					resolve_title_and_vassal_change = scope:change
+				}
+			}
+			
+			add_legitimacy = monumental_legitimacy_gain
+			add_prestige = monumental_prestige_gain
+			
+			custom_tooltip = great_war_of_defiance_attackers_gold_tt
+			hidden_effect = {
+				every_in_list = {
+					list = anti_gok_attackers
+					limit = {
+						NOT = {
+							this = scope:attacker
+						}
+					}
+					pay_short_term_gold_reparations_effect = {
+						GOLD_VALUE = 2
+					}
+				}
+			}
+			trigger_event = {
+				id = cdol_major_decisions.0101
+				days = 1
+			}
+			# dol_gokturk_form_the_greatest_khan_empire_effect = yes
+		}
+		# Truce
+		add_truce_attacker_defeat_effect = yes
+
+		#Now uh... remove truces
+		scope:defender = {
+			custom_tooltip = gok_delete_all_truces_tt
+			hidden_effect = {
+				every_truce_target = {
+					scope:defender = { cancel_truce_one_way = prev }
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				has_dlc_feature = accolades
+			}
+			custom_tooltip = accolade_defenders_all_gain_glory_tt
+			hidden_effect = {
+				scope:defender = {
+					every_active_accolade = {
+						custom = custom.every_active_accolade
+						add_glory = massive_glory_gain
+					}
+				}
+				every_in_list = {
+					list = anti_gok_defenders
+					limit = {
+						NOT = {
+							this = scope:defender
+						}
+					}
+					every_active_accolade = {
+						add_glory = major_glory_gain
+					}
+				}
+			}
+		}
+
+		# Legitimacy
+		scope:attacker = {
+			add_legitimacy = medium_legitimacy_loss
+			pay_short_term_gold_reparations_effect = {
+				GOLD_VALUE = 5
+			}
+		}
+
+		#Memories
+		#Memory for Gurkhan
+		scope:defender = {
+			create_character_memory = {
+				type = gok_won_defiance_war
+				participants = {
+					opponent = scope:attacker
+				}
+			}
+		}
+		#Memory for Gurkhan vassals
+		every_in_list = {
+			list = anti_gok_defenders
+			limit = {
+				NOT = {
+					this = scope:defender
+				}
+			}
+			create_character_memory = {
+				type = gok_won_defiance_war_defenders
+				participants = {
+					gurkhan = scope:defender
+				}
+			}
+		}
+		#Memory for coalition
+		every_in_list = {
+			list = anti_gok_attackers
+			create_character_memory = {
+				type = gok_won_defiance_war_attackers
+				participants = {
+					gurkhan = scope:defender
+				}
+			}
+		}
+
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:defender
+			FAME_BASE = major_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 10
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+
+		# EP3: note gold gained from military assistance/join war contracts and their war contribution threshold
+		laamp_as_mercenary_payout_tooltip_effect = yes
+
+		remove_global_variable = mpo_gok_war_ongoing
+	}
+
+	on_primary_attacker_death = inherit
+	on_primary_defender_death = inherit
+	#This should sometimes invalidate, reflecting some reqs from decision
+	check_defender_inheritance_validity = yes
+
+	transfer_behavior = transfer
+
+	attacker_allies_inherit = yes
+	defender_allies_inherit = yes
+
+	# Rename
+	war_name = "DOL_MPO_GREAT_WAR_OF_DEFIANCE_NAME"
+	my_war_name = "DOL_MPO_GREAT_WAR_OF_DEFIANCE_NAME_MY"
+	war_name_base = "DOL_MPO_GREAT_WAR_OF_DEFIANCE_NAME_BASE"
+	cb_name = "DOL_MPO_GREAT_WAR_OF_DEFIANCE_NAME"
+	interface_priority = 60
+
+	should_show_war_goal_subview = yes
+
+	attacker_wargoal_percentage = 0.5
+	
+	max_defender_score_from_occupation = 75
+	max_attacker_score_from_occupation = 150
+
+	max_ai_diplo_distance_to_title = 10000
+}

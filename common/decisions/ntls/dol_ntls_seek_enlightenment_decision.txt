@@ -1,0 +1,184 @@
+﻿dol_ntls_seek_enlightenment_decision = {
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 60
+		duchy = 60
+		kingdom = 60
+		empire = 60
+		hegemony = 60
+	}
+
+	decision_group_type = dol_ntls
+	picture = { 
+		# different picture later 
+		reference = "gfx/interface/illustrations/decisions/decision_dol_ntls_shrine_path.dds" 
+	}
+	sort_order = 200
+
+	desc = {
+		desc = dol_ntls_seek_enlightenment_decision_desc
+	}
+
+	selection_tooltip = dol_ntls_seek_enlightenment_decision_tooltip
+
+	is_shown = {
+		dol_ntls_is_fox_spirit_trigger = yes
+		trigger_if = {
+			limit = { has_variable = dol_ntls_fox_tails_unlocked }
+			var:dol_ntls_fox_tails_unlocked < 9
+		}
+		trigger_else = {
+			always = no
+		}
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = dol_ntls_seek_enlightenment_decision_req_tt
+			trigger_if = {
+				limit = { has_trait = dol_ntls_fox_spirit }
+				has_trait_xp = {
+					trait = dol_ntls_fox_spirit
+					value >= dol_ntls_tail_xp_allowed
+				}
+			}
+			trigger_else_if = {
+				limit = { any_secret = { type = cdol_ntls_secret_fox } }
+				has_variable = fox_tail_xp
+				var:fox_tail_xp >= dol_ntls_tail_xp_allowed
+			}
+			trigger_else = {
+				always = no
+			}
+		}
+		trigger_if = {
+			limit = { has_variable = dol_tail_failure_timeout }
+			custom_tooltip = {
+				text = dol_tail_failure_timeout_tt
+				NOT = { has_variable = dol_tail_failure_timeout }
+			}
+		}
+	}
+	
+	effect = {
+		custom_tooltip = {
+			text = dol_ntls_seek_enlightenment_start_travel
+		}
+		location = { save_scope_as = original_location }
+		if = {
+			limit = { NOT = { has_variable = determined_enlightenment_location } }
+			faith = {
+				random_holy_site_barony = { title_province = { save_scope_as = destination } }
+			}
+			if = {
+				limit = {
+					root = { has_variable = the_wandering_oracle }
+				}
+				title:b_ilion.title_province = { save_scope_as = destination }
+			}
+			root = { 
+				set_variable = { 
+					name = determined_enlightenment_location
+					value = scope:destination
+				}
+			}
+		}
+		if = {
+			limit = { scope:original_location = var:determined_enlightenment_location }
+			trigger_event = dol_ntls.0300
+		}
+		else = {
+			start_travel_plan = {
+				destination = var:determined_enlightenment_location
+				on_arrival_event = dol_ntls.0300
+				on_arrival_destinations = all_but_last
+			} 
+		}	
+	}
+	
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+dol_ntls_celestial_ascension_decision = {
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 120
+		kingdom = 120
+		empire = 120
+		hegemony = 120
+	}
+
+	decision_group_type = dol_ntls
+	picture = { 
+		# different picture later 
+		reference = "gfx/interface/illustrations/decisions/decision_dol_ntls_shrine_path.dds" 
+	}
+	sort_order = 200
+
+	desc = {
+		desc = dol_ntls_celestial_ascension_decision_desc
+	}
+
+	selection_tooltip = dol_ntls_celestial_ascension_decision_tooltip
+
+	is_shown = {
+		dol_ntls_is_fox_spirit_trigger = yes
+		NOT = { has_trait = dol_ntls_celestial_fox }
+		trigger_if = {
+			limit = { has_variable = dol_ntls_fox_tails_unlocked }
+			var:dol_ntls_fox_tails_unlocked >= 9
+		}
+		trigger_else = {
+			always = no
+		}
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = dol_ntls_seek_enlightenment_decision_req_tt
+			trigger_if = {
+				limit = { has_trait = dol_ntls_fox_spirit }
+				has_trait_xp = {
+					trait = dol_ntls_fox_spirit
+					value >= 100
+				}
+			}
+			trigger_else_if = {
+				limit = { any_secret = { type = cdol_ntls_secret_fox } }
+				has_variable = fox_tail_xp
+				var:fox_tail_xp >= 100
+			}
+			trigger_else = { always = no }
+		}
+		has_perk = kitsune_ending_perk
+		piety_level >= 5
+		learning >= 20
+	}
+	
+	effect = {
+		show_as_tooltip = {
+			add_trait = dol_ntls_celestial_fox
+			set_immortal_age = 25
+			# effectively maxes out
+			dol_ntls_change_essence_effect = { VALUE = 200 }
+		}
+		trigger_event = dol_ntls.0301
+	}
+	
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}

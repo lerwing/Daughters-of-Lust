@@ -1,0 +1,407 @@
+﻿cdol_lustborn_progeny_1 = { # May forcefully 'compel' cambions/miracle births to join court.
+	legacy = cdol_lustborn_progeny_track
+
+	can_be_picked = {
+		cdol_is_succubus_trigger = yes
+	}
+
+	effect = {
+		custom_description_no_bullet = {
+			text = CDOL_LUSTBORN_PROGENY_1_EFFECT_TEXT
+		}
+	}
+
+	character_modifier = {
+		child_opinion = 10
+		dynasty_opinion = 10
+	}
+
+	ai_chance = {
+		value = 11
+		if = {
+			limit = {
+				can_start_new_legacy_track_trigger = no
+			}
+			multiply = 0
+		}
+	}	
+}
+
+cdol_lustborn_progeny_2 = { # Now benefits from gaining mastery and sexual power after sex with a succubus of the same dynasty
+	legacy = cdol_lustborn_progeny_track
+
+	can_be_picked = {
+		cdol_is_succubus_trigger = yes
+	}
+
+	effect = {
+		custom_description_no_bullet = {
+			text = CDOL_LUSTBORN_PROGENY_2_EFFECT_TEXT
+		}
+	}
+
+	character_modifier = {
+		negative_random_genetic_chance = -0.2
+		negative_inactive_inheritance_chance = -0.2
+	}
+}
+
+cdol_lustborn_progeny_3 = { # Every female character starts with 20 extra levels of mastery (only applies to conversions post-perk)
+	legacy = cdol_lustborn_progeny_track
+
+	can_be_picked = {
+		cdol_is_succubus_trigger = yes
+	}
+
+	character_modifier = {
+		intrigue = 2
+	}
+
+	effect = {
+		custom_description_no_bullet = {
+			text = CDOL_LUSTBORN_PROGENY_3_EFFECT_TEXT
+		}
+	}
+}
+
+cdol_lustborn_progeny_4 = { # Miracle Birth discount + unlocks interaction to do it at will
+	legacy = cdol_lustborn_progeny_track
+
+	can_be_picked = {
+		cdol_is_succubus_trigger = yes
+	}
+
+	character_modifier = {
+		fertility = 0.2
+	}
+
+	effect = {
+		custom_description_no_bullet = {
+			text = CDOL_LUSTBORN_PROGENY_4_EFFECT_TEXT
+		}
+	}
+}
+
+cdol_lustborn_progeny_5 = { # Every female character gets a choice to embrace succubus ancestry when they come of age if dynasty head is a succubus
+	legacy = cdol_lustborn_progeny_track
+
+	can_be_picked = {
+		cdol_is_succubus_trigger = yes
+	}
+
+
+	effect = {
+		custom_description_no_bullet = {
+			text = CDOL_LUSTBORN_PROGENY_5_EFFECT_TEXT
+		}
+	}
+
+	character_modifier = {
+		attraction_opinion = 10
+		max_personal_schemes_add = 1
+	}
+}
+
+cdol_lustborn_destiny_1 = { # May recruit lesser succubus troops; + minor mil and lifestyle xp
+	legacy = cdol_lustborn_destiny_track
+
+	effect = {
+		custom_description_no_bullet = {
+			text = CDOL_LUSTBORN_DESTINY_1_EFFECT_TEXT
+		}
+	}
+
+	character_modifier = {
+		martial = 2
+		monthly_martial_lifestyle_xp_gain_mult = 0.05
+	}
+
+	can_be_picked = {
+		cdol_is_succubus_trigger = yes
+	}
+}
+
+cdol_lustborn_destiny_2 = { # May recruit greater troops (better with era)
+	legacy = cdol_lustborn_destiny_track
+
+	effect = {
+		custom_description_no_bullet = {
+			text = CDOL_LUSTBORN_DESTINY_2_EFFECT_TEXT
+		}
+	}
+
+	character_modifier = {
+		prowess = 2
+		vassal_opinion = 5
+	}
+
+	can_be_picked = {
+		cdol_is_succubus_trigger = yes
+	}
+}
+
+cdol_lustborn_destiny_3 = { # 
+	legacy = cdol_lustborn_destiny_track
+
+	can_be_picked = {
+		cdol_is_succubus_trigger = yes
+	}
+
+	effect = {
+		custom_description_no_bullet = {
+			text = CDOL_LUSTBORN_DESTINY_3_EFFECT_TEXT
+		}
+		# hidden_effect = {
+			# every_living_character = {
+				# limit = { 
+					# is_female = yes
+					# #is_adult = yes
+					# exists = dynasty
+					# dynasty.dynast = { cdol_is_succubus_trigger = yes }
+				# }
+				# if = {
+					# limit = { NOT = { government_has_flag = government_uses_domain_limit } }
+					# add_character_modifier = dol_ld3_succubus_sancta_modifier
+				# }
+			# }
+		# }
+	}
+
+	character_modifier = {
+		domain_limit = 1
+		tax_slot_add = 1
+	}
+}
+
+cdol_lustborn_destiny_4 = { # 
+	legacy = cdol_lustborn_destiny_track
+
+	effect = {
+		custom_description_no_bullet = {
+			text = CDOL_LUSTBORN_DESTINY_4_EFFECT_TEXT
+		}
+		hidden_effect = {
+			dynasty = {
+				every_dynasty_member = {
+					limit = { 
+						is_female = yes
+						is_adult = yes
+					}
+					switch = {
+						trigger = has_trait
+						education_diplomacy = {
+							add_character_modifier = cdol_succubus_legacy_warmaiden
+						}
+						education_martial = {
+							add_character_modifier = cdol_succubus_legacy_motivator
+						}
+						education_stewardship = {
+							add_character_modifier = cdol_succubus_legacy_procurer
+						}
+						education_intrigue = {
+							add_character_modifier = cdol_succubus_legacy_heartbreaker
+						}
+						education_learning = {
+							add_character_modifier = cdol_succubus_legacy_sanctifier
+						}
+					}
+				}
+			}
+		}
+	}
+
+	character_modifier = {
+		prowess = 2
+		men_at_arms_cap = 1
+	}
+
+	can_be_picked = {
+		cdol_is_succubus_trigger = yes
+	}
+}
+
+cdol_lustborn_destiny_5 = { # 
+	legacy = cdol_lustborn_destiny_track
+
+	can_be_picked = {
+		cdol_is_succubus_trigger = yes
+		is_independent_ruler = yes
+		highest_held_title_tier >= tier_kingdom
+	}
+
+	effect = {
+		custom_description_no_bullet = {
+			text = CDOL_LUSTBORN_DESTINY_5_EFFECT_TEXT
+		}
+	}
+}
+
+cdol_lustborn_divinity_1 = {
+	legacy = cdol_lustborn_divinity_track
+
+	effect = {
+		custom_description_no_bullet = {
+			text = CDOL_LUSTBORN_DIVINITY_1_EFFECT_TEXT
+		}
+	}
+
+	character_modifier = {
+		realm_priest_opinion = 20
+		monthly_piety_gain_mult = 0.1
+		monthly_learning_lifestyle_xp_gain_mult = 0.05
+	}
+
+	can_be_picked = {
+		cdol_is_succubus_trigger = yes
+	}
+}
+
+cdol_lustborn_divinity_2 = { #
+	legacy = cdol_lustborn_divinity_track
+
+	effect = {
+		custom_description_no_bullet = {
+			text = CDOL_LUSTBORN_DIVINITY_2_EFFECT_TEXT
+		}
+	}
+
+	character_modifier = {
+		learn_language_scheme_phase_duration_add = major_scheme_phase_duration_bonus_value
+	}
+
+	can_be_picked = {
+		cdol_is_succubus_trigger = yes
+	}
+
+	faith_character_modifier = {
+		name = cdol_lustborn_divinity_legacy_2_modifier_name
+		doctrine = doctrine_theocracy_lay_clergy
+		zealot_opinion = 10
+	}
+	faith_character_modifier = {
+		name = cdol_lustborn_divinity_legacy_2_modifier_name
+		doctrine = doctrine_theocracy_temporal
+		clergy_opinion = 10
+	}
+}
+
+cdol_lustborn_divinity_3 = { # 
+	legacy = cdol_lustborn_divinity_track
+
+	can_be_picked = {
+		cdol_is_succubus_trigger = yes
+	}
+
+	effect = {
+		custom_description_no_bullet = {
+			text = CDOL_LUSTBORN_DIVINITY_3_EFFECT_TEXT
+		}
+	}
+
+	character_modifier = {
+		prosperity_growth_factor = 0.10
+		monthly_income_mult = 0.1
+		monthly_control_change_when_below_baseline_add = 0.3
+	}
+}
+
+cdol_lustborn_divinity_4 = { # 
+	legacy = cdol_lustborn_divinity_track
+
+	effect = {
+		custom_description_no_bullet = {
+			text = CDOL_LUSTBORN_DIVINITY_4_EFFECT_TEXT
+		}
+		# hidden_effect = {
+			# dynasty = {
+				# every_dynasty_member = {
+					# limit = { 
+						# is_female = yes
+						# is_adult = yes
+					# }
+					# switch = {
+						# trigger = has_trait
+						# education_diplomacy = {
+							# add_character_modifier = cdol_succubus_legacy_warmaiden
+						# }
+						# education_martial = {
+							# add_character_modifier = cdol_succubus_legacy_motivator
+						# }
+						# education_stewardship = {
+							# add_character_modifier = cdol_succubus_legacy_procurer
+						# }
+						# education_intrigue = {
+							# add_character_modifier = cdol_succubus_legacy_heartbreaker
+						# }
+						# education_learning = {
+							# add_character_modifier = cdol_succubus_legacy_sanctifier
+						# }
+					# }
+				# }
+			# }
+		# }
+	}
+
+	character_modifier = {
+		dynasty_opinion = 10
+		attraction_opinion = 10
+		max_personal_schemes_add = 1
+		max_seduce_schemes_add = 1
+		max_courting_schemes_add = 1
+	}
+
+	can_be_picked = {
+		cdol_is_succubus_trigger = yes
+		dynasty ?= {
+			any_dynasty_member = {
+				count >= 4
+				cdol_is_succubus_trigger = yes
+			}
+		}
+	}
+}
+
+cdol_lustborn_divinity_5 = { # 
+	legacy = cdol_lustborn_divinity_track
+
+	can_be_picked = {
+		cdol_is_succubus_trigger = yes
+		iS_independent_ruler = yes
+		piety_level >= 5
+	}
+
+	character_modifier = {
+		tributary_tax_mult = 0.1
+		tributary_opinion = 10 
+	}
+	effect = {
+		if = {
+			limit = {
+				has_game_rule = cdol_outerworld_enabled
+			}
+			custom_description_no_bullet = {
+				text = CDOL_LUSTBORN_DIVINITY_5_EFFECT_TEXT
+			}
+		}
+		else = {
+			custom_description_no_bullet = {
+				text = CDOL_LUSTBORN_DIVINITY_5_NO_GRACE_EFFECT_TEXT
+			}
+		}
+		# Set the default realm law
+		hidden_effect = {
+			dynasty = {
+				every_dynasty_member = {
+					limit = {
+						is_landed = yes
+						NOR = {
+							has_realm_law = no_ius_carnalis
+							has_realm_law = ius_carnalis
+						}
+					}
+					add_realm_law = no_ius_carnalis
+				}
+			}
+		}
+	}
+}

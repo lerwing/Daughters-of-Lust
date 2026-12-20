@@ -1,0 +1,111 @@
+﻿cdol_bestow_plague_interaction = {
+	category = interaction_category_hostile
+	interface_priority = 8
+	icon = dol_plague_interaction          # placeholder; swap for a dedicated succubus icon if desired
+
+	desc = cdol_bestow_plague_interaction_desc
+	use_diplomatic_range = yes
+	ignores_pending_interaction_block = yes
+
+	# NOTE: no interaction-level cooldown here on purpose. The engine applies those the moment the
+	# interaction is accepted (when the menu opens), so backing out would still burn the cooldown.
+	# Instead the cooldown is stamped inside cdol_bestow_plague_outbreak_effect (i.e. only on an
+	# actual cast) and checked in is_valid_showing_failures_only below.
+
+	is_shown = {
+		scope:actor = {
+			is_landed = yes                                 # needs a realm of her own (distance + blow-back math)
+			cdol_has_succubus_powers_trigger = yes
+			cdol_has_succubus_mastery_trigger = {
+				VALUE = cdol_bestow_plague_succubus_mastery_level
+			}
+			NOT = { has_character_flag = concealing_succubus_identity }
+		}
+		scope:recipient = {
+			is_landed = yes
+			NOT = { this = scope:actor }
+		}
+	}
+
+	# Greys the option out (with a red "need X power" reason) instead of hiding it when the
+	# actor cannot even afford the cheapest (Minor) tier. Per-tier cost is re-checked in the menu.
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			cdol_has_sexual_power_trigger = {
+				VALUE = cdol_bestow_plague_minor_sexual_power_cost
+			}
+			# Only a Witch may work such pestilence - a deliberately narrow gate that keeps the power
+			# to witch-succubi and makes AI use of it exceedingly rare.
+			custom_description = {
+				text = cdol_is_witch_trigger
+				OR = {
+					has_trait = witch
+					any_secret = { secret_type = secret_witch }
+				}
+			}
+		}
+		# On-use cooldowns (flags stamped in the effect, not by the engine on accept).
+		custom_tooltip = {
+			text = cdol_bestow_plague_on_cooldown_tt
+			scope:actor = { NOT = { has_character_flag = cdol_bestow_plague_recent } }
+		}
+		custom_tooltip = {
+			text = cdol_bestow_plague_target_recently_plagued_tt
+			scope:recipient = { NOT = { has_character_flag = cdol_realm_recently_plagued } }
+		}
+		# Defence: a realm Purified (cdol_purify_realm_decision) is warded against bestowed plague.
+		custom_tooltip = {
+			text = cdol_bestow_plague_target_purified_tt
+			scope:recipient.top_liege = { NOT = { has_character_flag = cdol_realm_purified } }
+		}
+	}
+
+	on_accept = {
+		# Open the plague-TYPE menu on the actor; scope:recipient persists into the event chain.
+		scope:actor = {
+			trigger_event = { id = cdol_ability.0600 }
+		}
+	}
+
+	auto_accept = yes
+
+	is_available = {
+		cdol_has_succubus_powers_trigger = yes
+		cdol_has_succubus_mastery_trigger = {
+			VALUE = cdol_bestow_plague_succubus_mastery_level
+		}
+	}
+
+	# Exceedingly rare AI use: hard-gated already (mastery 150 + Witch), considered seldom, and only
+	# the cruellest succubi ever weigh it positively - and never against their own subjects.
+	ai_frequency = 120
+
+	ai_targets = {
+		ai_recipients = liege
+		chance = 1
+	}
+	ai_targets = {
+		ai_recipients = neighboring_rulers
+		ai_recipients = scripted_relations
+		chance = 1
+	}
+
+	ai_will_do = {
+		base = -50
+
+		# More tempting against those she loathes / who loathe her.
+		opinion_modifier = {
+			opinion_target = scope:recipient
+			multiplier = -1
+		}
+		ai_value_modifier = {
+			ai_honor = -1
+			ai_compassion = -1
+		}
+		modifier = { add = 50  has_trait = sadistic }
+		modifier = { add = 25  has_trait = callous }
+		modifier = { add = 25  has_trait = ambitious }
+		modifier = { add = -100 has_trait = compassionate }
+		modifier = { add = -200 has_trait = content }
+	}
+}

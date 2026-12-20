@@ -1,0 +1,63 @@
+﻿carnm_court_decadent = {
+	background = "gfx/interface/icons/culture_pillars/carnm_ethos_erotic.dds"
+	
+	is_shown = {
+		NOT = {
+			government_has_flag = government_is_tribal
+		}
+		culture = { has_cultural_pillar = carnm_ethos_erotic }
+	}
+	
+	is_valid = {
+		NOT = {
+			government_has_flag = government_is_tribal
+		}
+		culture = { has_cultural_pillar = carnm_ethos_erotic }
+	}
+	
+	cost = {
+		prestige = {
+			add = 500
+		}
+	}
+	
+	level_perk = {
+		court_grandeur = 1
+		owner_modifier = {
+		    stress_loss_mult = 0.15
+		}
+	}
+	
+	level_perk = {
+		court_grandeur = 4
+		owner_modifier = {
+		    monthly_prestige_gain_mult = 0.1
+		}
+	}
+	
+	level_perk = {
+		court_grandeur = 7
+		owner_modifier = {
+		}
+		owner_modifier_description = carnm_unlocks_invite_waifus_decision_desc
+	}
+	
+	level_perk = {
+		court_grandeur = 10
+		owner_modifier = {
+			max_personal_schemes_add = 1
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+		add = {
+			if = {
+				limit = {
+		            culture = { has_cultural_pillar = carnm_ethos_erotic }
+				}
+				add = 100
+            }
+		}
+	}
+}

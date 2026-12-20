@@ -1,0 +1,49 @@
+﻿doctrine_clerical_function_prostitution = {
+	doctrine_group_type = doctrine_clerical_function
+	index = 3
+	divergence = 5
+
+	can_pick = {
+		custom_description = {
+			text = must_select_carnal_exaltation
+			OR = {
+				tenet:tenet_carnal_exaltation = { is_in_list = selected_doctrines }
+				doctrine:carnd_doctrine_lust_exalted = { is_in_list = selected_doctrines }
+				doctrine:carnd_doctrine_lust_mystical = { is_in_list = selected_doctrines }
+			}
+		}
+		custom_description = {
+			text = ADULTERY_MUST_BE_FULLY_ACCEPTED
+			NOR = {
+				doctrine:doctrine_adultery_women_crime = { is_in_list = selected_doctrines }
+				doctrine:doctrine_adultery_women_shunned = { is_in_list = selected_doctrines }
+				doctrine:doctrine_adultery_men_crime = { is_in_list = selected_doctrines }
+				doctrine:doctrine_adultery_men_shunned = { is_in_list = selected_doctrines }
+			}
+		}
+		custom_description = {
+			text = PROSTITUTION_MUST_BE_FULLY_ACCEPTED
+			NOR = {
+				doctrine:carn_doctrine_prostitution_crime = { is_in_list = selected_doctrines }
+				doctrine:carn_doctrine_prostitution_shunned = { is_in_list = selected_doctrines }
+			}
+		}
+	}
+	is_shown = {
+		NOT = { has_game_rule = carn_prostitution_content_disabled }
+	}
+	clergy_modifier = {
+		domain_tax_same_faith_mult_even_if_baron = 0.01
+		popular_opinion_add_even_if_baron = 10
+	}
+	parameters = {
+		clergy_can_whore
+	}
+	piety_cost = {
+		value = faith_doctrine_cost_low
+		if = {
+			limit = { has_doctrine = doctrine_clerical_function_prostitution }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+}

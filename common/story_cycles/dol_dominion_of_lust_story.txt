@@ -1,0 +1,14 @@
+﻿story_dominion_of_lust = { # Placeholder - for now
+	on_setup = {
+		story_owner = {
+		}
+	}
+	on_owner_death = {
+		end_story = yes
+	}
+	on_end = {
+	}
+	effect_group = {
+		days = 10	
+	}
+}

@@ -1,0 +1,14 @@
+﻿outerworld_increase_grace_effect = {
+	global = GAIN_GRACE
+	global_neg = LOSE_GRACE
+	first = GAIN_GRACE
+	first_neg = LOSE_GRACE
+	third = GAIN_GRACE
+	third_neg = LOSE_GRACE
+	global_past = GAIN_GRACE_PAST
+	global_past_neg = LOSE_GRACE_PAST
+	first_past = GAIN_GRACE_PAST
+	first_past_neg = LOSE_GRACE_PAST
+	third_past = GAIN_GRACE_PAST	
+	third_past_neg = LOSE_GRACE_PAST
+}

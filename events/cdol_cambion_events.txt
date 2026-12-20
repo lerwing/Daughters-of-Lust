@@ -1,0 +1,448 @@
+﻿namespace = cdol_cambion
+
+cdol_cambion.0001 = { # Index recent male sex partners to take semen from
+	hidden = yes
+
+	trigger = {
+		cdol_has_succubus_powers_trigger = yes
+		scope:carn_sex_partner = { 
+			cdol_has_succubus_powers_trigger = no 
+			is_female = yes
+		}
+		has_character_flag = incubus_mode
+		NOT = { has_game_rule = cdol_cambion_creation_disabled }
+	}
+
+	immediate = {
+		save_scope_as = succubus
+		# 0.15 change - option to remove negative trait from cambion.
+		if = {
+			limit = { has_game_rule = cdol_cambion_negative_enabled }
+			create_character = {
+				template = incubus_receptacle
+				location = root.location
+				faith = root.faith
+				culture = root.culture
+				dynasty = none
+				save_scope_as = incubus_receptacle
+			}
+		}
+		else = {
+			create_character = {
+				template = incubus_receptacle_undeformed
+				location = root.location
+				faith = root.faith
+				culture = root.culture
+				dynasty = none
+				save_scope_as = incubus_receptacle
+			}
+		}
+		#scope:carn_sex_partner = { save_scope_as = cambion_father }
+		debug_log = "cambion father created"
+		scope:incubus_receptacle = { # lmao
+			copy_inheritable_appearance_from = scope:succubus
+			change_first_name = { template_character = scope:succubus }
+		}
+		scope:succubus = { 
+			add_character_flag = {
+				flag = cambion_implanter 
+				days = 300
+			}
+		}
+		# if = { 
+			# limit = { scope:carn_sex_partner = { is_male = yes } }
+			# scope:carn_sex_partner = {
+				# save_scope_as = cambion_father 
+			# }
+		# }
+		scope:carn_sex_partner = {
+			if = {
+				limit = { can_have_children = yes }
+				make_pregnant_no_checks = {
+					father = scope:incubus_receptacle
+				}
+			}
+			add_character_flag = {
+				flag = cambion_mother
+				days = 300
+			}
+			random_list = {
+				4 = { # Use vanilla flag 
+					add_character_flag = birth_child_will_become_sickly
+				}
+				2 = {}
+			}
+			set_variable = {
+				name = succubus_partner
+				value = scope:succubus
+				days = 300
+			}
+			#remove_from_list = temp_sex_partner_list
+		}
+		scope:incubus_receptacle = { # kill off the incubus receptacle - it did its job.
+			death = {
+				death_reason = death_vanished
+			}
+		}
+	}
+}
+
+cdol_cambion.0004 = { # Give cambion trait to child of mother of cambion
+	hidden = yes
+
+	trigger = {
+		AND = {
+			exists = mother
+			mother = {
+				has_character_flag = cambion_mother
+			}
+		}
+	}
+
+	immediate = {
+		scope:mother = {
+			add_to_variable_list = {
+				name = succubus_cambion_children
+				target = scope:child	
+			}
+			random_owned_story ?= {
+				type = dol_succubus_story
+				add_to_variable_list = {
+					name = succubus_children
+					target = scope:child
+				}
+				add_to_variable_list = {
+					name = succubus_cambion_children
+					target = scope:child
+				}
+			}
+		}
+		scope:mother.var:succubus_partner = {
+			add_to_variable_list = {
+				name = succubus_cambion_children
+				target = scope:child	
+			}
+			random_owned_story ?= {
+				type = dol_succubus_story
+				add_to_variable_list = {
+					name = succubus_children
+					target = scope:child
+				}
+				add_to_variable_list = {
+					name = succubus_cambion_children
+					target = scope:child
+				}
+			}
+			save_scope_as = succubus
+			add_hook = {
+				target = scope:child
+				type = cdol_cambion_hook
+			}	
+			remove_character_flag = cambion_implanter
+			if = {
+				limit = {
+					has_trait = cdol_succubus
+				}
+				random_list = { # Rebalancing, since there are more ways for you to get XP now.
+					5 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_matriarch 
+							value = 2
+						} 
+					}
+					65 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_matriarch 
+							value = 1
+						} 
+					}
+					30 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_matriarch 
+							value = 0
+						} 
+					}
+				}
+			}	
+			if = { 
+				limit = { any_secret = { secret_type = cdol_secret_succubus } }
+				change_variable = { # Count, to increment track xp when trait is finally revealed
+					name = cdol_matriarch_count
+					add = 1
+				}
+			}
+			trigger_event = cdol_cambion.0005 # notify demon child
+			if = { # Cheevos
+				limit = {
+					is_ai = no
+				}
+				set_global_variable = cdol_achievements_02
+			}	
+		}
+		scope:child = { 
+			set_variable = {
+				name = succubus_father
+				value = scope:succubus			
+			}
+			add_trait = cdol_cambion 
+			if = { # Low chance of inheriting succubus ancestry
+				limit = { is_female = yes }
+				random_list = {
+					80 = {
+					}
+					20 = {
+						add_character_flag = cdol_has_succubus_ancestry					
+					}
+				}
+			}
+		}
+		# every_ruler = {
+			# limit = { has_character_flag = cambion_implanter }
+			# add_hook = {
+				# target = scope:child
+				# type = cdol_cambion_hook
+			# }
+			# remove_character_flag = cambion_implanter
+			# trigger_event = cdol_cambion.0005 # notify demon child
+			# if = { # Cheevos
+				# limit = {
+					# is_ai = no
+				# }
+				# set_global_variable = cdol_achievements_02
+			# }
+		# }
+		# every_player = { # Failsafe just in case player isn't a ruler, somehow.
+			# limit = { 
+				# has_character_flag = cambion_implanter 
+				# NOT = { has_hook = scope:child }
+			# }
+			# add_hook = {
+				# target = scope:child
+				# type = cdol_cambion_hook
+			# }	
+			# remove_character_flag = cambion_implanter
+			# trigger_event = cdol_cambion.0005 # notify demon child
+			# if = { # Cheevos
+				# limit = {
+					# is_ai = no
+				# }
+				# set_global_variable = cdol_achievements_02
+			# }		
+		# }
+	}
+}
+
+cdol_cambion.0005 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_cambion.0005.t
+	desc = cdol_cambion.0005.desc
+	theme = cdol_succubus
+	override_background = { reference = bedchamber }
+
+	left_portrait = {
+		character = root
+		animation = newborn
+	}
+
+	lower_left_portrait = {
+		character = scope:child
+	}
+
+	option = {
+		name = cdol_cambion.0005.a
+	}
+}
+
+cdol_cambion.0006 = { # Give succubus ancestry to child of succubus
+	hidden = yes
+
+	trigger = {
+		exists = mother
+		OR = {	
+			mother = { cdol_is_succubus_trigger = yes } 
+			AND = {
+				exists = var:futa_preg_father
+				var:futa_preg_father = { cdol_is_succubus_trigger = yes } # Phaze's Futanari Mod			
+			}
+		}
+		scope:child = { is_female = yes }
+	}
+
+	immediate = {
+		scope:child = { 
+			add_character_flag = cdol_has_succubus_ancestry	
+		}
+	}
+}
+
+# Witch offers you to provide a "demon child" - Cambion tutorial event
+cdol_cambion.0100 = { 
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_cambion.0100.t
+	desc = cdol_cambion.0100.desc
+	theme = cdol_succubus
+
+	left_portrait = {
+		character = root
+		animation = flirtation_left
+	}
+
+	lower_center_portrait = {
+		character = scope:test_peasant
+	}
+
+	right_portrait = {
+		character = scope:cambion_witch
+		animation = flirtation
+	}
+
+	immediate = {
+		create_character = {
+			template = cambion_witch_character
+			## 0.16 fix
+			faith = root.faith
+			location = root.location
+			culture = root.culture
+			## 0.16 fix
+			dynasty = none
+			save_scope_as = cambion_witch
+		}
+		create_character = {
+			template = peasant_character
+			location = root.location
+			faith = root.faith
+			culture = root.culture
+			dynasty = none
+			gender = male
+			save_scope_as = test_peasant
+		}
+		# scope:cambion_witch = { fix_starter_character_traits_effect = yes }
+	}
+
+	option = { # Sure
+		name = cdol_cambion.0100.a
+		carn_sex_scene_no_pregnancy_effect = yes
+		save_scope_value_as = { name = carn_hide_sex_scene_event value = yes }
+        show_as_tooltip = {
+            carn_had_sex_with_effect_v2 = {
+                PARTNER = scope:test_peasant
+            }
+        }
+        carn_sex_scene_effect_v2 = {
+            PARTNER = scope:test_peasant
+        }
+		add_character_flag = { # cambions
+			flag = incubus_mode
+			days = 30
+		}
+		ai_chance = {
+			base = 10
+		}
+		trigger_event = {
+			id = cdol_cambion.0101
+			days = 1
+		}
+	}
+
+	option = { # Thanks for offering but no
+		name = cdol_cambion.0100.b
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+cdol_cambion.0101 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_cambion.0101.t
+	desc = cdol_cambion.0101.desc
+	theme = cdol_succubus
+
+	left_portrait = {
+		character = root
+		animation = flirtation_left
+	}
+
+	right_portrait = {
+		character = scope:cambion_witch
+		animation = flirtation
+	}	
+
+	option = { # Hell yeah
+		name = cdol_cambion.0101.a
+		custom_tooltip = cdol_cambion.0101.a.tt
+		ai_chance = {
+			base = 10
+		}
+        show_as_tooltip = {
+            carn_had_sex_with_effect_v2 = {
+                PARTNER = scope:cambion_witch
+            }
+        }
+        carn_sex_scene_effect_v2 = {
+            PARTNER = scope:cambion_witch
+        }
+        hidden_effect = {
+        	scope:test_peasant = {
+        	    carn_had_sex_with_effect_v2 = {
+         	       PARTNER = scope:cambion_witch
+         	 	}        	
+        	}
+        }
+	}
+
+	after = {
+		trigger_event = {
+			id = cdol_cambion.0102
+			days = 300
+		}
+	}
+}
+
+cdol_cambion.0102 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_cambion.0102.t
+	desc = cdol_cambion.0102.desc
+	theme = cdol_succubus
+
+	left_portrait = {
+		character = root
+		animation = flirtation_left
+	}
+
+	lower_center_portrait = {
+		character = scope:cambion_produce
+	}
+
+	right_portrait = {
+		character = scope:cambion_witch
+		animation = flirtation
+	}	
+
+	immediate = {
+		scope:cambion_witch = {
+			random_child = {
+				limit = {
+					has_trait = cdol_cambion
+				}
+				save_scope_as = cambion_produce
+			}
+		}
+	}
+
+	option = { # That was educational
+		name = cdol_cambion.0102.a
+		ai_chance = {
+			base = 10
+		}
+		add_courtier = scope:cambion_witch
+		add_gold = 50 # Turns out 250 gold is a fuckton
+	}
+}

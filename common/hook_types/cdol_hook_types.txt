@@ -1,0 +1,36 @@
+﻿cdol_hypnotize_hook = {
+	strong = yes
+	on_used = {
+		# Hypnotize
+		send_interface_toast = {
+			title = on_hook_used.tt.hypnotized
+			left_icon = scope:target
+			scope:target = {
+				add_stress = medium_stress_gain
+			}
+		}
+	}
+}
+
+cdol_cambion_hook = {
+	strong = yes
+	on_used = {
+		scope:target = {
+			add_stress = medium_stress_gain
+		}
+	}
+}
+
+dol_ntls_charm_hook = {
+	perpetual = yes
+	on_used = {
+		# Hypnotize
+		send_interface_toast = {
+			title = on_hook_used.tt.ntls_charmed
+			left_icon = scope:target
+			scope:target = {
+				add_stress = medium_stress_gain
+			}
+		}
+	}
+}

@@ -1,0 +1,86 @@
+﻿cdol_special_tolerance = {
+	category = "not_creatable"
+
+	is_available_on_create = {
+		OR = {
+			has_doctrine = special_doctrine_cdol_steppe_tolerance
+			has_doctrine = special_doctrine_cdol_khadimist_tolerance
+			has_doctrine = special_doctrine_cdol_norse_tolerance
+		}
+	}
+	divergence = category
+}
+
+cdol_special_faith_type = {
+	category = "not_creatable"
+
+	is_available_on_create = {
+		OR = {
+			has_doctrine = special_doctrine_cdol_is_leananic_faith
+			has_doctrine = special_doctrine_cdol_is_umay_lilithist_faith
+			has_doctrine = special_doctrine_cdol_is_valfreya_faith
+			has_doctrine = special_doctrine_cdol_is_dol_lilityadharma_faith
+			has_doctrine = special_doctrine_cdol_is_lilithism_faith
+		}
+	}
+	divergence = category
+}
+
+cdol_wasteland_tolerance = {
+	category = "not_creatable"
+	is_available_on_create = {
+		OR = {
+			has_doctrine = special_doctrine_cdol_wasteland_tolerance
+			has_doctrine = special_doctrine_cdol_wasteland_reverse_tolerance
+		}
+	}
+	divergence = category
+}
+
+cdol_inward_perfection = { # It's basically Mendicant Preachers, but for endgame Shambhala
+	category = "special"
+	is_available_on_create = {
+		has_doctrine = cdol_inward_perfection_doctrine
+	}
+	divergence = category
+}
+
+cdol_succubus_opinion_doctrine = { # Special means to finetune succubi virtue/sin outside of the witchcraft thing
+	category = "special"
+	is_available_on_create = {
+		OR = {
+			has_doctrine = cdol_succubus_opinion_doctrine_good
+			has_doctrine = cdol_succubus_opinion_doctrine_bad
+			has_doctrine = cdol_succubus_opinion_leanan_sidhe
+			has_doctrine = cdol_succubus_opinion_hermaphrodite
+			has_doctrine = cdol_succubus_opinion_steppe
+		}
+	}
+	divergence = category
+}
+
+cdol_dummy_doctrine = {
+	category = "special"
+
+	is_available_on_create = {
+		always = no
+	}
+
+	divergence = sequence
+}
+
+# Ported from Carnalitas Dei
+carnd_doctrine_lust = {
+	category = "main_group"
+	divergence = sequence
+}
+
+# Dummy category that doesn't do anything, but if loaded with MM should give these faiths predefined doctrines
+# Ideally replaced by MM's own, since this is further up in load order.
+mz_doctrine_lesbian_category = {
+	category = "not_creatable"
+	is_available_on_create = {
+		always = no
+	}
+	divergence = sequence
+}

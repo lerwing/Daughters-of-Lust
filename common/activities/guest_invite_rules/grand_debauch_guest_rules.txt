@@ -1,0 +1,94 @@
+﻿activity_invite_rule_rulers_spouses = {
+	effect = {
+		top_liege ?= {
+			every_neighboring_and_across_water_top_liege_realm_owner = {
+				every_spouse = {
+					limit = {
+						# Remove diarchs from the list.
+						bannable_serving_diarch_trigger = no
+					}
+					add_to_list = characters
+				}
+			}
+		}
+	}	
+}
+
+activity_invite_rule_vassal_spouses = {
+	effect = {
+		every_vassal = {
+			every_spouse = {
+				limit = {
+					# Remove diarchs from the list.
+					bannable_serving_diarch_trigger = no
+				}
+				add_to_list = characters
+			}
+		}
+	}
+}
+
+activity_invite_rule_fellow_vassals_spouses = {
+	effect = {
+		liege ?= {
+			every_vassal = {
+				every_spouse = {
+					limit = {
+						# Remove diarchs from the list.
+						bannable_serving_diarch_trigger = no
+					}
+					add_to_list = characters
+				}
+			}
+		}
+	}
+}
+
+activity_invite_rule_prostitutes = {
+	effect = {
+		every_courtier = {
+			limit = {
+				# Remove diarchs from the list.
+				bannable_serving_diarch_trigger = no	
+				has_trait = lifestyle_prostitute			
+			}
+			add_to_list = characters
+		}
+		every_pool_guest = {
+			limit = {
+				# Remove diarchs from the list.
+				bannable_serving_diarch_trigger = no
+				has_trait = lifestyle_prostitute
+			}
+			add_to_list = characters
+		}
+		every_foreign_court_guest = {
+			limit = {
+				# Remove diarchs from the list.
+				bannable_serving_diarch_trigger = no
+				has_trait = lifestyle_prostitute
+			}
+			add_to_list = characters
+		}
+	}	
+}
+
+# activity_invite_rule_remove_men = {
+	# effect = {
+		# every_in_list = {
+			# list = characters
+			# limit = { is_male = yes }
+			# remove_from_list = characters
+		# }
+	# }
+# }
+# 
+# activity_invite_rule_remove_women = {
+	# effect = {
+		# every_in_list = {
+			# list = characters
+			# limit = { is_female = yes }
+			# remove_from_list = characters
+		# }
+	# }
+# }

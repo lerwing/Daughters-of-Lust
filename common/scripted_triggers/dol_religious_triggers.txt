@@ -1,0 +1,69 @@
+﻿# Character/faith scope
+## No longer the case with BGA, is now rite scope
+dol_is_lilithist_faith_in_general = {
+	OR = {
+		religion = religion:carnd_lilith_religion
+		faith = {
+			has_doctrine = special_doctrine_cdol_is_leananic_faith
+			has_doctrine = special_doctrine_cdol_is_umay_lilithist_faith
+			has_doctrine = special_doctrine_cdol_is_valfreya_faith
+			has_doctrine = special_doctrine_cdol_is_dol_lilityadharma_faith
+			has_doctrine = special_doctrine_cdol_is_lilithism_faith
+		}
+		OR = {
+			rite_has_doctrine = special_doctrine_cdol_is_leananic_faith
+			rite_has_doctrine = special_doctrine_cdol_is_umay_lilithist_faith
+			rite_has_doctrine = special_doctrine_cdol_is_valfreya_faith
+			rite_has_doctrine = special_doctrine_cdol_is_dol_lilityadharma_faith
+			rite_has_doctrine = special_doctrine_cdol_is_lilithism_faith
+		}
+		# religion = religion:carnd_lilith_pagan_religion
+		# religion = religion:carnd_lilith_sinitic_religion
+		# religion = religion:dol_lilith_dharmic_religion
+	}
+}
+
+# From Adroit's Divine Prostitution
+can_have_bishop_theocratic_succession_law_trigger = {
+	OR = {
+		is_theocratic_lessee = yes
+		government_has_flag = government_is_theocracy
+	}
+	NOT = { rite = { rite_has_doctrine = doctrine_clerical_function_prostitution } }
+}
+
+can_have_whore_bishop_theocratic_succession_law_trigger = {
+	AND = {
+		OR = {
+			is_theocratic_lessee = yes
+			government_has_flag = government_is_theocracy
+		}
+		rite = { rite_has_doctrine = doctrine_clerical_function_prostitution }
+	}
+}
+
+# Divine Prostitution
+smdp_has_sex_blocking_trigger = {
+	OR = {
+		has_trait = consumption
+		has_trait = pneumonic
+		has_trait = typhus
+		has_trait = smallpox
+		has_trait = bubonic_plague
+		has_trait = leper
+		has_trait = incapable
+		has_trait = infirm
+	}
+}
+
+#should be set to or above adult age
+smdp_character_is_age_acceptable = {
+	age >= 16
+}
+smdp_character_is_adroit_child = {
+	OR = {
+		has_trait = adroit_child_of_god
+		has_trait = adroit_child_of_a_priestess
+		has_trait = adroit_child_of_a_priestess_elevated
+	}
+}

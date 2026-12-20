@@ -1,0 +1,178 @@
+﻿e_cdol_eden = {
+	color = { 153 25 25 }
+	#definite_form = yes
+	# ruler_uses_title_name = no
+
+	capital = c_baghdad
+
+	# no_automatic_claims = yes
+	# always_follows_primary_heir = yes
+	# destroy_if_invalid_heir = yes
+	can_be_named_after_dynasty = no
+
+	can_create = {
+		rule_title_creation_imperial_power_projection_title_creation_trigger = yes
+		cdol_is_succubus_trigger = yes
+	}
+}
+
+k_dilmun = {
+	color = { 25 25 25 }
+	# definite_form = yes
+	# ruler_uses_title_name = no
+
+	capital = c_uwal
+
+	# no_automatic_claims = yes
+	# always_follows_primary_heir = yes
+	# destroy_if_invalid_heir = yes
+
+	# can_create = {
+		# cdol_is_succubus_trigger = yes
+	# }
+}
+
+e_cdol_shambhala = {
+	color = { 25 153 200 }
+	#definite_form = yes
+	# ruler_uses_title_name = no
+
+	capital = c_lhasa
+
+	# no_automatic_claims = yes
+	# always_follows_primary_heir = yes
+	# destroy_if_invalid_heir = yes
+
+	can_create = {
+		rule_title_creation_imperial_power_projection_title_creation_trigger = yes
+		cdol_is_succubus_trigger = yes
+	}
+}
+
+k_cdol_shadow_isles = {
+	color = { 71 9 125 }
+	capital = c_outer_hebrides
+
+	d_ynys_wyth = {
+		color = { 250 10 90 }
+		capital = c_isle_of_wight
+	}
+
+	d_ynys_mon = {
+ 		color = { 85 0 0 }
+  		cultural_names = {
+ 			name_list_norman = cn_anglesey
+ 			name_list_english = cn_anglesey
+ 		}
+ 		capital = c_anglesey
+	}
+}
+
+d_cdol_ys = {
+	color = { 69 97 97 }
+	capital = c_french_leon
+}
+
+k_cdol_hesperides = {
+	color = { 25 18 180 }
+	capital = c_gharb
+}
+
+k_cdol_oponskoye = {
+	color = { 200 220 250 }
+	capital = c_kargopol
+	definite_form = yes	
+}
+
+h_cdol_shambhala = {
+	color = { 25 153 200 }
+
+	capital = c_lhasa
+	
+	can_create = {
+		rule_title_creation_imperial_power_projection_title_creation_trigger = yes
+		cdol_is_succubus_trigger = yes
+	}
+	e_cdol_u_tsang = {
+		color = { 3 144 252 }
+		can_create = {
+			rule_title_creation_imperial_power_projection_title_creation_trigger = yes
+		}
+		capital = c_zetang
+	}
+
+	e_cdol_amdo = {
+		color = { 70 40 105 }
+		can_create = {
+			rule_title_creation_imperial_power_projection_title_creation_trigger = yes
+		}
+		capital = c_xining
+	}
+
+  	e_cdol_khotan = {
+  		color = { 150 120 200 }
+  		can_create = {
+			rule_title_creation_imperial_power_projection_title_creation_trigger = yes
+		}
+  		capital = c_khotan
+  	}
+
+	e_himalaya = {
+		# Uses Lhomon color instead since Himalaya color is too close to Tibet
+		color = { 150 196 35 }
+  		can_create = {
+			rule_title_creation_imperial_power_projection_title_creation_trigger = yes
+		}
+		capital = c_kathmandu
+	}
+}
+
+h_dol_gokturk = {
+	color = { 127 51 2 }
+	definite_form = yes
+	can_use_nomadic_naming = no
+	capital = c_suyab
+
+	can_create = {
+		rule_title_creation_imperial_power_projection_title_creation_trigger = yes
+	}
+	# e_caspian-pontic_steppe
+	# e_tartaria
+	# e_turan
+	# will use the e_cdol_khotan in Shambhala title (+ Xia?)
+	# Fanyang/Youzhou - "empire" title to bundle together the northern Chinese kingdoms
+	## Daibei, Youji, Raole, Khitan (excl. Liaodong, which will go to Balhae instead)
+	e_dol_fanyang = {
+		color = { 160 80 60 }
+  		can_create = {
+			rule_title_creation_imperial_power_projection_title_creation_trigger = yes
+		}
+		# This is actually modern day Beijing!
+		capital = c_youzhou
+	}
+	# "Gansu" - here in case you don't want to form the Tarim empire in the Shambhala
+	## This will bundle in Hexi and Xia 
+	## alt. Ganzhou? Hexi?
+	e_dol_gansu = {
+		color = { 150 110 70 }
+		capital = c_liangzhou		
+	}
+	# e_"gokturk"
+	# Functionally, this is the Western half - later expansion will actually make it swole
+	e_dol_gokturk = {
+		color = { 127 51 2 }
+		definite_form = yes
+		can_use_nomadic_naming = no
+		capital = c_suyab
+	}
+}
+
+# e_buryatia
+## Here to contain the other titles once we bisect Mongolia to toss it into the Gokturk hegemony
+e_dol_buryatia = {
+	can_create = {
+		rule_title_creation_imperial_power_projection_title_creation_trigger = yes
+	}
+	color = { 50 115 160 }
+	capital = c_ulan_ude	
+}

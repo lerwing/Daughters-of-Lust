@@ -1,0 +1,218 @@
+﻿### 0.15 - EXPERIMENTAL
+cdol_lilith_bloodline = { 
+	shown_in_ruler_designer = no
+	intrigue = 2
+	carnd_lilith_religion_opinion = 5
+	# carnd_lilith_pagan_religion_opinion = 5
+	# carnd_lilith_sinitic_religion_opinion = 5
+	# dol_lilith_dharmic_religion_opinion = 5
+	fertility = 0.25
+	
+	flag = cdol_has_succubus_ancestry
+	flag = no_message
+	flag = bloodline_trait
+	flag = hidden_trait
+	flag = female_character_bloodline
+
+	inherit_chance = 100
+	parent_inheritance_sex = female
+	child_inheritance_sex = female
+
+	desc = { #The description is not shown. it is used to hide/show appropriately
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_cdol_lilith_bloodline_desc_switch
+			}
+			desc = dol_bloodline_desc_no
+		}
+	}	
+}
+
+cdol_lust_sovereign_bloodline = { 
+	shown_in_ruler_designer = no
+	stewardship = 1
+	legitimacy_gain_mult = 0.15
+	carnd_lilith_religion_opinion = 5
+	# carnd_lilith_pagan_religion_opinion = 5
+	# carnd_lilith_sinitic_religion_opinion = 5
+	# dol_lilith_dharmic_religion_opinion = 5
+	monthly_dynasty_prestige_mult = 0.025
+	
+	flag = cdol_has_succubus_ancestry
+	flag = no_message
+	flag = bloodline_trait
+	flag = hidden_trait
+	flag = female_character_bloodline
+	inherit_chance = 100
+	parent_inheritance_sex = female
+	child_inheritance_sex = female
+
+	desc = { #The description is not shown. it is used to hide/show appropriately
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_cdol_lust_sovereign_bloodline_desc_switch
+			}
+			desc = dol_bloodline_desc_no
+		}
+	}	
+}
+
+cdol_helen_bloodline = { 
+	shown_in_ruler_designer = no
+	attraction_opinion = 10
+	greek_opinion = 5
+	trojan_opinion = 5
+	macedonian_opinion = 5
+	
+	flag = cdol_has_succubus_ancestry
+	flag = no_message
+	flag = bloodline_trait
+	flag = hidden_trait
+	flag = female_character_bloodline
+
+	inherit_chance = 100
+	parent_inheritance_sex = female
+	child_inheritance_sex = female
+
+	desc = { #The description is not shown. it is used to hide/show appropriately
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_cdol_helen_bloodline_desc_switch
+			}
+			desc = dol_bloodline_desc_no
+		}
+	}	
+}
+
+cdol_sheba_bloodline = { 
+	shown_in_ruler_designer = no
+	attraction_opinion = 10
+	ethiopian_opinion = 5
+	bedouin_opinion = 5
+	yemeni_opinion = 5
+	
+	flag = cdol_has_succubus_ancestry
+	flag = no_message
+	flag = bloodline_trait
+	flag = hidden_trait
+	flag = female_character_bloodline
+
+	inherit_chance = 100
+	parent_inheritance_sex = female
+	child_inheritance_sex = female
+
+	desc = { #The description is not shown. it is used to hide/show appropriately
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_cdol_sheba_bloodline_desc_switch
+			}
+			desc = dol_bloodline_desc_no
+		}
+	}	
+}
+
+asena_steppe_wolf_trait = {
+	category = fame
+	icon = "asena_steppe_wolf_trait.dds"
+
+	shown_in_ruler_designer = no
+
+	dynasty_opinion = 10
+	steppe_travel_danger = -100
+	supply_duration = 0.5
+	character_travel_speed = 15
+	monthly_income_mult = 0.05
+	herd_capacity_mult = 0.3
+	herd_gain_mult = 0.25
+	prowess = 3
+	health = 1
+	monthly_prestige = 2
+	siege_phase_time = -0.1
+	men_at_arms_limit = 2
+	knight_limit = 5
+	no_prowess_loss_from_age = yes
+
+	# AI Values
+	ai_vengefulness = 100
+	ai_energy = 10
+	ai_boldness = 100
+	# govern war through Asena's story instead
+	ai_war_chance = -100
+	ai_honor = -20
+	monthly_track_xp_degradation = { change = -0.125 }
+	desc = { #The description is not shown. it is used to hide/show appropriately
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = asena_steppe_wolf_trait_desc
+			}
+			desc = asena_steppe_wolf_trait_desc_character
+		}
+	}	
+
+	track = {
+		25 = {
+			martial = 1
+			steppe_attrition_mult = -0.1
+			steppe_advantage = 2
+			steppe_supply_limit_mult = 0.1
+			same_culture_opinion = 5
+			herd_capacity_mult = 0.3
+			herd_gain_mult = 0.25
+			siege_phase_time = -0.1
+			monthly_prestige = 0.5
+		}
+		50 = {
+			martial = 1
+			steppe_attrition_mult = -0.2
+			steppe_advantage = 3
+			steppe_supply_limit_mult = 0.2
+			same_culture_opinion = 5
+			herd_capacity_mult = 0.3
+			herd_gain_mult = 0.25
+			siege_phase_time = -0.1
+			monthly_prestige = 0.5
+		}
+		75 = {
+			martial = 2
+			prowess = 1
+			steppe_attrition_mult = -0.2
+			steppe_advantage = 1
+			max_combat_roll = 2
+			steppe_supply_limit_mult = 0.2
+			same_culture_opinion = 5
+			dread_baseline_add = 5
+			herd_capacity_mult = 0.3
+			herd_gain_mult = 0.25
+			siege_phase_time = -0.1
+			monthly_prestige = 0.5
+		}	
+		100 = {
+			martial = 2
+			prowess = 1
+			steppe_supply_limit_mult = 0.1
+			same_culture_opinion = 5
+			uncontrolled_province_advantage = 5
+			raid_speed = 0.5
+			dread_baseline_add = 15
+			herd_capacity_mult = 0.3
+			herd_gain_mult = 0.25
+			siege_phase_time = -0.1
+			monthly_prestige = 0.5
+		}
+	}
+}

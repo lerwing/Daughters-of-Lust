@@ -1,0 +1,2682 @@
+﻿namespace = cdol_outerworld
+cdol_outerworld.0001 = {
+	hidden = yes	
+	scope = none
+	immediate = {
+		if = {
+			limit = { 
+				global_var:cdol_outerworld_phase ?= flag:EPICUREAN
+			}
+			random_list = {
+				100 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_very_low
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_low
+					}					
+				}
+				200 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_average
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_high
+					}					
+				}
+				100 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_very_high
+					}					
+				}
+			}
+		}
+		if = {
+			limit = { 
+				global_var:cdol_outerworld_phase ?= flag:STABLE
+			}
+			random_list = {
+				100 = {
+					change_global_variable = {
+						name = outerworld_epicurean_phase_progress
+						add = outerworld_phase_progress_very_low
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_epicurean_phase_progress
+						add = outerworld_phase_progress_low
+					}					
+				}
+				200 = {
+					change_global_variable = {
+						name = outerworld_epicurean_phase_progress
+						add = outerworld_phase_progress_average
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_epicurean_phase_progress
+						add = outerworld_phase_progress_high
+					}					
+				}
+				100 = {
+					change_global_variable = {
+						name = outerworld_epicurean_phase_progress
+						add = outerworld_phase_progress_very_high
+					}					
+				}
+			}		
+		}
+		if = {
+			limit = {
+				global_var:cdol_outerworld_phase ?= flag:STABLE
+			}
+			random_list = {
+				100 = {
+					change_global_variable = {
+						name = outerworld_discord_phase_progress
+						add = outerworld_phase_progress_very_low
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_discord_phase_progress
+						add = outerworld_phase_progress_low
+					}					
+				}
+				200 = {
+					change_global_variable = {
+						name = outerworld_discord_phase_progress
+						add = outerworld_phase_progress_average
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_discord_phase_progress
+						add = outerworld_phase_progress_high
+					}					
+				}
+				100 = {
+					change_global_variable = {
+						name = outerworld_discord_phase_progress
+						add = outerworld_phase_progress_very_high
+					}					
+				}
+			}				
+		}
+		if = {
+			limit = { 
+				global_var:cdol_outerworld_phase ?= flag:DISCORD
+			}
+			random_list = {
+				100 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_very_low
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_low
+					}					
+				}
+				200 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_average
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_high
+					}					
+				}
+				100 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_very_high
+					}					
+				}
+			}		
+		}
+		if = {
+			limit = { 
+				global_var:cdol_outerworld_phase ?= flag:DISCORD
+			}
+			random_list = {
+				100 = {
+					change_global_variable = {
+						name = outerworld_strife_phase_progress
+						add = outerworld_phase_progress_very_low
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_strife_phase_progress
+						add = outerworld_phase_progress_low
+					}					
+				}
+				200 = {
+					change_global_variable = {
+						name = outerworld_strife_phase_progress
+						add = outerworld_phase_progress_average
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_strife_phase_progress
+						add = outerworld_phase_progress_high
+					}					
+				}
+				100 = {
+					change_global_variable = {
+						name = outerworld_strife_phase_progress
+						add = outerworld_phase_progress_very_high
+					}					
+				}
+			}			
+		}
+		# Strife has no progression. Or maybe yes. idk.
+		if = {
+			limit = { 
+				global_var:cdol_outerworld_phase ?= flag:STRIFE
+			}
+			random_list = {
+				150 = {
+					change_global_variable = {
+						name = outerworld_strife_struggle_ticker
+						add = -3
+					}					
+				}			
+				150 = {
+					change_global_variable = {
+						name = outerworld_strife_struggle_ticker
+						add = -2
+					}					
+				}
+				100 = {
+					change_global_variable = {
+						name = outerworld_strife_struggle_ticker
+						add = -1
+					}					
+				}
+				50 = {
+					change_global_variable = {
+						name = outerworld_strife_struggle_ticker
+						add = 0
+					}					
+				}
+				100 = {
+					change_global_variable = {
+						name = outerworld_strife_struggle_ticker
+						add = 1
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_strife_struggle_ticker
+						add = 2
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_strife_struggle_ticker
+						add = 3
+					}					
+				}				
+			}	
+		}		
+		if = {
+			limit = { 
+				global_var:cdol_outerworld_phase ?= flag:ECLIPSE
+			}
+			random_list = {
+				100 = {
+					change_global_variable = {
+						name = outerworld_dawn_phase_progress
+						add = outerworld_phase_progress_very_low
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_dawn_phase_progress
+						add = outerworld_phase_progress_low
+					}					
+				}
+				200 = {
+					change_global_variable = {
+						name = outerworld_dawn_phase_progress
+						add = outerworld_phase_progress_average
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_dawn_phase_progress
+						add = outerworld_phase_progress_high
+					}					
+				}
+				100 = {
+					change_global_variable = {
+						name = outerworld_dawn_phase_progress
+						add = outerworld_phase_progress_very_high
+					}					
+				}
+			}
+			random_list = {
+				100 = {
+					change_global_variable = {
+						name = outerworld_dusk_phase_progress
+						add = outerworld_phase_progress_very_low
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_dusk_phase_progress
+						add = outerworld_phase_progress_low
+					}					
+				}
+				200 = {
+					change_global_variable = {
+						name = outerworld_dusk_phase_progress
+						add = outerworld_phase_progress_average
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_dusk_phase_progress
+						add = outerworld_phase_progress_high
+					}					
+				}
+				100 = {
+					change_global_variable = {
+						name = outerworld_dusk_phase_progress
+						add = outerworld_phase_progress_very_high
+					}					
+				}
+			}			
+			random_list = {
+				100 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_very_low
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_low
+					}					
+				}
+				200 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_average
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_high
+					}					
+				}
+				100 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_very_high
+					}					
+				}
+			}			
+		}
+		if = {
+			limit = { 
+				global_var:cdol_outerworld_phase ?= flag:DUSK
+			}
+			random_list = {
+				100 = {
+					change_global_variable = {
+						name = outerworld_dawn_phase_progress
+						add = outerworld_phase_progress_very_low
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_dawn_phase_progress
+						add = outerworld_phase_progress_low
+					}					
+				}
+				200 = {
+					change_global_variable = {
+						name = outerworld_dawn_phase_progress
+						add = outerworld_phase_progress_average
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_dawn_phase_progress
+						add = outerworld_phase_progress_high
+					}					
+				}
+				100 = {
+					change_global_variable = {
+						name = outerworld_dawn_phase_progress
+						add = outerworld_phase_progress_very_high
+					}					
+				}
+			}
+			random_list = {
+				100 = {
+					change_global_variable = {
+						name = outerworld_eclipse_phase_progress
+						add = outerworld_phase_progress_very_low
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_eclipse_phase_progress
+						add = outerworld_phase_progress_low
+					}					
+				}
+				200 = {
+					change_global_variable = {
+						name = outerworld_eclipse_phase_progress
+						add = outerworld_phase_progress_average
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_eclipse_phase_progress
+						add = outerworld_phase_progress_high
+					}					
+				}
+				100 = {
+					change_global_variable = {
+						name = outerworld_eclipse_phase_progress
+						add = outerworld_phase_progress_very_high
+					}					
+				}
+			}
+			random_list = {
+				100 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_very_low
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_low
+					}					
+				}
+				200 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_average
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_high
+					}					
+				}
+				100 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_very_high
+					}					
+				}
+			}	
+		}	
+		if = {
+			limit = { 
+				global_var:cdol_outerworld_phase ?= flag:DAWN
+			}
+			random_list = {
+				100 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_very_low
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_low
+					}					
+				}
+				200 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_average
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_high
+					}					
+				}
+				100 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_very_high
+					}					
+				}
+			}
+		}
+		if = {
+			limit = { 
+				global_var:cdol_outerworld_phase ?= flag:BLISS
+			}
+			random_list = {
+				100 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_very_low
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_low
+					}					
+				}
+				200 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_average
+					}					
+				}
+				150 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_high
+					}					
+				}
+				100 = {
+					change_global_variable = {
+						name = outerworld_stable_phase_progress
+						add = outerworld_phase_progress_very_high
+					}					
+				}
+			}
+		}
+
+		every_ruler = {
+			limit = {
+				cdol_is_succubus_trigger = yes
+				# Make less AI eligible for less clutter.
+				trigger_if = { 
+					limit = { is_ai = yes }
+					highest_held_title_tier >= tier_duchy
+				}
+			}
+			outerworld_increase_grace_effect = { VALUE = outerworld_passive_grace_value }
+		}	
+
+		switch = {
+			trigger = global_var:cdol_outerworld_phase
+			flag:EPICUREAN = {
+				if = {
+					limit = { 
+						global_var:outerworld_stable_phase_progress >= outerworld_max_phase_progress 
+						NOT = { has_global_variable = outerworld_phase_change_imminent }
+					}
+					set_global_variable = {
+						name = outerworld_phase_change_imminent
+						# days = 90
+						value = yes
+					}
+					trigger_event = {
+						id = cdol_outerworld.0002
+						days = 90
+					}
+					every_ruler = {
+						limit = {
+							cdol_is_succubus_trigger = yes
+						}
+						send_interface_toast = {
+							type = event_toast_effect_good
+							title = outerworld_phase_change_incoming_stable
+							custom_tooltip = outerworld_phase_change_incoming_stable_desc
+						}
+					}					
+				}
+			}
+			flag:STABLE = {
+				if = {
+					limit = { 
+						global_var:outerworld_epicurean_phase_progress >= outerworld_max_phase_progress 
+						NOT = { has_global_variable = outerworld_phase_change_imminent }
+					}					
+					set_global_variable = {
+						name = outerworld_phase_change_imminent
+						# days = 90
+						value = yes
+					}
+					trigger_event = {
+						id = cdol_outerworld.0003
+						days = 90
+					}
+					every_ruler = {
+						limit = {
+							cdol_is_succubus_trigger = yes
+						}					
+						send_interface_toast = {
+							type = event_toast_effect_good
+							title = outerworld_phase_change_incoming_epicurean
+							custom_tooltip = outerworld_phase_change_incoming_epicurean_desc
+						}	
+					}				
+				}
+				if = {
+					limit = { 
+						global_var:outerworld_discord_phase_progress >= outerworld_max_phase_progress 
+						NOT = { has_global_variable = outerworld_phase_change_imminent }
+					}					
+					set_global_variable = {
+						name = outerworld_phase_change_imminent
+						# days = 90
+						value = yes
+					}
+					trigger_event = {
+						id = cdol_outerworld.0004
+						days = 90
+					}
+					every_ruler = {
+						limit = {
+							cdol_is_succubus_trigger = yes
+						}					
+						send_interface_toast = {
+							type = event_toast_effect_bad
+							title = outerworld_phase_change_incoming_discord
+							custom_tooltip = outerworld_phase_change_incoming_discord_desc
+						}
+					}									
+				}				
+			}
+			flag:DISCORD = {
+				if = {
+					limit = { 
+						global_var:outerworld_stable_phase_progress >= outerworld_max_phase_progress 
+						NOT = { has_global_variable = outerworld_phase_change_imminent }
+					}
+					set_global_variable = {
+						name = outerworld_phase_change_imminent
+						# days = 90
+						value = yes
+					}
+					trigger_event = {
+						id = cdol_outerworld.0002
+						days = 90
+					}
+					every_ruler = {
+						limit = {
+							cdol_is_succubus_trigger = yes
+						}
+						send_interface_toast = {
+							type = event_toast_effect_good
+							title = outerworld_phase_change_incoming_stable
+							custom_tooltip = outerworld_phase_change_incoming_stable_desc
+						}
+					}					
+				}
+				if = {
+					limit = { 
+						global_var:outerworld_strife_phase_progress >= outerworld_max_phase_progress 
+						NOT = { has_global_variable = outerworld_phase_change_imminent }
+					}										
+					set_global_variable = {
+						name = outerworld_phase_change_imminent
+						# days = 90
+						value = yes
+					}
+					trigger_event = {
+						id = cdol_outerworld.0005
+						days = 90
+					}
+					every_ruler = {
+						limit = {
+							cdol_is_succubus_trigger = yes
+						}
+						send_interface_toast = {
+							type = event_toast_effect_bad
+							title = outerworld_phase_change_incoming_strife
+							custom_tooltip = outerworld_phase_change_incoming_strife_desc
+						}
+					}					
+				}				
+			}
+			flag:STRIFE = {
+				if = {
+					limit = { 
+						global_var:outerworld_strife_struggle_ticker <= -49
+						NOT = { has_global_variable = outerworld_phase_change_imminent }
+					}				
+					set_global_variable = {
+						name = outerworld_phase_change_imminent
+						# days = 90
+						value = yes
+					}
+					trigger_event = {
+						id = cdol_outerworld.0006
+						days = 90
+					}
+					trigger_event = {
+						id = cdol_outerworld.0009
+						days = 90
+					}
+					every_ruler = {
+						limit = {
+							cdol_is_succubus_trigger = yes
+						}
+						send_interface_toast = {
+							type = event_toast_effect_bad
+							title = outerworld_phase_change_incoming_dusk
+							custom_tooltip = outerworld_phase_change_incoming_dusk_desc
+						}
+					}					
+				}	
+				if = {
+					limit = { 
+						global_var:outerworld_strife_struggle_ticker >= 50
+						NOT = { has_global_variable = outerworld_phase_change_imminent }
+					}
+					set_global_variable = {
+						name = outerworld_strife_struggle_ticker
+						value = 0
+					}					
+					set_global_variable = {
+						name = outerworld_phase_change_imminent
+						# days = 90
+						value = yes
+					}
+					remove_global_variable = outerworld_aspiring_regent
+					trigger_event = {
+						id = cdol_outerworld.0007
+						days = 90
+					}
+					every_ruler = {
+						limit = {
+							cdol_is_succubus_trigger = yes
+						}
+						send_interface_toast = {
+							type = event_toast_effect_good
+							title = outerworld_phase_change_incoming_dawn
+							custom_tooltip = outerworld_phase_change_incoming_dawn_desc
+						}
+					}					
+				}	
+			}
+			flag:ECLIPSE = {
+				if = {
+					limit = { 
+						global_var:outerworld_dusk_phase_progress >= outerworld_max_phase_progress 
+						NOT = { has_global_variable = outerworld_phase_change_imminent }
+					}							
+					set_global_variable = {
+						name = outerworld_phase_change_imminent
+						# days = 90
+						value = yes
+					}
+					trigger_event = {
+						id = cdol_outerworld.0006
+						days = 90
+					}
+					every_ruler = {
+						limit = {
+							cdol_is_succubus_trigger = yes
+						}
+						send_interface_toast = {
+							type = event_toast_effect_bad
+							title = outerworld_phase_change_incoming_dusk
+							custom_tooltip = outerworld_phase_change_incoming_dusk_desc
+						}
+					}					
+				}
+				if = {
+					limit = { 
+						global_var:outerworld_dawn_phase_progress >= outerworld_max_phase_progress 
+						NOT = { has_global_variable = outerworld_phase_change_imminent }
+					}									
+					set_global_variable = {
+						name = outerworld_phase_change_imminent
+						# days = 90
+						value = yes
+					}
+					trigger_event = {
+						id = cdol_outerworld.0007
+						days = 90
+					}
+					every_ruler = {
+						limit = {
+							cdol_is_succubus_trigger = yes
+						}
+						send_interface_toast = {
+							type = event_toast_effect_good
+							title = outerworld_phase_change_incoming_dawn
+							custom_tooltip = outerworld_phase_change_incoming_dawn_desc
+						}
+					}									
+				}
+				if = {
+					limit = { 
+						global_var:outerworld_stable_phase_progress >= outerworld_max_phase_progress 
+						NOT = { has_global_variable = outerworld_phase_change_imminent }
+					}	
+					set_global_variable = {
+						name = outerworld_phase_change_imminent
+						# days = 90
+						value = yes
+					}
+					trigger_event = {
+						id = cdol_outerworld.0002
+						days = 90
+					}
+					every_ruler = {
+						limit = {
+							cdol_is_succubus_trigger = yes
+						}
+						send_interface_toast = {
+							type = event_toast_effect_good
+							title = outerworld_phase_change_incoming_stable
+							custom_tooltip = outerworld_phase_change_incoming_stable_desc
+						}
+					}					
+				}								
+			}
+			flag:DUSK = {
+				if = {
+					limit = { 
+						global_var:outerworld_dawn_phase_progress >= outerworld_max_phase_progress 
+						NOT = { has_global_variable = outerworld_phase_change_imminent }
+					}										
+					set_global_variable = {
+						name = outerworld_phase_change_imminent
+						# days = 90
+						value = yes
+					}
+					trigger_event = {
+						id = cdol_outerworld.0007
+						days = 90
+					}
+					every_ruler = {
+						limit = {
+							cdol_is_succubus_trigger = yes
+						}
+						send_interface_toast = {
+							type = event_toast_effect_good
+							title = outerworld_phase_change_incoming_dawn
+							custom_tooltip = outerworld_phase_change_incoming_dawn_desc
+						}
+					}									
+				}
+				if = {
+					limit = { 
+						global_var:outerworld_eclipse_phase_progress >= outerworld_max_phase_progress 
+						NOT = { has_global_variable = outerworld_phase_change_imminent }
+					}
+					set_global_variable = {
+						name = outerworld_phase_change_imminent
+						# days = 90
+						value = yes
+					}
+					trigger_event = {
+						id = cdol_outerworld.0008
+						days = 90
+					}
+					every_ruler = {
+						limit = {
+							cdol_is_succubus_trigger = yes
+						}
+						send_interface_toast = {
+							type = event_toast_effect_bad
+							title = outerworld_phase_change_incoming_eclipse
+							custom_tooltip = outerworld_phase_change_incoming_eclipse_desc
+						}
+					}									
+				}	
+				if = {
+					limit = { 
+						global_var:outerworld_stable_phase_progress >= outerworld_max_phase_progress 
+						NOT = { has_global_variable = outerworld_phase_change_imminent }
+					}											
+					set_global_variable = {
+						name = outerworld_phase_change_imminent
+						# days = 90
+						value = yes
+					}
+					trigger_event = {
+						id = cdol_outerworld.0002
+						days = 90
+					}
+					every_ruler = {
+						limit = {
+							cdol_is_succubus_trigger = yes
+						}
+						send_interface_toast = {
+							type = event_toast_effect_good
+							title = outerworld_phase_change_incoming_stable
+							custom_tooltip = outerworld_phase_change_incoming_stable_desc
+						}
+					}									
+				}							
+			}
+			flag:DAWN = {
+				if = {
+					limit = { 
+						global_var:outerworld_stable_phase_progress >= outerworld_max_phase_progress 
+						NOT = { has_global_variable = outerworld_phase_change_imminent }
+					}
+					trigger_event = {
+						id = cdol_outerworld.0002
+						days = 90
+					}
+					every_ruler = {
+						limit = {
+							cdol_is_succubus_trigger = yes
+						}
+						send_interface_toast = {
+							type = event_toast_effect_good
+							title = outerworld_phase_change_incoming_stable
+							custom_tooltip = outerworld_phase_change_incoming_stable_desc
+						}
+					}					
+				}
+			}
+			flag:BLISS = {
+				if = {
+					limit = { 
+						global_var:outerworld_stable_phase_progress >= outerworld_max_phase_progress 
+						NOT = { has_global_variable = outerworld_phase_change_imminent }
+					}
+					set_global_variable = {
+						name = outerworld_phase_change_imminent
+						# days = 90
+						value = yes
+					}
+					trigger_event = {
+						id = cdol_outerworld.0002
+						days = 90
+					}
+					every_ruler = {
+						limit = {
+							cdol_is_succubus_trigger = yes
+						}
+						send_interface_toast = {
+							type = event_toast_effect_good
+							title = outerworld_phase_change_incoming_stable
+							custom_tooltip = outerworld_phase_change_incoming_stable_desc
+						}
+					}					
+				}
+			}
+		}	
+		trigger_event = {
+			id = cdol_outerworld.0001
+			months = 1
+		}		
+	}
+}
+
+cdol_outerworld.0002 = {
+	hidden = yes	
+	scope = none
+	immediate = {
+		set_global_variable = {
+			name = outerworld_epicurean_phase_progress
+			value = 0
+		}					
+		set_global_variable = {
+			name = outerworld_discord_phase_progress
+			value = 0
+		}
+		set_global_variable = {
+			name = outerworld_stable_phase_progress
+			value = 0
+		}
+		set_global_variable = {
+			name = outerworld_strife_phase_progress
+			value = 0
+		}				
+		set_global_variable = {
+			name = outerworld_dawn_phase_progress
+			value = 0
+		}
+		set_global_variable = {
+			name = outerworld_dusk_phase_progress
+			value = 0
+		}		
+		set_global_variable = {
+			name = outerworld_eclipse_phase_progress
+			value = 0
+		}						
+		set_global_variable = {
+			name = outerworld_strife_struggle_ticker
+			value = 0
+		}	
+		remove_global_variable = outerworld_phase_change_imminent
+		set_global_variable = {
+			name = cdol_outerworld_phase
+			value = flag:STABLE
+		}
+		every_ruler = {
+			limit = {
+				cdol_is_succubus_trigger = yes
+			}
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = outerworld_phase_change_completed_stable
+				custom_tooltip = outerworld_phase_change_completed_stable_desc
+			}
+		}			
+	}
+}
+
+cdol_outerworld.0003 = {
+	hidden = yes	
+	scope = none
+	immediate = {
+		set_global_variable = {
+			name = outerworld_epicurean_phase_progress
+			value = 0
+		}					
+		set_global_variable = {
+			name = outerworld_discord_phase_progress
+			value = 0
+		}
+		set_global_variable = {
+			name = outerworld_stable_phase_progress
+			value = 0
+		}
+		set_global_variable = {
+			name = outerworld_strife_phase_progress
+			value = 0
+		}				
+		set_global_variable = {
+			name = outerworld_dawn_phase_progress
+			value = 0
+		}
+		set_global_variable = {
+			name = outerworld_dusk_phase_progress
+			value = 0
+		}		
+		set_global_variable = {
+			name = outerworld_eclipse_phase_progress
+			value = 0
+		}						
+		set_global_variable = {
+			name = outerworld_strife_struggle_ticker
+			value = 0
+		}	
+		remove_global_variable = outerworld_phase_change_imminent
+		set_global_variable = {
+			name = cdol_outerworld_phase
+			value = flag:EPICUREAN
+		}
+		every_ruler = {
+			limit = {
+				cdol_is_succubus_trigger = yes
+			}
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = outerworld_phase_change_completed_epicurean
+				custom_tooltip = outerworld_phase_change_completed_epicurean_desc
+			}
+		}				
+		random = {
+			chance = 10
+			set_global_variable = {
+				name = cdol_outerworld_phase
+				value = flag:BLISS
+			}		
+			every_ruler = {
+				limit = {
+					cdol_is_succubus_trigger = yes
+				}
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = outerworld_phase_change_completed_bliss
+					custom_tooltip = outerworld_phase_change_completed_bliss_desc
+				}
+			}						
+		}
+	}
+}
+
+cdol_outerworld.0004 = {
+	hidden = yes	
+	scope = none
+	immediate = {
+		set_global_variable = {
+			name = outerworld_epicurean_phase_progress
+			value = 0
+		}					
+		set_global_variable = {
+			name = outerworld_discord_phase_progress
+			value = 0
+		}
+		set_global_variable = {
+			name = outerworld_stable_phase_progress
+			value = 0
+		}
+		set_global_variable = {
+			name = outerworld_strife_phase_progress
+			value = 0
+		}				
+		set_global_variable = {
+			name = outerworld_dawn_phase_progress
+			value = 0
+		}
+		set_global_variable = {
+			name = outerworld_dusk_phase_progress
+			value = 0
+		}		
+		set_global_variable = {
+			name = outerworld_eclipse_phase_progress
+			value = 0
+		}						
+		set_global_variable = {
+			name = outerworld_strife_struggle_ticker
+			value = 0
+		}	
+		remove_global_variable = outerworld_phase_change_imminent
+		set_global_variable = {
+			name = cdol_outerworld_phase
+			value = flag:DISCORD
+		}
+		every_ruler = {
+			limit = {
+				cdol_is_succubus_trigger = yes
+			}
+			send_interface_toast = {
+				type = event_toast_effect_bad
+				title = outerworld_phase_change_completed_discord
+				custom_tooltip = outerworld_phase_change_completed_discord_desc
+			}
+		}				
+	}
+}
+
+cdol_outerworld.0005 = {
+	hidden = yes	
+	scope = none
+	immediate = {
+		set_global_variable = {
+			name = outerworld_epicurean_phase_progress
+			value = 0
+		}					
+		set_global_variable = {
+			name = outerworld_discord_phase_progress
+			value = 0
+		}
+		set_global_variable = {
+			name = outerworld_stable_phase_progress
+			value = 0
+		}
+		set_global_variable = {
+			name = outerworld_strife_phase_progress
+			value = 0
+		}				
+		set_global_variable = {
+			name = outerworld_dawn_phase_progress
+			value = 0
+		}
+		set_global_variable = {
+			name = outerworld_dusk_phase_progress
+			value = 0
+		}		
+		set_global_variable = {
+			name = outerworld_eclipse_phase_progress
+			value = 0
+		}						
+		set_global_variable = {
+			name = outerworld_strife_struggle_ticker
+			value = 0
+		}	
+		remove_global_variable = outerworld_phase_change_imminent
+		set_global_variable = {
+			name = cdol_outerworld_phase
+			value = flag:STRIFE
+		}
+		every_ruler = {
+			limit = {
+				cdol_is_succubus_trigger = yes
+			}
+			send_interface_toast = {
+				type = event_toast_effect_bad
+				title = outerworld_phase_change_completed_strife
+				custom_tooltip = outerworld_phase_change_completed_strife_desc
+			}
+		}			
+		random_list = {
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:LILITH
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:MORGAN 
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:BRISVEILLE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:SYLTHINE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:KELOVA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:ELINORIN
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:FYRELESHE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:CATORIE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:LYSELLE 
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:NESSEA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:HARELORA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:PHISTILA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:LILEVERA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:KATTYSE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:VYSORIE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:DRENVYRA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:HYRAYA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:VYELLE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:INANNA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:BRIZORA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:PHISOTH
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:THELYSS
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:ORIANA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:KARVIENE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:GWYNEVERA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:LILYNORE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:ELRINESS
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:VYLLYTH
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:DENAKI
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:HALVOL
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:AORNETH
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:REISILYN
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:RUKHAMIRS
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:LUNECLAIRE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:VENUS
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:AOIFE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:UDELTH
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:VELDREDEI
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:NINSYANA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:KYLYSTE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:ZELRITH
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:ALVRANJA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:PRISAJA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:MORRIGAN
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:XYLLYN
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:VLORA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:KELVIRA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:YSUKEA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:SOLEIVORN
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:HINAVA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:QUINE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:KRIVEIGE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:TYRENA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:VOLQUEMANE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:VESPE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:HESPE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:KLOVANYA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:VUROMERZ
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:KRENOHISE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:AZTYSE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:RHENIXI
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:LILLENNE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:ASTRAPHIRA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:KASTORIHHI			
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:ABEKO
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:ABITO
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:AMIZO
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:BATNA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:EILO
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:IZORPO
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:PARTASAH
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:PATROTA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:PODO
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:SATRINA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:TALTO
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:ZEFONITH
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:ZAHRIEL
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:THILTHO
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:KAKASH
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_aspiring_regent
+					value = flag:GYLO
+				}
+			}
+		}				
+	}
+}
+
+cdol_outerworld.0006 = {
+	hidden = yes	
+	scope = none
+	immediate = {
+		set_global_variable = {
+			name = outerworld_epicurean_phase_progress
+			value = 0
+		}					
+		set_global_variable = {
+			name = outerworld_discord_phase_progress
+			value = 0
+		}
+		set_global_variable = {
+			name = outerworld_stable_phase_progress
+			value = 0
+		}
+		set_global_variable = {
+			name = outerworld_strife_phase_progress
+			value = 0
+		}				
+		set_global_variable = {
+			name = outerworld_dawn_phase_progress
+			value = 0
+		}
+		set_global_variable = {
+			name = outerworld_dusk_phase_progress
+			value = 0
+		}		
+		set_global_variable = {
+			name = outerworld_eclipse_phase_progress
+			value = 0
+		}						
+		set_global_variable = {
+			name = outerworld_strife_struggle_ticker
+			value = 0
+		}	
+		remove_global_variable = outerworld_phase_change_imminent
+		set_global_variable = {
+			name = cdol_outerworld_phase
+			value = flag:DUSK
+		}
+		every_ruler = {
+			limit = {
+				cdol_is_succubus_trigger = yes
+			}
+			send_interface_toast = {
+				type = event_toast_effect_bad
+				title = outerworld_phase_change_completed_dusk
+				custom_tooltip = outerworld_phase_change_completed_dusk_desc
+			}
+		}				
+		random = {
+			chance = 5
+			set_global_variable = {
+				name = cdol_outerworld_phase
+				value = flag:ECLIPSE
+			}		
+			every_ruler = {
+				limit = {
+					cdol_is_succubus_trigger = yes
+				}
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = outerworld_phase_change_completed_eclipse
+					custom_tooltip = outerworld_phase_change_completed_eclipse_desc
+				}
+			}		
+		}
+	}
+}
+
+cdol_outerworld.0007 = {
+	hidden = yes	
+	scope = none
+	immediate = {
+		set_global_variable = {
+			name = outerworld_epicurean_phase_progress
+			value = 0
+		}					
+		set_global_variable = {
+			name = outerworld_discord_phase_progress
+			value = 0
+		}
+		set_global_variable = {
+			name = outerworld_stable_phase_progress
+			value = 0
+		}
+		set_global_variable = {
+			name = outerworld_strife_phase_progress
+			value = 0
+		}				
+		set_global_variable = {
+			name = outerworld_dawn_phase_progress
+			value = 0
+		}
+		set_global_variable = {
+			name = outerworld_dusk_phase_progress
+			value = 0
+		}		
+		set_global_variable = {
+			name = outerworld_eclipse_phase_progress
+			value = 0
+		}						
+		set_global_variable = {
+			name = outerworld_strife_struggle_ticker
+			value = 0
+		}	
+		remove_global_variable = outerworld_phase_change_imminent
+		set_global_variable = {
+			name = cdol_outerworld_phase
+			value = flag:DAWN
+		}
+		every_ruler = {
+			limit = {
+				cdol_is_succubus_trigger = yes
+			}
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = outerworld_phase_change_completed_dawn
+				custom_tooltip = outerworld_phase_change_completed_dawn_desc
+			}
+			remove_character_flag = outerworld_strife_supported_aspirant
+			remove_character_flag = outerworld_strife_supported_incumbent			
+		}				
+	}
+}
+
+cdol_outerworld.0008 = {
+	hidden = yes	
+	scope = none
+	immediate = {
+		set_global_variable = {
+			name = outerworld_epicurean_phase_progress
+			value = 0
+		}					
+		set_global_variable = {
+			name = outerworld_discord_phase_progress
+			value = 0
+		}
+		set_global_variable = {
+			name = outerworld_stable_phase_progress
+			value = 0
+		}
+		set_global_variable = {
+			name = outerworld_strife_phase_progress
+			value = 0
+		}				
+		set_global_variable = {
+			name = outerworld_dawn_phase_progress
+			value = 0
+		}
+		set_global_variable = {
+			name = outerworld_dusk_phase_progress
+			value = 0
+		}		
+		set_global_variable = {
+			name = outerworld_eclipse_phase_progress
+			value = 0
+		}						
+		set_global_variable = {
+			name = outerworld_strife_struggle_ticker
+			value = 0
+		}	
+		remove_global_variable = outerworld_phase_change_imminent
+		set_global_variable = {
+			name = cdol_outerworld_phase
+			value = flag:ECLIPSE
+		}
+		every_ruler = {
+			limit = {
+				cdol_is_succubus_trigger = yes
+			}
+			send_interface_toast = {
+				type = event_toast_effect_bad
+				title = outerworld_phase_change_completed_eclipse
+				custom_tooltip = outerworld_phase_change_completed_eclipse_desc
+			}
+		}				
+	}
+}
+
+cdol_outerworld.0009 = {
+	hidden = yes	
+	scope = none
+	immediate = {
+		set_global_variable = {
+			name = outerworld_current_regent
+			value = global_var:outerworld_aspiring_regent
+		}					
+		every_ruler = {
+			limit = {
+				cdol_is_succubus_trigger = yes
+			}
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = outerworld_phase_change_completed_new_regent
+				custom_tooltip = outerworld_phase_change_completed_new_regent_desc
+			}
+			set_variable = {
+				name = outerworld_grace_amount
+				value = 0 
+			}
+			if = {
+				limit = { has_character_flag = outerworld_strife_supported_aspirant }
+				set_variable = {
+					name = outerworld_grace_amount
+					value = 2500 
+				}
+			}
+			remove_character_flag = outerworld_strife_supported_aspirant
+			remove_character_flag = outerworld_strife_supported_incumbent
+			if = {
+				limit = { has_character_modifier = outerworld_wedding }
+				remove_character_modifier = outerworld_wedding
+			}
+		}	
+		remove_global_variable = outerworld_aspiring_regent
+	}
+}
+
+# scripted_effect succubus_outerworld_start_war_effect = {
+	# #Give the adventurer a dynamic title to tide them over.
+	# create_dynamic_title = {
+		# tier = duchy
+		# name = OUTERWORLD_PUNITIVE_EXPEDITION
+	# }
+	# create_title_and_vassal_change = {
+		# type = created
+		# save_scope_as = change
+		# add_claim_on_loss = no
+	# }
+	# scope:new_title = {
+		# set_capital_county = province:1.barony.county
+		# set_landless_title = yes
+		# set_destroy_on_gain_same_tier = yes
+		# set_no_automatic_claims = yes
+		# set_can_be_named_after_dynasty = no
+		# set_definitive_form = yes
+		# change_title_holder = {
+			# holder = scope:succ_commander
+			# change = scope:change
+		# }
+	# }
+	# resolve_title_and_vassal_change = scope:change
+	# scope:new_title = {
+		# generate_coa = cdol_succubus
+		# set_variable = {
+			# name = temporary_title
+			# value = yes
+		# }
+	# }
+	# #Declare the war.
+	# scope:succ_commander = {
+		# start_war = {
+			# casus_belli = outerworld_rein_in_cb
+			# target = scope:revoked_tributary_succ
+			# #target_title = scope:adventurer_target.duchy
+		# }
+	# }
+	# # Setup event troops.
+	# scope:succ_commander = {
+		# # Set a spawn location. I guess the leylines are in Reykjavik now.
+		# set_variable = {
+			# name = random_location
+			# value = province:1
+			# days = 365
+		# }
+		# # Work out how many event troops we should give the adventurer for a 60:40 fight.
+		# spawn_army = {
+			# levies = {
+				# add = {
+					# #Base of 400.
+					# add = scope:revoked_tributary_succ.max_military_strength
+					# #Multiply that by the realm size of the target's top_liege.
+					# multiply = 2
+					# #Account for allies, adding more without just nullifying them.
+					# scope:revoked_tributary_succ = {
+						# every_ally = { add = this.max_military_strength }
+					# }
+					# #Cut it off so things don't get too ridiculous.
+					# max = 10000
+					# #Make sure all adventurers have a moderately respectable force.
+					# min = 2500
+				# }
+			# }
+			# inheritable = no
+			# war = scope:war
+			# location = scope:succ_commander.var:random_location
+			# name = succ_adventurer_event_troops
+		# }
+		# spawn_army = {
+			# men_at_arms = {
+				# type = horse_archers
+				# stacks = {
+					# value = 4
+					# multiply = scope:revoked_tributary_succ.primary_title.tier
+				# }
+			# }
+			# inheritable = no
+			# war = scope:war
+			# location = scope:succ_commander.var:random_location
+			# name = succ_adventurer_event_troops
+		# }
+		# spawn_army = {
+			# men_at_arms = {
+				# type = armored_footmen
+				# stacks = {
+					# value = 4
+					# multiply = scope:revoked_tributary_succ.primary_title.tier
+				# }
+			# }
+			# inheritable = no
+			# war = scope:war
+			# location = scope:succ_commander.var:random_location
+			# name = succ_adventurer_event_troops
+		# }
+		# spawn_army = {
+			# men_at_arms = {
+				# type = mangonel
+				# stacks = {
+					# value = 10
+				# }
+			# }
+			# inheritable = no
+			# war = scope:war
+			# location = scope:succ_commander.var:random_location
+			# name = succ_adventurer_event_troops
+		# }
+		# # Suppress startup error false-positive
+		# if = {
+			# limit = { has_variable = random_location }
+			# # Do nothing.
+		# }
+	# }
+	# # Loan a little gold in case they're in debt/to keep them going.
+	# scope:succ_commander = { add_gold = scandinavian_adventurer_efficacy_loan_value }
+# }
+
+
+#
+cdol_outerworld.0010 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_outerworld.0010.t
+	theme = cdol_succubus	
+
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+
+	desc = cdol_outerworld.0010.desc
+
+	immediate = {
+		save_scope_as = revoked_tributary_succ
+	}
+
+	# Maybe this is not a good idea.
+	option = {
+		name = cdol_outerworld.0010.a
+		ai_chance = {
+			base = 20
+		}		
+	}	
+
+	# Break the chains!
+	option = {
+		name = cdol_outerworld.0010.b
+		remove_character_modifier = outerworld_tributary_price
+		if = {
+			limit = { 
+				NOT = { global_var:cdol_outerworld_phase ?= flag:STRIFE } 
+				NOT = { root = character:dol_ashina_asena }
+			}
+			custom_tooltip = cdol_revoked_tributary_reprecussions
+			hidden_effect = {
+				# Preferably not a ruler that is ROOT's vassal, as this is meant to be surprising
+				# And preferably coastal, for easy access
+				random_ruler ?= {
+					limit = {
+						# Just in case
+						in_diplomatic_range = root
+						NOT = { is_vassal_of = root }
+						capital_province = { squared_distance = { target = root.capital_province value < squared_distance_major } }
+						any_county = { any_county_province = { is_coastal = yes } }
+					}
+					random_realm_province ?= { 
+						limit = { 
+							barony.holder.top_liege = prev
+							is_coastal = yes 
+						}
+						save_scope_as = staging_location 
+					}
+				}
+				if = {
+					limit = { NOT = { exists = scope:staging_location } }
+					random_ruler ?= {
+						limit = {
+							# Just in case
+							in_diplomatic_range = root
+							NOT = { is_vassal_of = root }
+							capital_province = { squared_distance = { target = root.capital_province value < squared_distance_major } }
+						}
+						capital_province = { save_scope_as = staging_location }
+					}
+				}
+				if = {
+					limit = { NOT = { exists = scope:staging_location } }
+					random_ruler ?= {
+						limit = {
+							# Just in case
+							in_diplomatic_range = root
+							#NOT = { is_vassal_of = root }
+							capital_province = { squared_distance = { target = root.capital_province value < squared_distance_major } }
+							any_county = { any_county_province = { is_coastal = yes } }
+						}
+						random_realm_province ?= { 
+							limit = { 
+								barony.holder.top_liege = prev
+								is_coastal = yes 
+							}
+							save_scope_as = staging_location 
+						}
+					}
+				}
+				## Fallback/
+				if = {
+					limit = { NOT = { exists = scope:staging_location } }
+					random_ruler ?= {
+						limit = {
+							# Just in case
+							in_diplomatic_range = root
+							#NOT = { is_vassal_of = root }
+							capital_province = { squared_distance = { target = root.capital_province value < squared_distance_major } }
+						}
+						capital_province = { save_scope_as = staging_location }
+					}
+				}
+				create_character = {
+					location = scope:staging_location
+					template = succubus_adventurer
+					dynasty = generate
+					culture = scope:revoked_tributary_succ.culture
+					faith = scope:revoked_tributary_succ.faith
+					save_scope_as = succ_commander
+				}			
+				scope:succ_commander = { 
+					add_character_flag = outerworld_origin_courtier
+					add_trait = outerworld_auterveltin_arts 
+					add_random_tiered_trait_track_xp_effect = {
+						TRAIT = outerworld_auterveltin_arts
+						TRACK = auterveltin_marauder
+						LEVEL_1 = yes
+						LEVEL_3 = yes
+					}			
+					add_random_tiered_trait_track_xp_effect = {
+						TRAIT = outerworld_auterveltin_arts
+						TRACK = auterveltin_commander
+						LEVEL_1 = yes
+						LEVEL_3 = yes
+					}						
+				}
+				scope:succ_commander.house = { generate_coa = cdol_succubus }
+				#
+				create_dynamic_title = {
+					tier = duchy
+					name = OUTERWORLD_PUNITIVE_EXPEDITION
+				}
+				create_title_and_vassal_change = {
+					type = created
+					save_scope_as = change
+					add_claim_on_loss = no
+				}
+				scope:new_title = {
+					set_capital_county = scope:staging_location.barony.county
+					set_landless_title = yes
+					set_destroy_on_gain_same_tier = yes
+					set_no_automatic_claims = yes
+					set_can_be_named_after_dynasty = no
+					set_definitive_form = yes
+					change_title_holder = {
+						holder = scope:succ_commander
+						change = scope:change
+					}
+				}
+				resolve_title_and_vassal_change = scope:change
+				scope:new_title = {
+					generate_coa = cdol_succubus
+					set_variable = {
+						name = temporary_title
+						value = yes
+					}
+				}
+				#Declare the war.
+				scope:succ_commander = {
+					start_war = {
+						casus_belli = outerworld_rein_in_cb
+						target = scope:revoked_tributary_succ
+						target_title = scope:revoked_tributary_succ.capital_province.county.duchy
+					}
+					random_character_war = {
+						limit = {
+							using_cb = outerworld_rein_in_cb
+						}
+						save_scope_as = war
+					}					
+				}
+				# Setup event troops.
+				scope:succ_commander = {
+					# Set a spawn location. I guess the leylines are in Reykjavik now.
+					# set_variable = {
+						# name = random_location
+						# value = scope:staging_location
+						# days = 365
+					# }
+					# Work out how many event troops we should give the adventurer for a 60:40 fight.
+					spawn_army = {
+						levies = {
+							add = {
+								#Base of 400.
+								add = scope:revoked_tributary_succ.max_military_strength
+								#Multiply that by the realm size of the target's top_liege.
+								multiply = 1.5
+								#Account for allies, adding more without just nullifying them.
+								scope:revoked_tributary_succ = {
+									every_ally = { add = this.max_military_strength }
+								}
+								#Cut it off so things don't get too ridiculous.
+								max = 6000
+								#Make sure all adventurers have a moderately respectable force.
+								min = 1000
+							}
+						}
+						men_at_arms = {
+							type = horse_archers
+							stacks = {
+								value = 5
+								multiply = scope:revoked_tributary_succ.primary_title.tier
+							}
+						}
+						men_at_arms = {
+							type = armored_footmen
+							stacks = {
+								value = 5
+								multiply = scope:revoked_tributary_succ.primary_title.tier
+							}
+						}
+						men_at_arms = {
+							type = mangonel
+							stacks = {
+								value = 5
+							}
+						}
+						inheritable = no
+						war = scope:war
+						location = scope:staging_location
+						name = succ_adventurer_event_troops
+					}
+					# Suppress startup error false-positive
+					if = {
+						limit = { has_variable = random_location }
+						# Do nothing.
+					}
+				}
+				# Loan a little gold in case they're in debt/to keep them going.
+				scope:succ_commander = { add_gold = scandinavian_adventurer_efficacy_loan_value }				
+			}
+		}
+		else = {
+			custom_tooltip = cdol_revoked_tributary_reprecussions_strife
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = cdol_revoked_tributary_reprecussions_strife_title
+				custom_tooltip = cdol_revoked_tributary_reprecussions_strife_desc
+			}			
+		}
+		ai_chance = {
+			base = 20
+		}		
+	}
+}
+
+# 0020-0029 Fugue - Pay respects
+cdol_outerworld.0020 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_outerworld.0020.t
+	theme = cdol_succubus	
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+
+	desc = cdol_outerworld.0020.desc
+
+	immediate = {
+		save_scope_as = paying_respects_succ
+	}
+
+	# Maybe this is not a good idea.
+	option = {
+		name = cdol_outerworld.0020.a
+		ai_chance = {
+			base = 10
+		}
+	}	
+
+	option = {
+		name = cdol_outerworld.0020.b
+		if = {
+			limit = { has_character_modifier = outerworld_fugue }
+			remove_character_modifier = outerworld_fugue
+		}
+		random_list = {
+			100 = {
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = outerworld_respects_paid_title
+					add_character_modifier = {
+						modifier = outerworld_respects_paid
+						years = 5
+					}
+				}	
+			}
+			50 = {
+				modifier = {
+					add = {
+						value = var:cdol_succubus_mastery_level
+						multiply = 0.04
+					}
+				}			
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = outerworld_respects_paid_title
+					add_character_modifier = {
+						modifier = outerworld_respects_paid_3
+						years = 5
+					}
+				}	
+			}
+			20 = {
+				modifier = {
+					add = {
+						value = var:cdol_succubus_mastery_level
+						multiply = 0.02
+					}
+				}	
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = outerworld_respects_paid_title
+					add_character_modifier = {
+						modifier = outerworld_respects_paid_5
+						years = 5
+					}
+				}	
+			}
+		}
+		add_character_flag = recently_paid_respects
+		ai_chance = {
+			base = 100
+		}		
+	}
+}
+
+# 0030-0039 - Carnal Sacrifice (or freeuse, whatever you want to call it)
+cdol_outerworld.0030 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_outerworld.0030.t
+	theme = cdol_succubus	
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+
+	desc = cdol_outerworld.0030.desc
+
+	immediate = {
+		save_scope_as = carnal_sacrifice_succ
+		hidden_effect = {
+			create_character = {
+				location = root.location
+				template = cambion_witch_character
+				dynasty = none
+				culture = culture:primeval_lilithic
+				faith = scope:carnal_sacrifice_succ.faith
+				save_scope_as = succ_regent_avatar
+			}		
+			# if = {
+				# limit = { NOT = { exists = global_var:outerworld_succubus_house } }
+				# scope:succ_regent_avatar.house = { 
+					# generate_coa = cdol_succubus 
+					# set_house_name = "succubus_spouse_house_name"
+				# }				
+				# scope:succ_regent_avatar.dynasty = { 
+					# generate_coa = cdol_succubus 
+					# set_dynasty_name = "succubus_spouse_house_name"
+				# }				
+				# set_global_variable = {
+					# name = outerworld_succubus_house
+					# value = scope:succ_regent_avatar.house
+				# }
+			# }
+			# else = {
+				# scope:succ_regent_avatar = { set_house = global_var:outerworld_succubus_house }
+			# }						
+			scope:succ_regent_avatar = {
+				# set_house = character:dynamic_autervelt_autia.house
+				change_first_name = "outerworld_current_regent_name"
+			}	
+		}		
+	}
+
+	# Maybe this is not a good idea.
+	option = {
+		name = cdol_outerworld.0030.a
+		custom_tooltip = {
+			text = recently_used_outerworld_action_tt	
+		}	
+        hidden_effect = {
+			scope:succ_regent_avatar = {
+				death = { death_reason = death_outerworld_returned }
+			}	        	
+        }	
+		ai_chance = {
+			base = 10
+		}
+	}	
+
+	option = {
+		name = cdol_outerworld.0030.b
+		
+		random_list = {
+			100 = {
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = outerworld_accept_carnal_offering_title
+					add_character_modifier = {
+						modifier = outerworld_carnal_subject
+						years = 5
+					}
+				}			
+			}
+			50 = {
+				modifier = {
+					add = {
+						value = var:cdol_succubus_mastery_level
+						multiply = 0.02
+					}
+				}	
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = outerworld_accept_carnal_offering_title
+					add_character_modifier = {
+						modifier = outerworld_carnal_subject_2
+						years = 5
+					}
+				}							
+			}
+		}
+		add_character_modifier = {
+			modifier = cdol_health_drained_modifier
+			years = 5
+		}
+        show_as_tooltip = {
+            carn_had_sex_with_effect_v2 = {
+                PARTNER = scope:succ_regent_avatar
+            }
+        }
+        carn_sex_scene_effect_v2 = {
+            PARTNER = scope:succ_regent_avatar
+        }	
+        hidden_effect = {
+			scope:succ_regent_avatar = {
+				death = { death_reason = death_outerworld_returned }
+			}	        	
+        }			
+		ai_chance = {
+			base = 100
+		}		
+	}
+}
+# 0040-0049 - Leyline gimping
+cdol_outerworld.0040 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_outerworld.0040.t
+	theme = cdol_succubus	
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+
+	desc = cdol_outerworld.0040.desc
+
+	immediate = {
+		save_scope_as = leyline_gimping_succ
+	}
+
+	# Maybe this is not a good idea.
+	option = {
+		name = cdol_outerworld.0040.a	
+		ai_chance = {
+			base = 10
+		}
+	}	
+	
+	option = {
+		name = cdol_outerworld.0040.b
+		if = {
+			limit = {
+				OR = {
+					global_var:cdol_outerworld_phase ?= flag:ECLIPSE
+					global_var:cdol_outerworld_phase ?= flag:DUSK
+					global_var:cdol_outerworld_phase ?= flag:DAWN
+				}
+			}
+			custom_tooltip = { 
+				text = current_phase_progress_hastened
+				outerworld_hasten_eclipseduskdawn_effect = yes
+			}
+		}		
+		random_list = {
+			100 = {
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = outerworld_leylines_gimped_title
+					add_character_modifier = {
+						modifier = outerworld_leylines_gimped
+						years = 5
+					}
+				}	
+			}
+			50 = {
+				modifier = {
+					add = {
+						value = var:cdol_succubus_mastery_level
+						multiply = 0.04
+					}
+				}			
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = outerworld_leylines_gimped_title
+					add_character_modifier = {
+						modifier = outerworld_leylines_gimped_3
+						years = 5
+					}
+				}	
+			}
+			20 = {
+				modifier = {
+					add = {
+						value = var:cdol_succubus_mastery_level
+						multiply = 0.02
+					}
+				}
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = outerworld_leylines_gimped_title
+					add_character_modifier = {
+						modifier = outerworld_leylines_gimped_5
+						years = 5
+					}
+				}		
+			}
+		}
+		custom_tooltip = {
+			text = recently_used_outerworld_action_tt
+			add_character_flag = {
+				flag = recently_offered_leyline
+				years = outerworld_action_cooldown
+			}
+		}
+		ai_chance = {
+			base = 100
+		}		
+	}
+}
+
+# 0050-0059 - Spend grace events
+
+cdol_outerworld.0050 = {
+	type = letter_event
+	opening = cdol_outerworld.0050.t
+	desc = cdol_outerworld.0050.desc
+	sender = scope:requested_succ_commander
+
+	# Thanks!
+	option = {
+		name = cdol_outerworld.0050.a
+		show_as_tooltip = {
+			outerworld_increase_grace_effect = { 
+				VALUE = outerworld_request_strategist_cost 
+			} 
+			scope:requested_succ_commander = {
+				set_employer = root
+				add_trait = auterveltin_blood
+			}						
+		}
+	}
+}
+
+cdol_outerworld.0051 = {
+	type = letter_event
+	opening = cdol_outerworld.0051.t
+	desc = cdol_outerworld.0051.desc
+	sender = scope:requested_succ_doctor
+
+	# Thanks!
+	option = {
+		name = cdol_outerworld.0050.a
+		show_as_tooltip = {
+			outerworld_increase_grace_effect = { 
+				VALUE = outerworld_request_apothecary_cost 
+			} 
+			scope:requested_succ_doctor = {
+				add_character_flag = outerworld_origin_courtier
+				set_employer = root
+				add_trait = auterveltin_blood
+			}						
+		}
+	}
+}
+
+cdol_outerworld.0052 = {
+	type = letter_event
+	opening = cdol_outerworld.0052.t
+	desc = cdol_outerworld.0052.desc
+	sender = scope:succ_spouse
+
+	# Thanks!
+	option = {
+		name = cdol_outerworld.0050.a
+		show_as_tooltip = {
+			outerworld_increase_grace_effect = { 
+				VALUE = outerworld_request_marriage_cost 
+			} 
+			scope:succ_spouse = {
+				add_character_flag = outerworld_origin_courtier
+				add_trait = auterveltin_blood
+			}						
+		}
+		scope:secondary_actor = { marry = scope:succ_spouse }
+	}
+}
+
+cdol_outerworld.0053 = {
+	hidden = yes
+	scope = character
+	immediate = {
+		death = { death_reason = death_outerworld_returned }
+	}
+}
+
+cdol_outerworld.0054 = {
+	type = character_event
+	content_source = dlc_CDOL
+	queue_icon = "gfx/interface/icons/cdol_icon.dds"
+	window = fullscreen_event
+	theme = cdol_succubus
+	override_background = { reference = fp3_fullscreen_sunder }	
+	title = cdol_outerworld.0054.t
+	desc = cdol_outerworld.0054.desc
+
+	trigger = {}
+
+	immediate = {
+	}
+
+	# Quelle horror!
+	option = { 
+		trigger = { cdol_is_succubus_trigger = no }
+		name = cdol_outerworld.0054.a
+	}
+
+	# Zamn!
+	option = { 
+		trigger = { cdol_is_succubus_trigger = yes }
+		name = cdol_outerworld.0054.b
+	}
+
+	# Play as victorious Auterveltin
+	option = { 
+		add_internal_flag = dangerous
+		name = cdol_outerworld.0054.c
+		set_player_character = scope:attacker
+	}
+
+	# Play as defeated ruler (if they still have land)
+	option = { 
+		add_internal_flag = dangerous
+		trigger = { scope:defender = { is_playable_character = yes } }
+		name = cdol_outerworld.0054.d
+		set_player_character = scope:defender
+	}
+
+	after = {
+	}
+}
+
+cdol_outerworld.0055 = {
+	type = character_event
+	content_source = dlc_CDOL
+	queue_icon = "gfx/interface/icons/cdol_icon.dds"
+	window = fullscreen_event
+	theme = cdol_succubus
+	override_background = { reference = fp2_fullscreen_conciliation }	
+	title = cdol_outerworld.0055.t
+	desc = cdol_outerworld.0055.desc
+
+	trigger = {}
+
+	immediate = {
+	}
+
+	# Quelle horror!
+	option = { 
+		trigger = { cdol_is_succubus_trigger = no }
+		name = cdol_outerworld.0055.a
+	}
+
+	# Zamn!
+	option = { 
+		trigger = { cdol_is_succubus_trigger = yes }
+		name = cdol_outerworld.0055.b
+	}
+
+	after = {
+	}
+}

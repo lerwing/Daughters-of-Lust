@@ -1,0 +1,526 @@
+﻿# Acolyte
+agent_cdol_acolyte = {
+	contribution_type = success_chance_max
+
+	valid_agent_for_slot = {
+		OR = {
+			cdol_is_succubus_trigger = yes
+			cdol_has_succubus_ancestry_trigger = yes
+			has_trait = cdol_cambion
+			has_trait = cdol_succubus_child
+			has_trait = cdol_ars_goetia
+			has_trait = cdol_demon_generic
+			has_trait = cdol_djinn
+			has_trait = cdol_yakshi
+			OR = {
+				has_trait = witch
+				any_secret = { secret_type = secret_witch }
+			}
+			has_trait = lifestyle_herbalist
+		}
+	}
+
+	contribution = {
+		# Base value.
+		value = scheme_agent_general_bonuses_contribution_score_value
+		# Skills
+		## learning
+		add = {
+			value = learning
+			multiply = agent_3to1_3_skill_mult_value
+			ceiling = yes
+			max = agent_max_skill_value
+			desc = scheme_agent_aptitude.skill.learning
+		}
+		add = {
+			value = intrigue
+			multiply = agent_3to1_1_skill_mult_value
+			ceiling = yes
+			max = agent_max_skill_value
+			desc = scheme_agent_aptitude.skill.intrigue
+		}
+		# Traits
+		## Bonuses
+		if = {
+			limit = {
+				has_trait = diligent
+			}
+			add = {
+				value = agent_trait_bonus_t3_value
+				desc = scheme_agent_aptitude.trait.diligent
+			}
+		}
+		if = {
+			limit = {
+				has_trait = cdol_succubus_child
+			}
+			add = {
+				value = agent_trait_bonus_t3_value
+				desc = scheme_agent_aptitude.trait.cdol_succubus_child
+			}
+		}
+		if = {
+			limit = {
+				has_trait = cdol_cambion
+			}
+			add = {
+				value = agent_trait_bonus_t2_value
+				desc = scheme_agent_aptitude.trait.cdol_cambion
+			}
+		}
+		if = {
+			limit = {
+				has_trait = zealous
+			}
+			add = {
+				value = agent_trait_bonus_t2_value
+				desc = scheme_agent_aptitude.trait.zealous
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_trait = witch
+					has_trait = lifestyle_herbalist				
+				}
+			}
+			add = {
+				value = agent_trait_bonus_t2_value
+				desc = scheme_agent_aptitude.trait.witch
+			}
+		}
+		## Maluses
+		### - Just
+		if = {
+			limit = { has_trait = callous }
+			add = {
+				value = agent_trait_malus_t1_value
+				desc = scheme_agent_aptitude.trait.callous
+			}
+		}
+		### -- Honest
+		if = {
+			limit = { has_trait = cynical }
+			add = {
+				value = agent_trait_malus_t2_value
+				desc = scheme_agent_aptitude.trait.cynical
+			}
+		}
+		### -- Craven
+		if = {
+			limit = { has_trait = shy }
+			add = {
+				value = agent_trait_malus_t2_value
+				desc = scheme_agent_aptitude.trait.shy
+			}
+		}
+
+		# Cap this off.
+		max = agent_scheme_contributor_max
+		min = agent_scheme_contributor_min
+	}
+}
+
+agent_cdol_ritualist = {
+	contribution_type = success_chance_max
+
+	valid_agent_for_slot = {
+		OR = {
+			cdol_is_succubus_trigger = yes
+			cdol_has_succubus_ancestry_trigger = yes
+			has_trait = cdol_cambion
+			has_trait = cdol_succubus_child
+			has_trait = cdol_ars_goetia
+			has_trait = cdol_demon_generic
+			has_trait = cdol_djinn
+			has_trait = cdol_yakshi
+			OR = {
+				has_trait = witch
+				any_secret = { secret_type = secret_witch }
+			}
+			has_trait = lifestyle_herbalist
+		}
+	}
+
+	contribution = {
+		# Base value.
+		value = scheme_agent_general_bonuses_contribution_score_value
+		# Skills
+		## learning
+		add = {
+			value = intrigue
+			multiply = agent_3to1_3_skill_mult_value
+			ceiling = yes
+			max = agent_max_skill_value
+			desc = scheme_agent_aptitude.skill.intrigue
+		}
+		add = {
+			value = learning
+			multiply = agent_3to1_1_skill_mult_value
+			ceiling = yes
+			max = agent_max_skill_value
+			desc = scheme_agent_aptitude.skill.learning
+		}
+		# Traits
+		## Bonuses
+		if = {
+			limit = {
+				has_trait = diligent
+			}
+			add = {
+				value = agent_trait_bonus_t3_value
+				desc = scheme_agent_aptitude.trait.diligent
+			}
+		}
+		if = {
+			limit = {
+				has_trait = cdol_succubus_child
+			}
+			add = {
+				value = agent_trait_bonus_t3_value
+				desc = scheme_agent_aptitude.trait.cdol_succubus_child
+			}
+		}
+		if = {
+			limit = {
+				has_trait = cdol_cambion
+			}
+			add = {
+				value = agent_trait_bonus_t2_value
+				desc = scheme_agent_aptitude.trait.cdol_cambion
+			}
+		}
+		if = {
+			limit = {
+				has_trait = zealous
+			}
+			add = {
+				value = agent_trait_bonus_t2_value
+				desc = scheme_agent_aptitude.trait.zealous
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_trait = witch
+					has_trait = lifestyle_herbalist				
+				}
+			}
+			add = {
+				value = agent_trait_bonus_t2_value
+				desc = scheme_agent_aptitude.trait.witch
+			}
+		}		
+		## Maluses
+		### - Just
+		if = {
+			limit = { has_trait = callous }
+			add = {
+				value = agent_trait_malus_t1_value
+				desc = scheme_agent_aptitude.trait.callous
+			}
+		}
+		### -- Honest
+		if = {
+			limit = { has_trait = cynical }
+			add = {
+				value = agent_trait_malus_t2_value
+				desc = scheme_agent_aptitude.trait.cynical
+			}
+		}
+		### -- Craven
+		if = {
+			limit = { has_trait = shy }
+			add = {
+				value = agent_trait_malus_t2_value
+				desc = scheme_agent_aptitude.trait.shy
+			}
+		}
+
+		# Cap this off.
+		max = agent_scheme_contributor_max
+		min = agent_scheme_contributor_min
+	}
+}
+
+agent_cdol_cantor = {
+	contribution_type = speed
+
+	valid_agent_for_slot = {
+		OR = {
+			cdol_is_succubus_trigger = yes
+			cdol_has_succubus_ancestry_trigger = yes
+			has_trait = cdol_cambion
+			has_trait = cdol_succubus_child
+			has_trait = cdol_ars_goetia
+			has_trait = cdol_demon_generic
+			has_trait = cdol_djinn
+			has_trait = cdol_yakshi
+			OR = {
+				has_trait = witch
+				any_secret = { secret_type = secret_witch }
+			}
+			has_trait = lifestyle_herbalist
+		}
+	}
+
+	contribution = {
+		# Base value.
+		value = scheme_agent_general_bonuses_contribution_score_value
+		# Skills
+		## learning
+		add = {
+			value = learning
+			multiply = agent_1to1_1_skill_mult_value
+			ceiling = yes
+			max = agent_max_skill_value
+			desc = scheme_agent_aptitude.skill.learning
+		}
+		add = {
+			value = diplomacy
+			multiply = agent_1to1_1_skill_mult_value
+			ceiling = yes
+			max = agent_max_skill_value
+			desc = scheme_agent_aptitude.skill.diplomacy
+		}
+		# Traits
+		## Bonuses
+		if = {
+			limit = {
+				has_trait = diligent
+			}
+			add = {
+				value = agent_trait_bonus_t3_value
+				desc = scheme_agent_aptitude.trait.diligent
+			}
+		}
+		if = {
+			limit = {
+				has_trait = cdol_succubus_child
+			}
+			add = {
+				value = agent_trait_bonus_t3_value
+				desc = scheme_agent_aptitude.trait.cdol_succubus_child
+			}
+		}
+		if = {
+			limit = {
+				has_trait = cdol_cambion
+			}
+			add = {
+				value = agent_trait_bonus_t2_value
+				desc = scheme_agent_aptitude.trait.cdol_cambion
+			}
+		}
+		if = {
+			limit = {
+				has_trait = zealous
+			}
+			add = {
+				value = agent_trait_bonus_t2_value
+				desc = scheme_agent_aptitude.trait.zealous
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_trait = witch
+					has_trait = lifestyle_herbalist				
+				}
+			}
+			add = {
+				value = agent_trait_bonus_t2_value
+				desc = scheme_agent_aptitude.trait.witch
+			}
+		}
+		if = {
+			limit = {
+				has_trait = gregarious
+			}
+			add = {
+				value = agent_trait_bonus_t2_value
+				desc = scheme_agent_aptitude.trait.gregarious
+			}
+		}
+		## Maluses
+		### - Just
+		if = {
+			limit = { has_trait = callous }
+			add = {
+				value = agent_trait_malus_t1_value
+				desc = scheme_agent_aptitude.trait.callous
+			}
+		}
+		### -- Honest
+		if = {
+			limit = { has_trait = cynical }
+			add = {
+				value = agent_trait_malus_t2_value
+				desc = scheme_agent_aptitude.trait.cynical
+			}
+		}
+		### -- Craven
+		if = {
+			limit = { has_trait = shy }
+			add = {
+				value = agent_trait_malus_t2_value
+				desc = scheme_agent_aptitude.trait.shy
+			}
+		}
+
+		# Cap this off.
+		max = agent_scheme_contributor_max
+		min = agent_scheme_contributor_min
+		# Speed, so invert it.
+		multiply = -1
+	}
+}
+
+agent_cdol_invoker = {
+	contribution_type = speed
+
+	valid_agent_for_slot = {
+		OR = {
+			cdol_is_succubus_trigger = yes
+			cdol_has_succubus_ancestry_trigger = yes
+			has_trait = cdol_cambion
+			has_trait = cdol_succubus_child
+			has_trait = cdol_ars_goetia
+			has_trait = cdol_demon_generic
+			has_trait = cdol_djinn
+			has_trait = cdol_yakshi
+			OR = {
+				has_trait = witch
+				any_secret = { secret_type = secret_witch }
+			}
+			has_trait = lifestyle_herbalist
+		}
+	}
+
+	contribution = {
+		# Base value.
+		value = scheme_agent_general_bonuses_contribution_score_value
+		# Skills
+		## learning
+		add = {
+			value = martial
+			multiply = agent_1to1_1_skill_mult_value
+			ceiling = yes
+			max = agent_max_skill_value
+			desc = scheme_agent_aptitude.skill.martial
+		}
+		add = {
+			value = stewardship
+			multiply = agent_1to1_1_skill_mult_value
+			ceiling = yes
+			max = agent_max_skill_value
+			desc = scheme_agent_aptitude.skill.stewardship
+		}
+		# Traits
+		## Bonuses
+		if = {
+			limit = {
+				has_trait = diligent
+			}
+			add = {
+				value = agent_trait_bonus_t3_value
+				desc = scheme_agent_aptitude.trait.diligent
+			}
+		}
+		if = {
+			limit = {
+				has_trait = cdol_succubus_child
+			}
+			add = {
+				value = agent_trait_bonus_t3_value
+				desc = scheme_agent_aptitude.trait.cdol_succubus_child
+			}
+		}
+		if = {
+			limit = {
+				has_trait = cdol_cambion
+			}
+			add = {
+				value = agent_trait_bonus_t2_value
+				desc = scheme_agent_aptitude.trait.cdol_cambion
+			}
+		}
+		if = {
+			limit = {
+				has_trait = zealous
+			}
+			add = {
+				value = agent_trait_bonus_t2_value
+				desc = scheme_agent_aptitude.trait.zealous
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_trait = witch
+					has_trait = lifestyle_herbalist				
+				}
+			}
+			add = {
+				value = agent_trait_bonus_t2_value
+				desc = scheme_agent_aptitude.trait.witch
+			}
+		}
+		if = {
+			limit = {
+				has_trait = gregarious
+			}
+			add = {
+				value = agent_trait_bonus_t2_value
+				desc = scheme_agent_aptitude.trait.gregarious
+			}
+		}
+		## Maluses
+		### - Just
+		if = {
+			limit = { has_trait = callous }
+			add = {
+				value = agent_trait_malus_t1_value
+				desc = scheme_agent_aptitude.trait.callous
+			}
+		}
+		### -- Honest
+		if = {
+			limit = { has_trait = cynical }
+			add = {
+				value = agent_trait_malus_t2_value
+				desc = scheme_agent_aptitude.trait.cynical
+			}
+		}
+		### -- Craven
+		if = {
+			limit = { has_trait = shy }
+			add = {
+				value = agent_trait_malus_t2_value
+				desc = scheme_agent_aptitude.trait.shy
+			}
+		}
+
+		# Cap this off.
+		max = agent_scheme_contributor_max
+		min = agent_scheme_contributor_min
+		# Speed, so invert it.
+		multiply = -1
+	}
+}
+
+#agent_cdol_blank = {
+	#contribution_type = speed
+#
+	#valid_agent_for_slot = {
+		#always = no
+	#}
+#
+	#contribution = {
+		## Base value.
+		#value = 0
+		## Cap this off.
+		#max = 0
+		#min = 0
+	#}
+#}

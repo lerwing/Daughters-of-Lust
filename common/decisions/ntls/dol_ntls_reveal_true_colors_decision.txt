@@ -1,0 +1,171 @@
+﻿dol_ntls_reveal_true_colors_decision = {
+	# ai_check_interval = 120
+	decision_group_type = dol_ntls
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_dol_ntls_kitsune.dds"
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 80
+		duchy = 80
+		kingdom = 80
+		empire = 80
+		hegemony = 80
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { dol_ntls_has_tails_level_trigger = { VALUE = 3 } }
+				desc = dol_ntls_reveal_true_colors_decision_powerful_desc
+			}
+			triggered_desc = {
+				trigger = { cdol_faith_has_negative_attitude_towards_succubi_trigger = no }
+				desc = dol_ntls_reveal_true_colors_decision_acceptance_desc
+			}
+			desc = dol_ntls_reveal_true_colors_decision_desc
+		}
+	}
+	sort_order = 50
+	selection_tooltip = dol_ntls_reveal_true_colors_decision_tooltip
+
+	is_shown = { # For crypto-succubi
+		is_adult = yes
+		# 0.14.3 - replacing every any_secret = { secret_type = cdol_secret_succubus } with a custom tooltip
+		#custom_tooltip = {
+		#	text = cdol_is_succubus_trigger_currently_secret
+			any_secret = {
+				secret_type = cdol_ntls_secret_fox
+			}
+		NOT = { has_trait = dol_ntls_fox_spirit }
+		#}
+		# 0.14.3 END
+		# NOT = { has_trait = cdol_succubus }
+		# NOT = { has_character_flag = cdol_revealed_true_colors }
+		# NOT = { has_character_flag = concealing_succubus_identity }
+	}
+
+	is_valid = {
+   		custom_description = {
+			text = "cdol_irreversible_decision"
+			always = yes
+		}
+		OR = {
+			cdol_faith_has_negative_attitude_towards_succubi_trigger = no
+			AND = {
+				#custom_description = {
+					#text = "cdol_succubus_mastery_level_high.t"
+					dol_ntls_has_tails_level_trigger = { VALUE = 3 } # At a certain lvl of strength to be confident enough to do it.
+				#}
+				#custom_description = {
+				#	text = "cdol_sexual_power_high.t"
+					dol_ntls_has_essence_trigger = { VALUE = ntls_essence_max } # At a certain lvl of strength to be confident enough to do it.
+				#}
+			}
+		}
+	}
+
+    # is_valid_showing_failures_only = {
+   		# custom_description = {
+			# text = "cdol_irreversible_decision"
+			# always = yes
+		# }
+		# #ROOT.faith = { # Succubi acceptance is hooked to Witchcraft.
+		# #	NOT = { has_doctrine = doctrine_witchcraft_accepted }
+		# #}
+    # }
+	
+	effect = { 
+	#	random_secret = {
+	#		limit = { secret_type = cdol_secret_succubus }
+	#		expose_secret = ROOT
+	#	}
+		#custom_tooltip = {
+			#text = "cdol_reveal_true_colors_effect"
+			#hidden_effect = { add_trait = dol_ntls_fox_spirit }
+		#}
+        # hidden_effect = {
+            # if = {
+                # limit = { 
+                    # NOT = { has_global_variable = major_succubus_count } 
+                    # #is_ai = no
+                # }
+                # set_global_variable = {
+                    # name = major_succubus_count
+                    # value = 1
+                # }
+            # }
+            # else = {
+                # set_global_variable = {
+                    # name = major_succubus_count
+                    # value = {
+                    	# value = global_var:major_succubus_count
+                    	# add = 1
+                    # }
+                # }
+            # }
+        # }
+		ROOT = { 
+			save_scope_as = cdol_fox_public 
+			add_character_flag = dol_ntls_revealed_true_colors
+			add_character_flag = dol_ntls_revelation_announced
+			add_character_flag = is_major_revealed_fox
+			#cdol_random_nickname_effect = yes
+			dol_ntls_resolve_revelation_effect = yes
+			dol_ntls_transfer_fake_xp_to_real_xp = yes
+		}
+		random_secret = {
+			limit = { secret_type = cdol_ntls_secret_fox }
+			remove_secret = yes
+		}
+		trigger_event = {
+			id = dol_ntls.0003
+			days = 1
+		}
+	}
+	
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 300
+		modifier = {
+			add = -300
+			any_neighboring_top_liege_realm_owner = { #There are same reli neighboring Realms/Empires to take people from.
+				faith = { has_doctrine = doctrine_witchcraft_crime }
+			}
+		}
+		modifier = {
+			add = -150
+			top_liege = { #There are same reli neighboring Realms/Empires to take people from.
+				faith = { has_doctrine = doctrine_witchcraft_crime }
+			}
+		}
+		modifier = {
+			add = -150
+			liege = { #There are same reli neighboring Realms/Empires to take people from.
+				faith = { has_doctrine = doctrine_witchcraft_crime }
+			}
+		}
+		modifier = {
+			add = -250
+			any_neighboring_top_liege_realm_owner = { #There are same reli neighboring Realms/Empires to take people from.
+				faith = { has_doctrine = doctrine_witchcraft_shunned }
+			}
+		}
+		modifier = {
+			add = -100
+			top_liege = { #There are same reli neighboring Realms/Empires to take people from.
+				faith = { has_doctrine = doctrine_witchcraft_crime }
+			}
+		}
+		modifier = {
+			add = -100
+			liege = { #There are same reli neighboring Realms/Empires to take people from.
+				faith = { has_doctrine = doctrine_witchcraft_crime }
+			}
+		}
+	}
+}

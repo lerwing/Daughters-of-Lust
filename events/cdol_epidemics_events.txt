@@ -1,0 +1,358 @@
+﻿namespace = dol_epidemics
+
+#Breast Expansion Epidemic
+dol_epidemics.0001 = {
+    type = character_event
+    title = dol_epidemics.0001.t
+    desc = dol_epidemics.0001.desc
+    theme = physical_health
+    content_source = dlc_CDOL
+
+    right_portrait = {
+        character = root
+        animation = worry
+    }
+
+    trigger = {
+        NOT = { has_trait = dol_tits_big_bad }
+    }
+
+    immediate = {
+        carn_increase_tits_size_one_step_effect = yes
+        add_trait_force_tooltip = dol_tits_big_bad
+        save_court_physician_as_effect = { SCOPE_NAME = physician }
+        custom_tooltip = dol_epidemics.0001.tt
+    }
+
+    option = {
+        trigger = {
+            NOT = { exists = scope:physician }
+            is_playable_character = yes
+            is_imprisoned = no 
+            is_travelling = no 
+        }
+        name = health.3101.e
+        find_court_physician_effect = yes
+        ai_chance = { base = 5 }
+    }
+
+    ### TRAVEL- GO HOME
+    option = {
+        name = health.travel.option.home
+        flavor = health.travel.option.home.flavor 
+        trigger = {
+            is_travelling = yes
+            current_travel_plan ={
+                travel_plan_owner = root
+                can_cancel = yes 
+            }
+            involved_activity ?= {
+                NOR = {
+                    has_activity_type = activity_tour
+                    is_required_special_guest = root
+                }
+            }
+        }
+        current_travel_plan = { cancel_travel_plan = yes }
+        ai_chance = { base = 1 }
+    }
+
+    option = {
+        name = dol_epidemics.0001.a
+        add_stress = miniscule_stress_impact_gain
+        ai_chance = { base = 1 }
+    }
+}
+
+dol_epidemics.0002 = {
+    type = character_event
+    title = dol_epidemics.0002.t
+    desc = dol_epidemics.0002.desc
+    theme = physical_health
+    content_source = dlc_CDOL
+
+    right_portrait = {
+        character = root
+        animation = worry
+    }
+
+    trigger = {
+        NOT = { has_trait = dol_tits_small_bad }
+    }
+
+    immediate = {
+        carn_decrease_tits_size_one_step_effect = yes
+        add_trait_force_tooltip = dol_tits_small_bad
+        save_court_physician_as_effect = { SCOPE_NAME = physician }
+        custom_tooltip = dol_epidemics.0002.tt
+    }
+    option = {
+        trigger = {
+            NOT = { exists = scope:physician }
+            is_playable_character = yes
+            is_imprisoned = no 
+            is_travelling = no 
+        }
+        name = health.3101.e
+        find_court_physician_effect = yes
+        ai_chance = { base = 5 }
+    }
+
+    ### TRAVEL- GO HOME
+    option = {
+        name = health.travel.option.home
+        flavor = health.travel.option.home.flavor 
+        trigger = {
+            is_travelling = yes
+            current_travel_plan ={
+                travel_plan_owner = root
+                can_cancel = yes 
+            }
+            involved_activity ?= {
+                NOR = {
+                    has_activity_type = activity_tour
+                    is_required_special_guest = root
+                }
+            }
+        }
+        current_travel_plan = { cancel_travel_plan = yes }
+        ai_chance = { base = 1 }
+    }
+    option = {
+        name = dol_epidemics.0002.a
+        add_stress = miniscule_stress_impact_gain
+    }
+}
+
+dol_epidemics.0003 = {
+    hidden = yes
+
+    trigger = {
+        is_female = yes
+        is_adult = yes
+        has_trait = dol_tits_big_bad
+    }
+
+    immediate = {
+        random_list = {
+            15 = {
+                modifier = {
+                    add = 40
+                    employs_court_position = court_physician_court_position
+                }
+                remove_trait_force_tooltip = dol_tits_big_bad
+            }
+            85 = {
+            }
+            10 = {
+                carn_increase_tits_size_one_step_effect = yes
+            }
+        }
+    }
+}
+
+dol_epidemics.0004 = {
+    hidden = yes
+
+    trigger = {
+        is_female = yes
+        is_adult = yes
+        has_trait = dol_tits_big_bad
+    }
+
+    immediate = {
+        random_list = {
+            15 = {
+                modifier = {
+                    add = 40
+                    employs_court_position = court_physician_court_position
+                }
+                remove_trait_force_tooltip = dol_tits_small_bad
+            }
+            85 = {
+            }
+            10 = {
+                carn_decrease_tits_size_one_step_effect = yes
+            }
+        }
+    }
+}
+
+# Dick 
+
+dol_epidemics.0005 = {
+    type = character_event
+    title = dol_epidemics.0005.t
+    desc = dol_epidemics.0005.desc
+    theme = physical_health
+    content_source = dlc_CDOL
+
+    right_portrait = {
+        character = root
+        animation = worry
+    }
+
+    trigger = {
+        NOT = { has_trait = dol_dick_big_bad }
+    }
+
+    immediate = {
+        carn_increase_dick_size_one_step_effect = yes
+        add_trait_force_tooltip = dol_dick_big_bad
+        save_court_physician_as_effect = { SCOPE_NAME = physician }
+        custom_tooltip = dol_epidemics.0005.tt
+    }
+
+    option = {
+        trigger = {
+            NOT = { exists = scope:physician }
+            is_playable_character = yes
+            is_imprisoned = no 
+            is_travelling = no 
+        }
+        name = health.3101.e
+        find_court_physician_effect = yes
+        ai_chance = { base = 5 }
+    }
+
+    ### TRAVEL- GO HOME
+    option = {
+        name = health.travel.option.home
+        flavor = health.travel.option.home.flavor 
+        trigger = {
+            is_travelling = yes
+            current_travel_plan ={
+                travel_plan_owner = root
+                can_cancel = yes 
+            }
+            involved_activity ?= {
+                NOR = {
+                    has_activity_type = activity_tour
+                    is_required_special_guest = root
+                }
+            }
+        }
+        current_travel_plan = { cancel_travel_plan = yes }
+        ai_chance = { base = 1 }
+    }
+
+    option = {
+        name = dol_epidemics.0005.a
+        add_stress = miniscule_stress_impact_gain
+        ai_chance = { base = 1 }
+    }
+}
+
+dol_epidemics.0006 = {
+    type = character_event
+    title = dol_epidemics.0006.t
+    desc = dol_epidemics.0006.desc
+    theme = physical_health
+    content_source = dlc_CDOL
+
+    right_portrait = {
+        character = root
+        animation = worry
+    }
+
+    trigger = {
+        NOT = { has_trait = dol_dick_small_bad }
+    }
+
+    immediate = {
+        carn_decrease_dick_size_one_step_effect = yes
+        add_trait_force_tooltip = dol_dick_small_bad
+        save_court_physician_as_effect = { SCOPE_NAME = physician }
+        custom_tooltip = dol_epidemics.0006.tt
+    }
+    option = {
+        trigger = {
+            NOT = { exists = scope:physician }
+            is_playable_character = yes
+            is_imprisoned = no 
+            is_travelling = no 
+        }
+        name = health.3101.e
+        find_court_physician_effect = yes
+        ai_chance = { base = 5 }
+    }
+
+    ### TRAVEL- GO HOME
+    option = {
+        name = health.travel.option.home
+        flavor = health.travel.option.home.flavor 
+        trigger = {
+            is_travelling = yes
+            current_travel_plan ={
+                travel_plan_owner = root
+                can_cancel = yes 
+            }
+            involved_activity ?= {
+                NOR = {
+                    has_activity_type = activity_tour
+                    is_required_special_guest = root
+                }
+            }
+        }
+        current_travel_plan = { cancel_travel_plan = yes }
+        ai_chance = { base = 1 }
+    }
+    option = {
+        name = dol_epidemics.0006.a
+        add_stress = miniscule_stress_impact_gain
+    }
+}
+
+dol_epidemics.0007 = {
+    hidden = yes
+
+    trigger = {
+        is_male = yes
+        is_adult = yes
+        has_trait = dol_dick_big_bad
+    }
+
+    immediate = {
+        random_list = {
+            15 = {
+                modifier = {
+                    add = 40
+                    employs_court_position = court_physician_court_position
+                }
+                remove_trait_force_tooltip = dol_dick_big_bad
+            }
+            85 = {
+            }
+            10 = {
+                carn_increase_dick_size_one_step_effect = yes
+            }
+        }
+    }
+}
+
+dol_epidemics.0008 = {
+    hidden = yes
+
+    trigger = {
+        is_male = yes
+        is_adult = yes
+        has_trait = dol_dick_small_bad
+    }
+
+    immediate = {
+        random_list = {
+            15 = {
+                modifier = {
+                    add = 40
+                    employs_court_position = court_physician_court_position
+                }
+                remove_trait_force_tooltip = dol_dick_small_bad
+            }
+            85 = {
+            }
+            10 = {
+                carn_decrease_dick_size_one_step_effect = yes
+            }
+        }
+    }
+}

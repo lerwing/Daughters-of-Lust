@@ -1,0 +1,28 @@
+﻿widget = {
+	name = "cdol_hud_resource_bars"
+	layer = bottom
+	visible = "[And( And( Not( IsPauseMenuShown ), IsDefaultGUIMode ), GetPlayer.IsValid)]"
+	size = { 100% 100% }
+	
+	flowcontainer = {
+		visible = "[And(Not(IsObserver), GetPlayer.IsValid)]"
+
+		parentanchor = left|vcenter
+		position = { -0 0 }
+		spacing = -10
+		ignoreinvisible = yes
+		alwaystransparent = no
+
+		# hbox = {
+			# set_parent_size_to_minimum = yes
+			
+			cdol_resource_bar_sexual_power = {
+				visible = "[GetScriptedGui('cdol_uses_sexual_power_trigger').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			}
+
+			cdol_resource_bar_essence = {
+				visible = "[GetScriptedGui('cdol_ntls_is_fox_spirit_trigger').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			}
+		# }
+	}
+}

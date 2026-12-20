@@ -1,0 +1,7 @@
+﻿fullscreen_barbershop = {
+	always = yes
+}
+
+DOL_FSB_is_loaded = {
+	exists = global_var:house_gwynthorn
+}

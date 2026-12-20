@@ -1,0 +1,1813 @@
+﻿# Included to un-error the log
+# if URF/ED is loaded, this should automatically be overwritten
+
+urf_template_base_race_init = {
+	
+}
+
+# jank inspired from godherja
+dol_spawn_ruin = {
+	if = {
+		limit = { # Standard checks
+			$COUNTY$ = {
+				tier = tier_county
+				# exists = title_province
+			}
+		}
+		if = {
+			limit = { 
+				OR = {
+					NOT = { $COUNTY$.kingdom = { has_variable = kingdom_wasteland_title } } 
+					AND = {
+						$COUNTY$.kingdom = { has_variable = kingdom_wasteland_title }
+						NOT = { exists = $COUNTY$.kingdom.var:kingdom_wasteland_title.holder }
+					}
+				}
+			}
+			create_character = {
+				template = dol_ruin_template
+				location = $COUNTY$.title_province
+				save_scope_as = ruin
+				dynasty_house = house:dol_wasteland
+			}
+		}
+		else = {
+			$COUNTY$.kingdom.var:kingdom_wasteland_title.holder ?= { save_scope_as = ruin }
+		}
+		hidden_effect = {
+			scope:ruin = {
+				dynasty = { set_coa = k_dol_wasteland }
+				house = { set_coa = k_dol_wasteland }
+				add_character_flag = wasteland_ruler
+			}
+		}
+		# Create an empire-tier title to give the dummy wasteland character in order to ensure he is never anyone's vassal.
+		# This will prevent the wastelanded county from being immediately revoked if it's a 1-county emperor's last county
+		# (since default game behavior is that such an emperor would immediately steal a county from one of their vassals,
+		# of which Count Wasteland briefly is one).
+		# We have to do this instead of granting them independence since independence fires _after_ the revocation, so it never
+		# actually works.
+		hidden_effect = {
+			if = {	# Only create a dynamic title if one such utility title does not already exist, to prevent extreme bloat
+				limit = { NOT = { exists = global_var:wasteland_utility_empire } }
+				create_dynamic_title = { # Always saves to scope:new_title
+					tier = hegemony
+					name = coronation_phase_preparations_desc # Literally any name will do, since this title is immediately destroyed
+				}
+				set_global_variable = {
+					name = wasteland_utility_empire
+					value = scope:new_title
+				}
+			}
+			else = { global_var:wasteland_utility_empire = { save_scope_as = new_title } }
+			create_title_and_vassal_change = {
+				type = created
+				save_scope_as = setup_change
+				add_claim_on_loss = no
+			}
+			scope:new_title = {
+				set_delete_on_destroy = yes
+				set_capital_county = title:c_vestisland # Reykjavik
+				set_landless_title = yes
+				set_no_automatic_claims = yes
+				set_can_be_named_after_dynasty = no
+				change_title_holder = {
+					holder = scope:ruin
+					change = scope:setup_change
+				}
+				save_scope_as = ruin_empire
+			}
+			resolve_title_and_vassal_change = scope:setup_change
+		}
+		$COUNTY$ = {
+			save_temporary_scope_as = ruined_county
+			holder = {
+				save_scope_as = old_holder
+				# First, if this is the last county of a single count, then we destroy any higher titles they may have
+				# (otherwise we won't be able to take their last county from them to give to the dummy wasteland char)
+				if = {
+					limit = { # Doesn't directly hold any counties other than this one
+						NOT = {
+							any_held_title = {
+								NOT = { this = $COUNTY$ }
+								tier = tier_county
+							}
+						}
+						vassal_count = 0
+					}
+					every_held_title = { # Destroy all titles above county
+						limit = { tier > tier_county }
+						save_temporary_scope_as = destroyed_title
+						if = {
+							limit = { exists = scope:destroyer }
+							scope:destroyer = { destroy_title = scope:destroyed_title }
+						}
+						else = { scope:ruin = { destroy_title = scope:destroyed_title } }
+					}
+					# If this is an independent ruler's only county, they're about to go fully landless with
+					# no liege's court to fall back into - make them a landless adventurer instead of letting
+					# them end up in an unplayable/game-over state.
+					if = {
+						limit = { NOT = { exists = liege } }
+						create_landless_adventurer_title_effect = {
+							REASON = flag:eradicate
+							FLAVOR_CHAR = this
+						}
+					}
+				}
+				# Then, if this is the target of a claim war, end the war (so it isn't inherited by Count Wasteland)
+				every_character_war = {
+					limit = { casus_belli = { any_target_title = { this = $COUNTY$ } } }
+					end_war = invalidated
+				}
+			}
+		
+			# Then do the actual wastelanding, but as a hidden effect (and show a custom tooltip for it instead)
+			custom_tooltip = wasteland_effect_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = former_culture } }				
+					set_variable = {
+						name = former_culture
+						value = this.culture
+					}
+				}
+				if = {
+					limit = { NOT = { has_variable = former_faith } }						
+					set_variable = {
+						name = former_faith
+						value = this.faith
+					}
+				}
+				if = {
+					limit = { NOT = { has_variable = former_development } }						
+					set_variable = {
+						name = former_development
+						value = this.prosperity_level
+					}
+				}
+				set_county_culture = culture:dol_wasteland
+				set_county_faith = faith:dol_wasteland_faith
+				change_prosperity_progress_with_overflow = -200
+				change_county_fertility = -200
+				# Nuked to smithereens
+				change_province_size_progress = -1000
+				add_county_modifier = dol_wasteland_county_modifier
+				# Set to any number other than these four for no-malus quakes
+				switch = {
+					trigger = $SEVERITY$
+					0 = {}
+					1 = { add_county_modifier = dol_wasteland_afterquake_level_1_modifier }
+					2 = { add_county_modifier = dol_wasteland_afterquake_level_2_modifier }
+					3 = { add_county_modifier = dol_wasteland_afterquake_level_3_modifier }
+					4 = { add_county_modifier = dol_wasteland_epicenter_modifier }
+				}
+				change_county_control = -500
+				if = {
+					limit = {
+						any_county_province = {
+							has_holding = yes
+							is_county_capital = no
+						}
+					}
+					every_county_province ?= {
+						limit = {
+							has_holding = yes
+							is_county_capital = no
+						}
+						remove_holding = yes
+						hidden_effect = {
+							while = {
+								count = 10
+								# destroy_random_building_effect = yes
+								random_built_regular_district ?= {
+									remove_district = yes 
+								}
+							}
+							if = {
+								limit = { has_great_district = yes }
+								ruin_great_district = yes
+							}
+							if = {
+								limit = { has_special_district = yes }
+								nuke_special_building_effect = yes
+								trigger_event = { on_action = dol_wasteland_destroy_special_building_on_action }
+							}
+							# if = {
+								# limit = { has_entrepot_district = yes }
+								# remove_entrepot_district_slot = yes
+							# }
+							if = {
+								limit = { province_has_district = trade_post_location_district }
+								remove_district_type = trade_post_location_district
+							}
+							nuke_duchy_district_effect = yes
+							nuke_resource_district_effect = yes
+						}
+					}
+				}
+				title_province = {
+					set_holding_type = tribal_holding
+					hidden_effect = {
+						while = {
+							count = 10
+							# destroy_random_building_effect = yes
+							random_built_regular_district ?= {
+								remove_district = yes 
+							}
+						}
+						if = {
+							limit = { has_great_district = yes }
+							ruin_great_district = yes
+						}
+						if = {
+							limit = { has_special_district = yes }
+							nuke_special_building_effect = yes
+							trigger_event = { on_action = dol_wasteland_destroy_special_building_on_action }
+						}
+						# if = {
+							# limit = { has_entrepot_district = yes }
+							# remove_entrepot_district_slot = yes
+						# }
+						if = {
+							limit = { province_has_district = trade_post_location_district }
+							remove_district_type = trade_post_location_district
+						}
+						nuke_duchy_district_effect = yes
+						nuke_resource_district_effect = yes
+					}
+				}
+
+				every_neighboring_county = {
+					holder ?= {
+						if = {
+							limit = { NOT = { has_truce = scope:ruin } }
+							add_to_list = diplo_range_rulers
+						}
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			scope:ruin ?= { # Clean up the fake empire we created
+				get_title = $COUNTY$
+				destroy_title = scope:ruin_empire
+				every_ruler ?= {
+					limit = {
+						in_diplomatic_range = prev 
+						NOT = { has_truce = prev }
+						this != prev
+					}
+					add_to_list = diplo_range_rulers
+				}
+				every_in_list = {
+					list = diplo_range_rulers
+					add_truce_both_ways = {
+						character = scope:ruin
+						years = 999
+						name = wasteland_truce
+					}
+				}
+				set_variable = wasteland_ruler
+				every_courtier_or_guest = {
+					limit = { is_diarch = no }
+					silent_disappearance_effect = yes
+				}
+				change_government = tribal_government
+				if = {
+					limit = { NOT = { any_owned_story = { type = story_cycle_dol_colonization_for_wasteland } } }
+					create_story = story_cycle_dol_colonization_for_wasteland
+				}
+			}
+			if = { # Unify wastelands under duchies
+				limit = { $COUNTY$.kingdom = { has_variable = kingdom_wasteland_title } }
+				$COUNTY$.kingdom.var:kingdom_wasteland_title = { save_temporary_scope_as = kingdom_wasteland_title }
+				if = {
+					limit = { NOT = { exists = scope:kingdom_wasteland_title.holder } }
+					scope:ruin = { get_title = scope:kingdom_wasteland_title }
+				}
+				else = { scope:kingdom_wasteland_title.holder = { get_title = $COUNTY$ } }
+			}
+			else = {
+				$COUNTY$.kingdom = { save_scope_as = temporary_kingdom_scope }
+				create_dynamic_title = {
+					tier = kingdom
+					name = k_dol_wasteland # Blank string
+					adj = k_dol_wasteland_adj # Blank string
+					pre = k_dol_wasteland_pre
+					article = k_dol_wasteland_article # Blank string
+				}
+				scope:new_title = {
+					set_capital_county = title:c_vestisland # Reykjavik
+					set_coa = k_dol_wasteland
+					set_color_from_title = title:k_dol_wasteland
+					set_variable = wasteland_title
+					set_variable = struggle_block_dissolution_faction
+					set_definitive_form = yes
+					set_landless_title = yes
+				}
+				scope:ruin = { get_title = scope:new_title }
+				$COUNTY$.kingdom = { 
+					set_variable = {
+						name = kingdom_wasteland_title
+						value = scope:new_title
+					}
+					save_scope_as = last_created_wasteland_kingdom
+				}
+			}
+			if = {
+				limit = { exists = scope:ruin.liege }
+				scope:ruin = {
+					create_title_and_vassal_change = {
+						type = independency
+						save_scope_as = change
+					}
+					change_liege_or_become_independent = {
+						CHANGE = scope:change
+						VASSAL = this
+					}
+					resolve_title_and_vassal_change = scope:change
+				}
+			}
+		}
+	}
+}
+
+# Province scope
+# Thanks, Paradox
+# remove then readd the district slot, so that the district is preserved but the building is ruined
+nuke_special_building_effect = {
+	switch = {
+		trigger = province_has_district
+		legendary_shrine_district = {
+			remove_district_type = legendary_shrine_district
+			# add_special_district_slot = legendary_shrine_district
+		}
+		legendary_palace_district = {
+			remove_district_type = legendary_palace_district
+			# add_special_district_slot = legendary_palace_district
+		}
+		legendary_statue_district = {
+			remove_district_type = legendary_statue_district
+			# add_special_district_slot = legendary_statue_district
+		}
+		legendary_watchtower_district = {
+			remove_district_type = legendary_watchtower_district
+			# add_special_district_slot = legendary_watchtower_district
+		}
+		legendary_hunting_lodge_district = {
+			remove_district_type = legendary_hunting_lodge_district
+			# add_special_district_slot = legendary_hunting_lodge_district
+		}
+		holy_site_cathedral_01_district = {
+			remove_district_type = holy_site_cathedral_01_district
+			# add_special_district_slot = holy_site_cathedral_01_district
+		}
+		holy_site_mosque_01_district = {
+			remove_district_type = holy_site_mosque_01_district
+			# add_special_district_slot = holy_site_mosque_01_district
+		}
+		holy_site_fire_temple_01_district = {
+			remove_district_type = holy_site_fire_temple_01_district
+			# add_special_district_slot = holy_site_fire_temple_01_district
+		}
+		holy_site_pagan_grand_temple_01_district = {
+			remove_district_type = holy_site_pagan_grand_temple_01_district
+			# add_special_district_slot = holy_site_pagan_grand_temple_01_district
+		}
+		holy_site_indian_grand_temple_01_district = {
+			remove_district_type = holy_site_indian_grand_temple_01_district
+			# add_special_district_slot = holy_site_indian_grand_temple_01_district
+		}
+		holy_site_buddhist_grand_temple_01_district = {
+			remove_district_type = holy_site_buddhist_grand_temple_01_district
+			# add_special_district_slot = holy_site_buddhist_grand_temple_01_district
+		}
+		holy_site_japanese_temple_01_district = {
+			remove_district_type = holy_site_japanese_temple_01_district
+			# add_special_district_slot = holy_site_japanese_temple_01_district
+		}
+		holy_site_chinese_temple_01_district = {
+			remove_district_type = holy_site_chinese_temple_01_district
+			# add_special_district_slot = holy_site_chinese_temple_01_district
+		}
+		holy_site_se_asia_pagan_temple_01_district = {
+			remove_district_type = holy_site_se_asia_pagan_temple_01_district
+			# add_special_district_slot = holy_site_se_asia_pagan_temple_01_district
+		}
+		holy_site_other_grand_temple_01_district = {
+			remove_district_type = holy_site_other_grand_temple_01_district
+			# add_special_district_slot = holy_site_other_grand_temple_01_district
+		}
+		holy_site_mahabodhi_temple_01_district = {
+			remove_district_type = holy_site_mahabodhi_temple_01_district
+			# add_special_district_slot = holy_site_mahabodhi_temple_01_district
+		}
+		holy_site_imam_ali_mosque_01_district = {
+			remove_district_type = holy_site_imam_ali_mosque_01_district
+			# add_special_district_slot = holy_site_imam_ali_mosque_01_district
+		}
+		holy_site_great_mosque_of_mecca_01_district = {
+			remove_district_type = holy_site_great_mosque_of_mecca_01_district
+			# add_special_district_slot = holy_site_great_mosque_of_mecca_01_district
+		}
+		holy_site_great_mosque_of_cordoba_01_district = {
+			remove_district_type = holy_site_great_mosque_of_cordoba_01_district
+			# add_special_district_slot = holy_site_great_mosque_of_cordoba_01_district
+		}
+		holy_site_great_mosque_of_djenne_01_district = {
+			remove_district_type = holy_site_great_mosque_of_djenne_01_district
+			# add_special_district_slot = holy_site_great_mosque_of_djenne_01_district
+		}
+		holy_site_great_mosque_of_samarra_01_district = {
+			remove_district_type = holy_site_great_mosque_of_samarra_01_district
+			# add_special_district_slot = holy_site_great_mosque_of_samarra_01_district
+		}
+		holy_site_cologne_cathedral_01_district = {
+			remove_district_type = holy_site_cologne_cathedral_01_district
+			# add_special_district_slot = holy_site_cologne_cathedral_01_district
+		}
+		holy_site_canterbury_cathedral_01_district = {
+			remove_district_type = holy_site_canterbury_cathedral_01_district
+			# add_special_district_slot = holy_site_canterbury_cathedral_01_district
+		}
+		holy_site_prophetic_mosque_01_district = {
+			remove_district_type = holy_site_prophetic_mosque_01_district
+			# add_special_district_slot = holy_site_prophetic_mosque_01_district
+		}
+		doges_palace_01_district = {
+			remove_district_type = doges_palace_01_district
+			# add_special_district_slot = doges_palace_01_district
+		}
+		walls_of_genoa_01_district = {
+			remove_district_type = walls_of_genoa_01_district
+			# add_special_district_slot = walls_of_genoa_01_district
+		}
+		visby_ringmur_01_district = {
+			remove_district_type = visby_ringmur_01_district
+			# add_special_district_slot = visby_ringmur_01_district
+		}
+		walls_of_benin_01_district = {
+			remove_district_type = walls_of_benin_01_district
+			# add_special_district_slot = walls_of_benin_01_district
+		}
+		the_colosseum_01_district = {
+			remove_district_type = the_colosseum_01_district
+			# add_special_district_slot = the_colosseum_01_district
+		}
+		iron_pillar_of_delhi_01_district = {
+			remove_district_type = iron_pillar_of_delhi_01_district
+			# add_special_district_slot = iron_pillar_of_delhi_01_district
+		}
+		iron_pillar_of_dhar_01_district = {
+			remove_district_type = iron_pillar_of_dhar_01_district
+			# add_special_district_slot = iron_pillar_of_dhar_01_district
+		}
+		the_pyramids_01_district = {
+			remove_district_type = the_pyramids_01_district
+			# add_special_district_slot = the_pyramids_01_district
+		}
+		stonehenge_01_district = {
+			remove_district_type = stonehenge_01_district
+			# add_special_district_slot = stonehenge_01_district
+		}
+		offas_dyke_01_district = {
+			remove_district_type = offas_dyke_01_district
+			# add_special_district_slot = offas_dyke_01_district
+		}
+		hadrians_wall_01_district = {
+			remove_district_type = hadrians_wall_01_district
+			# add_special_district_slot = hadrians_wall_01_district
+		}
+		petra_01_district = {
+			remove_district_type = petra_01_district
+			# add_special_district_slot = petra_01_district
+		}
+		buddhas_of_bamian_01_district = {
+			remove_district_type = buddhas_of_bamian_01_district
+			# add_special_district_slot = buddhas_of_bamian_01_district
+		}
+		alhambra_01_district = {
+			remove_district_type = alhambra_01_district
+			# add_special_district_slot = alhambra_01_district
+		}
+		citadel_of_aleppo_01_district = {
+			remove_district_type = citadel_of_aleppo_01_district
+			# add_special_district_slot = citadel_of_aleppo_01_district
+		}
+		house_of_wisdom_01_district = {
+			remove_district_type = house_of_wisdom_01_district
+			# add_special_district_slot = house_of_wisdom_01_district
+		}
+		the_tower_of_london_01_district = {
+			remove_district_type = the_tower_of_london_01_district
+			# add_special_district_slot = the_tower_of_london_01_district
+		}
+		london_bridge_01_district = {
+			remove_district_type = london_bridge_01_district
+			# add_special_district_slot = london_bridge_01_district
+		}
+		notre_dame_01_district = {
+			remove_district_type = notre_dame_01_district
+			# add_special_district_slot = notre_dame_01_district
+		}
+		brihadeeswarar_temple_01_district = {
+			remove_district_type = brihadeeswarar_temple_01_district
+			# add_special_district_slot = brihadeeswarar_temple_01_district
+		}
+		shwedagon_pagoda_01_district = {
+			remove_district_type = shwedagon_pagoda_01_district
+			# add_special_district_slot = shwedagon_pagoda_01_district
+		}
+		ananda_temple_01_district = {
+			remove_district_type = ananda_temple_01_district
+			# add_special_district_slot = ananda_temple_01_district
+		}
+		the_friday_mosque_01_district = {
+			remove_district_type = the_friday_mosque_01_district
+			# add_special_district_slot = the_friday_mosque_01_district
+		}
+		khajuraho_01_district = {
+			remove_district_type = khajuraho_01_district
+			# add_special_district_slot = khajuraho_01_district
+		}
+		palace_of_aachen_01_district = {
+			remove_district_type = palace_of_aachen_01_district
+			# add_special_district_slot = palace_of_aachen_01_district
+		}
+		hagia_sophia_01_district = {
+			remove_district_type = hagia_sophia_01_district
+			# add_special_district_slot = hagia_sophia_01_district
+		}
+		dome_of_the_rock_01_district = {
+			remove_district_type = dome_of_the_rock_01_district
+			# add_special_district_slot = dome_of_the_rock_01_district
+		}
+		# temple_in_jerusalem_01_district = {
+			# remove_district_type = temple_in_jerusalem_01_district
+			# # add_special_district_slot = temple_in_jerusalem_01_district
+		# }
+		hall_of_heroes_01_district = {
+			remove_district_type = hall_of_heroes_01_district
+			# add_special_district_slot = hall_of_heroes_01_district
+		}
+		generic_university_district = {
+			remove_district_type = generic_university_district
+			# add_special_district_slot = generic_university_district
+		}
+		al_azhar_university_district = {
+			remove_district_type = al_azhar_university_district
+			# add_special_district_slot = al_azhar_university_district
+		}
+		sankore_university_district = {
+			remove_district_type = sankore_university_district
+			# add_special_district_slot = sankore_university_district
+		}
+		siena_university_district = {
+			remove_district_type = siena_university_district
+			# add_special_district_slot = siena_university_district
+		}
+		nalanda_university_district = {
+			remove_district_type = nalanda_university_district
+			# add_special_district_slot = nalanda_university_district
+		}
+		special_sicilian_parliament_01_district = {
+			remove_district_type = special_sicilian_parliament_01_district
+			# add_special_district_slot = special_sicilian_parliament_01_district
+		}
+		special_greenhouse_01_district = {
+			remove_district_type = special_greenhouse_01_district
+			# add_special_district_slot = special_greenhouse_01_district
+		}
+		hotin_fort_01_district = {
+			remove_district_type = hotin_fort_01_district
+			# add_special_district_slot = hotin_fort_01_district
+		}
+		golden_gate_of_kiev_01_district = {
+			remove_district_type = golden_gate_of_kiev_01_district
+			# add_special_district_slot = golden_gate_of_kiev_01_district
+		}
+		heddal_stave_church_01_district = {
+			remove_district_type = heddal_stave_church_01_district
+			# add_special_district_slot = heddal_stave_church_01_district
+		}
+		temple_of_uppsala_01_district = {
+			remove_district_type = temple_of_uppsala_01_district
+			# add_special_district_slot = temple_of_uppsala_01_district
+		}
+		lund_cathedral_01_district = {
+			remove_district_type = lund_cathedral_01_district
+			# add_special_district_slot = lund_cathedral_01_district
+		}
+		danevirke_01_district = {
+			remove_district_type = danevirke_01_district
+			# add_special_district_slot = danevirke_01_district
+		}
+		roman_wall_of_lugo_01_district = {
+			remove_district_type = roman_wall_of_lugo_01_district
+			# add_special_district_slot = roman_wall_of_lugo_01_district
+		}
+		rock_of_gibraltar_01_district = {
+			remove_district_type = rock_of_gibraltar_01_district
+			# add_special_district_slot = rock_of_gibraltar_01_district
+		}
+		aljaferia_palace_01_district = {
+			remove_district_type = aljaferia_palace_01_district
+			# add_special_district_slot = aljaferia_palace_01_district
+		}
+		tower_of_hercules_01_district = {
+			remove_district_type = tower_of_hercules_01_district
+			# add_special_district_slot = tower_of_hercules_01_district
+		}
+		city_wall_of_toledo_01_district = {
+			remove_district_type = city_wall_of_toledo_01_district
+			# add_special_district_slot = city_wall_of_toledo_01_district
+		}
+		alcazar_of_segovia_01_district = {
+			remove_district_type = alcazar_of_segovia_01_district
+			# add_special_district_slot = alcazar_of_segovia_01_district
+		}
+		holy_site_basilica_santiago_01_district = {
+			remove_district_type = holy_site_basilica_santiago_01_district
+			# add_special_district_slot = holy_site_basilica_santiago_01_district
+		}
+		imam_reza_shrine_01_district = {
+			remove_district_type = imam_reza_shrine_01_district
+			# add_special_district_slot = imam_reza_shrine_01_district
+		}
+		soltaniyeh_01_district = {
+			remove_district_type = soltaniyeh_01_district
+			# add_special_district_slot = soltaniyeh_01_district
+		}
+		palace_of_ctesiphon_01_district = {
+			remove_district_type = palace_of_ctesiphon_01_district
+			# add_special_district_slot = palace_of_ctesiphon_01_district
+		}
+		falak_ol_aflak_citadel_01_district = {
+			remove_district_type = falak_ol_aflak_citadel_01_district
+			# add_special_district_slot = falak_ol_aflak_citadel_01_district
+		}
+		minarets_and_remains_of_jam_01_district = {
+			remove_district_type = minarets_and_remains_of_jam_01_district
+			# add_special_district_slot = minarets_and_remains_of_jam_01_district
+		}
+		great_wall_of_gorgan_01_district = {
+			remove_district_type = great_wall_of_gorgan_01_district
+			# add_special_district_slot = great_wall_of_gorgan_01_district
+		}
+		maharloo_lake_01_district = {
+			remove_district_type = maharloo_lake_01_district
+			# add_special_district_slot = maharloo_lake_01_district
+		}
+		rainbow_mountains_01_district = {
+			remove_district_type = rainbow_mountains_01_district
+			# add_special_district_slot = rainbow_mountains_01_district
+		}
+		mount_damavand_01_district = {
+			remove_district_type = mount_damavand_01_district
+			# add_special_district_slot = mount_damavand_01_district
+		}
+		tomb_of_cyrus_01_district = {
+			remove_district_type = tomb_of_cyrus_01_district
+			# add_special_district_slot = tomb_of_cyrus_01_district
+		}
+		ark_of_bukhara_01_district = {
+			remove_district_type = ark_of_bukhara_01_district
+			# add_special_district_slot = ark_of_bukhara_01_district
+		}
+		shah_i_zinda_01_district = {
+			remove_district_type = shah_i_zinda_01_district
+			# add_special_district_slot = shah_i_zinda_01_district
+		}
+		alamut_castle_01_district = {
+			remove_district_type = alamut_castle_01_district
+			# add_special_district_slot = alamut_castle_01_district
+		}
+		assassin_castle_01_district = {
+			remove_district_type = assassin_castle_01_district
+			# add_special_district_slot = assassin_castle_01_district
+		}
+		event_tower_of_silence_01_district = {
+			remove_district_type = event_tower_of_silence_01_district
+			# add_special_district_slot = event_tower_of_silence_01_district
+		}
+		church_of_the_theotokos_district = {
+			remove_district_type = church_of_the_theotokos_district
+			# add_special_district_slot = church_of_the_theotokos_district
+		}
+		# parthenon_district = {
+			# remove_district_type = parthenon_district
+			# # add_special_district_slot = parthenon_district
+		# }
+		hagios_demetrios_district = {
+			remove_district_type = hagios_demetrios_district
+			# add_special_district_slot = hagios_demetrios_district
+		}
+		kassiopi_castle_district = {
+			remove_district_type = kassiopi_castle_district
+			# add_special_district_slot = kassiopi_castle_district
+		}
+		saint_lazarus_district = {
+			remove_district_type = saint_lazarus_district
+			# add_special_district_slot = saint_lazarus_district
+		}
+		sumela_monastery_01_district = {
+			remove_district_type = sumela_monastery_01_district
+			# add_special_district_slot = sumela_monastery_01_district
+		}
+		patras_castle_district = {
+			remove_district_type = patras_castle_district
+			# add_special_district_slot = patras_castle_district
+		}
+		maiden_tower_district = {
+			remove_district_type = maiden_tower_district
+			# add_special_district_slot = maiden_tower_district
+		}
+		despot_palace_district = {
+			remove_district_type = despot_palace_district
+			# add_special_district_slot = despot_palace_district
+		}
+		meteora_01_district = {
+			remove_district_type = meteora_01_district
+			# add_special_district_slot = meteora_01_district
+		}
+		mount_athos_01_district = {
+			remove_district_type = mount_athos_01_district
+			# add_special_district_slot = mount_athos_01_district
+		}
+		apollinare_nuovo_district = {
+			remove_district_type = apollinare_nuovo_district
+			# add_special_district_slot = apollinare_nuovo_district
+		}
+		saint_catherine_district = {
+			remove_district_type = saint_catherine_district
+			# add_special_district_slot = saint_catherine_district
+		}
+		jvari_monastery_district = {
+			remove_district_type = jvari_monastery_district
+			# add_special_district_slot = jvari_monastery_district
+		}
+		etchmiadzin_cathedral_district = {
+			remove_district_type = etchmiadzin_cathedral_district
+			# add_special_district_slot = etchmiadzin_cathedral_district
+		}
+		cattolica_stilo_district = {
+			remove_district_type = cattolica_stilo_district
+			# add_special_district_slot = cattolica_stilo_district
+		}
+		hosios_loukas_district = {
+			remove_district_type = hosios_loukas_district
+			# add_special_district_slot = hosios_loukas_district
+		}
+		sofia_ohrid_district = {
+			remove_district_type = sofia_ohrid_district
+			# add_special_district_slot = sofia_ohrid_district
+		}
+		fairy_chimneys_district = {
+			remove_district_type = fairy_chimneys_district
+			# add_special_district_slot = fairy_chimneys_district
+		}
+		cilician_gates_district = {
+			remove_district_type = cilician_gates_district
+			# add_special_district_slot = cilician_gates_district
+		}
+		pleasure_dome_district = {
+			remove_district_type = pleasure_dome_district
+			# add_special_district_slot = pleasure_dome_district
+		}
+		burkhan_khaldun_01_district = {
+			remove_district_type = burkhan_khaldun_01_district
+			# add_special_district_slot = burkhan_khaldun_01_district
+		}
+		swahili_port_pemba_district = {
+			remove_district_type = swahili_port_pemba_district
+			# add_special_district_slot = swahili_port_pemba_district
+		}
+		swahili_port_zanzibar_district = {
+			remove_district_type = swahili_port_zanzibar_district
+			# add_special_district_slot = swahili_port_zanzibar_district
+		}
+		swahili_port_mombasa_district = {
+			remove_district_type = swahili_port_mombasa_district
+			# add_special_district_slot = swahili_port_mombasa_district
+		}
+		swahili_port_pate_district = {
+			remove_district_type = swahili_port_pate_district
+			# add_special_district_slot = swahili_port_pate_district
+		}
+		swahili_port_lamu_district = {
+			remove_district_type = swahili_port_lamu_district
+			# add_special_district_slot = swahili_port_lamu_district
+		}
+		wulingyuan_01_district = {
+			remove_district_type = wulingyuan_01_district
+			# add_special_district_slot = wulingyuan_01_district
+		}
+		leshan_giant_buddha_01_district = {
+			remove_district_type = leshan_giant_buddha_01_district
+			# add_special_district_slot = leshan_giant_buddha_01_district
+		}
+		yungang_grottoes_01_district = {
+			remove_district_type = yungang_grottoes_01_district
+			# add_special_district_slot = yungang_grottoes_01_district
+		}
+		wudang_mountain_temples_01_district = {
+			remove_district_type = wudang_mountain_temples_01_district
+			# add_special_district_slot = wudang_mountain_temples_01_district
+		}
+		shaolin_monastery_01_district = {
+			remove_district_type = shaolin_monastery_01_district
+			# add_special_district_slot = shaolin_monastery_01_district
+		}
+		lingyin_temple_01_district = {
+			remove_district_type = lingyin_temple_01_district
+			# add_special_district_slot = lingyin_temple_01_district
+		}
+		giant_wild_goose_pagoda_01_district = {
+			remove_district_type = giant_wild_goose_pagoda_01_district
+			# add_special_district_slot = giant_wild_goose_pagoda_01_district
+		}
+		kaifeng_palace_01_district = {
+			remove_district_type = kaifeng_palace_01_district
+			# add_special_district_slot = kaifeng_palace_01_district
+		}
+		forbidden_city_01_district = {
+			remove_district_type = forbidden_city_01_district
+			# add_special_district_slot = forbidden_city_01_district
+		}
+		qianling_mausoleum_01_district = {
+			remove_district_type = qianling_mausoleum_01_district
+			# add_special_district_slot = qianling_mausoleum_01_district
+		}
+		quanzhou_seaport_01_district = {
+			remove_district_type = quanzhou_seaport_01_district
+			# add_special_district_slot = quanzhou_seaport_01_district
+		}
+		angkor_wat_01_district = {
+			remove_district_type = angkor_wat_01_district
+			# add_special_district_slot = angkor_wat_01_district
+		}
+		citadel_thang_long_01_district = {
+			remove_district_type = citadel_thang_long_01_district
+			# add_special_district_slot = citadel_thang_long_01_district
+		}
+		po_klong_garai_01_district = {
+			remove_district_type = po_klong_garai_01_district
+			# add_special_district_slot = po_klong_garai_01_district
+		}
+		krakatoa_01_district = {
+			remove_district_type = krakatoa_01_district
+			# add_special_district_slot = krakatoa_01_district
+		}
+		borobudur_01_district = {
+			remove_district_type = borobudur_01_district
+			# add_special_district_slot = borobudur_01_district
+		}
+		hoshi_ryokan_01_district = {
+			remove_district_type = hoshi_ryokan_01_district
+			# add_special_district_slot = hoshi_ryokan_01_district
+		}
+		herat_bazaar_01_district = {
+			remove_district_type = herat_bazaar_01_district
+			# add_special_district_slot = herat_bazaar_01_district
+		}
+		tabriz_bazaar_01_district = {
+			remove_district_type = tabriz_bazaar_01_district
+			# add_special_district_slot = dvin_shuka_01_district
+		}
+		lhasa_market_01_district = {
+			remove_district_type = lhasa_market_01_district
+			# add_special_district_slot = lhasa_market_01_district
+		}
+		# khiva_bazaar_01_district = {
+			# remove_district_type = khiva_bazaar_01_district
+			# # add_special_district_slot = khiva_bazaar_01_district
+		# }
+		changan_market_01_district = {
+			remove_district_type = changan_market_01_district
+			# add_special_district_slot = changan_market_01_district
+		}
+		gurganj_bazaar_01_district = {
+			remove_district_type = gurganj_bazaar_01_district
+			# add_special_district_slot = gurganj_bazaar_01_district
+		}
+		lahur_bazaar_01_district = {
+			remove_district_type = lahur_bazaar_01_district
+			# add_special_district_slot = lahur_bazaar_01_district
+		}
+		hamadan_bazaar_01_district = {
+			remove_district_type = hamadan_bazaar_01_district
+			# add_special_district_slot = hamadan_bazaar_01_district
+		}
+		dunhuang_market_01_district = {
+			remove_district_type = dunhuang_market_01_district
+			# add_special_district_slot = dunhuang_market_01_district
+		}
+		sunday_bazaar_01_district = {
+			remove_district_type = sunday_bazaar_01_district
+			# add_special_district_slot = sunday_bazaar_01_district
+		}
+		mount_fuji_01_district = {
+			remove_district_type = mount_fuji_01_district
+			# add_special_district_slot = mount_fuji_01_district
+		}
+		itsukushima_jinja_01_district = {
+			remove_district_type = itsukushima_jinja_01_district
+			# add_special_district_slot = itsukushima_jinja_01_district
+		}
+		heian_palace_01_district = {
+			remove_district_type = heian_palace_01_district
+			# add_special_district_slot = heian_palace_01_district
+		}
+		ise_jingu_01_district = {
+			remove_district_type = ise_jingu_01_district
+			# add_special_district_slot = ise_jingu_01_district
+		}
+		kofuku_ji_01_district = {
+			remove_district_type = kofuku_ji_01_district
+			# add_special_district_slot = kofuku_ji_01_district
+		}
+		enryaku_ji_01_district = {
+			remove_district_type = enryaku_ji_01_district
+			# add_special_district_slot = enryaku_ji_01_district
+		}
+		dazaifu_01_district = {
+			remove_district_type = dazaifu_01_district
+			# add_special_district_slot = dazaifu_01_district
+		}
+		chinjufu_01_district = {
+			remove_district_type = chinjufu_01_district
+			# add_special_district_slot = chinjufu_01_district
+		}
+		hakata_port_01_district = {
+			remove_district_type = hakata_port_01_district
+			# add_special_district_slot = hakata_port_01_district
+		}
+		hwangnyongsa_01_district = {
+			remove_district_type = hwangnyongsa_01_district
+			# add_special_district_slot = hwangnyongsa_01_district
+		}
+		byeokran_port_01_district = {
+			remove_district_type = byeokran_port_01_district
+			# add_special_district_slot = byeokran_port_01_district
+		}
+		mount_baekdu_01_district = {
+			remove_district_type = mount_baekdu_01_district
+			# add_special_district_slot = mount_baekdu_01_district
+		}
+		dau_temple_01_district = {
+			remove_district_type = dau_temple_01_district
+			# add_special_district_slot = dau_temple_01_district
+		}
+		liuhe_pagoda_01_district = {
+			remove_district_type = liuhe_pagoda_01_district
+			# add_special_district_slot = liuhe_pagoda_01_district
+		}
+		muaro_jambi_01_district = {
+			remove_district_type = muaro_jambi_01_district
+			# add_special_district_slot = muaro_jambi_01_district
+		}
+		hanging_temple_01_district = {
+			remove_district_type = hanging_temple_01_district
+			# add_special_district_slot = hanging_temple_01_district
+		}
+		pagoda_of_fogong_temple_01_district = {
+			remove_district_type = pagoda_of_fogong_temple_01_district
+			# add_special_district_slot = pagoda_of_fogong_temple_01_district
+		}
+		plain_of_jars_01_district = {
+			remove_district_type = plain_of_jars_01_district
+			# add_special_district_slot = plain_of_jars_01_district
+		}
+		dieng_plateau_01_district = {
+			remove_district_type = dieng_plateau_01_district
+			# add_special_district_slot = dieng_plateau_01_district
+		}
+		mount_apo_01_district = {
+			remove_district_type = mount_apo_01_district
+			# add_special_district_slot = mount_apo_01_district
+		}
+		besakih_temple_01_district = {
+			remove_district_type = besakih_temple_01_district
+			# add_special_district_slot = besakih_temple_01_district
+		}
+		gongsanseong_fortress_01_district = {
+			remove_district_type = gongsanseong_fortress_01_district
+			# add_special_district_slot = gongsanseong_fortress_01_district
+		}
+		white_deer_grotto_academy_01_district = {
+			remove_district_type = white_deer_grotto_academy_01_district
+			# add_special_district_slot = white_deer_grotto_academy_01_district
+		}
+		shigu_academy_01_district = {
+			remove_district_type = shigu_academy_01_district
+			# add_special_district_slot = shigu_academy_01_district
+		}
+		culai_academy_01_district = {
+			remove_district_type = culai_academy_01_district
+			# add_special_district_slot = culai_academy_01_district
+		}
+		lize_academy_01_district = {
+			remove_district_type = lize_academy_01_district
+			# add_special_district_slot = lize_academy_01_district
+		}
+		maoshan_academy_01_district = {
+			remove_district_type = maoshan_academy_01_district
+			# add_special_district_slot = maoshan_academy_01_district
+		}
+		tiantai_monasteries_01_district = {
+			remove_district_type = tiantai_monasteries_01_district
+			# add_special_district_slot = tiantai_monasteries_01_district
+		}
+		jizu_shan_temples_01_district = {
+			remove_district_type = jizu_shan_temples_01_district
+			# add_special_district_slot = jizu_shan_temples_01_district
+		}
+		nanhua_temple_01_district = {
+			remove_district_type = nanhua_temple_01_district
+			# add_special_district_slot = nanhua_temple_01_district
+		}
+		mozu_tombs_district = {
+			remove_district_type = mozu_tombs_district
+			# add_special_district_slot = mozu_tombs_district
+		}
+		trosky_castle_01_district = {
+			remove_district_type = trosky_castle_01_district
+			# add_special_district_slot = trosky_castle_01_district
+		}
+		generic_copper_mines_01_district = {
+			remove_district_type = generic_copper_mines_01_district
+			# add_special_district_slot = generic_copper_mines_01_district
+		}
+		generic_silver_mines_01_district = {
+			remove_district_type = generic_silver_mines_01_district
+			# add_special_district_slot = generic_silver_mines_01_district
+		}
+		generic_gold_mines_01_district = {
+			remove_district_type = generic_gold_mines_01_district
+			# add_special_district_slot = generic_gold_mines_01_district
+		}
+		rammelsberg_mines_01_district = {
+			remove_district_type = rammelsberg_mines_01_district
+			# add_special_district_slot = rammelsberg_mines_01_district
+		}
+		kutna_hora_mines_01_district = {
+			remove_district_type = kutna_hora_mines_01_district
+			# add_special_district_slot = kutna_hora_mines_01_district
+		}
+		baofeng_mines_01_district = {
+			remove_district_type = baofeng_mines_01_district
+			# add_special_district_slot = baofeng_mines_01_district
+		}
+		kremnica_mines_01_district = {
+			remove_district_type = kremnica_mines_01_district
+			# add_special_district_slot = kremnica_mines_01_district
+		}
+		zijinshan_mines_01_district = {
+			remove_district_type = zijinshan_mines_01_district
+			# add_special_district_slot = zijinshan_mines_01_district
+		}
+		jiaodong_mines_01_district = {
+			remove_district_type = jiaodong_mines_01_district
+			# add_special_district_slot = jiaodong_mines_01_district
+		}
+		falun_mines_01_district = {
+			remove_district_type = falun_mines_01_district
+			# add_special_district_slot = falun_mines_01_district
+		}
+		schwaz_mines_01_district = {
+			remove_district_type = schwaz_mines_01_district
+			# add_special_district_slot = schwaz_mines_01_district
+		}
+		liangzhe_mines_01_district = {
+			remove_district_type = liangzhe_mines_01_district
+			# add_special_district_slot = liangzhe_mines_01_district
+		}
+		argentiera_mines_01_district = {
+			remove_district_type = argentiera_mines_01_district
+			# add_special_district_slot = argentiera_mines_01_district
+		}
+		kollur_mines_01_district = {
+			remove_district_type = kollur_mines_01_district
+			# add_special_district_slot = kollur_mines_01_district
+		}
+		siderokausia_mines_01_district = {
+			remove_district_type = siderokausia_mines_01_district
+			# add_special_district_slot = siderokausia_mines_01_district
+		}
+		mali_mines_01_district = {
+			remove_district_type = mali_mines_01_district
+			# add_special_district_slot = mali_mines_01_district
+		}
+		konasamudram_mines_01_district = {
+			remove_district_type = konasamudram_mines_01_district
+			# add_special_district_slot = konasamudram_mines_01_district
+		}
+		dean_mines_01_district = {
+			remove_district_type = dean_mines_01_district
+			# add_special_district_slot = dean_mines_01_district
+		}
+		phnom_dek_mines_01_district = {
+			remove_district_type = phnom_dek_mines_01_district
+			# add_special_district_slot = phnom_dek_mines_01_district
+		}
+		hanxing_mines_01_district = {
+			remove_district_type = hanxing_mines_01_district
+			# add_special_district_slot = hanxing_mines_01_district
+		}
+		chihu_mines_01_district = {
+			remove_district_type = chihu_mines_01_district
+			# add_special_district_slot = chihu_mines_01_district
+		}
+		zawar_mines_01_district = {
+			remove_district_type = zawar_mines_01_district
+			# add_special_district_slot = zawar_mines_01_district
+		}
+		takkeda_mines_01_district = {
+			remove_district_type = takkeda_mines_01_district
+			# add_special_district_slot = takkeda_mines_01_district
+		}
+		khetri_mines_01_district = {
+			remove_district_type = khetri_mines_01_district
+			# add_special_district_slot = khetri_mines_01_district
+		}
+		taghaza_mines_01_district = {
+			remove_district_type = taghaza_mines_01_district
+			# add_special_district_slot = taghaza_mines_01_district
+		}
+		ijil_mines_01_district = {
+			remove_district_type = ijil_mines_01_district
+			# add_special_district_slot = ijil_mines_01_district
+		}
+		turda_mines_01_district = {
+			remove_district_type = turda_mines_01_district
+			# add_special_district_slot = turda_mines_01_district
+		}
+		zigong_mines_01_district = {
+			remove_district_type = zigong_mines_01_district
+			# add_special_district_slot = zigong_mines_01_district
+		}
+		phocaea_mines_01_district = {
+			remove_district_type = phocaea_mines_01_district
+			# add_special_district_slot = phocaea_mines_01_district
+		}
+		pansjhir_mines_01_district = {
+			remove_district_type = pansjhir_mines_01_district
+			# add_special_district_slot = pansjhir_mines_01_district
+		}
+		trepca_mines_01_district = {
+			remove_district_type = trepca_mines_01_district
+			# add_special_district_slot = trepca_mines_01_district
+		}
+		rudnik_mines_01_district = {
+			remove_district_type = rudnik_mines_01_district
+			# add_special_district_slot = rudnik_mines_01_district
+		}
+		cevennes_mines_01_district = {
+			remove_district_type = cevennes_mines_01_district
+			# add_special_district_slot = cevennes_mines_01_district
+		}
+		guiyang_mines_01_district = {
+			remove_district_type = guiyang_mines_01_district
+			# add_special_district_slot = guiyang_mines_01_district
+		}
+		kaibao_mines_01_district = {
+			remove_district_type = kaibao_mines_01_district
+			# add_special_district_slot = kaibao_mines_01_district
+		}
+		hetian_mines_01_district = {
+			remove_district_type = hetian_mines_01_district
+			# add_special_district_slot = hetian_mines_01_district
+		}
+		dushan_mines_01_district = {
+			remove_district_type = dushan_mines_01_district
+			# add_special_district_slot = dushan_mines_01_district
+		}
+		xiuyan_mines_01_district = {
+			remove_district_type = xiuyan_mines_01_district
+			# add_special_district_slot = xiuyan_mines_01_district
+		}
+		itoigawa_mines_01_district = {
+			remove_district_type = itoigawa_mines_01_district
+			# add_special_district_slot = itoigawa_mines_01_district
+		}
+		lantian_mines_01_district = {
+			remove_district_type = lantian_mines_01_district
+			# add_special_district_slot = lantian_mines_01_district
+		}
+		fengtian_mines_01_district = {
+			remove_district_type = fengtian_mines_01_district
+			# add_special_district_slot = fengtian_mines_01_district
+		}
+		hpakant_mines_01_district = {
+			remove_district_type = hpakant_mines_01_district
+			# add_special_district_slot = hpakant_mines_01_district
+		}
+		allaq_mines_01_district = {
+			remove_district_type = allaq_mines_01_district
+			# add_special_district_slot = allaq_mines_01_district
+		}
+		verespatak_mines_01_district = {
+			remove_district_type = verespatak_mines_01_district
+			# add_special_district_slot = verespatak_mines_01_district
+		}
+		suvarnadvipa_mines_01_district = {
+			remove_district_type = suvarnadvipa_mines_01_district
+			# add_special_district_slot = suvarnadvipa_mines_01_district
+		}
+		nishapur_mines_01_district = {
+			remove_district_type = nishapur_mines_01_district
+			# add_special_district_slot = nishapur_mines_01_district
+		}
+		srebrenica_mines_01_district = {
+			remove_district_type = srebrenica_mines_01_district
+			# add_special_district_slot = srebrenica_mines_01_district
+		}
+		ratnapura_mines_01_district = {
+			remove_district_type = ratnapura_mines_01_district
+			# add_special_district_slot = ratnapura_mines_01_district
+		}
+		sar_i_sang_mines_01_district = {
+			remove_district_type = sar_i_sang_mines_01_district
+			# add_special_district_slot = sar_i_sang_mines_01_district
+		}
+		mogok_mines_01_district = {
+			remove_district_type = mogok_mines_01_district
+			# add_special_district_slot = mogok_mines_01_district
+		}
+		koganeyama_mines_01_district = {
+			remove_district_type = koganeyama_mines_01_district
+			# add_special_district_slot = koganeyama_mines_01_district
+		}
+		tsushima_mines_01_district = {
+			remove_district_type = tsushima_mines_01_district
+			# add_special_district_slot = tsushima_mines_01_district
+		}
+		sado_mines_01_district = {
+			remove_district_type = sado_mines_01_district
+			# add_special_district_slot = sado_mines_01_district
+		}
+		tada_mines_01_district = {
+			remove_district_type = tada_mines_01_district
+			# add_special_district_slot = tada_mines_01_district
+		}
+		drassanes_01_district = {
+			remove_district_type = drassanes_01_district
+			# add_special_district_slot = drassanes_01_district
+		}
+		kyz_kala_01_district = {
+			remove_district_type = kyz_kala_01_district
+			# add_special_district_slot = kyz_kala_01_district
+		}
+		cluny_abbey_01_district = {
+			remove_district_type = cluny_abbey_01_district
+			# add_special_district_slot = cluny_abbey_01_district
+		}
+		york_walls_01_district = {
+			remove_district_type = york_walls_01_district
+			# add_special_district_slot = york_walls_01_district
+		}
+		damascus_mosque_01_district = {
+			remove_district_type = damascus_mosque_01_district
+			# add_special_district_slot = damascus_mosque_01_district
+		}
+		jokhang_01_district = {
+			remove_district_type = jokhang_01_district
+			# add_special_district_slot = jokhang_01_district
+		}
+		wartburg_01_district = {
+			remove_district_type = wartburg_01_district
+			# add_special_district_slot = wartburg_01_district
+		}
+		beta_giyorgis_01_district = {
+			remove_district_type = beta_giyorgis_01_district
+			# add_special_district_slot = beta_giyorgis_01_district
+		}
+		holy_wisdom_01_district = {
+			remove_district_type = holy_wisdom_01_district
+			# add_special_district_slot = holy_wisdom_01_district
+		}
+		kano_walls_01_district = {
+			remove_district_type = kano_walls_01_district
+			# add_special_district_slot = kano_walls_01_district
+		}
+		somapura_university_01_district = {
+			remove_district_type = somapura_university_01_district
+			# add_special_district_slot = somapura_university_01_district
+		}
+		duomo_florence_01_district = {
+			remove_district_type = duomo_florence_01_district
+			# add_special_district_slot = duomo_florence_01_district
+		}
+		konark_temple_01_district = {
+			remove_district_type = konark_temple_01_district
+			# add_special_district_slot = konark_temple_01_district
+		}
+		al_qarawiyyin_university_01_district = {
+			remove_district_type = al_qarawiyyin_university_01_district
+			# add_special_district_slot = al_qarawiyyin_university_01_district
+		}
+		kairouan_basins_01_district = {
+			remove_district_type = kairouan_basins_01_district
+			# add_special_district_slot = kairouan_basins_01_district
+		}
+		ghana_palace_01_district = {
+			remove_district_type = ghana_palace_01_district
+			# add_special_district_slot = ghana_palace_01_district
+		}
+		visegrad_castle_01_district = {
+			remove_district_type = visegrad_castle_01_district
+			# add_special_district_slot = visegrad_castle_01_district
+		}
+		wawel_cathedral_01_district = {
+			remove_district_type = wawel_cathedral_01_district
+			# add_special_district_slot = wawel_cathedral_01_district
+		}
+		vatapi_caves_01_district = {
+			remove_district_type = vatapi_caves_01_district
+			# add_special_district_slot = vatapi_caves_01_district
+		}
+		jaisalmer_fort_01_district = {
+			remove_district_type = jaisalmer_fort_01_district
+			# add_special_district_slot = jaisalmer_fort_01_district
+		}
+		holy_site_st_peters_basilica_01_district = {
+			remove_district_type = holy_site_st_peters_basilica_01_district
+			# add_special_district_slot = holy_site_st_peters_basilica_01_district
+		}
+		mont_st_michel_01_district = {
+			remove_district_type = mont_st_michel_01_district
+			# add_special_district_slot = mont_st_michel_01_district
+		}
+		sanchi_stupa_01_district = {
+			remove_district_type = sanchi_stupa_01_district
+			# add_special_district_slot = sanchi_stupa_01_district
+		}
+		boudhanath_01_district = {
+			remove_district_type = boudhanath_01_district
+			# add_special_district_slot = boudhanath_01_district
+		}
+		yazd_mosque_01_district = {
+			remove_district_type = yazd_mosque_01_district
+			# add_special_district_slot = yazd_mosque_01_district
+		}
+		qutb_minar_01_district = {
+			remove_district_type = qutb_minar_01_district
+			# add_special_district_slot = qutb_minar_01_district
+		}
+		goguryeo_tomb_01_district = {
+			remove_district_type = goguryeo_tomb_01_district
+			# add_special_district_slot = goguryeo_tomb_01_district
+		}
+		buddha_kamakura_01_district = {
+			remove_district_type = buddha_kamakura_01_district
+			# add_special_district_slot = buddha_kamakura_01_district
+		}
+		pyramid_lingapura_01_district = {
+			remove_district_type = pyramid_lingapura_01_district
+			# add_special_district_slot = pyramid_lingapura_01_district
+		}
+		maijishan_grottoes_01_district = {
+			remove_district_type = maijishan_grottoes_01_district
+			# add_special_district_slot = maijishan_grottoes_01_district
+		}
+		three_pagodas_dali_01_district = {
+			remove_district_type = three_pagodas_dali_01_district
+			# add_special_district_slot = three_pagodas_dali_01_district
+		}
+		iron_lion_cangzhou_01_district = {
+			remove_district_type = iron_lion_cangzhou_01_district
+			# add_special_district_slot = iron_lion_cangzhou_01_district
+		}
+		dengfeng_observatory_01_district = {
+			remove_district_type = dengfeng_observatory_01_district
+			# add_special_district_slot = dengfeng_observatory_01_district
+		}
+		muara_takus_01_district = {
+			remove_district_type = muara_takus_01_district
+			# add_special_district_slot = muara_takus_01_district
+		}
+		stone_pagoda_01_district = {
+			remove_district_type = stone_pagoda_01_district
+			# add_special_district_slot = stone_pagoda_01_district
+		}
+		thuriang_kilns_01_district = {
+			remove_district_type = thuriang_kilns_01_district
+			# add_special_district_slot = thuriang_kilns_01_district
+		}
+		yuelu_academy_01_district = {
+			remove_district_type = yuelu_academy_01_district
+			# add_special_district_slot = yuelu_academy_01_district
+		}
+		chocolate_hills_01_district = {
+			remove_district_type = chocolate_hills_01_district
+			# add_special_district_slot = chocolate_hills_01_district
+		}
+		fanfang_guangzhou_01_district = {
+			remove_district_type = fanfang_guangzhou_01_district
+			# add_special_district_slot = fanfang_guangzhou_01_district
+		}
+		wilwatikta_palace_01_district = {
+			remove_district_type = wilwatikta_palace_01_district
+			# add_special_district_slot = wilwatikta_palace_01_district
+		}
+		ha_long_bay_01_district = {
+			remove_district_type = ha_long_bay_01_district
+			# add_special_district_slot = ha_long_bay_01_district
+		}
+		my_son_sanctuary_01_district = {
+			remove_district_type = my_son_sanctuary_01_district
+			# add_special_district_slot = my_son_sanctuary_01_district
+		}
+		gunung_api_01_district = {
+			remove_district_type = gunung_api_01_district
+			# add_special_district_slot = gunung_api_01_district
+		}
+		suwalesi_megaliths_01_district = {
+			remove_district_type = suwalesi_megaliths_01_district
+			# add_special_district_slot = suwalesi_megaliths_01_district
+		}
+		izumo_taisha_01_district = {
+			remove_district_type = izumo_taisha_01_district
+			# add_special_district_slot = izumo_taisha_01_district
+		}
+		confucius_temple_01_district = {
+			remove_district_type = confucius_temple_01_district
+			# add_special_district_slot = confucius_temple_01_district
+		}
+		citadel_linan_01_district = {
+			remove_district_type = citadel_linan_01_district
+			# add_special_district_slot = citadel_linan_01_district
+		}
+		temples_angkor_01_district = {
+			remove_district_type = temples_angkor_01_district
+			# add_special_district_slot = temples_angkor_01_district
+		}
+		# carnd/dol
+		carnd_special_palace_of_sodom_and_gomorrah_01_district = {
+			remove_district_type = carnd_special_palace_of_sodom_and_gomorrah_01_district
+			# add_special_district_slot = carnd_special_palace_of_sodom_and_gomorrah_01_district
+		}
+		cdol_tree_of_knowledge_01_district = {
+			remove_district_type = cdol_tree_of_knowledge_01_district
+			# add_special_district_slot = cdol_tree_of_knowledge_01_district
+		}
+		cdol_fake_tree_of_knowledge_01_district = {
+			remove_district_type = cdol_fake_tree_of_knowledge_01_district
+			# add_special_district_slot = cdol_fake_tree_of_knowledge_01_district
+		}
+		cdol_dar_al_izz_district = {
+			remove_district_type = cdol_dar_al_izz_district
+			# add_special_district_slot = cdol_dar_al_izz_district
+		}
+	}
+}
+
+nuke_resource_district_effect = {
+	switch = {
+		trigger = province_has_district
+		forestry_district = { remove_district_type = forestry_district }
+		grain_district = { remove_district_type = grain_district }
+		wool_district = { remove_district_type = wool_district }
+		cattle_district = { remove_district_type = cattle_district }
+		cotton_district = { remove_district_type = cotton_district }
+		stone_district = { remove_district_type = stone_district }
+		fish_district = { remove_district_type = fish_district }
+		wine_district = { remove_district_type = wine_district }
+		oil_district = { remove_district_type = oil_district }
+		rice_district = { remove_district_type = rice_district }
+		millet_district = { remove_district_type = millet_district }
+		mine_district = { remove_district_type = mine_district }
+		salt_district = { remove_district_type = salt_district }
+		amber_district = { remove_district_type = amber_district }
+		silk_district = { remove_district_type = silk_district }
+		furs_district = { remove_district_type = furs_district }
+		spices_district = { remove_district_type = spices_district }
+		tea_district = { remove_district_type = tea_district }
+		dyes_district = { remove_district_type = dyes_district }
+		ivory_district = { remove_district_type = ivory_district }
+		sugar_district = { remove_district_type = sugar_district }
+		incense_district = { remove_district_type = incense_district }
+		medicaments_district = { remove_district_type = medicaments_district }
+		ceramics_district = { remove_district_type = ceramics_district }
+		hemp_district = { remove_district_type = hemp_district }
+		flax_district = { remove_district_type = flax_district }
+		honey_district = { remove_district_type = honey_district }
+		fruit_district = { remove_district_type = fruit_district }
+		horses_district = { remove_district_type = horses_district }
+	}
+}
+
+nuke_duchy_district_effect = {
+	switch = {
+		trigger = province_has_district
+		governance_district = { remove_district_type = governance_district }
+		assay_district = { remove_district_type = assay_district }
+		bailiwick_district = { remove_district_type = bailiwick_district }
+		theodosian_walls_01_district = { remove_district_type = theodosian_walls_01_district }
+		aurelian_walls_01_district = { remove_district_type = aurelian_walls_01_district }
+		staple_district = { remove_district_type = staple_district }
+		endowment_district = { remove_district_type = endowment_district }
+		military_duchy_capital_district = { remove_district_type = military_duchy_capital_district }
+		ducal_residence_district = { remove_district_type = ducal_residence_district }
+	}
+}
+
+# Can use the same for special building & resource districts
+nuke_special_building_not_vanilla = {
+	if = {
+		limit = { province_has_district = $BUILDING$ }
+		remove_district_type = $BUILDING$
+		# add_special_district_slot = $BUILDING$
+	}
+}
+
+dol_start_colonization_scripted_effect = {
+	scope:target = {
+		add_county_modifier = dol_wasteland_colony_in_progress_modifier
+		hidden_effect = {
+			set_county_faith = scope:$COLONIZING$.faith
+			set_county_culture = scope:$COLONIZING$.culture
+		}
+		scope:$COLONIZING$ = {
+			if = {
+				limit = { is_landless_adventurer = yes }
+				set_variable = {
+					name = provisions_conversion
+					value = scope:$COLONIZING$.domicile.provisions
+				}
+				hidden_effect = { laamp_clear_domicile_buildings_liquidator_effect = yes }
+				custom_tooltip = dol_landless_will_settle_down_in_colony
+			}
+			custom_tooltip = dol_start_colonization
+			hidden_effect = {
+				# get_title = scope:target
+				send_interface_toast = {
+					title = dol_colonize_wasteland_title
+					left_icon = scope:target
+					custom_tooltip = dol_colonize_wasteland_tt
+					hidden_effect = { 
+						# get_title = scope:target 
+						create_title_and_vassal_change = {
+							type = granted
+							save_scope_as = change
+							add_claim_on_loss = yes
+						}						
+						scope:target = {
+							change_title_holder = {
+								holder = scope:$COLONIZING$
+								change = scope:change
+							}
+						}						
+						resolve_title_and_vassal_change = scope:change
+					}
+					set_variable = {
+						name = colonization_target
+						value = scope:target
+					}
+					create_story = story_cycle_dol_colonization
+				}
+			}
+		}
+		debug_log = "colonization of [target.GetNameNoTierNoTooltip] started by [$COLONIZING$.GetShortUINameNoTooltip]"
+	}
+}
+
+dol_colonization_change_progress_in_colony_effect = {
+	custom_description = {
+		text = dol_colonization_change_progress_in_colony_effect
+		value = $VALUE$
+		random_owned_story = {
+			limit = {
+				story_type = story_cycle_dol_colonization
+				var:county_being_colonized = $COLONY$
+			}
+			var:county_being_colonized = { save_scope_as = concerned_colony }
+			change_variable = {
+				name = colonization_progress
+				add = $VALUE$
+			}
+		}
+	}
+}
+
+# (Mostly) empty effect - used to print tooltip, we apply actual increase through flags and svalues
+dol_colonization_change_monthly_progress_in_colony_effect = {
+	custom_description = {
+		text = dol_colonization_change_monthly_progress_in_colony_effect
+		value = $VALUE$
+		save_scope_value_as = {
+			name = monthly_progress_change
+			value = $VALUE$
+		}
+	}
+}
+
+dol_spatioquake_setup_effect = {
+	random_living_character ?= {
+		limit = { 
+			OR = {
+				AND = {
+					cdol_is_succubus_trigger = yes 
+					cdol_has_succubus_mastery_trigger = { VALUE = dol_nuke_sexmastery_unlock_req }
+				}
+				AND = {
+					dol_ntls_is_fox_spirit_trigger = yes
+					dol_ntls_has_tails_level_trigger = { VALUE = 7 }
+				}
+			}
+		}
+		save_scope_as = centrepoint
+	}
+	if = {
+		limit = { scope:centrepoint = { is_landed = yes } }
+		scope:centrepoint.capital_province = { save_scope_as = spread_centre }
+	}
+	else = {
+		scope:centrepoint.location = { save_scope_as = spread_centre }
+	}
+	random_county ?= {
+		limit = {
+			any_county_province = {
+				squared_distance = {
+					target = scope:spread_centre
+					value <= squared_distance_massive
+				}
+			}
+		}
+		save_scope_as = spatioquake_epicenter
+	}
+	set_global_variable = {
+		name = spatioquake_epicenter
+		value = scope:spatioquake_epicenter
+	}
+	debug_log = "[spatioquake_epicenter.GetNameNoTooltip] in range of [spread_centre.GetNameNoTooltip] of [centrepoint.GetShortUIName] is epicenter"
+
+	# Increment # of spacequakes
+	if = {
+		limit = {
+			NOT = { has_global_variable = dol_spatioquake_count }
+		}
+		set_global_variable = {
+			name = dol_spatioquake_count
+			value = 1
+		}
+	}
+	else = {
+		change_global_variable = {
+			name = dol_spatioquake_count
+			add = 1
+		}
+	}
+
+	# Roll intensity
+	random_list = {
+		50 = {
+			set_global_variable = {
+				name = dol_spatioquake_intensity
+				value = 1
+			}
+		}
+		30 = {
+			set_global_variable = {
+				name = dol_spatioquake_intensity
+				value = 2
+			}
+			modifier = {
+				factor = 0
+				global_var:dol_spatioquake_count ?= 1
+			}			
+		}
+		15 = {
+			set_global_variable = {
+				name = dol_spatioquake_intensity
+				value = 3
+			}
+			modifier = {
+				factor = 0
+				global_var:dol_spatioquake_count ?= 1
+			}
+		}
+		5 = {
+			set_global_variable = {
+				name = dol_spatioquake_intensity
+				value = 4
+			}
+			modifier = {
+				factor = 0
+				global_var:dol_spatioquake_count ?= 1
+			}
+		}
+	}
+
+	# Build list (worse intensity = more counties)
+	scope:spatioquake_epicenter = {
+		add_to_global_variable_list = {
+			name = spatioquake_counties
+			target = this
+		}
+		every_neighboring_county = {
+			limit = { NOT = { is_target_in_global_variable_list = { name = spatioquake_counties target = this } } }
+			add_to_global_variable_list = {
+				name = spatioquake_counties
+				target = this
+			}	
+			add_to_global_variable_list = {
+				name = spatioquake_counties_l1
+				target = this
+			}
+			if = {
+				limit = {
+					has_global_variable = dol_spatioquake_intensity
+					global_var:dol_spatioquake_intensity >= 2
+				}
+				every_neighboring_county = {
+					limit = { NOT = { is_target_in_global_variable_list = { name = spatioquake_counties target = this } } }
+					add_to_global_variable_list = {
+						name = spatioquake_counties
+						target = this
+					}	
+					add_to_global_variable_list = {
+						name = spatioquake_counties_l2
+						target = this
+					}
+					if = {
+						limit = {
+							has_global_variable = dol_spatioquake_intensity
+							global_var:dol_spatioquake_intensity >= 3
+						}
+						every_neighboring_county = {
+							limit = { NOT = { is_target_in_global_variable_list = { name = spatioquake_counties target = this } } }
+							add_to_global_variable_list = {
+								name = spatioquake_counties
+								target = this
+							}	
+							add_to_global_variable_list = {
+								name = spatioquake_counties_l3
+								target = this
+							}
+							if = {
+								limit = {
+									has_global_variable = dol_spatioquake_intensity
+									global_var:dol_spatioquake_intensity >= 4
+								}
+								every_neighboring_county = {
+									limit = { NOT = { is_target_in_global_variable_list = { name = spatioquake_counties target = this } } }
+									add_to_global_variable_list = {
+										name = spatioquake_counties
+										target = this
+									}	
+									add_to_global_variable_list = {
+										name = spatioquake_counties_l4
+										target = this
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	save_scope_value_as = {
+		name = dol_spatioquake_days
+		value = {
+			integer_range = {
+				min = dol_spatioquake_days_min
+				max = dol_spatioquake_days_max
+			}
+		}
+	}
+
+	set_global_variable = {
+		name = dol_spatioquake_days
+		value = scope:dol_spatioquake_days
+		days = scope:dol_spatioquake_days
+	}
+	
+	set_global_variable = {
+		name = dol_recent_spatioquake
+		days = dol_spatioquake_combined_cd # dol_recent_spatioquake_cd
+	}
+
+	every_living_character ?= {
+		limit = { 
+			# cdol_is_succubus_trigger = yes # Humans can't really do anything about it but they can certainly appreciate the heads up
+			is_ai = no # The AI doesn't need to see this as it can't read
+			# cdol_has_succubus_mastery_trigger = { VALUE = dol_nuke_sexmastery_unlock_req }
+		}
+		trigger_event = dol_spatioquake.0001
+	}
+
+	trigger_event = {
+		id = dol_spatioquake.0009
+		days = dol_spatioquake_days_svalue
+	}
+	# Debug effects to visualise - we don't need it.
+	# scope:centrepoint ?= { add_gold = 1 }
+	# title:d_toscana.holder ?= { 
+		# get_title = scope:spatioquake_epicenter 
+		# get_title = scope:spread_centre.county
+	# }
+}

@@ -1,0 +1,182 @@
+﻿dol_esoteric_cannibalism_lover_drain = {
+    category = interaction_category_hostile
+	interface_priority = 10
+    
+    desc = dol_esoteric_cannibalism_lover_drain_desc
+    use_diplomatic_range = yes
+
+    cooldown = { months = 12 }
+
+    icon = dol_ntls_fox_interactions
+
+    is_shown = {
+        scope:actor = {
+            dol_ntls_is_fox_spirit_trigger = yes
+            has_perk = kitsune_centre_right_2_perk
+            NOT = { has_trait = ill }
+        }
+        scope:recipient = {
+		    cdol_has_succubus_powers_trigger = no
+            dol_ntls_is_fox_spirit_trigger = no
+        }
+    }
+
+    is_valid_showing_failures_only = {
+        cdol_recent_succubus_sex_partner_is_recipient_trigger = yes
+        scope:actor = {
+            # You don't need to kill people to drain if you already have max essence
+            NOT = { dol_ntls_has_essence_trigger = { VALUE = ntls_essence_max } }
+        }
+        scope:recipient = {
+            NOT = {
+                has_character_modifier = cdol_life_drained_massive_modifier
+            }
+        }
+    }
+
+    on_accept = {
+        scope:actor = {
+            send_interface_toast = {
+                title = cdol_drain_life_interaction_notification
+                left_icon = scope:actor
+                right_icon = scope:recipient
+                scope:actor = {
+                    add_character_modifier = {
+                        modifier = spouse_health_modifier
+                        years = 2
+                    }
+                }
+                scope:recipient = {
+                    add_character_modifier = {
+                        modifier = cdol_life_drained_massive_modifier
+                        years = 2
+                    }
+                }
+                hidden_effect = {
+                    cdol_on_ability_milk_production_effect = yes
+                    save_scope_value_as = {
+                        name = dol_ntls_on_seduce_xp
+                        value = {
+                            add = dol_ntls_on_seduce_xp
+                            add = dol_ntls_on_seduce_xp
+                            add = dol_ntls_on_seduce_xp
+                        }
+                    }
+                    save_scope_value_as = {
+                        name = dol_ntls_on_seduce_lifestyle_xp_mult
+                        value = {
+                            add = dol_ntls_on_seduce_lifestyle_xp_mult
+                            add = dol_ntls_on_seduce_lifestyle_xp_mult
+                            add = dol_ntls_on_seduce_lifestyle_xp_mult
+                        }
+                    }
+                    send_interface_message = {
+                        type = dol_ntls_event_good
+                        title = dol_msg_devoured_lover
+                        right_icon = scope:recipient
+                        dol_ntls_change_essence_effect = { VALUE = 40 } # dynamic later
+                        dol_ntls_add_xp_with_guardrails_effect = { VALUE = scope:dol_ntls_on_seduce_xp } # dynamic later
+                        add_dol_ntls_lifestyle_xp = scope:dol_ntls_on_seduce_lifestyle_xp_mult
+                    }
+                }
+            }
+            cdol_drain_stress_impact_effect = {
+                VICTIM = scope:recipient
+            }
+            # cdol_add_suspicion_effect = yes
+            
+            if = {
+                limit = { is_ai = no }
+                set_global_variable = cdol_achievements_08
+            }
+        }
+    }
+
+    auto_accept = yes
+    is_available = {
+        always = yes
+    }
+    
+
+    ai_will_do = {
+        # They shouldn't always do this.
+        base = -50
+
+        modifier = {
+            add = -1000
+            # Will be very unfun for players.
+            scope:recipient = { is_ai = no }
+        }
+
+        # Obvious factor.
+        opinion_modifier = {
+            opinion_target = scope:recipient
+            multiplier = -1
+        }
+        ai_value_modifier = { ai_honor = -1 }
+        # Traits.
+        ## Disloyal.
+        modifier = {
+            add = 100
+            has_trait = disloyal
+        }
+        ## Ambitious.
+        modifier = {
+            add = 75
+            has_trait = ambitious
+        }
+        ## Arrogant.
+        modifier = {
+            add = 25
+            has_trait = arrogant
+        }
+        ## Fickle.
+        modifier = {
+            add = 25
+            has_trait = fickle
+        }
+        ## Callous.
+        modifier = {
+            add = 25
+            has_trait = callous
+        }
+        ## Compassionate.
+        modifier = {
+            add = -50
+            has_trait = compassionate
+        }
+        ## Humble.
+        modifier = {
+            add = -50
+            has_trait = humble
+        }
+        ## Content.
+        modifier = {
+            add = -100
+            has_trait = content
+        }
+        ## Loyal.
+        modifier = {
+            add = -300
+            has_trait = loyal
+        }
+    }
+
+    ai_targets = {
+        ai_recipients = liege
+    }
+    ai_targets = {
+        ai_recipients = vassals
+        ai_recipients = peer_vassals
+        chance = 1
+    }
+    ai_targets = {
+        ai_recipients = courtiers
+        ai_recipients = guests
+        # Friends, wards, etc.
+        ai_recipients = scripted_relations
+        chance = 1
+    }
+
+    ai_frequency = 10
+}

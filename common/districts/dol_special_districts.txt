@@ -1,0 +1,34 @@
+﻿cdol_dar_al_izz_district = {
+	primary_building = cdol_dar_al_izz
+	
+	#Fallback
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/gdp_mena_merchant_domicile.dds"
+	}
+
+	type = special
+}
+
+cdol_tree_of_knowledge_01_district = {
+	primary_building = cdol_tree_of_knowledge_01
+	
+	#Fallback
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/gdp_mena_merchant_domicile.dds"
+	}
+
+	type = special
+}
+
+cdol_fake_tree_of_knowledge_01_district = {
+	primary_building = cdol_fake_tree_of_knowledge_01
+	
+	#Fallback
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/gdp_mena_merchant_domicile.dds"
+	}
+
+	type = special
+}
+
+

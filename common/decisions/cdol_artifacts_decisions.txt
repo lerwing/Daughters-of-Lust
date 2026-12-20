@@ -1,0 +1,760 @@
+﻿cdol_succubus_milk_cheese_decision = { # Only available with lactation game rule on, due to the obscene amount of milk required anyway.
+	# 0.16 - will now facilitate the production of other dairy products - assuming there is precedent for it existing in the medieval ages.
+	ai_check_interval = 240
+	decision_group_type = cdol
+	sort_order = 20
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds" 
+	}
+	desc = cdol_breast_milk_cheese_decision_desc
+
+	selection_tooltip = cdol_breast_milk_cheese_decision_tooltip
+	# Reduce cooldown as they now include other types of dairy-related products
+	cooldown = { months = 60 } # Let them tits rest
+	is_shown = {
+		is_adult = yes
+		cdol_has_succubus_powers_trigger = yes
+		carn_is_lactating_trigger = yes
+		NOT = { 
+			has_character_flag = concealing_succubus_identity 
+			#has_character_flag = cdol_succubus_milk_cheese  
+		}
+		has_game_rule = cdol_succubus_lactation_enabled
+	}
+	# 0.16 - move SP reqs towards specific type
+    is_valid = {
+    }
+
+    is_valid_showing_failures_only = {
+    }
+
+	widget = {
+		gui = "decision_view_widget_option_list_generic"
+		controller = decision_option_list_controller
+		decision_to_second_step_button = "SELECT_ACTION"
+		show_from_start = yes
+		item = { 
+			value = cdol_succubus_cheese_produce
+			is_shown = {}
+			is_valid = {
+				cdol_has_sexual_power_trigger = {
+					VALUE = 30
+				}
+				carn_has_very_high_milk_production_trigger = yes 
+			}
+			current_description = succubus_cheese_artifact_desc
+			localization = succubus_cheese_artifact
+			icon = "gfx/interface/icons/artifact/artefact_icons_mystifying_cheese.dds"
+			ai_chance = { value = 100 }
+		}
+		item = { 
+			value = cdol_succubus_yogurt_produce
+			is_shown = {}
+			is_valid = {
+				cdol_has_sexual_power_trigger = {
+					VALUE = 15
+				}
+				carn_has_high_milk_production_trigger = yes 
+			}
+			current_description = succubus_yogurt_artifact_desc
+			localization = succubus_yogurt_artifact
+			icon = "gfx/interface/icons/artifact/artifact_mystifying_yogurt.dds"
+			ai_chance = { value = 100 }
+		}  
+		item = { 
+			value = cdol_succubus_sushan_produce
+			is_shown = {}
+			is_valid = {
+				cdol_has_sexual_power_trigger = {
+					VALUE = 15
+				}
+				carn_has_high_milk_production_trigger = yes 
+			}
+			current_description = succubus_sushan_artifact_desc
+			localization = succubus_sushan_artifact
+			icon = "gfx/interface/icons/artifact/artifact_mystifying_sushan.dds"
+			ai_chance = { value = 100 }
+		}  
+		item = { 
+			value = cdol_succubus_kumis_produce
+			is_shown = {}
+			is_valid = {
+				cdol_has_sexual_power_trigger = {
+					VALUE = 15
+				}
+				carn_has_high_milk_production_trigger = yes 
+			}
+			current_description = succubus_kumis_artifact_desc
+			localization = succubus_kumis_artifact
+			icon = "gfx/interface/icons/artifact/artifact_mystifying_kumis.dds"
+			ai_chance = { value = 100 }
+		} 
+	}
+
+	effect = {
+		stress_impact = {
+			gluttonous = major_stress_loss
+			lustful = medium_stress_loss
+			eccentric = medium_stress_loss
+		}		
+		switch = {
+			trigger = yes
+			scope:cdol_succubus_cheese_produce = {
+				create_artifact = {
+					name = succubus_cheese_artifact
+					description = succubus_cheese_artifact_desc
+					modifier = artifact_health_gain_2_modifier
+					modifier = artifact_attraction_opinion_1_modifier
+					type = cdol_miscellaneous
+					visuals = succubus_cheese		
+					save_scope_as = newly_created_artifact
+				}			
+
+				if = {
+					limit = { has_character_flag = cdol_enriched_cheese_unlocked }
+					scope:newly_created_artifact = {
+						flag_as_trash_artifact = yes
+						set_variable = has_enriched_succubus_cheese_artifact
+						# This technically slightly buffs cheese
+						add_artifact_modifier = artifact_health_gain_1_modifier
+						add_artifact_modifier = artifact_attraction_opinion_1_modifier
+						save_scope_as = enriched_succubus_cheese_artifact
+					}	
+				}
+				else = {
+					scope:newly_created_artifact = {
+						flag_as_trash_artifact = yes
+						set_variable = has_succubus_cheese_artifact		
+						save_scope_as = succubus_cheese_artifact
+					}	
+				}
+		
+        		cdol_lose_sexual_power_effect = {
+            		VALUE = 30
+        		}
+
+        		carn_create_milk_production_change_effect = yes
+		
+        		carn_change_milk_production_effect = { VALUE = -500 }
+		
+        		carn_resolve_milk_production_change_effect = {
+            		SEND_NOTIFICATION = yes
+        		}
+				# If the tracking variable does not yet exist, create it.
+				if = {
+					limit = { NOT = { has_variable = cdol_succubus_cheese_made } }
+					set_variable = {
+						name = cdol_succubus_cheese_made
+						value = 1
+					}
+				}
+				# Otherwise, increment it.
+				else = {
+					change_variable = {
+						name = cdol_succubus_cheese_made
+						add = 1
+					}
+				}
+				
+    			if = {
+    				limit = {
+						has_variable = cdol_succubus_cheese_made
+						var:cdol_succubus_cheese_made >= 3   	
+						NOT = { has_character_flag = cdol_enriched_cheese_unlocked }		
+    				}
+    				# Caseiculture Centre
+    				trigger_event = cdol_suspicion.2503
+    			}
+			}
+
+			scope:cdol_succubus_yogurt_produce = {
+				create_artifact = {
+					name = succubus_yogurt_artifact
+					description = succubus_yogurt_artifact_desc
+					modifier = artifact_health_gain_2_modifier
+					modifier = artifact_personal_scheme_phase_duration_add_4_modifier
+					type = cdol_miscellaneous
+					visuals = succubus_yogurt		
+					save_scope_as = newly_created_artifact
+				}			
+
+				hidden_effect = {
+					scope:newly_created_artifact = {
+						flag_as_trash_artifact = yes
+						set_variable = has_succubus_yogurt_artifact
+						save_scope_as = succubus_yogurt_artifact
+						set_max_durability = 25
+					}	
+				}
+		
+        		cdol_lose_sexual_power_effect = {
+            		VALUE = 15
+        		}
+
+        		carn_create_milk_production_change_effect = yes
+		
+        		carn_change_milk_production_effect = { VALUE = -200 }
+		
+        		carn_resolve_milk_production_change_effect = {
+            		SEND_NOTIFICATION = yes
+        		}
+			}
+			scope:cdol_succubus_sushan_produce = {
+				create_artifact = {
+					name = succubus_sushan_artifact
+					description = succubus_sushan_artifact_desc
+					modifier = artifact_health_gain_2_modifier
+					modifier = artifact_killer_1_artifact_modifier
+					type = cdol_miscellaneous
+					visuals = succubus_icecream		
+					save_scope_as = newly_created_artifact
+				}			
+
+				hidden_effect = {
+					scope:newly_created_artifact = {
+						flag_as_trash_artifact = yes
+						set_variable = has_succubus_icecream_artifact		
+						save_scope_as = succubus_icecream_artifact
+						set_max_durability = 25
+					}	
+				}
+		
+        		cdol_lose_sexual_power_effect = {
+            		VALUE = 15
+        		}
+
+        		carn_create_milk_production_change_effect = yes
+		
+        		carn_change_milk_production_effect = { VALUE = -200 }
+		
+        		carn_resolve_milk_production_change_effect = {
+            		SEND_NOTIFICATION = yes
+        		}
+			}
+			scope:cdol_succubus_kumis_produce = {
+				create_artifact = {
+					name = succubus_kumis_artifact
+					description = succubus_kumis_artifact_desc
+					modifier = artifact_health_gain_2_modifier
+					modifier = artifact_hostile_scheme_phase_duration_add_4_modifier
+					type = cdol_miscellaneous
+					visuals = succubus_kumis		
+					save_scope_as = newly_created_artifact
+				}			
+
+				hidden_effect = {
+					scope:newly_created_artifact = {
+						flag_as_trash_artifact = yes
+						set_variable = has_succubus_kumis_artifact		
+						save_scope_as = succubus_kumis_artifact
+						set_max_durability = 25
+					}	
+				}
+		
+        		cdol_lose_sexual_power_effect = {
+            		VALUE = 15
+        		}
+
+        		carn_create_milk_production_change_effect = yes
+		
+        		carn_change_milk_production_effect = { VALUE = -200 }
+		
+        		carn_resolve_milk_production_change_effect = {
+            		SEND_NOTIFICATION = yes
+        		}
+			}
+		}
+		hidden_effect = {
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = dol_created_succubus_dairy_produce.title
+				custom_tooltip = dol_created_succubus_dairy_produce.tt
+				left_icon = root
+				right_icon = scope:newly_created_artifact
+			}
+		}
+	}
+
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+# cdol_eat_cheese_decision = {
+	# picture = {
+		# reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds"
+	# }
+	# desc = cdol_eat_cheese_decision_desc
+	# decision_group_type = cdol
+	# sort_order = 1
+	# is_shown = {
+		# any_character_artifact = {
+			# OR = {
+				# has_variable = has_succubus_cheese_artifact			
+				# has_variable = has_enriched_succubus_cheese_artifact
+			# }
+		# }
+	# }
+ 
+	# effect = {
+		# custom_tooltip = cdol_eat_cheese_effect_tt
+		# # Prioritize the good cheese
+		# hidden_effect = {
+			# random_list = {
+				# 10 = { 
+					# trigger_event = cdol_suspicion.2502 
+				# }
+				# 1500 = {
+					# trigger = {
+						# any_character_artifact = {
+							# has_variable = has_enriched_succubus_cheese_artifact
+						# }					
+					# }
+					# trigger_event = cdol_suspicion.2504
+				# }
+			# }
+		# }
+	# }
+
+	# ai_check_interval = 60
+	# ai_potential = { always = yes }
+# 
+	# ai_will_do = {
+		# base = 100
+	# }
+# }
+
+# Consume mystical produce - cheese, dust, apples, etc.
+cdol_consume_mystic_produce_decision = { 
+	ai_check_interval = 60
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds" 
+	}
+	desc = cdol_consume_mystic_produce_decision_desc
+	decision_group_type = cdol
+	sort_order = 1
+	selection_tooltip = cdol_consume_mystic_produce_decision_tooltip
+
+	is_shown = {
+		OR = {
+			# Cheese
+			any_character_artifact = {
+				OR = {
+					has_variable = has_succubus_cheese_artifact			
+					has_variable = has_enriched_succubus_cheese_artifact
+				}
+			}
+			# Dust
+			any_character_artifact = {
+				artifact_type = cdol_horn_powder
+			}
+			# Apple
+			any_character_artifact = {
+				OR = {
+					has_variable = has_succubus_eden_apple_artifact			
+					has_variable = has_succubus_fake_eden_apple_artifact
+				}
+			}
+			# Yogurt
+			any_character_artifact = {
+				has_variable = has_succubus_yogurt_artifact
+			}
+			# Sushan
+			any_character_artifact = {
+				has_variable = has_succubus_icecream_artifact
+			}
+			# Kumis
+			any_character_artifact = {
+				has_variable = has_succubus_kumis_artifact
+			}
+		}
+	}
+
+	# TODO_CD_EP3: Fix cooldowns on options after code support is finished TIT-49117
+	widget = {
+		gui = "decision_view_widget_option_list_generic"
+		controller = decision_option_list_controller
+		decision_to_second_step_button = "SELECT_ACTION"
+		show_from_start = yes
+		item = { 
+			value = cdol_succubus_cheese_consume
+			is_shown = {
+				any_character_artifact = {
+					OR = {
+						has_variable = has_succubus_cheese_artifact			
+						has_variable = has_enriched_succubus_cheese_artifact
+					}
+				}
+			}
+			is_valid = {}
+			current_description = succubus_cheese_artifact_desc
+			localization = succubus_cheese_artifact
+			icon = "gfx/interface/icons/artifact/artefact_icons_mystifying_cheese.dds"
+			ai_chance = { value = 100 }
+		}
+		item = { 
+			value = cdol_horn_powder_consume
+			is_shown = {
+				any_character_artifact = {
+					artifact_type = cdol_horn_powder
+				}
+			}
+			is_valid = {
+				has_trait = cdol_dust_affliction
+			}
+			current_description = cdol_horn_powder_desc
+			localization = cdol_horn_powder
+			icon = "gfx/interface/icons/artifact/artifact_jar.dds"
+			ai_chance = { value = 100 }
+		}  
+		item = { 
+			value = cdol_eden_apple_consume
+			is_shown = {
+				any_character_artifact = {
+					OR = {
+						has_variable = has_succubus_eden_apple_artifact			
+						has_variable = has_succubus_fake_eden_apple_artifact
+					}
+				}
+			}
+			is_valid = {}
+			current_description = eden_apple_of_knowledge_artifact_desc
+			localization = eden_apple_of_knowledge_artifact
+			icon = "gfx/interface/icons/artifact/artefact_icons_eden_apple.dds"
+			ai_chance = { value = 100 }
+		}   
+		item = { 
+			value = cdol_succubus_yogurt_consume
+			is_shown = {
+				any_character_artifact = {
+					has_variable = has_succubus_yogurt_artifact
+				}
+			}
+			is_valid = {}
+			current_description = succubus_yogurt_artifact_desc
+			localization = succubus_yogurt_artifact
+			icon = "gfx/interface/icons/artifact/artifact_mystifying_yogurt.dds"
+			ai_chance = { value = 100 }
+		}  
+		item = { 
+			value = cdol_succubus_sushan_consume
+			is_shown = {
+				any_character_artifact = {
+					has_variable = has_succubus_icecream_artifact
+				}
+			}
+			is_valid = {}
+			current_description = succubus_sushan_artifact_desc
+			localization = succubus_sushan_artifact
+			icon = "gfx/interface/icons/artifact/artifact_mystifying_sushan.dds"
+			ai_chance = { value = 100 }
+		}  
+		item = { 
+			value = cdol_succubus_kumis_consume
+			is_shown = {
+				any_character_artifact = {
+					has_variable = has_succubus_kumis_artifact
+				}
+			}
+			is_valid = {}
+			current_description = succubus_kumis_artifact_desc
+			localization = succubus_kumis_artifact
+			icon = "gfx/interface/icons/artifact/artifact_mystifying_kumis.dds"
+			ai_chance = { value = 100 }
+		} 
+	}
+
+	effect = {
+		custom_tooltip = cdol_consume_produce_of_choice.tt
+		switch = { # Cheese
+			trigger = yes
+			scope:cdol_succubus_cheese_consume = {
+				custom_tooltip = cdol_eat_cheese_effect_tt
+				# Prioritize the good cheese
+				hidden_effect = {
+					random_list = {
+						10 = { 
+							trigger = {
+								any_character_artifact = {
+									has_variable = has_succubus_cheese_artifact
+								}					
+							}
+							trigger_event = cdol_suspicion.2502 
+						}
+						1500 = {
+							trigger = {
+								any_character_artifact = {
+									has_variable = has_enriched_succubus_cheese_artifact
+								}					
+							}
+							trigger_event = cdol_suspicion.2504
+						}
+					}
+				}
+			}
+			scope:cdol_horn_powder_consume = {
+				trigger_event = cdol_suspicion.2615
+			}
+			scope:cdol_eden_apple_consume = {
+				trigger_event = cdol_suspicion.2619
+			}
+			scope:cdol_succubus_yogurt_consume = {
+				trigger_event = cdol_suspicion.2509
+			}
+			scope:cdol_succubus_sushan_consume = {
+				trigger_event = cdol_suspicion.2510
+			}
+			scope:cdol_succubus_kumis_consume = {
+				trigger_event = cdol_suspicion.2511
+			}
+		}			
+	}
+	ai_potential = { always = yes }
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+cdol_establish_caseiculture_center_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds"
+	}
+	desc = cdol_establish_caseiculture_center_decision_desc
+	decision_group_type = cdol
+	sort_order = 1
+	is_shown = {
+		AND = {
+			has_character_flag = cdol_enriched_cheese_unlocked
+			has_character_flag = cdol_landless_enriched_cheese
+		}
+	}
+
+	effect = {
+		root.capital_province = {
+			add_province_modifier = cdol_famous_caseiculture_center
+		}
+		remove_character_flag = cdol_landless_enriched_cheese
+	}
+
+	ai_check_interval = 120
+	ai_potential = { always = yes }
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+# Manage your stockpile of succubus horns.
+cdol_manage_horns_decision = { 
+	ai_check_interval = 60
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds" 
+	}
+	desc = cdol_manage_horns_decision_desc
+	decision_group_type = cdol
+	sort_order = 1
+	selection_tooltip = cdol_manage_horns_decision_tooltip
+
+	is_shown = {
+		any_character_artifact = {
+			artifact_type = cdol_succubus_horns
+		}
+	}
+
+	# TODO_CD_EP3: Fix cooldowns on options after code support is finished TIT-49117
+	widget = {
+		gui = "decision_view_widget_option_list_generic"
+		controller = decision_option_list_controller
+		decision_to_second_step_button = "CHOOSE_HORN_PROCESSING_OPTION"
+		show_from_start = yes
+		item = { 
+			value = cdol_bone_throne
+			is_shown = {
+				is_ruler = yes
+				is_landless_adventurer = no
+			}
+			is_valid = {
+				custom_tooltip = { 
+					text = cdol_succubus_count_req_20
+					any_character_artifact = {
+						count >= 20
+						artifact_type = cdol_succubus_horns
+					}
+				}
+			}
+			current_description = cdol_bone_throne_desc
+			localization = cdol_bone_throne
+			icon = "gfx/interface/icons/artifact/artifact_icons_solomon_throne.dds"
+			ai_chance = { value = 100 }
+		}
+		item = { 
+			value = cdol_horn_powder
+			is_shown = {
+				is_ruler = yes
+			}
+			is_valid = {
+				custom_tooltip = { 
+					text = cdol_succubus_count_req_1
+					any_character_artifact = {
+						count >= 1
+						artifact_type = cdol_succubus_horns
+					}
+				}
+			}
+			current_description = cdol_horn_powder_desc
+			localization = cdol_horn_powder
+			icon = "gfx/interface/icons/artifact/artifact_jar.dds"
+			ai_chance = { value = 100 }
+		}  
+		item = { 
+			value = cdol_ivory_instrument
+			is_shown = {
+				is_ruler = yes
+			}
+			is_valid = {
+				custom_tooltip = { 
+					text = cdol_succubus_count_req_5
+					any_character_artifact = {
+						count >= 5
+						artifact_type = cdol_succubus_horns
+					}
+				}
+			}
+			current_description = cdol_ivory_instrument_desc
+			localization = cdol_ivory_instrument
+			icon = "gfx/interface/icons/artifact/artifact_icons_hydraulic_organ.dds"
+			ai_chance = { value = 100 }
+		}  
+		item = { 
+			value = cdol_ivory_dildo
+			is_shown = {
+				is_ruler = yes
+			}
+			is_valid = {
+				custom_tooltip = { 
+					text = cdol_succubus_count_req_1
+					any_character_artifact = {
+						count >= 1
+						artifact_type = cdol_succubus_horns
+					}
+				}
+			}
+			current_description = cdol_ivory_dildo_desc
+			localization = cdol_ivory_dildo
+			icon = "gfx/interface/icons/artifact/artifact_icons_hydraulic_organ.dds"
+			ai_chance = { value = 100 }
+		}  
+	}
+
+	effect = {
+		custom_tooltip = cdol_create_artifact_of_choice.tt
+		custom_tooltip = cdol_bones_consumed
+		if = { # Bone Throne
+			limit = { scope:cdol_bone_throne = yes }
+			trigger_event = cdol_suspicion.2505
+		}
+		if = { # Horn Powder
+			limit = { scope:cdol_horn_powder = yes }
+			trigger_event = cdol_suspicion.2506
+		}	
+		if = { # Instrument
+			limit = { scope:cdol_ivory_instrument = yes }
+			trigger_event = cdol_suspicion.2507
+		}
+		if = { # "Instrument"
+			limit = { scope:cdol_ivory_dildo = yes }
+			trigger_event = cdol_suspicion.2508
+		}			
+	}
+	ai_potential = { always = yes }
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+# cdol_consume_horn_powder_decision = {
+	# picture = {
+		# reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds"
+	# }
+	# desc = cdol_consume_horn_powder_decision_desc
+	# cooldown = { months = 30 }
+	# decision_group_type = cdol
+	# sort_order = 1
+	# is_shown = {
+		# any_character_artifact = {
+			# artifact_type = cdol_horn_powder
+		# }
+		# has_trait = cdol_dust_affliction
+	# }
+# 
+	# effect = {
+		# trigger_event = cdol_suspicion.2615
+	# }
+# 
+	# ai_check_interval = 60
+	# ai_potential = { always = yes }
+# 
+	# ai_will_do = {
+		# base = 200
+	# }
+# }
+
+cdol_purchase_horn_powder_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds"
+	}
+	desc = cdol_purchase_horn_powder_decision_desc
+	# cooldown = { months = 30 }
+	decision_group_type = cdol
+	sort_order = 1
+	is_shown = {
+		NOT = {
+			any_character_artifact = {
+				artifact_type = cdol_horn_powder
+			}
+		}
+		has_trait = cdol_dust_affliction
+	}
+
+	effect = {
+		trigger_event = cdol_suspicion.2616
+	}
+
+	ai_check_interval = 240
+	ai_potential = { always = yes }
+
+	ai_will_do = {
+		base = 10
+	}
+}
+
+cdol_cure_horn_powder_affliction_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds"
+	}
+	desc = cdol_cure_horn_powder_affliction_decision_desc
+	cooldown = { months = 30 }
+	decision_group_type = cdol
+	sort_order = 1
+	is_shown = {
+		has_trait = cdol_dust_affliction
+	}
+
+	effect = {
+		trigger_event = cdol_suspicion.2614
+	}
+
+	ai_check_interval = 120
+	ai_potential = { always = yes }
+
+	ai_will_do = {
+		base = 200
+	}
+}

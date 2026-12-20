@@ -1,0 +1,159 @@
+﻿@admin_level_1_cost = 250
+@admin_level_2_cost = 1000
+@admin_level_3_cost = 2500
+
+@cooldown_duration = 10
+
+
+sensual_seducers = {
+	is_shown = {
+		house_head ?= {
+			government_has_mechanic = administrative
+			government_has_flag = government_has_powerful_families
+			
+			NOR = {
+				government_has_flag = government_uses_merit_family_aspirations
+				government_is_japanese_trigger = yes
+			}
+
+			OR = {
+				is_female = yes
+				cdol_is_succubus_trigger = yes
+				dol_ntls_is_fox_spirit_trigger = yes
+				has_trait = lustful
+				has_trait = seducer
+				has_trait = lifestyle_prostitute
+				NOR = { 
+					faith = { has_doctrine = carnd_doctrine_lust_shunned } 
+					# the "accepted" level is at best neutral
+					faith = { has_doctrine = carnd_doctrine_lust_accepted } 
+				}
+				# I contemplated adding Dynastic Pragmatism but that would make every Japanese holder eligible which I do not want.
+			}
+		}
+	}
+
+	level = {
+		cost = {
+			influence = @admin_level_1_cost
+		}
+		
+		powerful_family_top_liege_modifier = {
+			owned_political_scheme_success_chance_growth_add = 2
+		}
+
+		powerful_family_member_modifier = {
+			owned_personal_scheme_success_chance_max_add = 5
+			attraction_opinion = 5
+			courting_scheme_phase_duration_add = -10
+			seduce_scheme_phase_duration_add = -10
+		}
+		
+		parameters = {
+			# regular admin doesn't seem to check for anything in here, thank god
+			sensual_seducers = yes
+			orgies_costs_treasury = yes
+		}
+		
+		ai_score = {
+			value = 1
+			root ?= {
+				dynasty ?= {
+					if = {
+						limit = { has_dynasty_perk = kin_legacy_1 }
+						add = 10
+					}
+					if = {
+						limit = { has_dynasty_perk = blood_legacy_1 }
+						add = 10
+					}
+					if = {
+						limit = { has_dynasty_perk = fp2_coterie_legacy_1 }
+						add = 10
+					}
+					if = {
+						limit = { has_dynasty_perk = ep2_activities_legacy_2 }
+						add = 10
+					}
+				}
+				if = {
+					limit = { ai_compassion > 0 }
+					add = {
+						value = ai_compassion
+						multiply = 0.1
+					}
+				}
+				if = {
+					limit = { ai_sociability > 0 }
+					add = {
+						value = ai_sociability 
+						multiply = 0.05
+					}
+				}
+			}
+		}
+	}
+
+	level = {
+		cost = {
+			influence = @admin_level_2_cost
+		}
+		
+		powerful_family_top_liege_modifier = {
+			owned_political_scheme_success_chance_growth_add = 4
+		}
+
+		powerful_family_member_modifier = {
+			owned_personal_scheme_success_chance_max_add = 10
+			owned_personal_scheme_success_chance_growth_add = 2
+			attraction_opinion = 10
+			courting_scheme_phase_duration_add = -20
+			seduce_scheme_phase_duration_add = -20
+		}
+		
+		parameters = {
+			# regular admin doesn't seem to check for anything in here, thank god
+			sensual_seducers = yes
+			orgies_costs_treasury = yes
+			influence_on_make_love_bonus_1 = yes
+		}
+		
+		ai_score = {
+			value = 400
+		}
+	}
+
+	level = {
+		cost = {
+			influence = @admin_level_3_cost
+		}
+		
+		powerful_family_top_liege_modifier = {
+			owned_political_scheme_success_chance_growth_add = 6
+			max_political_schemes_add = 1
+		}
+
+		powerful_family_member_modifier = {
+			owned_personal_scheme_success_chance_max_add = 15
+			owned_personal_scheme_success_chance_growth_add = 3
+			attraction_opinion = 15
+			courting_scheme_phase_duration_add = -40
+			seduce_scheme_phase_duration_add = -40
+		}
+		
+		parameters = {
+			# regular admin doesn't seem to check for anything in here, thank god
+			sensual_seducers = yes
+			orgies_costs_treasury = yes
+			influence_on_make_love_bonus_3 = yes
+		}
+		
+		ai_score = {
+			value = 500
+		}
+	}
+	
+	cooldown = { years = @cooldown_duration }
+
+	illustration = "gfx/interface/icons/culture_pillars/carnm_ethos_erotic.dds"
+}

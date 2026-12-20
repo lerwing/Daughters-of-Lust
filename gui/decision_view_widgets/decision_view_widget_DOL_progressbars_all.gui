@@ -1,0 +1,7 @@
+﻿widget = {
+	name = "decision_view_widget_DOL_progressbars_all"
+	size = { 450 95 }
+	DOL_progressbars_all = {
+		parentanchor = center|vcenter
+	}
+}

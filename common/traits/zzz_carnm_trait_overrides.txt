@@ -1,0 +1,272 @@
+﻿# Standard Values
+@pos_compat_high = 30
+@pos_compat_medium = 15
+@pos_compat_low = 5
+
+@neg_compat_high = -30
+@neg_compat_medium = -15
+@neg_compat_low = -5
+
+lustful = {
+	category = personality
+	opposites = {
+		chaste
+		# elf destiny
+		# passionate 
+		# passionate_valar
+	}
+	#Asexual characters may still have the lustful trait. This is intended to represent asexuals who, whilst not generally experiencing attraction to other people, might still have a high libido.
+	fertility = 0.25
+	intrigue = 2
+	#seduce_scheme_power_add = 10 # Outdated since 1.13
+	seduce_scheme_phase_duration_add = minor_scheme_phase_duration_bonus_value
+
+	same_opinion = 10
+	opposite_opinion = -10
+	
+	culture_modifier = {
+		parameter = carnm_lewd_trait_bonuses
+		same_culture_opinion = 10
+		monthly_prestige = 0.5
+	}
+	
+	ruler_designer_cost = 25
+
+	# icon = {
+		# first_valid = {
+			# triggered_desc = {
+				# trigger = { NOT = { exists = this } }
+				# desc = lustful.dds
+			# }
+			# triggered_desc = {
+				# trigger = {
+					# AND = {
+						# has_trait_xp = {
+							# trait = lustful
+							# track = seduction
+							# value >= 100
+						# }
+						# has_trait_xp = {
+							# trait = lustful
+							# track = carnality
+							# value >= 100
+						# }
+					# }
+				# }
+				# desc = lustful_3.dds
+			# }
+			# triggered_desc = {
+				# trigger = {
+					# OR = {
+						# AND = {
+							# has_trait_xp = {
+								# trait = lustful
+								# track = seduction
+								# value >= 100
+							# }
+							# has_trait_xp = {
+								# trait = lustful
+								# track = carnality
+								# value >= 50
+							# }
+						# }
+						# AND = {
+							# has_trait_xp = {
+								# trait = lustful
+								# track = seduction
+								# value >= 50
+							# }
+							# has_trait_xp = {
+								# trait = lustful
+								# track = carnality
+								# value >= 100
+							# }
+						# }
+					# }
+				# }
+				# desc = lustful_2.dds
+			# }
+			# triggered_desc = {
+				# trigger = {
+					# OR = {
+						# has_trait_xp = {
+							# trait = lustful
+							# track = seduction
+							# value >= 50
+						# }
+						# has_trait_xp = {
+							# trait = lustful
+							# track = carnality
+							# value >= 50
+						# }
+					# }
+				# }
+				# desc = lustful_1.dds
+			# }
+			# desc = lustful.dds
+		# }
+	# }
+
+	# tracks = {
+		# seduction = { #
+			# 50 = {
+				# seduce_scheme_phase_duration_add = minor_scheme_phase_duration_bonus_value
+			# }
+			# 100 = {
+				# seduce_scheme_phase_duration_add = minor_scheme_phase_duration_bonus_value
+				# intrigue = 1
+				# # opposite_opinion = 5
+			# }
+		# }
+# 
+		# carnality = { #
+			# 50 = {
+				# fertility = 0.05
+			# }
+			# 100 = {
+				# fertility = 0.05
+				# intrigue = 1
+				# # opposite_opinion = 5
+			# }
+		# }
+	# }
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_lustful_desc
+			}
+			desc = trait_lustful_character_desc
+		}
+	}
+	
+	ai_honor = very_low_negative_ai_value
+	ai_greed = low_positive_ai_value
+	ai_energy = very_low_positive_ai_value
+	ai_zeal = very_low_negative_ai_value
+	ai_sociability = medium_positive_ai_value
+	ai_amenity_target_baseline = 0.3
+	ai_amenity_spending = 0.15
+
+	compatibility = {
+		lustful = @pos_compat_high
+		gregarious = @pos_compat_low
+		lifestyle_reveler = @pos_compat_low
+		seducer = @pos_compat_low
+		chaste = @neg_compat_high
+		celibate = @neg_compat_high
+		shy = @neg_compat_low
+	}
+}
+
+rakish = { # Brothel-frequenter.
+	category = fame
+	intrigue = 1
+	diplomacy = -1
+	stress_loss_mult = 0.2
+
+	same_opinion = 5
+	attraction_opinion = -5
+	
+	culture_modifier = {
+		parameter = carnm_lewd_trait_bonuses
+		same_culture_opinion = 10
+		monthly_prestige = 0.5
+	}
+	
+	ruler_designer_cost = 0
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_rakish_desc
+			}
+			desc = trait_rakish_character_desc
+		}
+	}
+
+	ai_honor = -10
+	ai_greed = 10
+	ai_energy = -10
+	ai_zeal = -10
+	ai_sociability = low_positive_ai_value
+
+	compatibility = {
+		chaste = @neg_compat_low
+	}	
+}
+
+seducer = {
+	category = lifestyle
+
+	intrigue = 3
+	attraction_opinion = 40
+	fertility = 0.2
+	
+	ruler_designer_cost = 50
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					exists = this
+					is_female = yes
+				}
+				desc = trait_seducer_female
+			}
+			desc = trait_seducer
+		}
+	}
+
+	ai_honor = -10
+	ai_sociability = low_positive_ai_value
+
+	tracks = {
+		seduction = { #
+			50 = {
+				seduce_scheme_phase_duration_add = minor_scheme_phase_duration_bonus_value
+			}
+			100 = {
+				seduce_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value
+				attraction_opinion = 5
+				intrigue = 1
+			}
+		}
+
+		carnality = { #
+			50 = {
+				fertility = 0.05
+			}
+			100 = {
+				fertility = 0.05
+				attraction_opinion = 5
+				intrigue = 1
+			}
+		}
+
+		romance = { #
+			50 = {
+				courting_scheme_phase_duration_add = minor_scheme_phase_duration_bonus_value
+			}
+			100 = {
+				courting_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value
+				attraction_opinion = 5
+				diplomacy = 1
+			}
+		}		
+	}
+
+	compatibility = {
+		schemer = @pos_compat_medium
+		seducer = @pos_compat_medium
+		torturer = @pos_compat_medium
+		deceitful = @pos_compat_low
+		honest = @neg_compat_low
+	}
+}

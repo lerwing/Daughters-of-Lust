@@ -1,0 +1,115 @@
+﻿dol_ntls_story = {
+	visible = yes
+	icon = {
+		reference = "gfx/interface/icons/dol_ntls_essence.dds"
+	}
+
+	background = {
+		reference = "gfx/interface/illustrations/event_story/dol_ntls_fox_revelation.dds"
+	}
+
+	visualization = {
+		# character = {
+			# variable_name = "cid_liege"
+			# label = "CID_LIEGE"
+		# }
+		custom_string_key = "CDOL_NTLS_CUSTOM"
+		traits = {
+			dol_ntls_fox_spirit
+		}
+		modifiers = {
+			# cdol_succubus_mastery
+		}
+		decisions = {
+			dol_ntls_fox_stats_decision
+			dol_ntls_floof_decision
+			dol_ntls_seek_enlightenment_decision
+			dol_ntls_shapeshift_decision
+			dol_ntls_celestial_ascension_decision
+			dol_ntls_reveal_true_colors_decision
+			# dol_ntls_fox_stats_decision
+		}
+	}
+	on_setup = {
+		root.story_owner = {
+			set_variable = {
+				name = years_as_fox_spirit
+				value = 0
+			}
+			set_variable = {
+				name = dol_ntls_essence
+				value = 0
+			}
+		}
+	}
+	on_owner_death = {
+		end_story = yes
+	}
+	on_end = {
+	}
+	effect_group = {
+		months = 6 
+
+		triggered_effect = {
+			trigger = {
+				root.story_owner = { 
+					dol_ntls_is_fox_spirit_trigger = yes 
+					AND = {
+						has_variable = dol_ntls_essence
+						var:dol_ntls_essence < ntls_essence_max
+					}
+				}
+			}
+			effect = {
+				root.story_owner = {
+        			send_interface_message = {
+            			type = dol_ntls_event_good
+            			title = dol_ntls_story_periodical_regen
+            			this = { dol_ntls_change_essence_effect = { VALUE = dol_ntls_essence_regen } }
+            			left_icon = this
+            			if = {
+            				limit = {
+            					has_variable = dol_ntls_essence
+            					var:dol_ntls_essence >= ntls_essence_max
+            				}
+            				custom_tooltip = dol_ntls_story_periodical_regen_capped
+            			}
+        			}
+				}
+			}
+		}	
+	}
+
+	effect_group = {
+		months = 12
+
+		triggered_effect = {
+			trigger = {
+				root.story_owner = { dol_ntls_is_fox_spirit_trigger = yes }
+			}
+			effect = {
+				root.story_owner = {
+        			send_interface_message = {
+            			type = dol_ntls_event_good
+            			title = dol_ntls_story_yearly_xp_gain
+            			left_icon = this
+            			this = { 
+							change_variable = {
+								name = years_as_fox_spirit
+								add = 1
+							}
+							#if = {
+								#limit = { has_trait = dol_ntls_fox_spirit }
+								#add_trait_xp = {
+								#	trait = dol_ntls_fox_spirit
+									#value = dol_ntls_annual_tail_xp_gain
+								#}
+								dol_ntls_add_xp_with_guardrails_effect = { VALUE = dol_ntls_annual_tail_xp_gain }
+							#}
+            			}
+        			}
+				}
+			}
+		}	
+	}
+}

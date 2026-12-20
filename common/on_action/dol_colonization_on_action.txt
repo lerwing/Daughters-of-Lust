@@ -1,0 +1,52 @@
+﻿dol_colonization_random_pool_on_action = {
+	random_events = {
+		100 = dol_colonization.0001
+		100 = dol_colonization.0002
+		100 = dol_colonization.0003
+		# 100 = dol_colonization.0004
+		25 = dol_colonization.1000
+		25 = dol_colonization.1001
+		25 = dol_colonization.1002
+		# 25 = dol_colonization.1003
+		# 25 = dol_colonization.1004
+		# 25 = dol_colonization.1005
+		# 25 = dol_colonization.1006
+		# 25 = dol_colonization.1007
+		# 25 = dol_colonization.1008
+ 		# 25 = dol_colonization.1009
+	}
+}
+
+# If any TC submod, hook into this OA with `nuke_special_building_not_vanilla = { BUILDING = building_key }`
+dol_wasteland_destroy_special_building_on_action = {
+	
+}
+
+yearly_global_pulse = {
+	on_actions = {
+		dol_spatioquake_pulse		
+	}
+}
+
+dol_spatioquake_pulse = {
+	trigger = {
+		has_global_variable = dol_spatioquakes_enabled
+		NOT = { has_global_variable = dol_recent_spatioquake }
+		OR = {
+			any_living_character = {
+				cdol_is_succubus_trigger = yes
+				cdol_has_succubus_mastery_trigger = { VALUE = dol_nuke_sexmastery_unlock_req }
+			}
+			any_living_character = {
+				dol_ntls_is_fox_spirit_trigger = yes
+				dol_ntls_has_tails_level_trigger = { VALUE = 7 }
+			}
+		}
+	}
+	effect = {
+		random = {
+			chance = 40
+			dol_spatioquake_setup_effect = yes
+		}
+	}
+}

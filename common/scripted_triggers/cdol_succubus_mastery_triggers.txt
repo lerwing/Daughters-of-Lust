@@ -1,0 +1,13 @@
+﻿cdol_has_succubus_mastery_trigger = {
+	custom_description = {
+		text = "cdol_has_succubus_mastery_trigger_text"
+		value = $VALUE$
+		has_variable = cdol_succubus_mastery_level
+		var:cdol_succubus_mastery_level >= $VALUE$
+	}
+}
+
+cdol_succubus_mastery_equals_trigger = {
+	has_variable = cdol_succubus_mastery_level
+	var:cdol_succubus_mastery_level = $VALUE$
+}

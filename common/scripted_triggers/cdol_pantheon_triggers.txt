@@ -1,0 +1,1162 @@
+﻿# Personal pantheon only.
+cdol_pantheon_deity_is_in_slot_trigger = {
+	AND = {
+		has_variable = pantheon_deity_$NUMBER$
+		var:pantheon_deity_$NUMBER$ = flag:$DEITY$
+	}
+}
+
+cdol_pantheon_deity_not_in_slot_trigger = {
+	custom_tooltip = {
+		text = cdol_pantheon_deity_already_chosen_tooltip
+		NOR = {
+			AND = {
+				has_variable = pantheon_deity_01
+				var:pantheon_deity_01 = flag:$DEITY$
+			}
+			AND = {
+				has_variable = pantheon_deity_02
+				var:pantheon_deity_02 = flag:$DEITY$
+			}
+			AND = {
+				has_variable = pantheon_deity_03
+				var:pantheon_deity_03 = flag:$DEITY$
+			}
+			AND = {
+				has_variable = pantheon_deity_04
+				var:pantheon_deity_04 = flag:$DEITY$
+			}
+		}
+	}
+	custom_tooltip = {
+		text = cdol_pantheon_deity_all_filled_tooltip
+		NAND = {
+			has_variable = pantheon_deity_01
+			has_variable = pantheon_deity_02
+			has_variable = pantheon_deity_03
+			has_variable = pantheon_deity_04
+		}
+	}
+}
+
+cdol_pantheon_deity_in_slot_trigger = {
+	custom_tooltip = {
+		text = cdol_pantheon_deity_available_tooltip
+		OR = {
+			AND = {
+				has_variable = pantheon_deity_01
+				var:pantheon_deity_01 = flag:$DEITY$
+			}
+			AND = {
+				has_variable = pantheon_deity_02
+				var:pantheon_deity_02 = flag:$DEITY$
+			}
+			AND = {
+				has_variable = pantheon_deity_03
+				var:pantheon_deity_03 = flag:$DEITY$
+			}
+			AND = {
+				has_variable = pantheon_deity_04
+				var:pantheon_deity_04 = flag:$DEITY$
+			}
+		}
+	}
+}
+
+# Synergy checks
+## These are going to be _long_
+cdol_pantheon_have_gaelic_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_danu
+		has_character_modifier = cdol_pantheon_blessing_balor
+		has_character_modifier = cdol_pantheon_blessing_eriu
+		has_character_modifier = cdol_pantheon_blessing_nuada
+		has_character_modifier = cdol_pantheon_blessing_brigid
+		has_character_modifier = cdol_pantheon_blessing_morrigan
+		has_character_modifier = cdol_pantheon_blessing_lugh
+		has_character_modifier = cdol_pantheon_blessing_goibniu
+		has_character_modifier = cdol_pantheon_blessing_dian_cecht
+		has_character_modifier = cdol_pantheon_blessing_dagda
+		has_character_modifier = cdol_pantheon_blessing_aine
+		has_character_modifier = cdol_pantheon_blessing_ogma
+		has_character_modifier = cdol_pantheon_blessing_mannannan
+		has_character_modifier = cdol_pantheon_blessing_oengus
+		has_character_modifier = cdol_pantheon_blessing_cliodhna
+		has_character_modifier = cdol_pantheon_blessing_lir
+	}
+}
+
+cdol_pantheon_have_gallic_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_cicolluis
+		has_character_modifier = cdol_pantheon_blessing_taranis
+		has_character_modifier = cdol_pantheon_blessing_belinos
+		has_character_modifier = cdol_pantheon_blessing_belesama
+		has_character_modifier = cdol_pantheon_blessing_cernunnos
+		has_character_modifier = cdol_pantheon_blessing_nantosuelta
+		has_character_modifier = cdol_pantheon_blessing_artio
+		has_character_modifier = cdol_pantheon_blessing_icovellauna
+		has_character_modifier = cdol_pantheon_blessing_epona
+		has_character_modifier = cdol_pantheon_blessing_cathubodua
+		has_character_modifier = cdol_pantheon_blessing_litaui
+		has_character_modifier = cdol_pantheon_blessing_rosmerta
+		has_character_modifier = cdol_pantheon_blessing_glanis
+		has_character_modifier = cdol_pantheon_blessing_arduinna
+		has_character_modifier = cdol_pantheon_blessing_lugus
+	}
+}
+
+cdol_pantheon_have_prittanian_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_andraste
+		has_character_modifier = cdol_pantheon_blessing_coventina
+		has_character_modifier = cdol_pantheon_blessing_belatucadrus
+		has_character_modifier = cdol_pantheon_blessing_sulis
+		has_character_modifier = cdol_pantheon_blessing_nodens
+	}
+}
+
+cdol_pantheon_have_treverian_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_camulus
+		has_character_modifier = cdol_pantheon_blessing_lenos
+		has_character_modifier = cdol_pantheon_blessing_intarabus
+		has_character_modifier = cdol_pantheon_blessing_ancamna
+		has_character_modifier = cdol_pantheon_blessing_nemetona
+		has_character_modifier = cdol_pantheon_blessing_sirona
+		has_character_modifier = cdol_pantheon_blessing_vosego
+		has_character_modifier = cdol_pantheon_blessing_xulsigiae
+		has_character_modifier = cdol_pantheon_blessing_nehalennia
+	}
+}
+
+cdol_pantheon_have_celtiberian_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_berobreo
+		has_character_modifier = cdol_pantheon_blessing_bandua
+		has_character_modifier = cdol_pantheon_blessing_endovelicus
+		has_character_modifier = cdol_pantheon_blessing_navia
+	}
+}
+
+cdol_pantheon_have_brythonic_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_efnysien
+		has_character_modifier = cdol_pantheon_blessing_arawn
+		has_character_modifier = cdol_pantheon_blessing_pryderi
+		has_character_modifier = cdol_pantheon_blessing_pwyll
+		has_character_modifier = cdol_pantheon_blessing_branwen
+		has_character_modifier = cdol_pantheon_blessing_blodeuwedd
+		has_character_modifier = cdol_pantheon_blessing_condatis
+		has_character_modifier = cdol_pantheon_blessing_rhiannon
+		has_character_modifier = cdol_pantheon_blessing_dylan_ail_don
+		has_character_modifier = cdol_pantheon_blessing_amaethon
+		has_character_modifier = cdol_pantheon_blessing_gwydion
+		has_character_modifier = cdol_pantheon_blessing_arianrhod
+		has_character_modifier = cdol_pantheon_blessing_lleu_llaw_gyffes
+		has_character_modifier = cdol_pantheon_blessing_nudd
+	}
+}
+
+cdol_pantheon_have_hellenic_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_eros
+		has_character_modifier = cdol_pantheon_blessing_gaia
+		has_character_modifier = cdol_pantheon_blessing_nyx
+		has_character_modifier = cdol_pantheon_blessing_aphrodite
+		has_character_modifier = cdol_pantheon_blessing_apollo
+		has_character_modifier = cdol_pantheon_blessing_ares
+		has_character_modifier = cdol_pantheon_blessing_artemis
+		has_character_modifier = cdol_pantheon_blessing_athena
+		has_character_modifier = cdol_pantheon_blessing_demeter
+		has_character_modifier = cdol_pantheon_blessing_dionysus
+		has_character_modifier = cdol_pantheon_blessing_hephaestus
+		has_character_modifier = cdol_pantheon_blessing_hera
+		has_character_modifier = cdol_pantheon_blessing_hermes
+		has_character_modifier = cdol_pantheon_blessing_hestia
+		has_character_modifier = cdol_pantheon_blessing_poseidon
+		has_character_modifier = cdol_pantheon_blessing_zeus
+		has_character_modifier = cdol_pantheon_blessing_hades
+		has_character_modifier = cdol_pantheon_blessing_persephone
+		has_character_modifier = cdol_pantheon_blessing_hecate
+		has_character_modifier = cdol_pantheon_blessing_asclepius
+		has_character_modifier = cdol_pantheon_blessing_circe
+		has_character_modifier = cdol_pantheon_blessing_cybele
+		has_character_modifier = cdol_pantheon_blessing_eos
+		has_character_modifier = cdol_pantheon_blessing_enyo
+		has_character_modifier = cdol_pantheon_blessing_eris
+		has_character_modifier = cdol_pantheon_blessing_helios
+		has_character_modifier = cdol_pantheon_blessing_heracles
+		has_character_modifier = cdol_pantheon_blessing_nike
+		has_character_modifier = cdol_pantheon_blessing_priapus
+		has_character_modifier = cdol_pantheon_blessing_rhea
+		has_character_modifier = cdol_pantheon_blessing_selene
+		has_character_modifier = cdol_pantheon_blessing_thanatos
+		has_character_modifier = cdol_pantheon_blessing_themis
+		has_character_modifier = cdol_pantheon_blessing_triton
+		has_character_modifier = cdol_pantheon_blessing_zephyrus
+		has_character_modifier = cdol_pantheon_blessing_kronos
+		has_character_modifier = cdol_pantheon_blessing_dioskouroi
+		has_character_modifier = cdol_pantheon_blessing_psykhe
+		has_character_modifier = cdol_pantheon_blessing_harmonia
+		has_character_modifier = cdol_pantheon_blessing_hel_nemesis
+		has_character_modifier = cdol_pantheon_blessing_moirai
+		has_character_modifier = cdol_pantheon_blessing_alexander_the_great
+	}
+}
+
+cdol_pantheon_have_roman_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_jupiter
+		has_character_modifier = cdol_pantheon_blessing_juno
+		has_character_modifier = cdol_pantheon_blessing_neptune
+		has_character_modifier = cdol_pantheon_blessing_minerva
+		has_character_modifier = cdol_pantheon_blessing_venus
+		has_character_modifier = cdol_pantheon_blessing_mars
+		has_character_modifier = cdol_pantheon_blessing_diana
+		has_character_modifier = cdol_pantheon_blessing_vulcan
+		has_character_modifier = cdol_pantheon_blessing_vesta
+		has_character_modifier = cdol_pantheon_blessing_mercury
+		has_character_modifier = cdol_pantheon_blessing_ceres
+		has_character_modifier = cdol_pantheon_blessing_liber_pater
+		has_character_modifier = cdol_pantheon_blessing_proserpina
+		has_character_modifier = cdol_pantheon_blessing_cupid
+		has_character_modifier = cdol_pantheon_blessing_terra
+		has_character_modifier = cdol_pantheon_blessing_dis_pater
+		has_character_modifier = cdol_pantheon_blessing_carmenta
+		has_character_modifier = cdol_pantheon_blessing_aurora
+		has_character_modifier = cdol_pantheon_blessing_bellona
+		has_character_modifier = cdol_pantheon_blessing_concordia
+		has_character_modifier = cdol_pantheon_blessing_discordia
+		has_character_modifier = cdol_pantheon_blessing_sol
+		has_character_modifier = cdol_pantheon_blessing_hercules
+		has_character_modifier = cdol_pantheon_blessing_victoria
+		has_character_modifier = cdol_pantheon_blessing_ops
+		has_character_modifier = cdol_pantheon_blessing_luna
+		has_character_modifier = cdol_pantheon_blessing_mors
+		has_character_modifier = cdol_pantheon_blessing_saturn
+		has_character_modifier = cdol_pantheon_blessing_quirinus
+		has_character_modifier = cdol_pantheon_blessing_janus
+		has_character_modifier = cdol_pantheon_blessing_divus_iulius
+		has_character_modifier = cdol_pantheon_blessing_flora
+		has_character_modifier = cdol_pantheon_blessing_volturnus
+	}
+}
+
+cdol_pantheon_have_norse_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_odin
+		has_character_modifier = cdol_pantheon_blessing_frigg
+		has_character_modifier = cdol_pantheon_blessing_ymir
+		has_character_modifier = cdol_pantheon_blessing_freyja
+		has_character_modifier = cdol_pantheon_blessing_freyr
+		has_character_modifier = cdol_pantheon_blessing_njordr
+		has_character_modifier = cdol_pantheon_blessing_gullveig
+		has_character_modifier = cdol_pantheon_blessing_skadi
+		has_character_modifier = cdol_pantheon_blessing_heimdallr
+		has_character_modifier = cdol_pantheon_blessing_thor
+		has_character_modifier = cdol_pantheon_blessing_sif
+		has_character_modifier = cdol_pantheon_blessing_ullr
+		has_character_modifier = cdol_pantheon_blessing_magni_modi
+		has_character_modifier = cdol_pantheon_blessing_vidarr
+		has_character_modifier = cdol_pantheon_blessing_baldr
+		has_character_modifier = cdol_pantheon_blessing_vali
+		has_character_modifier = cdol_pantheon_blessing_hodr
+		has_character_modifier = cdol_pantheon_blessing_loki
+		has_character_modifier = cdol_pantheon_blessing_bragi
+		has_character_modifier = cdol_pantheon_blessing_idunn
+		has_character_modifier = cdol_pantheon_blessing_forseti
+		has_character_modifier = cdol_pantheon_blessing_tyr
+		has_character_modifier = cdol_pantheon_blessing_hel
+		has_character_modifier = cdol_pantheon_blessing_mani
+		has_character_modifier = cdol_pantheon_blessing_sol_norse
+		has_character_modifier = cdol_pantheon_blessing_nornir
+		has_character_modifier = cdol_pantheon_blessing_snotra
+		has_character_modifier = cdol_pantheon_blessing_yngvi
+		has_character_modifier = cdol_pantheon_blessing_kvasir
+		has_character_modifier = cdol_pantheon_blessing_ger_saga
+		has_character_modifier = cdol_pantheon_blessing_aegir
+		has_character_modifier = cdol_pantheon_blessing_thrud
+		has_character_modifier = cdol_pantheon_blessing_eir
+		has_character_modifier = cdol_pantheon_blessing_brynhildr
+		has_character_modifier = cdol_pantheon_blessing_hildr
+		has_character_modifier = cdol_pantheon_blessing_surtr
+	}
+}
+
+cdol_pantheon_have_slavic_west_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_perun
+		has_character_modifier = cdol_pantheon_blessing_veles
+		has_character_modifier = cdol_pantheon_blessing_dazhbog
+		has_character_modifier = cdol_pantheon_blessing_svarozhits
+		has_character_modifier = cdol_pantheon_blessing_zorya
+		has_character_modifier = cdol_pantheon_blessing_rod
+		has_character_modifier = cdol_pantheon_blessing_rozhanitsa
+		has_character_modifier = cdol_pantheon_blessing_dennitsa
+		has_character_modifier = cdol_pantheon_blessing_mat_zemlya
+		has_character_modifier = cdol_pantheon_blessing_vila
+		has_character_modifier = cdol_pantheon_blessing_moryana
+		has_character_modifier = cdol_pantheon_blessing_marzanna
+		has_character_modifier = cdol_pantheon_blessing_svetovit
+		has_character_modifier = cdol_pantheon_blessing_devana
+		has_character_modifier = cdol_pantheon_blessing_podaga
+		has_character_modifier = cdol_pantheon_blessing_triglav
+		has_character_modifier = cdol_pantheon_blessing_radogost
+		has_character_modifier = cdol_pantheon_blessing_niya
+		has_character_modifier = cdol_pantheon_blessing_zhiva
+		has_character_modifier = cdol_pantheon_blessing_yarovit
+	}
+}
+
+cdol_pantheon_have_slavic_east_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_perun
+		has_character_modifier = cdol_pantheon_blessing_veles
+		has_character_modifier = cdol_pantheon_blessing_dazhbog
+		has_character_modifier = cdol_pantheon_blessing_svarozhits
+		has_character_modifier = cdol_pantheon_blessing_zorya
+		has_character_modifier = cdol_pantheon_blessing_rod
+		has_character_modifier = cdol_pantheon_blessing_rozhanitsa
+		has_character_modifier = cdol_pantheon_blessing_dennitsa
+		has_character_modifier = cdol_pantheon_blessing_mat_zemlya
+		has_character_modifier = cdol_pantheon_blessing_vila
+		has_character_modifier = cdol_pantheon_blessing_moryana
+		has_character_modifier = cdol_pantheon_blessing_marzanna
+		has_character_modifier = cdol_pantheon_blessing_yarilo
+		has_character_modifier = cdol_pantheon_blessing_stribog
+		has_character_modifier = cdol_pantheon_blessing_khors
+		has_character_modifier = cdol_pantheon_blessing_mokosh
+		has_character_modifier = cdol_pantheon_blessing_svarog
+		has_character_modifier = cdol_pantheon_blessing_simargl
+	}
+}
+
+cdol_pantheon_have_slavic_all_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_perun
+		has_character_modifier = cdol_pantheon_blessing_veles
+		has_character_modifier = cdol_pantheon_blessing_dazhbog
+		has_character_modifier = cdol_pantheon_blessing_svarozhits
+		has_character_modifier = cdol_pantheon_blessing_zorya
+		has_character_modifier = cdol_pantheon_blessing_rod
+		has_character_modifier = cdol_pantheon_blessing_rozhanitsa
+		has_character_modifier = cdol_pantheon_blessing_dennitsa
+		has_character_modifier = cdol_pantheon_blessing_mat_zemlya
+		has_character_modifier = cdol_pantheon_blessing_vila
+		has_character_modifier = cdol_pantheon_blessing_moryana
+		has_character_modifier = cdol_pantheon_blessing_marzanna
+		has_character_modifier = cdol_pantheon_blessing_yarilo
+		has_character_modifier = cdol_pantheon_blessing_stribog
+		has_character_modifier = cdol_pantheon_blessing_khors
+		has_character_modifier = cdol_pantheon_blessing_mokosh
+		has_character_modifier = cdol_pantheon_blessing_svarog
+		has_character_modifier = cdol_pantheon_blessing_simargl
+		has_character_modifier = cdol_pantheon_blessing_svetovit
+		has_character_modifier = cdol_pantheon_blessing_devana
+		has_character_modifier = cdol_pantheon_blessing_podaga
+		has_character_modifier = cdol_pantheon_blessing_triglav
+		has_character_modifier = cdol_pantheon_blessing_radogost
+		has_character_modifier = cdol_pantheon_blessing_niya
+		has_character_modifier = cdol_pantheon_blessing_zhiva
+		has_character_modifier = cdol_pantheon_blessing_yarovit
+	}
+}
+
+cdol_pantheon_have_baltic_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_perkunas
+		has_character_modifier = cdol_pantheon_blessing_velnias
+		has_character_modifier = cdol_pantheon_blessing_dievas
+		has_character_modifier = cdol_pantheon_blessing_saule
+		has_character_modifier = cdol_pantheon_blessing_usins
+		has_character_modifier = cdol_pantheon_blessing_auseklis
+		has_character_modifier = cdol_pantheon_blessing_laima
+		has_character_modifier = cdol_pantheon_blessing_lauma
+		has_character_modifier = cdol_pantheon_blessing_mara
+		has_character_modifier = cdol_pantheon_blessing_jumis
+		has_character_modifier = cdol_pantheon_blessing_gabija
+		has_character_modifier = cdol_pantheon_blessing_zemyna
+		has_character_modifier = cdol_pantheon_blessing_medeina
+		has_character_modifier = cdol_pantheon_blessing_ausrine
+	}
+}
+
+cdol_pantheon_have_tengri_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_tengri
+		has_character_modifier = cdol_pantheon_blessing_kayra
+		has_character_modifier = cdol_pantheon_blessing_ulgen
+		has_character_modifier = cdol_pantheon_blessing_erlik
+		has_character_modifier = cdol_pantheon_blessing_umay
+		has_character_modifier = cdol_pantheon_blessing_bai_baianai
+		has_character_modifier = cdol_pantheon_blessing_ak_ana
+		has_character_modifier = cdol_pantheon_blessing_mergen
+	}
+}
+
+cdol_pantheon_have_finnic_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_ukko
+		has_character_modifier = cdol_pantheon_blessing_akras
+		has_character_modifier = cdol_pantheon_blessing_ahti
+		has_character_modifier = cdol_pantheon_blessing_tapio
+		has_character_modifier = cdol_pantheon_blessing_antero_vipunen
+		has_character_modifier = cdol_pantheon_blessing_mielikki
+		has_character_modifier = cdol_pantheon_blessing_kuutar
+		has_character_modifier = cdol_pantheon_blessing_lempo
+		has_character_modifier = cdol_pantheon_blessing_vainamoinen
+		has_character_modifier = cdol_pantheon_blessing_ilmarinen
+		has_character_modifier = cdol_pantheon_blessing_kaleva
+		has_character_modifier = cdol_pantheon_blessing_rahko
+		has_character_modifier = cdol_pantheon_blessing_liekkio
+		has_character_modifier = cdol_pantheon_blessing_tursas
+		has_character_modifier = cdol_pantheon_blessing_vedenemo
+		has_character_modifier = cdol_pantheon_blessing_tonttu
+		has_character_modifier = cdol_pantheon_blessing_kalevanpojat
+		has_character_modifier = cdol_pantheon_blessing_runkateira
+		has_character_modifier = cdol_pantheon_blessing_kekri
+		has_character_modifier = cdol_pantheon_blessing_pekko
+		has_character_modifier = cdol_pantheon_blessing_nyyrikki
+		has_character_modifier = cdol_pantheon_blessing_paivatar
+		has_character_modifier = cdol_pantheon_blessing_pellervo
+		has_character_modifier = cdol_pantheon_blessing_tuoni
+		has_character_modifier = cdol_pantheon_blessing_tuulikki
+		has_character_modifier = cdol_pantheon_blessing_vellamo
+		has_character_modifier = cdol_pantheon_blessing_ilmatar
+		has_character_modifier = cdol_pantheon_blessing_loviatar
+		has_character_modifier = cdol_pantheon_blessing_otso
+		has_character_modifier = cdol_pantheon_blessing_nakki
+	}
+}
+
+cdol_pantheon_have_christianity_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_apostle_peter
+		has_character_modifier = cdol_pantheon_blessing_apostle_andrew
+		has_character_modifier = cdol_pantheon_blessing_apostle_james_zebedee
+		has_character_modifier = cdol_pantheon_blessing_saint_mark
+		has_character_modifier = cdol_pantheon_blessing_apostle_john_zebedee
+		has_character_modifier = cdol_pantheon_blessing_saint_luke
+		has_character_modifier = cdol_pantheon_blessing_apostle_philip
+		has_character_modifier = cdol_pantheon_blessing_apostle_bartholomew
+		has_character_modifier = cdol_pantheon_blessing_apostle_thomas
+		has_character_modifier = cdol_pantheon_blessing_apostle_matthew
+		has_character_modifier = cdol_pantheon_blessing_apostle_james_alpheus
+		has_character_modifier = cdol_pantheon_blessing_apostle_thaddeus
+		has_character_modifier = cdol_pantheon_blessing_apostle_simon_caananite
+		has_character_modifier = cdol_pantheon_blessing_apostle_matthias
+		has_character_modifier = cdol_pantheon_blessing_barnabas
+		has_character_modifier = cdol_pantheon_blessing_james_jesus_brother
+		has_character_modifier = cdol_pantheon_blessing_apostle_paul
+		has_character_modifier = cdol_pantheon_blessing_saint_stephen
+		has_character_modifier = cdol_pantheon_blessing_virgin_mary
+		has_character_modifier = cdol_pantheon_blessing_mary_magdelene
+		has_character_modifier = cdol_pantheon_blessing_mary_bethany
+		has_character_modifier = cdol_pantheon_blessing_lazarus_bethany
+		has_character_modifier = cdol_pantheon_blessing_martha_bethany
+		has_character_modifier = cdol_pantheon_blessing_nicodemus
+		has_character_modifier = cdol_pantheon_blessing_pope_linus
+		has_character_modifier = cdol_pantheon_blessing_pope_clement
+		has_character_modifier = cdol_pantheon_blessing_polycarp
+		has_character_modifier = cdol_pantheon_blessing_ambrose_of_milan
+		has_character_modifier = cdol_pantheon_blessing_elizabeth_john_baptist
+		has_character_modifier = cdol_pantheon_blessing_saint_marinus
+		has_character_modifier = cdol_pantheon_blessing_john_baptist
+		has_character_modifier = cdol_pantheon_blessing_saint_timothy
+		has_character_modifier = cdol_pantheon_blessing_saint_alban
+		has_character_modifier = cdol_pantheon_blessing_saint_george
+		has_character_modifier = cdol_pantheon_blessing_saint_augustine
+		has_character_modifier = cdol_pantheon_blessing_pope_gregory
+		has_character_modifier = cdol_pantheon_blessing_moses_egyptian
+		has_character_modifier = cdol_pantheon_blessing_saint_cyprian
+		has_character_modifier = cdol_pantheon_blessing_archangel_michael_a
+		has_character_modifier = cdol_pantheon_blessing_archangel_gabriel
+		has_character_modifier = cdol_pantheon_blessing_archangel_raphael
+		has_character_modifier = cdol_pantheon_blessing_archangel_uriel
+	}
+}
+
+cdol_pantheon_have_judaism_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_judaism_abraham
+		has_character_modifier = cdol_pantheon_blessing_judaism_isaac
+		has_character_modifier = cdol_pantheon_blessing_judaism_jacob
+		has_character_modifier = cdol_pantheon_blessing_judaism_moses
+		has_character_modifier = cdol_pantheon_blessing_judaism_aaron
+		has_character_modifier = cdol_pantheon_blessing_judaism_joshua
+		has_character_modifier = cdol_pantheon_blessing_judaism_phinehas
+		has_character_modifier = cdol_pantheon_blessing_judaism_eli
+		has_character_modifier = cdol_pantheon_blessing_judaism_samuel
+		has_character_modifier = cdol_pantheon_blessing_judaism_natan
+		has_character_modifier = cdol_pantheon_blessing_judaism_david
+		has_character_modifier = cdol_pantheon_blessing_judaism_solomon
+		has_character_modifier = cdol_pantheon_blessing_judaism_jehu
+		has_character_modifier = cdol_pantheon_blessing_judaism_azariah
+		has_character_modifier = cdol_pantheon_blessing_judaism_jahaziel
+		has_character_modifier = cdol_pantheon_blessing_judaism_elijah
+		has_character_modifier = cdol_pantheon_blessing_judaism_elisha
+		has_character_modifier = cdol_pantheon_blessing_judaism_micaiah
+		has_character_modifier = cdol_pantheon_blessing_judaism_jonah
+		has_character_modifier = cdol_pantheon_blessing_judaism_isaiah
+		has_character_modifier = cdol_pantheon_blessing_judaism_micah
+		has_character_modifier = cdol_pantheon_blessing_judaism_joel
+		has_character_modifier = cdol_pantheon_blessing_judaism_nahum
+		has_character_modifier = cdol_pantheon_blessing_judaism_habakkuk
+		has_character_modifier = cdol_pantheon_blessing_judaism_jeremiah
+		has_character_modifier = cdol_pantheon_blessing_judaism_ezekiel
+		has_character_modifier = cdol_pantheon_blessing_judaism_daniel
+		has_character_modifier = cdol_pantheon_blessing_judaism_haggai
+		has_character_modifier = cdol_pantheon_blessing_judaism_zechariah
+		has_character_modifier = cdol_pantheon_blessing_judaism_mordechai
+		has_character_modifier = cdol_pantheon_blessing_judaism_malachi
+		has_character_modifier = cdol_pantheon_blessing_judaism_ezra
+		has_character_modifier = cdol_pantheon_blessing_judaism_miriam
+		has_character_modifier = cdol_pantheon_blessing_judaism_deborah
+		has_character_modifier = cdol_pantheon_blessing_judaism_huldah
+		has_character_modifier = cdol_pantheon_blessing_judaism_esther
+	}
+}
+
+cdol_pantheon_have_zoroastrian_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_yzt_ahura_mazda
+		has_character_modifier = cdol_pantheon_blessing_yzt_vohu_manah
+		has_character_modifier = cdol_pantheon_blessing_yzt_asha_vahishta
+		has_character_modifier = cdol_pantheon_blessing_yzt_kshathra_vairya
+		has_character_modifier = cdol_pantheon_blessing_yzt_spenta_armaiti
+		has_character_modifier = cdol_pantheon_blessing_yzt_haurvatat
+		has_character_modifier = cdol_pantheon_blessing_yzt_ameretat
+		has_character_modifier = cdol_pantheon_blessing_yzt_akhshti
+		has_character_modifier = cdol_pantheon_blessing_yzt_anahita
+		has_character_modifier = cdol_pantheon_blessing_yzt_apam_natat
+		has_character_modifier = cdol_pantheon_blessing_yzt_asman
+		has_character_modifier = cdol_pantheon_blessing_yzt_atar
+		has_character_modifier = cdol_pantheon_blessing_yzt_ashi
+		has_character_modifier = cdol_pantheon_blessing_yzt_arshtat
+		has_character_modifier = cdol_pantheon_blessing_yzt_chisti
+		has_character_modifier = cdol_pantheon_blessing_yzt_daena
+		has_character_modifier = cdol_pantheon_blessing_yzt_dahman_afrin
+		has_character_modifier = cdol_pantheon_blessing_yzt_drvaspa
+		has_character_modifier = cdol_pantheon_blessing_yzt_fravashi
+		has_character_modifier = cdol_pantheon_blessing_yzt_haoma
+		has_character_modifier = cdol_pantheon_blessing_yzt_hvare_khshaeta
+		has_character_modifier = cdol_pantheon_blessing_yzt_khwarenah
+		has_character_modifier = cdol_pantheon_blessing_yzt_manthra_spenta
+		has_character_modifier = cdol_pantheon_blessing_yzt_maonghah
+		has_character_modifier = cdol_pantheon_blessing_yzt_nairyosangha
+		has_character_modifier = cdol_pantheon_blessing_yzt_mithra
+		has_character_modifier = cdol_pantheon_blessing_yzt_rashnu
+		has_character_modifier = cdol_pantheon_blessing_yzt_sraosha
+		has_character_modifier = cdol_pantheon_blessing_yzt_tishtrya
+		has_character_modifier = cdol_pantheon_blessing_yzt_vayu
+		has_character_modifier = cdol_pantheon_blessing_yzt_verethraghna
+		has_character_modifier = cdol_pantheon_blessing_yzt_zamyad
+	}
+}
+
+cdol_pantheon_have_jain_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_jain_rishabhanatha
+		has_character_modifier = cdol_pantheon_blessing_jain_ajitanatha
+		has_character_modifier = cdol_pantheon_blessing_jain_sambhavanatha
+		has_character_modifier = cdol_pantheon_blessing_jain_abhinandananatha
+		has_character_modifier = cdol_pantheon_blessing_jain_sumatinatha
+		has_character_modifier = cdol_pantheon_blessing_jain_padmaprabha
+		has_character_modifier = cdol_pantheon_blessing_jain_suparshvanatha
+		has_character_modifier = cdol_pantheon_blessing_jain_chandraprabha
+		has_character_modifier = cdol_pantheon_blessing_jain_pushpadanta
+		has_character_modifier = cdol_pantheon_blessing_jain_shitalanatha
+		has_character_modifier = cdol_pantheon_blessing_jain_shreyanasanatha
+		has_character_modifier = cdol_pantheon_blessing_jain_vasupujya
+		has_character_modifier = cdol_pantheon_blessing_jain_vimalanatha
+		has_character_modifier = cdol_pantheon_blessing_jain_anantanatha
+		has_character_modifier = cdol_pantheon_blessing_jain_dharmanatha
+		has_character_modifier = cdol_pantheon_blessing_jain_shantinatha
+		has_character_modifier = cdol_pantheon_blessing_jain_kunthunatha
+		has_character_modifier = cdol_pantheon_blessing_jain_aranatha
+		has_character_modifier = cdol_pantheon_blessing_jain_mallinatha
+		has_character_modifier = cdol_pantheon_blessing_jain_munisuvrata
+		has_character_modifier = cdol_pantheon_blessing_jain_naminatha
+		has_character_modifier = cdol_pantheon_blessing_jain_neminatha
+		has_character_modifier = cdol_pantheon_blessing_jain_parshvanatha
+		has_character_modifier = cdol_pantheon_blessing_jain_mahavira
+	}
+}
+
+cdol_pantheon_have_hindu_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_hindu_brahma
+		has_character_modifier = cdol_pantheon_blessing_hindu_vishnu
+		has_character_modifier = cdol_pantheon_blessing_hindu_shiva
+		has_character_modifier = cdol_pantheon_blessing_hindu_prajapati
+		has_character_modifier = cdol_pantheon_blessing_hindu_agni
+		has_character_modifier = cdol_pantheon_blessing_hindu_ashvins
+		has_character_modifier = cdol_pantheon_blessing_hindu_chandra
+		has_character_modifier = cdol_pantheon_blessing_hindu_dattatreya
+		has_character_modifier = cdol_pantheon_blessing_hindu_ganesha
+		has_character_modifier = cdol_pantheon_blessing_hindu_hanuman
+		has_character_modifier = cdol_pantheon_blessing_hindu_indra
+		has_character_modifier = cdol_pantheon_blessing_hindu_kama
+		has_character_modifier = cdol_pantheon_blessing_hindu_kartikeya
+		has_character_modifier = cdol_pantheon_blessing_hindu_krishna
+		has_character_modifier = cdol_pantheon_blessing_hindu_kubera
+		has_character_modifier = cdol_pantheon_blessing_hindu_rama
+		has_character_modifier = cdol_pantheon_blessing_hindu_shasta
+		has_character_modifier = cdol_pantheon_blessing_hindu_surya
+		has_character_modifier = cdol_pantheon_blessing_hindu_varuna
+		has_character_modifier = cdol_pantheon_blessing_hindu_vayu
+		has_character_modifier = cdol_pantheon_blessing_hindu_vishvakarma
+		has_character_modifier = cdol_pantheon_blessing_hindu_yama
+		has_character_modifier = cdol_pantheon_blessing_hindu_daksha
+		has_character_modifier = cdol_pantheon_blessing_hindu_shani
+		has_character_modifier = cdol_pantheon_blessing_hindu_mangala
+		has_character_modifier = cdol_pantheon_blessing_hindu_budha
+		has_character_modifier = cdol_pantheon_blessing_hindu_brihaspati
+		has_character_modifier = cdol_pantheon_blessing_hindu_shukra
+		has_character_modifier = cdol_pantheon_blessing_hindu_saraswati
+		has_character_modifier = cdol_pantheon_blessing_hindu_lakshmi
+		has_character_modifier = cdol_pantheon_blessing_hindu_parvati
+		has_character_modifier = cdol_pantheon_blessing_hindu_aditi
+		has_character_modifier = cdol_pantheon_blessing_hindu_anumati
+		has_character_modifier = cdol_pantheon_blessing_hindu_bhumi
+		has_character_modifier = cdol_pantheon_blessing_hindu_chhaya
+		has_character_modifier = cdol_pantheon_blessing_hindu_durga
+		has_character_modifier = cdol_pantheon_blessing_hindu_ganga
+		has_character_modifier = cdol_pantheon_blessing_hindu_indrani
+		has_character_modifier = cdol_pantheon_blessing_hindu_kali
+		has_character_modifier = cdol_pantheon_blessing_hindu_mara
+		has_character_modifier = cdol_pantheon_blessing_hindu_mahadevi
+		has_character_modifier = cdol_pantheon_blessing_hindu_matrikas
+		has_character_modifier = cdol_pantheon_blessing_hindu_mohini
+		has_character_modifier = cdol_pantheon_blessing_hindu_radha
+		has_character_modifier = cdol_pantheon_blessing_hindu_rati
+		has_character_modifier = cdol_pantheon_blessing_hindu_rohini
+		has_character_modifier = cdol_pantheon_blessing_hindu_rukmini
+		has_character_modifier = cdol_pantheon_blessing_hindu_sanjna
+		has_character_modifier = cdol_pantheon_blessing_hindu_sati
+		has_character_modifier = cdol_pantheon_blessing_hindu_shakti
+		has_character_modifier = cdol_pantheon_blessing_hindu_shashthi
+		has_character_modifier = cdol_pantheon_blessing_hindu_sita
+		has_character_modifier = cdol_pantheon_blessing_hindu_devi_kumari
+		has_character_modifier = cdol_pantheon_blessing_hindu_samudradeva
+		has_character_modifier = cdol_pantheon_blessing_hindu_garuda
+		has_character_modifier = cdol_pantheon_blessing_hindu_dakshinamurti
+		has_character_modifier = cdol_pantheon_blessing_hindu_munishwarar
+		has_character_modifier = cdol_pantheon_blessing_hindu_jagganath
+		has_character_modifier = cdol_pantheon_blessing_hindu_ushas
+		has_character_modifier = cdol_pantheon_blessing_hindu_ratri
+	}
+}
+
+cdol_pantheon_have_theravada_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_theravada_tanhankara
+		has_character_modifier = cdol_pantheon_blessing_theravada_medhankara
+		has_character_modifier = cdol_pantheon_blessing_theravada_saranankara
+		has_character_modifier = cdol_pantheon_blessing_theravada_dipamkara
+		has_character_modifier = cdol_pantheon_blessing_theravada_kondanna
+		has_character_modifier = cdol_pantheon_blessing_theravada_mangala
+		has_character_modifier = cdol_pantheon_blessing_theravada_sumana
+		has_character_modifier = cdol_pantheon_blessing_theravada_revata
+		has_character_modifier = cdol_pantheon_blessing_theravada_sobhita
+		has_character_modifier = cdol_pantheon_blessing_theravada_anomadassi
+		has_character_modifier = cdol_pantheon_blessing_theravada_paduma
+		has_character_modifier = cdol_pantheon_blessing_theravada_narada
+		has_character_modifier = cdol_pantheon_blessing_theravada_padumuttara
+		has_character_modifier = cdol_pantheon_blessing_theravada_sumedha
+		has_character_modifier = cdol_pantheon_blessing_theravada_sujata
+		has_character_modifier = cdol_pantheon_blessing_theravada_piyadassi
+		has_character_modifier = cdol_pantheon_blessing_theravada_atthadassi
+		has_character_modifier = cdol_pantheon_blessing_theravada_dhammadassi
+		has_character_modifier = cdol_pantheon_blessing_theravada_siddhattha
+		has_character_modifier = cdol_pantheon_blessing_theravada_tissa
+		has_character_modifier = cdol_pantheon_blessing_theravada_phussa
+		has_character_modifier = cdol_pantheon_blessing_theravada_vipassi
+		has_character_modifier = cdol_pantheon_blessing_theravada_sikhi
+		has_character_modifier = cdol_pantheon_blessing_theravada_vessabhu
+		has_character_modifier = cdol_pantheon_blessing_theravada_kakusandha
+		has_character_modifier = cdol_pantheon_blessing_theravada_konagamana
+		has_character_modifier = cdol_pantheon_blessing_theravada_kassapa
+		has_character_modifier = cdol_pantheon_blessing_theravada_gotama
+		has_character_modifier = cdol_pantheon_blessing_theravada_metteyya
+	}
+}
+
+cdol_pantheon_have_mahayana_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_mahayana_gautama
+		has_character_modifier = cdol_pantheon_blessing_mahayana_ratnasambhava
+		has_character_modifier = cdol_pantheon_blessing_mahayana_amitabha
+		has_character_modifier = cdol_pantheon_blessing_mahayana_vairocana
+		has_character_modifier = cdol_pantheon_blessing_mahayana_akshobhya
+		has_character_modifier = cdol_pantheon_blessing_mahayana_amoghasiddhi
+		has_character_modifier = cdol_pantheon_blessing_mahayana_bhaisajyaguru
+		has_character_modifier = cdol_pantheon_blessing_mahayana_prabhutaratna
+		has_character_modifier = cdol_pantheon_blessing_mahayana_samantabhadra
+		has_character_modifier = cdol_pantheon_blessing_mahayana_lokesvararaja
+		has_character_modifier = cdol_pantheon_blessing_mahayana_nagarjuna
+		has_character_modifier = cdol_pantheon_blessing_mahayana_bhaisajyaraja
+		has_character_modifier = cdol_pantheon_blessing_mahayana_candraprabha
+		has_character_modifier = cdol_pantheon_blessing_mahayana_nio
+		has_character_modifier = cdol_pantheon_blessing_mahayana_supratisthitacaritra
+		has_character_modifier = cdol_pantheon_blessing_mahayana_supuspacandra
+		has_character_modifier = cdol_pantheon_blessing_mahayana_suryaprabha
+		has_character_modifier = cdol_pantheon_blessing_mahayana_vasudhara
+		has_character_modifier = cdol_pantheon_blessing_mahayana_visistacaritra
+		has_character_modifier = cdol_pantheon_blessing_mahayana_visuddhacaritra
+		has_character_modifier = cdol_pantheon_blessing_mahayana_vimalakirti
+		has_character_modifier = cdol_pantheon_blessing_mahayana_vajdrapani
+		has_character_modifier = cdol_pantheon_blessing_mahayana_avalokitesvara
+		has_character_modifier = cdol_pantheon_blessing_mahayana_manjusri
+		has_character_modifier = cdol_pantheon_blessing_mahayana_ksitigarbha
+		has_character_modifier = cdol_pantheon_blessing_mahayana_maitreya
+		has_character_modifier = cdol_pantheon_blessing_mahayana_mahasthamaprapta
+		has_character_modifier = cdol_pantheon_blessing_mahayana_akasagarbha
+		has_character_modifier = cdol_pantheon_blessing_mahayana_skanda
+		has_character_modifier = cdol_pantheon_blessing_mahayana_sangharama
+	}
+}
+
+cdol_pantheon_have_vajrayana_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_vajrayana_padmasambhava
+		has_character_modifier = cdol_pantheon_blessing_vajrayana_mandarava
+		has_character_modifier = cdol_pantheon_blessing_vajrayana_vajrasattva
+		has_character_modifier = cdol_pantheon_blessing_vajrayana_sitatapatra
+		has_character_modifier = cdol_pantheon_blessing_vajrayana_cundi
+		has_character_modifier = cdol_pantheon_blessing_vajrayana_mamaki
+		has_character_modifier = cdol_pantheon_blessing_vajrayana_pandaravasini
+		has_character_modifier = cdol_pantheon_blessing_vajrayana_akasadhatvisvari
+		has_character_modifier = cdol_pantheon_blessing_vajrayana_locana
+		has_character_modifier = cdol_pantheon_blessing_vajrayana_tara
+	}
+}
+
+cdol_pantheon_have_mahayana_vajrayana_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_mahayana_gautama
+		has_character_modifier = cdol_pantheon_blessing_mahayana_ratnasambhava
+		has_character_modifier = cdol_pantheon_blessing_mahayana_amitabha
+		has_character_modifier = cdol_pantheon_blessing_mahayana_vairocana
+		has_character_modifier = cdol_pantheon_blessing_mahayana_akshobhya
+		has_character_modifier = cdol_pantheon_blessing_mahayana_amoghasiddhi
+		has_character_modifier = cdol_pantheon_blessing_mahayana_bhaisajyaguru
+		has_character_modifier = cdol_pantheon_blessing_mahayana_prabhutaratna
+		has_character_modifier = cdol_pantheon_blessing_mahayana_samantabhadra
+		has_character_modifier = cdol_pantheon_blessing_mahayana_lokesvararaja
+		has_character_modifier = cdol_pantheon_blessing_mahayana_nagarjuna
+		has_character_modifier = cdol_pantheon_blessing_mahayana_bhaisajyaraja
+		has_character_modifier = cdol_pantheon_blessing_mahayana_candraprabha
+		has_character_modifier = cdol_pantheon_blessing_mahayana_nio
+		has_character_modifier = cdol_pantheon_blessing_mahayana_supratisthitacaritra
+		has_character_modifier = cdol_pantheon_blessing_mahayana_supuspacandra
+		has_character_modifier = cdol_pantheon_blessing_mahayana_suryaprabha
+		has_character_modifier = cdol_pantheon_blessing_mahayana_vasudhara
+		has_character_modifier = cdol_pantheon_blessing_mahayana_visistacaritra
+		has_character_modifier = cdol_pantheon_blessing_mahayana_visuddhacaritra
+		has_character_modifier = cdol_pantheon_blessing_mahayana_vimalakirti
+		has_character_modifier = cdol_pantheon_blessing_mahayana_vajdrapani
+		has_character_modifier = cdol_pantheon_blessing_mahayana_avalokitesvara
+		has_character_modifier = cdol_pantheon_blessing_mahayana_manjusri
+		has_character_modifier = cdol_pantheon_blessing_mahayana_ksitigarbha
+		has_character_modifier = cdol_pantheon_blessing_mahayana_maitreya
+		has_character_modifier = cdol_pantheon_blessing_mahayana_mahasthamaprapta
+		has_character_modifier = cdol_pantheon_blessing_mahayana_akasagarbha
+		has_character_modifier = cdol_pantheon_blessing_mahayana_skanda
+		has_character_modifier = cdol_pantheon_blessing_mahayana_sangharama
+		has_character_modifier = cdol_pantheon_blessing_vajrayana_padmasambhava
+		has_character_modifier = cdol_pantheon_blessing_vajrayana_mandarava
+		has_character_modifier = cdol_pantheon_blessing_vajrayana_vajrasattva
+		has_character_modifier = cdol_pantheon_blessing_vajrayana_sitatapatra
+		has_character_modifier = cdol_pantheon_blessing_vajrayana_cundi
+		has_character_modifier = cdol_pantheon_blessing_vajrayana_mamaki
+		has_character_modifier = cdol_pantheon_blessing_vajrayana_pandaravasini
+		has_character_modifier = cdol_pantheon_blessing_vajrayana_akasadhatvisvari
+		has_character_modifier = cdol_pantheon_blessing_vajrayana_locana
+		has_character_modifier = cdol_pantheon_blessing_vajrayana_tara
+	}
+}
+
+cdol_pantheon_have_kushite_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_kushite_arensnuphis
+		has_character_modifier = cdol_pantheon_blessing_kushite_anhur
+		has_character_modifier = cdol_pantheon_blessing_kushite_wusa
+		has_character_modifier = cdol_pantheon_blessing_kushite_bes
+		has_character_modifier = cdol_pantheon_blessing_kushite_dedun
+		has_character_modifier = cdol_pantheon_blessing_kushite_merul
+		has_character_modifier = cdol_pantheon_blessing_kushite_re
+		has_character_modifier = cdol_pantheon_blessing_kushite_sabomakal
+		has_character_modifier = cdol_pantheon_blessing_kushite_atari
+		has_character_modifier = cdol_pantheon_blessing_kushite_bastet
+		has_character_modifier = cdol_pantheon_blessing_kushite_mehit
+		has_character_modifier = cdol_pantheon_blessing_kushite_menhit
+		has_character_modifier = cdol_pantheon_blessing_kushite_aman
+		has_character_modifier = cdol_pantheon_blessing_kushite_amesemi
+		has_character_modifier = cdol_pantheon_blessing_kushite_apedemak
+	}
+}
+
+cdol_pantheon_have_yoruba_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_yoruba_oduduwa
+		has_character_modifier = cdol_pantheon_blessing_yoruba_obatala
+		has_character_modifier = cdol_pantheon_blessing_yoruba_aganju
+		has_character_modifier = cdol_pantheon_blessing_yoruba_agemo
+		has_character_modifier = cdol_pantheon_blessing_yoruba_ajaka
+		has_character_modifier = cdol_pantheon_blessing_yoruba_ibeji
+		has_character_modifier = cdol_pantheon_blessing_yoruba_ayangalu
+		has_character_modifier = cdol_pantheon_blessing_yoruba_ayelala
+		has_character_modifier = cdol_pantheon_blessing_yoruba_babalu_aye
+		has_character_modifier = cdol_pantheon_blessing_yoruba_elegua
+		has_character_modifier = cdol_pantheon_blessing_yoruba_erinle
+		has_character_modifier = cdol_pantheon_blessing_yoruba_esu
+		has_character_modifier = cdol_pantheon_blessing_yoruba_iya_nla
+		has_character_modifier = cdol_pantheon_blessing_yoruba_ogun
+		has_character_modifier = cdol_pantheon_blessing_yoruba_olokun
+		has_character_modifier = cdol_pantheon_blessing_yoruba_ori
+		has_character_modifier = cdol_pantheon_blessing_yoruba_oko
+		has_character_modifier = cdol_pantheon_blessing_yoruba_osumare
+		has_character_modifier = cdol_pantheon_blessing_yoruba_oba
+		has_character_modifier = cdol_pantheon_blessing_yoruba_orunmila
+		has_character_modifier = cdol_pantheon_blessing_yoruba_osanyin
+		has_character_modifier = cdol_pantheon_blessing_yoruba_osoosi
+		has_character_modifier = cdol_pantheon_blessing_yoruba_osun
+		has_character_modifier = cdol_pantheon_blessing_yoruba_oya
+		has_character_modifier = cdol_pantheon_blessing_yoruba_shango
+		has_character_modifier = cdol_pantheon_blessing_yoruba_yemoja
+	}
+}
+
+cdol_pantheon_have_egyptian_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_egypt_nu
+		has_character_modifier = cdol_pantheon_blessing_egypt_amun
+		has_character_modifier = cdol_pantheon_blessing_egypt_heh
+		has_character_modifier = cdol_pantheon_blessing_egypt_kek
+		has_character_modifier = cdol_pantheon_blessing_egypt_atum
+		has_character_modifier = cdol_pantheon_blessing_egypt_shu
+		has_character_modifier = cdol_pantheon_blessing_egypt_tefnut
+		has_character_modifier = cdol_pantheon_blessing_egypt_geb
+		has_character_modifier = cdol_pantheon_blessing_egypt_nut
+		has_character_modifier = cdol_pantheon_blessing_egypt_osiris
+		has_character_modifier = cdol_pantheon_blessing_egypt_isis
+		has_character_modifier = cdol_pantheon_blessing_egypt_set
+		has_character_modifier = cdol_pantheon_blessing_egypt_nephthys
+		has_character_modifier = cdol_pantheon_blessing_egypt_ra
+		has_character_modifier = cdol_pantheon_blessing_egypt_mut
+		has_character_modifier = cdol_pantheon_blessing_egypt_khonsu
+		has_character_modifier = cdol_pantheon_blessing_egypt_khnum
+		has_character_modifier = cdol_pantheon_blessing_egypt_satis
+		has_character_modifier = cdol_pantheon_blessing_egypt_anuket
+		has_character_modifier = cdol_pantheon_blessing_egypt_ptah
+		has_character_modifier = cdol_pantheon_blessing_egypt_horus
+		has_character_modifier = cdol_pantheon_blessing_egypt_anubis
+		has_character_modifier = cdol_pantheon_blessing_egypt_bennu
+		has_character_modifier = cdol_pantheon_blessing_egypt_bes
+		has_character_modifier = cdol_pantheon_blessing_egypt_thoth
+		has_character_modifier = cdol_pantheon_blessing_egypt_shai
+		has_character_modifier = cdol_pantheon_blessing_egypt_sekhmet
+		has_character_modifier = cdol_pantheon_blessing_egypt_bastet
+		has_character_modifier = cdol_pantheon_blessing_egypt_hathor
+		has_character_modifier = cdol_pantheon_blessing_egypt_mafdet
+		has_character_modifier = cdol_pantheon_blessing_egypt_khepri
+		has_character_modifier = cdol_pantheon_blessing_egypt_min
+		has_character_modifier = cdol_pantheon_blessing_egypt_montu
+		has_character_modifier = cdol_pantheon_blessing_egypt_onuris
+		has_character_modifier = cdol_pantheon_blessing_egypt_sobek
+		has_character_modifier = cdol_pantheon_blessing_egypt_heqet
+		has_character_modifier = cdol_pantheon_blessing_egypt_maat
+		has_character_modifier = cdol_pantheon_blessing_egypt_neith
+		has_character_modifier = cdol_pantheon_blessing_egypt_nekhbet
+		has_character_modifier = cdol_pantheon_blessing_egypt_pakhet
+		has_character_modifier = cdol_pantheon_blessing_egypt_renenutet
+		has_character_modifier = cdol_pantheon_blessing_egypt_serket
+		has_character_modifier = cdol_pantheon_blessing_egypt_wadjet
+		has_character_modifier = cdol_pantheon_blessing_egypt_wosret
+		has_character_modifier = cdol_pantheon_blessing_egypt_sepdet
+		has_character_modifier = cdol_pantheon_blessing_egypt_hapi
+		has_character_modifier = cdol_pantheon_blessing_egypt_werethekau
+		has_character_modifier = cdol_pantheon_blessing_egypt_heka
+		has_character_modifier = cdol_pantheon_blessing_egypt_hemen
+		has_character_modifier = cdol_pantheon_blessing_egypt_wepwawet
+		has_character_modifier = cdol_pantheon_blessing_egypt_mehetweret
+		has_character_modifier = cdol_pantheon_blessing_egypt_hedjhotep
+		has_character_modifier = cdol_pantheon_blessing_egypt_imhotep
+		has_character_modifier = cdol_pantheon_blessing_egypt_amenhotep
+		has_character_modifier = cdol_pantheon_blessing_egypt_hermanubis
+		has_character_modifier = cdol_pantheon_blessing_egypt_hermes_trismegistus
+		has_character_modifier = cdol_pantheon_blessing_egypt_harpokrates
+		has_character_modifier = cdol_pantheon_blessing_egypt_serapis
+	}
+}
+
+cdol_pantheon_have_chinese_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_cn_shangdi
+		has_character_modifier = cdol_pantheon_blessing_cn_taiyi
+		has_character_modifier = cdol_pantheon_blessing_cn_fuxi
+		has_character_modifier = cdol_pantheon_blessing_cn_nuwa
+		has_character_modifier = cdol_pantheon_blessing_cn_shennong
+		has_character_modifier = cdol_pantheon_blessing_cn_huangdi
+		has_character_modifier = cdol_pantheon_blessing_cn_cangdi
+		has_character_modifier = cdol_pantheon_blessing_cn_heidi
+		has_character_modifier = cdol_pantheon_blessing_cn_chidi
+		has_character_modifier = cdol_pantheon_blessing_cn_baidi
+		has_character_modifier = cdol_pantheon_blessing_cn_tianguan
+		has_character_modifier = cdol_pantheon_blessing_cn_diguan
+		has_character_modifier = cdol_pantheon_blessing_cn_shuiguan
+		has_character_modifier = cdol_pantheon_blessing_cn_yuanshi_tianzun
+		has_character_modifier = cdol_pantheon_blessing_cn_daode_tianzun
+		has_character_modifier = cdol_pantheon_blessing_cn_lingbao_tianzun
+		has_character_modifier = cdol_pantheon_blessing_cn_wenchang_wang
+		has_character_modifier = cdol_pantheon_blessing_cn_guan_gong
+		has_character_modifier = cdol_pantheon_blessing_cn_jiutian_xuannu
+		has_character_modifier = cdol_pantheon_blessing_cn_sunu
+		has_character_modifier = cdol_pantheon_blessing_cn_yuhuang
+		has_character_modifier = cdol_pantheon_blessing_cn_doumu
+		has_character_modifier = cdol_pantheon_blessing_cn_pangu
+		has_character_modifier = cdol_pantheon_blessing_cn_xiwangmu
+		has_character_modifier = cdol_pantheon_blessing_cn_dongwanggong
+		has_character_modifier = cdol_pantheon_blessing_cn_hou_yi
+		has_character_modifier = cdol_pantheon_blessing_cn_chang_e
+		has_character_modifier = cdol_pantheon_blessing_cn_yanluo_wang
+		has_character_modifier = cdol_pantheon_blessing_cn_yinyanggong
+		has_character_modifier = cdol_pantheon_blessing_cn_houtu
+		has_character_modifier = cdol_pantheon_blessing_cn_wufang_longwang
+		has_character_modifier = cdol_pantheon_blessing_cn_sihai_longwang
+		has_character_modifier = cdol_pantheon_blessing_cn_leishen
+		has_character_modifier = cdol_pantheon_blessing_cn_dianmu
+		has_character_modifier = cdol_pantheon_blessing_cn_xihe
+		has_character_modifier = cdol_pantheon_blessing_cn_changxi
+		has_character_modifier = cdol_pantheon_blessing_cn_dijun
+		has_character_modifier = cdol_pantheon_blessing_cn_fengbo
+		has_character_modifier = cdol_pantheon_blessing_cn_hebo
+		has_character_modifier = cdol_pantheon_blessing_cn_canshen
+		has_character_modifier = cdol_pantheon_blessing_cn_caishen
+		has_character_modifier = cdol_pantheon_blessing_cn_yanshen
+		has_character_modifier = cdol_pantheon_blessing_cn_cangjie
+		has_character_modifier = cdol_pantheon_blessing_cn_chen_jinggu
+		has_character_modifier = cdol_pantheon_blessing_cn_erlang_shen
+		has_character_modifier = cdol_pantheon_blessing_cn_guanyin
+		has_character_modifier = cdol_pantheon_blessing_cn_yidi
+		has_character_modifier = cdol_pantheon_blessing_cn_longmu
+		has_character_modifier = cdol_pantheon_blessing_cn_lu_ban
+		has_character_modifier = cdol_pantheon_blessing_cn_mazu
+		has_character_modifier = cdol_pantheon_blessing_cn_tuotali_tianwang
+		has_character_modifier = cdol_pantheon_blessing_cn_muzha
+		has_character_modifier = cdol_pantheon_blessing_cn_jinzha
+		has_character_modifier = cdol_pantheon_blessing_cn_nezha
+		has_character_modifier = cdol_pantheon_blessing_cn_yuexia_laoren
+		has_character_modifier = cdol_pantheon_blessing_cn_zaoshen
+		has_character_modifier = cdol_pantheon_blessing_cn_zhong_kui
+		has_character_modifier = cdol_pantheon_blessing_cn_fu_lu_sho
+		has_character_modifier = cdol_pantheon_blessing_cn_huxian
+	}
+}
+
+cdol_pantheon_have_japanese_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_jp_izanagi
+		has_character_modifier = cdol_pantheon_blessing_jp_izanami
+		has_character_modifier = cdol_pantheon_blessing_jp_kuninotokotachi
+		has_character_modifier = cdol_pantheon_blessing_jp_amaterasu
+		has_character_modifier = cdol_pantheon_blessing_jp_amenouzume
+		has_character_modifier = cdol_pantheon_blessing_jp_fujin
+		has_character_modifier = cdol_pantheon_blessing_jp_hachiman
+		has_character_modifier = cdol_pantheon_blessing_jp_inari
+		has_character_modifier = cdol_pantheon_blessing_jp_niniginomikoto
+		has_character_modifier = cdol_pantheon_blessing_jp_okuninushi
+		has_character_modifier = cdol_pantheon_blessing_jp_omoikane
+		has_character_modifier = cdol_pantheon_blessing_jp_omononushi
+		has_character_modifier = cdol_pantheon_blessing_jp_raijin
+		has_character_modifier = cdol_pantheon_blessing_jp_ryujin
+		has_character_modifier = cdol_pantheon_blessing_jp_suijin
+		has_character_modifier = cdol_pantheon_blessing_jp_susanoonomikoto
+		has_character_modifier = cdol_pantheon_blessing_jp_takemikazuchi
+		has_character_modifier = cdol_pantheon_blessing_jp_takeminakata
+		has_character_modifier = cdol_pantheon_blessing_jp_toyotamahime
+		has_character_modifier = cdol_pantheon_blessing_jp_tsukuyominomikoto
+		has_character_modifier = cdol_pantheon_blessing_jp_yatagarasu
+		has_character_modifier = cdol_pantheon_blessing_jp_amenominakanushi
+		has_character_modifier = cdol_pantheon_blessing_jp_takamimusubi
+		has_character_modifier = cdol_pantheon_blessing_jp_kamimusubi
+		has_character_modifier = cdol_pantheon_blessing_jp_amenokoyane
+		has_character_modifier = cdol_pantheon_blessing_jp_amenotajikarao
+		has_character_modifier = cdol_pantheon_blessing_jp_kuebiko
+		has_character_modifier = cdol_pantheon_blessing_jp_kojin
+		has_character_modifier = cdol_pantheon_blessing_jp_hoderi
+		has_character_modifier = cdol_pantheon_blessing_jp_amenohoakari
+		has_character_modifier = cdol_pantheon_blessing_jp_amatsumikaboshi
+		has_character_modifier = cdol_pantheon_blessing_jp_amatsumara
+		has_character_modifier = cdol_pantheon_blessing_jp_kukurihime
+		has_character_modifier = cdol_pantheon_blessing_jp_kuraokami
+		has_character_modifier = cdol_pantheon_blessing_jp_kuzuryu
+		has_character_modifier = cdol_pantheon_blessing_jp_sarutahiko
+		has_character_modifier = cdol_pantheon_blessing_jp_wakahirume
+		has_character_modifier = cdol_pantheon_blessing_jp_konohanasakuyahime
+		has_character_modifier = cdol_pantheon_blessing_jp_oyamatsumi
+		has_character_modifier = cdol_pantheon_blessing_jp_myoken
+		has_character_modifier = cdol_pantheon_blessing_jp_aizen
+		has_character_modifier = cdol_pantheon_blessing_jp_amida
+		has_character_modifier = cdol_pantheon_blessing_jp_daruma
+		has_character_modifier = cdol_pantheon_blessing_jp_kannon
+		has_character_modifier = cdol_pantheon_blessing_jp_jizo
+		has_character_modifier = cdol_pantheon_blessing_jp_yakushi
+		has_character_modifier = cdol_pantheon_blessing_jp_benzaiten
+		has_character_modifier = cdol_pantheon_blessing_jp_bishamonten
+		has_character_modifier = cdol_pantheon_blessing_jp_daikokuten
+		has_character_modifier = cdol_pantheon_blessing_jp_ebisu
+		has_character_modifier = cdol_pantheon_blessing_jp_fukurokuju
+		has_character_modifier = cdol_pantheon_blessing_jp_kichijoten
+	}
+}
+
+cdol_pantheon_have_arabic_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_arabic_al_ilah
+		has_character_modifier = cdol_pantheon_blessing_arabic_al_uzza
+		has_character_modifier = cdol_pantheon_blessing_arabic_al_lat
+		has_character_modifier = cdol_pantheon_blessing_arabic_manat
+		has_character_modifier = cdol_pantheon_blessing_arabic_dushara
+		has_character_modifier = cdol_pantheon_blessing_arabic_manaf
+		has_character_modifier = cdol_pantheon_blessing_arabic_nuha
+		has_character_modifier = cdol_pantheon_blessing_arabic_al_kutbay
+		has_character_modifier = cdol_pantheon_blessing_arabic_asira
+		has_character_modifier = cdol_pantheon_blessing_arabic_awal
+		has_character_modifier = cdol_pantheon_blessing_arabic_azizos
+		has_character_modifier = cdol_pantheon_blessing_arabic_quzah
+		has_character_modifier = cdol_pantheon_blessing_arabic_ara
+		has_character_modifier = cdol_pantheon_blessing_arabic_abgal
+		has_character_modifier = cdol_pantheon_blessing_arabic_aglibol
+		has_character_modifier = cdol_pantheon_blessing_arabic_al_qaum
+		has_character_modifier = cdol_pantheon_blessing_arabic_atarsamain
+		has_character_modifier = cdol_pantheon_blessing_arabic_baalshamin
+		has_character_modifier = cdol_pantheon_blessing_arabic_bel
+		has_character_modifier = cdol_pantheon_blessing_arabic_hubal
+		has_character_modifier = cdol_pantheon_blessing_arabic_suwa
+		has_character_modifier = cdol_pantheon_blessing_arabic_theandrios
+		has_character_modifier = cdol_pantheon_blessing_arabic_wadd
+		has_character_modifier = cdol_pantheon_blessing_arabic_malakbel
+		has_character_modifier = cdol_pantheon_blessing_arabic_orotalt
+		has_character_modifier = cdol_pantheon_blessing_arabic_ruda
+		has_character_modifier = cdol_pantheon_blessing_arabic_sad
+		has_character_modifier = cdol_pantheon_blessing_arabic_yarhibol
+		has_character_modifier = cdol_pantheon_blessing_arabic_isaf_naila
+		has_character_modifier = cdol_pantheon_blessing_arabic_kahl
+		has_character_modifier = cdol_pantheon_blessing_arabic_almaqah
+		has_character_modifier = cdol_pantheon_blessing_arabic_amm
+		has_character_modifier = cdol_pantheon_blessing_arabic_anbay
+		has_character_modifier = cdol_pantheon_blessing_arabic_athtar
+		has_character_modifier = cdol_pantheon_blessing_arabic_dhat_badan
+		has_character_modifier = cdol_pantheon_blessing_arabic_haubas
+		has_character_modifier = cdol_pantheon_blessing_arabic_talab
+		has_character_modifier = cdol_pantheon_blessing_arabic_qaynan
+		has_character_modifier = cdol_pantheon_blessing_arabic_basamum
+		has_character_modifier = cdol_pantheon_blessing_arabic_dhul_khalasa
+		has_character_modifier = cdol_pantheon_blessing_arabic_haukim
+		has_character_modifier = cdol_pantheon_blessing_arabic_nasr
+		has_character_modifier = cdol_pantheon_blessing_arabic_sin
+		has_character_modifier = cdol_pantheon_blessing_arabic_yauq
+		has_character_modifier = cdol_pantheon_blessing_arabic_yaghuth
+		has_character_modifier = cdol_pantheon_blessing_arabic_yatha
+		has_character_modifier = cdol_pantheon_blessing_arabic_shams
+		has_character_modifier = cdol_pantheon_blessing_arabic_dhu_samui
+	}
+}
+
+cdol_pantheon_have_koreanic_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_koreanic_haneunim
+		has_character_modifier = cdol_pantheon_blessing_koreanic_hwanung
+		has_character_modifier = cdol_pantheon_blessing_koreanic_dangun
+		has_character_modifier = cdol_pantheon_blessing_koreanic_jumong
+		has_character_modifier = cdol_pantheon_blessing_koreanic_magohalmi
+		has_character_modifier = cdol_pantheon_blessing_koreanic_barigongju
+		has_character_modifier = cdol_pantheon_blessing_koreanic_gangnim
+		has_character_modifier = cdol_pantheon_blessing_koreanic_pungbaek
+		has_character_modifier = cdol_pantheon_blessing_koreanic_yeongdeung_halmang
+		has_character_modifier = cdol_pantheon_blessing_koreanic_jacheongbi
+		has_character_modifier = cdol_pantheon_blessing_koreanic_onari
+		has_character_modifier = cdol_pantheon_blessing_koreanic_duduri
+		has_character_modifier = cdol_pantheon_blessing_koreanic_gameunjang_ari
+		has_character_modifier = cdol_pantheon_blessing_koreanic_gunung
+		has_character_modifier = cdol_pantheon_blessing_koreanic_golmaegi
+		has_character_modifier = cdol_pantheon_blessing_koreanic_gamang
+		has_character_modifier = cdol_pantheon_blessing_koreanic_hogubyeolseong
+		has_character_modifier = cdol_pantheon_blessing_koreanic_geollipsin
+		has_character_modifier = cdol_pantheon_blessing_koreanic_jeseok
+		has_character_modifier = cdol_pantheon_blessing_koreanic_yeonma
+		has_character_modifier = cdol_pantheon_blessing_koreanic_dokkaebi
+		has_character_modifier = cdol_pantheon_blessing_koreanic_yeongdeung
+		has_character_modifier = cdol_pantheon_blessing_koreanic_mireuk
+		has_character_modifier = cdol_pantheon_blessing_koreanic_sejon
+		has_character_modifier = cdol_pantheon_blessing_koreanic_sansin
+		has_character_modifier = cdol_pantheon_blessing_koreanic_seonang
+		has_character_modifier = cdol_pantheon_blessing_koreanic_sugumaegi
+		has_character_modifier = cdol_pantheon_blessing_koreanic_baeseonang
+		has_character_modifier = cdol_pantheon_blessing_koreanic_bonhyang
+		has_character_modifier = cdol_pantheon_blessing_koreanic_bugun
+		has_character_modifier = cdol_pantheon_blessing_koreanic_bulsahalmeoni
+		has_character_modifier = cdol_pantheon_blessing_koreanic_changbussi
+		has_character_modifier = cdol_pantheon_blessing_koreanic_seolmundaehalmang
+		has_character_modifier = cdol_pantheon_blessing_koreanic_seongju
+		has_character_modifier = cdol_pantheon_blessing_koreanic_teoju
+		has_character_modifier = cdol_pantheon_blessing_koreanic_jowang
+		has_character_modifier = cdol_pantheon_blessing_koreanic_samsin
+		has_character_modifier = cdol_pantheon_blessing_koreanic_daegam
+		has_character_modifier = cdol_pantheon_blessing_koreanic_chilseong
+		has_character_modifier = cdol_pantheon_blessing_koreanic_eop
+		has_character_modifier = cdol_pantheon_blessing_koreanic_yongwang
+		has_character_modifier = cdol_pantheon_blessing_koreanic_umasin
+		has_character_modifier = cdol_pantheon_blessing_koreanic_munsin
+		has_character_modifier = cdol_pantheon_blessing_koreanic_cheuksin
+		has_character_modifier = cdol_pantheon_blessing_koreanic_cheollyung
+		has_character_modifier = cdol_pantheon_blessing_koreanic_josang
+	}
+}
+
+cdol_pantheon_have_special_trigger = {
+	calc_true_if = {
+		amount = $AMOUNT$
+		has_character_modifier = cdol_pantheon_blessing_lilith
+		has_character_modifier = cdol_pantheon_blessing_naamah
+		has_character_modifier = cdol_pantheon_blessing_argat_bat_mahlat
+		has_character_modifier = cdol_pantheon_blessing_eisheth_zenunim
+		has_character_modifier = cdol_pantheon_blessing_tanin_iver
+		has_character_modifier = cdol_pantheon_blessing_cheri
+		has_character_modifier = cdol_pantheon_blessing_lady_lyske
+	}
+}

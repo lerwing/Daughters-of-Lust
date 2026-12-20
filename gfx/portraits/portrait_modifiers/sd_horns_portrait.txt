@@ -1,0 +1,521 @@
+﻿sd_succubus_horns = {
+	interface_position = 8
+	usage = both
+	fallback = sd_succubus_no_horns
+	sd_succubus_no_horns = {
+
+		dna_modifiers = {
+			accessory = {
+				mode = replace
+				gene = sd_horns
+				template = no_horns
+				value = 1
+			}
+		}
+		weight = {
+			base = 0	
+			modifier = { 
+				add = -200
+				cdol_is_succubus_trigger = yes
+			}
+			modifier = {
+				add = 1000
+				age < 1
+			}
+		}
+	}
+
+	# sd_succubus_horns_0 = {
+ 
+		# dna_modifiers = {
+			# accessory = {
+				# mode = replace
+				# gene = sd_horns
+				# template = sd_horns_0
+				# value = 1
+			# }
+		# }
+		# weight = {
+			# base = 0
+			# modifier = { # Force the AI to have it since they can't use the decision
+				# add = 200
+				# cdol_show_succubus_revealed_portrait_trigger = yes
+				# is_ai = yes
+			# }			
+			# modifier = { 
+				# add = 200
+				# has_character_flag = cdol_horns_equipped_0
+				# has_character_flag = cdol_horns_equipped
+				# cdol_is_succubus_trigger = yes
+			# }
+		# }
+	# }
+
+	sd_succubus_horns_1 = {
+
+		dna_modifiers = {
+			accessory = {
+				mode = replace
+				gene = sd_horns
+				template = sd_horns_1
+				value = 1
+			}
+		}
+		weight = {
+			base = 0
+			modifier = { # Force the AI to have it since they can't use the decision
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}			
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_horns_equipped_1
+				has_character_flag = cdol_horns_equipped
+				cdol_is_succubus_trigger = yes
+			}
+		}
+	}
+
+	sd_succubus_horns_2 = {
+
+		dna_modifiers = {
+			accessory = {
+				mode = replace
+				gene = sd_horns
+				template = sd_horns_2
+				value = 1
+			}
+		}
+		weight = {
+			base = 0
+			modifier = { # Force the AI to have it since they can't use the decision
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}			
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_horns_equipped_2
+				has_character_flag = cdol_horns_equipped
+				cdol_is_succubus_trigger = yes
+			}
+		}
+	}
+
+	sd_succubus_horns_3 = {
+
+		dna_modifiers = {
+			accessory = {
+				mode = replace
+				gene = sd_horns
+				template = sd_horns_3
+				value = 1
+			}
+		}
+		weight = {
+			base = 0
+			modifier = { # Force the AI to have it since they can't use the decision
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}			
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_horns_equipped_3
+				has_character_flag = cdol_horns_equipped
+				cdol_is_succubus_trigger = yes
+			}
+		}
+	}
+
+	sd_succubus_horns_4 = {
+
+		dna_modifiers = {
+			accessory = {
+				mode = replace
+				gene = sd_horns
+				template = sd_horns_4
+				value = 1
+			}
+		}
+		weight = {
+			base = 0
+			modifier = { # Force the AI to have it since they can't use the decision
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}			
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_horns_equipped_4
+				has_character_flag = cdol_horns_equipped
+				cdol_is_succubus_trigger = yes
+			}
+		}
+	}
+
+	sd_succubus_horns_5 = {
+
+		dna_modifiers = {
+			accessory = {
+				mode = replace
+				gene = sd_horns
+				template = sd_horns_5
+				value = 1
+			}
+		}
+		weight = {
+			base = 0
+			modifier = { # Force the AI to have it since they can't use the decision
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}			
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_horns_equipped_5
+				has_character_flag = cdol_horns_equipped
+				cdol_is_succubus_trigger = yes
+			}
+		}
+	}
+
+	sd_succubus_horns_6 = {
+
+		dna_modifiers = {
+			accessory = {
+				mode = replace
+				gene = sd_horns
+				template = sd_horns_6
+				value = 1
+			}
+		}
+		weight = {
+			base = 0
+			modifier = { # Force the AI to have it since they can't use the decision
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}			
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_horns_equipped_6
+				has_character_flag = cdol_horns_equipped
+				cdol_is_succubus_trigger = yes
+			}
+		}
+	}
+
+	sd_succubus_horns_7 = {
+
+		dna_modifiers = {
+			accessory = {
+				mode = replace
+				gene = sd_horns
+				template = sd_horns_7
+				value = 1
+			}
+		}
+		weight = {
+			base = 0
+			modifier = { # Force the AI to have it since they can't use the decision
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}			
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_horns_equipped_7
+				has_character_flag = cdol_horns_equipped
+				cdol_is_succubus_trigger = yes
+			}
+		}
+	}
+
+	sd_succubus_horns_8 = {
+
+		dna_modifiers = {
+			accessory = {
+				mode = replace
+				gene = sd_horns
+				template = sd_horns_8
+				value = 1
+			}
+		}
+		weight = {
+			base = 0
+			modifier = { # Force the AI to have it since they can't use the decision
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}			
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_horns_equipped_8
+				has_character_flag = cdol_horns_equipped
+				cdol_is_succubus_trigger = yes
+			}
+		}
+	}
+
+	sd_succubus_horns_9 = {
+
+		dna_modifiers = {
+			accessory = {
+				mode = replace
+				gene = sd_horns
+				template = sd_horns_9
+				value = 1
+			}
+		}
+		weight = {
+			base = 0
+			modifier = { # Force the AI to have it since they can't use the decision
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}			
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_horns_equipped_9
+				has_character_flag = cdol_horns_equipped
+				cdol_is_succubus_trigger = yes
+			}
+		}
+	}
+
+	sd_succubus_horns_1i = {
+
+		dna_modifiers = {
+			accessory = {
+				mode = replace
+				gene = sd_horns
+				template = sd_horns_10
+				value = 1
+			}
+		}
+		weight = {
+			base = 0
+			modifier = { # Force the AI to have it since they can't use the decision
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}			
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_horns_equipped_1i
+				has_character_flag = cdol_horns_equipped
+				cdol_is_succubus_trigger = yes
+			}
+		}
+	}
+
+	sd_succubus_horns_2i = {
+
+		dna_modifiers = {
+			accessory = {
+				mode = replace
+				gene = sd_horns
+				template = sd_horns_11
+				value = 1
+			}
+		}
+		weight = {
+			base = 0
+			modifier = { # Force the AI to have it since they can't use the decision
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}			
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_horns_equipped_2i
+				has_character_flag = cdol_horns_equipped
+				cdol_is_succubus_trigger = yes
+			}
+		}
+	}
+
+	sd_succubus_horns_3i = {
+
+		dna_modifiers = {
+			accessory = {
+				mode = replace
+				gene = sd_horns
+				template = sd_horns_12
+				value = 1
+			}
+		}
+		weight = {
+			base = 0
+			modifier = { # Force the AI to have it since they can't use the decision
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}			
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_horns_equipped_3i
+				has_character_flag = cdol_horns_equipped
+				cdol_is_succubus_trigger = yes
+			}
+		}
+	}
+
+	sd_succubus_horns_4i = {
+
+		dna_modifiers = {
+			accessory = {
+				mode = replace
+				gene = sd_horns
+				template = sd_horns_13
+				value = 1
+			}
+		}
+		weight = {
+			base = 0
+			modifier = { # Force the AI to have it since they can't use the decision
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}			
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_horns_equipped_4i
+				has_character_flag = cdol_horns_equipped
+				cdol_is_succubus_trigger = yes
+			}
+		}
+	}
+
+	sd_succubus_horns_5i = {
+
+		dna_modifiers = {
+			accessory = {
+				mode = replace
+				gene = sd_horns
+				template = sd_horns_14
+				value = 1
+			}
+		}
+		weight = {
+			base = 0
+			modifier = { # Force the AI to have it since they can't use the decision
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}			
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_horns_equipped_5i
+				has_character_flag = cdol_horns_equipped
+				cdol_is_succubus_trigger = yes
+			}
+		}
+	}
+
+	sd_succubus_horns_6i = {
+
+		dna_modifiers = {
+			accessory = {
+				mode = replace
+				gene = sd_horns
+				template = sd_horns_15
+				value = 1
+			}
+		}
+		weight = {
+			base = 0
+			modifier = { # Force the AI to have it since they can't use the decision
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}			
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_horns_equipped_6i
+				has_character_flag = cdol_horns_equipped
+				cdol_is_succubus_trigger = yes
+			}
+		}
+	}
+
+	sd_succubus_horns_7i = {
+
+		dna_modifiers = {
+			accessory = {
+				mode = replace
+				gene = sd_horns
+				template = sd_horns_16
+				value = 1
+			}
+		}
+		weight = {
+			base = 0
+			modifier = { # Force the AI to have it since they can't use the decision
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}			
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_horns_equipped_7i
+				has_character_flag = cdol_horns_equipped
+				cdol_is_succubus_trigger = yes
+			}
+		}
+	}
+
+	sd_succubus_horns_8i = {
+
+		dna_modifiers = {
+			accessory = {
+				mode = replace
+				gene = sd_horns
+				template = sd_horns_17
+				value = 1
+			}
+		}
+		weight = {
+			base = 0
+			modifier = { # Force the AI to have it since they can't use the decision
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}			
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_horns_equipped_8i
+				has_character_flag = cdol_horns_equipped
+				cdol_is_succubus_trigger = yes
+			}
+		}
+	}
+
+	sd_succubus_horns_9i = {
+
+		dna_modifiers = {
+			accessory = {
+				mode = replace
+				gene = sd_horns
+				template = sd_horns_18
+				value = 1
+			}
+		}
+		weight = {
+			base = 0
+			modifier = { # Force the AI to have it since they can't use the decision
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}			
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_horns_equipped_9i
+				has_character_flag = cdol_horns_equipped
+				cdol_is_succubus_trigger = yes
+			}
+		}
+	}
+}

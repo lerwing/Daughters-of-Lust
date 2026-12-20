@@ -1,0 +1,46 @@
+﻿d_carnd_lilith_redrose = {
+	pattern = "pattern_solid.dds"
+	color1 = "black"
+	colored_emblem = {
+		texture = "carnd_ce_lilith_religion.dds"
+		color1 = "red"
+	}
+}
+
+d_carnd_lilith_ebonrose = {
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+	colored_emblem = {
+		texture = "carnd_ce_lilith_religion.dds"
+		color1 = "black"
+	}
+}
+
+d_khadimist_hof = {
+	pattern = "pattern_solid.dds"
+	color1 = "black"
+	colored_emblem={
+		color1=black
+		texture="ce_octogon_frame.dds"
+		instance={
+			position={ 0.500000 0.490000 }
+			scale={ 0.730000 0.730000 }
+		}
+	}
+	colored_emblem = {
+		texture = "ce_crescent.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.500000 0.490000 } rotation = 105 scale = { 0.33 0.33 }  }
+	}
+}
+
+k_dol_wasteland = {
+	pattern = "pattern_solid.dds"
+	color1 = hex{ 00000000 }
+}
+
+dol_wasteland = {
+	pattern = "pattern_solid.dds"
+	color1 = hex{ 00000000 }
+}

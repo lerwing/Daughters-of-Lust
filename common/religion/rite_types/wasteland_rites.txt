@@ -1,0 +1,12 @@
+﻿dol_wasteland_faith = {
+	name = dol_wasteland_faith
+	desc = dol_wasteland_faith_desc
+	faith = dol_wasteland_faith
+	color = { 0.0 0.0 0.0 0.0 } 
+	icon = dol_wasteland_faith
+	doctrines = {
+		tenet_dummy_blocker
+		special_doctrine_cdol_wasteland_tolerance
+	}
+	convert = no
+}

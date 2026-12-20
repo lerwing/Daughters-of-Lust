@@ -1,0 +1,398 @@
+﻿DOL_bellicose_max_value = 1000
+
+DOL_bellicose_progressbar_value = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:dol_shambhala_hegemony_war_progress
+		}
+		add = var:dol_shambhala_hegemony_war_progress
+	}
+	max = DOL_bellicose_max_value
+	divide = {
+		value = DOL_bellicose_max_value
+		divide = 100
+	}
+}
+
+DOL_bellicose_progressbar_remainder_value = {
+	value = DOL_bellicose_max_value
+	if = {
+		limit = {
+			exists = var:dol_shambhala_hegemony_war_progress
+		}
+		subtract = var:dol_shambhala_hegemony_war_progress
+	}
+	min = 0
+	divide = {
+		value = DOL_bellicose_max_value
+		divide = 100
+	}
+}
+
+DOL_bellicose_progressbar_progress = {
+	value = 0
+	# Base decay
+	subtract = {
+		value = 0.5
+		desc = DOL_shambhala_base_decay_tt
+	}
+	# % of Shambhala territory held (-0.5 to +0.5)
+	add = {
+		value = DOL_shambhala_territorial_integrity_progress
+		desc = DOL_shambhala_territorial_integrity_progress_tt
+	}
+	# Legitimacy
+	add = {
+		value = {
+			if = {
+				limit = { legitimacy_level = 0 }
+				value = -1
+			}
+			if = {
+				limit = { legitimacy_level = 1 }
+				value = -0.5
+			}
+			if = {
+				limit = { legitimacy_level = 2 }
+				value = -0.25
+			}
+			if = {
+				limit = { legitimacy_level = 3 }
+				value = 0.1
+			}
+			if = {
+				limit = { legitimacy_level = 4 }
+				value = 0.25
+			}
+			if = {
+				limit = { legitimacy_level >= 5 }
+				value = 0.5
+			}			
+		}
+		desc = DOL_shambhala_legitimacy_level_progress_tt
+	}
+	# Civil wars weaken assertion
+	add = {
+		value = {
+			if = {
+				limit = { 
+					OR = { 
+						is_in_civil_war = yes 
+						any_character_war ?= {
+							using_civil_war_cb_trigger = yes
+						}
+					}
+				}
+				value = -1
+			}
+		}
+		desc = DOL_shambhala_civil_war_tt
+	}
+	# Long reign furthers assertion
+	add = {
+		value = {
+			if = {
+				limit = { title:e_cdol_shambhala = { title_held_years >= 30 } }
+				value = 1.5
+			}
+			else_if = {
+				limit = { title:e_cdol_shambhala = { title_held_years >= 20 } }
+				value = 1.2
+			}
+			else_if = {
+				limit = { title:e_cdol_shambhala = { title_held_years >= 10 } }
+				value = 1
+			}
+		}
+		desc = DOL_shambhala_long_reign_tt
+	}
+	# Dread (-0.25 to +0.75)
+	add = {
+		value = {
+			add = dread
+			round = yes
+			divide = 100
+			subtract = 0.25
+		}
+		desc = DOL_shambhala_dread_tt
+	}
+	### Path specific
+	# Bellicose - Military strength projects better power, hence asserting your martial capacities.
+	add = {
+		value = {
+			add = military_power
+			divide = 500000
+			min = 0
+			max = 0.85
+			if = {
+				limit = { has_character_flag = sbl_recently_project_might }
+				multiply = 2
+			}
+		}
+		desc = DOL_shambhala_power_projection_tt
+	}
+	# Additionally, winning wars also increase bellicose assertion.
+}
+
+DOL_inward_max_value = 1000
+
+DOL_inward_progressbar_value = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:dol_shambhala_hegemony_inward_progress
+		}
+		add = var:dol_shambhala_hegemony_inward_progress
+	}
+	max = DOL_inward_max_value
+	divide = {
+		value = DOL_inward_max_value
+		divide = 100
+	}
+}
+
+DOL_inward_progressbar_remainder_value = {
+	value = DOL_inward_max_value
+	if = {
+		limit = {
+			exists = var:dol_shambhala_hegemony_inward_progress
+		}
+		subtract = var:dol_shambhala_hegemony_inward_progress
+	}
+	min = 0
+	divide = {
+		value = DOL_inward_max_value
+		divide = 100
+	}
+}
+
+DOL_inward_progressbar_progress = {
+	value = 0
+	# Base decay
+	subtract = {
+		value = 0.5
+		desc = DOL_shambhala_base_decay_tt
+	}
+	# % of Shambhala territory held (-0.5 to +0.5)
+	add = {
+		value = DOL_shambhala_territorial_integrity_progress
+		desc = DOL_shambhala_territorial_integrity_progress_tt
+	}
+	# % of Shambhala following your faith
+	add = {
+		value = DOL_shambhala_religious_homogeny_progress
+		desc = DOL_shambhala_religious_homogeny_progress_tt
+	}
+	add = {
+		value = DOL_shambhala_development_progress
+		desc = DOL_shambhala_development_progress_tt
+	}
+	# County Control
+	add = {
+		value = DOL_shambhala_county_control_progress
+		desc = DOL_shambhala_county_control_progress_tt
+	}
+	# Legitimacy
+	add = {
+		value = {
+			if = {
+				limit = { legitimacy_level = 0 }
+				value = -1
+			}
+			if = {
+				limit = { legitimacy_level = 1 }
+				value = -0.5
+			}
+			if = {
+				limit = { legitimacy_level = 2 }
+				value = -0.25
+			}
+			if = {
+				limit = { legitimacy_level = 3 }
+				value = 0.1
+			}
+			if = {
+				limit = { legitimacy_level = 4 }
+				value = 0.25
+			}
+			if = {
+				limit = { legitimacy_level >= 5 }
+				value = 0.5
+			}			
+		}
+		desc = DOL_shambhala_legitimacy_level_progress_tt
+	}
+	# Civil wars weaken assertion
+	add = {
+		value = {
+			if = {
+				limit = { 
+					OR = { 
+						is_in_civil_war = yes 
+						any_character_war ?= {
+							using_civil_war_cb_trigger = yes
+						}
+					}
+				}
+				value = -1
+			}
+		}
+		desc = DOL_shambhala_civil_war_tt
+	}
+	# Long reign furthers assertion
+	add = {
+		value = {
+			if = {
+				limit = { title:e_cdol_shambhala = { title_held_years >= 30 } }
+				value = 1.5
+			}
+			else_if = {
+				limit = { title:e_cdol_shambhala = { title_held_years >= 20 } }
+				value = 1.2
+			}
+			else_if = {
+				limit = { title:e_cdol_shambhala = { title_held_years >= 10 } }
+				value = 1
+			}
+		}
+		desc = DOL_shambhala_long_reign_tt
+	}
+	# Dread (+0.5 to -0.75)
+	add = {
+		value = {
+			add = 100
+			subtract = dread
+			round = yes
+			divide = 100
+			subtract = 0.75
+			if = {
+				limit = { dread <= 25 }
+				multiply = 2
+			}
+		}
+		desc = DOL_shambhala_dread_tt
+	}
+}
+
+DOL_shambhala_territorial_integrity_count = {
+	value = 0
+	every_county_in_region = {
+		region = cdol_tibet_shambhala
+		add = 1 
+	}
+}
+
+DOL_shambhala_territorial_integrity_actual = {
+	value = 0
+	every_county_in_region = {
+		region = cdol_tibet_shambhala
+		limit = { holder = prev }
+		add = 1 
+	}
+}
+
+DOL_shambhala_religious_homogeny_actual = {
+	value = 0
+	every_county_in_region = {
+		region = cdol_tibet_shambhala
+		limit = { faith = prev.faith }
+		add = 1 
+	}
+}
+
+DOL_shambhala_legitimacy_level_actual = {
+	value = 0
+	add = legitimacy_level
+}
+
+DOL_shambhala_territorial_integrity_progress = {
+	value = DOL_shambhala_territorial_integrity_actual
+	divide = DOL_shambhala_territorial_integrity_count
+	multiply = 100
+	round = yes
+	divide = 100
+	subtract = 0.5
+	max = 0.5
+}
+
+DOL_shambhala_religious_homogeny_progress = {
+	value = DOL_shambhala_religious_homogeny_actual
+	divide = DOL_shambhala_territorial_integrity_count
+	multiply = 100
+	round = yes
+	divide = 100
+	multiply = 1.2
+}
+
+DOL_shambhala_development_actual = {
+	value = 0
+	every_county_in_region = {
+		region = cdol_tibet_shambhala
+		# limit = { faith = prev.faith }
+		every_county_province = {
+			limit = { has_holding = yes }
+			add = province_size
+		}
+	}
+	# Province size go from 0-1000, sow e divide by 10 for 0-100
+	divide = 10
+}
+
+DOL_shambhala_development_progress = {
+	value = DOL_shambhala_development_actual
+	divide = DOL_shambhala_territorial_integrity_count
+	multiply = 100
+	round = yes
+	divide = 500
+	subtract = 0.75
+}
+
+DOL_shambhala_cc_actual = {
+	value = 0
+	every_county_in_region = {
+		region = cdol_tibet_shambhala
+		# limit = { faith = prev.faith }
+		add = county_control
+	}
+}
+
+DOL_shambhala_county_control_progress = {
+	value = DOL_shambhala_cc_actual
+	divide = DOL_shambhala_territorial_integrity_count
+	divide = 100
+	multiply = 100
+	round = yes
+	divide = 100
+	# subtract = 0.75
+}
+
+#####
+## Gokturk
+####
+DOL_gokturk_max_value = 1000
+
+DOL_gokturk_progressbar_value = {
+	value = 0
+	add = global_var:gokturk_hegemony_progress
+	max = DOL_gokturk_max_value
+	divide = {
+		value = DOL_gokturk_max_value
+		divide = 100
+	}
+}
+
+DOL_gokturk_progressbar_remainder_value = {
+	value = 0
+	if = {
+		limit = {
+			exists = global_var:gokturk_hegemony_progress
+		}
+		subtract = global_var:gokturk_hegemony_progress
+	}
+	min = 0
+	divide = {
+		value = DOL_gokturk_max_value
+		divide = 100
+	}
+}

@@ -1,0 +1,224 @@
+﻿accessory_genes = {
+	POD_wings = {
+		inheritable = no
+		no_wings = {
+			index = 0
+			male = {
+				1 = empty
+			}
+			female = {
+				1 = empty
+			}
+			boy = male
+			girl = female
+		}
+
+		dragon_wings = {
+			index = 1
+			male = {
+				1 = empty
+				99 = dragon_wings
+			}
+			female = male
+			boy = male
+			girl = female
+		}	
+
+		demon_wings = {
+			index = 2
+			male = {
+				1 = empty
+				54 = demon_wings_folded
+				55 = demon_wings_unfolded
+			}
+			female = male
+			boy = male
+			girl = female
+		}			
+
+		angel_wings = {
+			index = 3
+			male = {
+				1 = empty
+				54 = angel_wings_folded
+				55 = angel_wings_unfolded
+			}
+			female = male
+			boy = male
+			girl = female
+		}		
+
+		bee_wings = {
+			index = 4
+			male = {
+				1 = bee_wings_m
+			}
+			female = {
+				1 = bee_wings_f
+			}
+			boy = male
+			girl = female
+		}
+
+		ant_wings = {
+			index = 5
+			male = {
+				1 = ant_wings_m
+			}
+			female = {
+				1 = ant_wings_f
+			}
+			boy = male
+			girl = female
+		}
+
+		butterfly_wings = {
+			index = 6
+			male = {
+				1 = butterfly_wings_m
+			}
+			female = {
+				1 = butterfly_wings_f
+			}
+			boy = male
+			girl = female	
+		}		
+		
+		raven_wings = {
+			index = 7
+			male = {
+				1 = raven_wings_m
+			}
+			female = {
+				1 = raven_wings_f
+			}
+			boy = male
+			girl = female
+		}
+
+		flandre_wings = {
+			index = 8
+			male = {
+				1 = flandre_wings_m
+			}
+			female = {
+				1 = flandre_wings_f
+			}
+			boy = male
+			girl = female	
+		}		
+
+		bone_wings = {
+			index = 9
+			male = {
+				1 = bone_wings_m
+			}
+			female = {
+				1 = bone_wings_f
+			}
+			boy = male
+			girl = female	
+		}	
+
+		angel_wings_fallen = {
+			index = 10
+			male = {
+				1 = empty
+				54 = angel_wings_fallen_folded
+				55 = angel_wings_fallen_unfolded
+			}
+			female = male
+			boy = male
+			girl = female
+		}		
+
+		angel_wings_dark = {
+			index = 11
+			male = {
+				1 = empty
+				54 = angel_wings_dark_folded
+				55 = angel_wings_dark_unfolded
+			}
+			female = male
+			boy = male
+			girl = female
+		}			
+	}
+
+	DOL_POD_tail_accessory = {
+		inheritable = no
+
+		default_tail = {
+		    index = 0
+			male = { 1 = empty }
+			female = { 1 = empty }
+			boy = male
+			girl = female 
+		}
+		foxtail = {
+			index = 1
+			male = {
+				1 = dol_fox_tail_m
+				1 = dol_fox_tail_2_m
+				1 = dol_fox_tail_3_m
+				1 = dol_fox_tail_4_m
+				1 = dol_fox_tail_5_m
+				1 = dol_fox_tail_6_m
+				1 = dol_fox_tail_7_m
+				1 = dol_fox_tail_8_m
+				1 = dol_fox_tail_9_m
+			}
+			female = {
+				1 = dol_fox_tail_f
+				1 = dol_fox_tail_2_f
+				1 = dol_fox_tail_3_f
+				1 = dol_fox_tail_4_f
+				1 = dol_fox_tail_5_f
+				1 = dol_fox_tail_6_f
+				1 = dol_fox_tail_7_f
+				1 = dol_fox_tail_8_f
+				1 = dol_fox_tail_9_f
+			}
+			boy = male
+			girl = female
+		}
+		succubus_tail = {
+			index = 2
+			male = {
+				1 = dol_succubus_tail_m
+			}
+			female = {
+				1 = dol_succubus_tail_f
+			}
+			boy = male
+			girl = female
+		}
+	}
+
+	DOL_POD_ears_accessory = {
+		inheritable = no
+		
+		default_ears = {
+			index = 0
+			male = {
+				1 = empty
+			}
+			female = {
+				1 = empty
+			}
+			boy = male
+			girl = female
+		}
+		foxear = {
+			index = 1
+			male = {
+				1 = dol_fox_ear_m
+			}
+			female = {
+				1 = dol_fox_ear_f
+			}
+			boy = male
+			girl = female
+		}
+	}
+}

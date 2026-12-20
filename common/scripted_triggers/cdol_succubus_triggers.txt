@@ -1,0 +1,88 @@
+﻿cdol_is_succubus_trigger = {
+	OR = {
+		has_trait = cdol_succubus
+		custom_tooltip = {
+			text = cdol_is_succubus_trigger_currently_secret
+			any_secret = {
+				secret_type = cdol_secret_succubus
+			}
+		}
+		custom_tooltip = {
+			text = cdol_is_succubus_trigger_currently_concealing_aura
+			has_character_flag = concealing_succubus_identity
+		}
+	}
+}
+
+cdol_has_succubus_powers_trigger = {
+	OR = {
+		cdol_is_succubus_trigger = yes
+		has_character_flag = cdol_has_succubus_powers
+		has_trait_with_flag = cdol_has_succubus_powers
+	}
+}
+
+cdol_show_succubus_revealed_portrait_trigger = {
+	OR = {
+		has_trait = cdol_succubus
+		has_character_flag = cdol_show_succubus_revealed_portrait
+	}
+	NOT = {
+		has_character_flag = cdol_hide_succubus_revealed_portrait
+	}
+}
+
+cdol_has_succubus_ancestry_trigger = {
+	OR = {
+		has_character_flag = cdol_has_succubus_ancestry
+		has_trait_with_flag = cdol_has_succubus_ancestry
+		any_ancestor = {
+			cdol_is_succubus_trigger = yes
+		}
+	}
+}
+
+cdol_has_negative_attitude_towards_succubi_trigger = {
+	cdol_is_succubus_trigger = no
+	cdol_faith_has_negative_attitude_towards_succubi_trigger = yes
+}
+
+cdol_faith_has_negative_attitude_towards_succubi_trigger = {
+	OR = {
+		rite = { rite_has_parameter = witchcraft_shunned }
+		rite = { rite_has_parameter = witchcraft_illegal }
+	}
+}
+
+# 0.13
+cdol_same_humour_resonance_check_trigger = {
+	OR = {
+		AND = {
+			$FROM$ = { has_character_flag = choleric_resonance }
+			$TARGET$ = { has_character_flag = choleric_resonance }
+		}
+		AND = {
+			$FROM$ = { has_character_flag = melancholic_resonance }
+			$TARGET$ = { has_character_flag = melancholic_resonance }
+		}
+		AND = {
+			$FROM$ = { has_character_flag = phlegmatic_resonance }
+			$TARGET$ = { has_character_flag = phlegmatic_resonance }
+		}
+		AND = {
+			$FROM$ = { has_character_flag = sanguine_resonance }
+			$TARGET$ = { has_character_flag = sanguine_resonance }
+		}
+	}
+}
+
+# 0.18
+## why didn't i do this sooner
+cdol_demonology_is_demon_trigger = {
+	OR = {
+        has_trait = cdol_ars_goetia
+        has_trait = cdol_djinn
+        has_trait = cdol_yakshi
+        has_trait = cdol_demon_generic  
+	}
+}

@@ -1,0 +1,809 @@
+﻿namespace = cdol_building
+
+cdol_building.0001 = {
+	type = character_event
+	title = cdol_building.0001.t
+	desc = cdol_building.0001.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+
+	left_portrait = {
+		character = scope:brothel_visitor
+		animation = personality_rational
+	}
+
+	immediate = {
+		save_scope_as = brothel_visitor
+	}	
+
+	option = {
+		name = cdol_building.0001.a
+		trigger = {
+			is_attracted_to_women = yes
+		}
+		save_scope_value_as = { name = cdol_brothel_women value = yes }
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	option = {
+		name = cdol_building.0001.b
+		trigger = {
+			is_attracted_to_men = yes
+		}
+		save_scope_value_as = { name = cdol_brothel_men value = yes }
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	option = { # Stock back-out answer
+		name = cdol_building.0001.c
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	after = {
+		if = {
+			limit = {
+				OR = {
+					# has_character_flag = cdol_brothel_women
+					exists = scope:cdol_brothel_women
+					# has_character_flag = cdol_brothel_men
+					exists = scope:cdol_brothel_men				
+				}
+			}
+			trigger_event = cdol_building.0002
+		}
+	}
+}
+
+cdol_building.0002 = {
+	type = character_event
+	title = cdol_building.0002.t
+	desc = cdol_building.0002.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+
+	left_portrait = {
+		character = scope:brothel_visitor
+		animation = personality_rational
+	}
+
+	lower_left_portrait = {
+		trigger = { rite = { rite_has_parameter = clergy_can_whore } }
+		character = scope:court_chaplain
+		# animation = flirtation
+	}
+
+	lower_center_portrait = {
+		character = scope:sex_worker_1
+		# animation = flirtation
+	}
+
+	lower_right_portrait = {
+		character = scope:sex_worker_2
+		# animation = flirtation
+	}
+	immediate = {
+		cp:councillor_court_chaplain = { save_scope_as = court_chaplain }
+		if = {
+			limit = { exists = scope:cdol_brothel_women }
+			every_courtier_or_guest = {
+				limit = { 
+					is_adult = yes
+					is_female = yes # We do separate checks for men later
+					sexually_liberal_trigger = yes
+					is_healthy = yes
+				}
+				add_to_list = possible_sex_workers
+			}	
+			every_pool_character = {
+				province = root.capital_province # technically should be whatever province the brothel is built on, but I'm lazy
+				limit = {
+					is_adult = yes
+					is_female = yes # We do separate checks for men later
+					sexually_liberal_trigger = yes
+					is_healthy = yes
+				}
+				add_to_list = possible_sex_workers
+			}	
+			if = {
+				limit = { rite = { rite_has_parameter = clergy_can_whore } }
+				every_courtier_or_guest = {
+					limit = { 
+						is_adult = yes
+						is_female = yes # We do separate checks for men later
+						# sexually_liberal_trigger = yes
+						is_clergy = yes
+						is_healthy = yes
+					}
+					add_to_list = possible_sex_workers
+				}
+				every_vassal_or_below = {
+					limit = {
+						is_adult = yes
+						is_female = yes # We do separate checks for men later
+						OR = {
+							government_has_flag = government_is_theocracy
+							is_clergy = yes
+						}
+					}
+					add_to_list = possible_sex_workers
+				}
+			}
+			random_in_list = {
+				list = possible_sex_workers
+				save_scope_as = sex_worker_1
+			}
+			random_in_list = {
+				list = possible_sex_workers
+				limit = { NOT = { this = scope:sex_worker_1 } }
+				save_scope_as = sex_worker_2
+			}
+			every_in_list = {
+				list = possible_sex_workers
+				limit = { is_male = yes }
+				remove_From_list = possible_sex_workers
+			}
+			if = {
+				limit = { NOT = { exists = scope:sex_worker_1 } }
+				create_character = {
+					save_scope_as = sex_worker_1
+					location = root.location
+					culture = root.culture
+					rite = root.rite
+					gender_female_chance = 100
+					template = dag_cdo_sexually_liberal_character_template
+				}
+			}
+			if = {
+				limit = { NOT = { exists = scope:sex_worker_2 } }
+				create_character = {
+					save_scope_as = sex_worker_2
+					location = root.location
+					culture = root.culture
+					rite = root.rite
+					gender_female_chance = 100
+					template = dag_cdo_sexually_liberal_character_template
+				}
+			}
+		}
+		else_if = {
+			limit = { exists = scope:cdol_brothel_men }
+			every_courtier_or_guest = {
+				limit = { 
+					is_adult = yes
+					is_male = yes # We do separate checks for men later
+					sexually_liberal_trigger = yes
+					is_healthy = yes
+				}
+				add_to_list = possible_sex_workers
+			}	
+			every_pool_character = {
+				province = root.capital_province # technically should be whatever province the brothel is built on, but I'm lazy
+				limit = {
+					is_adult = yes
+					is_male = yes # We do separate checks for men later
+					sexually_liberal_trigger = yes
+					is_healthy = yes
+				}
+				add_to_list = possible_sex_workers
+			}	
+			if = {
+				limit = { rite = { rite_has_parameter = clergy_can_whore } }
+				every_courtier_or_guest = {
+					limit = { 
+						is_adult = yes
+						is_male = yes # We do separate checks for men later
+						# sexually_liberal_trigger = yes
+						is_clergy = yes
+						is_healthy = yes
+					}
+					add_to_list = possible_sex_workers
+				}
+				every_vassal_or_below = {
+					limit = {
+						is_adult = yes
+						is_male = yes # We do separate checks for men later
+						OR = {
+							government_has_flag = government_is_theocracy
+							is_clergy = yes
+						}
+					}
+					add_to_list = possible_sex_workers
+				}
+			}
+			every_in_list = {
+				list = possible_sex_workers
+				limit = { is_female = yes }
+				remove_From_list = possible_sex_workers
+			}
+			random_in_list = {
+				list = possible_sex_workers
+				save_scope_as = sex_worker_1
+			}
+			random_in_list = {
+				list = possible_sex_workers
+				limit = { NOT = { this = scope:sex_worker_1 } }
+				save_scope_as = sex_worker_2
+			}
+			if = {
+				limit = { NOT = { exists = scope:sex_worker_1 } }
+				create_character = {
+					save_scope_as = sex_worker_1
+					location = root.location
+					culture = root.culture
+					rite = root.rite
+					gender_female_chance = 0
+					template = dag_cdo_sexually_liberal_character_template
+				}
+			}
+			if = {
+				limit = { NOT = { exists = scope:sex_worker_2 } }
+				create_character = {
+					save_scope_as = sex_worker_2
+					location = root.location
+					culture = root.culture
+					rite = root.rite
+					gender_female_chance = 0
+					template = dag_cdo_sexually_liberal_character_template
+				}
+			}
+		}
+	}
+	option = { # worker 1
+		name = cdol_building.0002.a
+		trigger = {
+			exists = scope:sex_worker_1
+		}
+		rakish_brothel_night_effect = yes
+		save_scope_value_as = { name = carn_hide_sex_scene_event value = flag:hide_all }
+        show_as_tooltip = {
+            carn_had_sex_with_effect_v2 = {
+                PARTNER = scope:sex_worker_1
+            }
+        }
+        carn_sex_scene_effect_v2 = {
+            PARTNER = scope:sex_worker_1
+        }
+		pay_short_term_gold = {
+			gold = minor_gold_value
+			target = scope:sex_worker_1
+		}
+		if = {
+			limit = { NOT = { has_trait = rakish } }
+			random = {
+				chance = 10
+				modifier = {
+					add = 20
+					has_trait = lustful
+				}
+				add_trait = rakish
+			}
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+	option = { # worker 2
+		name = cdol_building.0002.b
+		trigger = {
+			exists = scope:sex_worker_2
+		}
+		rakish_brothel_night_effect = yes
+		save_scope_value_as = { name = carn_hide_sex_scene_event value = flag:hide_all }
+        show_as_tooltip = {
+            carn_had_sex_with_effect_v2 = {
+                PARTNER = scope:sex_worker_2
+            }
+        }
+        carn_sex_scene_effect_v2 = {
+            PARTNER = scope:sex_worker_2
+        }
+		pay_short_term_gold = {
+			gold = minor_gold_value
+			target = scope:sex_worker_2
+		}
+		if = {
+			limit = { NOT = { has_trait = rakish } }
+			random = {
+				chance = 10
+				modifier = {
+					add = 20
+					has_trait = lustful
+				}
+				add_trait = rakish
+			}
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+	option = { # court chaplain
+		name = cdol_building.0002.d
+		trigger = {
+			exists = cp:councillor_court_chaplain
+			rite = { rite_has_parameter = clergy_can_whore }
+			trigger_if = {
+				limit = { 
+					exists = scope:cdol_brothel_men
+				}
+				scope:court_chaplain = { is_male = yes }
+			}
+			trigger_else = {
+				scope:court_chaplain = { is_female = yes }
+			}
+		}
+		rakish_brothel_night_effect = yes
+		save_scope_value_as = { name = carn_hide_sex_scene_event value = flag:hide_all }
+        show_as_tooltip = {
+            carn_had_sex_with_effect_v2 = {
+                PARTNER = scope:court_chaplain
+            }
+        }
+        carn_sex_scene_effect_v2 = {
+            PARTNER = scope:court_chaplain
+        }
+		pay_short_term_gold = {
+			gold = minor_gold_value
+			target = scope:court_chaplain
+		}
+		if = {
+			limit = { NOT = { has_trait = rakish } }
+			random = {
+				chance = 10
+				modifier = {
+					add = 20
+					has_trait = lustful
+				}
+				add_trait = rakish
+			}
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+	option = { # Stock back-out answer
+		name = cdol_building.0002.c
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	after = {
+		remove_character_flag = cdol_brothel_women
+		remove_character_flag = cdol_brothel_men
+		every_in_list = {
+			list = possible_sex_workers
+			remove_from_list = possible_sex_workers
+		}
+	}
+}
+
+# Recruitment
+cdol_building.0010 = {
+	hidden = yes
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+
+	immediate = {
+		create_character = {
+			save_scope_as = sex_worker_1
+			location = root.location
+			culture = root.culture
+			rite = root.rite
+			gender_female_chance = 100
+			template = dag_cdo_sexually_liberal_character_template
+		}
+		# Asobi or Aruki-miko
+		scope:sex_worker_1 = {
+			add_to_list = all_recruited
+			add_trait = lifestyle_prostitute
+			add_trait_xp = {
+				trait = lifestyle_prostitute
+				value = {
+					integer_range = {
+						min = small_lifestyle_random_xp_low
+						max = medium_lifestyle_random_xp_low
+					}
+				}
+			}
+			if = {
+				limit = { faith.religion = religion:shintoism_religion }
+				random = {
+					chance = {
+						value = 5
+						if = {
+							limit = {
+								OR = {
+									any_realm_province = { has_building_or_higher = cdol_grand_brothel_02 }
+									domicile ?= { has_domicile_building_or_higher = japanese_pleasure_house_03 }
+								}
+							}
+							add = 25
+						}
+					}
+					add_trait = devoted
+					add_trait = lifestyle_poet
+					add_trait_xp = {
+						trait = lifestyle_poet
+						value = {
+							integer_range = {
+								min = small_lifestyle_random_xp_low
+								max = medium_lifestyle_random_xp_low
+							}
+						}
+					}
+					set_variable = {
+						name = bonus_aptitude_role 
+						value = flag:court_musician
+					}
+				}
+			}
+		}
+		create_character = {
+			save_scope_as = sex_worker_2
+			location = root.location
+			culture = root.culture
+			rite = root.rite
+			gender_female_chance = 100
+			template = dag_cdo_sexually_liberal_character_template
+		}
+		# Asobi or Aruki-miko
+		scope:sex_worker_2 = {
+			add_to_list = all_recruited	
+			add_trait = lifestyle_prostitute
+			add_trait_xp = {
+				trait = lifestyle_prostitute
+				value = {
+					integer_range = {
+						min = small_lifestyle_random_xp_low
+						max = medium_lifestyle_random_xp_low
+					}
+				}
+			}
+			if = {
+				limit = { faith.religion = religion:shintoism_religion }
+				random = {
+					chance = {
+						value = 5
+						if = {
+							limit = {
+								OR = {
+									any_realm_province = { has_building_or_higher = cdol_grand_brothel_02 }
+									domicile ?= { has_domicile_building_or_higher = japanese_pleasure_house_03 }
+								}
+							}
+							add = 25
+						}
+					}
+					add_trait = devoted
+					add_trait = lifestyle_poet
+					add_trait_xp = {
+						trait = lifestyle_poet
+						value = {
+							integer_range = {
+								min = small_lifestyle_random_xp_low
+								max = medium_lifestyle_random_xp_low
+							}
+						}
+					}
+					set_variable = {
+						name = bonus_aptitude_role 
+						value = flag:court_musician
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					any_realm_province = { has_building_or_higher = cdol_grand_brothel_03 }
+					domicile ?= { has_domicile_building_or_higher = japanese_pleasure_house_05 }
+				}
+			}
+			create_character = {
+				save_scope_as = sex_worker_3
+				location = root.location
+				culture = root.culture
+				rite = root.rite
+				gender_female_chance = 100
+				template = dag_cdo_sexually_liberal_character_template
+			}
+			# Asobi or Aruki-miko
+			scope:sex_worker_3 = {
+				add_to_list = all_recruited	
+				add_trait = lifestyle_prostitute
+				add_trait_xp = {
+					trait = lifestyle_prostitute
+					value = {
+						integer_range = {
+							min = small_lifestyle_random_xp_low
+							max = medium_lifestyle_random_xp_low
+						}
+					}
+				}
+				if = {
+					limit = { faith.religion = religion:shintoism_religion }
+					random = {
+						chance = {
+							value = 5
+							if = {
+								limit = {
+									OR = {
+										any_realm_province = { has_building_or_higher = cdol_grand_brothel_02 }
+										domicile ?= { has_domicile_building_or_higher = japanese_pleasure_house_03 }
+									}
+								}
+								add = 25
+							}
+						}
+						add_trait = devoted
+						add_trait = lifestyle_poet
+						add_trait_xp = {
+							trait = lifestyle_poet
+							value = {
+								integer_range = {
+									min = small_lifestyle_random_xp_low
+									max = medium_lifestyle_random_xp_low
+								}
+							}
+						}
+						set_variable = {
+							name = bonus_aptitude_role 
+							value = flag:court_musician
+						}
+					}
+				}
+			}
+		}
+		every_in_list = {
+			list = all_recruited
+			carn_recover_from_all_diseases_effect = yes
+			carn_remove_all_negative_congenital_traits_effect = yes
+			root = {
+				send_interface_toast = {
+					type = sway_good_message
+					title = dol_brothel_courtesans_recruited_tt
+					left_icon = root
+					right_icon = prev
+					add_courtier = prev
+				}
+			}
+			remove_from_list = all_recruited
+		}
+	}
+}
+
+# Babylon Hanging Gardens
+cdol_building.0100 = {
+	type = character_event
+	window = big_event_window
+	title = cdol_building.0100.t
+
+	desc = cdol_building.0100.desc
+	theme = cdol_succubus
+	left_portrait = {
+		character = scope:onlooker
+		animation = admiration
+	}
+	center_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+	right_portrait = {
+		character = scope:onlooker_2
+		camera = camera_event_scheme_vs_center_positioned_left
+		animation = ecstasy
+	}
+	override_background = { reference = market }
+	override_effect_2d = { reference = legend_glow }
+	immediate = {
+		mandala_owner_reward_01_effect = yes
+		scope:province = { save_scope_as = project_location }
+		#Grab some characters who are celebrating and excited
+		random_courtier = {
+			limit = { 
+				is_available_adult = yes
+				this != root
+			}
+			save_scope_as = onlooker
+		}
+		if = {
+			limit = {
+				NOT = { exists = scope:onlooker }
+			}
+			random_pool_character = {
+				province = root.capital_province
+				limit = { is_available_adult = yes }
+				save_scope_as = onlooker
+			}
+		}
+		random_courtier = {
+			limit = { 
+				is_available_adult = yes
+				this != root
+				this != scope:onlooker
+			}
+			save_scope_as = onlooker_2
+		}
+		if = {
+			limit = {
+				NOT = { exists = scope:onlooker_2 }
+			}
+			random_pool_character = {
+				province = root.capital_province
+				limit = { is_available_adult = yes }
+				save_scope_as = onlooker_2
+			}
+		}	
+	}
+	#Run effects
+	option = { 
+		name = cdol_building.0100.a
+		#Did you contribute something?
+		if = {
+			limit = { scope:contributed_stone_foundations ?= root }
+			contributed_stone_foundations_effect = yes	
+		}
+		if = {
+			limit = { scope:contributed_brick_walls ?= root }
+			contributed_brick_walls_effect = yes	
+		}
+		if = {
+			limit = { scope:contributed_aqueducts_and_canals ?= root }
+			contributed_aqueducts_and_canals_effect = yes	
+		}
+		if = {
+			limit = { scope:contributed_work_force ?= root }
+			contributed_work_force_effect = yes	
+		}
+		if = {
+			limit = { scope:contributed_walkways_and_pathways ?= root }
+			contributed_walkways_and_pathways_effect = yes	
+		}
+		if = {
+			limit = { scope:contributed_ornate_reliefs ?= root }
+			contributed_ornate_reliefs_effect = yes	
+		}
+		if = {
+			limit = { scope:contributed_fruit_trees ?= root }
+			contributed_fruit_trees_effect = yes	
+		}
+		if = {
+			limit = { scope:contributed_woody_trees ?= root }
+			contributed_woody_trees_effect = yes	
+		}
+		if = {
+			limit = { scope:contributed_floral_gardens ?= root }
+			contributed_floral_gardens_effect = yes	
+		}
+		if = {
+			limit = { scope:contributed_automatic_sluice_gates ?= root }
+			contributed_automatic_sluice_gates_effect = yes
+		}
+		if = {
+			limit = { scope:contributed_bountiful_orchards ?= root }
+			contributed_bountiful_orchards_effect = yes
+		}
+		if = {
+			limit = { scope:contributed_abundant_woody_trees ?= root }
+			contributed_abundant_woody_trees_effect = yes
+		}
+		if = {
+			limit = { scope:contributed_exotic_flowers ?= root }
+			contributed_exotic_flowers_effect = yes
+		}
+	}
+}
+
+cdol_building.0110 = {
+	type = character_event
+	window = big_event_window
+	title = cdol_building.0110.t
+	desc = cdol_building.0110.desc
+	theme = mandala
+	left_portrait = {
+		character = root
+		triggered_animation = {
+			trigger = { ai_honor <= 0 }
+			animation = scheme
+		}
+		animation = personality_compassionate
+	}
+	right_portrait = {
+		character = scope:envoy
+		animation = obsequious_bow
+	}
+	lower_right_portrait = {
+		character = scope:overlord_scope
+	}
+	immediate = {
+		scope:owner = { 
+			save_scope_as = overlord_scope
+			save_scope_as = value_target
+		}
+		scope:province = { save_scope_as = project_location }
+		create_character = {
+			template = travel_messenger
+			location = root.location
+			culture = scope:overlord_scope.location.culture
+			faith = scope:overlord_scope.location.faith
+			gender_female_chance = scope_value_target_soldier_female_chance
+			save_scope_as = envoy
+		}
+	}
+	#Run effects
+	option = { 
+		name = cdol_building.0110.a
+		#Did you contribute something?
+		if = {
+			limit = { scope:contributed_stone_foundations ?= root }
+			contributed_stone_foundations_effect = yes	
+		}
+		if = {
+			limit = { scope:contributed_brick_walls ?= root }
+			contributed_brick_walls_effect = yes	
+		}
+		if = {
+			limit = { scope:contributed_aqueducts_and_canals ?= root }
+			contributed_aqueducts_and_canals_effect = yes	
+		}
+		if = {
+			limit = { scope:contributed_work_force ?= root }
+			contributed_work_force_effect = yes	
+		}
+		if = {
+			limit = { scope:contributed_walkways_and_pathways ?= root }
+			contributed_walkways_and_pathways_effect = yes	
+		}
+		if = {
+			limit = { scope:contributed_ornate_reliefs ?= root }
+			contributed_ornate_reliefs_effect = yes	
+		}
+		if = {
+			limit = { scope:contributed_fruit_trees ?= root }
+			contributed_fruit_trees_effect = yes	
+		}
+		if = {
+			limit = { scope:contributed_woody_trees ?= root }
+			contributed_woody_trees_effect = yes	
+		}
+		if = {
+			limit = { scope:contributed_floral_gardens ?= root }
+			contributed_floral_gardens_effect = yes	
+		}
+		if = {
+			limit = { scope:contributed_automatic_sluice_gates ?= root }
+			contributed_automatic_sluice_gates_effect = yes
+		}
+		if = {
+			limit = { scope:contributed_bountiful_orchards ?= root }
+			contributed_bountiful_orchards_effect = yes
+		}
+		if = {
+			limit = { scope:contributed_abundant_woody_trees ?= root }
+			contributed_abundant_woody_trees_effect = yes
+		}
+		if = {
+			limit = { scope:contributed_exotic_flowers ?= root }
+			contributed_exotic_flowers_effect = yes
+		}
+	}
+	#Sweep, sweep
+	after = {
+		scope:envoy = {
+			if = { # Cleanup
+				limit = {
+					root = { is_ai = yes }
+					is_courtier = no
+				}
+				silent_disappearance_effect = yes
+			}
+		}
+	}
+}
+

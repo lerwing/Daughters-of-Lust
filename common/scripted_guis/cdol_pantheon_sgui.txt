@@ -1,0 +1,4320 @@
+﻿cdol_eligible_for_pantheon_sgui = {
+	scope = character 
+	is_shown = { 
+		# OR = {
+			# religion = religion:carnd_lilith_religion
+			# ## 0.15 - separate pagans
+			# faith.religion = religion:carnd_lilith_pagan_religion
+			# religion = religion:germanic_religion
+			# religion = religion:zoroastrianism_religion
+			# rite = rite:insular_celtic
+			# religion = religion:slavic_religion
+			# religion = religion:baltic_religion
+			# religion = religion:tengrism_religion
+			# AND = {
+				# NOR = {
+					# religion = religion:carnd_lilith_religion
+					# ## 0.15 - separate pagans
+					# faith.religion = religion:carnd_lilith_pagan_religion
+					# religion = religion:germanic_religion
+					# religion = religion:zoroastrianism_religion
+					# rite = rite:insular_celtic
+					# religion = religion:slavic_religion
+					# religion = religion:baltic_religion
+					# religion = religion:tengrism_religion				
+				# }			
+				# OR = { 
+					# faith.religion = { is_in_family = rf_pagan }
+					# faith = { has_doctrine_parameter = unreformed } 
+				# }
+			# }
+			# # 0.15 - appending the Monotheistic block down here too.
+			# OR = {
+				# AND = { 
+					# religion = religion:christianity_religion
+					# NOT = { rite = rite:insular_celtic }
+				# }
+				# religion = religion:judaism_religion
+				# # religion = religion:islam_religion # Islam is aniconic.
+				# faith = { NOT = { has_doctrine_parameter = unreformed } }
+			# }
+			# # 0.15 - Buddhist and Jain - mostly to test localization
+			# faith.religion = religion:buddhism_religion
+			# faith.religion = religion:jainism_religion
+			# faith.religion = religion:hinduism_religion
+			# faith.religion = religion:buddhism_religion
+			# faith.religion = religion:kushitism_religion
+		# }
+		#faith_is_aniconic_trigger = no # 0.15 - Rules out religion with aniconism tenets
+		trigger_if = {
+			limit = { faith_is_aniconic_trigger = yes }
+			OR = {
+				num_sinful_traits >= 2 # especially naughty bois
+				has_trait = decadent # decadent
+				has_trait = fp3_struggle_detractor # hates the Caliph
+				has_trait = lunatic # insane
+				has_trait = eccentric # weird
+				has_trait = cynical # doesn't give no hoofs about being pious
+				has_trait = heresiarch # leads a heretical sect themselves
+				piety_level <= 0 # Already very sinful
+				AND = {
+					root != faith.religious_head # how is a caliph going to be a naughty boy?
+					# Unless your faith is already considered naughty bois by the Muslim mainstrea
+					NOT = { faith = { has_doctrine = muhammad_succession_zandaqa_doctrine } }
+					NOT = { rite = rite:cdol_khadimiyya }
+					NOT = { rite = rite:cdol_siddiqa }
+				}
+			}
+			NOT = { has_trait = zealous }
+		}
+	}	
+	is_valid = { 
+		#faith_is_aniconic_trigger = no 
+		trigger_if = {
+			limit = { faith_is_aniconic_trigger = yes }
+			OR = {
+				num_sinful_traits >= 2 # especially naughty bois
+				has_trait = decadent # decadent
+				has_trait = fp3_struggle_detractor # hates the Caliph
+				has_trait = lunatic # insane
+				has_trait = eccentric # weird
+				has_trait = cynical # doesn't give no hoofs about being pious
+				has_trait = heresiarch # leads a heretical sect themselves
+				piety_level <= 0 # Already very sinful
+				AND = {
+					root != faith.religious_head # how is a caliph going to be a naughty boy?
+					# Unless your faith is already considered naughty bois by the Muslim mainstrea
+					NOT = { faith = { has_doctrine = muhammad_succession_zandaqa_doctrine } }
+					NOT = { rite = rite:cdol_khadimiyya }
+					NOT = { rite = rite:cdol_siddiqa }
+				}
+			}
+			NOT = { has_trait = zealous }
+		}
+	}
+}
+
+cdol_monotheistic_pantheon_sgui = { # changes in 0.15
+	scope = character 
+	is_shown = { 
+		OR = {
+			AND = { 
+				faith.religion = religion:christianity_religion
+				NOT = { rite = rite:insular_celtic }
+			}
+			faith.religion = religion:judaism_religion
+			# religion = religion:islam_religion # Islam is aniconic. - until I figure out a way to handle things otherwise
+			# 0.19 - for Muslims (in certain conditions only, because you are worshipping pagan gods and that's not sth you should be doing with Allah.)
+			AND = {
+				faith.religion = religion:judaism_religion
+				NOR = {
+					num_sinful_traits >= 2 # especially naughty bois
+					has_trait = decadent # decadent
+					has_trait = fp3_struggle_detractor # hates the Caliph
+					has_trait = lunatic # insane
+					has_trait = eccentric # weird
+					has_trait = cynical # doesn't give no hoofs about being pious
+					has_trait = heresiarch # leads a heretical sect themselves
+					piety_level <= 0 # Already very sinful
+					AND = {
+						root != faith.religious_head # how is a caliph going to be a naughty boy?
+						# Unless your faith is already considered naughty bois by the Muslim mainstrea
+						NOT = { faith = { has_doctrine = muhammad_succession_zandaqa_doctrine } }
+						NOT = { rite = rite:cdol_khadimiyya }
+						NOT = { rite = rite:cdol_siddiqa }
+					}
+				}
+			}
+		}
+		faith = { NOT = { has_tenet = tenet_unreformed_syncretism } }
+	}	
+}
+
+cdol_transtheistic_religion_sgui = { # 0.15 - Buddhist and Jain, mostly.
+	scope = character
+	is_shown = {
+		OR = {
+			faith.religion = religion:buddhism_religion
+			faith.religion = religion:jainism_religion
+			#faith.religion = religion:taoism_religion
+		}
+	}
+}
+
+cdol_gaelic_pantheon_unlock = {
+	scope = character
+	is_shown = {
+		OR = {
+			culture = { has_cultural_pillar = heritage_goidelic } 
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				root.domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_goidelic }
+			}
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				root.domicile.domicile_location.county = {
+					title_province = {
+						geographical_region = custom_ireland
+					}
+				}
+			}
+			AND = {
+				OR = {
+					rite = rite:cdol_leananic
+					rite = rite:insular_celtic
+					faith = { has_doctrine_parameter = unreformed } 
+					faith.religion = { is_in_family = rf_pagan }
+				}
+				capital_province = {
+					geographical_region = custom_ireland
+				}
+			}
+			has_character_flag = cdol_gaelic_pantheon_enabled
+			this = character:cdol_deirdre
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+		NOT = { culture = { has_cultural_pillar = heritage_brythonic } }
+	}
+}
+
+cdol_gaelic_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_gaelic_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_gaelic_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_gaelic_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_gaelic_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_gaelic_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_gaelic_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_gaelic_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_gallic_pantheon_unlock = {
+	scope = character
+	is_shown = {
+		OR = {
+			culture = { has_cultural_pillar = heritage_frankish } 
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				root.domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_frankish } 
+			}
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				root.domicile.domicile_location.county = {
+					title_province = {
+						geographical_region = cdol_gallia_celtic_region
+					}
+				}
+			}					
+			AND = {
+				OR = {
+					rite = rite:cdol_leananic
+					rite = rite:insular_celtic
+					faith = { has_doctrine_parameter = unreformed } 
+					faith.religion = { is_in_family = rf_pagan }
+				}
+				any_sub_realm_county = { 
+					count >= 12
+					title_province = { geographical_region = cdol_gallia_celtic_region }
+				}
+			}
+			has_character_flag = cdol_gallic_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+cdol_gallic_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_gallic_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_gallic_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_gallic_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_gallic_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_gallic_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_gallic_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_gallic_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_prittanian_pantheon_unlock = {
+	scope = character
+	is_shown = {
+		OR = {
+			AND = {
+				OR = {
+					rite = rite:cdol_leananic
+					rite = rite:insular_celtic
+					faith = { has_doctrine_parameter = unreformed } 
+					faith.religion = { is_in_family = rf_pagan }
+				}
+				OR = {
+					any_held_title = {
+						tier = tier_county
+						title_province = { geographical_region = custom_england }
+					}	
+					trigger_if = {
+						limit = { is_landless_adventurer = yes }
+						root.domicile.domicile_location.county = {
+							title_province = {
+								geographical_region = custom_england
+							}
+						}
+					}
+				}
+			}
+			has_character_flag = cdol_prittanian_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+cdol_prittanian_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_prittanian_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_prittanian_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_prittanian_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_prittanian_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_prittanian_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_prittanian_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_prittanian_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+pantheon_deity_1_exists = {
+	scope = character
+	is_valid = {
+		has_variable = pantheon_deity_01
+	}
+}
+
+pantheon_deity_2_exists = {
+	scope = character
+	is_valid = {
+		has_variable = pantheon_deity_02
+	}
+}
+
+pantheon_deity_3_exists = {
+	scope = character
+	is_valid = {
+		has_variable = pantheon_deity_03
+	}
+}
+
+pantheon_deity_4_exists = {
+	scope = character
+	is_valid = {
+		has_variable = pantheon_deity_04
+	}
+}
+
+pantheon_gui_remove_deity_1 = {
+	scope = character
+	confirm_title = "cdol_pantheon_gui_remove_deity_confirm_title"
+	confirm_text = "cdol_pantheon_gui_remove_deity_confirm_text"
+	effect = {
+		if = {
+			limit = { piety >= cdol_pantheon_cost_script_value }
+			cdol_clear_pantheon_deity_slot_effect = {
+				NUMBER = 01
+			}
+ 			
+ 			add_piety = {
+ 				value =	cdol_pantheon_cost_script_value
+ 				multiply = -1
+ 			}
+ 		}
+ 		else = {}
+	}
+}
+
+pantheon_gui_remove_deity_2 = {
+	scope = character
+	confirm_title = "cdol_pantheon_gui_remove_deity_confirm_title"
+	confirm_text = "cdol_pantheon_gui_remove_deity_confirm_text"
+	effect = {
+		if = {
+			limit = { piety >= cdol_pantheon_cost_script_value }
+			cdol_clear_pantheon_deity_slot_effect = {
+				NUMBER = 02
+			}
+ 			
+ 			add_piety = {
+ 				value =	cdol_pantheon_cost_script_value
+ 				multiply = -1
+ 			}
+ 		}
+ 		else = {}
+	}
+}
+
+pantheon_gui_remove_deity_3 = {
+	scope = character
+	confirm_title = "cdol_pantheon_gui_remove_deity_confirm_title"
+	confirm_text = "cdol_pantheon_gui_remove_deity_confirm_text"
+	effect = {
+		if = {
+			limit = { piety >= cdol_pantheon_cost_script_value }
+			cdol_clear_pantheon_deity_slot_effect = {
+				NUMBER = 03
+			}
+ 			
+ 			add_piety = {
+ 				value =	cdol_pantheon_cost_script_value
+ 				multiply = -1
+ 			}
+ 		}
+ 		else = {}
+	}
+}
+
+pantheon_gui_remove_deity_4 = {
+	scope = character
+	confirm_title = "cdol_pantheon_gui_remove_deity_confirm_title"
+	confirm_text = "cdol_pantheon_gui_remove_deity_confirm_text"
+	effect = {
+		if = {
+			limit = { piety >= cdol_pantheon_cost_script_value }
+			cdol_clear_pantheon_deity_slot_effect = {
+				NUMBER = 04
+			}
+ 			
+ 			add_piety = {
+ 				value =	cdol_pantheon_cost_script_value
+ 				multiply = -1
+ 			}
+ 		}
+ 		else = {}
+	}
+}
+
+cdol_has_deity_in_slot = {
+	scope = character
+	saved_scopes = {
+		deity_name
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = cdol_pantheon_deity_available_tooltip
+			OR = {
+				AND = {
+					has_variable = pantheon_deity_01
+					var:pantheon_deity_01 ?= scope:deity_name
+				}
+				AND = {
+					has_variable = pantheon_deity_02
+					var:pantheon_deity_02 ?= scope:deity_name
+				}
+				AND = {
+					has_variable = pantheon_deity_03
+					var:pantheon_deity_03 ?= scope:deity_name
+				}
+				AND = {
+					has_variable = pantheon_deity_04
+					var:pantheon_deity_04 ?= scope:deity_name
+				}
+			}
+		}
+	}
+}
+
+cdol_not_has_deity_in_slot = {
+	scope = character
+	saved_scopes = {
+		deity_name
+	}
+	is_valid = {
+	#custom_tooltip = { text = cdol_pantheon_gui_deity_details_tt }
+		custom_tooltip = {
+			text = cdol_pantheon_deity_already_chosen_tooltip
+			NOR = {
+				AND = {
+					has_variable = pantheon_deity_01
+					var:pantheon_deity_01 ?= scope:deity_name
+				}
+				AND = {
+					has_variable = pantheon_deity_02
+					var:pantheon_deity_02 ?= scope:deity_name
+				}
+				AND = {
+					has_variable = pantheon_deity_03
+					var:pantheon_deity_03 ?= scope:deity_name
+				}
+				AND = {
+					has_variable = pantheon_deity_04
+					var:pantheon_deity_04 ?= scope:deity_name
+				}
+			}
+		}
+		custom_tooltip = {
+			text = cdol_pantheon_deity_all_filled_tooltip
+			NAND = {
+				has_variable = pantheon_deity_01
+				has_variable = pantheon_deity_02
+				has_variable = pantheon_deity_03
+				has_variable = pantheon_deity_04
+			}
+		}
+		piety >= cdol_pantheon_cost_script_value
+	}
+}
+
+pantheon_gui_add_deity = {
+	scope = character
+	saved_scopes = {
+		deity_name
+	}
+	confirm_title = "pantheon_gui_add_deity_confirm_title"
+	confirm_text = "pantheon_gui_add_deity_confirm_text"
+	effect = {
+		# 0.17 - move the variable switch so that this is less dense.
+ 		switch = {
+ 			trigger = scope:deity_name
+ 			flag:lilith = { cdol_pantheon_deity_apply_effect = { DEITY = lilith } }		
+ 			flag:cheri = { cdol_pantheon_deity_apply_effect = { DEITY = cheri } } 	
+			flag:naamah = { cdol_pantheon_deity_apply_effect = { DEITY = naamah } }
+			flag:argat_bat_mahlat = { cdol_pantheon_deity_apply_effect = { DEITY = argat_bat_mahlat } }
+			flag:eisheth_zenunim = { cdol_pantheon_deity_apply_effect = { DEITY = eisheth_zenunim } }
+			flag:lady_lyske = { cdol_pantheon_deity_apply_effect = { DEITY = lady_lyske } }
+			flag:tanin_iver = { cdol_pantheon_deity_apply_effect = { DEITY = tanin_iver } }
+			flag:lustful_eve = { cdol_pantheon_deity_apply_effect = { DEITY = lustful_eve } }
+ 			flag:danu = { cdol_pantheon_deity_apply_effect = { DEITY = danu } }
+ 			flag:balor = { cdol_pantheon_deity_apply_effect = { DEITY = balor } }
+ 			flag:eriu = { cdol_pantheon_deity_apply_effect = { DEITY = eriu } }
+ 			flag:nuada = { cdol_pantheon_deity_apply_effect = { DEITY = nuada } }
+ 			flag:brigid = { cdol_pantheon_deity_apply_effect = { DEITY = brigid } }
+ 			flag:morrigan = { cdol_pantheon_deity_apply_effect = { DEITY = morrigan } }
+ 			flag:lugh = { cdol_pantheon_deity_apply_effect = { DEITY = lugh } }
+ 			flag:goibniu = { cdol_pantheon_deity_apply_effect = { DEITY = goibniu } }
+ 			flag:dian_cecht = { cdol_pantheon_deity_apply_effect = { DEITY = dian_cecht } }
+ 			flag:dagda = { cdol_pantheon_deity_apply_effect = { DEITY = dagda } }
+ 			flag:aine = { cdol_pantheon_deity_apply_effect = { DEITY = aine } }
+ 			flag:ogma = { cdol_pantheon_deity_apply_effect = { DEITY = ogma } }
+ 			flag:mannannan = { cdol_pantheon_deity_apply_effect = { DEITY = mannannan } }
+ 			flag:oengus = { cdol_pantheon_deity_apply_effect = { DEITY = oengus } }
+ 			flag:cliodhna = { cdol_pantheon_deity_apply_effect = { DEITY = cliodhna } }
+ 			flag:lir = { cdol_pantheon_deity_apply_effect = { DEITY = lir } }
+ 			# Gallic
+  			flag:lugus = { cdol_pantheon_deity_apply_effect = { DEITY = lugus } }
+			flag:cicolluis = { cdol_pantheon_deity_apply_effect = { DEITY = cicolluis } }
+			flag:taranis = { cdol_pantheon_deity_apply_effect = { DEITY = taranis } }
+			flag:belinos = { cdol_pantheon_deity_apply_effect = { DEITY = belinos } }
+			flag:belesama = { cdol_pantheon_deity_apply_effect = { DEITY = belesama } }
+			flag:cernunnos = { cdol_pantheon_deity_apply_effect = { DEITY = cernunnos } }
+			flag:nantosuelta = { cdol_pantheon_deity_apply_effect = { DEITY = nantosuelta } }
+			flag:artio = { cdol_pantheon_deity_apply_effect = { DEITY = artio } }
+			flag:icovellauna = { cdol_pantheon_deity_apply_effect = { DEITY = icovellauna } }
+			flag:epona = { cdol_pantheon_deity_apply_effect = { DEITY = epona } }
+			flag:cathubodua = { cdol_pantheon_deity_apply_effect = { DEITY = cathubodua } }
+			flag:litaui = { cdol_pantheon_deity_apply_effect = { DEITY = litaui } }
+			flag:rosmerta = { cdol_pantheon_deity_apply_effect = { DEITY = rosmerta } }
+			flag:glanis = { cdol_pantheon_deity_apply_effect = { DEITY = glanis } }
+			flag:arduinna = { cdol_pantheon_deity_apply_effect = { DEITY = arduinna } }
+			flag:andraste = { cdol_pantheon_deity_apply_effect = { DEITY = andraste } }
+			flag:coventina = { cdol_pantheon_deity_apply_effect = { DEITY = coventina } }
+			flag:belatucadrus = { cdol_pantheon_deity_apply_effect = { DEITY = belatucadrus } }
+			flag:sulis = { cdol_pantheon_deity_apply_effect = { DEITY = sulis } }
+			flag:nodens = { cdol_pantheon_deity_apply_effect = { DEITY = nodens } }
+			flag:camulus = { cdol_pantheon_deity_apply_effect = { DEITY = camulus } }
+			flag:lenos = { cdol_pantheon_deity_apply_effect = { DEITY = lenos } }
+			flag:intarabus = { cdol_pantheon_deity_apply_effect = { DEITY = intarabus } }
+			flag:ancamna = { cdol_pantheon_deity_apply_effect = { DEITY = ancamna } }
+			flag:nemetona = { cdol_pantheon_deity_apply_effect = { DEITY = nemetona } }
+			flag:sirona = { cdol_pantheon_deity_apply_effect = { DEITY = sirona } }
+			flag:vosego = { cdol_pantheon_deity_apply_effect = { DEITY = vosego } }
+			flag:xulsigiae = { cdol_pantheon_deity_apply_effect = { DEITY = xulsigiae } }
+			flag:nehalennia = { cdol_pantheon_deity_apply_effect = { DEITY = nehalennia } }
+			flag:berobreo = { cdol_pantheon_deity_apply_effect = { DEITY = berobreo } }
+			flag:bandua = { cdol_pantheon_deity_apply_effect = { DEITY = bandua } }
+			flag:endovelicus = { cdol_pantheon_deity_apply_effect = { DEITY = endovelicus } }
+			flag:navia = { cdol_pantheon_deity_apply_effect = { DEITY = navia } }
+ 			flag:lleu_llaw_gyffes = {  cdol_pantheon_deity_apply_effect = { DEITY = lleu_llaw_gyffes } }
+			flag:efnysien = { cdol_pantheon_deity_apply_effect = { DEITY = efnysien } }
+			flag:arawn = { cdol_pantheon_deity_apply_effect = { DEITY = arawn } }
+			flag:pryderi = { cdol_pantheon_deity_apply_effect = { DEITY = pryderi } }
+			flag:pwyll = { cdol_pantheon_deity_apply_effect = { DEITY = pwyll } }
+			flag:branwen = { cdol_pantheon_deity_apply_effect = { DEITY = branwen } }
+			flag:blodeuwedd = { cdol_pantheon_deity_apply_effect = { DEITY = blodeuwedd } }
+			flag:condatis = { cdol_pantheon_deity_apply_effect = { DEITY = condatis } }
+			flag:rhiannon = { cdol_pantheon_deity_apply_effect = { DEITY = rhiannon } }
+			flag:dylan_ail_don = { cdol_pantheon_deity_apply_effect = { DEITY = dylan_ail_don } }
+			flag:amaethon = { cdol_pantheon_deity_apply_effect = { DEITY = amaethon } }
+			flag:gwydion = { cdol_pantheon_deity_apply_effect = { DEITY = gwydion } }
+			flag:arianrhod = { cdol_pantheon_deity_apply_effect = { DEITY = arianrhod } }
+			flag:nudd = { cdol_pantheon_deity_apply_effect = { DEITY = nudd } }
+			flag:eros = { cdol_pantheon_deity_apply_effect = { DEITY = eros } }
+			flag:gaia = { cdol_pantheon_deity_apply_effect = { DEITY = gaia } }
+			flag:nyx = { cdol_pantheon_deity_apply_effect = { DEITY = nyx } }
+			flag:aphrodite = { cdol_pantheon_deity_apply_effect = { DEITY = aphrodite } }
+			flag:apollo = { cdol_pantheon_deity_apply_effect = { DEITY = apollo } }
+			flag:ares = { cdol_pantheon_deity_apply_effect = { DEITY = ares } }
+			flag:artemis = { cdol_pantheon_deity_apply_effect = { DEITY = artemis } }
+			flag:athena = { cdol_pantheon_deity_apply_effect = { DEITY = athena } }
+			flag:demeter = { cdol_pantheon_deity_apply_effect = { DEITY = demeter } }
+			flag:dionysus = { cdol_pantheon_deity_apply_effect = { DEITY = dionysus } }
+			flag:hephaestus = { cdol_pantheon_deity_apply_effect = { DEITY = hephaestus } }
+			flag:hera = { cdol_pantheon_deity_apply_effect = { DEITY = hera } }
+			flag:hermes = { cdol_pantheon_deity_apply_effect = { DEITY = hermes } }
+			flag:hestia = { cdol_pantheon_deity_apply_effect = { DEITY = hestia } }
+			flag:poseidon = { cdol_pantheon_deity_apply_effect = { DEITY = poseidon } }
+			flag:zeus = { cdol_pantheon_deity_apply_effect = { DEITY = zeus } }
+			flag:hades = { cdol_pantheon_deity_apply_effect = { DEITY = hades } }
+			flag:persephone = { cdol_pantheon_deity_apply_effect = { DEITY = persephone } }
+			flag:hecate = { cdol_pantheon_deity_apply_effect = { DEITY = hecate } }
+			flag:asclepius = { cdol_pantheon_deity_apply_effect = { DEITY = asclepius } }
+			flag:circe = { cdol_pantheon_deity_apply_effect = { DEITY = circe } }
+			flag:cybele = { cdol_pantheon_deity_apply_effect = { DEITY = cybele } }
+			flag:eos = { cdol_pantheon_deity_apply_effect = { DEITY = eos } }
+			flag:enyo = { cdol_pantheon_deity_apply_effect = { DEITY = enyo } }
+			flag:eris = { cdol_pantheon_deity_apply_effect = { DEITY = eris } }
+			flag:helios = { cdol_pantheon_deity_apply_effect = { DEITY = helios } }
+			flag:heracles = { cdol_pantheon_deity_apply_effect = { DEITY = heracles } }
+			flag:nike = { cdol_pantheon_deity_apply_effect = { DEITY = nike } }
+			flag:priapus = { cdol_pantheon_deity_apply_effect = { DEITY = priapus } }
+			flag:rhea = { cdol_pantheon_deity_apply_effect = { DEITY = rhea } }
+			flag:selene = { cdol_pantheon_deity_apply_effect = { DEITY = selene } }
+			flag:thanatos = { cdol_pantheon_deity_apply_effect = { DEITY = thanatos } }
+			flag:themis = { cdol_pantheon_deity_apply_effect = { DEITY = themis } }
+			flag:triton = { cdol_pantheon_deity_apply_effect = { DEITY = triton } }
+			flag:zephyrus = { cdol_pantheon_deity_apply_effect = { DEITY = zephyrus } }
+			flag:kronos = { cdol_pantheon_deity_apply_effect = { DEITY = kronos } }
+			flag:dioskouroi = { cdol_pantheon_deity_apply_effect = { DEITY = dioskouroi } }
+			flag:psykhe = { cdol_pantheon_deity_apply_effect = { DEITY = psykhe } }
+			flag:harmonia = { cdol_pantheon_deity_apply_effect = { DEITY = harmonia } }
+			flag:hel_nemesis = { cdol_pantheon_deity_apply_effect = { DEITY = hel_nemesis } }
+			flag:moirai = { cdol_pantheon_deity_apply_effect = { DEITY = moirai } }
+			flag:alexander_the_great = { cdol_pantheon_deity_apply_effect = { DEITY = alexander_the_great } }
+			flag:jupiter = { cdol_pantheon_deity_apply_effect = { DEITY = jupiter } }
+			flag:juno = { cdol_pantheon_deity_apply_effect = { DEITY = juno } }
+			flag:neptune = { cdol_pantheon_deity_apply_effect = { DEITY = neptune } }
+			flag:minerva = { cdol_pantheon_deity_apply_effect = { DEITY = minerva } }
+			flag:venus = { cdol_pantheon_deity_apply_effect = { DEITY = venus } }
+			flag:mars = { cdol_pantheon_deity_apply_effect = { DEITY = mars } }
+			flag:diana = { cdol_pantheon_deity_apply_effect = { DEITY = diana } }
+			flag:vulcan = { cdol_pantheon_deity_apply_effect = { DEITY = vulcan } }
+			flag:vesta = { cdol_pantheon_deity_apply_effect = { DEITY = vesta } }
+			flag:mercury = { cdol_pantheon_deity_apply_effect = { DEITY = mercury } }
+			flag:ceres = { cdol_pantheon_deity_apply_effect = { DEITY = ceres } }
+			flag:liber_pater = { cdol_pantheon_deity_apply_effect = { DEITY = liber_pater } }
+			flag:proserpina = { cdol_pantheon_deity_apply_effect = { DEITY = proserpina } }
+			flag:cupid = { cdol_pantheon_deity_apply_effect = { DEITY = cupid } }
+			flag:terra = { cdol_pantheon_deity_apply_effect = { DEITY = terra } }
+			flag:dis_pater = { cdol_pantheon_deity_apply_effect = { DEITY = dis_pater } }
+			flag:carmenta = { cdol_pantheon_deity_apply_effect = { DEITY = carmenta } }
+			flag:aurora = { cdol_pantheon_deity_apply_effect = { DEITY = aurora } }
+			flag:bellona = { cdol_pantheon_deity_apply_effect = { DEITY = bellona } }
+			flag:concordia = { cdol_pantheon_deity_apply_effect = { DEITY = concordia } }
+			flag:discordia = { cdol_pantheon_deity_apply_effect = { DEITY = discordia } }
+			flag:sol = { cdol_pantheon_deity_apply_effect = { DEITY = sol } }
+			flag:hercules = { cdol_pantheon_deity_apply_effect = { DEITY = hercules } }
+			flag:victoria = { cdol_pantheon_deity_apply_effect = { DEITY = victoria } }
+			flag:ops = { cdol_pantheon_deity_apply_effect = { DEITY = ops } }
+			flag:luna = { cdol_pantheon_deity_apply_effect = { DEITY = luna } }
+			flag:mors = { cdol_pantheon_deity_apply_effect = { DEITY = mors } }
+			flag:saturn = { cdol_pantheon_deity_apply_effect = { DEITY = saturn } }
+			flag:quirinus = { cdol_pantheon_deity_apply_effect = { DEITY = quirinus } }
+			flag:janus = { cdol_pantheon_deity_apply_effect = { DEITY = janus } }
+			flag:divus_iulius = { cdol_pantheon_deity_apply_effect = { DEITY = divus_iulius } }
+			flag:flora = { cdol_pantheon_deity_apply_effect = { DEITY = flora } }
+			flag:volturnus = { cdol_pantheon_deity_apply_effect = { DEITY = volturnus } }
+			flag:odin = { cdol_pantheon_deity_apply_effect = { DEITY = odin } }
+			flag:frigg = { cdol_pantheon_deity_apply_effect = { DEITY = frigg } }
+			flag:ymir = { cdol_pantheon_deity_apply_effect = { DEITY = ymir } }
+			flag:freyja = { cdol_pantheon_deity_apply_effect = { DEITY = freyja } }
+			flag:freyr = { cdol_pantheon_deity_apply_effect = { DEITY = freyr } }
+			flag:njordr = { cdol_pantheon_deity_apply_effect = { DEITY = njordr } }
+			flag:gullveig = { cdol_pantheon_deity_apply_effect = { DEITY = gullveig } }
+			flag:skadi = { cdol_pantheon_deity_apply_effect = { DEITY = skadi } }
+			flag:heimdallr = { cdol_pantheon_deity_apply_effect = { DEITY = heimdallr } }
+			flag:thor = { cdol_pantheon_deity_apply_effect = { DEITY = thor } }
+			flag:sif = { cdol_pantheon_deity_apply_effect = { DEITY = sif } }
+			flag:ullr = { cdol_pantheon_deity_apply_effect = { DEITY = ullr } }
+			flag:magni_modi = { cdol_pantheon_deity_apply_effect = { DEITY = magni_modi } }
+			flag:vidarr = { cdol_pantheon_deity_apply_effect = { DEITY = vidarr } }
+			flag:baldr = { cdol_pantheon_deity_apply_effect = { DEITY = baldr } }
+			flag:vali = { cdol_pantheon_deity_apply_effect = { DEITY = vali } }
+			flag:hodr = { cdol_pantheon_deity_apply_effect = { DEITY = hodr } }
+			flag:loki = { cdol_pantheon_deity_apply_effect = { DEITY = loki } }
+			flag:bragi = { cdol_pantheon_deity_apply_effect = { DEITY = bragi } }
+			flag:idunn = { cdol_pantheon_deity_apply_effect = { DEITY = idunn } }
+			flag:forseti = { cdol_pantheon_deity_apply_effect = { DEITY = forseti } }
+			flag:tyr = { cdol_pantheon_deity_apply_effect = { DEITY = tyr } }
+			flag:hel = { cdol_pantheon_deity_apply_effect = { DEITY = hel } }
+			flag:mani = { cdol_pantheon_deity_apply_effect = { DEITY = mani } }
+			flag:sol_norse = { cdol_pantheon_deity_apply_effect = { DEITY = sol_norse } }
+			flag:nornir = { cdol_pantheon_deity_apply_effect = { DEITY = nornir } }
+			flag:snotra = { cdol_pantheon_deity_apply_effect = { DEITY = snotra } }
+			flag:yngvi = { cdol_pantheon_deity_apply_effect = { DEITY = yngvi } }
+			flag:kvasir = { cdol_pantheon_deity_apply_effect = { DEITY = kvasir } }
+			flag:ger_saga = { cdol_pantheon_deity_apply_effect = { DEITY = ger_saga } }
+			flag:aegir = { cdol_pantheon_deity_apply_effect = { DEITY = aegir } }
+			flag:thrud = { cdol_pantheon_deity_apply_effect = { DEITY = thrud } }
+			flag:eir = { cdol_pantheon_deity_apply_effect = { DEITY = eir } }
+			flag:brynhildr = { cdol_pantheon_deity_apply_effect = { DEITY = brynhildr } }
+			flag:hildr = { cdol_pantheon_deity_apply_effect = { DEITY = hildr } }
+			flag:surtr = { cdol_pantheon_deity_apply_effect = { DEITY = surtr } }
+			flag:perun = { cdol_pantheon_deity_apply_effect = { DEITY = perun } }
+			flag:veles = { cdol_pantheon_deity_apply_effect = { DEITY = veles } }
+			flag:dazhbog = { cdol_pantheon_deity_apply_effect = { DEITY = dazhbog } }
+			flag:svarozhits = { cdol_pantheon_deity_apply_effect = { DEITY = svarozhits } }
+			flag:zorya = { cdol_pantheon_deity_apply_effect = { DEITY = zorya } }
+			flag:rod = { cdol_pantheon_deity_apply_effect = { DEITY = rod } }
+			flag:rozhanitsa = { cdol_pantheon_deity_apply_effect = { DEITY = rozhanitsa } }
+			flag:dennitsa = { cdol_pantheon_deity_apply_effect = { DEITY = dennitsa } }
+			flag:mat_zemlya = { cdol_pantheon_deity_apply_effect = { DEITY = mat_zemlya } }
+			flag:vila = { cdol_pantheon_deity_apply_effect = { DEITY = vila } }
+			flag:moryana = { cdol_pantheon_deity_apply_effect = { DEITY = moryana } }
+			flag:marzanna = { cdol_pantheon_deity_apply_effect = { DEITY = marzanna } }
+			flag:svetovit = { cdol_pantheon_deity_apply_effect = { DEITY = svetovit } }
+			flag:devana = { cdol_pantheon_deity_apply_effect = { DEITY = devana } }
+			flag:podaga = { cdol_pantheon_deity_apply_effect = { DEITY = podaga } }
+			flag:triglav = { cdol_pantheon_deity_apply_effect = { DEITY = triglav } }
+			flag:radogost = { cdol_pantheon_deity_apply_effect = { DEITY = radogost } }
+			flag:niya = { cdol_pantheon_deity_apply_effect = { DEITY = niya } }
+			flag:zhiva = { cdol_pantheon_deity_apply_effect = { DEITY = zhiva } }
+			flag:yarovit = { cdol_pantheon_deity_apply_effect = { DEITY = yarovit } }
+			flag:yarilo = { cdol_pantheon_deity_apply_effect = { DEITY = yarilo } }
+			flag:stribog = { cdol_pantheon_deity_apply_effect = { DEITY = stribog } }
+			flag:khors = { cdol_pantheon_deity_apply_effect = { DEITY = khors } }
+			flag:mokosh = { cdol_pantheon_deity_apply_effect = { DEITY = mokosh } }
+			flag:svarog = { cdol_pantheon_deity_apply_effect = { DEITY = svarog } }
+			flag:simargl = { cdol_pantheon_deity_apply_effect = { DEITY = simargl } }
+			flag:perkunas = { cdol_pantheon_deity_apply_effect = { DEITY = perkunas } }
+			flag:velnias = { cdol_pantheon_deity_apply_effect = { DEITY = velnias } }
+			flag:dievas = { cdol_pantheon_deity_apply_effect = { DEITY = dievas } }
+			flag:saule = { cdol_pantheon_deity_apply_effect = { DEITY = saule } }
+			flag:usins = { cdol_pantheon_deity_apply_effect = { DEITY = usins } }
+			flag:auseklis = { cdol_pantheon_deity_apply_effect = { DEITY = auseklis } }
+			flag:laima = { cdol_pantheon_deity_apply_effect = { DEITY = laima } }
+			flag:lauma = { cdol_pantheon_deity_apply_effect = { DEITY = lauma } }
+			flag:mara = { cdol_pantheon_deity_apply_effect = { DEITY = mara } }
+			flag:jumis = { cdol_pantheon_deity_apply_effect = { DEITY = jumis } }
+			flag:gabija = { cdol_pantheon_deity_apply_effect = { DEITY = gabija } }
+			flag:zemyna = { cdol_pantheon_deity_apply_effect = { DEITY = zemyna } }
+			flag:medeina = { cdol_pantheon_deity_apply_effect = { DEITY = medeina } }
+			flag:ausrine = { cdol_pantheon_deity_apply_effect = { DEITY = ausrine } }
+			flag:tengri = { cdol_pantheon_deity_apply_effect = { DEITY = tengri } }
+			flag:kayra = { cdol_pantheon_deity_apply_effect = { DEITY = kayra } }
+			flag:ulgen = { cdol_pantheon_deity_apply_effect = { DEITY = ulgen } }
+			flag:erlik = { cdol_pantheon_deity_apply_effect = { DEITY = erlik } }
+			flag:umay = { cdol_pantheon_deity_apply_effect = { DEITY = umay } }
+			flag:bai_baianai = { cdol_pantheon_deity_apply_effect = { DEITY = bai_baianai } }
+			flag:ak_ana = { cdol_pantheon_deity_apply_effect = { DEITY = ak_ana } }
+			flag:mergen	= { cdol_pantheon_deity_apply_effect = { DEITY = mergen } }
+			flag:ukko = { cdol_pantheon_deity_apply_effect = { DEITY = ukko } }
+			flag:akras = { cdol_pantheon_deity_apply_effect = { DEITY = akras } }
+			flag:ahti = { cdol_pantheon_deity_apply_effect = { DEITY = ahti } }
+			flag:tapio = { cdol_pantheon_deity_apply_effect = { DEITY = tapio } }
+			flag:antero_vipunen = { cdol_pantheon_deity_apply_effect = { DEITY = antero_vipunen } }
+			flag:mielikki = { cdol_pantheon_deity_apply_effect = { DEITY = mielikki } }
+			flag:kuutar = { cdol_pantheon_deity_apply_effect = { DEITY = kuutar } }
+			flag:lempo = { cdol_pantheon_deity_apply_effect = { DEITY = lempo } }
+			flag:vainamoinen = { cdol_pantheon_deity_apply_effect = { DEITY = vainamoinen } }
+			flag:ilmarinen = { cdol_pantheon_deity_apply_effect = { DEITY = ilmarinen } }
+			flag:kaleva = { cdol_pantheon_deity_apply_effect = { DEITY = kaleva } }
+			flag:rahko = { cdol_pantheon_deity_apply_effect = { DEITY = rahko } }
+			flag:liekkio = { cdol_pantheon_deity_apply_effect = { DEITY = liekkio } }
+			flag:tursas = { cdol_pantheon_deity_apply_effect = { DEITY = tursas } }
+			flag:vedenemo = { cdol_pantheon_deity_apply_effect = { DEITY = vedenemo } }
+			flag:tonttu = { cdol_pantheon_deity_apply_effect = { DEITY = tonttu } }
+			flag:kalevanpojat = { cdol_pantheon_deity_apply_effect = { DEITY = kalevanpojat } }
+			flag:runkateira = { cdol_pantheon_deity_apply_effect = { DEITY = runkateira } }
+			flag:kekri = { cdol_pantheon_deity_apply_effect = { DEITY = kekri } }
+			flag:pekko = { cdol_pantheon_deity_apply_effect = { DEITY = pekko } }
+			flag:nyyrikki = { cdol_pantheon_deity_apply_effect = { DEITY = nyyrikki } }
+			flag:paivatar = { cdol_pantheon_deity_apply_effect = { DEITY = paivatar } }
+			flag:pellervo = { cdol_pantheon_deity_apply_effect = { DEITY = pellervo } }
+			flag:tuoni = { cdol_pantheon_deity_apply_effect = { DEITY = tuoni } }
+			flag:tuulikki = { cdol_pantheon_deity_apply_effect = { DEITY = tuulikki } }
+			flag:vellamo = { cdol_pantheon_deity_apply_effect = { DEITY = vellamo } }
+			flag:ilmatar = { cdol_pantheon_deity_apply_effect = { DEITY = ilmatar } }
+			flag:loviatar = { cdol_pantheon_deity_apply_effect = { DEITY = loviatar } }
+			flag:otso = { cdol_pantheon_deity_apply_effect = { DEITY = otso } }
+			flag:nakki = { cdol_pantheon_deity_apply_effect = { DEITY = nakki } }
+			flag:apostle_peter = { cdol_pantheon_deity_apply_effect = { DEITY = apostle_peter } }
+			flag:apostle_andrew = { cdol_pantheon_deity_apply_effect = { DEITY = apostle_andrew } }
+			flag:apostle_james_zebedee = { cdol_pantheon_deity_apply_effect = { DEITY = apostle_james_zebedee } }
+			flag:apostle_john_zebedee = { cdol_pantheon_deity_apply_effect = { DEITY = apostle_john_zebedee } }
+			flag:saint_mark = { cdol_pantheon_deity_apply_effect = { DEITY = saint_mark } }
+			flag:saint_luke = { cdol_pantheon_deity_apply_effect = { DEITY = saint_luke } }
+			flag:apostle_philip = { cdol_pantheon_deity_apply_effect = { DEITY = apostle_philip } }
+			flag:apostle_bartholomew = { cdol_pantheon_deity_apply_effect = { DEITY = apostle_bartholomew } }
+			flag:apostle_thomas = { cdol_pantheon_deity_apply_effect = { DEITY = apostle_thomas } }
+			flag:apostle_matthew = { cdol_pantheon_deity_apply_effect = { DEITY = apostle_matthew } }
+			flag:apostle_james_alpheus = { cdol_pantheon_deity_apply_effect = { DEITY = apostle_james_alpheus } }
+			flag:apostle_thaddeus = { cdol_pantheon_deity_apply_effect = { DEITY = apostle_thaddeus } }
+			flag:apostle_simon_caananite = { cdol_pantheon_deity_apply_effect = { DEITY = apostle_simon_caananite } }
+			flag:apostle_matthias = { cdol_pantheon_deity_apply_effect = { DEITY = apostle_matthias } }
+			flag:barnabas = { cdol_pantheon_deity_apply_effect = { DEITY = barnabas } }
+			flag:james_jesus_brother = { cdol_pantheon_deity_apply_effect = { DEITY = james_jesus_brother } }
+			flag:apostle_paul = { cdol_pantheon_deity_apply_effect = { DEITY = apostle_paul } }
+			flag:saint_stephen = { cdol_pantheon_deity_apply_effect = { DEITY = saint_stephen } }
+			flag:virgin_mary = { cdol_pantheon_deity_apply_effect = { DEITY = virgin_mary } }
+			flag:mary_magdelene = { cdol_pantheon_deity_apply_effect = { DEITY = mary_magdelene } }
+			flag:mary_bethany = { cdol_pantheon_deity_apply_effect = { DEITY = mary_bethany } }
+			flag:lazarus_bethany = { cdol_pantheon_deity_apply_effect = { DEITY = lazarus_bethany } }
+			flag:martha_bethany = { cdol_pantheon_deity_apply_effect = { DEITY = martha_bethany } }
+			flag:nicodemus = { cdol_pantheon_deity_apply_effect = { DEITY = nicodemus } }
+			flag:pope_linus = { cdol_pantheon_deity_apply_effect = { DEITY = pope_linus } }
+			flag:pope_clement = { cdol_pantheon_deity_apply_effect = { DEITY = pope_clement } }
+			flag:polycarp = { cdol_pantheon_deity_apply_effect = { DEITY = polycarp } }
+			flag:ambrose_of_milan = { cdol_pantheon_deity_apply_effect = { DEITY = ambrose_of_milan } }
+			flag:elizabeth_john_baptist = { cdol_pantheon_deity_apply_effect = { DEITY = elizabeth_john_baptist } }
+			flag:saint_marinus = { cdol_pantheon_deity_apply_effect = { DEITY = saint_marinus } }
+			flag:john_baptist = { cdol_pantheon_deity_apply_effect = { DEITY = john_baptist } }
+			flag:saint_timothy = { cdol_pantheon_deity_apply_effect = { DEITY = saint_timothy } }
+			flag:saint_alban = { cdol_pantheon_deity_apply_effect = { DEITY = saint_alban } }
+			flag:saint_george = { cdol_pantheon_deity_apply_effect = { DEITY = saint_george } }
+			flag:saint_augustine = { cdol_pantheon_deity_apply_effect = { DEITY = saint_augustine } }
+			flag:pope_gregory = { cdol_pantheon_deity_apply_effect = { DEITY = pope_gregory } }
+			flag:moses_egyptian = { cdol_pantheon_deity_apply_effect = { DEITY = moses_egyptian } }
+			flag:saint_cyprian = { cdol_pantheon_deity_apply_effect = { DEITY = saint_cyprian } }
+			flag:archangel_michael_a = { cdol_pantheon_deity_apply_effect = { DEITY = archangel_michael_a } }
+			flag:archangel_gabriel = { cdol_pantheon_deity_apply_effect = { DEITY = archangel_gabriel } }
+			flag:archangel_raphael = { cdol_pantheon_deity_apply_effect = { DEITY = archangel_raphael } }
+			flag:archangel_uriel = { cdol_pantheon_deity_apply_effect = { DEITY = archangel_uriel } }
+			flag:judaism_abraham = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_abraham } }
+			flag:judaism_isaac = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_isaac } }
+			flag:judaism_jacob = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_jacob } }
+			flag:judaism_moses = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_moses } }
+			flag:judaism_aaron = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_aaron } }
+			flag:judaism_joshua = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_joshua } }
+			flag:judaism_phinehas = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_phinehas } }
+			flag:judaism_eli = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_eli } }
+			flag:judaism_samuel = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_samuel } }
+			flag:judaism_natan = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_natan } }
+			flag:judaism_david = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_david } }
+			flag:judaism_solomon = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_solomon } }
+			flag:judaism_jehu = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_jehu } }
+			flag:judaism_azariah = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_azariah } }
+			flag:judaism_jahaziel = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_jahaziel } }
+			flag:judaism_elijah = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_elijah } }
+			flag:judaism_elisha = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_elisha } }
+			flag:judaism_micaiah = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_micaiah } }
+			flag:judaism_jonah = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_jonah } }
+			flag:judaism_isaiah = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_isaiah } }
+			flag:judaism_micah = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_micah } }
+			flag:judaism_joel = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_joel } }
+			flag:judaism_nahum = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_nahum } }
+			flag:judaism_habakkuk = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_habakkuk } }
+			flag:judaism_jeremiah = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_jeremiah } }
+			flag:judaism_ezekiel = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_ezekiel } }
+			flag:judaism_daniel = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_daniel } }
+			flag:judaism_haggai = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_haggai } }
+			flag:judaism_zechariah = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_zechariah } }
+			flag:judaism_mordechai = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_mordechai } }
+			flag:judaism_malachi = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_malachi } }
+			flag:judaism_ezra = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_ezra } }
+			flag:judaism_miriam = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_miriam } }
+			flag:judaism_deborah = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_deborah } }
+			flag:judaism_huldah = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_huldah } }
+			flag:judaism_esther = { cdol_pantheon_deity_apply_effect = { DEITY = judaism_esther } }
+			flag:yzt_ahura_mazda = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_ahura_mazda } }
+			flag:yzt_vohu_manah = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_vohu_manah } }
+			flag:yzt_asha_vahishta = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_asha_vahishta } }
+			flag:yzt_kshathra_vairya = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_kshathra_vairya } }
+			flag:yzt_spenta_armaiti = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_spenta_armaiti } }
+			flag:yzt_haurvatat = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_haurvatat } }
+			flag:yzt_ameretat = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_ameretat } }
+			flag:yzt_akhshti = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_akhshti } }
+			flag:yzt_anahita = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_anahita } }
+			flag:yzt_apam_natat = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_apam_natat } }
+			flag:yzt_asman = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_asman } }
+			flag:yzt_atar = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_atar } }
+			flag:yzt_ashi = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_ashi } }
+			flag:yzt_arshtat = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_arshtat } }
+			flag:yzt_chisti = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_chisti } }
+			flag:yzt_daena = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_daena } }
+			flag:yzt_dahman_afrin = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_dahman_afrin } }
+			flag:yzt_drvaspa = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_drvaspa } }
+			flag:yzt_fravashi = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_fravashi } }
+			flag:yzt_haoma = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_haoma } }
+			flag:yzt_hvare_khshaeta = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_hvare_khshaeta } }
+			flag:yzt_khwarenah = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_khwarenah } }
+			flag:yzt_manthra_spenta = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_manthra_spenta } }
+			flag:yzt_maonghah = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_maonghah } }
+			flag:yzt_nairyosangha = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_nairyosangha } }
+			flag:yzt_mithra = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_mithra } }
+			flag:yzt_rashnu = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_rashnu } }
+			flag:yzt_sraosha = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_sraosha } }
+			flag:yzt_tishtrya = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_tishtrya } }
+			flag:yzt_vayu = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_vayu } }
+			flag:yzt_verethraghna = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_verethraghna } }
+			flag:yzt_zamyad = { cdol_pantheon_deity_apply_effect = { DEITY = yzt_zamyad } }
+			flag:jain_rishabhanatha = { cdol_pantheon_deity_apply_effect = { DEITY = jain_rishabhanatha } }
+			flag:jain_ajitanatha = { cdol_pantheon_deity_apply_effect = { DEITY = jain_ajitanatha } }
+			flag:jain_sambhavanatha = { cdol_pantheon_deity_apply_effect = { DEITY = jain_sambhavanatha } }
+			flag:jain_abhinandananatha = { cdol_pantheon_deity_apply_effect = { DEITY = jain_abhinandananatha } }
+			flag:jain_sumatinatha = { cdol_pantheon_deity_apply_effect = { DEITY = jain_sumatinatha } }
+			flag:jain_padmaprabha = { cdol_pantheon_deity_apply_effect = { DEITY = jain_padmaprabha } }
+			flag:jain_suparshvanatha = { cdol_pantheon_deity_apply_effect = { DEITY = jain_suparshvanatha } }
+			flag:jain_chandraprabha = { cdol_pantheon_deity_apply_effect = { DEITY = jain_chandraprabha } }
+			flag:jain_pushpadanta = { cdol_pantheon_deity_apply_effect = { DEITY = jain_pushpadanta } }
+			flag:jain_shitalanatha = { cdol_pantheon_deity_apply_effect = { DEITY = jain_shitalanatha } }
+			flag:jain_shreyanasanatha = { cdol_pantheon_deity_apply_effect = { DEITY = jain_shreyanasanatha } }
+			flag:jain_vasupujya = { cdol_pantheon_deity_apply_effect = { DEITY = jain_vasupujya } }
+			flag:jain_vimalanatha = { cdol_pantheon_deity_apply_effect = { DEITY = jain_vimalanatha } }
+			flag:jain_anantanatha = { cdol_pantheon_deity_apply_effect = { DEITY = jain_anantanatha } }
+			flag:jain_dharmanatha = { cdol_pantheon_deity_apply_effect = { DEITY = jain_dharmanatha } }
+			flag:jain_shantinatha = { cdol_pantheon_deity_apply_effect = { DEITY = jain_shantinatha } }
+			flag:jain_kunthunatha = { cdol_pantheon_deity_apply_effect = { DEITY = jain_kunthunatha } }
+			flag:jain_aranatha = { cdol_pantheon_deity_apply_effect = { DEITY = jain_aranatha } }
+			flag:jain_mallinatha = { cdol_pantheon_deity_apply_effect = { DEITY = jain_mallinatha } }
+			flag:jain_munisuvrata = { cdol_pantheon_deity_apply_effect = { DEITY = jain_munisuvrata } }
+			flag:jain_naminatha = { cdol_pantheon_deity_apply_effect = { DEITY = jain_naminatha } }
+			flag:jain_neminatha = { cdol_pantheon_deity_apply_effect = { DEITY = jain_neminatha } }
+			flag:jain_parshvanatha = { cdol_pantheon_deity_apply_effect = { DEITY = jain_parshvanatha } }
+			flag:jain_mahavira = { cdol_pantheon_deity_apply_effect = { DEITY = jain_mahavira } }
+			flag:hindu_brahma = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_brahma } }
+			flag:hindu_vishnu = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_vishnu } }
+			flag:hindu_shiva = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_shiva } }
+			flag:hindu_prajapati = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_prajapati } }
+			flag:hindu_agni = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_agni } }
+			flag:hindu_ashvins = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_ashvins } }
+			flag:hindu_chandra = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_chandra } }
+			flag:hindu_dattatreya = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_dattatreya } }
+			flag:hindu_ganesha = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_ganesha } }
+			flag:hindu_hanuman = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_hanuman } }
+			flag:hindu_indra = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_indra } }
+			flag:hindu_kama = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_kama } }
+			flag:hindu_kartikeya = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_kartikeya } }
+			flag:hindu_krishna = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_krishna } }
+			flag:hindu_kubera = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_kubera } }
+			flag:hindu_rama = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_rama } }
+			flag:hindu_shasta = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_shasta } }
+			flag:hindu_surya = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_surya } }
+			flag:hindu_varuna = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_varuna } }
+			flag:hindu_vayu = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_vayu } }
+			flag:hindu_vishvakarma = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_vishvakarma } }
+			flag:hindu_yama = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_yama } }
+			flag:hindu_daksha = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_daksha } }
+			flag:hindu_shani = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_shani } }
+			flag:hindu_mangala = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_mangala } }
+			flag:hindu_budha = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_budha } }
+			flag:hindu_brihaspati = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_brihaspati } }
+			flag:hindu_shukra = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_shukra } }
+			flag:hindu_shani = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_shani } }
+			flag:hindu_saraswati = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_saraswati } }
+			flag:hindu_lakshmi = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_lakshmi } }
+			flag:hindu_parvati = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_parvati } }
+			flag:hindu_aditi = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_aditi } }
+			flag:hindu_anumati = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_anumati } }
+			flag:hindu_bhumi = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_bhumi } }
+			flag:hindu_chhaya = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_chhaya } }
+			flag:hindu_durga = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_durga } }
+			flag:hindu_ganga = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_ganga } }
+			flag:hindu_indrani = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_indrani } }
+			flag:hindu_kali = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_kali } }
+			flag:hindu_mara = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_mara } }
+			flag:hindu_mahadevi = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_mahadevi } }
+			flag:hindu_matrikas = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_matrikas } }
+			flag:hindu_mohini = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_mohini } }
+			flag:hindu_radha = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_radha } }
+			flag:hindu_rati = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_rati } }
+			flag:hindu_rohini = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_rohini } }
+			flag:hindu_rukmini = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_rukmini } }
+			flag:hindu_sanjna = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_sanjna } }
+			flag:hindu_sati = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_sati } }
+			flag:hindu_shakti = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_shakti } }
+			flag:hindu_shashthi = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_shashthi } }
+			flag:hindu_sita = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_sita } }
+			flag:hindu_devi_kumari = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_devi_kumari } }
+			flag:hindu_samudradeva = { cdol_pantheon_deity_apply_effect = { DEITY = hindu_samudradeva } }
+			flag:theravada_tanhankara = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_tanhankara } }
+			flag:theravada_medhankara = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_medhankara } }
+			flag:theravada_saranankara = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_saranankara } }
+			flag:theravada_dipamkara = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_dipamkara } }
+			flag:theravada_kondanna = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_kondanna } }
+			flag:theravada_mangala = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_mangala } }
+			flag:theravada_sumana = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_sumana } }
+			flag:theravada_revata = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_revata } }
+			flag:theravada_sobhita = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_sobhita } }
+			flag:theravada_anomadassi = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_anomadassi } }
+			flag:theravada_paduma = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_paduma } }
+			flag:theravada_narada = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_narada } }
+			flag:theravada_padumuttara = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_padumuttara } }
+			flag:theravada_sumedha = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_sumedha } }
+			flag:theravada_sujata = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_sujata } }
+			flag:theravada_piyadassi = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_piyadassi } }
+			flag:theravada_atthadassi = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_atthadassi } }
+			flag:theravada_dhammadassi = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_dhammadassi } }
+			flag:theravada_siddhattha = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_siddhattha } }
+			flag:theravada_tissa = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_tissa } }
+			flag:theravada_phussa = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_phussa } }
+			flag:theravada_vipassi = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_vipassi } }
+			flag:theravada_sikhi = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_sikhi } }
+			flag:theravada_vessabhu = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_vessabhu } }
+			flag:theravada_kakusandha = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_kakusandha } }
+			flag:theravada_konagamana = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_konagamana } }
+			flag:theravada_kassapa = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_kassapa } }
+			flag:theravada_gotama = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_gotama } }
+			flag:theravada_metteyya = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_metteyya } }
+			flag:theravada_tanhankara = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_tanhankara } }
+			flag:theravada_medhankara = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_medhankara } }
+			flag:theravada_saranankara = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_saranankara } }
+			flag:theravada_dipamkara = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_dipamkara } }
+			flag:theravada_kondanna = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_kondanna } }
+			flag:theravada_mangala = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_mangala } }
+			flag:theravada_sumana = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_sumana } }
+			flag:theravada_revata = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_revata } }
+			flag:theravada_sobhita = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_sobhita } }
+			flag:theravada_anomadassi = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_anomadassi } }
+			flag:theravada_paduma = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_paduma } }
+			flag:theravada_narada = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_narada } }
+			flag:theravada_padumuttara = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_padumuttara } }
+			flag:theravada_sumedha = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_sumedha } }
+			flag:theravada_sujata = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_sujata } }
+			flag:theravada_piyadassi = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_piyadassi } }
+			flag:theravada_atthadassi = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_atthadassi } }
+			flag:theravada_dhammadassi = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_dhammadassi } }
+			flag:theravada_siddhattha = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_siddhattha } }
+			flag:theravada_tissa = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_tissa } }
+			flag:theravada_phussa = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_phussa } }
+			flag:theravada_vipassi = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_vipassi } }
+			flag:theravada_sikhi = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_sikhi } }
+			flag:theravada_vessabhu = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_vessabhu } }
+			flag:theravada_kakusandha = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_kakusandha } }
+			flag:theravada_konagamana = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_konagamana } }
+			flag:theravada_kassapa = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_kassapa } }
+			flag:theravada_gotama = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_gotama } }
+			flag:theravada_metteyya = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_metteyya } }
+			flag:theravada_tanhankara = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_tanhankara } }
+			flag:theravada_medhankara = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_medhankara } }
+			flag:theravada_saranankara = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_saranankara } }
+			flag:theravada_dipamkara = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_dipamkara } }
+			flag:theravada_kondanna = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_kondanna } }
+			flag:theravada_mangala = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_mangala } }
+			flag:theravada_sumana = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_sumana } }
+			flag:theravada_revata = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_revata } }
+			flag:theravada_sobhita = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_sobhita } }
+			flag:theravada_anomadassi = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_anomadassi } }
+			flag:theravada_paduma = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_paduma } }
+			flag:theravada_narada = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_narada } }
+			flag:theravada_padumuttara = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_padumuttara } }
+			flag:theravada_sumedha = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_sumedha } }
+			flag:theravada_sujata = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_sujata } }
+			flag:theravada_piyadassi = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_piyadassi } }
+			flag:theravada_atthadassi = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_atthadassi } }
+			flag:theravada_dhammadassi = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_dhammadassi } }
+			flag:theravada_siddhattha = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_siddhattha } }
+			flag:theravada_tissa = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_tissa } }
+			flag:theravada_phussa = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_phussa } }
+			flag:theravada_vipassi = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_vipassi } }
+			flag:theravada_sikhi = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_sikhi } }
+			flag:theravada_vessabhu = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_vessabhu } }
+			flag:theravada_kakusandha = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_kakusandha } }
+			flag:theravada_konagamana = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_konagamana } }
+			flag:theravada_kassapa = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_kassapa } }
+			flag:theravada_gotama = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_gotama } }
+			flag:theravada_metteyya = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_metteyya } }
+			flag:theravada_tanhankara = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_tanhankara } }
+			flag:theravada_medhankara = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_medhankara } }
+			flag:theravada_saranankara = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_saranankara } }
+			flag:theravada_dipamkara = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_dipamkara } }
+			flag:theravada_kondanna = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_kondanna } }
+			flag:theravada_mangala = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_mangala } }
+			flag:theravada_sumana = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_sumana } }
+			flag:theravada_revata = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_revata } }
+			flag:theravada_sobhita = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_sobhita } }
+			flag:theravada_anomadassi = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_anomadassi } }
+			flag:theravada_paduma = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_paduma } }
+			flag:theravada_narada = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_narada } }
+			flag:theravada_padumuttara = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_padumuttara } }
+			flag:theravada_sumedha = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_sumedha } }
+			flag:theravada_sujata = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_sujata } }
+			flag:theravada_piyadassi = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_piyadassi } }
+			flag:theravada_atthadassi = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_atthadassi } }
+			flag:theravada_dhammadassi = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_dhammadassi } }
+			flag:theravada_siddhattha = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_siddhattha } }
+			flag:theravada_tissa = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_tissa } }
+			flag:theravada_phussa = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_phussa } }
+			flag:theravada_vipassi = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_vipassi } }
+			flag:theravada_sikhi = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_sikhi } }
+			flag:theravada_vessabhu = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_vessabhu } }
+			flag:theravada_kakusandha = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_kakusandha } }
+			flag:theravada_konagamana = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_konagamana } }
+			flag:theravada_kassapa = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_kassapa } }
+			flag:theravada_gotama = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_gotama } }
+			flag:theravada_metteyya = { cdol_pantheon_deity_apply_effect = { DEITY = theravada_metteyya } }
+			flag:mahayana_gautama = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_gautama } }
+			flag:mahayana_ratnasambhava = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_ratnasambhava } }
+			flag:mahayana_amitabha = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_amitabha } }
+			flag:mahayana_vairocana = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_vairocana } }
+			flag:mahayana_akshobhya = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_akshobhya } }
+			flag:mahayana_amoghasiddhi = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_amoghasiddhi } }
+			flag:mahayana_bhaisajyaguru = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_bhaisajyaguru } }
+			flag:mahayana_prabhutaratna = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_prabhutaratna } }
+			flag:mahayana_samantabhadra = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_samantabhadra } }
+			flag:mahayana_lokesvararaja = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_lokesvararaja } }
+			flag:mahayana_nagarjuna = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_nagarjuna } }
+			flag:mahayana_bhaisajyaraja = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_bhaisajyaraja } }
+			flag:mahayana_candraprabha = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_candraprabha } }
+			flag:mahayana_nio = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_nio } }
+			flag:mahayana_supratisthitacaritra = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_supratisthitacaritra } }
+			flag:mahayana_supuspacandra = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_supuspacandra } }
+			flag:mahayana_suryaprabha = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_suryaprabha } }
+			flag:mahayana_vasudhara = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_vasudhara } }
+			flag:mahayana_visistacaritra = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_visistacaritra } }
+			flag:mahayana_visuddhacaritra = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_visuddhacaritra } }
+			flag:mahayana_vimalakirti = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_vimalakirti } }
+			flag:mahayana_vajdrapani = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_vajdrapani } }
+			flag:mahayana_avalokitesvara = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_avalokitesvara } }
+			flag:mahayana_manjusri = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_manjusri } }
+			flag:mahayana_ksitigarbha = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_ksitigarbha } }
+			flag:mahayana_maitreya = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_maitreya } }
+			flag:mahayana_mahasthamaprapta = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_mahasthamaprapta } }
+			flag:mahayana_akasagarbha = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_akasagarbha } }
+			flag:mahayana_skanda = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_skanda } }
+			flag:mahayana_sangharama = { cdol_pantheon_deity_apply_effect = { DEITY = mahayana_sangharama } }
+			flag:vajrayana_padmasambhava = { cdol_pantheon_deity_apply_effect = { DEITY = vajrayana_padmasambhava } }
+			flag:vajrayana_mandarava = { cdol_pantheon_deity_apply_effect = { DEITY = vajrayana_mandarava } }
+			flag:vajrayana_vajrasattva = { cdol_pantheon_deity_apply_effect = { DEITY = vajrayana_vajrasattva } }
+			flag:vajrayana_sitatapatra = { cdol_pantheon_deity_apply_effect = { DEITY = vajrayana_sitatapatra } }
+			flag:vajrayana_cundi = { cdol_pantheon_deity_apply_effect = { DEITY = vajrayana_cundi } }
+			flag:vajrayana_mamaki = { cdol_pantheon_deity_apply_effect = { DEITY = vajrayana_mamaki } }
+			flag:vajrayana_pandaravasini = { cdol_pantheon_deity_apply_effect = { DEITY = vajrayana_pandaravasini } }
+			flag:vajrayana_akasadhatvisvari = { cdol_pantheon_deity_apply_effect = { DEITY = vajrayana_akasadhatvisvari } }
+			flag:vajrayana_locana = { cdol_pantheon_deity_apply_effect = { DEITY = vajrayana_locana } }
+			flag:vajrayana_tara = { cdol_pantheon_deity_apply_effect = { DEITY = vajrayana_tara } }
+			flag:kushite_arensnuphis = { cdol_pantheon_deity_apply_effect = { DEITY = kushite_arensnuphis } }
+			flag:kushite_anhur = { cdol_pantheon_deity_apply_effect = { DEITY = kushite_anhur } }
+			flag:kushite_wusa = { cdol_pantheon_deity_apply_effect = { DEITY = kushite_wusa } }
+			flag:kushite_bes = { cdol_pantheon_deity_apply_effect = { DEITY = kushite_bes } }
+			flag:kushite_dedun = { cdol_pantheon_deity_apply_effect = { DEITY = kushite_dedun } }
+			flag:kushite_merul = { cdol_pantheon_deity_apply_effect = { DEITY = kushite_merul } }
+			flag:kushite_re = { cdol_pantheon_deity_apply_effect = { DEITY = kushite_re } }
+			flag:kushite_sabomakal = { cdol_pantheon_deity_apply_effect = { DEITY = kushite_sabomakal } }
+			flag:kushite_atari = { cdol_pantheon_deity_apply_effect = { DEITY = kushite_atari } }
+			flag:kushite_bastet = { cdol_pantheon_deity_apply_effect = { DEITY = kushite_bastet } }
+			flag:kushite_mehit = { cdol_pantheon_deity_apply_effect = { DEITY = kushite_mehit } }
+			flag:kushite_menhit = { cdol_pantheon_deity_apply_effect = { DEITY = kushite_menhit } }
+			flag:kushite_aman = { cdol_pantheon_deity_apply_effect = { DEITY = kushite_aman } }
+			flag:kushite_amesemi = { cdol_pantheon_deity_apply_effect = { DEITY = kushite_amesemi } }
+			flag:kushite_apedemak = { cdol_pantheon_deity_apply_effect = { DEITY = kushite_apedemak } }
+			flag:yoruba_oduduwa = { cdol_pantheon_deity_apply_effect = { DEITY = yoruba_oduduwa } }
+			flag:yoruba_obatala = { cdol_pantheon_deity_apply_effect = { DEITY = yoruba_obatala } }
+			flag:yoruba_aganju = { cdol_pantheon_deity_apply_effect = { DEITY = yoruba_aganju } }
+			flag:yoruba_agemo = { cdol_pantheon_deity_apply_effect = { DEITY = yoruba_agemo } }
+			flag:yoruba_ajaka = { cdol_pantheon_deity_apply_effect = { DEITY = yoruba_ajaka } }
+			flag:yoruba_ibeji = { cdol_pantheon_deity_apply_effect = { DEITY = yoruba_ibeji } }
+			flag:yoruba_ayangalu = { cdol_pantheon_deity_apply_effect = { DEITY = yoruba_ayangalu } }
+			flag:yoruba_ayelala = { cdol_pantheon_deity_apply_effect = { DEITY = yoruba_ayelala } }
+			flag:yoruba_babalu_aye = { cdol_pantheon_deity_apply_effect = { DEITY = yoruba_babalu_aye } }
+			flag:yoruba_elegua = { cdol_pantheon_deity_apply_effect = { DEITY = yoruba_elegua } }
+			flag:yoruba_erinle = { cdol_pantheon_deity_apply_effect = { DEITY = yoruba_erinle } }
+			flag:yoruba_esu = { cdol_pantheon_deity_apply_effect = { DEITY = yoruba_esu } }
+			flag:yoruba_iya_nla = { cdol_pantheon_deity_apply_effect = { DEITY = yoruba_iya_nla } }
+			flag:yoruba_ogun = { cdol_pantheon_deity_apply_effect = { DEITY = yoruba_ogun } }
+			flag:yoruba_olokun = { cdol_pantheon_deity_apply_effect = { DEITY = yoruba_olokun } }
+			flag:yoruba_ori = { cdol_pantheon_deity_apply_effect = { DEITY = yoruba_ori } }
+			flag:yoruba_oko = { cdol_pantheon_deity_apply_effect = { DEITY = yoruba_oko } }
+			flag:yoruba_osumare = { cdol_pantheon_deity_apply_effect = { DEITY = yoruba_osumare } }
+			flag:yoruba_oba = { cdol_pantheon_deity_apply_effect = { DEITY = yoruba_oba } }
+			flag:yoruba_orunmila = { cdol_pantheon_deity_apply_effect = { DEITY = yoruba_orunmila } }
+			flag:yoruba_osanyin = { cdol_pantheon_deity_apply_effect = { DEITY = yoruba_osanyin } }
+			flag:yoruba_osoosi = { cdol_pantheon_deity_apply_effect = { DEITY = yoruba_osoosi } }
+			flag:yoruba_osun = { cdol_pantheon_deity_apply_effect = { DEITY = yoruba_osun } }
+			flag:yoruba_oya = { cdol_pantheon_deity_apply_effect = { DEITY = yoruba_oya } }
+			flag:yoruba_shango = { cdol_pantheon_deity_apply_effect = { DEITY = yoruba_shango } }
+			flag:yoruba_yemoja = { cdol_pantheon_deity_apply_effect = { DEITY = yoruba_yemoja } }
+			flag:egypt_nu = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_nu } }
+			flag:egypt_amun = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_amun } }
+			flag:egypt_heh = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_heh } }
+			flag:egypt_kek = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_kek } }
+			flag:egypt_atum = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_atum } }
+			flag:egypt_shu = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_shu } }
+			flag:egypt_tefnut = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_tefnut } }
+			flag:egypt_geb = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_geb } }
+			flag:egypt_nut = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_nut } }
+			flag:egypt_osiris = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_osiris } }
+			flag:egypt_isis = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_isis } }
+			flag:egypt_set = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_set } }
+			flag:egypt_nephthys = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_nephthys } }
+			flag:egypt_ra = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_ra } }
+			flag:egypt_mut = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_mut } }
+			flag:egypt_khonsu = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_khonsu } }
+			flag:egypt_khnum = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_khnum } }
+			flag:egypt_satis = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_satis } }
+			flag:egypt_anuket = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_anuket } }
+			flag:egypt_ptah = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_ptah } }
+			flag:egypt_horus = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_horus } }
+			flag:egypt_anubis = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_anubis } }
+			flag:egypt_bennu = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_bennu } }
+			flag:egypt_bes = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_bes } }
+			flag:egypt_thoth = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_thoth } }
+			flag:egypt_shai = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_shai } }
+			flag:egypt_sekhmet = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_sekhmet } }
+			flag:egypt_bastet = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_bastet } }
+			flag:egypt_hathor = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_hathor } }
+			flag:egypt_mafdet = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_mafdet } }
+			flag:egypt_khepri = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_khepri } }
+			flag:egypt_min = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_min } }
+			flag:egypt_montu = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_montu } }
+			flag:egypt_onuris = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_onuris } }
+			flag:egypt_sobek = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_sobek } }
+			flag:egypt_heqet = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_heqet } }
+			flag:egypt_maat = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_maat } }
+			flag:egypt_neith = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_neith } }
+			flag:egypt_nekhbet = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_nekhbet } }
+			flag:egypt_pakhet = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_pakhet } }
+			flag:egypt_renenutet = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_renenutet } }
+			flag:egypt_serket = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_serket } }
+			flag:egypt_wadjet = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_wadjet } }
+			flag:egypt_wosret = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_wosret } }
+			flag:egypt_sepdet = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_sepdet } }
+			flag:egypt_hapi = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_hapi } }
+			flag:egypt_werethekau = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_werethekau } }
+			flag:egypt_heka = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_heka } }
+			flag:egypt_hemen = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_hemen } }
+			flag:egypt_wepwawet = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_wepwawet } }
+			flag:egypt_mehetweret = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_mehetweret } }
+			flag:egypt_hedjhotep = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_hedjhotep } }
+			flag:egypt_imhotep = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_imhotep } }
+			flag:egypt_amenhotep = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_amenhotep } }
+			flag:egypt_hermanubis = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_hermanubis } }
+			flag:egypt_hermes_trismegistus = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_hermes_trismegistus } }
+			flag:egypt_harpokrates = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_harpokrates } }
+			flag:egypt_serapis = { cdol_pantheon_deity_apply_effect = { DEITY = egypt_serapis } }
+			flag:cn_shangdi = { cdol_pantheon_deity_apply_effect = { DEITY = cn_shangdi } }
+			flag:cn_taiyi = { cdol_pantheon_deity_apply_effect = { DEITY = cn_taiyi } }
+			flag:cn_fuxi = { cdol_pantheon_deity_apply_effect = { DEITY = cn_fuxi } }
+			flag:cn_nuwa = { cdol_pantheon_deity_apply_effect = { DEITY = cn_nuwa } }
+			flag:cn_shennong = { cdol_pantheon_deity_apply_effect = { DEITY = cn_shennong } }
+			flag:cn_huangdi = { cdol_pantheon_deity_apply_effect = { DEITY = cn_huangdi } }
+			flag:cn_cangdi = { cdol_pantheon_deity_apply_effect = { DEITY = cn_cangdi } }
+			flag:cn_heidi = { cdol_pantheon_deity_apply_effect = { DEITY = cn_heidi } }
+			flag:cn_chidi = { cdol_pantheon_deity_apply_effect = { DEITY = cn_chidi } }
+			flag:cn_baidi = { cdol_pantheon_deity_apply_effect = { DEITY = cn_baidi } }
+			flag:cn_tianguan = { cdol_pantheon_deity_apply_effect = { DEITY = cn_tianguan } }
+			flag:cn_diguan = { cdol_pantheon_deity_apply_effect = { DEITY = cn_diguan } }
+			flag:cn_shuiguan = { cdol_pantheon_deity_apply_effect = { DEITY = cn_shuiguan } }
+			flag:cn_yuanshi_tianzun = { cdol_pantheon_deity_apply_effect = { DEITY = cn_yuanshi_tianzun } }
+			flag:cn_daode_tianzun = { cdol_pantheon_deity_apply_effect = { DEITY = cn_daode_tianzun } }
+			flag:cn_lingbao_tianzun = { cdol_pantheon_deity_apply_effect = { DEITY = cn_lingbao_tianzun } }
+			flag:cn_wenchang_wang = { cdol_pantheon_deity_apply_effect = { DEITY = cn_wenchang_wang } }
+			flag:cn_guan_gong = { cdol_pantheon_deity_apply_effect = { DEITY = cn_guan_gong } }
+			flag:cn_jiutian_xuannu = { cdol_pantheon_deity_apply_effect = { DEITY = cn_jiutian_xuannu } }
+			flag:cn_sunu = { cdol_pantheon_deity_apply_effect = { DEITY = cn_sunu } }
+			flag:cn_yuhuang = { cdol_pantheon_deity_apply_effect = { DEITY = cn_yuhuang } }
+			flag:cn_doumu = { cdol_pantheon_deity_apply_effect = { DEITY = cn_doumu } }
+			flag:cn_pangu = { cdol_pantheon_deity_apply_effect = { DEITY = cn_pangu } }
+			flag:cn_xiwangmu = { cdol_pantheon_deity_apply_effect = { DEITY = cn_xiwangmu } }
+			flag:cn_dongwanggong = { cdol_pantheon_deity_apply_effect = { DEITY = cn_dongwanggong } }
+			flag:cn_hou_yi = { cdol_pantheon_deity_apply_effect = { DEITY = cn_hou_yi } }
+			flag:cn_chang_e = { cdol_pantheon_deity_apply_effect = { DEITY = cn_chang_e } }
+			flag:cn_yanluo_wang = { cdol_pantheon_deity_apply_effect = { DEITY = cn_yanluo_wang } }
+			flag:cn_yinyanggong = { cdol_pantheon_deity_apply_effect = { DEITY = cn_yinyanggong } }
+			flag:cn_houtu = { cdol_pantheon_deity_apply_effect = { DEITY = cn_houtu } }
+			flag:cn_wufang_longwang = { cdol_pantheon_deity_apply_effect = { DEITY = cn_wufang_longwang } }
+			flag:cn_sihai_longwang = { cdol_pantheon_deity_apply_effect = { DEITY = cn_sihai_longwang } }
+			flag:cn_leishen = { cdol_pantheon_deity_apply_effect = { DEITY = cn_leishen } }
+			flag:cn_dianmu = { cdol_pantheon_deity_apply_effect = { DEITY = cn_dianmu } }
+			flag:cn_xihe = { cdol_pantheon_deity_apply_effect = { DEITY = cn_xihe } }
+			flag:cn_changxi = { cdol_pantheon_deity_apply_effect = { DEITY = cn_changxi } }
+			flag:cn_dijun = { cdol_pantheon_deity_apply_effect = { DEITY = cn_dijun } }
+			flag:cn_fengbo = { cdol_pantheon_deity_apply_effect = { DEITY = cn_fengbo } }
+			flag:cn_hebo = { cdol_pantheon_deity_apply_effect = { DEITY = cn_hebo } }
+			flag:cn_canshen = { cdol_pantheon_deity_apply_effect = { DEITY = cn_canshen } }
+			flag:cn_caishen = { cdol_pantheon_deity_apply_effect = { DEITY = cn_caishen } }
+			flag:cn_yanshen = { cdol_pantheon_deity_apply_effect = { DEITY = cn_yanshen } }
+			flag:cn_cangjie = { cdol_pantheon_deity_apply_effect = { DEITY = cn_cangjie } }
+			flag:cn_chen_jinggu = { cdol_pantheon_deity_apply_effect = { DEITY = cn_chen_jinggu } }
+			flag:cn_erlang_shen = { cdol_pantheon_deity_apply_effect = { DEITY = cn_erlang_shen } }
+			flag:cn_guanyin = { cdol_pantheon_deity_apply_effect = { DEITY = cn_guanyin } }
+			flag:cn_yidi = { cdol_pantheon_deity_apply_effect = { DEITY = cn_yidi } }
+			flag:cn_longmu = { cdol_pantheon_deity_apply_effect = { DEITY = cn_longmu } }
+			flag:cn_lu_ban = { cdol_pantheon_deity_apply_effect = { DEITY = cn_lu_ban } }
+			flag:cn_mazu = { cdol_pantheon_deity_apply_effect = { DEITY = cn_mazu } }
+			flag:cn_tuotali_tianwang = { cdol_pantheon_deity_apply_effect = { DEITY = cn_tuotali_tianwang } }
+			flag:cn_muzha = { cdol_pantheon_deity_apply_effect = { DEITY = cn_muzha } }
+			flag:cn_jinzha = { cdol_pantheon_deity_apply_effect = { DEITY = cn_jinzha } }
+			flag:cn_nezha = { cdol_pantheon_deity_apply_effect = { DEITY = cn_nezha } }
+			flag:cn_yuexia_laoren = { cdol_pantheon_deity_apply_effect = { DEITY = cn_yuexia_laoren } }
+			flag:cn_zaoshen = { cdol_pantheon_deity_apply_effect = { DEITY = cn_zaoshen } }
+			flag:cn_zhong_kui = { cdol_pantheon_deity_apply_effect = { DEITY = cn_zhong_kui } }
+			flag:cn_fu_lu_sho = { cdol_pantheon_deity_apply_effect = { DEITY = cn_fu_lu_sho } }
+			flag:cn_huxian = { cdol_pantheon_deity_apply_effect = { DEITY = cn_huxian } }
+			flag:jp_izanagi = { cdol_pantheon_deity_apply_effect = { DEITY = jp_izanagi } }
+			flag:jp_izanami = { cdol_pantheon_deity_apply_effect = { DEITY = jp_izanami } }
+			flag:jp_kuninotokotachi = { cdol_pantheon_deity_apply_effect = { DEITY = jp_kuninotokotachi } }
+			flag:jp_amaterasu = { cdol_pantheon_deity_apply_effect = { DEITY = jp_amaterasu } }
+			flag:jp_amenouzume = { cdol_pantheon_deity_apply_effect = { DEITY = jp_amenouzume } }
+			flag:jp_fujin = { cdol_pantheon_deity_apply_effect = { DEITY = jp_fujin } }
+			flag:jp_hachiman = { cdol_pantheon_deity_apply_effect = { DEITY = jp_hachiman } }
+			flag:jp_inari = { cdol_pantheon_deity_apply_effect = { DEITY = jp_inari } }
+			flag:jp_niniginomikoto = { cdol_pantheon_deity_apply_effect = { DEITY = jp_niniginomikoto } }
+			flag:jp_okuninushi = { cdol_pantheon_deity_apply_effect = { DEITY = jp_okuninushi } }
+			flag:jp_omoikane = { cdol_pantheon_deity_apply_effect = { DEITY = jp_omoikane } }
+			flag:jp_omononushi = { cdol_pantheon_deity_apply_effect = { DEITY = jp_omononushi } }
+			flag:jp_raijin = { cdol_pantheon_deity_apply_effect = { DEITY = jp_raijin } }
+			flag:jp_ryujin = { cdol_pantheon_deity_apply_effect = { DEITY = jp_ryujin } }
+			flag:jp_suijin = { cdol_pantheon_deity_apply_effect = { DEITY = jp_suijin } }
+			flag:jp_susanoonomikoto = { cdol_pantheon_deity_apply_effect = { DEITY = jp_susanoonomikoto } }
+			flag:jp_takemikazuchi = { cdol_pantheon_deity_apply_effect = { DEITY = jp_takemikazuchi } }
+			flag:jp_takeminakata = { cdol_pantheon_deity_apply_effect = { DEITY = jp_takeminakata } }
+			flag:jp_toyotamahime = { cdol_pantheon_deity_apply_effect = { DEITY = jp_toyotamahime } }
+			flag:jp_tsukuyominomikoto = { cdol_pantheon_deity_apply_effect = { DEITY = jp_tsukuyominomikoto } }
+			flag:jp_yatagarasu = { cdol_pantheon_deity_apply_effect = { DEITY = jp_yatagarasu } }
+			flag:jp_amenominakanushi = { cdol_pantheon_deity_apply_effect = { DEITY = jp_amenominakanushi } }
+			flag:jp_takamimusubi = { cdol_pantheon_deity_apply_effect = { DEITY = jp_takamimusubi } }
+			flag:jp_kamimusubi = { cdol_pantheon_deity_apply_effect = { DEITY = jp_kamimusubi } }
+			flag:jp_amenokoyane = { cdol_pantheon_deity_apply_effect = { DEITY = jp_amenokoyane } }
+			flag:jp_amenotajikarao = { cdol_pantheon_deity_apply_effect = { DEITY = jp_amenotajikarao } }
+			flag:jp_kuebiko = { cdol_pantheon_deity_apply_effect = { DEITY = jp_kuebiko } }
+			flag:jp_kojin = { cdol_pantheon_deity_apply_effect = { DEITY = jp_kojin } }
+			flag:jp_hoderi = { cdol_pantheon_deity_apply_effect = { DEITY = jp_hoderi } }
+			flag:jp_amenohoakari = { cdol_pantheon_deity_apply_effect = { DEITY = jp_amenohoakari } }
+			flag:jp_amatsumikaboshi = { cdol_pantheon_deity_apply_effect = { DEITY = jp_amatsumikaboshi } }
+			flag:jp_amatsumara = { cdol_pantheon_deity_apply_effect = { DEITY = jp_amatsumara } }
+			flag:jp_kukurihime = { cdol_pantheon_deity_apply_effect = { DEITY = jp_kukurihime } }
+			flag:jp_kuraokami = { cdol_pantheon_deity_apply_effect = { DEITY = jp_kuraokami } }
+			flag:jp_kuzuryu = { cdol_pantheon_deity_apply_effect = { DEITY = jp_kuzuryu } }
+			flag:jp_sarutahiko = { cdol_pantheon_deity_apply_effect = { DEITY = jp_sarutahiko } }
+			flag:jp_wakahirume = { cdol_pantheon_deity_apply_effect = { DEITY = jp_wakahirume } }
+			flag:jp_konohanasakuyahime = { cdol_pantheon_deity_apply_effect = { DEITY = jp_konohanasakuyahime } }
+			flag:jp_oyamatsumi = { cdol_pantheon_deity_apply_effect = { DEITY = jp_oyamatsumi } }
+			flag:jp_myoken = { cdol_pantheon_deity_apply_effect = { DEITY = jp_myoken } }
+			flag:jp_aizen = { cdol_pantheon_deity_apply_effect = { DEITY = jp_aizen } }
+			flag:jp_amida = { cdol_pantheon_deity_apply_effect = { DEITY = jp_amida } }
+			flag:jp_daruma = { cdol_pantheon_deity_apply_effect = { DEITY = jp_daruma } }
+			flag:jp_kannon = { cdol_pantheon_deity_apply_effect = { DEITY = jp_kannon } }
+			flag:jp_jizo = { cdol_pantheon_deity_apply_effect = { DEITY = jp_jizo } }
+			flag:jp_yakushi = { cdol_pantheon_deity_apply_effect = { DEITY = jp_yakushi } }
+			flag:jp_benzaiten = { cdol_pantheon_deity_apply_effect = { DEITY = jp_benzaiten } }
+			flag:jp_bishamonten = { cdol_pantheon_deity_apply_effect = { DEITY = jp_bishamonten } }
+			flag:jp_daikokuten = { cdol_pantheon_deity_apply_effect = { DEITY = jp_daikokuten } }
+			flag:jp_ebisu = { cdol_pantheon_deity_apply_effect = { DEITY = jp_ebisu } }
+			flag:jp_fukurokuju = { cdol_pantheon_deity_apply_effect = { DEITY = jp_fukurokuju } }
+			flag:jp_kichijoten = { cdol_pantheon_deity_apply_effect = { DEITY = jp_kichijoten } }
+			flag:koreanic_haneunim = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_haneunim } }
+			flag:koreanic_hwanung = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_hwanung } }
+			flag:koreanic_dangun = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_dangun } }
+			flag:koreanic_jumong = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_jumong } }
+			flag:koreanic_magohalmi = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_magohalmi } }
+			flag:koreanic_barigongju = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_barigongju } }
+			flag:koreanic_gangnim = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_gangnim } }
+			flag:koreanic_pungbaek = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_pungbaek } }
+			flag:koreanic_yeongdeung_halmang = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_yeongdeung_halmang } }
+			flag:koreanic_jacheongbi = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_jacheongbi } }
+			flag:koreanic_onari = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_onari } }
+			flag:koreanic_duduri = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_duduri } }
+			flag:koreanic_gameunjang_ari = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_gameunjang_ari } }
+			flag:koreanic_gunung = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_gunung } }
+			flag:koreanic_golmaegi = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_golmaegi } }
+			flag:koreanic_gamang = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_gamang } }
+			flag:koreanic_hogubyeolseong = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_hogubyeolseong } }
+			flag:koreanic_geollipsin = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_geollipsin } }
+			flag:koreanic_jeseok = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_jeseok } }
+			flag:koreanic_yeonma = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_yeonma } }
+			flag:koreanic_dokkaebi = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_dokkaebi } }
+			flag:koreanic_yeongdeung = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_yeongdeung } }
+			flag:koreanic_mireuk = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_mireuk } }
+			flag:koreanic_sejon = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_sejon } }
+			flag:koreanic_sansin = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_sansin } }
+			flag:koreanic_seonang = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_seonang } }
+			flag:koreanic_sugumaegi = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_sugumaegi } }
+			flag:koreanic_baeseonang = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_baeseonang } }
+			flag:koreanic_bonhyang = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_bonhyang } }
+			flag:koreanic_bugun = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_bugun } }
+			flag:koreanic_bulsahalmeoni = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_bulsahalmeoni } }
+			flag:koreanic_changbussi = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_changbussi } }
+			flag:koreanic_seolmundaehalmang = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_seolmundaehalmang } }
+			flag:koreanic_seongju = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_seongju } }
+			flag:koreanic_teoju = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_teoju } }
+			flag:koreanic_jowang = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_jowang } }
+			flag:koreanic_samsin = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_samsin } }
+			flag:koreanic_daegam = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_daegam } }
+			flag:koreanic_chilseong = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_chilseong } }
+			flag:koreanic_eop = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_eop } }
+			flag:koreanic_yongwang = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_yongwang } }
+			flag:koreanic_umasin = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_umasin } }
+			flag:koreanic_munsin = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_munsin } }
+			flag:koreanic_cheuksin = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_cheuksin } }
+			flag:koreanic_cheollyung = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_cheollyung } }
+			flag:koreanic_josang = { cdol_pantheon_deity_apply_effect = { DEITY = koreanic_josang } }
+			flag:arabic_al_ilah = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_al_ilah } }
+			flag:arabic_al_uzza = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_al_uzza } }
+			flag:arabic_al_lat = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_al_lat } }
+			flag:arabic_manat = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_manat } }
+			flag:arabic_dushara = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_dushara } }
+			flag:arabic_manaf = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_manaf } }
+			flag:arabic_nuha = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_nuha } }
+			flag:arabic_al_kutbay = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_al_kutbay } }
+			flag:arabic_asira = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_asira } }
+			flag:arabic_awal = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_awal } }
+			flag:arabic_azizos = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_azizos } }
+			flag:arabic_quzah = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_quzah } }
+			flag:arabic_ara = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_ara } }
+			flag:arabic_abgal = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_abgal } }
+			flag:arabic_aglibol = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_aglibol } }
+			flag:arabic_al_qaum = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_al_qaum } }
+			flag:arabic_atarsamain = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_atarsamain } }
+			flag:arabic_baalshamin = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_baalshamin } }
+			flag:arabic_bel = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_bel } }
+			flag:arabic_hubal = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_hubal } }
+			flag:arabic_suwa = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_suwa } }
+			flag:arabic_theandrios = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_theandrios } }
+			flag:arabic_wadd = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_wadd } }
+			flag:arabic_malakbel = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_malakbel } }
+			flag:arabic_orotalt = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_orotalt } }
+			flag:arabic_ruda = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_ruda } }
+			flag:arabic_sad = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_sad } }
+			flag:arabic_yarhibol = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_yarhibol } }
+			flag:arabic_isaf_naila = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_isaf_naila } }
+			flag:arabic_kahl = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_kahl } }
+			flag:arabic_almaqah = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_almaqah } }
+			flag:arabic_amm = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_amm } }
+			flag:arabic_anbay = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_anbay } }
+			flag:arabic_athtar = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_athtar } }
+			flag:arabic_dhat_badan = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_dhat_badan } }
+			flag:arabic_haubas = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_haubas } }
+			flag:arabic_talab = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_talab } }
+			flag:arabic_qaynan = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_qaynan } }
+			flag:arabic_basamum = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_basamum } }
+			flag:arabic_dhul_khalasa = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_dhul_khalasa } }
+			flag:arabic_haukim = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_haukim } }
+			flag:arabic_nasr = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_nasr } }
+			flag:arabic_sin = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_sin } }
+			flag:arabic_yauq = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_yauq } }
+			flag:arabic_yaghuth = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_yaghuth } }
+			flag:arabic_yatha = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_yatha } }
+			flag:arabic_shams = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_shams } }
+			flag:arabic_dhu_samui = { cdol_pantheon_deity_apply_effect = { DEITY = arabic_dhu_samui } }
+		}
+
+ 		add_piety = {
+ 			value =	cdol_pantheon_cost_script_value
+ 			multiply = -1
+ 		}
+	}
+}
+
+cdol_treverian_pantheon_unlock = {
+	scope = character
+	is_shown = {
+		OR = {
+			AND = {
+				OR = {
+					rite = rite:cdol_leananic
+					rite = rite:insular_celtic
+					faith = { has_doctrine_parameter = unreformed } 
+					faith.religion = { is_in_family = rf_pagan }
+				}
+				OR = {
+					AND = {
+						any_sub_realm_county = { 
+							count >= 9
+							title_province = { geographical_region = cdol_belgica_celtic_region }
+						}
+						completely_controls = title:c_trier
+					}
+					trigger_if = {
+						limit = { is_landless_adventurer = yes }
+						root.domicile.domicile_location.county = {
+							title_province = {
+								geographical_region = cdol_belgica_celtic_region
+							}
+						}
+					}
+				}
+			}
+			has_character_flag = cdol_treverian_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}		
+	}
+}
+
+cdol_treverian_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_treverian_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_treverian_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_treverian_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_treverian_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_treverian_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_treverian_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_treverian_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_celtiberian_pantheon_unlock = {
+	scope = character
+	is_shown = {
+		OR = {	
+			AND = {
+				OR = {
+					rite = rite:cdol_leananic
+					rite = rite:insular_celtic
+					faith = { has_doctrine_parameter = unreformed } 
+					faith.religion = { is_in_family = rf_pagan }
+				}
+				OR = {
+					any_sub_realm_county = { 
+						count >= 4
+						title_province = { geographical_region = custom_roman_hispania }
+					}
+					trigger_if = {
+						limit = { is_landless_adventurer = yes }
+						root.domicile.domicile_location.county = {
+							title_province = {
+								geographical_region = custom_roman_hispania
+							}
+						}
+					}
+				}
+			}
+			has_character_flag = cdol_celtiberian_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+cdol_celtiberian_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_celtiberian_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_celtiberian_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_celtiberian_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_celtiberian_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_celtiberian_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_celtiberian_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_celtiberian_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_brythonic_pantheon_unlock = {
+	scope = character
+	is_shown = {
+		OR = {
+			culture = { has_cultural_pillar = heritage_brythonic } 
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				root.domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_brythonic } 
+			}
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				root.domicile.domicile_location.county = {
+					title_province = {
+						geographical_region = custom_wales
+					}
+				}
+			}
+			AND = {
+				OR = {
+					rite = rite:cdol_leananic
+					rite = rite:insular_celtic
+					faith = { has_doctrine_parameter = unreformed } 
+					faith.religion = { is_in_family = rf_pagan }
+				}
+				any_sub_realm_county = { # Navia worship was widespread in Hispania even when they're radically different
+					count >= 6
+					title_province = { geographical_region = custom_wales }
+				}
+			}
+			has_character_flag = cdol_brythonic_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+cdol_brythonic_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_brythonic_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_brythonic_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_brythonic_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_brythonic_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_brythonic_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_brythonic_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_brythonic_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_hellenic_pantheon_unlock = {
+	scope = character
+	is_shown = {
+		OR = {
+			culture = { has_cultural_pillar = heritage_byzantine }
+			culture = { has_cultural_pillar = heritage_ancient_greek }
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				root.domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_byzantine }
+			}
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				root.domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_ancient_greek }
+			}
+			AND = {
+				religion = religion:hellenism_religion
+				NOT = { culture = { has_cultural_pillar = heritage_latin } }
+			}
+			AND = {
+				NOT = { culture = { has_cultural_pillar = heritage_latin } }
+				OR = {
+					rite = rite:cdol_serpentine
+					rite = rite:cdol_eosphoros
+					faith = { has_doctrine_parameter = unreformed }
+					faith.religion = { is_in_family = rf_pagan }
+				}
+				any_sub_realm_county = {
+					title_province = {
+						OR = {
+							geographical_region = ghw_region_greece
+							geographical_region = ghw_region_thessalonika
+							geographical_Region = custom_k_epirus
+						}
+					}
+					OR = {
+						culture = culture:greek
+						culture = { has_cultural_pillar = heritage_ancient_greek }
+					}
+				}
+			}
+			has_character_flag = cdol_hellenic_pantheon_enabled
+			this = character:cdol_aspasia
+			this = character:CdolCleopatraVII
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+cdol_hellenic_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			OR = {
+				is_target_in_global_variable_list = {
+					name = dol_pantheon_hellenic_deities
+					target = var:pantheon_deity_01
+				}
+				AND = {
+					NOT = { culture = { has_cultural_pillar = heritage_latin } }
+					is_target_in_global_variable_list = {
+						name = dol_pantheon_hellenic_roman_deities
+						target = var:pantheon_deity_01
+					}
+				}
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_hellenic_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			OR = {
+				is_target_in_global_variable_list = {
+					name = dol_pantheon_hellenic_deities
+					target = var:pantheon_deity_02
+				}
+				AND = {
+					NOT = { culture = { has_cultural_pillar = heritage_latin } }
+					is_target_in_global_variable_list = {
+						name = dol_pantheon_hellenic_roman_deities
+						target = var:pantheon_deity_02
+					}
+				}
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_hellenic_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			OR = {
+				is_target_in_global_variable_list = {
+					name = dol_pantheon_hellenic_deities
+					target = var:pantheon_deity_03
+				}
+				AND = {
+					NOT = { culture = { has_cultural_pillar = heritage_latin } }
+					is_target_in_global_variable_list = {
+						name = dol_pantheon_hellenic_roman_deities
+						target = var:pantheon_deity_03
+					}
+				}
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_hellenic_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			OR = {
+				is_target_in_global_variable_list = {
+					name = dol_pantheon_hellenic_deities
+					target = var:pantheon_deity_04
+				}
+				AND = {
+					NOT = { culture = { has_cultural_pillar = heritage_latin } }
+					is_target_in_global_variable_list = {
+						name = dol_pantheon_hellenic_roman_deities
+						target = var:pantheon_deity_04
+					}
+				}
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_roman_pantheon_unlock = {
+	scope = character
+	is_shown = {
+		OR = {
+			culture = { has_cultural_pillar = heritage_latin }
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				root.domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_latin }
+			}
+			AND = {
+				NOT = { culture = { has_cultural_pillar = heritage_byzantine } }
+				OR = {
+					rite = rite:cdol_serpentine
+					rite = rite:cdol_eosphoros
+					faith = { has_doctrine_parameter = unreformed }
+					faith.religion = { is_in_family = rf_pagan }
+				}
+				any_sub_realm_county = {
+					OR = {
+						AND = {	
+							title_province = {
+								geographical_region = world_europe_south_italy
+							}
+							culture = { has_cultural_pillar = heritage_latin }
+						}
+						culture = culture:roman
+					}
+				}
+			}
+			has_character_flag = cdol_roman_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+cdol_roman_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_roman_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_roman_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_roman_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_roman_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_roman_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_roman_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_roman_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_norse_pantheon_unlock = {
+	scope = character
+	is_shown = {
+		OR = {
+			culture = { has_cultural_pillar = heritage_north_germanic }
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				root.domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_north_germanic }
+			}
+			
+			OR = {
+				religion = religion:germanic_religion
+				AND = {
+					faith.religion = { is_in_family = rf_pagan }
+					any_sub_realm_county = {
+						AND = {	
+							title_province = {
+								OR = { 
+									geographical_region = ghw_region_scandinavia
+									geographical_region = dlc_fp1_region_western_adventure_targets_iceland_isles
+								}
+							}
+							culture = { has_cultural_pillar = heritage_north_germanic }
+						}
+					}					
+				}
+			}
+			has_character_flag = cdol_norse_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+cdol_norse_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_norse_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_norse_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_norse_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_norse_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_norse_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_norse_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_norse_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_special_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_special_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_special_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_special_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_special_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_special_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_special_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_special_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_zoroastrian_pantheon_unlock = {
+	scope = character
+	is_shown = {
+		OR = {
+			religion = religion:zoroastrianism_religion
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				root.domicile.domicile_location.county.religion = religion:zoroastrianism_religion
+			}
+			AND = {
+				OR = {
+					faith = { has_doctrine_parameter = unreformed } 
+					faith.religion = { is_in_family = rf_pagan }
+					religion = religion:zoroastrianism_religion
+				}
+				capital_province = {
+					geographical_region = world_middle_east_persia
+				}
+			}
+			has_character_flag = cdol_zoroastrian_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+cdol_pantheon_piety_req_sgui_01 = {
+	scope = character
+	is_shown = {
+		piety >= cdol_pantheon_cost_script_value
+	}
+	is_valid = {
+		trigger_if = {
+			limit = { has_variable = pantheon_deity_01 }
+			piety >= cdol_pantheon_cost_script_value
+		}
+		trigger_else = {}
+	}
+}
+
+cdol_pantheon_piety_req_sgui_02 = {
+	scope = character
+	is_shown = {
+		piety >= cdol_pantheon_cost_script_value
+	}
+	is_valid = {
+		trigger_if = {
+			limit = { has_variable = pantheon_deity_02 }
+			piety >= cdol_pantheon_cost_script_value
+		}
+		trigger_else = {}
+	}
+}
+
+cdol_pantheon_piety_req_sgui_03 = {
+	scope = character
+	is_shown = {
+		piety >= cdol_pantheon_cost_script_value
+	}
+	is_valid = {
+		trigger_if = {
+			limit = { has_variable = pantheon_deity_03 }
+			piety >= cdol_pantheon_cost_script_value
+		}
+		trigger_else = {}
+	}
+}
+
+cdol_pantheon_piety_req_sgui_04 = {
+	scope = character
+	is_shown = {
+		piety >= cdol_pantheon_cost_script_value
+	}
+	is_valid = {
+		trigger_if = {
+			limit = { has_variable = pantheon_deity_04 }
+			piety >= cdol_pantheon_cost_script_value
+		}
+		trigger_else = {}
+	}
+}
+
+cdol_latin_heritage_check_sgui = {
+	scope = character
+	is_valid = {
+		culture = { has_cultural_pillar = heritage_latin }
+	}
+}
+
+cdol_hellenic_name_list_roman_equi_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			culture = { has_cultural_pillar = heritage_latin }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_hellenic_roman_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_hellenic_name_list_roman_equi_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			culture = { has_cultural_pillar = heritage_latin }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_hellenic_roman_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_hellenic_name_list_roman_equi_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			culture = { has_cultural_pillar = heritage_latin }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_hellenic_roman_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_hellenic_name_list_roman_equi_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			culture = { has_cultural_pillar = heritage_latin }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_hellenic_roman_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+
+cdol_slavic_common_pantheon_unlock = {
+	scope = character
+	is_shown = {
+		OR = {
+			culture = { has_cultural_pillar = heritage_south_slavic }
+			culture = { has_cultural_pillar = heritage_west_slavic }
+			culture = { has_cultural_pillar = heritage_east_slavic }
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				OR = {
+					root.domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_south_slavic }
+					root.domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_west_slavic }
+					root.domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_east_slavic }
+				}
+			}
+			
+			OR = {
+				religion = religion:slavic_religion
+				AND = {
+					faith.religion = { is_in_family = rf_pagan }
+					any_sub_realm_county = {
+						AND = {	
+							title_province = {
+								geographical_region = custom_slavia
+							}
+							OR = {
+								culture = { has_cultural_pillar = heritage_south_slavic }
+								culture = { has_cultural_pillar = heritage_west_slavic }
+								culture = { has_cultural_pillar = heritage_east_slavic }
+							}
+						}
+					}					
+				}
+			}
+			has_character_flag = cdol_slavic_west_pantheon_enabled
+			has_character_flag = cdol_slavic_east_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+cdol_slavic_west_pantheon_unlock = {
+	scope = character
+	is_shown = {
+		OR = {
+			culture = { has_cultural_pillar = heritage_west_slavic }
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				root.domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_west_slavic }
+			}
+			
+			OR = {
+				religion = religion:slavic_religion
+				AND = {
+					faith.religion = { is_in_family = rf_pagan }
+					any_sub_realm_county = {
+						AND = {	
+							title_province = {
+								geographical_region = custom_west_slavia
+							}
+							culture = { has_cultural_pillar = heritage_west_slavic }
+						}
+					}					
+				}
+			}
+			has_character_flag = cdol_slavic_west_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+# Counts South Slavic too, just for convenience
+cdol_slavic_east_pantheon_unlock = {
+	scope = character
+	is_shown = {
+		OR = {
+			culture = { has_cultural_pillar = heritage_south_slavic }
+			culture = { has_cultural_pillar = heritage_east_slavic }
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				OR = {
+					root.domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_south_slavic }
+					root.domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_east_slavic }
+				}
+			}
+			
+			OR = {
+				religion = religion:slavic_religion
+				AND = {
+					faith.religion = { is_in_family = rf_pagan }
+					any_sub_realm_county = {
+						AND = {	
+							title_province = {
+								OR = {
+									geographical_region = custom_south_slavia
+									geographical_region = ghw_region_russia
+								}
+							}
+							OR = {
+								culture = { has_cultural_pillar = heritage_south_slavic }
+								culture = { has_cultural_pillar = heritage_east_slavic }
+							}
+						}
+					}					
+				}
+			}
+			has_character_flag = cdol_slavic_east_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+cdol_slavic_common_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_slavic_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_slavic_common_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_slavic_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_slavic_common_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_slavic_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_slavic_common_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_slavic_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+cdol_slavic_west_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_slavic_west_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_slavic_west_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_slavic_west_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_slavic_west_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_slavic_west_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_slavic_west_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_slavic_west_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_slavic_east_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_slavic_east_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_slavic_east_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_slavic_east_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_slavic_east_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_slavic_east_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_slavic_east_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_slavic_east_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_baltic_pantheon_unlock = {
+	scope = character
+	is_shown = {
+		OR = {
+			culture = { has_cultural_pillar = heritage_baltic }
+			culture = { has_cultural_pillar = language_baltic }
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				OR = {
+					root.domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_baltic }
+					root.domicile.domicile_location.county.culture = { has_cultural_pillar = language_baltic }
+				}
+			}
+			
+			OR = {
+				religion = religion:baltic_religion
+				AND = {
+					faith.religion = { is_in_family = rf_pagan }
+					any_sub_realm_county = {
+						AND = {	
+							title_province = {
+								geographical_region = ghw_region_baltic
+							}
+							OR = {
+								culture = { has_cultural_pillar = heritage_baltic }
+								culture = { has_cultural_pillar = language_baltic }
+							}
+						}
+					}					
+				}
+			}
+			has_character_flag = cdol_baltic_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+cdol_baltic_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_baltic_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_baltic_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_baltic_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_baltic_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_baltic_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_baltic_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_baltic_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_tengri_pantheon_unlock = {
+	scope = character
+	is_shown = {
+		OR = {
+			culture = { has_cultural_pillar = heritage_turkic }
+			culture = { has_cultural_pillar = heritage_mongolic }
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				OR = {
+					root.domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_turkic }
+					root.domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_mongolic }
+				}
+			}
+			
+			OR = {
+				religion = religion:tengrism_religion
+				rite = rite:cdol_tengri_umayism
+				AND = {
+					faith.religion = { is_in_family = rf_pagan }
+					any_sub_realm_county = {
+						AND = {	
+							title_province = {
+								geographical_region = world_steppe
+							}
+							OR = {
+								culture = { has_cultural_pillar = heritage_turkic }
+								culture = { has_cultural_pillar = heritage_mongolic }
+							}
+						}
+					}					
+				}
+			}
+			has_character_flag = cdol_tengri_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+cdol_tengri_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_tengri_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_tengri_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_tengri_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_tengri_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_tengri_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_tengri_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_tengri_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_finnic_pantheon_unlock = {
+	scope = character
+	is_shown = {
+		OR = {
+			culture = { has_cultural_pillar = heritage_balto_finnic }
+			culture = { has_cultural_pillar = heritage_ugro_permian }
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				OR = {
+					root.domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_balto_finnic }
+					root.domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_ugro_permian }
+				}
+			}
+			
+			OR = {
+				religion = religion:finno_ugric_religion
+				AND = {
+					faith.religion = { is_in_family = rf_pagan }
+					any_sub_realm_county = {
+						AND = {	
+							title_province = {
+								geographical_region = ghw_region_finland_&_estonia
+							}
+							OR = {
+								culture = { has_cultural_pillar = heritage_balto_finnic }
+								culture = { has_cultural_pillar = heritage_ugro_permian }
+							}
+						}
+					}					
+				}
+			}
+			has_character_flag = cdol_finnic_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+cdol_finnic_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_finnic_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_finnic_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_finnic_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_finnic_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_finnic_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_finnic_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_finnic_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+# 0.15 - Christianity
+
+cdol_christianity_pantheon_unlock = {
+	scope = character
+	is_shown = {
+		OR = {
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				root.domicile.domicile_location.county.faith.religion = religion:christianity_religion
+			}
+			
+			OR = {
+				faith = { has_tenet = tenet_christian_syncretism }
+				religion = religion:christianity_religion
+				AND = {
+					faith.religion = { is_in_family = rf_pagan }
+					any_sub_realm_county = {
+						faith.religion = religion:christianity_religion
+					}					
+				}
+			}
+			has_character_flag = cdol_christianity_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+cdol_christianity_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_christianity_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_christianity_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_christianity_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_christianity_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_christianity_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_christianity_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_christianity_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+## Judaism
+
+cdol_judaism_pantheon_unlock = {
+	scope = character
+	is_shown = {
+		OR = {
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				root.domicile.domicile_location.county.faith.religion = religion:judaism_religion
+			}
+			
+			OR = {
+				faith = { has_tenet = tenet_jewish_syncretism }
+				religion = religion:judaism_religion
+				AND = {
+					faith.religion = { is_in_family = rf_pagan }
+					any_sub_realm_county = {
+						faith.religion = religion:judaism_religion
+					}					
+				}
+			}
+			has_character_flag = cdol_judaism_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+
+cdol_judaism_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_judaism_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_judaism_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_judaism_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_judaism_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_judaism_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_judaism_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_judaism_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+# Zoroastrian
+
+# cdol_zoroastrian_pantheon_unlock = {
+	# scope = character
+	# is_shown = {
+		# OR = {
+			# trigger_if = {
+				# limit = { is_landless_adventurer = yes }
+				# root.domicile.domicile_location.county.faith.religion = religion:zoroastrianism_religion
+			# }
+# 			
+			# OR = {
+				# religion = religion:zoroastrianism_religion
+				# AND = {
+					# faith.religion = { is_in_family = rf_pagan }
+					# any_sub_realm_county = {
+						# faith.religion = religion:zoroastrianism_religion
+					# }					
+				# }
+			# }
+			# has_character_flag = cdol_zoroastrian_pantheon_enabled
+			# has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		# }
+	# }
+# }
+
+cdol_zoroastrian_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_zoroastrian_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_zoroastrian_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_zoroastrian_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_zoroastrian_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_zoroastrian_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_zoroastrian_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_zoroastrian_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+#Jain
+
+cdol_jain_pantheon_unlock = {
+	scope = character
+	is_shown = {
+		OR = {
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				root.domicile.domicile_location.county.faith.religion = religion:jainism_religion
+			}
+			
+			OR = {
+				faith = { has_tenet = tenet_eastern_syncretism }
+				religion = religion:jainism_religion
+				AND = {
+					faith.religion = { is_in_family = rf_pagan }
+					any_sub_realm_county = {
+						faith.religion = religion:jainism_religion
+					}					
+				}
+			}
+			has_character_flag = cdol_jain_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+cdol_jain_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_jain_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_jain_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_jain_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_jain_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_jain_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_jain_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_jain_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+
+# Hinduism
+
+cdol_hindu_pantheon_unlock = {
+	scope = character
+	is_shown = {
+		OR = {
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				root.domicile.domicile_location.county.faith.religion = religion:hinduism_religion
+			}
+			
+			OR = {
+				faith = { has_tenet = tenet_eastern_syncretism }
+				religion = religion:hinduism_religion
+				AND = {
+					faith.religion = { is_in_family = rf_pagan }
+					any_sub_realm_county = {
+						faith.religion = religion:hinduism_religion
+					}					
+				}
+			}
+			has_character_flag = cdol_hindu_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+cdol_hindu_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_hindu_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_hindu_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_hindu_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_hindu_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_hindu_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_hindu_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_hindu_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+# Theravada
+
+cdol_theravada_pantheon_unlock = { # No elegant way to check if a faith descends from Theravada yet.
+	scope = character
+	is_shown = {
+		OR = {
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				root.domicile.domicile_location.county.faith = faith:theravada_faith
+			}
+			
+			OR = {
+				faith = { has_tenet = tenet_eastern_syncretism }
+				faith = faith:theravada_faith
+				AND = {
+					faith.religion = { is_in_family = rf_pagan }
+					any_sub_realm_county = {
+						faith = faith:theravada_faith
+					}					
+				}
+			}
+			has_character_flag = cdol_theravada_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+cdol_theravada_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_theravada_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_theravada_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_theravada_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_theravada_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_theravada_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_theravada_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_theravada_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+
+# Mahayana
+
+cdol_mahayana_pantheon_unlock = { # More of a "not-Theravada" check, so Vajrayana is also eligible for these
+	scope = character
+	is_shown = {
+		OR = {
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				root.domicile.domicile_location.county.faith.religion = religion:buddhism_religion
+				NOT = {
+					root.domicile.domicile_location.county.faith = faith:theravada_faith
+				}
+			}
+			
+			OR = {
+				faith = { has_tenet = tenet_eastern_syncretism }
+				AND = {
+					NOT = { faith = faith:theravada_faith }
+					faith.religion = religion:buddhism_religion
+				}
+				AND = {
+					faith.religion = { is_in_family = rf_pagan }
+					any_sub_realm_county = {
+						NOT = { faith = faith:theravada_faith }
+						faith.religion = religion:buddhism_religion
+					}					
+				}
+			}
+			has_character_flag = cdol_mahayana_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+cdol_mahayana_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_mahayana_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_mahayana_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_mahayana_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_mahayana_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_mahayana_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_mahayana_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_mahayana_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+
+# Vajrayana
+
+cdol_vajrayana_pantheon_unlock = { # Esoteric Buddhism check
+	scope = character
+	is_shown = {
+		OR = {
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				root.domicile.domicile_location.county.faith.religion = religion:buddhism_religion
+				root.domicile.domicile_location.county.faith = { has_tenet = tenet_esotericism }
+			}
+			
+			OR = {
+				AND = {
+					faith = { has_tenet = tenet_eastern_syncretism }
+					faith = { has_tenet = tenet_esotericism }
+				}
+				AND = {
+					faith = { has_tenet = tenet_esotericism }
+					faith.religion = religion:buddhism_religion
+				}
+				AND = {
+					faith.religion = { is_in_family = rf_pagan }
+					any_sub_realm_county = {
+						faith = { has_tenet = tenet_esotericism }
+						faith.religion = religion:buddhism_religion
+					}					
+				}
+			}
+			has_character_flag = cdol_vajrayana_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+cdol_vajrayana_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_vajrayana_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_vajrayana_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_vajrayana_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_vajrayana_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_vajrayana_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_vajrayana_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_vajrayana_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+
+# 0.17
+
+cdol_kushite_pantheon_unlock = {
+	scope = character
+	is_shown = {
+		OR = { 
+			# language_sudanic is a bit too off since theoretically it should be Meroitic
+			# but that isn't really a thing, but Meroitic is also hypothesised to be part of the Nilo-Saharan family like Old Nubian and its later derivatives
+			culture = { has_cultural_pillar = language_sudanic } 
+			religion = religion:kushitism_religion
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				root.domicile.domicile_location.county.culture = { has_cultural_pillar = language_sudanic }
+			}
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				root.domicile.domicile_location.county = {
+					title_province = {
+						geographical_region = cdol_nubia_area
+					}
+				}
+			}
+			AND = {
+				OR = {
+					religion = religion:kushitism_religion
+					faith = { has_doctrine_parameter = unreformed } 
+					faith.religion = { is_in_family = rf_pagan }
+				}
+				capital_province = {
+					geographical_region = cdol_nubia_area
+				}
+			}
+			has_character_flag = cdol_kushite_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+cdol_kushite_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_kushite_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_kushite_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_kushite_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_kushite_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_kushite_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_kushite_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_kushite_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+# Yoruba
+
+cdol_yoruba_pantheon_unlock = {
+	scope = character
+	is_shown = {
+		OR = { 
+			culture = { has_cultural_pillar = heritage_yoruba } 
+			culture = { has_cultural_pillar = language_yoruba }
+			religion = religion:west_african_orisha_religion
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				OR = {
+					root.domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_yoruba }
+					root.domicile.domicile_location.county.culture = { has_cultural_pillar = language_yoruba }
+				}
+			}
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				root.domicile.domicile_location.county = {
+					title_province = {
+						geographical_region = cdol_yoruba_area
+					}
+				}
+			}
+			AND = {
+				OR = {
+					religion = religion:west_african_orisha_religion
+					faith = { has_doctrine_parameter = unreformed } 
+					faith.religion = { is_in_family = rf_pagan }
+				}
+				capital_province = {
+					geographical_region = cdol_yoruba_area
+				}
+			}
+			has_character_flag = cdol_yoruba_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+cdol_yoruba_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_yoruba_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_yoruba_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_yoruba_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_yoruba_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_yoruba_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_yoruba_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_yoruba_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+# Egyptian
+
+cdol_egyptian_pantheon_unlock = {
+	scope = character
+	is_shown = {
+		OR = { 
+			culture = { has_cultural_pillar = heritage_egyptian } 
+			culture = { has_cultural_pillar = language_egyptian }
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				OR = {
+					root.domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_egyptian }
+					root.domicile.domicile_location.county.culture = { has_cultural_pillar = language_egyptian }
+				}
+			}
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				root.domicile.domicile_location.county = {
+					title_province = {
+						geographical_region = ghw_region_egypt_et_al
+					}
+				}
+			}
+			AND = {
+				OR = {
+					faith = { has_doctrine_parameter = unreformed } 
+					faith.religion = { is_in_family = rf_pagan }
+				}
+				capital_province = {
+					geographical_region = ghw_region_egypt_et_al
+				}
+			}
+			has_character_flag = cdol_egyptian_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+cdol_egyptian_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			OR = {
+				is_target_in_global_variable_list = {
+					name = dol_pantheon_greco_egyptian_deities
+					target = var:pantheon_deity_01
+				}
+				is_target_in_global_variable_list = {
+					name = dol_pantheon_egyptian_deities
+					target = var:pantheon_deity_01
+				}
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_egyptian_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			OR = {
+				is_target_in_global_variable_list = {
+					name = dol_pantheon_greco_egyptian_deities
+					target = var:pantheon_deity_02
+				}
+				is_target_in_global_variable_list = {
+					name = dol_pantheon_egyptian_deities
+					target = var:pantheon_deity_02
+				}
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_egyptian_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			OR = {
+				is_target_in_global_variable_list = {
+					name = dol_pantheon_greco_egyptian_deities
+					target = var:pantheon_deity_03
+				}
+				is_target_in_global_variable_list = {
+					name = dol_pantheon_egyptian_deities
+					target = var:pantheon_deity_03
+				}
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_egyptian_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			OR = {
+				is_target_in_global_variable_list = {
+					name = dol_pantheon_greco_egyptian_deities
+					target = var:pantheon_deity_04
+				}
+				is_target_in_global_variable_list = {
+					name = dol_pantheon_egyptian_deities
+					target = var:pantheon_deity_04
+				}
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+pantheon_gui_remove_deity_all = {
+	scope = character
+	confirm_title = "cdol_pantheon_gui_remove_deity_all_confirm_title"
+	confirm_text = "cdol_pantheon_gui_remove_deity_all_confirm_text"
+	is_shown = {
+		piety >= cdol_pantheon_cost_script_value_multi
+	}
+	effect = {
+		if = {
+			limit = { piety >= cdol_pantheon_cost_script_value_multi }
+			# do this first, as the multicost relies on variables to count - if you clear before they can't do anything.
+ 			add_piety = {
+ 				value =	cdol_pantheon_cost_script_value_multi
+ 				multiply = -1
+ 			}
+			cdol_clear_pantheon_deity_slot_effect = {
+				NUMBER = 01
+			}
+			cdol_clear_pantheon_deity_slot_effect = {
+				NUMBER = 02
+			}
+			cdol_clear_pantheon_deity_slot_effect = {
+				NUMBER = 03
+			}
+			cdol_clear_pantheon_deity_slot_effect = {
+				NUMBER = 04
+			} 			
+ 		}
+ 		else = {}
+	}
+}
+
+cdol_chinese_pantheon_unlock = {
+	scope = character
+	is_shown = {
+		OR = { 
+			culture = { has_cultural_pillar = heritage_chinese } 
+			culture = { has_cultural_pillar = language_chinese }
+			culture = { has_cultural_tradition = tradition_sinophilic }
+			faith.religion = religion:taoism_religion
+			faith.religion = religion:confucianism_religion
+			# Other sinitic religions, if any
+			faith.religion = { is_in_family = rf_sinitic }
+			# And Celestial government
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				OR = {
+					root.domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_chinese }
+					root.domicile.domicile_location.county.culture = { has_cultural_pillar = language_chinese }
+					root.domicile.domicile_location.county.culture = { has_cultural_tradition = tradition_sinophilic }
+					faith.religion = religion:taoism_religion
+					faith.religion = religion:confucianism_religion
+					# Other sinitic religions, if any
+					faith.religion = { is_in_family = rf_sinitic }
+					# And Celestial government
+				}
+			}
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				root.domicile.domicile_location.county = {
+					title_province = {
+						geographical_region = tgp_china_tributary_region # Tibet for now - include China, SEA and Korea later.
+					}
+				}
+			}
+			AND = {
+				OR = {
+					faith = { has_doctrine_parameter = unreformed } 
+					faith.religion = { is_in_family = rf_pagan }
+					faith.religion = { is_in_family = rf_eastern }
+				}
+				capital_province = {
+					geographical_region = tgp_china_tributary_region # Tibet for now - include China, SEA and Korea later.
+				}
+			}
+			has_character_flag = cdol_chinese_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+cdol_chinese_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_chinese_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_chinese_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_chinese_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_chinese_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_chinese_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_chinese_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_chinese_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+# Japanese
+cdol_japanese_pantheon_unlock = {
+	scope = character
+	is_shown = {
+		OR = { 
+			culture = { has_cultural_pillar = heritage_japonic } 
+			culture = { has_cultural_pillar = language_japonic }
+			faith.religion = religion:shintoism_religion
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				OR = {
+					root.domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_japonic }
+					root.domicile.domicile_location.county.culture = { has_cultural_pillar = language_japonic }
+					faith.religion = religion:shintoism_religion
+				}
+			}
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				root.domicile.domicile_location.county = {
+					title_province = {
+						geographical_region = world_asia_japan # Tibet for now - include China, SEA and Korea later.
+					}
+				}
+			}
+			AND = {
+				OR = {
+					faith = { has_doctrine_parameter = unreformed } 
+					faith.religion = { is_in_family = rf_pagan }
+					faith.religion = { is_in_family = rf_eastern }
+					faith.religion = { is_in_family = rf_sinitic }
+					rite = rite:pundarika
+					rite = rite:mantrayana
+					rite = rite:sukhavati					
+				}
+				capital_province = {
+					geographical_region = world_asia_japan # Tibet for now - include China, SEA and Korea later.
+				}
+			}
+			has_character_flag = cdol_japanese_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+cdol_japanese_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_japanese_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_japanese_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_japanese_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_japanese_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_japanese_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_japanese_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_japanese_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_arabic_pantheon_unlock = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { faith_is_aniconic_trigger = yes }
+			OR = {
+				num_sinful_traits >= 2 # especially naughty bois
+				has_trait = decadent # decadent
+				has_trait = fp3_struggle_detractor # hates the Caliph
+				has_trait = lunatic # insane
+				has_trait = eccentric # weird
+				has_trait = cynical # doesn't give no hoofs about being pious
+				has_trait = heresiarch # leads a heretical sect themselves
+				piety_level <= 0 # Already very sinful
+				AND = {
+					root != faith.religious_head # how is a caliph going to be a naughty boy?
+					# Unless your faith is already considered naughty bois by the Muslim mainstream
+					NOT = { faith = { has_doctrine = muhammad_succession_zandaqa_doctrine } }
+					NOT = { rite = rite:cdol_khadimiyya }
+					NOT = { rite = rite:cdol_siddiqa }
+				}
+			}
+			NOT = { has_trait = zealous }
+		}
+		OR = { 
+			culture = { has_cultural_pillar = heritage_arabic } 
+			# faith.religion = religion:shintoism_religion
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				OR = {
+					root.domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_arabic }
+					faith.religion = religion:shintoism_religion
+				}
+			}
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				root.domicile.domicile_location.county = {
+					title_province = {
+						OR = {
+							geographical_region = world_middle_east_jerusalem
+							geographical_region = world_middle_east_arabia
+						}
+					}
+				}
+			}
+			AND = {
+				OR = {
+					faith = { has_doctrine_parameter = unreformed } 
+					faith.religion = { is_in_family = rf_pagan }		
+				}
+				capital_province = {
+					OR = {
+						geographical_region = world_middle_east_jerusalem
+						geographical_region = world_middle_east_arabia
+					}
+				}
+			}
+			has_character_flag = cdol_arabic_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+cdol_arabic_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_arabic_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_arabic_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_arabic_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_arabic_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_arabic_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_arabic_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_arabic_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_koreanic_pantheon_unlock = {
+	scope = character
+	is_shown = {
+		OR = { 
+			culture = { has_cultural_pillar = heritage_buyeo } 
+			culture = { has_cultural_pillar = heritage_korean }
+			faith.religion = religion:muism_religion
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				OR = {
+					root.domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_buyeo }
+					root.domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_korean }
+					faith.religion = religion:muism_religion
+				}
+			}
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				root.domicile.domicile_location.county = {
+					title_province = {
+						geographical_region = world_asia_korea # Tibet for now - include China, SEA and Korea later.
+					}
+				}
+			}
+			AND = {
+				OR = {
+					faith = { has_doctrine_parameter = unreformed } 
+					faith.religion = { is_in_family = rf_pagan }
+					faith.religion = { is_in_family = rf_eastern }
+					faith.religion = { is_in_family = rf_sinitic }	
+				}
+				capital_province = {
+					geographical_region = world_asia_korea # Tibet for now - include China, SEA and Korea later.
+				}
+			}
+			has_character_flag = cdol_koreanic_pantheon_enabled
+			has_game_rule = cdol_game_setting_tc # you can't do shit with TCs just let people have fun
+		}
+	}
+}
+
+cdol_koreanic_name_list_icon_01 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_01 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_koreanic_deities
+				target = var:pantheon_deity_01
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_koreanic_name_list_icon_02 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_02 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_koreanic_deities
+				target = var:pantheon_deity_02
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_koreanic_name_list_icon_03 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_03 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_koreanic_deities
+				target = var:pantheon_deity_03
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+cdol_koreanic_name_list_icon_04 = {
+	scope = character
+	is_shown = {
+		trigger_if = {
+			limit = { exists = var:pantheon_deity_04 }
+			is_target_in_global_variable_list = {
+				name = dol_pantheon_koreanic_deities
+				target = var:pantheon_deity_04
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+

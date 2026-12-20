@@ -1,0 +1,92 @@
+﻿befriend_critical_success = {
+	on_actions = {
+		cdol_befriend_additions_for_succs
+	}
+	events = {
+		cdol_transformation.0007
+	}
+}
+befriend_success = {
+	on_actions = {
+		cdol_befriend_additions_for_succs
+	}
+	events = {
+		cdol_transformation.0007
+	}
+}
+
+cdol_befriend_additions_for_succs = {
+	trigger = {
+		has_trait = cdol_succubus # Track publics only
+		exists = dynasty
+	}
+	events = {
+		cdol_transformation.0007
+	}
+}
+
+# Lyskorie: DO NOT use `seduce_success` or anything with a `fallback =` argument in it - it will break
+# Sorry. Pope-seducers
+seduce_generic_success = {
+	on_actions = {
+		cdol_seduce_additions_for_succs
+		dol_ntls_seduce_additions_for_foxes
+	}
+}
+
+cdol_seduce_additions_for_succs = {
+	trigger = {
+		has_trait = cdol_succubus # Track publics only
+		exists = dynasty
+	}
+	events = {
+		cdol_transformation.0009
+	}
+}
+# 
+# seduce_success = {
+	# events = {
+		# cdol_transformation.0009
+		# dol_ntls.0021
+	# }
+# }
+
+dol_ntls_seduce_additions_for_foxes = {
+	trigger = {
+		dol_ntls_is_fox_spirit_trigger = yes
+		# Theoretically, the scripted trigger should already include this, but it's here in case I ever come round to implementing secret fox gameplay
+		# has_trait = dol_ntls_fox_spirit
+	}
+	effect = {
+		save_scope_value_as = {
+			name = dol_ntls_on_seduce_xp
+			value = dol_ntls_on_seduce_xp
+		}
+		dol_ntls_add_xp_with_guardrails_effect = { VALUE = scope:dol_ntls_on_seduce_xp }
+		add_dol_ntls_lifestyle_xp = dol_ntls_on_seduce_lifestyle_xp_mult
+	}
+}
+
+court_outcome = {
+	# events = {
+		# dol_on_action.0001
+	# }
+	on_actions = {
+		cdol_romance_outcomes
+	}
+}
+
+cdol_romance_outcomes = {
+	effect = {
+		if = {
+			limit = { has_trait = seducer }
+			add_trait_xp = {
+				trait = seducer
+				track = romance
+				value = {
+					fixed_range = { min = 0.5 max = 1.5 }
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,45 @@
+﻿widget = {
+	name = "cdol_augments_button_widget"
+	parentanchor = left|vcenter
+	widgetanchor = left|vcenter
+	position = { -10 -185 }
+	size = { 60 60 }
+	visible = "[And(And(And( Not( IsPauseMenuShown ), And(And(IsDefaultGUIMode, Character.IsValid), Not(GetVariableSystem.Exists( 'hide_bottom_left_HUD')))), Not( GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('hide_ui_bottom_left_bar').GetValue, '(CFixedPoint)0' ) )), GetPlayer.IsValid)]"
+	layer = bottom
+	using = Animation_ShowHide_Standard
+	
+	button_hud_character_bar = {
+		name = "cdol_augment_button"
+		tooltip = "CDOL_AUGMENT_BUTTON_TOOLTIP"
+		visible = "[And( And( Not( IsPauseMenuShown ), IsDefaultGUIMode ), GetPlayer.IsValid)]"
+		parentanchor = center
+		size = { 50 50 }
+		highlight_icon = {
+			parentanchor = center
+			position = { 0 0 }
+			size = { 50 50 }
+			texture = "gfx/interface/icons/dol_artificer_ring.dds"
+			scale = 0.8
+			glow = {
+				color = { 0 0 0 0.8 }
+				glow_radius = 3
+				using = Glow_Standard
+			}
+		}
+
+		using = tooltip_es
+		tooltip_offset = { 20 0 }
+
+		button_ignore = none
+		click_modifiers = {
+			ondefault = "[GetScriptedGui('dol_augment_artifact_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			onshift = "[GetScriptedGui('dol_refactor_artifact_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		}
+		rightclick_modifiers = {
+			ondefault = "[GetScriptedGui('dol_choose_augment_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			onshift = "[GetScriptedGui('dol_choose_augment_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		}
+		enabled = "[Or(Or(GetScriptedGui('dol_augment_artifact_sgui').IsValid(GuiScope.SetRoot( GetPlayer.MakeScope ).End),GetScriptedGui('dol_refactor_artifact_sgui').IsValid(GuiScope.SetRoot( GetPlayer.MakeScope ).End)),GetScriptedGui('dol_choose_augment_sgui').IsValid(GuiScope.SetRoot( GetPlayer.MakeScope ).End))]"
+	}
+}
+

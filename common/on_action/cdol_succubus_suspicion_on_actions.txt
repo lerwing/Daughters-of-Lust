@@ -1,0 +1,201 @@
+﻿# Sends helpful notifications on global suspicion milestones
+#on_game_start = {
+#	on_actions = { cdol_suspicion_setup_on_action }
+#}
+
+# Creates suspicion counter variable (depreciated)
+#cdol_suspicion_setup_on_action = {
+#	effect = {
+#		set_global_variable = {
+#			name = cdol_succubus_suspicion
+#			value = 1
+#		}
+#	}
+#}
+
+quarterly_playable_pulse = { 
+	on_actions = { 
+		cdol_suspicion_notification_on_action 
+		cdol_suspicion_passive_on_action	
+	}
+}
+
+cdol_suspicion_notification_on_action = {
+	trigger = {
+		NOT = { has_trait = cdol_succubus }
+	}
+	events = {
+		cdol_suspicion.0006 # None
+		cdol_suspicion.0001 # Light
+		cdol_suspicion.0002 # Medium
+		cdol_suspicion.0003 # Severe
+		cdol_suspicion.0004 # You're boned
+	}	
+}
+
+cdol_suspicion_passive_on_action = {
+	trigger = { 
+		is_adult = yes
+		has_variable = cdol_succubus_suspicion
+		root.var:cdol_succubus_suspicion < { value = cdol_succubus_suspicion_threshold_doomsday }
+		cdol_is_succubus_trigger = yes
+		NOT = { has_trait = cdol_succubus }
+		# NOT = { has_character_flag = is_major_revealed_succubus }
+	}
+	events = {
+		cdol_suspicion.0005 # Decay tick
+		cdol_suspicion.0007 # Age tick
+	}
+}
+
+random_yearly_playable_pulse = { # Random events related suspicion management 
+	#trigger = {
+		#basic_is_valid_for_yearly_events_trigger = yes
+	#}
+	#random_on_action = {
+		#chance_of_no_event = {
+			#value = 10
+			#if = {
+				#limit = {
+					#is_ai = yes
+					#highest_held_title_tier < tier_duchy
+				#}
+				#add = 150 # AI counts aren't particularly important
+			#}
+		#}
+		##10 = cdol_succubus_investigation_pulse
+	#}
+	on_actions = {
+		cdol_suspicion_light_events_on_action
+		cdol_suspicion_medium_events_on_action
+		cdol_suspicion_severe_events_on_action
+		cdol_suspicion_doomsday_events_on_action
+		cdol_others_on_action
+	}
+}
+
+cdol_others_on_action = {
+	trigger = {
+		is_adult = yes
+	}
+	random_events = {
+		100 = cdol_suspicion.1021
+		100 = 0
+	}	
+}
+
+cdol_suspicion_light_events_on_action = {
+	trigger = {
+		has_variable = cdol_succubus_suspicion
+		root.var:cdol_succubus_suspicion >= { value = cdol_succubus_suspicion_threshold_light }
+		cdol_is_succubus_trigger = yes
+		NOT = { has_trait = cdol_succubus }
+	}
+
+	random_events = {
+		200 = cdol_suspicion.0251
+		200 = cdol_suspicion.0252
+		200 = cdol_suspicion.0253
+		200 = cdol_suspicion.0254
+		200 = cdol_suspicion.0255
+		50 = cdol_suspicion.0101
+		50 = cdol_suspicion.0107
+		50 = cdol_suspicion.0109
+		50 = cdol_suspicion.0401
+		50 = cdol_suspicion.0901 
+		200 = 0
+	}
+}
+cdol_suspicion_medium_events_on_action = {
+	trigger = {
+		has_variable = cdol_succubus_suspicion
+		root.var:cdol_succubus_suspicion >= { value = cdol_succubus_suspicion_threshold_medium }
+		cdol_is_succubus_trigger = yes
+		NOT = { has_trait = cdol_succubus }
+	}
+
+	random_events = {
+		150 = cdol_suspicion.0251
+		150 = cdol_suspicion.0252
+		150 = cdol_suspicion.0253
+		150 = cdol_suspicion.0254
+		150 = cdol_suspicion.0255
+		60 = cdol_suspicion.0101
+		60 = cdol_suspicion.0107
+		60 = cdol_suspicion.0109
+		60 = cdol_suspicion.0401
+		60 = cdol_suspicion.0901 
+		200 = 0
+	}
+}
+cdol_suspicion_severe_events_on_action = {
+	trigger = {
+		has_variable = cdol_succubus_suspicion
+		root.var:cdol_succubus_suspicion >= { value = cdol_succubus_suspicion_threshold_severe }
+		cdol_is_succubus_trigger = yes
+		NOT = { has_trait = cdol_succubus }
+	}
+
+	random_events = {
+		85 = cdol_suspicion.0251
+		85 = cdol_suspicion.0252
+		85 = cdol_suspicion.0253
+		85 = cdol_suspicion.0254
+		85 = cdol_suspicion.0255
+		100 = cdol_suspicion.0101
+		100 = cdol_suspicion.0107
+		100 = cdol_suspicion.0109
+		100 = cdol_suspicion.0401
+		100 = cdol_suspicion.0701
+		100 = cdol_suspicion.0702
+		100 = cdol_suspicion.0901 
+		135 = 0
+	}
+}
+cdol_suspicion_doomsday_events_on_action = {
+	trigger = {
+		has_variable = cdol_succubus_suspicion
+		root.var:cdol_succubus_suspicion >= { value = cdol_succubus_suspicion_threshold_doomsday }
+		cdol_is_succubus_trigger = yes
+		NOT = { has_trait = cdol_succubus }
+	}
+
+	random_events = {
+		# rates pending for testing
+		100 = cdol_suspicion.0701
+		100 = cdol_suspicion.0702
+		200 = cdol_suspicion.0901 
+		10 = 0
+	}
+}
+
+# cdol_succubus_investigation_pulse = {
+	# trigger = {
+		# cdol_is_succubus_trigger = no
+	# }
+	# random_events = {
+		# 100 = cdol_suspicion.0301
+	# }
+# }
+# 
+# ongoing_succubus_investigation_events = {
+	# trigger = {
+		# is_imprisoned = no
+		# cdol_is_succubus_trigger = no
+	# }
+	# random_events = {
+		# 100 = 0
+		# 100 = cdol_suspicion.0302
+	# }	
+# }
+#cdol_gdh_events_on_action = {
+#	trigger = {
+#		has_global_variable = great_demon_hunt_unlocked
+#	}	
+#	random_events = {
+#		chance_of_no_event = 10
+#
+#		100 = cdol_suspicion.1000
+#
+#	}
+#}

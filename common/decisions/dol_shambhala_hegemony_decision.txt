@@ -1,0 +1,198 @@
+﻿dol_shambhala_hegemony_decision = {
+	ai_check_interval = 120
+	decision_group_type = oaths
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_shambhala.dds" 
+	}
+	desc = dol_shambhala_hegemony_decision_desc
+
+	selection_tooltip = dol_shambhala_hegemony_decision_tooltip
+
+	is_shown = {
+		# Basically the same as was the proclaim shambhala one
+		cdol_is_succubus_trigger = yes
+		#Standard filter checks.
+		is_playable_character = yes
+		exists = dynasty
+		has_game_rule = cdol_game_setting_vanilla
+		OR = {
+			# Carnalitas Dei
+			faith = { has_doctrine = carnd_doctrine_lust_mystical } # Detenetized
+			faith = { has_doctrine = carnd_doctrine_lust_exalted }
+			faith = { has_doctrine = carnd_doctrine_lust_accepted }
+			# Vanilla doctrines
+			faith = { has_tenet = tenet_hedonistic }
+			faith = { has_tenet = tenet_carnal_exaltation }
+			faith = faith:cdol_lilithachakra
+		}
+		OR = {
+			# Lilithachakra
+			faith = faith:cdol_lilithachakra
+			faith.religion = religion:hinduism_religion
+			faith.religion = religion:buddhism_religion
+			faith.religion = religion:jainism_religion
+			faith = { has_tenet = tenet_eastern_syncretism }
+		}
+		#Capital must be in the vague region.
+		capital_county.title_province = {
+			geographical_region = cdol_tibet_shambhala
+		}
+		any_owned_story = {
+			type = dol_shambhala_hegemony_story
+		}
+		primary_title = title:e_cdol_shambhala
+		has_character_flag = dol_shambhala_hegemony_story_war
+	}
+
+	is_valid = {
+		completely_controls_region = cdol_tibet_shambhala
+		#trigger_if = {
+			#limit = { exists = var:shambhala_hegemony_timeout_date }	
+			custom_tooltip = {
+				text = dol_shambhala_hegemony_decision_timeout_date
+			}
+		#}
+
+		trigger_if = {
+			limit = { exists = var:dol_shambhala_hegemony_war_progress }
+			custom_tooltip = {
+				text = dol_shambhala_hegemony_decision_fully_asserted_hegemony
+				var:dol_shambhala_hegemony_war_progress >= 1000
+			}
+		}
+		trigger_else = {
+			always = no
+		}
+		always = no
+	}
+
+	widget = {
+		gui = "decision_view_widget_cdol_shambhala_hegemony_decision"
+		controller = decision_option_list_controller
+		# Don't leave this empty either. Another proverbial offmap coconut
+		decision_to_second_step_button = "dol_void_selection"
+		show_from_start = yes
+		# Believe it or not, this is the proverbial offmap coconut
+		item = { 
+			value = tripartite_division
+			is_shown = {}
+			is_valid = { always = no }
+			current_description = shambhala_tripartite_division
+			localization = shambhala_tripartite_division
+			icon = "gfx/interface/icons/flat_icons/administrative.dds"
+			ai_chance = { value = 100 }
+		}
+	}
+
+	effect = {		
+		custom_description_no_bullet = {
+			text = dol_shambhala_hegemony_war_on_success
+		}
+		custom_tooltip = dol_shambhala_hegemony_war_success
+		custom_description_no_bullet = {
+			text = dol_shambhala_hegemony_war_on_failure
+		}
+		custom_tooltip = dol_shambhala_hegemony_war_failure
+	}
+}
+
+dol_shambhala_hegemony_inward_decision = {
+	ai_check_interval = 120
+	decision_group_type = oaths
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_shambhala.dds" 
+	}
+	desc = dol_shambhala_hegemony_decision_desc
+
+	selection_tooltip = dol_shambhala_hegemony_decision_tooltip
+
+	is_shown = {
+		# Basically the same as was the proclaim shambhala one
+		cdol_is_succubus_trigger = yes
+		#Standard filter checks.
+		is_playable_character = yes
+		exists = dynasty
+		has_game_rule = cdol_game_setting_vanilla
+		OR = {
+			# Carnalitas Dei
+			faith = { has_doctrine = carnd_doctrine_lust_mystical } # Detenetized
+			faith = { has_doctrine = carnd_doctrine_lust_exalted }
+			faith = { has_doctrine = carnd_doctrine_lust_accepted }
+			# Vanilla doctrines
+			faith = { has_tenet = tenet_hedonistic }
+			faith = { has_tenet = tenet_carnal_exaltation }
+			faith = faith:cdol_lilithachakra
+		}
+		OR = {
+			# Lilithachakra
+			faith = faith:cdol_lilithachakra
+			faith.religion = religion:hinduism_religion
+			faith.religion = religion:buddhism_religion
+			faith.religion = religion:jainism_religion
+			faith = { has_tenet = tenet_eastern_syncretism }
+		}
+		#Capital must be in the vague region.
+		capital_county.title_province = {
+			geographical_region = cdol_tibet_shambhala
+		}
+		any_owned_story = {
+			type = dol_shambhala_hegemony_story
+		}
+		primary_title = title:e_cdol_shambhala
+		has_character_flag = dol_shambhala_hegemony_story_inward
+	}
+	
+	widget = {
+		gui = "decision_view_widget_cdol_shambhala_hegemony_inward_decision"
+		controller = decision_option_list_controller
+		decision_to_second_step_button = "SELECT_ACTION"
+		show_from_start = yes
+		item = { 
+			value = cdol_succubus_cheese_produce
+			is_shown = {}
+			is_valid = {
+				cdol_has_sexual_power_trigger = {
+					VALUE = 30
+				}
+				carn_has_very_high_milk_production_trigger = yes 
+			}
+			current_description = succubus_cheese_artifact_desc
+			localization = succubus_cheese_artifact
+			icon = "gfx/interface/icons/artifact/artefact_icons_mystifying_cheese.dds"
+			ai_chance = { value = 100 }
+		}
+	}
+
+	is_valid = {
+		completely_controls_region = cdol_tibet_shambhala
+		trigger_if = {
+			limit = { exists = var:shambhala_hegemony_timeout_date }	
+			custom_tooltip = {
+				text = dol_shambhala_hegemony_decision_timeout_date
+			}
+		}
+
+		trigger_if = {
+			limit = { exists = var:dol_shambhala_hegemony_inward_progress }
+			custom_tooltip = {
+				text = dol_shambhala_hegemony_decision_fully_asserted_hegemony
+				var:dol_shambhala_hegemony_inward_progress >= 1000
+			}
+		}
+		trigger_else = {
+			always = no
+		}
+		always = no
+	}
+
+	effect = {		
+		custom_description_no_bullet = {
+			text = dol_shambhala_hegemony_war_on_success
+		}
+		custom_tooltip = dol_shambhala_hegemony_war_success
+		custom_description_no_bullet = {
+			text = dol_shambhala_hegemony_war_on_failure
+		}
+		custom_tooltip = dol_shambhala_hegemony_war_failure
+	}
+}

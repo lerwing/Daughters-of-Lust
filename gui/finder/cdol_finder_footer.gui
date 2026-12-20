@@ -1,0 +1,37 @@
+﻿types cdol_finder_footer_filters_types {
+    type cdol_finder_filter_load_save_other_value = cdol_finder_dropdown_other_value {
+        blockoverride "size_dropdown" {
+            size = { 155 33 }
+        }
+    }
+
+    type cdol_finder_filter_load_save_selected_value = cdol_finder_dropdown_selected_value {
+        blockoverride "size_dropdown" {
+            size = { 30 33 }
+        }
+    }
+}
+
+types cdol_finder_footer_main_types {
+
+    type cdol_finder_footer = widget  {
+        allow_outside = yes
+        hbox = {
+           
+            margin = { 15 5 }
+            margin_bottom = 10
+            spacing = 5
+            allow_outside = yes
+
+            expand = {}
+
+            text_single = {
+                name = "character_count"
+                datacontext = "[CharacterSelectionList]"
+                text = "cdol_manifest_character_count"
+                default_format = "#low"
+            }
+        }
+        
+    }
+}

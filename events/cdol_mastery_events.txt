@@ -1,0 +1,49 @@
+﻿namespace = cdol_mastery
+
+## 0,18 - Depreciated.
+# cdol_mastery.0001 = {
+	# hidden = yes
+# 
+	# trigger = {
+		# cdol_has_succubus_powers_trigger = yes
+	# }
+# 
+	# immediate = {
+		# save_scope_as = succubus
+# 
+		# change_variable = { # Separate counter to give a bigger trait every 100
+			# name = cdol_succubus_mastery_level_incremental 
+			# add = 1
+		# }
+		# if = { # Cheevos
+			# limit = {
+				# var:cdol_succubus_mastery_level >= 100
+				# is_ai = no
+			# }
+			# set_global_variable = cdol_achievements_03
+		# }
+		# if = {
+			# limit = {
+				# var:cdol_succubus_mastery_level_incremental >= 100 # Ideally this should proc at exactly 100 - though even if it's 1/2 over it shouldn't affect much, you're essentially immortal anyway.
+			# }
+			# add_character_modifier = cdol_succubus_mastery_seasoned # Add first, so the game doesn't boof itself and accidentally kill our succ
+			# remove_all_character_modifier_instances = cdol_succubus_mastery # Effectively removing 100 stacks for one mega-stack
+			# send_interface_message = {
+				# title = cdol_mastery.0001.notification
+				# type = cdol_succubus_event_good
+				# left_icon = this
+			# }
+    		# set_variable = { # Keep track of number of "seasoned" stacks received
+  				# name = cdol_succubus_mastery_seasoned_level
+  				# value = {
+    				# value = var:cdol_succubus_mastery_seasoned_level
+    				# add = 1
+  				# }
+			# }
+    		# change_variable = { # Reset every 100
+				# name = cdol_succubus_mastery_level_incremental 
+				# subtract = 100
+			# }
+		# }
+	# }
+# }

@@ -1,0 +1,9 @@
+﻿dol_succubus_lords_ius_carnalis = {
+	default = no_ius_carnalis
+	cumulative = no
+	flag = realm_law
+	flag = realm_law_no_number
+	flag = realm_no_pass
+	flag = dol_succubus_laws
+	flag = dol_succubus_ius_carnalis
+}

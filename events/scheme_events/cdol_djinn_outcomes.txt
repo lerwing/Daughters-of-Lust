@@ -1,0 +1,1574 @@
+﻿namespace = djinn_outcome
+# Prep event
+djinn_outcome.0001 = {
+	hidden = yes
+
+	immediate = {
+		add_character_flag = { #Only resolve one abduction in the same day
+			flag = is_in_event_djinn_outcome_0001
+			days = 1
+		}
+		trigger_event = djinn_outcome.1000
+	}	
+}
+
+# Outcome - Ready or not?
+djinn_outcome.1000 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = djinn_outcome.1000.title
+	desc = djinn_outcome.1000.desc
+	left_portrait = {
+		character = scope:target
+		animation = personality_zealous
+	}
+	theme = cdol_demonology
+
+	widget = {
+		gui = "event_window_widget_scheme"
+		container = "custom_widgets_container"
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	option = {
+		name = djinn_outcome.1000.a
+		remove_short_term_gold = minor_gold_value
+		djinn_outcome_roll_effect = yes
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = {
+		name = djinn_outcome.1000.b
+		custom_tooltip = do_not_execute_djinn_summon_tooltip
+
+		scope:scheme = {
+			reset_failed_scheme_effect = yes
+		}
+
+		ai_chance = {
+			base = 0
+		}
+		stress_impact = {
+			impatient = medium_stress_impact_gain
+			stubborn = medium_stress_impact_gain
+		}
+	}
+}
+
+# Successful conjuration
+djinn_outcome.1001 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = djinn_outcome.1001.title
+	desc = djinn_outcome.1001.desc
+
+	left_portrait = {
+		character = scope:target
+		animation = personality_zealous
+	}
+	right_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+	theme = cdol_demonology
+
+	immediate = {
+		scope:target = {
+			save_scope_as = demon_possessed
+			add_trait = cdol_djinn
+			custom_tooltip = {
+				text = cdol_djinn_summon_will_summon_random_djinn
+				random_list = {	
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_mahmas } }
+						add_character_flag = cdol_possessed_djinn_mahmas
+						set_global_variable = {
+							name = cdol_possessed_djinn_mahmas
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_munis } }
+						add_character_flag = cdol_possessed_djinn_munis
+						set_global_variable = {
+							name = cdol_possessed_djinn_munis
+							value = scope:target
+						}
+					}
+					50 ={
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_naqiq } }
+						add_character_flag = cdol_possessed_djinn_naqiq
+						set_global_variable = {
+							name = cdol_possessed_djinn_naqiq
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_majid } }
+						add_character_flag = cdol_possessed_djinn_majid
+						set_global_variable = {
+							name = cdol_possessed_djinn_majid
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_jadhbah } }
+						add_character_flag = cdol_possessed_djinn_jadhbah
+						set_global_variable = {
+							name = cdol_possessed_djinn_jadhbah
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_aqel } }
+						add_character_flag = cdol_possessed_djinn_aqel
+						set_global_variable = {
+							name = cdol_possessed_djinn_aqel
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_al-ghul } }
+						add_character_flag = cdol_possessed_djinn_al-ghul
+						set_global_variable = {
+							name = cdol_possessed_djinn_al-ghul
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_sajiz } }
+						add_character_flag = cdol_possessed_djinn_sajiz
+						set_global_variable = {
+							name = cdol_possessed_djinn_sajiz
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_ar-rawah } }
+						add_character_flag = cdol_possessed_djinn_ar-rawah
+						set_global_variable = {
+							name = cdol_possessed_djinn_ar-rawah
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_amdyan } }
+						add_character_flag = cdol_possessed_djinn_amdyan
+						set_global_variable = {
+							name = cdol_possessed_djinn_amdyan
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_latush } }
+						add_character_flag = cdol_possessed_djinn_latush
+						set_global_variable = {
+							name = cdol_possessed_djinn_latush
+							value = scope:target
+						}
+					}
+					50 ={
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_ad-dulat } }
+						add_character_flag = cdol_possessed_djinn_ad-dulat
+						set_global_variable = {
+							name = cdol_possessed_djinn_ad-dulat
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_al-uq } }
+						add_character_flag = cdol_possessed_djinn_al-uq
+						set_global_variable = {
+							name = cdol_possessed_djinn_al-uq
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_danhash } }
+						add_character_flag = cdol_possessed_djinn_danhash
+						set_global_variable = {
+							name = cdol_possessed_djinn_danhash
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_nazjush } }
+						add_character_flag = cdol_possessed_djinn_nazjush
+						set_global_variable = {
+							name = cdol_possessed_djinn_nazjush
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_ad-dabah } }
+						add_character_flag = cdol_possessed_djinn_ad-dabah
+						set_global_variable = {
+							name = cdol_possessed_djinn_ad-dabah
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_al-musrif } }
+						add_character_flag = cdol_possessed_djinn_al-musrif
+						set_global_variable = {
+							name = cdol_possessed_djinn_al-musrif
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_zubaghah } }
+						add_character_flag = cdol_possessed_djinn_zubaghah
+						set_global_variable = {
+							name = cdol_possessed_djinn_zubaghah
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_al-haja } }
+						add_character_flag = cdol_possessed_djinn_al-haja
+						set_global_variable = {
+							name = cdol_possessed_djinn_al-haja
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_al-auiah } }
+						add_character_flag = cdol_possessed_djinn_al-auiah
+						set_global_variable = {
+							name = cdol_possessed_djinn_al-auiah
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_abqar_dhat } }
+						add_character_flag = cdol_possessed_djinn_abqar_dhat
+						set_global_variable = {
+							name = cdol_possessed_djinn_abqar_dhat
+							value = scope:target
+						}
+					}
+					50 ={
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_az-zubdah } }
+						add_character_flag = cdol_possessed_djinn_az-zubdah
+						set_global_variable = {
+							name = cdol_possessed_djinn_az-zubdah
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_al-quah } }
+						add_character_flag = cdol_possessed_djinn_al-quah
+						set_global_variable = {
+							name = cdol_possessed_djinn_al-quah
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_as-sisan } }
+						add_character_flag = cdol_possessed_djinn_as-sisan
+						set_global_variable = {
+							name = cdol_possessed_djinn_as-sisan
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_qelnematah } }
+						add_character_flag = cdol_possessed_djinn_qelnematah
+						set_global_variable = {
+							name = cdol_possessed_djinn_qelnematah
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_fajyan } }
+						add_character_flag = cdol_possessed_djinn_fajyan
+						set_global_variable = {
+							name = cdol_possessed_djinn_fajyan
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_saih } }
+						add_character_flag = cdol_possessed_djinn_saih
+						set_global_variable = {
+							name = cdol_possessed_djinn_saih
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_ar-ruah } }
+						add_character_flag = cdol_possessed_djinn_ar-ruah
+						set_global_variable = {
+							name = cdol_possessed_djinn_ar-ruah
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_al-qarsa } }
+						add_character_flag = cdol_possessed_djinn_al-qarsa
+						set_global_variable = {
+							name = cdol_possessed_djinn_al-qarsa
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_ruimnah } }
+						add_character_flag = cdol_possessed_djinn_ruimnah
+						set_global_variable = {
+							name = cdol_possessed_djinn_ruimnah
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_al-khnamen } }
+						add_character_flag = cdol_possessed_djinn_al-khnamen
+						set_global_variable = {
+							name = cdol_possessed_djinn_al-khnamen
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_habshahesh } }
+						add_character_flag = cdol_possessed_djinn_habshahesh
+						set_global_variable = {
+							name = cdol_possessed_djinn_habshahesh
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_lahif } }
+						add_character_flag = cdol_possessed_djinn_lahif
+						set_global_variable = {
+							name = cdol_possessed_djinn_lahif
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_smahel } }
+						add_character_flag = cdol_possessed_djinn_smahel
+						set_global_variable = {
+							name = cdol_possessed_djinn_smahel
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_beqasmin } }
+						add_character_flag = cdol_possessed_djinn_beqasmin
+						set_global_variable = {
+							name = cdol_possessed_djinn_beqasmin
+							value = scope:target
+						}
+					}
+					50 ={
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_al-junda } }
+						add_character_flag = cdol_possessed_djinn_al-junda
+						set_global_variable = {
+							name = cdol_possessed_djinn_al-junda
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_talyaba } }
+						add_character_flag = cdol_possessed_djinn_talyaba
+						set_global_variable = {
+							name = cdol_possessed_djinn_talyaba
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_sefir } }
+						add_character_flag = cdol_possessed_djinn_sefir
+						set_global_variable = {
+							name = cdol_possessed_djinn_sefir
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_hamudi } }
+						add_character_flag = cdol_possessed_djinn_hamudi
+						set_global_variable = {
+							name = cdol_possessed_djinn_hamudi
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_an-nefis } }
+						add_character_flag = cdol_possessed_djinn_an-nefis
+						set_global_variable = {
+							name = cdol_possessed_djinn_an-nefis
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_hurta } }
+						add_character_flag = cdol_possessed_djinn_hurta
+						set_global_variable = {
+							name = cdol_possessed_djinn_hurta
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_ar-rahiah } }
+						add_character_flag = cdol_possessed_djinn_ar-rahiah
+						set_global_variable = {
+							name = cdol_possessed_djinn_ar-rahiah
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_ad-darban } }
+						add_character_flag = cdol_possessed_djinn_ad-darban
+						set_global_variable = {
+							name = cdol_possessed_djinn_ad-darban
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_al-khataf } }
+						add_character_flag = cdol_possessed_djinn_al-khataf
+						set_global_variable = {
+							name = cdol_possessed_djinn_al-khataf
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_al-wiswas } }
+						add_character_flag = cdol_possessed_djinn_al-wiswas
+						set_global_variable = {
+							name = cdol_possessed_djinn_al-wiswas
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_yed_um_meldem } }
+						add_character_flag = cdol_possessed_djinn_yed_um_meldem
+						set_global_variable = {
+							name = cdol_possessed_djinn_yed_um_meldem
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_az-zuah } }
+						add_character_flag = cdol_possessed_djinn_az-zuah
+						set_global_variable = {
+							name = cdol_possessed_djinn_az-zuah
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_an-nabah } }
+						add_character_flag = cdol_possessed_djinn_an-nabah
+						set_global_variable = {
+							name = cdol_possessed_djinn_an-nabah
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_al-mula } }
+						add_character_flag = cdol_possessed_djinn_al-mula
+						set_global_variable = {
+							name = cdol_possessed_djinn_al-mula
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_al-wiswas_al-akbar } }
+						add_character_flag = cdol_possessed_djinn_al-wiswas_al-akbar
+						set_global_variable = {
+							name = cdol_possessed_djinn_al-wiswas_al-akbar
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_al-khanas } }
+						add_character_flag = cdol_possessed_djinn_al-khanas
+						set_global_variable = {
+							name = cdol_possessed_djinn_al-khanas
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_al-hamqa } }
+						add_character_flag = cdol_possessed_djinn_al-hamqa
+						set_global_variable = {
+							name = cdol_possessed_djinn_al-hamqa
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_hasen } }
+						add_character_flag = cdol_possessed_djinn_hasen
+						set_global_variable = {
+							name = cdol_possessed_djinn_hasen
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_al-masur } }
+						add_character_flag = cdol_possessed_djinn_al-masur
+						set_global_variable = {
+							name = cdol_possessed_djinn_al-masur
+							value = scope:target
+						}
+					}
+					50 ={
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_balem } }
+						add_character_flag = cdol_possessed_djinn_balem
+						set_global_variable = {
+							name = cdol_possessed_djinn_balem
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_shakhya } }
+						add_character_flag = cdol_possessed_djinn_shakhya
+						set_global_variable = {
+							name = cdol_possessed_djinn_shakhya
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_bardun } }
+						add_character_flag = cdol_possessed_djinn_bardun
+						set_global_variable = {
+							name = cdol_possessed_djinn_bardun
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_bezid } }
+						add_character_flag = cdol_possessed_djinn_bezid
+						set_global_variable = {
+							name = cdol_possessed_djinn_bezid
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_maruz } }
+						add_character_flag = cdol_possessed_djinn_maruz
+						set_global_variable = {
+							name = cdol_possessed_djinn_maruz
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_al-mliah } }
+						add_character_flag = cdol_possessed_djinn_al-mliah
+						set_global_variable = {
+							name = cdol_possessed_djinn_al-mliah
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_marweya } }
+						add_character_flag = cdol_possessed_djinn_marweya
+						set_global_variable = {
+							name = cdol_possessed_djinn_marweya
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_al-falija } }
+						add_character_flag = cdol_possessed_djinn_al-falija
+						set_global_variable = {
+							name = cdol_possessed_djinn_al-falija
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_al-watheq } }
+						add_character_flag = cdol_possessed_djinn_al-watheq
+						set_global_variable = {
+							name = cdol_possessed_djinn_al-watheq
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_al-asari } }
+						add_character_flag = cdol_possessed_djinn_al-asari
+						set_global_variable = {
+							name = cdol_possessed_djinn_al-asari
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_luq } }
+						add_character_flag = cdol_possessed_djinn_luq
+						set_global_variable = {
+							name = cdol_possessed_djinn_luq
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_al-marikh } }
+						add_character_flag = cdol_possessed_djinn_al-marikh
+						set_global_variable = {
+							name = cdol_possessed_djinn_al-marikh
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_amer_abu } }
+						add_character_flag = cdol_possessed_djinn_amer_abu
+						set_global_variable = {
+							name = cdol_possessed_djinn_amer_abu
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_al-hilyah } }
+						add_character_flag = cdol_possessed_djinn_al-hilyah
+						set_global_variable = {
+							name = cdol_possessed_djinn_al-hilyah
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_qodsa } }
+						add_character_flag = cdol_possessed_djinn_qodsa
+						set_global_variable = {
+							name = cdol_possessed_djinn_qodsa
+							value = scope:target
+						}
+					}
+					50 ={
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_shrahi } }
+						add_character_flag = cdol_possessed_djinn_shrahi
+						set_global_variable = {
+							name = cdol_possessed_djinn_shrahi
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_maghshaghas } }
+						add_character_flag = cdol_possessed_djinn_maghshaghas
+						set_global_variable = {
+							name = cdol_possessed_djinn_maghshaghas
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_djinn_ashara } }
+						add_character_flag = cdol_possessed_djinn_ashara
+						set_global_variable = {
+							name = cdol_possessed_djinn_ashara
+							value = scope:target
+						}
+					}
+					1 = {
+						trigger = { 
+							NOT = { has_global_variable = cdol_possessed_djinn_sakhr } 
+						}
+						add_character_flag = cdol_possessed_djinn_sakhr
+						set_global_variable = {
+							name = cdol_possessed_djinn_sakhr 
+							value = scope:target
+						}
+					}
+				}	
+				random_list = {
+					100 = {	}
+					80 = {
+						add_trait_xp = {
+							trait = cdol_djinn
+							value = 20
+						}
+					}
+					60 = {
+						add_trait_xp = {
+							trait = cdol_djinn
+							value = 40
+						}
+					}
+					40 = {
+						add_trait_xp = {
+							trait = cdol_djinn
+							value = 60
+						}
+					}
+					20 = {
+						add_trait_xp = {
+							trait = cdol_djinn
+							value = 80
+						}
+					}
+					5 = {
+						add_trait_xp = {
+							trait = cdol_djinn
+							value = 100
+						}
+					}
+				}
+				add_character_modifier = ignores_gender_army_rules
+			}
+		}	
+		hidden_effect = { # Add xp for sorceress track
+			if = {
+				limit = { has_trait = cdol_succubus }
+				random_list = {
+					5 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 6
+						} 
+					}
+					65 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 4
+						}
+					}
+					30 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 2
+						} 
+					}
+				}
+			}
+			if = { 
+				limit = { any_secret = { secret_type = cdol_secret_succubus } }
+				change_variable = { # Count, to increment track xp when trait is finally revealed
+					name = cdol_sorceress_count
+					add = 1
+				}
+			}
+		}	
+	}
+
+	option = {
+		name = djinn_outcome.1001.a
+		root = { add_courtier = scope:target }
+		# Reused the vanilla effect since it does the job.
+		successful_abduct_outcome_event_option_effect = yes 
+		set_global_variable = {
+			name = num_djinn_summoned
+			value = {
+				value = global_var:num_djinn_summoned
+				add = 1
+			}
+		}
+	}
+
+	after = {
+		trigger_event = { # The demon demands sacrifice. # Just reuse the one from Goetia since it's essentially the same thing
+			id = djinn_outcome.2100
+			years = 1
+			delayed = yes
+		}
+	}
+}
+
+# Failed conjuration
+djinn_outcome.1002 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = djinn_outcome.1002.title
+	desc = djinn_outcome.1002.desc
+
+	left_portrait = {
+		character = scope:target
+		animation = worry
+	}
+	right_portrait = {
+		character = root
+		animation = anger
+	}
+	theme = cdol_demonology
+
+
+	option = { # Abandon scheme
+		name = djinn_outcome.1002.a
+		scope:scheme = {
+			end_scheme = yes
+		}
+		stress_impact = {
+			stubborn = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = { # Try again!
+		name = djinn_outcome.1002.b
+		play_music_cue = "mx_cue_stress"
+		custom_tooltip = restart_scheme_tt
+
+		scope:scheme = {
+			reset_failed_scheme_effect = yes
+		}
+
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 200
+				has_trait = stubborn
+			}
+		}
+	}	
+}
+
+djinn_outcome.2000 = {
+	hidden = yes
+
+	trigger = {
+		has_trait = cdol_djinn
+	}
+	
+	immediate = {
+		send_interface_message = {
+			type = cdol_ars_goetia_demonic_paralysis
+			right_icon = this
+			add_stress = {
+				value = minor_stress_impact_loss 	
+				multiply = -1
+				if = {
+					limit = {
+						has_trait_xp = {
+							trait = cdol_djinn
+							value >= 20
+						}
+					}
+					multiply = 2
+				}
+				if = {
+					limit = {
+						has_trait_xp = {
+							trait = cdol_djinn
+							value >= 40
+						}
+					}
+					multiply = 1.6
+				}
+				if = {
+					limit = {
+						has_trait_xp = {
+							trait = cdol_djinn
+							value >= 60
+						}
+					}
+					multiply = 1.2
+				}
+				if = {
+					limit = {
+						has_trait_xp = {
+							trait = cdol_djinn
+							value >= 80
+						}
+					}
+					multiply = 0.8
+				}
+				if = {
+					limit = {
+						has_trait_xp = {
+							trait = cdol_djinn
+							value >= 100
+						}
+					}
+					multiply = 0.4
+				}
+			}
+		}
+	}	
+}
+
+# Demon connection is tenuous and demands sacrifice or it will fuck with the host - direct follow-up from summon ver
+djinn_outcome.2100 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = djinn_outcome.2100.title
+	desc = djinn_outcome.2100.desc
+
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	lower_center_portrait = scope:sacrifice
+	right_portrait = {
+		character = scope:demon_possessed
+		animation = personality_zealous
+	}	
+	theme = cdol_demonology
+
+	trigger = {
+		OR = {
+			any_vassal = {
+				has_trait = cdol_djinn
+				NOT = { has_character_flag = recently_appeased_demon }
+			}
+			any_courtier = {
+				has_trait = cdol_djinn
+				NOT = { has_character_flag = recently_appeased_demon }
+			}
+			any_knight = {
+				has_trait = cdol_djinn
+				NOT = { has_character_flag = recently_appeased_demon }
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { exists = scope:demon_possessed }
+			}
+			every_vassal = {
+				limit = { has_trait = cdol_djinn }
+				add_to_list = demon_list
+			}
+			every_courtier = {
+				limit = { has_trait = cdol_djinn }
+				add_to_list = demon_list
+			}
+			every_knight = {
+				limit = { has_trait = cdol_djinn }
+				add_to_list = demon_list
+			}
+			random_in_list = {
+				list = demon_list
+				save_scope_as = demon_possessed
+			}			
+		}
+		if = {
+			limit = {
+				any_courtier = { 
+					is_female = yes
+					sexyele_is_virgin_trigger = yes 
+					is_adult = yes
+				}
+			}
+			random_courtier = {
+				limit = {
+					is_female = yes
+					sexyele_is_virgin_trigger = yes 					
+					is_adult = yes
+				}
+				save_scope_as = sacrifice
+			}
+		}
+	}
+
+	option = { # Perform an animal sacrifice (by paying money)
+		name = ars_goetia_outcome.2100.a
+		trigger = { gold >= major_gold_value }
+		remove_short_term_gold = major_gold_value
+		scope:demon_possessed = {
+			add_character_flag = {
+				flag = recently_appeased_demon
+				years = 5
+			}
+		}
+	}
+
+	option = { # Sacrifice a virgin (if there is one)
+		name = ars_goetia_outcome.2100.b
+		trigger = { exists = scope:sacrifice }
+		scope:sacrifice = {
+			death = natural
+		}
+		scope:demon_possessed = {
+			add_character_flag = {
+				flag = recently_appeased_demon
+				years = 5
+			}
+		}
+	}
+
+	option = { # Infuse Sexual Power
+		name = ars_goetia_outcome.2100.c
+		trigger = { 
+			cdol_is_succubus_trigger = yes 
+            has_variable = cdol_sexual_power
+			var:cdol_sexual_power > 30
+		}
+		cdol_lose_sexual_power_effect = {
+            VALUE = cdol_inspire_sexual_power_cost
+        }
+        scope:demon_possessed = {
+        	add_character_flag = {
+        		flag = recently_appeased_demon
+        		years = 5
+        	}
+        }
+	}
+
+	option = { # Conduct a Goetic Ritual (lump sum of piety)
+		name = ars_goetia_outcome.2100.d
+		trigger = { piety >= 250 }
+		add_piety = major_piety_loss
+		scope:demon_possessed = {
+			add_character_flag = {
+				flag = recently_appeased_demon
+				years = 5
+			}
+		}
+	}	
+
+	option = { # Hecc no (may have random bad effects on host)
+		name = ars_goetia_outcome.2100.e
+		scope:demon_possessed = {
+			custom_tooltip = {
+				text = djinn_possessed_reprecussions
+				random_list = {
+					# Diseases
+					15 = {
+						contract_disease_effect = { DISEASE = great_pox TREATMENT_EVENT = no }
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:great_pox
+						}
+					}
+					15 = {
+						contract_disease_effect = { DISEASE = leper TREATMENT_EVENT = no }
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:leper
+						}
+					}
+					15 = {
+						contract_disease_effect = { DISEASE = bubonic_plague TREATMENT_EVENT = no }
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:bubonic_plague
+						}
+					}
+					# lol
+					15 = {
+						add_trait = infertile
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:infertile
+						}
+					}
+					# lmao, even
+					5 = {
+						scope:demon_possessed.location = {
+							create_epidemic_outbreak = { type = bubonic_plague intensity = minor }
+						}
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:bubonic_outbreak
+						}
+					}
+					5 = {
+						trigger = {
+							NOT = {
+								has_trait = dick_small_bad_3
+								has_trait = dick_small_good_3
+							}
+						}
+						carn_decrease_dick_size_one_step_effect = yes
+						carn_decrease_dick_size_one_step_effect = yes
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:dick_down
+						}
+					}		
+					5 = {
+						trigger = {
+							NOT = {
+								has_trait = tits_small_bad_3
+								has_trait = tits_small_good_3
+							}
+						}
+						carn_decrease_tits_size_one_step_effect = yes
+						carn_decrease_tits_size_one_step_effect = yes
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:tits_down
+						}
+					}		
+					3 = { 
+						trigger = {
+							NOT = {
+								has_trait = beauty_bad_3
+							}
+						}
+						carn_decrease_beauty_one_step_effect = yes
+						carn_decrease_beauty_one_step_effect = yes
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:beauty_down
+						}
+					}
+					3 = { 
+						trigger = {
+							NOT = {
+								has_trait = intellect_bad_3
+							}
+						}
+						carn_decrease_intellect_one_step_effect = yes
+						carn_decrease_intellect_one_step_effect = yes
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:intellect_down
+						}
+					}
+					3 = { 
+						trigger = {
+							NOT = {
+								has_trait = physique_bad_3
+							}
+						}
+						carn_decrease_physique_one_step_effect = yes
+						carn_decrease_physique_one_step_effect = yes
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:physique_down
+						}
+					}
+					5 = { # Kill after event so that we don't accidentally yeet the variable
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:death
+						}
+					}
+					3 = { # Demon leaves.
+						remove_trait = cdol_djinn
+						set_global_variable = {
+							name = num_djinn_summoned
+							value = {
+								value = global_var:num_djinn_summoned
+								subtract = 1
+							}
+						}	
+						add_trait = possessed_1
+						# Jinn
+						if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_mahmas }
+							remove_character_flag = cdol_possessed_djinn_mahmas
+							remove_global_variable = cdol_possessed_djinn_mahmas
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_munis }
+							remove_character_flag = cdol_possessed_djinn_munis
+							remove_global_variable = cdol_possessed_djinn_munis
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_naqiq }
+							remove_character_flag = cdol_possessed_djinn_naqiq
+							remove_global_variable = cdol_possessed_djinn_naqiq
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_majid }
+							remove_character_flag = cdol_possessed_djinn_majid
+							remove_global_variable = cdol_possessed_djinn_majid
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_jadhbah }
+							remove_character_flag = cdol_possessed_djinn_jadhbah
+							remove_global_variable = cdol_possessed_djinn_jadhbah
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_aqel }
+							remove_character_flag = cdol_possessed_djinn_aqel
+							remove_global_variable = cdol_possessed_djinn_aqel
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_al-ghul }
+							remove_character_flag = cdol_possessed_djinn_al-ghul
+							remove_global_variable = cdol_possessed_djinn_al-ghul
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_sajiz }
+							remove_character_flag = cdol_possessed_djinn_sajiz
+							remove_global_variable = cdol_possessed_djinn_sajiz
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_ar-rawah }
+							remove_character_flag = cdol_possessed_djinn_ar-rawah
+							remove_global_variable = cdol_possessed_djinn_ar-rawah
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_amdyan }
+							remove_character_flag = cdol_possessed_djinn_amdyan
+							remove_global_variable = cdol_possessed_djinn_amdyan
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_latush }
+							remove_character_flag = cdol_possessed_djinn_latush
+							remove_global_variable = cdol_possessed_djinn_latush
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_ad-dulat }
+							remove_character_flag = cdol_possessed_djinn_ad-dulat
+							remove_global_variable = cdol_possessed_djinn_ad-dulat
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_al-uq }
+							remove_character_flag = cdol_possessed_djinn_al-uq
+							remove_global_variable = cdol_possessed_djinn_al-uq
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_danhash }
+							remove_character_flag = cdol_possessed_djinn_danhash
+							remove_global_variable = cdol_possessed_djinn_danhash
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_nazjush }
+							remove_character_flag = cdol_possessed_djinn_nazjush
+							remove_global_variable = cdol_possessed_djinn_nazjush
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_ad-dabah }
+							remove_character_flag = cdol_possessed_djinn_ad-dabah
+							remove_global_variable = cdol_possessed_djinn_ad-dabah
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_al-musrif }
+							remove_character_flag = cdol_possessed_djinn_al-musrif
+							remove_global_variable = cdol_possessed_djinn_al-musrif
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_zubaghah }
+							remove_character_flag = cdol_possessed_djinn_zubaghah
+							remove_global_variable = cdol_possessed_djinn_zubaghah
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_al-haja }
+							remove_character_flag = cdol_possessed_djinn_al-haja
+							remove_global_variable = cdol_possessed_djinn_al-haja
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_al-auiah }
+							remove_character_flag = cdol_possessed_djinn_al-auiah
+							remove_global_variable = cdol_possessed_djinn_al-auiah
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_abqar_dhat }
+							remove_character_flag = cdol_possessed_djinn_abqar_dhat
+							remove_global_variable = cdol_possessed_djinn_abqar_dhat
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_az-zubdah }
+							remove_character_flag = cdol_possessed_djinn_az-zubdah
+							remove_global_variable = cdol_possessed_djinn_az-zubdah
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_al-quah }
+							remove_character_flag = cdol_possessed_djinn_al-quah
+							remove_global_variable = cdol_possessed_djinn_al-quah
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_as-sisan }
+							remove_character_flag = cdol_possessed_djinn_as-sisan
+							remove_global_variable = cdol_possessed_djinn_as-sisan
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_qelnematah }
+							remove_character_flag = cdol_possessed_djinn_qelnematah
+							remove_global_variable = cdol_possessed_djinn_qelnematah
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_fajyan }
+							remove_character_flag = cdol_possessed_djinn_fajyan
+							remove_global_variable = cdol_possessed_djinn_fajyan
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_saih }
+							remove_character_flag = cdol_possessed_djinn_saih
+							remove_global_variable = cdol_possessed_djinn_saih
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_ar-ruah }
+							remove_character_flag = cdol_possessed_djinn_ar-ruah
+							remove_global_variable = cdol_possessed_djinn_ar-ruah
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_al-qarsa }
+							remove_character_flag = cdol_possessed_djinn_al-qarsa
+							remove_global_variable = cdol_possessed_djinn_al-qarsa
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_ruimnah }
+							remove_character_flag = cdol_possessed_djinn_ruimnah
+							remove_global_variable = cdol_possessed_djinn_ruimnah
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_al-khnamen }
+							remove_character_flag = cdol_possessed_djinn_al-khnamen
+							remove_global_variable = cdol_possessed_djinn_al-khnamen
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_habshahesh }
+							remove_character_flag = cdol_possessed_djinn_habshahesh
+							remove_global_variable = cdol_possessed_djinn_habshahesh
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_lahif }
+							remove_character_flag = cdol_possessed_djinn_lahif
+							remove_global_variable = cdol_possessed_djinn_lahif
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_smahel }
+							remove_character_flag = cdol_possessed_djinn_smahel
+							remove_global_variable = cdol_possessed_djinn_smahel
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_beqasmin }
+							remove_character_flag = cdol_possessed_djinn_beqasmin
+							remove_global_variable = cdol_possessed_djinn_beqasmin
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_al-junda }
+							remove_character_flag = cdol_possessed_djinn_al-junda
+							remove_global_variable = cdol_possessed_djinn_al-junda
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_talyaba }
+							remove_character_flag = cdol_possessed_djinn_talyaba
+							remove_global_variable = cdol_possessed_djinn_talyaba
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_sefir }
+							remove_character_flag = cdol_possessed_djinn_sefir
+							remove_global_variable = cdol_possessed_djinn_sefir
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_hamudi }
+							remove_character_flag = cdol_possessed_djinn_hamudi
+							remove_global_variable = cdol_possessed_djinn_hamudi
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_an-nefis }
+							remove_character_flag = cdol_possessed_djinn_an-nefis
+							remove_global_variable = cdol_possessed_djinn_an-nefis
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_hurta }
+							remove_character_flag = cdol_possessed_djinn_hurta
+							remove_global_variable = cdol_possessed_djinn_hurta
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_ar-rahiah }
+							remove_character_flag = cdol_possessed_djinn_ar-rahiah
+							remove_global_variable = cdol_possessed_djinn_ar-rahiah
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_ad-darban }
+							remove_character_flag = cdol_possessed_djinn_ad-darban
+							remove_global_variable = cdol_possessed_djinn_ad-darban
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_al-khataf }
+							remove_character_flag = cdol_possessed_djinn_al-khataf
+							remove_global_variable = cdol_possessed_djinn_al-khataf
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_al-wiswas }
+							remove_character_flag = cdol_possessed_djinn_al-wiswas
+							remove_global_variable = cdol_possessed_djinn_al-wiswas
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_yed_um_meldem }
+							remove_character_flag = cdol_possessed_djinn_yed_um_meldem
+							remove_global_variable = cdol_possessed_djinn_yed_um_meldem
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_az-zuah }
+							remove_character_flag = cdol_possessed_djinn_az-zuah
+							remove_global_variable = cdol_possessed_djinn_az-zuah
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_an-nabah }
+							remove_character_flag = cdol_possessed_djinn_an-nabah
+							remove_global_variable = cdol_possessed_djinn_an-nabah
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_al-mula }
+							remove_character_flag = cdol_possessed_djinn_al-mula
+							remove_global_variable = cdol_possessed_djinn_al-mula
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_al-wiswas_al-akbar }
+							remove_character_flag = cdol_possessed_djinn_al-wiswas_al-akbar
+							remove_global_variable = cdol_possessed_djinn_al-wiswas_al-akbar
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_al-khanas }
+							remove_character_flag = cdol_possessed_djinn_al-khanas
+							remove_global_variable = cdol_possessed_djinn_al-khanas
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_al-hamqa }
+							remove_character_flag = cdol_possessed_djinn_al-hamqa
+							remove_global_variable = cdol_possessed_djinn_al-hamqa
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_hasen }
+							remove_character_flag = cdol_possessed_djinn_hasen
+							remove_global_variable = cdol_possessed_djinn_hasen
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_al-masur }
+							remove_character_flag = cdol_possessed_djinn_al-masur
+							remove_global_variable = cdol_possessed_djinn_al-masur
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_balem }
+							remove_character_flag = cdol_possessed_djinn_balem
+							remove_global_variable = cdol_possessed_djinn_balem
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_shakhya }
+							remove_character_flag = cdol_possessed_djinn_shakhya
+							remove_global_variable = cdol_possessed_djinn_shakhya
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_bardun }
+							remove_character_flag = cdol_possessed_djinn_bardun
+							remove_global_variable = cdol_possessed_djinn_bardun
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_bezid }
+							remove_character_flag = cdol_possessed_djinn_bezid
+							remove_global_variable = cdol_possessed_djinn_bezid
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_maruz }
+							remove_character_flag = cdol_possessed_djinn_maruz
+							remove_global_variable = cdol_possessed_djinn_maruz
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_al-mliah }
+							remove_character_flag = cdol_possessed_djinn_al-mliah
+							remove_global_variable = cdol_possessed_djinn_al-mliah
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_marweya }
+							remove_character_flag = cdol_possessed_djinn_marweya
+							remove_global_variable = cdol_possessed_djinn_marweya
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_al-falija }
+							remove_character_flag = cdol_possessed_djinn_al-falija
+							remove_global_variable = cdol_possessed_djinn_al-falija
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_al-watheq }
+							remove_character_flag = cdol_possessed_djinn_al-watheq
+							remove_global_variable = cdol_possessed_djinn_al-watheq
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_al-asari }
+							remove_character_flag = cdol_possessed_djinn_al-asari
+							remove_global_variable = cdol_possessed_djinn_al-asari
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_luq }
+							remove_character_flag = cdol_possessed_djinn_luq
+							remove_global_variable = cdol_possessed_djinn_luq
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_al-marikh }
+							remove_character_flag = cdol_possessed_djinn_al-marikh
+							remove_global_variable = cdol_possessed_djinn_al-marikh
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_amer_abu }
+							remove_character_flag = cdol_possessed_djinn_amer_abu
+							remove_global_variable = cdol_possessed_djinn_amer_abu
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_al-hilyah }
+							remove_character_flag = cdol_possessed_djinn_al-hilyah
+							remove_global_variable = cdol_possessed_djinn_al-hilyah
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_qodsa }
+							remove_character_flag = cdol_possessed_djinn_qodsa
+							remove_global_variable = cdol_possessed_djinn_qodsa
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_shrahi }
+							remove_character_flag = cdol_possessed_djinn_shrahi
+							remove_global_variable = cdol_possessed_djinn_shrahi
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_maghshaghas }
+							remove_character_flag = cdol_possessed_djinn_maghshaghas
+							remove_global_variable = cdol_possessed_djinn_maghshaghas
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_ashara }
+							remove_character_flag = cdol_possessed_djinn_ashara
+							remove_global_variable = cdol_possessed_djinn_ashara
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_djinn_sakhr }
+							remove_character_flag = cdol_possessed_djinn_sakhr
+							remove_global_variable = cdol_possessed_djinn_sakhr
+						}
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:expelled_demon
+						}
+					}
+					5 = { # nothing, you're lucky. or the dawg in you are powerful enough. or lilith is there for you.
+						modifier = { 
+							add = 10
+							has_trait_xp = {
+								trait = cdol_djinn
+								value >= 20
+							}
+						}	
+						modifier = { 
+							add = 10
+							has_trait_xp = {
+								trait = cdol_djinn
+								value >= 40
+							}
+						}	
+						modifier = { 
+							add = 10
+							has_trait_xp = {
+								trait = cdol_djinn
+								value >= 60
+							}
+						}	
+						modifier = { 
+							add = 15
+							has_trait_xp = {
+								trait = cdol_djinn
+								value >= 80
+							}
+						}	
+						modifier = { 
+							add = 15
+							has_trait_xp = {
+								trait = cdol_djinn
+								value >= 100
+							}
+						}
+						modifier = {
+							add = 9999
+							is_female = yes
+							has_character_flag = cdol_possessed_demon_lilith
+						}						
+					}			
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					scope:demon_possessed = { has_variable = possessed_reprecussions }
+				}
+				trigger_event = { # Uses the same thing from AG since not loc dependant
+					id = ars_goetia_outcome.2101
+					days = 7 
+					delayed = yes
+				}
+			}
+		}
+	}
+}

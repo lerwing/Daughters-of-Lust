@@ -1,0 +1,47 @@
+﻿cdol_succubus_legacy_warmaiden = {
+	icon = cdol_succubus_legacy_commander
+	enemy_hard_casualty_modifier = 0.3
+}
+
+cdol_succubus_legacy_motivator = {
+	icon = cdol_succubus_legacy_commander
+	hard_casualty_modifier = -0.3
+}
+
+cdol_succubus_legacy_procurer = {
+	icon = cdol_succubus_legacy_commander
+	supply_duration = 0.5
+	hostile_county_attrition = -0.5
+}
+
+cdol_succubus_legacy_heartbreaker = {
+	icon = cdol_succubus_legacy_commander
+	siege_phase_time = -0.2
+	min_combat_roll = 2
+	max_combat_roll = 8
+}
+
+cdol_succubus_legacy_sanctifier = {
+	icon = cdol_succubus_legacy_commander
+	tolerance_advantage_mod = 20
+}
+
+cdol_distracted_commander = {
+	icon = martial_negative
+	martial = -10
+}
+
+cdol_distracted_commander_minor = {
+	icon = martial_negative
+	martial = -5
+}
+
+cdol_distracted_knight = {
+	icon = martial_negative
+	prowess = -10
+}
+
+cdol_distracted_knight_minor = {
+	icon = martial_negative
+	prowess = -5
+}

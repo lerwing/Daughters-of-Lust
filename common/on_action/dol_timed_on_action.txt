@@ -1,0 +1,178 @@
+﻿# I know we have another on_game_start in DOL's on_actions but I separate them for the sake of readability - the old one makes me go insane as it is
+on_game_start_after_lobby = {
+	on_actions = {
+		dol_gisele_setup_on_action
+		dol_awra_setup_on_action
+	}
+}
+
+dol_gisele_setup_on_action = {
+	effect = {
+		character:163172 = {
+			change_age = 1
+			add_diplomacy_skill = 2
+			add_intrigue_skill = 2
+			add_learning_skill = 2
+			add_martial_skill = 2
+			add_prowess_skill = 2
+			add_stewardship_skill = 2
+			# copy some nicer appearance, Gisele doesn't have a set appearance and she looks fucking fugly rn
+			copy_inheritable_appearance_from = character:dynamic_gisele
+			# She's also way too thin
+			change_current_weight = 10
+			change_target_weight = 10
+		}
+		if = { # Special historical events for Gisele!
+			limit = {
+				# Louis II of Italy
+				character:30228 ?= { is_alive = yes }
+				# Gisele, Louis's daughter, possibly bastard, and abbess of Brescia
+				## She also dies at like 15-16
+				character:163172 ?= { is_alive = yes }
+				## Gisele's death date, as stipulated by the histories
+				game_start_date < 868.4.28
+				# Makes no sense if you're playing this in AGOT or EK2
+				has_game_rule = cdol_game_setting_vanilla
+				# Must have Roads to Power
+				has_ep3_dlc_trigger = yes
+			}
+			character:30228 ?= {
+				trigger_event = cdol_start_scenario.1201 # Quick blurb about Gisele and choice to play as her.
+			}
+		}	
+	}
+}
+
+dol_awra_setup_on_action = {
+	trigger = {
+		NOT = { has_game_rule = cdol_arwa_content_disabled }
+	}
+	effect = {
+		if = {
+			limit = {
+				# asma
+				character:sulayhid_3 ?= { is_alive = yes }
+				# arwa
+				character:sulayhid_5 ?= { is_alive = yes }
+				# ali_al_sulayhi
+				character:45035 ?= { is_alive = yes }
+				# ahmad_al_sulayhi
+				character:45036 ?= { is_alive = yes }
+				## 1066 bookmark
+				game_start_date < 1067.1.1
+				# Makes no sense if you're playing this in AGOT or EK2
+				has_game_rule = cdol_game_setting_vanilla
+			}
+			# Transfers Ali's titles to Ahmad
+			create_title_and_vassal_change = {
+				type = granted
+				save_scope_as = change
+				add_claim_on_loss = no
+			}
+			character:45035 = {
+				every_held_title = {
+					title_tier >= county
+					change_title_holder = {
+						holder = character:45036
+						change = scope:change
+					}
+				}
+			}
+			resolve_title_and_vassal_change = scope:change
+			# Set PC to Ahmad
+			random_player = {
+				limit = { this = character:45035 }
+				set_player_character = character:45036
+			}
+			# Kill Ali
+			character:45035 = {
+				trigger_event = cdol_start_scenario.1251
+			}
+			# Inform Ahmad (now the player) of Ali's death 
+			character:45036 = {
+				if = {
+					limit = {
+						is_alive = yes
+					}
+					trigger_event = cdol_start_scenario.1252
+				}
+			}
+		}
+		if = {
+			limit = { has_game_rule = cdol_khadimiyya_alignment_own_hof }
+			faith:cdol_khadimiyya = {
+				set_religious_head_title = title:d_khadimist_hof
+			}
+		}
+		if = {
+			limit = { has_game_rule = cdol_khadimiyya_alignment_zandaqa }
+			faith:cdol_khadimiyya = {
+				set_religious_head_title = title:d_khadimist_hof
+				remove_doctrine = muhammad_succession_shia_doctrine
+				add_doctrine = muhammad_succession_zandaqa_doctrine
+			}
+		}
+	}
+}
+
+on_16th_birthday = {
+	on_actions = {
+		dol_gisele_16th_birthday_on_action
+		dol_lust_initiation_on_action
+	}
+}
+
+dol_gisele_16th_birthday_on_action = {
+	trigger = {
+		this = character:163172
+	}
+	effect = {
+		if = {
+			limit = {
+				character:163172 ?= { is_alive = yes }
+				has_game_rule = cdol_game_setting_vanilla
+				has_ep3_dlc_trigger = yes
+			}
+			character:163172 ?= {
+				trigger_event = cdol_start_scenario.1203
+			}
+		}
+	}
+}
+
+dol_lust_initiation_on_action = {
+	trigger = {
+		this.culture = { has_cultural_parameter = adulthood_lust_initiation_rites }
+	}
+	effect = {
+		if = {
+			limit = {
+				number_of_personality_traits <= 3
+				NOT = { has_trait = lustful }
+			}
+			random_relation ?= {
+				type = guardian
+				limit = { 
+					OR = {
+						has_trait = lustful
+						cdol_is_succubus_trigger = yes
+					}
+				}
+				save_scope_as = lustful_guardian
+			}
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = dol_adulthood_lust_initiation_rites
+				add_trait = lustful
+				if = {
+					limit = { exists = scope:lustful_guardian }
+					progress_towards_lover_effect = {
+						REASON = lust_initiation_guardian_reason
+						CHARACTER = scope:lustful_guardian
+						OPINION = default_lover_opinion
+					}
+				}
+			}
+		}
+	}
+}

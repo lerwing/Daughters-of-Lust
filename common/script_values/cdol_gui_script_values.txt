@@ -1,0 +1,79 @@
+﻿cdol_gui_sexual_power = {
+	value = 0
+	if = {
+		limit = { has_variable = cdol_sexual_power }
+		add = var:cdol_sexual_power
+	}
+}
+
+cdol_gui_sexual_mastery = {
+	value = 0
+	if = {
+		limit = { has_variable = cdol_succubus_mastery_level }
+		add = var:cdol_succubus_mastery_level
+	}
+}
+
+cdol_milk_production = {
+	value = 0
+	if = {
+		limit = { has_variable = carn_milk_production }
+		add = var:carn_milk_production
+	}
+}
+
+cdol_pantheon_cost_script_value = {
+	value = 300
+	if = {
+		limit = {
+			root = {
+				has_trait = saint
+			}
+		}
+		subtract = 100
+	}	
+	if = {
+		limit = {
+			root = { has_trait = theologian }
+		}
+		subtract = 150
+	}	
+	if = {
+		limit = {
+			root.faith = { has_tenet = tenet_bhakti }
+		}
+		subtract = 50
+	}
+	#multiply = -1 # Meant to be a cost
+}
+
+cdol_pantheon_cost_script_value_multi = {
+	value = cdol_pantheon_cost_script_value
+	multiply = {
+		value = 0
+		if = {
+			limit = {
+				root = { has_variable = pantheon_deity_01 }
+			}
+			add = 1
+		}
+		if = {
+			limit = {
+				root = { has_variable = pantheon_deity_02 }
+			}
+			add = 1
+		}
+		if = {
+			limit = {
+				root = { has_variable = pantheon_deity_03 }
+			}
+			add = 1
+		}
+		if = {
+			limit = {
+				root = { has_variable = pantheon_deity_04 }
+			}
+			add = 1
+		}
+	}
+}

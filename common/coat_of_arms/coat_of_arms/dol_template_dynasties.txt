@@ -1,0 +1,265 @@
+﻿house_archelys = {
+	pattern="pattern_chief.dds"
+	color1=white
+	color2=blue_light
+	color3=white
+	colored_emblem={
+		color1=yellow_light
+		color2=red
+		color3=red
+		texture="lyskorie_ce_wombtattoo_666.dds"
+		instance={
+			position={ 0.500000 0.590000 }
+			scale={ 0.810000 0.810000 }
+		}
+
+	}
+
+	colored_emblem={
+		color1=red
+		color2=green
+		color3=yellow
+		texture="ce_laurels.dds"
+		instance={
+			position={ 0.500000 0.150000 }
+			scale={ 0.220000 0.220000 }
+			depth=2.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=yellow_light
+		color2=green
+		color3=yellow
+		texture="ce_fleur.dds"
+		instance={
+			position={ 0.750000 0.150000 }
+			scale={ 0.220000 0.220000 }
+			depth=1.010000
+		}
+
+		instance={
+			position={ 0.250000 0.150000 }
+			scale={ 0.220000 0.220000 }
+			depth=3.010000
+		}
+
+	}
+}
+
+dol_auterveltin = {
+	pattern="pattern_horizontal_split_02.dds"
+	color1=purple
+	color2=white
+	color3=red
+	colored_emblem={
+		color1=blue_light
+		texture="lyskorie_ce_wombtattoo_266.dds"
+		instance={
+			depth=2.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=red
+		texture="lyskorie_ce_wombtattoo_116.dds"
+		instance={
+			position={ 0.800000 0.190000 }
+			scale={ 0.280000 0.280000 }
+		}
+
+		instance={
+			position={ 0.200000 0.190000 }
+			scale={ -0.280000 0.280000 }
+			depth=1.010000
+		}
+
+	}
+}
+
+dol_feats_of_war_1 = {
+	pattern = "pattern_solid.dds"
+	color1 = red_dark
+	color2 = white
+	color3 = black
+	colored_emblem = {
+		texture = "ce_wreath_circle.dds"
+		color1 = yellow
+		color2 = red
+		color3 = blue
+			instance = {
+				position = { 0.5 0.5 }
+				scale = { 0.75 0.75 }
+			}
+	}
+	colored_emblem = {
+		texture = "ce_sword_simple.dds"
+		color1 = yellow
+		color2 = white
+		color3 = blue
+			instance = {
+				position = { 0.5 0.5 }
+				scale = { 0.7 0.7 }
+			}
+	}
+}
+
+dol_feats_of_war_2 = {
+	pattern = "pattern_solid.dds"
+	color1 = red_dark
+	color2 = white
+	color3 = black
+	colored_emblem = {
+		texture = "ce_wreath_circle.dds"
+		color1 = yellow
+		color2 = red
+		color3 = blue
+			instance = {
+				position = { 0.5 0.5 }
+				scale = { 0.75 0.75 }
+			}
+	}
+	colored_emblem = {
+		texture = "ce_sword_simple.dds"
+		color1 = yellow
+		color2 = white
+		color3 = blue
+			instance = {
+				position = { 0.5 0.5 }
+				scale = { 0.7 0.7 }
+				rotation = 35.0
+			}
+	}
+	colored_emblem = {
+		texture = "ce_sword_simple.dds"
+		color1 = yellow
+		color2 = white
+		color3 = blue
+			instance = {
+				position = { 0.5 0.5 }
+				scale = { 0.7 0.7 }
+				rotation = 325.0
+			}
+	}
+}
+
+dol_feats_of_war_3 = {
+	pattern = "pattern_solid.dds"
+	color1 = red_dark
+	color2 = white
+	color3 = black
+	colored_emblem = {
+		texture = "ce_wreath_circle.dds"
+		color1 = yellow
+		color2 = red
+		color3 = blue
+			instance = {
+				position = { 0.5 0.5 }
+				scale = { 0.75 0.75 }
+			}
+	}
+	colored_emblem = {
+		texture = "ce_sword_simple.dds"
+		color1 = yellow
+		color2 = white
+		color3 = blue
+			instance = {
+				position = { 0.5 0.5 }
+				scale = { 0.7 0.7 }
+				rotation = 315.0
+			}
+	}
+	colored_emblem = {
+		texture = "ce_sword_simple.dds"
+		color1 = yellow
+		color2 = white
+		color3 = blue
+			instance = {
+				position = { 0.5 0.5 }
+				scale = { 0.7 0.7 }
+			}
+	}
+	colored_emblem = {
+		texture = "ce_sword_simple.dds"
+		color1 = yellow
+		color2 = white
+		color3 = blue
+			instance = {
+				position = { 0.5 0.5 }
+				scale = { 0.7 0.7 }
+				rotation = 45.0
+			}
+	}
+}
+
+dol_feats_of_war_4 = {
+	pattern = "pattern_solid.dds"
+	color1 = red_dark
+	color2 = white
+	color3 = black
+	colored_emblem = {
+		texture = "ce_wreath_circle.dds"
+		color1 = yellow
+		color2 = red
+		color3 = blue
+			instance = {
+				position = { 0.5 0.5 }
+				scale = { 0.75 0.75 }
+			}
+	}
+	colored_emblem = {
+		texture = "ce_sword_simple.dds"
+		color1 = yellow
+		color2 = white
+		color3 = blue
+			instance = {
+				position = { 0.5 0.5 }
+				scale = { 0.7 0.7 }
+				rotation = 315.0
+			}
+	}
+	colored_emblem = {
+		texture = "ce_sword_simple.dds"
+		color1 = yellow
+		color2 = white
+		color3 = blue
+			instance = {
+				position = { 0.5 0.5 }
+				scale = { 0.7 0.7 }
+				rotation = 45.0
+			}
+	}
+	colored_emblem = {
+		texture = "ce_zulfiqar_and_shield.dds"
+		color1 = yellow
+		color2 = white
+		color3 = blue
+			instance = {
+				position = { 0.5 0.5 }
+				scale = { 0.7 0.7 }
+				rotation = 90.0
+			}
+	}
+	colored_emblem = {
+		texture = "ce_crown_small.dds"
+		color1 = yellow
+		color2 = red
+		color3 = blue
+			instance = {
+				position = { 0.5 0.08 }
+				scale = { 0.25 0.25 }
+			}
+	}
+	colored_emblem = {
+		texture = "ce_crown_small.dds"
+		color1 = yellow
+		color2 = red
+		color3 = blue
+			instance = {
+				position = { 0.5 0.08 }
+				scale = { 0.25 0.25 }
+			}
+	}
+}

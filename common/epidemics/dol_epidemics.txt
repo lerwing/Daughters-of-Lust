@@ -1,0 +1,1094 @@
+﻿@default_tile_multiplier = 0.009702
+
+dol_tits_big_bad = {
+	trait = dol_tits_big_bad
+	color = { 188 12 31 }
+	priority = 3
+
+	shader_data = {
+		strength = 0.7
+		edge_fade = 0.25
+		tile_multiplier = 0.004702
+		texture_index = 0
+		channel = alpha
+	}
+
+	name = {
+		first_valid = {
+			random_valid = {
+				triggered_desc = {
+					trigger = {
+						outbreak_province.county = {
+							culture = { 
+								OR = {
+									has_cultural_pillar = heritage_byzantine
+									has_cultural_pillar = language_greek
+								}
+							}
+						}
+					}
+					desc = dol_aphrodites_boon
+				}
+				triggered_desc = {
+					trigger = {
+						outbreak_province.county = {
+							culture = { 
+								has_cultural_pillar = language_latin
+							}
+						}
+					}
+					desc = dol_venus_boon
+				}
+			}
+			random_valid = {
+				desc = dol_mammarian_pox
+				desc = dol_maidens_bounty_pox
+				desc = dol_bounteous_boon_pox
+				desc = epidemic_rulers_pox
+				desc = epidemic_titled_rulers_pox
+				desc = epidemic_realm_pox
+				desc = epidemic_holder_pox
+			}
+			desc = tits_big_good_3
+		}
+	}
+	
+	on_start = {
+		# LEGITIMACY LOSS FROM EPIDEMIC OUTBREAK
+		epidemic_outbreak_legitimacy_effect = { PROVINCE = root.outbreak_province }
+	}
+
+	on_monthly = {
+		trigger_event = {
+			on_action = epidemic_ongoing_events
+		}
+		trigger_event = {
+			id = dol_epidemics.0003
+		}
+	}
+
+	character_infection_chance = {
+		value = character_infection_chance_default_value
+	}
+
+	can_infect_character = {
+		immune_to_epidemic = { EPIDEMIC = scope:epidemic }
+		# Obviously.
+		is_adult = yes
+		is_female = yes
+	}
+
+	on_character_infected = {
+		if = {
+			limit = {
+				is_commanding_army = yes
+			}
+			trigger_event = epidemic_events.0001 #we infect your army
+		}
+		trigger_event = { id = dol_epidemics.0001 }
+	}
+
+	infection_levels = {
+		10 = {
+			province_modifier = {
+				popular_opinion_add = -2
+				epidemic_travel_danger = 1
+				prosperity_decline = -0.2
+			}	
+		}
+		50 = {
+			province_modifier = {
+				popular_opinion_add = -3
+				epidemic_travel_danger = 2
+				prosperity_decline = -0.5
+			}	
+		}
+		80 = {
+			province_modifier = {
+				monthly_control_change_when_below_baseline_add = -0.1
+				popular_opinion_add = -5
+				epidemic_travel_danger = 5
+				prosperity_decline = -1
+			}
+		}
+	}
+
+	outbreak_intensities = {
+		minor = {
+			outbreak_chance = {
+				value = outbreak_chance_minor_default_value
+				multiply = outbreak_chance_minor_mult_value
+				multiply = recent_epidemics_outbreak_mult_value
+				
+				### NO DLC - We increase the chance to make up for the locked diseases ###
+				if = {
+					limit = {
+						NOT = { has_dlc_feature = legends_of_the_dead }
+					}
+					multiply = 2
+				}
+				if = {
+					limit = {
+						has_game_rule = epidemic_frequency_disabled
+					}
+					multiply = 0
+				}
+				if = {
+					limit = {
+						has_game_rule = cdol_carn_dt_epidemics_disabled
+					}
+					multiply = 0
+				}
+				# Deprioritise these from naturally occuring since too many happening can mess with flow of actual epidemics
+				multiply = 0.1
+			}
+			spread_chance = {
+				value = spread_chance_epidemics_default_value
+				multiply = spread_chance_epidemics_mult_value
+			}
+			max_provinces = { 30 60 }
+
+			infection_duration = {
+				months = { 6 8 }
+			}
+
+			infection_progress_duration = {
+				days = { 80 120 }
+			}
+
+			infection_recovery_duration = {
+				days = { 15 22 }
+			}
+		}
+
+		major = {
+			outbreak_chance = {
+				value = outbreak_chance_major_default_value
+				multiply = outbreak_chance_major_mult_value
+				multiply = recent_epidemics_outbreak_mult_value
+				
+				### NO DLC - We increase the chance to make up for the locked diseases ###
+				if = {
+					limit = {
+						NOT = { has_dlc_feature = legends_of_the_dead }
+					}
+					multiply = 1.5
+				}
+				if = {
+					limit = {
+						has_game_rule = epidemic_frequency_disabled
+					}
+					multiply = 0
+				}
+				if = {
+					limit = {
+						has_game_rule = cdol_carn_dt_epidemics_disabled
+					}
+					multiply = 0
+				}
+				# Deprioritise these from naturally occuring since too many happening can mess with flow of actual epidemics
+				multiply = 0.1
+			}
+			spread_chance = {
+				value = spread_chance_epidemics_default_value
+				multiply = spread_chance_epidemics_mult_value
+			}
+			max_provinces = { 65 110 }
+
+			infection_duration = {
+				months = { 10 20 }
+			}
+
+			infection_progress_duration = {
+				days = { 40 60 }
+			}
+
+			infection_recovery_duration = {
+				days = 25
+			}
+		}
+
+		apocalyptic = {
+			outbreak_chance = {
+				value = outbreak_chance_apocalyptic_default_value
+				multiply = outbreak_chance_apocalyptic_mult_value
+				multiply = recent_epidemics_outbreak_mult_value
+				
+				### NO DLC - We increase the chance to make up for the locked diseases ###
+				if = {
+					limit = {
+						NOT = { has_dlc_feature = legends_of_the_dead }
+					}
+					multiply = 1.25
+				}
+				if = {
+					limit = {
+						has_game_rule = epidemic_frequency_disabled
+					}
+					multiply = 0
+				}
+				if = {
+					limit = {
+						has_game_rule = cdol_carn_dt_epidemics_disabled
+					}
+					multiply = 0
+				}
+				# Deprioritise these from naturally occuring since too many happening can mess with flow of actual epidemics
+				multiply = 0.1
+			}
+			spread_chance = {
+				value = spread_chance_epidemics_default_value
+				multiply = spread_chance_epidemics_mult_value
+			}
+			max_provinces = { 120 180 }
+
+			infection_duration = {
+				months = { 22 40 }
+			}
+			
+			infection_progress_duration = {
+				days = { 15 20 }
+			}
+
+			infection_recovery_duration = {
+				days = { 25 35 }
+			}
+		}
+	}
+	
+	on_province_infected = {
+		cant_touch_this_achievement_effect = yes
+	}
+	
+	on_province_recovered = {
+		county = {
+			remove_isolated_capital_modifiers_effect = yes
+		}
+		add_to_variable_list = {
+			name = epidemic_cooldown
+			target = scope:epidemic.epidemic_type
+			years = 25
+		}
+		set_variable = {
+			name = epidemic_cooldown_general
+			years = 5
+		}
+		# Prosperity event
+		plague_recovery_event_effect = yes
+	}
+}
+
+dol_tits_small_bad = {
+	trait = dol_tits_small_bad
+	color = { 188 122 31 }
+	priority = 3
+
+	shader_data = {
+		strength = 0.7
+		edge_fade = 0.25
+		tile_multiplier = 0.004702
+		texture_index = 0
+		channel = alpha
+	}
+
+	name = {
+		first_valid = {
+			random_valid = {
+				triggered_desc = {
+					trigger = {
+						outbreak_province.county = {
+							culture = { 
+								OR = {
+									has_cultural_pillar = heritage_byzantine
+									has_cultural_pillar = language_greek
+								}
+							}
+						}
+					}
+					desc = dol_aphrodites_curse
+				}
+				triggered_desc = {
+					trigger = {
+						outbreak_province.county = {
+							culture = { 
+								has_cultural_pillar = language_latin
+							}
+						}
+					}
+					desc = dol_venus_curse
+				}
+			}
+			random_valid = {
+				desc = dol_antimammarian_pox
+				desc = dol_maidens_curse_pox
+				desc = epidemic_rulers_pox
+				desc = epidemic_titled_rulers_pox
+				desc = epidemic_realm_pox
+				desc = epidemic_holder_pox
+			}
+			desc = tits_small_good_3
+		}
+	}
+	
+	on_start = {
+		# LEGITIMACY LOSS FROM EPIDEMIC OUTBREAK
+		epidemic_outbreak_legitimacy_effect = { PROVINCE = root.outbreak_province }
+	}
+
+	on_monthly = {
+		trigger_event = {
+			on_action = epidemic_ongoing_events
+		}
+		trigger_event = {
+			id = dol_epidemics.0004
+		}
+	}
+
+	character_infection_chance = {
+		value = character_infection_chance_default_value
+	}
+
+	can_infect_character = {
+		immune_to_epidemic = { EPIDEMIC = scope:epidemic }
+		# Obviously.
+		is_adult = yes
+		is_female = yes
+	}
+
+	on_character_infected = {
+		if = {
+			limit = {
+				is_commanding_army = yes
+			}
+			trigger_event = epidemic_events.0001 #we infect your army
+		}
+		give_epidemic_immunity = { EPIDEMIC = scope:epidemic }
+		trigger_event = { id = dol_epidemics.0002 }
+	}
+
+	infection_levels = {
+		10 = {
+			province_modifier = {
+				popular_opinion_add = -2
+				epidemic_travel_danger = 1
+				prosperity_decline = -0.2
+			}	
+		}
+		50 = {
+			province_modifier = {
+				popular_opinion_add = -3
+				epidemic_travel_danger = 2
+				prosperity_decline = -0.5
+			}	
+		}
+		80 = {
+			province_modifier = {
+				monthly_control_change_when_below_baseline_add = -0.1
+				popular_opinion_add = -5
+				epidemic_travel_danger = 5
+				prosperity_decline = -1
+			}
+		}
+	}
+
+	outbreak_intensities = {
+		minor = {
+			outbreak_chance = {
+				value = outbreak_chance_minor_default_value
+				multiply = outbreak_chance_minor_mult_value
+				multiply = recent_epidemics_outbreak_mult_value
+				
+				### NO DLC - We increase the chance to make up for the locked diseases ###
+				if = {
+					limit = {
+						NOT = { has_dlc_feature = legends_of_the_dead }
+					}
+					multiply = 2
+				}
+				if = {
+					limit = {
+						has_game_rule = epidemic_frequency_disabled
+					}
+					multiply = 0
+				}
+				if = {
+					limit = {
+						has_game_rule = cdol_carn_dt_epidemics_disabled
+					}
+					multiply = 0
+				}
+				# Deprioritise these from naturally occuring since too many happening can mess with flow of actual epidemics
+				multiply = 0.1
+			}
+			spread_chance = {
+				value = spread_chance_epidemics_default_value
+				multiply = spread_chance_epidemics_mult_value
+			}
+			max_provinces = { 30 60 }
+
+			infection_duration = {
+				months = { 6 8 }
+			}
+
+			infection_progress_duration = {
+				days = { 80 120 }
+			}
+
+			infection_recovery_duration = {
+				days = { 15 22 }
+			}
+		}
+
+		major = {
+			outbreak_chance = {
+				value = outbreak_chance_major_default_value
+				multiply = outbreak_chance_major_mult_value
+				multiply = recent_epidemics_outbreak_mult_value
+				
+				### NO DLC - We increase the chance to make up for the locked diseases ###
+				if = {
+					limit = {
+						NOT = { has_dlc_feature = legends_of_the_dead }
+					}
+					multiply = 1.5
+				}
+				if = {
+					limit = {
+						has_game_rule = epidemic_frequency_disabled
+					}
+					multiply = 0
+				}
+				if = {
+					limit = {
+						has_game_rule = cdol_carn_dt_epidemics_disabled
+					}
+					multiply = 0
+				}
+				# Deprioritise these from naturally occuring since too many happening can mess with flow of actual epidemics
+				multiply = 0.1
+			}
+			spread_chance = {
+				value = spread_chance_epidemics_default_value
+				multiply = spread_chance_epidemics_mult_value
+			}
+			max_provinces = { 65 110 }
+
+			infection_duration = {
+				months = { 10 20 }
+			}
+
+			infection_progress_duration = {
+				days = { 40 60 }
+			}
+
+			infection_recovery_duration = {
+				days = 25
+			}
+		}
+
+		apocalyptic = {
+			outbreak_chance = {
+				value = outbreak_chance_apocalyptic_default_value
+				multiply = outbreak_chance_apocalyptic_mult_value
+				multiply = recent_epidemics_outbreak_mult_value
+				
+				### NO DLC - We increase the chance to make up for the locked diseases ###
+				if = {
+					limit = {
+						NOT = { has_dlc_feature = legends_of_the_dead }
+					}
+					multiply = 1.25
+				}
+				if = {
+					limit = {
+						has_game_rule = epidemic_frequency_disabled
+					}
+					multiply = 0
+				}
+				if = {
+					limit = {
+						has_game_rule = cdol_carn_dt_epidemics_disabled
+					}
+					multiply = 0
+				}
+				# Deprioritise these from naturally occuring since too many happening can mess with flow of actual epidemics
+				multiply = 0.1
+			}
+			spread_chance = {
+				value = spread_chance_epidemics_default_value
+				multiply = spread_chance_epidemics_mult_value
+			}
+			max_provinces = { 120 180 }
+
+			infection_duration = {
+				months = { 22 40 }
+			}
+			
+			infection_progress_duration = {
+				days = { 15 20 }
+			}
+
+			infection_recovery_duration = {
+				days = { 25 35 }
+			}
+		}
+	}
+	
+	on_province_infected = {
+		cant_touch_this_achievement_effect = yes
+	}
+	
+	on_province_recovered = {
+		county = {
+			remove_isolated_capital_modifiers_effect = yes
+		}
+		add_to_variable_list = {
+			name = epidemic_cooldown
+			target = scope:epidemic.epidemic_type
+			years = 25
+		}
+		set_variable = {
+			name = epidemic_cooldown_general
+			years = 5
+		}
+		# Prosperity event
+		plague_recovery_event_effect = yes
+	}
+}
+
+# Dick
+
+dol_dick_big_bad = {
+	trait = dol_dick_big_bad
+	color = { 188 12 31 }
+	priority = 3
+
+	shader_data = {
+		strength = 0.7
+		edge_fade = 0.25
+		tile_multiplier = 0.004702
+		texture_index = 0
+		channel = alpha
+	}
+
+	name = {
+		first_valid = {
+			random_valid = {
+				triggered_desc = {
+					trigger = {
+						outbreak_province.county = {
+							culture = { 
+								OR = {
+									has_cultural_pillar = heritage_byzantine
+									has_cultural_pillar = language_greek
+								}
+							}
+						}
+					}
+					desc = dol_priapus_boon
+				}
+			}
+			random_valid = {
+				desc = dol_phallic_plague
+				desc = dol_stallion_pox
+				desc = dol_bounteous_boon_pox
+				desc = epidemic_rulers_pox
+				desc = epidemic_titled_rulers_pox
+				desc = epidemic_realm_pox
+				desc = epidemic_holder_pox
+			}
+			desc = dick_big_good_3
+		}
+	}
+	
+	on_start = {
+		# LEGITIMACY LOSS FROM EPIDEMIC OUTBREAK
+		epidemic_outbreak_legitimacy_effect = { PROVINCE = root.outbreak_province }
+	}
+
+	on_monthly = {
+		trigger_event = {
+			on_action = epidemic_ongoing_events
+		}
+		trigger_event = {
+			id = dol_epidemics.0007
+		}
+	}
+
+	character_infection_chance = {
+		value = character_infection_chance_default_value
+	}
+
+	can_infect_character = {
+		immune_to_epidemic = { EPIDEMIC = scope:epidemic }
+		# Obviously.
+		is_adult = yes
+		is_male = yes
+	}
+
+	on_character_infected = {
+		if = {
+			limit = {
+				is_commanding_army = yes
+			}
+			trigger_event = epidemic_events.0001 #we infect your army
+		}
+		trigger_event = { id = dol_epidemics.0005 }
+	}
+
+	infection_levels = {
+		10 = {
+			province_modifier = {
+				popular_opinion_add = -2
+				epidemic_travel_danger = 1
+				prosperity_decline = -0.2
+			}	
+		}
+		50 = {
+			province_modifier = {
+				popular_opinion_add = -3
+				epidemic_travel_danger = 2
+				prosperity_decline = -0.5
+			}	
+		}
+		80 = {
+			province_modifier = {
+				monthly_control_change_when_below_baseline_add = -0.1
+				popular_opinion_add = -5
+				epidemic_travel_danger = 5
+				prosperity_decline = -1
+			}
+		}
+	}
+
+	outbreak_intensities = {
+		minor = {
+			outbreak_chance = {
+				value = outbreak_chance_minor_default_value
+				multiply = outbreak_chance_minor_mult_value
+				multiply = recent_epidemics_outbreak_mult_value
+				
+				### NO DLC - We increase the chance to make up for the locked diseases ###
+				if = {
+					limit = {
+						NOT = { has_dlc_feature = legends_of_the_dead }
+					}
+					multiply = 2
+				}
+				if = {
+					limit = {
+						has_game_rule = epidemic_frequency_disabled
+					}
+					multiply = 0
+				}
+				if = {
+					limit = {
+						has_game_rule = cdol_carn_dt_epidemics_disabled
+					}
+					multiply = 0
+				}
+				# Deprioritise these from naturally occuring since too many happening can mess with flow of actual epidemics
+				multiply = 0.1
+			}
+			spread_chance = {
+				value = spread_chance_epidemics_default_value
+				multiply = spread_chance_epidemics_mult_value
+			}
+			max_provinces = { 30 60 }
+
+			infection_duration = {
+				months = { 6 8 }
+			}
+
+			infection_progress_duration = {
+				days = { 80 120 }
+			}
+
+			infection_recovery_duration = {
+				days = { 15 22 }
+			}
+		}
+
+		major = {
+			outbreak_chance = {
+				value = outbreak_chance_major_default_value
+				multiply = outbreak_chance_major_mult_value
+				multiply = recent_epidemics_outbreak_mult_value
+				
+				### NO DLC - We increase the chance to make up for the locked diseases ###
+				if = {
+					limit = {
+						NOT = { has_dlc_feature = legends_of_the_dead }
+					}
+					multiply = 1.5
+				}
+				if = {
+					limit = {
+						has_game_rule = epidemic_frequency_disabled
+					}
+					multiply = 0
+				}
+				if = {
+					limit = {
+						has_game_rule = cdol_carn_dt_epidemics_disabled
+					}
+					multiply = 0
+				}
+				# Deprioritise these from naturally occuring since too many happening can mess with flow of actual epidemics
+				multiply = 0.1
+			}
+			spread_chance = {
+				value = spread_chance_epidemics_default_value
+				multiply = spread_chance_epidemics_mult_value
+			}
+			max_provinces = { 65 110 }
+
+			infection_duration = {
+				months = { 10 20 }
+			}
+
+			infection_progress_duration = {
+				days = { 40 60 }
+			}
+
+			infection_recovery_duration = {
+				days = 25
+			}
+		}
+
+		apocalyptic = {
+			outbreak_chance = {
+				value = outbreak_chance_apocalyptic_default_value
+				multiply = outbreak_chance_apocalyptic_mult_value
+				multiply = recent_epidemics_outbreak_mult_value
+				
+				### NO DLC - We increase the chance to make up for the locked diseases ###
+				if = {
+					limit = {
+						NOT = { has_dlc_feature = legends_of_the_dead }
+					}
+					multiply = 1.25
+				}
+				if = {
+					limit = {
+						has_game_rule = epidemic_frequency_disabled
+					}
+					multiply = 0
+				}
+				if = {
+					limit = {
+						has_game_rule = cdol_carn_dt_epidemics_disabled
+					}
+					multiply = 0
+				}
+				# Deprioritise these from naturally occuring since too many happening can mess with flow of actual epidemics
+				multiply = 0.1
+			}
+			spread_chance = {
+				value = spread_chance_epidemics_default_value
+				multiply = spread_chance_epidemics_mult_value
+			}
+			max_provinces = { 120 180 }
+
+			infection_duration = {
+				months = { 22 40 }
+			}
+			
+			infection_progress_duration = {
+				days = { 15 20 }
+			}
+
+			infection_recovery_duration = {
+				days = { 25 35 }
+			}
+		}
+	}
+	
+	on_province_infected = {
+		cant_touch_this_achievement_effect = yes
+	}
+	
+	on_province_recovered = {
+		county = {
+			remove_isolated_capital_modifiers_effect = yes
+		}
+		add_to_variable_list = {
+			name = epidemic_cooldown
+			target = scope:epidemic.epidemic_type
+			years = 25
+		}
+		set_variable = {
+			name = epidemic_cooldown_general
+			years = 5
+		}
+		# Prosperity event
+		plague_recovery_event_effect = yes
+	}
+}
+
+dol_dick_small_bad = {
+	trait = dol_dick_small_bad
+	color = { 188 122 31 }
+	priority = 3
+
+	shader_data = {
+		strength = 0.7
+		edge_fade = 0.25
+		tile_multiplier = 0.004702
+		texture_index = 0
+		channel = alpha
+	}
+
+	name = {
+		first_valid = {
+			random_valid = {
+				triggered_desc = {
+					trigger = {
+						outbreak_province.county = {
+							culture = { 
+								OR = {
+									has_cultural_pillar = heritage_byzantine
+									has_cultural_pillar = language_greek
+								}
+							}
+						}
+					}
+					desc = dol_priapus_curse
+				}
+			}
+			random_valid = {
+				desc = dol_aphallic_affliction
+				desc = epidemic_rulers_pox
+				desc = epidemic_titled_rulers_pox
+				desc = epidemic_realm_pox
+				desc = epidemic_holder_pox
+			}
+			desc = dick_small_good_3
+		}
+	}
+	
+	on_start = {
+		# LEGITIMACY LOSS FROM EPIDEMIC OUTBREAK
+		epidemic_outbreak_legitimacy_effect = { PROVINCE = root.outbreak_province }
+	}
+
+	on_monthly = {
+		trigger_event = {
+			on_action = epidemic_ongoing_events
+		}
+		trigger_event = {
+			id = dol_epidemics.0008
+		}
+	}
+
+	character_infection_chance = {
+		value = character_infection_chance_default_value
+	}
+
+	can_infect_character = {
+		immune_to_epidemic = { EPIDEMIC = scope:epidemic }
+		# Obviously.
+		is_adult = yes
+		is_male = yes
+	}
+
+	on_character_infected = {
+		if = {
+			limit = {
+				is_commanding_army = yes
+			}
+			trigger_event = epidemic_events.0001 #we infect your army
+		}
+		give_epidemic_immunity = { EPIDEMIC = scope:epidemic }
+		trigger_event = { id = dol_epidemics.0006 }
+	}
+
+	infection_levels = {
+		10 = {
+			province_modifier = {
+				popular_opinion_add = -2
+				epidemic_travel_danger = 1
+				prosperity_decline = -0.2
+			}	
+		}
+		50 = {
+			province_modifier = {
+				popular_opinion_add = -3
+				epidemic_travel_danger = 2
+				prosperity_decline = -0.5
+			}	
+		}
+		80 = {
+			province_modifier = {
+				monthly_control_change_when_below_baseline_add = -0.1
+				popular_opinion_add = -5
+				epidemic_travel_danger = 5
+				prosperity_decline = -1
+			}
+		}
+	}
+
+	outbreak_intensities = {
+		minor = {
+			outbreak_chance = {
+				value = outbreak_chance_minor_default_value
+				multiply = outbreak_chance_minor_mult_value
+				multiply = recent_epidemics_outbreak_mult_value
+				
+				### NO DLC - We increase the chance to make up for the locked diseases ###
+				if = {
+					limit = {
+						NOT = { has_dlc_feature = legends_of_the_dead }
+					}
+					multiply = 2
+				}
+				if = {
+					limit = {
+						has_game_rule = epidemic_frequency_disabled
+					}
+					multiply = 0
+				}
+				if = {
+					limit = {
+						has_game_rule = cdol_carn_dt_epidemics_disabled
+					}
+					multiply = 0
+				}
+				# Deprioritise these from naturally occuring since too many happening can mess with flow of actual epidemics
+				multiply = 0.1
+			}
+			spread_chance = {
+				value = spread_chance_epidemics_default_value
+				multiply = spread_chance_epidemics_mult_value
+			}
+			max_provinces = { 30 60 }
+
+			infection_duration = {
+				months = { 6 8 }
+			}
+
+			infection_progress_duration = {
+				days = { 80 120 }
+			}
+
+			infection_recovery_duration = {
+				days = { 15 22 }
+			}
+		}
+
+		major = {
+			outbreak_chance = {
+				value = outbreak_chance_major_default_value
+				multiply = outbreak_chance_major_mult_value
+				multiply = recent_epidemics_outbreak_mult_value
+				
+				### NO DLC - We increase the chance to make up for the locked diseases ###
+				if = {
+					limit = {
+						NOT = { has_dlc_feature = legends_of_the_dead }
+					}
+					multiply = 1.5
+				}
+				if = {
+					limit = {
+						has_game_rule = epidemic_frequency_disabled
+					}
+					multiply = 0
+				}
+				if = {
+					limit = {
+						has_game_rule = cdol_carn_dt_epidemics_disabled
+					}
+					multiply = 0
+				}
+				# Deprioritise these from naturally occuring since too many happening can mess with flow of actual epidemics
+				multiply = 0.1
+			}
+			spread_chance = {
+				value = spread_chance_epidemics_default_value
+				multiply = spread_chance_epidemics_mult_value
+			}
+			max_provinces = { 65 110 }
+
+			infection_duration = {
+				months = { 10 20 }
+			}
+
+			infection_progress_duration = {
+				days = { 40 60 }
+			}
+
+			infection_recovery_duration = {
+				days = 25
+			}
+		}
+
+		apocalyptic = {
+			outbreak_chance = {
+				value = outbreak_chance_apocalyptic_default_value
+				multiply = outbreak_chance_apocalyptic_mult_value
+				multiply = recent_epidemics_outbreak_mult_value
+				
+				### NO DLC - We increase the chance to make up for the locked diseases ###
+				if = {
+					limit = {
+						NOT = { has_dlc_feature = legends_of_the_dead }
+					}
+					multiply = 1.25
+				}
+				if = {
+					limit = {
+						has_game_rule = epidemic_frequency_disabled
+					}
+					multiply = 0
+				}
+				if = {
+					limit = {
+						has_game_rule = cdol_carn_dt_epidemics_disabled
+					}
+					multiply = 0
+				}
+				# Deprioritise these from naturally occuring since too many happening can mess with flow of actual epidemics
+				multiply = 0.1
+			}
+			spread_chance = {
+				value = spread_chance_epidemics_default_value
+				multiply = spread_chance_epidemics_mult_value
+			}
+			max_provinces = { 120 180 }
+
+			infection_duration = {
+				months = { 22 40 }
+			}
+			
+			infection_progress_duration = {
+				days = { 15 20 }
+			}
+
+			infection_recovery_duration = {
+				days = { 25 35 }
+			}
+		}
+	}
+	
+	on_province_infected = {
+		cant_touch_this_achievement_effect = yes
+	}
+	
+	on_province_recovered = {
+		county = {
+			remove_isolated_capital_modifiers_effect = yes
+		}
+		add_to_variable_list = {
+			name = epidemic_cooldown
+			target = scope:epidemic.epidemic_type
+			years = 25
+		}
+		set_variable = {
+			name = epidemic_cooldown_general
+			years = 5
+		}
+		# Prosperity event
+		plague_recovery_event_effect = yes
+	}
+}

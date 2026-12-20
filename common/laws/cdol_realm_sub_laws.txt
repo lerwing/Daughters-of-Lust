@@ -1,0 +1,121 @@
+﻿	no_ius_carnalis = {
+		law_group_type = dol_succubus_lords_ius_carnalis
+		index = 0
+
+		can_keep = {
+			realm_law_use_camp_purpose = no
+			is_landed = yes
+			OR = {
+				culture = { has_cultural_parameter = cdol_succubus_lords_sexual_tributary }
+				dynasty ?= { has_dynasty_perk = cdol_lustborn_divinity_5 }
+			}
+		}
+		can_have = {
+			realm_law_use_camp_purpose = no
+			is_landed = yes
+			OR = {
+				culture = { has_cultural_parameter = cdol_succubus_lords_sexual_tributary }
+				dynasty ?= { has_dynasty_perk = cdol_lustborn_divinity_5 }
+			}
+		}
+		modifier = {
+		}
+		can_pass = {
+			# cdol_is_succubus_trigger = no
+		}
+		# can_title_have = { 
+			# holder.culture = { has_cultural_parameter = cdol_succubus_lords_sexual_tributary }
+		# }
+		can_realm_have = { 
+			OR = {
+				culture = { has_cultural_parameter = cdol_succubus_lords_sexual_tributary }
+				dynasty ?= { has_dynasty_perk = cdol_lustborn_divinity_5 }
+			}
+		}
+		on_after_pass = { 
+			every_vassal = {
+				limit = {
+					is_adult = yes
+					# Baronies are too irrelevant.
+					highest_held_title_tier >= tier_county
+					NOT = { has_character_modifier = cdol_has_paid_ius_carnalis_modifier }
+					has_character_modifier = cdol_has_not_paid_ius_carnalis_modifier
+				}
+				remove_character_modifier = cdol_has_not_paid_ius_carnalis_modifier
+			}
+		}
+		should_start_with = { always = no }
+		should_show_for_title = { always = no }
+	}
+
+	ius_carnalis = {
+		law_group_type = dol_succubus_lords_ius_carnalis
+		index = 1
+		flag = outerworld_grace_bonus
+		can_keep = {
+			realm_law_use_camp_purpose = no
+			is_landed = yes
+			OR = {
+				culture = { has_cultural_parameter = cdol_succubus_lords_sexual_tributary }
+				trigger_if = {
+					limit = { is_independent_ruler = no }
+					liege.culture = { has_cultural_parameter = cdol_succubus_lords_sexual_tributary }
+				}
+				dynasty ?= { has_dynasty_perk = cdol_lustborn_divinity_5 }
+			}
+		}
+		can_have = {
+			realm_law_use_camp_purpose = no
+			is_landed = yes
+			OR = {
+				cdol_is_succubus_trigger = yes
+				dynasty ?= { has_dynasty_perk = cdol_lustborn_divinity_5 }
+			}
+			highest_held_title_tier >= tier_duchy
+			OR = {
+				culture = { has_cultural_parameter = cdol_succubus_lords_sexual_tributary }
+				trigger_if = {
+					limit = { is_independent_ruler = no }
+					liege.culture = { has_cultural_parameter = cdol_succubus_lords_sexual_tributary }
+				}
+				dynasty ?= { has_dynasty_perk = cdol_lustborn_divinity_5 }
+			}
+		}
+		modifier = {
+			courtly_opinion = -10
+			parochial_opinion = -10
+			tyranny_gain_mult = 0.1
+			intrigue = 1
+		}
+		# can_title_have = { 
+			# OR = {
+				# holder.culture = { has_cultural_parameter = cdol_succubus_lords_sexual_tributary }
+				# trigger_if = {
+					# limit = { holder = { is_independent_ruler = no } }
+					# holder.liege.culture = { has_cultural_parameter = cdol_succubus_lords_sexual_tributary }
+				# }
+			# }
+		# }
+		can_realm_have = { 
+			OR = {
+				culture = { has_cultural_parameter = cdol_succubus_lords_sexual_tributary }
+				dynasty ?= { has_dynasty_perk = cdol_lustborn_divinity_5 }
+				trigger_if = {
+					limit = { is_independent_ruler = no }
+					liege.culture = { has_cultural_parameter = cdol_succubus_lords_sexual_tributary }
+				}
+			}
+		}
+		should_start_with = { always = no }
+		should_show_for_title = { always = no }
+		on_after_pass = { 
+			every_vassal = {
+				limit = {
+					is_adult = yes
+					# Baronies are too irrelevant.
+					highest_held_title_tier >= tier_county
+				}
+				add_character_modifier = { modifier = cdol_has_not_paid_ius_carnalis_modifier }
+			}
+		}
+	}

@@ -1,0 +1,305 @@
+﻿diplomacy_per_stress_level = {
+	decimals = 1
+	prefix = MOD_DIPLOMACY_PREFIX
+}
+
+martial_per_stress_level = {
+	decimals = 1
+	prefix = MOD_MARTIAL_PREFIX
+}
+
+stewardship_per_stress_level = {
+	decimals = 1
+	prefix = MOD_STEWARDSHIP_PREFIX
+}
+
+intrigue_per_stress_level = {
+	decimals = 1
+	prefix = MOD_INTRIGUE_PREFIX
+}
+
+learning_per_stress_level = {
+	decimals = 1
+	prefix = MOD_LEARNING_PREFIX
+}
+
+prowess_per_stress_level = {
+	decimals = 1
+	prefix = MOD_PROWESS_PREFIX
+}
+
+diplomacy_per_piety_level = {
+	decimals = 1
+	prefix = MOD_DIPLOMACY_PREFIX
+}
+
+martial_per_piety_level = {
+	decimals = 1
+	prefix = MOD_MARTIAL_PREFIX
+}
+
+stewardship_per_piety_level = {
+	decimals = 1
+	prefix = MOD_STEWARDSHIP_PREFIX
+}
+
+intrigue_per_piety_level = {
+	decimals = 1
+	prefix = MOD_INTRIGUE_PREFIX
+}
+
+learning_per_piety_level = {
+	decimals = 1
+	prefix = MOD_LEARNING_PREFIX
+}
+
+prowess_per_piety_level = {
+	decimals = 1
+	prefix = MOD_PROWESS_PREFIX
+}
+
+diplomacy_per_prestige_level = {
+	decimals = 1
+	prefix = MOD_DIPLOMACY_PREFIX
+}
+
+martial_per_prestige_level = {
+	decimals = 1
+	prefix = MOD_MARTIAL_PREFIX
+}
+
+stewardship_per_prestige_level = {
+	decimals = 1
+	prefix = MOD_STEWARDSHIP_PREFIX
+}
+
+intrigue_per_prestige_level = {
+	decimals = 1
+	prefix = MOD_INTRIGUE_PREFIX
+}
+
+learning_per_prestige_level = {
+	decimals = 1
+	prefix = MOD_LEARNING_PREFIX
+}
+
+prowess_per_prestige_level = {
+	decimals = 1
+	prefix = MOD_PROWESS_PREFIX
+}
+
+diplomacy_per_influence_level = {
+	decimals = 1
+	prefix = MOD_DIPLOMACY_PREFIX
+}
+
+martial_per_influence_level = {
+	decimals = 1
+	prefix = MOD_MARTIAL_PREFIX
+}
+
+stewardship_per_influence_level = {
+	decimals = 1
+	prefix = MOD_STEWARDSHIP_PREFIX
+}
+
+intrigue_per_influence_level = {
+	decimals = 1
+	prefix = MOD_INTRIGUE_PREFIX
+}
+
+learning_per_influence_level = {
+	decimals = 1
+	prefix = MOD_LEARNING_PREFIX
+}
+
+prowess_per_influence_level = {
+	decimals = 1
+	prefix = MOD_PROWESS_PREFIX
+
+}
+
+diplomacy_per_merit_level = {
+	decimals = 1
+	prefix = MOD_DIPLOMACY_PREFIX
+	dlc_feature = all_under_heaven
+}
+
+martial_per_merit_level = {
+	decimals = 1
+	prefix = MOD_MARTIAL_PREFIX
+	dlc_feature = all_under_heaven
+}
+
+stewardship_per_merit_level = {
+	decimals = 1
+	prefix = MOD_STEWARDSHIP_PREFIX
+	dlc_feature = all_under_heaven
+}
+
+intrigue_per_merit_level = {
+	decimals = 1
+	prefix = MOD_INTRIGUE_PREFIX
+	dlc_feature = all_under_heaven
+}
+
+learning_per_merit_level = {
+	decimals = 1
+	prefix = MOD_LEARNING_PREFIX
+	dlc_feature = all_under_heaven
+}
+
+prowess_per_merit_level = {
+	decimals = 1
+	prefix = MOD_PROWESS_PREFIX
+	dlc_feature = all_under_heaven
+}
+
+# Dev growth
+plains_prosperity_growth = {
+	prefix = MOD_PROSPERITY_PREFIX
+	decimals = 2
+}
+
+farmlands_prosperity_growth = {
+	prefix = MOD_PROSPERITY_PREFIX
+	decimals = 2
+}
+
+hills_prosperity_growth = {
+	prefix = MOD_PROSPERITY_PREFIX
+	decimals = 2
+}
+
+mountains_prosperity_growth = {
+	prefix = MOD_PROSPERITY_PREFIX
+	decimals = 2
+}
+
+desert_prosperity_growth = {
+	prefix = MOD_PROSPERITY_PREFIX
+	decimals = 2
+}
+
+desert_mountains_prosperity_growth = {
+	prefix = MOD_PROSPERITY_PREFIX
+	decimals = 2
+}
+
+oasis_prosperity_growth = {
+	prefix = MOD_PROSPERITY_PREFIX
+	decimals = 2
+}
+
+jungle_prosperity_growth = {
+	prefix = MOD_PROSPERITY_PREFIX
+	decimals = 2
+}
+
+forest_prosperity_growth = {
+	prefix = MOD_PROSPERITY_PREFIX
+	decimals = 2
+}
+
+taiga_prosperity_growth = {
+	prefix = MOD_PROSPERITY_PREFIX
+	decimals = 2
+}
+
+wetlands_prosperity_growth = {
+	prefix = MOD_PROSPERITY_PREFIX
+	decimals = 2
+}
+
+steppe_prosperity_growth = {
+	prefix = MOD_PROSPERITY_PREFIX
+	decimals = 2
+}
+
+floodplains_prosperity_growth = {
+	prefix = MOD_PROSPERITY_PREFIX
+	decimals = 2
+}
+
+drylands_prosperity_growth = {
+	prefix = MOD_PROSPERITY_PREFIX
+	decimals = 2
+}
+
+terraced_hills_prosperity_growth = {
+	prefix = MOD_PROSPERITY_PREFIX
+	decimals = 2
+}
+
+# why dare these not in
+temple_citadel_holding_build_speed = {
+	decimals = 0
+	color = bad
+	percent = yes
+	prefix = MOD_TIME_PREFIX
+}
+herder_holding_build_speed = {
+	decimals = 0
+	color = bad
+	percent = yes
+	prefix = MOD_TIME_PREFIX
+}
+nomad_holding_build_speed = {
+	decimals = 0
+	color = bad
+	percent = yes
+	prefix = MOD_TIME_PREFIX
+}
+
+terraced_hills_construction_piety_cost = {
+	decimals = 0
+	color = bad
+	prefix = MOD_PIETY_PREFIX
+	percent = yes
+}
+
+terraced_hills_holding_construction_piety_cost = {
+	decimals = 0
+	color = bad
+	prefix = MOD_PIETY_PREFIX
+	percent = yes
+}
+
+terraced_hills_construction_prestige_cost = {
+	decimals = 0
+	color = bad
+	prefix = MOD_PRESTIGE_PREFIX
+	percent = yes
+}
+
+terraced_hills_holding_construction_prestige_cost = {
+	decimals = 0
+	color = bad
+	prefix = MOD_PRESTIGE_PREFIX
+	percent = yes
+}
+
+terraced_hills_supply_limit = {
+	prefix = MOD_SUPPLY_PREFIX
+	decimals = 0
+}
+
+terraced_hills_supply_limit_mult = {
+	prefix = MOD_SUPPLY_PREFIX
+	decimals = 0
+	percent = yes
+}
+
+terraced_hills_attrition_mult = {
+	decimals = 0
+	color = bad
+	percent = yes
+}
+
+terraced_hills_min_combat_roll = {
+	decimals = 0
+}
+
+shintoism_religion_opinion = {
+	decimals = 0
+}

@@ -1,0 +1,69 @@
+﻿cdol_conceal_succubus_identity_decision = {
+	ai_check_interval = 0
+	decision_group_type = cdol
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_temper.dds" 
+	}
+	desc = cdol_conceal_succubus_identity_decision_desc
+	sort_order = 10
+	selection_tooltip = cdol_conceal_succubus_identity_decision_tooltip
+	cooldown = { years = 20 }
+	is_shown = {
+		is_adult = yes
+		cdol_has_succubus_powers_trigger = yes
+		NOT = { has_character_flag = concealing_succubus_identity }
+		NOT = { has_trait = cdol_succubus }
+	}
+	
+	effect = {
+		add_character_flag = {
+			flag = concealing_succubus_identity
+			weeks = cdol_concealing_succubus_identity_duration
+		}
+		random_secret = {
+			limit = { secret_type = cdol_secret_succubus }
+			remove_secret = yes
+		}
+		trigger_event = {
+			id = cdol_ability.0500
+			weeks = cdol_concealing_succubus_identity_duration
+		}
+	}
+	
+	ai_potential = {
+		always = no
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}
+
+cdol_restore_succubus_identity_decision = {
+	ai_check_interval = 0
+	decision_group_type = cdol
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_temper.dds" 
+	}
+	desc = cdol_restore_succubus_identity_decision_desc
+	sort_order = 10
+	selection_tooltip = cdol_restore_succubus_identity_decision_tooltip
+	is_shown = {
+		is_adult = yes
+		cdol_has_succubus_powers_trigger = yes
+		has_character_flag = concealing_succubus_identity
+	}
+	
+	effect = {
+		remove_character_flag = concealing_succubus_identity
+		add_secret = { type = cdol_secret_succubus }
+	}
+	
+	ai_potential = {
+		always = no
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}

@@ -1,0 +1,160 @@
+﻿exorcise_self = {
+	# Basic Setup
+	skill = learning
+	desc = "exorcise_self_desc_general"
+	success_desc = "EXORCISE_SELF_SUCCESS_DESC"
+	icon = icon_scheme_exorcise_self
+	illustration = "gfx/interface/illustrations/event_scenes/corridor.dds"
+	target_type = character
+	category = personal
+	is_secret = no
+	cooldown = { years = 3 }
+	is_basic = yes
+	# Parameters
+	speed_per_skill_point = -2
+	spymaster_speed_per_skill_point = 0	
+	uses_resistance = no
+	base_progress_goal = 1500 
+	base_maximum_success = 85	
+	minimum_success = 0
+
+	# Core Triggers
+	allow = {
+		is_adult = yes
+		is_imprisoned = no
+		OR = {
+			has_trait = cdol_ars_goetia
+			has_trait = cdol_djinn
+			has_trait = cdol_yakshi
+			has_trait = cdol_demon_generic	
+		}
+	}
+
+	valid = {
+		scope:target = scope:owner
+	}
+
+	odds_prediction = {
+		add = base_odds_prediction_target_is_char_value
+		add = odds_skill_contribution_learning_value
+		min = 0
+	}
+
+	# Base Chances
+	base_success_chance = {
+		base = 0
+		
+		# Skill
+		scheme_type_skill_success_chance_modifier = { SKILL = LEARNING }
+		scheme_type_skill_success_chance_modifier = { SKILL = LEARNING }
+
+		# Dynasty Kin Personal Scheme Success Chance on Dynasty Perk
+		modifier = {
+			add = kin_legacy_4_success_chance
+			desc = KIN_LEGACY_DESC
+			exists = scope:owner.dynasty
+			scope:owner.dynasty = {
+				has_dynasty_perk = kin_legacy_4
+			}
+			scope:target.dynasty = scope:owner.dynasty
+		}
+
+		# House Personal Scheme Success Chance on Cultural Parameter
+		modifier = {
+			add = cultural_house_personal_scheme_success_chance
+			desc = KIN_PARAMETER_DESC
+			exists = scope:owner.house
+			exists = scope:target.house
+			scope:owner.culture = {
+				has_cultural_parameter = cultural_house_personal_scheme_success_chance
+			}
+			scope:target.house = scope:owner.house
+		}
+
+		modifier = {
+			add = -10
+			scope:owner = { has_character_modifier = political_schemes_distracted_modifier }
+			desc = political_schemes_distracted_modifier
+		}
+	}
+
+	# On Actions
+	on_phase_completed = {
+		save_scope_as = scheme
+		scope:scheme = {
+			scheme_target_character = { save_scope_as = target }
+			scheme_owner = {
+				save_scope_as = owner
+
+				#SUCCESS ROLL
+				random = {
+					chance = scope:scheme.scheme_success_chance 
+
+					save_scope_value_as = {
+						name = scheme_successful
+						value = yes
+					}
+				}
+
+				if = {
+					limit = {
+						exists = scope:scheme_successful
+					}
+					trigger_event = {
+						id = cdol_exorcise.0011
+						days = 1
+					}
+				}
+				else = {
+					trigger_event = {
+						id = cdol_exorcise.0012
+						days = 1
+					}	
+				}
+			}
+		}
+	}
+	## Invalidation
+	on_invalidated = {
+		scheme_target_character = {
+			save_scope_as = target
+		}
+		scheme_owner = {
+			save_scope_as = owner
+		}
+		# Invalidation due to death
+		scope:owner = {
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = exorcise_self_invalidated_title
+				left_icon = scope:target
+				if = {
+					limit = {
+						scope:target = { is_alive = no }
+						NOT = { block_death_event_trigger = { DEAD = scope:target } }
+						scope:owner = { is_alive = yes }
+					}
+					custom_tooltip = scheme_target_died
+				}
+				else_if = {
+					limit = {
+						scope:target = { 
+							NOT = { in_diplomatic_range = scope:owner } 
+						}
+					}
+					custom_tooltip = scheme_target_not_in_diplomatic_range
+				}
+			}
+		}
+	}
+
+	## Ongoing
+	on_monthly = { 
+		save_scope_as = scheme
+		scheme_target_character = { save_scope_as = target }
+		scheme_owner = {
+			save_scope_as = owner
+			trigger_event = { on_action = cdol_exorcise_self_ongoing }
+		}
+	}
+}

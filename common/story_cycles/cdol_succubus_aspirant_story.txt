@@ -1,0 +1,365 @@
+﻿story_succubus_aspirant = {
+	visible = yes
+
+	icon = {
+		reference = "gfx/interface/icons/artifact/artefact_icons_unique_artifact_excalibur.dds"
+	}
+
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/fp2_courtyard.dds"
+	}
+
+	visualization = {
+		# character = {
+			# variable_name = "cid_liege"
+			# label = "CID_LIEGE"
+		# }
+		custom_string_key = "SUCCUBUS_ASPIRANT_CUSTOM"
+		traits = {
+			cdol_succubus_aspirant
+		}
+		# tug_of_war_counter = {
+			# label = "cid_loyalty_counter_label"
+			# variable_name = "cid_loyalty_counter"
+			# tooltip = EL_LOYALTY_COUNTER_TOOLTIP
+			# min_label = CID_LOYALTY_MIN_LABEL
+			# max_label = CID_LOYALTY_MAX_LABEL
+			# min = -5
+			# max = 5
+		# }
+	}
+	on_setup = {
+		if = {
+			limit = {
+				NOT = {
+					exists = global_var:active_anointed_succubi
+				}
+			}
+			set_global_variable = {
+				name = active_anointed_succubi
+				value = 1
+			}
+		}
+		else = {
+			change_global_variable = {
+				name = active_anointed_succubi
+				add = 1
+			}
+		}
+		story_owner = {
+			random_list = {
+				95 = {
+					add_trait = cdol_succubus_aspirant
+				}
+				5 = {
+					trigger = {
+						is_ai = yes
+					}
+					add_trait = cdol_succubus_aspirant
+					add_character_modifier = {
+						modifier = cdol_elevated_conqueror_modifier
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_game_rule = extreme_conquerors_bonuses
+					is_ai = yes
+					NOT = { has_character_modifier = cdol_elevated_conqueror_modifier }
+				}
+				add_trait = cdol_succubus_aspirant
+				add_character_modifier = {
+					modifier = cdol_elevated_conqueror_modifier
+				}
+			}
+			else_if = {
+				limit = {
+					has_game_rule = no_conquerors_bonuses
+				}
+				remove_trait = cdol_succubus_aspirant
+				remove_character_modifier = cdol_elevated_conqueror_modifier
+			}
+			else = {
+				add_trait = cdol_succubus_aspirant
+			}
+		}
+
+	}
+	
+	on_end = {
+		if = {
+			limit = {
+				exists = global_var:active_anointed_succubi
+			}
+			change_global_variable = {
+				name = active_anointed_succubi
+				add = -1
+			}
+		}
+		story_owner = {
+			if = {
+				limit = {
+					is_alive = yes
+				}
+				remove_trait = cdol_succubus_aspirant
+				remove_character_modifier = cdol_elevated_conqueror_modifier
+			}
+		}
+	}
+	
+	on_owner_death = {
+		end_story = yes
+	}
+	
+	# Something happens - random events
+	effect_group = {
+		days = { 365 600 }
+	
+		trigger = {
+			# story_owner = {
+				# is_independent_ruler = yes
+			# }
+		}
+	
+		first_valid = {
+			triggered_effect = {
+				trigger = { story_owner = { is_ai = yes } }
+				effect = {
+					story_owner = {
+						trigger_event = {
+							on_action = ongoing_conqueror_events
+						}
+					}
+				}
+			}
+		}
+		
+		triggered_effect = { # Recover slowly over time
+			trigger = {
+				story_owner = {
+					has_variable = lost_wars
+					var:lost_wars >= 2
+					is_at_war = no
+				}
+			}
+			effect = {
+				story_owner = {
+					random = {
+						chance = 25
+						change_variable = {
+							name = lost_wars
+							add = -1
+						}
+					}
+				}
+			}
+		}
+	}
+
+	effect_group = { # Handles the AI behavior
+		days = { 30 60 }
+
+		triggered_effect = {
+			trigger = {
+				story_owner = {
+					is_ai = yes
+				}
+			}
+			effect = {
+				story_owner = {
+					save_scope_as = root
+					cdol_ai_aspirant_yearly_effect = yes
+					if = { # Extra, to prevent the pacing mechanic from not working just because someone has partition
+						limit = {
+							OR = {
+								#is_independent_ruler = no
+								is_landed = no
+								highest_held_title_tier < tier_county
+							}
+							NOT = { this = character:140 }
+							is_ai = yes
+						}
+						trigger_event = cdol_transformation.2001
+					}
+					if = {
+						limit = {
+							highest_held_title_tier >= tier_kingdom
+						}
+						trigger_event = cdol_transformation.2002
+					}
+				}
+			}
+		}
+	}
+
+	effect_group = { # End story for player quickly after they got a kingdom title
+		days = { 60 120 }
+
+		triggered_effect = {
+			trigger = {
+				story_owner = {
+					is_ai = no
+				}
+			}
+			effect = {
+				story_owner = {
+					save_scope_as = root
+					if = {
+						limit = {
+							highest_held_title_tier >= tier_kingdom
+						}
+						trigger_event = cdol_transformation.2002
+					}
+				}
+			}
+		}
+	}
+
+	effect_group = { # Special bonuses for AI's who have the overpowered modifier
+		days = { 90 180 }
+
+		triggered_effect = {
+			trigger = {
+				story_owner = {
+					is_ai = yes
+				}
+			}
+			effect = {
+				story_owner = {
+					add_stress = major_stress_loss
+					every_maa_regiment = { # Armies grow
+						limit = {
+							is_maa_in_combat = no
+							can_upgrade_maa = yes
+						}
+						change_maa_regiment_size = {
+							size = 1
+							reinforce = yes
+						}
+					}
+					random_directly_owned_province = { # Capital Duchy grows
+						limit = {
+							is_occupied = no
+							is_raided = no
+							OR = {
+								this = root.story_owner.capital_province
+								this.duchy = root.story_owner.capital_province.county.duchy
+							}
+						}
+						generate_building = yes
+					}
+					if = {
+						limit = {
+							is_ai = yes
+						}
+						add_prestige = medium_prestige_gain
+						add_gold = medium_gold_value
+						random_list = { # Skills grow
+							100 = {
+								trigger = {
+									martial < 16
+								}
+								add_martial_skill = 2
+							}
+							100 = {
+								trigger = {
+									prowess < 16
+								}
+								add_prowess_skill = 2
+							}
+							10 = {
+								trigger = {
+									intrigue < 16
+								}
+								add_intrigue_skill = 2
+							}
+							10 = {
+								trigger = {
+									stewardship < 16
+								}
+								add_stewardship_skill = 2
+							}
+							10 = {
+								trigger = {
+									learning < 16
+								}
+								add_learning_skill = 2
+							}
+						}
+						random = {
+							chance = 15
+							if = {
+								limit = { has_education_rank_4_trigger = no }
+								if = {
+									limit = { has_trait = education_diplomacy }
+									change_trait_rank = {
+										trait = education_diplomacy
+										rank = 1
+									}
+								}
+								else_if = {
+									limit = { has_trait = education_martial }
+									change_trait_rank = {
+										trait = education_martial
+										rank = 1
+									}
+								}
+								else_if = {
+									limit = { has_trait = education_stewardship }
+									change_trait_rank = {
+										trait = education_stewardship
+										rank = 1
+									}
+								}
+								else_if = {
+									limit = { has_trait = education_intrigue }
+									change_trait_rank = {
+										trait = education_intrigue
+										rank = 1
+									}
+								}
+								else_if = {
+									limit = { has_trait = education_learning }
+									change_trait_rank = {
+										trait = education_learning
+										rank = 1
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	effect_group = { # Various ways to end the cycle, for players (AI also ends it by being cautious)
+		days = { 900 1800 }
+	
+		triggered_effect = {
+			trigger = {
+				story_owner = {
+					NOT = { this = character:140 }
+					OR = {
+						#is_independent_ruler = no
+						is_landed = no
+						days_of_continuous_peace >= 3650 # 10 years
+						prestige_level <= -1
+						debt_level >= 3
+						AND = {
+							exists = var:lost_wars
+							var:lost_wars >= 3
+						}
+						has_trait = incapable
+						highest_held_title_tier < tier_county
+					}
+				}
+			}
+			effect = {
+				story_owner = {
+					trigger_event = cdol_transformation.2001
+				}
+			}
+		}
+	}
+}

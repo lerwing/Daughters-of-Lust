@@ -1,0 +1,3395 @@
+﻿namespace = cdol_major_decisions
+
+#	Founder event
+cdol_major_decisions.0001 = {
+	type = character_event
+	title = cdol_major_decisions.0001.t
+	desc = { 
+		first_valid = {
+			triggered_desc = {
+				trigger = { cdol_succubus_name_succubus_trigger = yes }
+				desc = cdol_major_decisions.0001.desc.lilith
+			}
+			desc = cdol_major_decisions.0001.desc
+		}
+	}
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = scope:founder
+		animation = personality_honorable
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_epic_sacral_moment"
+		#Apply decision effects.
+		cdol_reveal_root_succubus_portrait_for_this_event_effect = yes
+		cdol_reclaim_eden_scripted_effect = yes
+		# legend_seed_new_title_effect = yes # Replace with a seed of our own.
+		if = {
+			limit = { has_dlc_feature = legends }
+			create_legend_seed = {
+				type = heroic
+				quality = famed
+				chronicle = cdol_new_title
+				properties = {
+					title = root.primary_title
+					founder = root
+				}
+			}
+		}
+	}
+
+	#I'm the besterest!
+	option = {
+		name = cdol_major_decisions.0001.a
+		custom_tooltip = cdol_eden_legend_max_reward
+		add_prestige_experience = 1000
+
+		ai_chance = {
+			#Only option.
+			base = 100
+		}
+	}
+}
+
+#	Vassal notification event
+cdol_major_decisions.0002 = {
+	type = character_event
+	title = cdol_major_decisions.0002.t
+	desc = cdol_major_decisions.0002.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = scope:founder
+		animation = personality_honorable
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_epic_sacral_moment"
+		show_as_tooltip = { cdol_reclaim_eden_scripted_effect = yes }
+	}
+
+	#Huzzah!
+	option = {
+		name = cdol_major_decisions.0002.a
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+
+	#This bodes ill...
+	option = {
+		name = cdol_major_decisions.0002.b
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+}
+
+#	Distant players notification event
+cdol_major_decisions.0003 = {
+	type = character_event
+	title = cdol_major_decisions.0003.t
+	desc = cdol_major_decisions.0003.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = scope:founder
+		animation = personality_honorable
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_epic_sacral_moment"
+		show_as_tooltip = { cdol_reclaim_eden_scripted_effect = yes }
+	}
+
+	#We're the best!
+	option = {
+		name = cdol_major_decisions.0003.a
+		trigger = { faith = scope:founder.faith }
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+
+	#Foul Heathens/Christmen!
+	option = {
+		name = cdol_major_decisions.0003.b
+		trigger = {
+			NOT = { faith = scope:founder.faith }
+		}
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+
+	#Emperors get antsy.
+	option = {
+		name = cdol_major_decisions.0003.c
+		trigger = { highest_held_title_tier >= tier_empire }
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+}
+
+#Legendary Kingdom Integration
+#by James Beaumont
+# Originally in vanilla i'm lazy so i'm forking the damn thing over
+scripted_effect cdol_major_decisions_0004_integrate = {
+	# Empires are simple, just de-jure shift the kingdom
+	if = {
+		limit = {
+			root.primary_title.tier = tier_empire
+		}
+		$KINGDOM$ = {
+			set_de_jure_liege_title = root.primary_title
+		}
+	}
+	# Kingdoms, de jure shift all duchies into your kingdom
+	else = {
+		$KINGDOM$ = {
+			every_in_de_jure_hierarchy = {
+				limit = { tier = tier_duchy }
+				set_de_jure_liege_title = root.primary_title
+			}
+		}
+	}
+}
+
+# Eden legend mythical end reward
+cdol_major_decisions.0004 = {
+	type = character_event
+	title = cdol_major_decisions.0004.t
+	desc = cdol_major_decisions.0004.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_positive_effect"
+	}
+
+	option = { # Aras - Armenia
+		name = cdol_major_decisions.0004.a
+		trigger = {
+			title:k_armenia = { is_titular = no }
+		}
+		cdol_major_decisions_0004_integrate = {
+			KINGDOM = title:k_armenia
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = { #Wadi al-Batin - Arabia - admittedly a sorta spurious claim but... surely the rivers should be near to Mesopotamia in the first place?
+		name = cdol_major_decisions.0004.b
+		trigger = {
+			title:k_arabia = { is_titular = no }
+		}
+		cdol_major_decisions_0004_integrate = {
+			KINGDOM = title:k_arabia
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = { # Karun - Persia
+		name = cdol_major_decisions.0004.c
+		trigger = {
+			title:k_persia = { is_titular = no }
+		}
+		cdol_major_decisions_0004_integrate = {
+			KINGDOM = title:k_persia
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = { # Lebanon/Anti-Lebanon ranges - Syria
+		name = cdol_major_decisions.0004.d
+		trigger = {
+			title:k_syria = { is_titular = no }
+		}
+		cdol_major_decisions_0004_integrate = {
+			KINGDOM = title:k_syria
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = { #Oxus - Oghuz il - why?
+		name = cdol_major_decisions.0004.e
+		trigger = {
+			title:k_oghuz_il = { is_titular = no }
+			custom_description = {
+				text = cdol_eden_de_jure_border_proximity
+				OR = { # Proximity checks
+					title:d_khorezm.de_jure_liege.de_jure_liege = title:e_cdol_eden
+					title:d_uzboy.de_jure_liege.de_jure_liege = title:e_cdol_eden
+					title:d_syr_darya.de_jure_liege.de_jure_liege = title:e_cdol_eden
+					title:d_barsuki.de_jure_liege.de_jure_liege = title:e_cdol_eden
+					title:d_jemba.de_jure_liege.de_jure_liege = title:e_cdol_eden
+					title:d_atyrau.de_jure_liege.de_jure_liege = title:e_cdol_eden
+					title:d_itil.de_jure_liege.de_jure_liege = title:e_cdol_eden
+					title:d_khazaria.de_jure_liege.de_jure_liege = title:e_cdol_eden
+					title:d_ciscaucasia.de_jure_liege.de_jure_liege = title:e_cdol_eden
+					title:d_shirvan.de_jure_liege.de_jure_liege = title:e_cdol_eden
+					title:d_azerbaijan.de_jure_liege.de_jure_liege = title:e_cdol_eden
+					title:d_tabaristan.de_jure_liege.de_jure_liege = title:e_cdol_eden
+					title:d_gurgan.de_jure_liege.de_jure_liege = title:e_cdol_eden
+					title:d_daylam.de_jure_liege.de_jure_liege = title:e_cdol_eden
+				}
+			}
+		}
+		show_as_unavailable = {
+			always = yes
+		}
+		cdol_major_decisions_0004_integrate = {
+			KINGDOM = title:k_oghuz_il
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = { # Nile - Egypt - this is so ludicrous you gotta own other lands before even doing that.
+		name = cdol_major_decisions.0004.f
+		trigger = {
+			title:k_egypt = { is_titular = no }
+			custom_description = { # Custom desc doesn't work - the game just hides it anyway.
+				text = cdol_eden_de_jure_border_proximity
+				OR = { # Proximity checks
+					title:d_nobatia.de_jure_liege.de_jure_liege = title:e_cdol_eden
+					title:d_naqis.de_jure_liege.de_jure_liege = title:e_cdol_eden
+					title:d_sinai.de_jure_liege.de_jure_liege = title:e_cdol_eden
+					title:d_cyprus.de_jure_liege.de_jure_liege = title:e_cdol_eden
+					title:d_krete.de_jure_liege.de_jure_liege = title:e_cdol_eden
+					title:d_shammar.de_jure_liege.de_jure_liege = title:e_cdol_eden
+					title:d_medina.de_jure_liege.de_jure_liege = title:e_cdol_eden
+					title:d_mecca.de_jure_liege.de_jure_liege = title:e_cdol_eden
+					title:d_palestine.de_jure_liege.de_jure_liege = title:e_cdol_eden
+					title:d_oultrejourdain.de_jure_liege.de_jure_liege = title:e_cdol_eden
+					title:d_syrte.de_jure_liege.de_jure_liege = title:e_cdol_eden
+				}
+			}
+		}
+		show_as_unavailable = {
+			always = yes
+		}
+		cdol_major_decisions_0004_integrate = {
+			KINGDOM = title:k_egypt
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = { # Fallback, to get out of the event
+		name = cdol_major_decisions.0004.g
+		trigger = {
+			AND = {
+				title:k_armenia.de_jure_liege = title:e_cdol_eden
+				title:k_syria.de_jure_liege = title:e_cdol_eden
+				title:k_arabia.de_jure_liege = title:e_cdol_eden
+				title:k_persia.de_jure_liege = title:e_cdol_eden			
+			}
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+# Shambhala 
+
+cdol_major_decisions.0011 = {
+	type = character_event
+	title = cdol_major_decisions.0011.t
+	desc = cdol_major_decisions.0011.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = scope:founder
+		animation = personality_honorable
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_epic_sacral_moment"
+		#Apply decision effects.
+		cdol_reveal_root_succubus_portrait_for_this_event_effect = yes
+		cdol_proclaim_shambhala_scripted_effect = yes
+		# legend_seed_new_title_effect = yes
+		if = {
+			limit = { has_dlc_feature = legends }
+			create_legend_seed = {
+				type = heroic
+				quality = famed
+				chronicle = cdol_new_title
+				properties = {
+					title = root.primary_title
+					founder = root
+				}
+			}
+		}
+	}
+
+	#I'm the besterest!
+	option = {
+		name = cdol_major_decisions.0011.a
+		custom_tooltip = cdol_eden_legend_max_reward
+		add_prestige_experience = 1000
+
+		ai_chance = {
+			#Only option.
+			base = 100
+		}
+	}
+}
+
+#	Vassal notification event
+cdol_major_decisions.0012 = {
+	type = character_event
+	title = cdol_major_decisions.0012.t
+	desc = cdol_major_decisions.0012.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = scope:founder
+		animation = personality_honorable
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_epic_sacral_moment"
+		show_as_tooltip = { cdol_proclaim_shambhala_scripted_effect = yes }
+	}
+
+	#Huzzah!
+	option = {
+		name = cdol_major_decisions.0012.a
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+
+	#This bodes ill...
+	option = {
+		name = cdol_major_decisions.0012.b
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+}
+
+#	Distant players notification event
+cdol_major_decisions.0013 = {
+	type = character_event
+	title = cdol_major_decisions.0013.t
+	desc = cdol_major_decisions.0013.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = scope:founder
+		animation = personality_honorable
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_epic_sacral_moment"
+		show_as_tooltip = { cdol_proclaim_shambhala_scripted_effect = yes }
+	}
+
+	#We're the best!
+	option = {
+		name = cdol_major_decisions.0013.a
+		trigger = { faith = scope:founder.faith }
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+
+	#Foul Heathens/Christmen!
+	option = {
+		name = cdol_major_decisions.0013.b
+		trigger = {
+			NOT = { faith = scope:founder.faith }
+		}
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+
+	#Emperors get antsy.
+	option = {
+		name = cdol_major_decisions.0013.c
+		trigger = { highest_held_title_tier >= tier_empire }
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+}
+
+# Shambhala legend mythical end reward - Chakravarti or mass convert
+cdol_major_decisions.0014 = {
+	type = character_event
+	title = cdol_major_decisions.0014.t
+	desc = cdol_major_decisions.0014.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_positive_effect"
+	}
+
+	option = { # Chakravarti
+		name = cdol_major_decisions.0014.a.hegemonyanswer
+		add_trait = chakravarti
+		add_internal_flag = special
+		faith = {
+			add_doctrine = divine_destiny_doctrine
+			change_fervor = {
+				value = major_fervor_gain
+				desc = fervor_gain_chakravarti
+			}
+		}
+		custom_tooltip = {
+			text = cdol_major_decisions.0014.a.hegemony
+			create_story = dol_shambhala_hegemony_story
+			add_character_flag = dol_shambhala_hegemony_story_war
+			add_character_modifier = cdol_lilitya_kalmallkinam
+			set_variable = {
+				name = dol_shambhala_hegemony_war_progress
+				value = 250
+			}
+			set_variable = {
+				name = dol_shambhala_hegemony_month_progress
+				value = 0
+			}
+			set_variable = {
+				name = dol_shambhala_hegemony_month_progress
+				value = DOL_inward_progressbar_progress
+			}
+		 	add_to_global_variable_list = {
+			 	name = dol_bellicose_shambhala_options
+			 	target = flag:tripartite_division
+		 	}
+		 	add_to_global_variable_list = {
+			 	name = dol_bellicose_shambhala_options
+			 	target = flag:quadripartite_division
+		 	}
+			add_to_global_variable_list = {
+				name = dol_bellicose_shambhala_options
+				target = flag:claim_against_heathens
+			}
+			add_to_global_variable_list = {
+				name = dol_bellicose_shambhala_options
+				target = flag:proclaim_holy_war
+			}
+			add_to_global_variable_list = {
+				name = dol_bellicose_shambhala_options
+				target = flag:project_might
+			}
+			add_to_global_variable_list = {
+				name = dol_bellicose_shambhala_options
+				target = flag:solicit_support
+			}
+			set_global_variable = {
+				name = shambhala_hegemony_timeout
+				value = {
+					value = current_year
+					add = 100
+				}
+			}
+			set_variable = {
+				name = shambhala_hegemony_timer
+				days = 36500
+			}	
+			if = {
+				limit = {
+					is_target_in_global_variable_list = {
+						name = unavailable_unique_decisions
+						target = flag:flag_cdol_consecrated_belukha
+					}
+				}
+				change_variable = {
+					name = dol_shambhala_hegemony_war_progress
+					add = 100
+				}
+			}
+			if = {
+				limit = {
+					is_target_in_global_variable_list = {
+						name = unavailable_unique_decisions
+						target = flag:flag_cdol_consecrated_gilgit
+					}
+				}
+				change_variable = {
+					name = dol_shambhala_hegemony_war_progress
+					add = 100
+				}
+			}
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = { # Chakravarti
+		name = cdol_major_decisions.0014.a.backdown
+		add_trait = chakravarti
+		faith = {
+			add_doctrine = divine_destiny_doctrine
+			change_fervor = {
+				value = major_fervor_gain
+				desc = fervor_gain_chakravarti
+			}
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = { # Mass realm conversion
+		name = cdol_major_decisions.0014.b.hegemonyanswer
+		add_internal_flag = special
+		custom_tooltip = {
+			text = legendary_conversion_tt
+			# remove_character_flag = legendary_conversion
+			# remove_character_flag = major_religious_inspiration
+			random_sub_realm_county = { # Give em a freebie
+				set_county_faith = root.faith
+			}
+			every_sub_realm_county = {
+				random = {
+					chance = 40
+					set_county_faith = root.faith
+				}
+			}
+		}
+		# show_as_tooltip = {
+			# faith = {
+				# add_doctrine = cdol_inward_perfection_doctrine
+			# }		
+		# }
+		custom_tooltip = cdol_special_doctrine_mendicant_preachers_incomp
+		faith = {
+			add_doctrine = cdol_inward_perfection_doctrine
+		}
+		custom_tooltip = {
+			text = cdol_major_decisions.0014.b.hegemony
+			create_story = dol_shambhala_hegemony_story
+			add_character_flag = dol_shambhala_hegemony_story_inward
+			add_character_modifier = cdol_lilitya_kalmallkinam
+			set_variable = {
+				name = dol_shambhala_hegemony_inward_progress
+				value = 250
+			}
+			set_variable = {
+				name = dol_shambhala_hegemony_month_progress
+				value = 0
+			}
+			set_variable = {
+				name = dol_shambhala_hegemony_month_progress
+				value = DOL_inward_progressbar_progress
+			}
+		 	add_to_global_variable_list = {
+			 	name = dol_inward_shambhala_options
+			 	target = flag:tripartite_division
+		 	}
+		 	add_to_global_variable_list = {
+			 	name = dol_inward_shambhala_options
+			 	target = flag:quadripartite_division
+		 	}
+			add_to_global_variable_list = {
+				name = dol_inward_shambhala_options
+				target = flag:proclaim_development
+			}
+			add_to_global_variable_list = {
+				name = dol_inward_shambhala_options
+				target = flag:religious_unity
+			}
+			# add_to_global_variable_list = {
+				# name = dol_inward_shambhala_options
+				# target = flag:project_might
+			# }
+			# add_to_global_variable_list = {
+				# name = dol_inward_shambhala_options
+				# target = flag:solicit_support
+			# }
+			set_global_variable = {
+				name = shambhala_hegemony_timeout
+				value = {
+					value = current_year
+					add = 100
+				}
+			}
+			set_variable = {
+				name = shambhala_hegemony_timer
+				days = 36500
+			}	
+			if = {
+				limit = {
+					is_target_in_global_variable_list = {
+						name = unavailable_unique_decisions
+						target = flag:flag_cdol_consecrated_belukha
+					}
+				}
+				change_variable = {
+					name = dol_shambhala_hegemony_inward_progress
+					add = 100
+				}
+			}
+			if = {
+				limit = {
+					is_target_in_global_variable_list = {
+						name = unavailable_unique_decisions
+						target = flag:flag_cdol_consecrated_gilgit
+					}
+				}
+				change_variable = {
+					name = dol_shambhala_hegemony_inward_progress
+					add = 100
+				}
+			}
+		}
+		ai_chance = {
+			base = 10
+		}	
+	}
+
+	option = { # Mass realm conversion
+		name = cdol_major_decisions.0014.b.backdown
+		custom_tooltip = {
+			text = legendary_conversion_tt
+			# remove_character_flag = legendary_conversion
+			# remove_character_flag = major_religious_inspiration
+			random_sub_realm_county = { # Give em a freebie
+				set_county_faith = root.faith
+			}
+			every_sub_realm_county = {
+				random = {
+					chance = 60
+					set_county_faith = root.faith
+				}
+			}
+		}
+		# show_as_tooltip = {
+			# faith = {
+				# add_doctrine = cdol_inward_perfection_doctrine
+			# }		
+		# }
+		custom_tooltip = cdol_special_doctrine_mendicant_preachers_incomp
+		faith = {
+			add_doctrine = cdol_inward_perfection_doctrine
+		}
+		ai_chance = {
+			base = 100
+		}	
+	}
+}
+
+## 0015 - Shambhala hegemony succeeded
+cdol_major_decisions.0015 = {
+	type = character_event
+	content_source = dlc_CDOL
+	queue_icon = "gfx/interface/icons/cdol_icon.dds"
+	window = fullscreen_event
+	theme = cdol_succubus
+	override_background = { reference = cdol_shambhala }	
+	title = cdol_major_decisions.0015.t
+	desc = cdol_major_decisions.0015.desc
+
+	trigger = {}
+
+	immediate = {
+		cdol_proclaim_shambhala_hegemony_scripted_effect = yes
+		every_owned_story = {
+			limit = { story_type = dol_shambhala_hegemony_story } 
+			end_story = yes
+		}
+	}
+
+	# Thank god.
+	option = { 
+		name = cdol_major_decisions.0015.a
+
+	}
+
+	after = {
+	}
+}
+
+## 0016 - Failure
+cdol_major_decisions.0016 = {
+	type = character_event
+	content_source = dlc_CDOL
+	queue_icon = "gfx/interface/icons/cdol_icon.dds"
+	window = fullscreen_event
+	theme = cdol_succubus
+	override_background = { reference = cdol_shambhala }	
+	title = cdol_major_decisions.0016.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					exists = scope:timed_out
+				}
+				desc = cdol_major_decisions.0016.desc.timeout
+			}
+			desc = cdol_major_decisions.0016.desc
+		}
+	} 
+	trigger = {}
+
+	immediate = {
+		add_prestige_level = -4
+		add_piety_level = -4
+		dynasty = { add_dynasty_prestige_level = -4 }
+		every_owned_story = {
+			limit = { story_type = dol_shambhala_hegemony_story } 
+			end_story = yes
+		}
+		remove_character_modifier = cdol_lilitya_kalmallkinam
+	}
+
+	# Thank god.
+	option = { 
+		name = cdol_major_decisions.0016.a
+
+	}
+
+	after = {
+	}
+}
+
+# Dunscaith
+cdol_major_decisions.0021 = {
+	type = character_event
+	title = cdol_major_decisions.0021.t
+	desc = cdol_major_decisions.0021.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = scope:founder
+		animation = personality_honorable
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_epic_sacral_moment"
+		#Apply decision effects.
+		cdol_reveal_root_succubus_portrait_for_this_event_effect = yes
+		cdol_reaffirm_fortress_of_shadows_scripted_effect = yes
+		# legend_seed_new_title_effect = yes
+		if = {
+			limit = { has_dlc_feature = legends }
+			create_legend_seed = {
+				type = heroic
+				quality = famed
+				chronicle = cdol_new_title
+				properties = {
+					title = root.primary_title
+					founder = root
+				}
+			}
+		}
+	}
+
+	#I'm the besterest!
+	option = {
+		name = cdol_major_decisions.0021.a
+		custom_tooltip = cdol_eden_legend_max_reward
+		add_prestige_experience = 1000
+
+		ai_chance = {
+			#Only option.
+			base = 100
+		}
+	}
+
+	# nickname - the Shadow
+	option = {
+		name = cdol_major_decisions.0021.b
+		custom_tooltip = cdol_eden_legend_max_reward
+		add_prestige_experience = 500
+		give_nickname = nick_an_scath
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+#	Vassal notification event
+cdol_major_decisions.0022 = {
+	type = character_event
+	title = cdol_major_decisions.0022.t
+	desc = cdol_major_decisions.0022.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = scope:founder
+		animation = personality_honorable
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_epic_sacral_moment"
+		show_as_tooltip = { cdol_reaffirm_fortress_of_shadows_scripted_effect = yes }
+	}
+
+	#Huzzah!
+	option = {
+		name = cdol_major_decisions.0022.a
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+
+	#This bodes ill...
+	option = {
+		name = cdol_major_decisions.0022.b
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+}
+
+#	Distant players notification event
+cdol_major_decisions.0023 = {
+	type = character_event
+	title = cdol_major_decisions.0023.t
+	desc = cdol_major_decisions.0023.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = scope:founder
+		animation = personality_honorable
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_epic_sacral_moment"
+		show_as_tooltip = { cdol_reaffirm_fortress_of_shadows_scripted_effect = yes }
+	}
+
+	#We're the best!
+	option = {
+		name = cdol_major_decisions.0023.a
+		trigger = { faith = scope:founder.faith }
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+
+	#Foul Heathens/Christmen!
+	option = {
+		name = cdol_major_decisions.0023.b
+		trigger = {
+			NOT = { faith = scope:founder.faith }
+		}
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+}
+
+# Dunscaith legend mythical reward - ...spawns Scathach?
+cdol_major_decisions.0024 = {
+	type = character_event
+	title = cdol_major_decisions.0024.t
+	desc = cdol_major_decisions.0024.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+
+	right_portrait = {
+		character = scope:scathach_phenotype
+		animation = personality_honorable
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_positive_effect"
+		hidden_effect = {
+	    	create_character = {
+				template = scathach_phenotype
+				name = scathach_phenotype
+				location = root.location
+				faith = root.faith
+				culture = root.culture
+				dynasty = generate
+				save_scope_as = scathach_phenotype
+			}
+		}	
+	}
+
+	option = { # High-prowess knight
+		name = cdol_major_decisions.0024.a
+		scope:scathach_phenotype = {
+			add_character_flag = wear_armor
+			hidden_effect = { give_random_commander_trait_effect = yes }
+			hidden_effect = { give_random_commander_trait_effect = yes }
+			add_prowess_skill = 10
+		}	
+		hidden_effect = { scope:scathach_phenotype = { cdol_create_gae_bolg_effect = { OWNER = scope:scathach_phenotype } } }
+		add_courtier = scope:scathach_phenotype
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+# Hesperides
+
+cdol_major_decisions.0031 = {
+	type = character_event
+	title = cdol_major_decisions.0031.t
+	desc = cdol_major_decisions.0031.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = scope:founder
+		animation = personality_honorable
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_epic_sacral_moment"
+		#Apply decision effects.
+		cdol_reveal_root_succubus_portrait_for_this_event_effect = yes
+		cdol_reform_garden_of_hesperides_scripted_effect = yes
+		# legend_seed_new_title_effect = yes
+		if = {
+			limit = { has_dlc_feature = legends }
+			create_legend_seed = {
+				type = heroic
+				quality = famed
+				chronicle = cdol_new_title
+				properties = {
+					title = root.primary_title
+					founder = root
+				}
+			}
+		}
+	}
+
+	#I'm the besterest!
+	option = {
+		name = cdol_major_decisions.0031.a
+		# custom_tooltip = cdol_eden_legend_max_reward
+		add_prestige_experience = 1000
+
+		ai_chance = {
+			#Only option.
+			base = 100
+		}
+	}
+
+	# nickname - the Shadow
+	option = {
+		name = cdol_major_decisions.0031.b
+		# custom_tooltip = cdol_eden_legend_max_reward
+		add_prestige_experience = 500
+		give_nickname = nick_hesperid
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+#	Vassal notification event
+cdol_major_decisions.0032 = {
+	type = character_event
+	title = cdol_major_decisions.0032.t
+	desc = cdol_major_decisions.0032.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = scope:founder
+		animation = personality_honorable
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_epic_sacral_moment"
+		show_as_tooltip = { cdol_reform_garden_of_hesperides_scripted_effect = yes }
+	}
+
+	#Huzzah!
+	option = {
+		name = cdol_major_decisions.0032.a
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+
+	#This bodes ill...
+	option = {
+		name = cdol_major_decisions.0032.b
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+}
+
+#	Distant players notification event
+cdol_major_decisions.0033 = {
+	type = character_event
+	title = cdol_major_decisions.0033.t
+	desc = cdol_major_decisions.0033.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = scope:founder
+		animation = personality_honorable
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_epic_sacral_moment"
+		show_as_tooltip = { cdol_reform_garden_of_hesperides_scripted_effect = yes }
+	}
+
+	#We're the best!
+	option = {
+		name = cdol_major_decisions.0033.a
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+}
+
+# Oponskoye
+
+cdol_major_decisions.0041 = {
+	type = character_event
+	title = cdol_major_decisions.0041.t
+	desc = cdol_major_decisions.0041.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = scope:founder
+		animation = personality_honorable
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_epic_sacral_moment"
+		#Apply decision effects.
+		cdol_reveal_root_succubus_portrait_for_this_event_effect = yes
+		cdol_found_oponskoye_scripted_effect = yes
+		# legend_seed_new_title_effect = yes
+		if = {
+			limit = { has_dlc_feature = legends }
+			create_legend_seed = {
+				type = heroic
+				quality = famed
+				chronicle = cdol_new_title
+				properties = {
+					title = root.primary_title
+					founder = root
+				}
+			}
+		}
+	}
+
+	#I'm the besterest!
+	option = {
+		name = cdol_major_decisions.0041.a
+		#custom_tooltip = cdol_eden_legend_max_reward
+		add_prestige_experience = 1000
+
+		ai_chance = {
+			#Only option.
+			base = 100
+		}
+	}
+
+	# nickname - the Shadow
+	option = {
+		name = cdol_major_decisions.0041.b
+		#custom_tooltip = cdol_eden_legend_max_reward
+		add_prestige_experience = 500
+		give_nickname = nick_white_tsaritsa
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+#	Vassal notification event
+cdol_major_decisions.0042 = {
+	type = character_event
+	title = cdol_major_decisions.0042.t
+	desc = cdol_major_decisions.0042.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = scope:founder
+		animation = personality_honorable
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_epic_sacral_moment"
+		show_as_tooltip = { cdol_found_oponskoye_scripted_effect = yes }
+	}
+
+	#Huzzah!
+	option = {
+		name = cdol_major_decisions.0042.a
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+
+	#This bodes ill...
+	option = {
+		name = cdol_major_decisions.0042.b
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+}
+
+#	Distant players notification event
+cdol_major_decisions.0043 = {
+	type = character_event
+	title = cdol_major_decisions.0043.t
+	desc = cdol_major_decisions.0043.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = scope:founder
+		animation = personality_honorable
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_epic_sacral_moment"
+		show_as_tooltip = { cdol_found_oponskoye_scripted_effect = yes }
+	}
+
+	#We're the best!
+	option = {
+		name = cdol_major_decisions.0043.a
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+}
+
+# Lustful Dominion
+cdol_major_decisions.0051 = {
+	type = character_event
+	title = cdol_major_decisions.0051.t
+	desc = cdol_major_decisions.0051.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = scope:founder
+		animation = personality_honorable
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_epic_sacral_moment"
+		#Apply decision effects.
+		cdol_reveal_root_succubus_portrait_for_this_event_effect = yes
+		cdol_lust_dominion_scripted_effect = yes
+		# legend_seed_new_title_effect = yes
+		if = {
+			limit = { has_dlc_feature = legends }
+			create_legend_seed = {
+				type = legitimizing
+				quality = illustrious
+				chronicle = cdol_new_title
+				properties = {
+					title = root.primary_title
+					founder = root
+				}
+			}
+		}
+	}
+
+	#I'm the besterest!
+	option = {
+		name = cdol_major_decisions.0051.a
+		#custom_tooltip = cdol_eden_legend_max_reward
+		add_prestige_experience = 1000
+
+		ai_chance = {
+			#Only option.
+			base = 100
+		}
+	}
+
+	# nickname -
+	option = {
+		name = cdol_major_decisions.0051.b
+		#custom_tooltip = cdol_eden_legend_max_reward
+		add_prestige_experience = 500
+		# New nick later
+		give_nickname = nick_sovereign_of_lust
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+#	Vassal notification event
+cdol_major_decisions.0052 = {
+	type = character_event
+	title = cdol_major_decisions.0052.t
+	desc = cdol_major_decisions.0052.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = scope:founder
+		animation = personality_honorable
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_epic_sacral_moment"
+		show_as_tooltip = { cdol_lust_dominion_scripted_effect = yes }
+	}
+
+	#Huzzah!
+	option = {
+		name = cdol_major_decisions.0052.a
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+
+	#This bodes ill...
+	option = {
+		name = cdol_major_decisions.0052.b
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+}
+
+#	Distant players notification event
+cdol_major_decisions.0053 = {
+	type = character_event
+	title = cdol_major_decisions.0053.t
+	desc = cdol_major_decisions.0053.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = scope:founder
+		animation = personality_honorable
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_epic_sacral_moment"
+		show_as_tooltip = { cdol_lust_dominion_scripted_effect = yes }
+	}
+
+	#We're the best!
+	option = {
+		name = cdol_major_decisions.0053.a
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+}
+
+cdol_major_decisions.0054 = {
+	type = letter_event
+	opening = cdol_major_decisions.0054.t
+	desc = cdol_major_decisions.0054.desc
+	sender = scope:main_attacker
+
+	# Piss!
+	option = {
+		name = cdol_major_decisions.0054.a
+	}
+}
+
+cdol_major_decisions.0055 = {
+	type = character_event
+	content_source = dlc_CDOL
+	queue_icon = "gfx/interface/icons/cdol_icon.dds"
+	window = fullscreen_event
+
+	title = cdol_major_decisions.0055.t
+	desc = cdol_major_decisions.0055.desc	
+
+	theme = cdol_succubus
+	
+	# Probably new bg?
+	override_background = { reference = cdol_succubus_vanquished }	
+
+	immediate = {
+		show_as_tooltip = {
+			every_in_global_list = {
+				variable = drifted_title_list
+				set_de_jure_liege_title = var:former_liege
+			}
+		}
+	}
+
+	option = {
+		trigger = { cdol_is_succubus_trigger = no }
+		name = cdol_major_decisions.0055.a
+	}
+
+	option = {
+		name = cdol_major_decisions.0055.b
+	}	
+}
+
+cdol_major_decisions.0056 = {
+	type = character_event
+	content_source = dlc_CDOL
+	queue_icon = "gfx/interface/icons/cdol_icon.dds"
+	window = fullscreen_event
+
+	title = cdol_major_decisions.0056.t
+	desc = cdol_major_decisions.0056.desc	
+
+	theme = cdol_succubus
+	
+	# Probably new bg?
+	override_background = { reference = cdol_succubus_revelation }	
+
+	immediate = {
+	}
+
+	option = {
+		trigger = { cdol_has_negative_attitude_towards_succubi_trigger = yes }
+		name = cdol_major_decisions.0056.a
+	}
+
+	option = {
+		trigger = { cdol_has_negative_attitude_towards_succubi_trigger = no }
+		name = cdol_major_decisions.0056.b
+	}
+}
+
+cdol_major_decisions.0057 = {
+	type = character_event
+	title = cdol_major_decisions.0057.t
+	desc = cdol_major_decisions.0057.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = scope:defender
+		animation = prisondungeon
+	}
+
+	right_portrait = {
+		character = root
+		animation = fear
+	}
+
+	lower_center_portrait = {
+		character = scope:attacker
+	}
+
+	immediate = {
+
+	}
+
+	#We're the best!
+	option = {
+		name = cdol_major_decisions.0057.a
+
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+
+	option = {
+		name = cdol_major_decisions.0057.b
+		flavor = cdol_major_decisions.0057.b.tt
+		trigger = {
+			scope:defender = { is_playable_character = yes }
+		}
+		add_internal_flag = dangerous
+		set_player_character = scope:defender
+		ai_chance = {
+			#Doesn't especially matter.
+			base = 100
+		}
+	}
+}
+
+cdol_major_decisions.0058 = {
+	type = character_event
+	queue_icon = "gfx/interface/icons/cdol_icon.dds"
+	window = fullscreen_event
+	title = cdol_major_decisions.0058.t
+	desc = cdol_major_decisions.0058.desc
+	content_source = dlc_CDOL
+	theme = war
+	override_background = { reference = market }
+
+	trigger = {
+		OR = {
+			primary_title = global_var:dominion_of_lust_country
+		}
+		trigger_if = {
+			limit = {
+				scope:county = title:c_kufa
+			}
+			NOT = { exists = global_var:dol_dominion_reconquered_babylonia }
+		}
+		trigger_else = {
+			always = no
+		}
+	}
+
+	immediate = {
+		change_influence = massive_influence_gain
+		add_prestige = major_prestige_gain
+		# Automatically fires effect that converts Babylon to a castle holding from Return Lilit to Babylonia
+		add_prestige = 500
+		dynasty = { add_dynasty_prestige = 1000 }
+		if = {
+			limit = { 
+				#Not repeatable.
+				NOT = {
+					is_target_in_global_variable_list = {
+						name = unavailable_unique_decisions
+						target = flag:flag_cdol_consecrated_babylonia_first
+					}
+				}
+			}
+			title:b_al-hila.title_province = { 
+				set_holding_type = castle_holding
+				add_province_modifier = extra_building_slot
+				add_province_modifier = extra_building_slot
+			}
+			
+			title:c_kufa = {
+				change_prosperity_level = 2
+				set_title_name = b_babylonia
+				#add_county_modifier = { 
+				#	modifier = house_of_lilith_modifier 
+				#}
+				set_coa = b_babylon
+			}
+			title:b_al-hila = { 
+				set_capital_barony = yes # Bugs it majorly, god fucking knows why.
+				set_title_name = b_babylonia
+				set_coa = b_babylon
+			}
+			hidden_effect = {
+				add_to_global_variable_list = {
+					name = unavailable_unique_decisions
+					target = flag:flag_cdol_consecrated_babylonia_first
+				}
+			}
+		}
+		get_title = title:b_al-hila
+		if = { #Usurp if not held personally.
+			limit = {
+				NOT = { title:c_kufa.holder = { this = root } }
+			}
+			title:c_kufa.holder = { save_scope_as = target_for_denunciation }
+			create_title_and_vassal_change = {
+				type = returned
+				save_scope_as = change
+				add_claim_on_loss = no
+			}
+			title:c_kufa = {
+				change_title_holder = {
+					holder = root
+					change = scope:change
+				}
+			}
+			resolve_title_and_vassal_change = scope:change
+
+		}
+	}
+
+	# Make Babylonia your capital 
+	option = {
+		name = cdol_major_decisions.0058.a
+		if = {
+			limit = {
+				#OR = {
+					scope:county = title:c_kufa
+				#}
+			}
+			scope:county = {
+				add_county_modifier = cdol_city_of_lust
+			}
+			set_realm_capital = title:c_kufa
+			primary_title = { set_capital_county = title:c_kufa }
+		}
+	}
+
+	# Our current capital is fine, but we will dev it up.
+	option = {
+		name = cdol_major_decisions.0058.b
+		if = {
+			limit = {
+				#OR = {
+					scope:county = title:c_kufa
+				#}
+			}
+			scope:county = {
+				add_county_modifier = cdol_city_of_lust
+				add_county_modifier = {
+					modifier = cdol_restored_babylonia
+					years = 20
+				}
+			}
+		}
+	}
+
+	after = {
+		if = {
+			limit = {
+				scope:county = title:c_kufa
+			}
+			set_global_variable = dol_dominion_reconquered_babylonia
+		}
+	}
+}
+
+######################################
+# Subjugation or a Broken Alliance - King or lower
+# by Petter Vilberg
+######################################
+
+# The Khan demands subjugation
+cdol_major_decisions.0061 = {
+	type = letter_event
+	opening = cdol_major_decisions.0061.opening
+	desc = cdol_major_decisions.0061.desc
+	sender = {
+		character = scope:succubus_ruler
+		animation = personality_bold
+	}
+
+	trigger = {
+		NOT = { root = scope:succubus_ruler }
+	}
+
+	immediate = {
+		save_scope_as = demand_recipient
+	}
+
+	option = { # Submit
+		name = cdol_major_decisions.0061.a
+		custom_tooltip = cdol_major_decisions.0061.a.tt
+		hidden_effect = {
+			scope:succubus_ruler = {
+				trigger_event = cdol_major_decisions.0062
+			}
+		}
+		ai_chance = {
+			base = -200
+			# More likely for cultures that accept succs
+			modifier = {
+				add = 300
+				culture = {
+					has_cultural_parameter = cdol_succubus_acceptance_tradition_parameter
+				}
+			}
+			modifier = {
+				add = 300
+				faith = {
+					OR = { 
+						has_doctrine_parameter = cdol_succubus_accepted_in_faith
+						trait_is_virtue = cdol_succubus
+					}
+				}
+			}			
+			# More likely if you're just a count
+			modifier = {
+				add = 1000
+				highest_held_title_tier = tier_county
+			}
+			# More likely if you're a duke
+			modifier = {
+				add = 400
+				highest_held_title_tier = tier_duchy
+			}
+			# Unlikely if you're Arrogant
+			modifier = {
+				factor = 0.1
+				has_trait = arrogant
+			}
+			# Unlikely if you're brave
+			modifier = {
+				factor = 0.1
+				has_trait = brave
+			}
+			# Likely if you're a Craven
+			modifier = {
+				factor = 2
+				has_trait = craven
+			}
+			# Lower chance if you're decently large
+			modifier = {
+				factor = 0.5
+				realm_size >= 20 # Slightly-bigger-than-Ireland-sized
+			}				
+			# Lower chance if you're decently large
+			modifier = {
+				factor = 0.5
+				realm_size >= 35 # Poland-sized
+			}
+			# No chance of accepting if you're large
+			modifier = {
+				factor = 0
+				realm_size >= 55 # Hungary-sized
+			}
+		}
+	}
+
+	option = {
+		name = cdol_major_decisions.0061.b
+		add_internal_flag = dangerous
+		custom_tooltip = cdol_major_decisions.0061.b.tt
+		hidden_effect = {
+			scope:succubus_ruler = {
+				trigger_event = cdol_major_decisions.0063
+			}
+		}
+		ai_chance = {
+			base = 300
+		}
+	}
+}
+
+# Subjugation accepted
+cdol_major_decisions.0062 = {
+	type = letter_event
+	opening = cdol_major_decisions.0062.opening
+	desc = cdol_major_decisions.0062.desc
+	sender = scope:demand_recipient
+
+	immediate = {
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = title_change
+			add_claim_on_loss = no
+		}
+		scope:demand_recipient = {
+			change_liege = {
+				liege = root
+				change = scope:title_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:title_change
+		# Remove from the list blocking war declarations
+		remove_list_variable = {
+			name = subjugation_offer_under_consideration
+			target = scope:demand_recipient
+		}
+
+		debug_log = "Someone accepted Succubus subjugation"
+		debug_log_scopes = yes
+	}
+
+	option = { # Wise choice
+		name = cdol_major_decisions.0062.a
+	}
+}
+
+# Subjugation refused
+cdol_major_decisions.0063 = {
+	type = letter_event
+	opening = cdol_major_decisions.0063.opening
+	desc = cdol_major_decisions.0063.desc
+	sender = {
+		character = scope:demand_recipient
+		animation = personality_bold
+	}
+
+	immediate = {
+		# Remove from the list blocking war declarations
+		remove_list_variable = {
+			name = subjugation_offer_under_consideration
+			target = scope:demand_recipient
+		}
+		break_alliance = scope:demand_recipient
+
+		debug_log = "Someone refused Succubus subjugation"
+		debug_log_scopes = yes
+	}
+
+	# War it is
+	option = {
+		name = cdol_major_decisions.0063.a
+		start_war = {
+			cb = succubus_realm_invasion_war
+			target = scope:target_title.holder
+			target_title = scope:target_title.empire
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	# Just you wait...
+	option = {
+		name = cdol_major_decisions.0063.b
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+
+######################################
+# Subjugation or a Broken Alliance - Emperor
+# by Petter Vilberg
+######################################
+
+# The Khan demands subjugation
+cdol_major_decisions.0071 = {
+	type = letter_event
+	opening = cdol_major_decisions.0071.opening
+	desc = cdol_major_decisions.0071.desc
+	sender = {
+		character = scope:succubus_ruler
+		animation = personality_bold
+	}
+
+	trigger = {
+		NOT = { root = scope:succubus_ruler }
+	}
+
+	immediate = {
+		save_scope_as = demand_recipient
+	}
+
+	# Outrageous!
+	option = {
+		name = cdol_major_decisions.0071.b
+		custom_tooltip = cdol_major_decisions.0071.b.tt
+		hidden_effect = {
+			scope:succubus_ruler = {
+				trigger_event = cdol_major_decisions.0072
+			}
+		}
+	}
+}
+
+# Subjugation refused
+cdol_major_decisions.0072 = {
+	type = letter_event
+	opening = cdol_major_decisions.0072.opening
+	desc = cdol_major_decisions.0072.desc
+	sender = scope:demand_recipient
+
+	immediate = {
+		# Remove from the list blocking war declarations
+		remove_list_variable = {
+			name = subjugation_offer_under_consideration
+			target = scope:demand_recipient
+		}
+
+		debug_log = "Someone refused Succubus subjugation - Broke alliance"
+		debug_log_scopes = yes
+	}
+
+	option = { # Our alliance is over
+		name = cdol_major_decisions.0072.a
+		break_alliance = scope:demand_recipient
+	}
+}
+
+# The Khan demands subjugation
+cdol_major_decisions.0081 = {
+	type = letter_event
+	opening = cdol_major_decisions.0081.opening
+	desc = cdol_major_decisions.0081.desc
+	sender = {
+		character = scope:succubus_ruler
+		animation = personality_bold
+	}
+
+	trigger = {
+		NOT = { is_at_war_with = scope:succubus_ruler }
+		NOT = { root = scope:succubus_ruler }
+	}
+
+	immediate = {
+		save_scope_as = demand_recipient
+		scope:succubus_ruler = {
+			remove_list_variable = {
+				name = subjugation_offer_under_consideration
+				target = root
+			}
+		}
+	}
+
+	option = { # Submit
+		name = cdol_major_decisions.0081.a
+		custom_tooltip = cdol_major_decisions.0081.a.tt
+		hidden_effect = {
+			scope:succubus_ruler = {
+				trigger_event = cdol_major_decisions.0082
+			}
+		}
+		ai_chance = {
+			base = -200
+			# More likely for Altaic group to join the big 'un
+			modifier = {
+				add = 150
+				culture = {
+					has_cultural_parameter = cdol_succubus_acceptance_tradition_parameter
+				}
+			}
+			modifier = {
+				add = 150
+				faith = {
+					OR = { 
+						has_doctrine_parameter = cdol_succubus_accepted_in_faith
+						trait_is_virtue = cdol_succubus
+					}
+				}
+			}	
+			# More likely if you're just a count
+			modifier = {
+				add = 300
+				highest_held_title_tier = tier_county
+			}
+			# More likely if you're a duke
+			modifier = {
+				add = 100
+				highest_held_title_tier = tier_duchy
+			}
+			# Unlikely if you're Arrogant
+			modifier = {
+				factor = 0.2
+				has_trait = arrogant
+			}
+			# Unlikely if you're brave
+			modifier = {
+				factor = 0.2
+				has_trait = brave
+			}
+			# Likely if you're a Craven
+			modifier = {
+				factor = 1.2
+				has_trait = craven
+			}
+			# Lower chance if you're decently large
+			modifier = {
+				factor = 0.5
+				realm_size >= 20 # Slightly-bigger-than-Ireland-sized
+			}			
+			# Lower chance if you're decently large
+			modifier = {
+				factor = 0.5
+				realm_size >= 35 # Poland-sized
+			}
+			# No chance of accepting if you're large
+			modifier = {
+				factor = 0
+				realm_size >= 55 # Hungary-sized
+			}
+		}
+	}
+
+	option = { # Resist
+		name = cdol_major_decisions.0081.b
+		custom_tooltip = cdol_major_decisions.0081.b.tt
+		add_internal_flag = dangerous
+		hidden_effect = {
+			scope:succubus_ruler = {
+				trigger_event = cdol_major_decisions.0083
+			}
+		}
+		ai_chance = {
+			base = 300
+		}
+	}
+}
+
+# Subjugation accepted
+cdol_major_decisions.0082 = {
+	type = letter_event
+	opening = cdol_major_decisions.0082.opening
+	desc = cdol_major_decisions.0082.desc
+	sender = scope:demand_recipient
+
+	immediate = {
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = title_change
+			add_claim_on_loss = no
+		}
+		scope:demand_recipient = {
+			change_liege = {
+				liege = root
+				change = scope:title_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:title_change
+		# Remove from the list blocking war declarations
+		remove_list_variable = {
+			name = subjugation_offer_under_consideration
+			target = scope:demand_recipient
+		}
+
+		debug_log = "Someone accepted Mongol subjugation"
+		debug_log_scopes = yes
+	}
+
+	option = { # Wise choice
+		name = cdol_major_decisions.0082.a
+	}
+}
+
+# Subjugation refused
+cdol_major_decisions.0083 = {
+	type = letter_event
+	opening = cdol_major_decisions.0083.opening
+	desc = cdol_major_decisions.0083.desc
+	sender = {
+		character = scope:demand_recipient
+		animation = personality_bold
+	}
+
+	immediate = {
+		hidden_effect = {
+			scope:demand_recipient.primary_title = {
+				save_scope_as = target_title
+			}
+		}
+		# Remove from the list blocking war declarations
+		remove_list_variable = {
+			name = subjugation_offer_under_consideration
+			target = scope:demand_recipient
+		}
+
+		debug_log = "Someone refused Mongol subjugation"
+		debug_log_scopes = yes
+	}
+
+	option = { # War it is
+		name = cdol_major_decisions.0083.a
+		if = {
+			limit = {
+				exists = scope:target_title.empire
+			}
+			start_war = {
+				cb = succubus_realm_invasion_war
+				target = scope:target_title.holder
+				target_title = scope:target_title.empire
+			}
+		}
+		else = {
+			debug_log = "Failed to find a target empire for a Mongol invasion!"
+			debug_log_scopes = yes
+
+			start_war = {
+				cb = succubus_realm_invasion_war
+				target = scope:target_title.holder
+				target_title = scope:target_title.holder.capital_province.empire
+			}
+		}
+	}
+}
+
+### 
+# 0101 - 0200 - Asena / Gokturk stuff
+###
+# 0100 - set up war of great defiance
+cdol_major_decisions.0100 = {
+	hidden = yes
+	immediate = {
+		#Remove primary defender truces with root AND START WAR!
+		scope:primary_coalition_defender = {
+			if = {
+				limit = {
+					OR = {
+						any_truce_holder = {
+							this = root
+						}
+						any_truce_target = {
+							this = root
+						}
+					}
+				}
+				cancel_truce_both_ways = root
+			}
+			if = {
+				limit = {
+					is_vassal_or_below_of = root
+				}
+				create_title_and_vassal_change = {
+					type = independency
+					save_scope_as = change
+				}
+				becomes_independent = { change = scope:change }
+				resolve_title_and_vassal_change = scope:change
+			}
+			#BEGIN THE WAR!
+			start_war = {
+				cb = dol_mpo_great_steppe_war_cb
+				target = root
+				target_title = root.primary_title
+			}
+			random_character_war = {
+				limit = {
+					using_cb = dol_mpo_great_steppe_war_cb
+				}
+				every_in_list = {
+					list = anti_gok_coalition_members
+					limit = {
+						NOR = {
+							is_defender_in_war = prev
+							is_attacker_in_war = prev
+						}
+					}
+					prev = {
+						add_attacker = prev
+					}
+				}
+			}
+			random_character_war = {
+				limit = {
+					using_cb = dol_mpo_great_steppe_war_cb
+				}
+				every_in_list = {
+					list = obedient_nomad_vassals
+					limit = {
+						NOR = {
+							is_defender_in_war = prev
+							is_attacker_in_war = prev
+						}
+					}
+					prev = {
+						add_defender = prev
+					}
+				}
+			}
+		}
+		#End all the other wars characters are involved in
+		every_in_list = {
+			list = anti_gok_coalition_members
+			every_character_war = {
+				limit = {
+					NOR = {
+						using_cb = dol_mpo_great_steppe_war_cb
+						using_cb = crusading_claim_cb
+						AND = {
+							primary_defender = prev
+							NOT = {
+								using_cb = peasant_war
+							}
+						}
+						primary_defender = {
+							is_ai = no
+						}
+					}
+				}
+				if = {
+					limit = {
+						primary_attacker = prev
+					}
+					end_war = white_peace
+				}
+				else = {
+					remove_participant = prev
+				}
+			}
+		}
+		every_in_list = {
+			list = obedient_nomad_vassals
+			every_character_war = {
+				limit = {
+					NOR = {
+						using_cb = dol_mpo_great_steppe_war_cb
+						using_cb = crusading_claim_cb
+						AND = {
+							primary_defender = prev
+							NOT = {
+								using_cb = peasant_war
+							}
+						}
+						primary_defender = {
+							is_ai = no
+						}
+					}
+				}
+				if = {
+					limit = {
+						primary_attacker = prev
+					}
+					end_war = white_peace
+				}
+				else = {
+					remove_participant = prev
+				}
+			}
+		}
+		#Add global_variable that prevents anyone taking decision
+		if = {
+			limit = {
+				any_character_war = {
+					using_cb = dol_mpo_great_steppe_war_cb
+				}
+			}
+			set_global_variable = {
+				name = mpo_gok_war_ongoing
+				value = root
+			}
+		}
+		random_character_war = {
+			limit = {
+				using_cb = dol_mpo_great_steppe_war_cb
+			}
+			save_scope_as = gok_war
+		}
+		if = {
+			limit = {
+				OR = {
+					has_relation_potential_rival = scope:primary_coalition_defender
+					scope:primary_coalition_defender = {
+						opinion = {
+							target = root
+							value < -40
+						}
+					}
+				}
+			}
+			set_relation_rival = {
+				target = scope:primary_coalition_defender
+				reason = rival_led_coalition_against_me
+			}
+		}
+		#Memory for Gurkhan
+		create_character_memory = {
+			type = gok_called_the_clans
+		}
+
+		#trigger event for gurkhan - obedient vassals pledge to fight
+		if = {
+			limit = {
+				any_in_list = {
+					list = obedient_nomad_vassals
+					any_character_war = {
+						using_cb = dol_mpo_great_steppe_war_cb
+					}
+				}
+			}
+			trigger_event = {
+				id = mpo_greatest_of_khans.0101
+				days = 1
+			}
+		}
+		else = {
+			#add submitters as tributaries since root is getting no event
+			every_in_list = {
+				list = gok_submitters
+				start_tributary_interaction_effect = {
+					TRIBUTARY = this
+					SUZERAIN = root
+				}
+			}
+			save_scope_as = gurkhan_to_gok
+			#Player notification and offer to join/submit event
+			every_player = {
+				limit = {
+					mpo_war_of_defiance_notified_player_trigger = yes
+				}
+				trigger_event = {
+					id = mpo_greatest_of_khans.0102
+					days = 2
+				}
+			}
+		}
+	}
+}
+
+# 0101 - WoGD win
+cdol_major_decisions.0101 = {
+	type = character_event
+	queue_icon = "gfx/interface/icons/situation_types/the_great_steppe.dds"
+	window = fullscreen_event
+	title = cdol_major_decisions.0101.t
+	desc = {
+		desc = cdol_major_decisions.0101.desc
+		triggered_desc = {
+			trigger = { this = character:dol_ashina_asena }
+			desc = cdol_major_decisions.0101.asena
+		}
+		triggered_desc = {
+			trigger = { 
+				NOT = { this = character:dol_ashina_asena }
+				this.dynasty = dynasty:12269
+			}
+			desc = cdol_major_decisions.0101.ashina
+		}
+		desc = cdol_major_decisions.0101.after
+	}
+	theme = nomads
+	left_portrait = {
+		character = root
+		animation = personality_vengeful
+	}
+	override_background = { reference = mpo_fullscreen_greatest_of_khans }
+
+	immediate = {
+		save_scope_as = genghis_khan
+
+		play_music_cue = mx_cue_conquest_of_the_golden_horde
+
+		add_trait = greatest_of_khans
+		if = {
+			limit = {
+				prestige_level < 5
+			}
+			add_prestige_level = 1
+		}
+		legend_seed_new_title_effect = yes
+		dol_gokturk_form_the_greatest_khan_empire_effect = yes
+
+		create_story = story_greatest_of_khans
+		save_scope_value_as = {
+			name = gok_empire_crumble_date
+			value = {
+				value = current_year
+				add = 75
+			}
+		}
+		#Add dynasty prestige if you chose to fight this without vassals' aid
+		if = {
+			limit = {
+				has_variable = fought_for_gok_alone
+				exists = dynasty
+			}
+			dynasty = {
+				add_dynasty_prestige = fought_gok_alone_value
+			}
+		}
+		mpo_add_golden_lineage_effect = yes
+	}
+
+	option = {
+		name = cdol_major_decisions.0101.a
+		custom_tooltip = dol_mpo_greatest_of_khans_prevents_mongol_invasion_tt
+		if = {
+			limit = { has_dlc_feature = khans_of_the_steppe }
+			custom_tooltip = gok_time_limit_end_decision_tt
+			custom_tooltip = dol_mpo_prevent_crumble_on_success
+			custom_tooltip = gok_enable_offer_submission_or_ruin_tt
+			custom_tooltip = become_greatest_of_khans_decision_enable_gok_invasion_cb
+			custom_tooltip = gok_protected_from_chaotic_succession_tt
+		}
+		create_story = dol_gokturk_hegemony_story
+	}
+	after = {
+		#You pick a nickname
+		trigger_event = mpo_greatest_of_khans.0003
+	}
+}
+
+## 0110 - Gokturk timeout/lapse out of dynasty
+cdol_major_decisions.0110 = {
+	type = character_event
+	title = cdol_major_decisions.0110.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					exists = scope:timed_out
+				}
+				desc = cdol_major_decisions.0110.desc_timed_out
+			}
+			desc = cdol_major_decisions.0110.desc
+		}
+	}
+	theme = nomads
+	left_portrait = {
+		character = root
+		animation = horse_exhausted
+		camera = camera_event_horse_very_left
+	}
+	override_background = {
+		reference = mpo_steppe_evening
+	}
+	immediate = {
+		add_legitimacy = major_legitimacy_loss
+		add_prestige_level = -3
+		add_piety_level = -3
+		dynasty = { add_dynasty_prestige_level = -3 }
+		if = {
+			limit = {
+				has_realm_law = nomadic_authority_5
+			}
+			remove_realm_law = nomadic_authority_5
+			add_realm_law = nomadic_authority_4
+		}
+		every_owned_story = {
+			limit = { story_type = dol_gokturk_hegemony_story }
+			end_story = yes
+		}
+		# If you have KotS, the shit it does to you when you fail GoK story cycle is already a lot.
+	}
+	option = {
+		name = cdol_major_decisions.0110.a
+		if = {
+			limit = {
+				has_dlc_feature = khans_of_the_steppe
+				any_held_title = {
+					this = title:e_dol_gokturk
+				}
+			}
+			custom_tooltip = gok_guaranteed_disastrous_chaotic_succession_tt
+			title:e_dol_gokturk = {
+				set_variable = {
+					name = guaranteed_disastrous_succession
+					value = yes
+				}
+			}
+		}
+	}
+}
+
+#Final Greatest of Khans decision event
+cdol_major_decisions.0120 = {
+	type = character_event
+	window = visit_settlement_window
+	title = cdol_major_decisions.0120.t
+	desc = cdol_major_decisions.0120.desc
+	theme = nomads
+	left_portrait = {
+		character = scope:knight
+		animation = throne_room_two_handed_passive_shield
+		camera = camera_event_very_left
+		hide_info = yes
+	}
+	center_portrait = {
+		character = root
+		animation = war_over_win
+		camera = camera_event_center
+	}
+	right_portrait = {
+		character = scope:scholar
+		animation = reading
+		camera = camera_event_very_right
+		hide_info = yes
+	}
+	override_background = {
+		reference = throne_room
+	}
+	override_effect_2d = {
+		reference = legend_glow
+	}
+	immediate = {
+		play_music_cue = mx_cue_the_khans_glory
+		gok_final_decision_list_setup = yes
+		ordered_knight = {
+			order_by = prowess
+			limit = {
+				basic_is_available_ai = yes
+				is_adult = yes
+				culture = {
+					OR = {
+						has_cultural_pillar = heritage_mongolic
+						has_cultural_pillar = heritage_turkic
+					}
+				}
+				is_courtier_of = root
+			}
+			alternative_limit = {
+				basic_is_available_ai = yes
+				is_adult = yes
+				culture = {
+					OR = {
+						has_cultural_pillar = heritage_mongolic
+						has_cultural_pillar = heritage_turkic
+					}
+				}
+			}
+			alternative_limit = {
+				basic_is_available_ai = yes
+				is_adult = yes
+			}
+			save_scope_as = knight
+			add_character_flag = need_military_outfit
+		}
+		ordered_courtier = {
+			order_by = learning
+			limit = {
+				basic_is_available_ai = yes
+				is_adult = yes
+				culture = {
+					trigger_if = {
+						limit = {
+							NOT = {
+								this = culture:uyghur
+							}
+						}
+						NOR = {
+							has_cultural_pillar = heritage_mongolic
+							has_cultural_pillar = heritage_turkic
+						}
+					}
+				}
+			}
+			alternative_limit = {
+				basic_is_available_ai = yes
+				is_adult = yes
+			}
+			save_scope_as = scholar
+		}
+
+		get_title = title:h_dol_gokturk
+
+		hidden_effect = {
+			if = {
+				# 867 bookmark
+				limit = { title:e_kirghiz_khanate = { is_titular = no } }
+				title:e_kirghiz_khanate = { save_scope_as = mongol_leftover_titles } 
+			}
+			else = {
+				title:e_dol_buryatia = { save_scope_as = mongol_leftover_titles }
+			}
+
+			title:d_LIAO_dongjing = { set_de_jure_liege_title = title:k_balhae }
+			title:d_SW_dashiweiguo = { set_de_jure_liege_title = title:k_otuken }
+			title:d_SW_heicheziguo = { set_de_jure_liege_title = title:k_gobi }
+			
+			title:k_permia = { set_de_jure_liege_title = title:e_siberia }
+			title:k_tuva = { set_de_jure_liege_title = scope:mongol_leftover_titles }
+			title:k_khakassia = { set_de_jure_liege_title = scope:mongol_leftover_titles }
+			title:k_angara = { set_de_jure_liege_title = scope:mongol_leftover_titles }
+			title:k_buryatia = { set_de_jure_liege_title = scope:mongol_leftover_titles }
+			title:k_xia = { set_de_jure_liege_title = title:e_dol_gansu }
+			title:k_hexi = { set_de_jure_liege_title = title:e_dol_gansu }
+			title:k_daibei = { set_de_jure_liege_title = title:e_dol_fanyang }
+			title:k_raole = { set_de_jure_liege_title = title:e_dol_fanyang }
+			title:k_youji = { set_de_jure_liege_title = title:e_dol_fanyang }
+			title:k_khitan = { set_de_jure_liege_title = title:e_dol_fanyang }
+			
+			title:e_caspian-pontic_steppe = { set_de_jure_liege_title = title:h_dol_gokturk }
+			title:e_tartaria = { set_de_jure_liege_title = title:h_dol_gokturk }
+			title:e_turan = { set_de_jure_liege_title = title:h_dol_gokturk }
+			title:e_mongolia = { set_de_jure_liege_title = title:h_dol_gokturk }
+			title:e_volga-ural = { set_de_jure_liege_title = title:h_dol_gokturk }
+			title:e_dol_gansu = { set_de_jure_liege_title = title:h_dol_gokturk }
+			title:e_kara_khitai = { set_de_jure_liege_title = title:h_dol_gokturk }
+			# It has no de jure in any of the bookmarks but hey
+			title:e_uyghur_khanate = { set_de_jure_liege_title = title:h_dol_gokturk }
+
+			if = {
+				limit = { completely_controls = title:e_dol_buryatia }
+				title:e_dol_buryatia = { set_de_jure_liege_title = title:h_dol_gokturk }
+			}
+			if = {
+				limit = { completely_controls = title:e_kirghiz_khanate }
+				title:e_kirghiz_khanate = { set_de_jure_liege_title = title:h_dol_gokturk }
+			}
+			if = {
+				limit = { completely_controls = title:e_siberia }
+				title:e_siberia = { set_de_jure_liege_title = title:h_dol_gokturk }
+			}
+			## Undo the giant merge
+			every_kingdom = {
+				limit = { has_variable = previous_de_jure_liege }
+				set_de_jure_liege_title = var:previous_de_jure_liege
+				# Spring cleaning
+				remove_variable = previous_de_jure_liege
+			}
+
+			# Give base game Khotan/Kara Khitai some titles to split, and also to look nice
+			if = { # Specifically rules out if the Kara Khitai title already has de jure on map, eg 1178 bookmark.
+				limit = { title:e_kara_khitai = { is_titular = yes } }
+				title:k_dzungaria = { set_de_jure_liege_title = title:e_kara_khitai }
+				title:k_zhetysu = { set_de_jure_liege_title = title:e_kara_khitai }
+				if = { # Khotan too only if the "Tarim" empire formed as the effect of the Shambhala hegemony is done.
+					limit = { title:e_cdol_khotan = { is_titular = yes } }
+					title:k_khotan = { set_de_jure_liege_title = title:e_kara_khitai }
+				}
+			}
+			# If "Tarim" exists still, yoink it.
+			if = {
+				limit = { title:e_cdol_khotan = { is_titular = no } }
+				title:e_cdol_khotan = { set_de_jure_liege_title = title:h_dol_gokturk }
+			}
+
+			title:e_volga-ural = { set_title_name = e_volga-ural_turkic }
+		}
+
+		if = {
+			limit = { has_dlc_feature = khans_of_the_steppe }
+			save_scope_as = steppe_expander
+			expanding_steppe_add_region_effect = {
+				SUB_REGION = central
+				REGION = world_transoxiana
+			}
+
+			hidden_effect = {
+				tgp_silk_road_expand_steppe_effect = { SUB_REGION = transcaspia }
+				tgp_silk_road_expand_steppe_effect = { SUB_REGION = central_asia }
+				tgp_silk_road_expand_steppe_effect = { SUB_REGION = occident }
+			}
+
+			expanding_steppe_add_region_effect = {
+				SUB_REGION = east
+				REGION = world_steppe_tarim
+			}
+
+			hidden_effect = {
+				tgp_silk_road_expand_steppe_effect = { SUB_REGION = central_asia }
+				tgp_silk_road_expand_steppe_effect = { SUB_REGION = transcaspia }
+				tgp_silk_road_expand_steppe_effect = { SUB_REGION = occident }
+			}
+
+			expanding_steppe_add_region_effect = {
+				SUB_REGION = east
+				REGION = dol_fanyang_gokturk_req
+			}
+
+			hidden_effect = {
+				tgp_silk_road_expand_steppe_effect = { SUB_REGION = central_asia }
+				tgp_silk_road_expand_steppe_effect = { SUB_REGION = china }
+				tgp_silk_road_expand_steppe_effect = { SUB_REGION = transcaspia }
+				tgp_silk_road_expand_steppe_effect = { SUB_REGION = occident }			
+			}
+
+			expanding_steppe_add_region_effect = {
+				SUB_REGION = east
+				REGION = dol_ganzhou_gokturk_req
+			}
+
+			hidden_effect = {
+				tgp_silk_road_expand_steppe_effect = { SUB_REGION = central_asia }	
+				tgp_silk_road_expand_steppe_effect = { SUB_REGION = china }	
+				tgp_silk_road_expand_steppe_effect = { SUB_REGION = transcaspia }
+				tgp_silk_road_expand_steppe_effect = { SUB_REGION = occident }
+			}
+
+			# Corresponding above - do the add Siberia thing if you completely control it, and hence bring it into the Gokturk hegemony.
+			if = {
+				limit = { title:e_siberia.hegemony = title:h_dol_gokturk }
+				expanding_steppe_add_region_effect = {
+					SUB_REGION = central
+					REGION = dlc_mpo_steppe_siberia_further_expansion
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				exists = dynasty
+			}
+			dynasty = {
+				add_dynasty_prestige = monumental_dynasty_prestige_gain
+			}
+		}
+	
+		if = {
+			limit = {
+				has_education_martial_trigger = yes
+				NOT = {
+					has_trait = education_martial_5
+				}
+			}
+			remove_trait = education_martial_1
+			remove_trait = education_martial_2
+			remove_trait = education_martial_3
+			remove_trait = education_martial_4
+			custom_tooltip = {
+				text = gain_5th_lvl_education_martial_tt
+				add_trait = education_martial_5
+			}
+			
+		}
+		else_if = {
+			limit = {
+				has_education_diplomacy_trigger = yes
+				NOT = {
+					has_trait = education_diplomacy_5
+				}
+			}
+			remove_trait = education_diplomacy_1
+			remove_trait = education_diplomacy_2
+			remove_trait = education_diplomacy_3
+			remove_trait = education_diplomacy_4
+			custom_tooltip = {
+				text = gain_5th_lvl_education_diplomacy_tt
+				add_trait = education_diplomacy_5
+			}
+		}
+		else_if = {
+			limit = {
+				has_education_stewardship_trigger = yes
+				NOT = {
+					has_trait = education_stewardship_5
+				}
+			}
+			remove_trait = education_stewardship_1
+			remove_trait = education_stewardship_2
+			remove_trait = education_stewardship_3
+			remove_trait = education_stewardship_4
+			custom_tooltip = {
+				text = gain_5th_lvl_education_stewardship_tt
+				add_trait = education_stewardship_5
+			}
+		}
+		else_if = {
+			limit = {
+				has_education_intrigue_trigger = yes
+				NOT = {
+					has_trait = education_intrigue_5
+				}
+			}
+			remove_trait = education_intrigue_1
+			remove_trait = education_intrigue_2
+			remove_trait = education_intrigue_3
+			remove_trait = education_intrigue_4
+			custom_tooltip = {
+				text = gain_5th_lvl_education_intrigue_tt
+				add_trait = education_intrigue_5
+			}
+		}
+		else_if = {
+			limit = {
+				has_education_learning_trigger = yes
+				NOT = {
+					has_trait = education_learning_5
+				}
+			}
+			remove_trait = education_learning_1
+			remove_trait = education_learning_2
+			remove_trait = education_learning_3
+			remove_trait = education_learning_4
+			custom_tooltip = {
+				text = gain_5th_lvl_education_learning_tt
+				add_trait = education_learning_5
+			}
+		}
+		else = {
+			add_trait = shrewd
+		}
+		every_owned_story = {
+			limit = {
+				story_type = story_greatest_of_khans
+			}
+			end_story = yes
+		}
+	}
+	#BURN THE SETTLED WORLD AND LET US GRAZE
+	option = {
+		trigger = {
+			has_dlc_feature = khans_of_the_steppe
+		}
+		name = cdol_major_decisions.0120.a
+		flavor = cdol_major_decisions.0120.a.flavor
+		add_dread = massive_dread_gain
+		add_gold = {
+			add = "list_size(burned_to_nomadism)"
+			multiply = miniscule_gold_value
+		}
+		add_internal_flag = dangerous
+		custom_tooltip = gok_counties_become_nomad_counties_tt
+		custom_tooltip = gok_new_nomad_counties_lose_development_tt
+		custom_tooltip = gok_other_counties_lose_development_tt
+		hidden_effect = {
+			every_in_list = {
+				list = burned_to_nomadism
+				raze_county = {
+					holding_type = nomad_holding
+					purge_secondary_holdings = yes
+				}
+				if = {
+					limit = {
+						prosperity_level > 1
+					}
+					save_scope_value_as = {
+						name = dev_reduction
+						value = {
+							add = prosperity_level
+							multiply = -1
+							add = 1
+						}
+					}
+				}
+				change_prosperity_level = scope:dev_reduction
+				change_county_control = -100
+			}
+			#damage the rest a bit too
+			every_realm_county = {
+				limit = {
+					NOR = {
+						is_in_list = burned_to_nomadism
+						any_county_province = {
+							OR = {
+								has_holding_type = nomad_holding
+								has_holding_type = herder_holding
+							}
+						}
+						holder = {
+							is_ai = no
+						}
+					}
+					prosperity_level > 1
+				}
+				change_prosperity_level = {
+					add = prosperity_level
+					divide = 10
+					floor = yes
+					multiply = -1
+				}
+			}
+		}
+
+		custom_tooltip = gok_non_nomads_become_nomad_tt
+		#Willing vassals convert to nomad
+		hidden_effect = {
+			every_in_list = {
+				list = sedentary_to_nomad_vassals
+				adopt_nomadic_ways_decision_effect = yes
+			}
+		}
+
+		custom_tooltip = gok_city_state_creation
+		hidden_effect = {
+			every_in_list = {
+				list = city_state_vassals
+				every_held_title = {
+					limit = {
+						tier >= tier_county
+						is_head_of_faith = no
+						is_landless_type_title = no
+						#Leave them with their capital duchy
+						NOR = {
+							this = holder.capital_county
+							this = holder.capital_county.duchy
+							AND = {
+								tier = tier_county
+								duchy = holder.capital_county.duchy
+							}
+						}
+					}
+					create_title_and_vassal_change = {
+						type = revoked
+						save_scope_as = change
+						add_claim_on_loss = yes
+					}
+					change_title_holder = {
+						holder = root
+						change = scope:change
+						take_baronies = no
+					}
+					resolve_title_and_vassal_change = scope:change
+				}
+			}
+		}
+		stress_impact = {
+			compassionate = major_stress_impact_gain
+			greedy = massive_stress_impact_gain
+			lazy = medium_stress_impact_gain
+			forgiving = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 0
+		}
+	}
+	#Convert to admin government
+	option = {
+		trigger = {
+			has_dlc_feature = admin_gov
+		}
+		name = cdol_major_decisions.0120.b
+		flavor = cdol_major_decisions.0120.b.flavor
+		add_internal_flag = special
+		nomad_domicile_refund_effect = yes
+		nomad_convert_herds_to_gold_special_troops_effect = yes
+		dol_gok_upgrade_realm_and_government_effect = yes
+		custom_tooltip = gok_some_sedentaries_become_admin_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					ep3_is_clan_inclined_trigger = yes
+				}
+				nomad_convert_people_to_clan_effect = yes
+			}
+			else = {
+				nomad_convert_people_to_feudal_effect = yes
+			}
+		}
+		convert_to_administrative_from_feudalism_effect = { GOVERNMENT_TO_ADOPT = flag:dynamic }
+		hidden_effect = {
+			every_vassal = {
+				limit = {
+					gok_willing_new_admin_vassal_trigger = yes
+				}
+				change_to_administrative_effect = yes
+				every_vassal = {
+					limit = {
+						gok_willing_new_admin_vassal_trigger = yes
+					}
+					change_to_administrative_effect = yes
+					every_vassal = {
+						limit = {
+							gok_willing_new_admin_vassal_trigger = yes
+						}
+						change_to_administrative_effect = yes
+						every_vassal = {
+							limit = {
+								gok_willing_new_admin_vassal_trigger = yes
+							}
+							change_to_administrative_effect = yes
+						}
+					}
+				}
+
+			}
+		}
+
+		ai_chance = {
+			base = 100
+			modifier = {
+				is_roman_emperor_trigger = yes
+				add = 100
+			}
+			modifier = {
+				culture = {
+					OR = {
+						has_cultural_pillar = ethos_bureaucratic
+						has_cultural_pillar = ethos_courtly
+						has_cultural_pillar = ethos_egalitarian
+					}
+				}
+				add = 50
+			}
+			modifier = {
+				culture = {
+					has_cultural_tradition = tradition_legalistic
+				}
+				add = 50
+			}
+			modifier = {
+				culture = {
+					OR = {
+						has_cultural_tradition = tradition_fp3_enlightened_magnates
+						has_cultural_tradition = tradition_loyal_soldiers
+					}
+				}
+				add = 20
+			}
+			modifier = {
+				culture = {
+					OR = {
+						has_cultural_tradition = tradition_ep3_indomitable_azatani
+						has_cultural_tradition = tradition_ep3_audacious_cadets
+						has_cultural_tradition = tradition_fp3_fierce_independence
+					}
+				}
+				add = -50
+			}
+			modifier = {
+				culture = {
+					has_cultural_tradition = tradition_staunch_traditionalists
+				}
+				add = -50
+			}
+			modifier = {
+				culture = {
+					has_cultural_tradition = tradition_quarrelsome
+				}
+				add = -50
+			}
+			modifier = {
+				culture = {
+					has_cultural_tradition = tradition_warrior_culture
+				}
+				add = -50
+			}
+			modifier = {
+				culture = {
+					has_cultural_tradition = tradition_hereditary_hierarchy
+				}
+				add = -50
+			}
+			modifier = {
+				culture = {
+					has_cultural_tradition = tradition_hereditary_hierarchy
+				}
+				add = -50
+			}
+			modifier = {
+				culture = {
+					OR = {
+						has_cultural_pillar = ethos_stoic
+						has_cultural_pillar = ethos_bellicose
+						has_cultural_pillar = ethos_communal
+					}
+				}
+				add = -50
+			}
+			modifier = {
+				culture = {
+					any_parent_culture_or_above = {
+						OR = {
+							this = culture:han
+							this = culture:greek
+						}
+					}
+				}
+				add = 100
+			}
+		}
+	}
+	#Convert to feudal government
+	option = {
+		name = cdol_major_decisions.0120.c
+		flavor = cdol_major_decisions.0120.c.flavor
+		nomad_domicile_refund_effect = yes
+		nomad_convert_herds_to_gold_special_troops_effect = yes
+		dol_gok_upgrade_realm_and_government_effect = yes
+		nomad_convert_people_to_feudal_effect = yes
+		hidden_effect = {
+			every_in_list = {
+				list = switching_vassals
+				nomad_convert_people_to_feudal_effect = yes
+			}
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				ep3_is_clan_inclined_trigger = no
+				add = 5
+			}
+		}
+	}
+	#Convert to clan government
+	option = {
+		name = cdol_major_decisions.0120.d
+		flavor = cdol_major_decisions.0120.d.flavor
+		nomad_domicile_refund_effect = yes
+		nomad_convert_herds_to_gold_special_troops_effect = yes
+		dol_gok_upgrade_realm_and_government_effect = yes
+		nomad_convert_people_to_clan_effect = yes
+		hidden_effect = {
+			every_in_list = {
+				list = switching_vassals
+				nomad_convert_people_to_clan_effect = yes
+			}
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				ep3_is_clan_inclined_trigger = yes
+				add = 5
+			}
+		}
+	}
+	# Mandala option soon?
+	#Actually... I don't want to change anything
+	option = {
+		name = cdol_major_decisions.0120.e
+		flavor = cdol_major_decisions.0120.e.flavor
+		ai_chance = {
+			base = 0
+		}
+	}
+
+	after = {
+		scope:knight = {
+			remove_character_flag = need_military_outfit
+		}
+		add_to_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:mpo_become_greatest_of_khans_decision
+		}
+		set_global_variable = {
+			name = mongol_empire_has_spawned
+			value = yes
+		}
+		trigger_event = cdol_major_decisions.0121
+	}
+}
+
+# 0121 - choose capital for khanate
+cdol_major_decisions.0121 = {
+	type = character_event
+	window = visit_settlement_window
+	title = cdol_major_decisions.0121.t
+	desc = cdol_major_decisions.0121.desc
+	theme = nomads
+	center_portrait = {
+		character = root
+		animation = war_over_win
+		camera = camera_event_center
+	}
+	right_portrait = {
+		character = scope:scholar
+		animation = reading
+		camera = camera_event_very_right
+		hide_info = yes
+	}
+	override_background = {
+		reference = throne_room
+	}
+	override_effect_2d = {
+		reference = legend_glow
+	}
+	immediate = {
+		play_music_cue = mx_cue_the_khans_glory
+		gok_final_decision_list_setup = yes
+		ordered_courtier = {
+			order_by = stewardship
+			limit = {
+				basic_is_available_ai = yes
+				is_adult = yes
+				culture = {
+					trigger_if = {
+						limit = {
+							NOT = {
+								this = culture:uyghur
+							}
+						}
+						NOR = {
+							has_cultural_pillar = heritage_mongolic
+							has_cultural_pillar = heritage_turkic
+						}
+					}
+				}
+			}
+			alternative_limit = {
+				basic_is_available_ai = yes
+				is_adult = yes
+			}
+			save_scope_as = scholar
+		}
+	}
+
+	# Suyab / Ordukent
+	option = {
+		name = cdol_major_decisions.0121.a
+		title:c_suyab = {
+			dol_gok_upgrade_capital_effect = yes
+		}
+		title:h_dol_gokturk = { 
+			holder ?= { 
+				if = { 
+					limit = { NOT = { has_title = title:c_suyab } } 
+					get_title = title:c_suyab
+				}
+				set_realm_capital = title:c_suyab 
+			}
+			set_capital_county = title:c_suyab
+		}
+		ai_chance = {
+			base = 0
+		}
+	}
+
+	# Otuken / Orkhon Valley | Ordu-Baliq | Karabalgasun
+	option = {
+		name = cdol_major_decisions.0121.b
+		title:c_karabalgasun = {
+			dol_gok_upgrade_capital_effect = yes
+		}
+		title:h_dol_gokturk = { 
+			holder ?= { 
+				if = { 
+					limit = { NOT = { has_title = title:c_karabalgasun } } 
+					get_title = title:c_karabalgasun
+				}
+				set_realm_capital = title:c_karabalgasun 
+			}
+			set_capital_county = title:c_karabalgasun
+		}
+		ai_chance = {
+			base = 0
+		}
+	}
+
+	# Itil, on the Volga - Khazar capital.
+	option = {
+		name = cdol_major_decisions.0121.c
+		title:c_itil = {
+			dol_gok_upgrade_capital_effect = yes
+		}
+		title:h_dol_gokturk = { 
+			holder ?= { 
+				if = { 
+					limit = { NOT = { has_title = title:c_itil } } 
+					get_title = title:c_itil
+				}
+				set_realm_capital = title:c_itil 
+			}
+			set_capital_county = title:c_itil
+		}
+		ai_chance = {
+			base = 0
+		}
+	}
+
+	# Bukhara
+	option = {
+		title:c_bukhara = {
+			dol_gok_upgrade_capital_effect = yes
+		}
+		title:h_dol_gokturk = { 
+			holder ?= { 
+				if = { 
+					limit = { NOT = { has_title = title:c_bukhara } } 
+					get_title = title:c_bukhara
+				}
+				set_realm_capital = title:c_bukhara 
+			}
+			set_capital_county = title:c_bukhara
+		}
+		name = cdol_major_decisions.0121.d
+		every_culture_global = {
+			limit = { has_cultural_pillar = heritage_turkic }
+			change_cultural_acceptance = {
+				target = culture:persian
+				value = 20
+				desc = cultural_acceptance_gain_event
+			}
+		}
+		ai_chance = {
+			base = 0
+		}
+	}
+
+	# Samarkand
+	option = {
+		title:c_samarkand = {
+			dol_gok_upgrade_capital_effect = yes
+		}
+		title:h_dol_gokturk = { 
+			holder ?= { 
+				if = { 
+					limit = { NOT = { has_title = title:c_samarkand } } 
+					get_title = title:c_samarkand
+				}
+				set_realm_capital = title:c_samarkand 
+			}
+			set_capital_county = title:c_samarkand
+		}
+		name = cdol_major_decisions.0121.d2
+		every_culture_global = {
+			limit = { has_cultural_pillar = heritage_turkic }
+			change_cultural_acceptance = {
+				target = culture:persian
+				value = 20
+				desc = cultural_acceptance_gain_event
+			}
+		}
+		ai_chance = {
+			base = 0
+		}
+	}
+
+	# Khotan
+	option = {
+		title:c_khotan = {
+			dol_gok_upgrade_capital_effect = yes
+		}
+		title:h_dol_gokturk = { 
+			holder ?= { 
+				if = { 
+					limit = { NOT = { has_title = title:c_khotan } } 
+					get_title = title:c_khotan
+				}
+				set_realm_capital = title:c_khotan 
+			}
+			set_capital_county = title:c_khotan
+		}
+		name = cdol_major_decisions.0121.e
+		ai_chance = {
+			base = 0
+		}
+	}
+
+	# Kashgar
+	option = {
+		title:c_kashgar = {
+			dol_gok_upgrade_capital_effect = yes
+		}
+		title:h_dol_gokturk = { 
+			holder ?= { 
+				if = { 
+					limit = { NOT = { has_title = title:c_kashgar } } 
+					get_title = title:c_kashgar
+				}
+				set_realm_capital = title:c_kashgar 
+			}
+			set_capital_county = title:c_kashgar
+		}
+		name = cdol_major_decisions.0121.f
+		ai_chance = {
+			base = 0
+		}
+	}
+
+	# Youzhou / modern-day Beijing
+	option = {
+		title:c_youzhou = {
+			dol_gok_upgrade_capital_effect = yes
+			# Hey why not.
+			set_title_name = "d_gokturk_rename_Khanbaliq"
+		}
+		title:b_ji = {
+			set_title_name = "d_gokturk_rename_Dadu"
+		}
+		title:h_dol_gokturk = { 
+			holder ?= { 
+				if = { 
+					limit = { NOT = { has_title = title:c_youzhou } } 
+					get_title = title:c_youzhou
+				}
+				set_realm_capital = title:c_youzhou 
+			}
+			set_capital_county = title:c_youzhou
+		}
+		every_culture_global = {
+			limit = { has_cultural_pillar = heritage_turkic }
+			change_cultural_acceptance = {
+				target = culture:han
+				value = 20
+				desc = cultural_acceptance_gain_event
+			}
+		}
+		name = cdol_major_decisions.0121.g
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+# Gokturk reconquering events, in the same vein as the Byzantine ones (only Karabalgasun for now)
+cdol_major_decisions.0122 = {
+	type = character_event
+	window = fullscreen_event
+	queue_icon = "gfx/interface/icons/situation_types/the_great_steppe.dds"
+	title = cdol_major_decisions.0122.t
+	desc = {
+		desc = cdol_major_decisions.0122.desc_intro
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:county = title:c_karabalgasun
+					faith = faith:cdol_tengri_umayism
+				}
+				desc = cdol_major_decisions.0122.desc_karabalgasun_umay
+			}
+			triggered_desc = {
+				trigger = {
+					scope:county = title:c_karabalgasun
+				}
+				desc = cdol_major_decisions.0122.desc_karabalgasun
+			}
+		}
+	}
+	theme = war
+	override_background = { reference = battlefield }
+
+	trigger = {
+		OR = {
+			primary_title = title:e_dol_gokturk
+			primary_title = title:h_dol_gokturk
+		}
+		trigger_if = {
+			limit = {
+				scope:county = title:c_karabalgasun
+			}
+			NOT = { exists = global_var:dol_gokturk_reconquered_karabalgasun }
+		}
+		trigger_else = {
+			always = no
+		}
+	}
+
+	immediate = {
+		change_influence = massive_influence_gain
+		add_prestige = major_prestige_gain
+	}
+
+	#Option A
+	option = {
+		name = cdol_major_decisions.0122.a
+		if = {
+			limit = {
+				OR = {
+					scope:county = title:c_karabalgasun
+					scope:county = title:c_jerusalem
+					scope:county = title:c_alexandria
+					scope:county = title:c_roma
+				}
+			}
+			scope:county = {
+				add_county_modifier = {
+					modifier = dol_otuken_valley_reclaimed_modifier
+					years = 10
+				}
+			}
+			# add_character_modifier = {
+				# modifier = ep3_restored_pentarchy_seat_modifier
+				# years = 10
+			# }
+		}
+	}
+
+	after = {
+		if = {
+			limit = {
+				scope:county = title:c_karabalgasun
+			}
+			set_global_variable = dol_gokturk_reconquered_karabalgasun
+		}
+	}
+}

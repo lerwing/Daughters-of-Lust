@@ -1,0 +1,55 @@
+﻿# heritage
+
+heritage_lustborne = {
+	type = heritage
+	is_shown = {
+		heritage_is_shown_trigger = {
+			HERITAGE = heritage_lustborne
+		}
+	}
+	audio_parameter = byzantine
+}
+
+# language
+language_lilithic = {
+	type = language
+	is_shown = {
+		OR = {
+			language_is_shown_trigger = {
+				LANGUAGE = language_lilithic
+			}
+			scope:character = { cdol_is_succubus_trigger = yes }
+		}
+	}
+	ai_will_do = {
+		value = 1
+		if = {
+			limit = { has_cultural_pillar = language_lilithic }
+			multiply = 100
+		}
+	}
+	
+	color = { 0.6 0.3 0.8 }
+}
+
+heritage_dol_wasteland = { # None
+	type = heritage
+	is_shown = {
+		heritage_is_shown_trigger = { HERITAGE = heritage_dol_wasteland }
+	}
+	audio_parameter = european
+}
+
+language_dol_wasteland = { # No
+    type = language
+    is_shown = {
+        language_is_shown_trigger = {
+            LANGUAGE = language_dol_wasteland
+        }
+    }
+    ai_will_do = {
+        value = 0
+    }
+ 
+    color = { 0 0 0 0 }
+ }

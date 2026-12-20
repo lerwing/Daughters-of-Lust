@@ -1,0 +1,215 @@
+﻿cdol_irrigate_land_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_tree.dds"
+	}
+	decision_group_type = cdol
+	sort_order = 40
+	cooldown = { years = 5 }
+	is_shown = {
+		is_landed = yes
+		cdol_is_succubus_trigger = yes
+		exists = dynasty
+		dynasty = { has_dynasty_perk = cdol_lustborn_destiny_3 }
+	}
+
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = cdol_irrigate_land_fail_tt
+			any_held_title = {
+				tier = tier_barony
+				#is_capital_barony = yes
+				holder = root
+				is_leased_out = no
+			}
+		}	
+	}
+
+	widget = {
+		gui = "decision_view_widget_option_list_generic"
+		controller = decision_option_list_controller
+		decision_to_second_step_button = "CDOL_SELECT"
+		show_from_start = yes
+
+		item = { # Actual tree (for Eden holder)
+			value = irrigate_manpower
+			is_valid = {
+				cdol_has_sexual_power_trigger = {
+					VALUE = 70
+				}
+			}
+			current_description = irrigate_manpower_desc
+			localization = irrigate_manpower
+			icon = "gfx/interface/icons/building_types/icon_building_barracks.dds"
+			flat = yes
+			ai_chance = { value = 10 }
+		}
+		item = { # Actual tree (for Eden holder)
+			value = irrigate_maa
+			is_valid = {
+				cdol_has_sexual_power_trigger = {
+					VALUE = 70
+				}
+			}
+			current_description = irrigate_maa_desc
+			localization = irrigate_maa
+			icon = "gfx/interface/icons/building_types/icon_building_warrior_lodges.dds"
+			flat = yes
+			ai_chance = { value = 10 }
+		}
+		item = { # Imitation tree
+			value = irrigate_dev
+			is_valid = {
+				cdol_has_sexual_power_trigger = {
+					VALUE = 70
+				}
+			}
+			current_description = irrigate_dev_desc
+			localization = irrigate_dev
+			icon = "gfx/interface/icons/building_types/icon_building_university.dds"
+			flat = yes
+			ai_chance = { value = 10 }
+		}
+		item = { # Imitation tree
+			value = irrigate_tax
+			is_valid = {
+				cdol_has_sexual_power_trigger = {
+					VALUE = 70
+				}
+			}
+			current_description = irrigate_tax_desc
+			localization = irrigate_tax
+			icon = "gfx/interface/icons/building_types/icon_building_tax_assessor.dds"
+			flat = yes
+			ai_chance = { value = 10 }
+		}
+	}
+
+	effect = {
+		custom_tooltip = cdol_irrigate_land_tt
+        switch = {
+            trigger = yes
+            scope:irrigate_manpower = {
+                set_variable = {
+                    name = irrigate_land
+                    value = flag:irrigate_manpower
+                }
+            }
+            scope:irrigate_maa = {
+                set_variable = {
+                    name = irrigate_land
+                    value = flag:irrigate_maa
+                }
+            }
+            scope:irrigate_dev = {
+                set_variable = {
+                    name = irrigate_land
+                    value = flag:irrigate_dev
+                }
+            }
+            scope:irrigate_tax = {
+                set_variable = {
+                    name = irrigate_land
+                    value = flag:irrigate_tax
+                }
+            }
+        }
+        open_view_data = {
+            view = decision_detail
+            data = decision:cdol_choose_barony_for_irrigation
+            player = root
+        }
+    }
+    ai_check_interval = 120
+    ai_potential = {
+        is_at_war = no
+        ai_greed < medium_positive_ai_value
+        short_term_gold > ai_war_chest_desired_gold_value
+        war_chest_gold >= halved_ai_war_chest_gold_maximum
+    }
+	cost = {
+		gold = 50
+	}
+    ai_will_do = {
+        base = 100 #AI should always reap rewards
+    }
+}
+
+cdol_choose_barony_for_irrigation = {
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_tree.dds" 
+	}
+	decision_group_type = cdol
+    ai_goal = yes
+    is_invisible = yes
+    widget = {
+        controller = create_holy_order
+        title_valid = {
+            trigger_if = {
+                limit = { exists = this }
+				#title_province = { has_special_district_slot = no }
+				#is_capital_barony = yes
+				holder = scope:ruler
+				#is_leased_out = no
+            }
+        }
+    }
+    is_valid_showing_failures_only = { # Error suppressing
+		has_variable = irrigate_land
+    }
+    cost = {
+    }
+    effect = {
+        send_interface_toast = {
+            type = event_toast_effect_good
+            title = irrigate_land.toast
+            switch = {
+                trigger = root.var:irrigate_land
+                flag:irrigate_manpower = {
+                    scope:barony.county ?= {
+                    	add_county_modifier = {
+                    		modifier = cdol_irrigated_manpower
+                    		years = 5
+                    	}
+                    }
+                }
+                flag:irrigate_maa = {
+                    scope:barony.county ?= {
+						add_county_modifier = {
+							modifier = cdol_irrigated_maa
+							years = 5
+						}
+                    }
+               	}            
+                flag:irrigate_dev = {
+                    scope:barony.county ?= {
+                    	add_county_modifier = {
+                    		modifier = cdol_irrigated_dev
+                    		years = 5
+                    	}
+                    }
+               	}
+                flag:irrigate_tax = {
+                    scope:barony.county ?= {
+                    	add_county_modifier = {
+                    		modifier = cdol_irrigated_tax
+                    		years = 5
+                    	}
+                    }
+               	}               	
+            }
+        }
+        hidden_effect = {
+            remove_variable = irrigate_land
+        }
+		cdol_lose_sexual_power_effect = {
+			VALUE = 70
+		}
+    }
+    
+    ai_potential = {
+        is_playable_character = yes
+    }
+    ai_will_do = {
+        base = 200
+    }
+}

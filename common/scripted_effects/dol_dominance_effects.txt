@@ -1,0 +1,619 @@
+﻿# Strictly speaking this is under "formation" but I'm splitting these off since these are more general and can be generally repurposed for the TC ver, if I ever feel like it - Lyskorie
+
+cdol_lust_dominion_scripted_effect = {
+	scope:founder = {
+		primary_title = { save_scope_as = old_primary }
+		capital_county = { save_scope_as = capital_title }
+		# Dynamic tier: Kingdom if duchy, Empire if kingdom, Giant Fucking Empire if already an empire (or maybe Hegemon, but that's in Q4)
+		if = {
+			limit = { scope:old_primary.tier = tier_duchy }
+			create_dynamic_title = {
+				tier = kingdom
+				name = LUST_DOMINION_NAME
+				adj = LUST_DOMINION_ADJ
+				pre = LUST_DOMINION_PREFIX
+			}
+		}
+		else_if = {
+			limit = { scope:old_primary.tier > tier_duchy }
+			create_dynamic_title = {
+				tier = empire
+				name = LUST_DOMINION_NAME
+				adj = LUST_DOMINION_ADJ
+				pre = LUST_DOMINION_PREFIX
+			}
+		}		
+		# scope:new_title references the previously created dynamic title
+		hidden_effect = {
+			scope:new_title = {
+				set_color_from_title = scope:founder.capital_county
+				set_definitive_form = yes
+				generate_coa = cdol_succubus 
+				set_capital_county = scope:founder.capital_county
+				set_de_jure_liege_title = scope:old_primary.de_jure_liege.de_jure_liege
+				# Specific special CoAs for certain Dominion founders
+				if = { # Matilda
+					limit = { scope:founder = character:7757 }
+					set_coa = d_dol_matilda
+				}
+				else_if = { # Deirdre
+					limit = { scope:founder = character:cdol_deirdre }
+					set_coa = d_dol_deirdre
+				}
+				else_if = { # Any Ashina, but primarily Asena
+					limit = { scope:founder.dynasty = dynasty:12269 }
+					set_coa = d_dol_asena
+				}
+				else_if = { # Any Ptolemy, but primarily Cleo
+					limit = { scope:founder.dynasty = dynasty:Ptolemy }
+					set_coa = d_dol_cleo
+				}
+				else_if = { # Any Umayyad, but primarily Wallada
+					limit = { scope:founder.dynasty = dynasty:597 }
+					set_coa = d_dol_umayyad
+				}
+				else_if = { #Arcruni, primarily Anoush of Sebasteia in 1066
+					limit = { scope:founder.dynasty = dynasty:101736 }
+					set_coa = d_dol_arcruni
+				}
+				else_if = { # Karling, primarily Gisele
+					limit = { scope:founder.dynasty = dynasty:25061 }
+					set_coa = d_dol_karling
+				}
+				else_if = { # Sulayhids
+					limit = { scope:founder.dynasty = dynasty:590 }
+					set_coa = d_dol_sulayhid
+				}
+				else = {}
+				# Allows keeping Female Preference regardless of culture/religion
+				set_variable = {
+					name = can_keep_realm_law
+					value = flag:female_preference_law
+				}			
+			}		
+			add_realm_law_skip_effects = female_preference_law
+			set_global_variable = {
+				name = dominion_of_lust_country
+				value = scope:new_title
+			}
+			# 0.15 - Set DoL (heh) founder as global var too
+			set_global_variable = {
+				name = cdol_lust_sovereign_bloodline
+				value = scope:founder
+			}
+			character_bloodline_effect_lust_sovereign = yes 
+			# 0.15 END
+			# 0.18 - Make the DoL a de jure of a hegemony if holding one.
+			if = {
+				limit = { scope:old_primary.tier > tier_empire }
+				scope:new_title = { set_de_jure_liege_title = scope:old_primary }
+			}
+			# 0.18 END
+		}
+		##Hand over the new title
+		create_title_and_vassal_change = {
+			type = created
+			save_scope_as = title_change
+			add_claim_on_loss = no
+		}
+		scope:new_title = {
+			change_title_holder = {
+				holder = scope:founder
+				change = scope:title_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:title_change
+		# Set important sites
+		## Babylon
+		if = {
+			limit = { 
+				any_sub_realm_county = { this = title:c_kufa }
+			}
+			title:c_kufa = {
+				save_scope_as = county
+				root = { trigger_event = cdol_major_decisions.0058 }
+			}
+		}
+		else = {
+			title:c_kufa = {
+				set_important_location = {
+					title = scope:new_title
+					enter_realm_event = cdol_major_decisions.0058
+				}
+			}
+		}
+
+		##Configure the new de jure setup.
+
+		#custom_tooltip = form_oponskoye_kingdom_decision_effect_stretch_goals_tt
+		if = { # Drifts all completely controlled duchies into kingdoms
+			limit = { scope:old_primary.tier = tier_duchy }
+			every_held_title = { 
+				limit = {
+					tier = tier_duchy
+					root = { completely_controls = prev }
+				}
+				# Add to list so that if the succ loses the dissolution war the territories get de jure drifted back
+				add_to_global_variable_list = {
+					name = drifted_title_list
+					target = this
+				}
+				# Remembers the previous liege for the aforementioned effect
+				set_variable = {
+					name = former_liege
+					value = this.de_jure_liege
+				}
+				# *Then* we set the new title as the de jure liege
+				save_scope_as = driftee
+				custom_tooltip = dol_dominance_dominion_of_lust_de_jure_shift
+				hidden_effect = { set_de_jure_liege_title = scope:new_title }
+			}
+		}
+		else_if = { # Drifts all completely controlled kingdoms into empire
+			limit = { scope:old_primary.tier = tier_kingdom }
+			every_held_title = { #Completely Controlled Kingdoms as well.
+				limit = {
+					tier = tier_kingdom
+					root = { completely_controls = prev }
+				}
+				# Add to list so that if the succ loses the dissolution war the territories get de jure drifted back
+				add_to_global_variable_list = {
+					name = drifted_title_list
+					target = this
+				}
+				# Remembers the previous liege for the aforementioned effect
+				set_variable = {
+					name = former_liege
+					value = this.de_jure_liege
+				}				
+				# *Then* we set the new title as the de jure liege
+				save_scope_as = driftee
+				custom_tooltip = dol_dominance_dominion_of_lust_de_jure_shift
+				hidden_effect = { set_de_jure_liege_title = scope:new_title }
+			}
+		}	
+		else = { # Otherwise, merge all empire titles into this giant fuckass one
+			every_held_title = { #Should shift all dejure of all Empires owned at the time.
+				limit = {
+					tier = tier_empire
+				}
+				every_in_de_jure_hierarchy = {
+					limit = {
+						tier = tier_kingdom
+					}
+					# Add to list so that if the succ loses the dissolution war the territories get de jure drifted back
+					add_to_global_variable_list = {
+						name = drifted_title_list
+						target = this
+					}
+					# Remembers the previous liege for the aforementioned effect
+					set_variable = {
+						name = former_liege
+						value = this.de_jure_liege
+					}					
+					# *Then* we set the new title as the de jure liege
+					save_scope_as = driftee
+					custom_tooltip = dol_dominance_dominion_of_lust_de_jure_shift
+					hidden_effect = { set_de_jure_liege_title = scope:new_title }
+					
+				}
+			}
+			every_held_title = { #Completely Controlled Kingdoms as well.
+				limit = {
+					tier = tier_kingdom
+					#root = { completely_controls = prev }
+				}
+				# Add to list so that if the succ loses the dissolution war the territories get de jure drifted back
+				add_to_global_variable_list = {
+					name = drifted_title_list
+					target = this
+				}
+				# Remembers the previous liege for the aforementioned effect
+				set_variable = {
+					name = former_liege
+					value = this.de_jure_liege
+				}
+				# *Then* we set the new title as the de jure liege
+				save_scope_as = driftee
+				custom_tooltip = dol_dominance_dominion_of_lust_de_jure_shift
+				hidden_effect = { set_de_jure_liege_title = scope:new_title }
+			}		
+		}	
+		# Buff the capital
+		capital_county = {
+			# Give it some extra building slots
+			title_province = {
+				add_province_modifier = dol_capital_of_lust
+				add_province_modifier = extra_building_slot
+				add_province_modifier = extra_building_slot
+			}
+			# And a decent development boost.
+			change_prosperity_level = 5
+			# Change culture/faith to founder's, if not already
+			if = {
+				limit = { NOT = { culture = scope:founder.culture } }
+				set_county_culture = scope:founder.culture
+			}
+			if = {
+				limit = { NOT = { faith = scope:founder.faith } }
+				set_county_faith = scope:founder.faith
+			}			
+		}
+		set_realm_capital = capital_county
+		#Variable effects.
+		##Unreformed tribals.
+		if = {
+			limit = {
+				government_has_flag = government_is_tribal
+				faith = { has_doctrine_parameter = unreformed }
+			}
+			#You become feudal.
+			convert_whole_realm_to_feudalism_effect = yes
+		}
+		## Reuses the North Sea effect
+		if = {
+			limit = {
+				# faith.religion = { is_in_family = rf_pagan }
+				rite = { dol_is_lilithist_faith_in_general = yes  }
+			}
+			#We give you a nice hefty conversion boost against other reformed faiths for twenty years.
+			if = {
+				limit = { is_male = yes }
+				add_character_modifier = {
+					modifier = defiant_high_king_conversion_boost_modifier
+					years = 20
+				}
+			}
+			else = {
+				add_character_modifier = {
+					modifier = defiant_high_queen_conversion_boost_modifier
+					years = 20
+				}
+			}
+		}
+		#Loyalty hooks & huge opinion boost from all agreeable succubi and demon vassals.
+		every_vassal = {
+			limit = {
+				#is_powerful_vassal = yes
+				opinion = {
+					target = scope:founder
+					value >= 1
+				}
+				OR = {
+					cdol_is_succubus_trigger = yes
+					has_trait = cdol_demon_generic
+					has_trait = cdol_ars_goetia
+					has_trait = cdol_yakshi
+					has_trait = cdol_djinn
+					has_trait = auterveltin_blood
+				}
+			}
+			add_opinion = { # TODO - appropriate modifier
+				modifier = cdol_ruler_of_lust
+				target = scope:founder
+			}
+			save_temporary_scope_as = current_vassal
+			scope:founder = {
+				add_hook = {
+					type = loyalty_hook
+					target = scope:current_vassal
+				}
+			}
+		}
+		dynasty = { add_dynasty_prestige = 2500 }
+		if = {
+			limit = { scope:founder = dynasty.dynast }
+			custom_tooltip = {
+				text = dominion_of_lust_dynast_rewards
+				dynasty = { 
+					add_dynasty_prestige = {
+						value = 3
+						multiply = dynast.var:cdol_succubus_mastery_level
+						max = 1500
+					} 
+				}
+			}
+		} 
+		if = {
+			limit = { dol_succubus_realm_revolt_assertion_trigger = no }
+			#scope:founder = { save_scope_as = founder }
+			dol_dominance_revolt_effect = yes
+		}	                                                                        
+	}
+}
+
+dol_dominance_revolt_effect = {
+	hidden_effect = {
+		every_vassal = {
+			limit = {
+				OR = {
+					top_liege ?= scope:founder
+					liege ?= scope:founder
+					top_suzerain ?= scope:founder
+				}
+				NOT = { is_allied_to = scope:founder }
+				# Not barons (thanks SuccinctScrivener)
+				highest_held_title_tier > tier_barony
+				# Faith doesn't have succubus as virtue, accepts witchcraft, or vassal dislikes the target
+				dol_succubus_realm_rebellious_vassal_trigger = yes
+			}
+			add_to_list = war_targets
+		}
+		ordered_in_list = {
+			list = war_targets
+			order_by = current_military_strength
+			save_scope_as = main_attacker
+		}			
+		if = {
+			limit = {
+				any_truce_target = { this = scope:main_attacker }
+			}
+			cancel_truce_both_ways = scope:main_attacker
+		}	
+		scope:main_attacker ?= {
+			start_war = { 
+				cb = dol_nation_fracturing_faction_war
+				target = scope:founder
+				target_title = scope:new_title
+			}
+			random_character_war = {
+				limit = {
+					primary_attacker = scope:main_attacker
+					primary_defender = scope:founder
+				}
+				every_in_list = {
+					list = war_targets
+					limit = {
+						NOT = { is_participant_in_war = prev }
+					}
+					prev = {
+						add_attacker = prev
+					}
+				}
+			}
+		}
+	}
+	custom_tooltip = dol_succubus_realm_dominance_rebellion_effect
+	show_as_tooltip = {
+		scope:main_attacker ?= {
+			start_war = { 
+				cb = dol_nation_fracturing_faction_war
+				target = scope:founder
+				target_title = scope:new_title
+			}
+			random_character_war = {
+				limit = {
+					primary_attacker = scope:main_attacker
+					primary_defender = scope:founder
+				}
+				every_in_list = {
+					list = war_targets
+					limit = {
+						NOT = { is_participant_in_war = prev }
+					}
+					prev = {
+						add_attacker = prev
+					}
+				}
+			}
+		}	
+	}
+	trigger_event = cdol_major_decisions.0054
+}
+
+dol_dominance_revolt_depose_effect = {
+	hidden_effect = {
+		every_vassal ?= {
+			limit = {
+				OR = {
+					top_liege ?= scope:founder
+					liege ?= scope:founder
+					top_suzerain ?= scope:founder
+				}
+				NOT = { is_allied_to = scope:founder }
+				# Not barons (thanks SuccinctScrivener)
+				highest_held_title_tier > tier_barony
+				# Faith doesn't have succubus as virtue, accepts witchcraft, or vassal dislikes the target
+				dol_succubus_realm_rebellious_vassal_trigger = yes
+			}
+			add_to_list = war_targets
+		}
+		ordered_in_list = {
+			list = war_targets
+			order_by = current_military_strength
+			save_scope_as = main_attacker
+		}			
+		if = {
+			limit = {
+				any_truce_target = { this = scope:main_attacker }
+			}
+			cancel_truce_both_ways = scope:main_attacker
+		}	
+		scope:main_attacker ?= {
+			start_war = { 
+				cb = depose_war
+				target = scope:founder
+				target_title = scope:founder.primary_title
+			}
+			random_character_war = {
+				limit = {
+					primary_attacker = scope:main_attacker
+					primary_defender = scope:founder
+				}
+				every_in_list = {
+					list = war_targets
+					limit = {
+						NOT = { is_participant_in_war = prev }
+					}
+					prev = {
+						add_attacker = prev
+					}
+				}
+			}
+		}
+	}
+	custom_tooltip = dol_succubus_realm_dominance_rebellion_effect
+	show_as_tooltip = {
+		scope:main_attacker ?= {
+			start_war = { 
+				cb = dol_nation_fracturing_faction_war
+				target = scope:founder
+				target_title = scope:founder.primary_title
+			}
+			random_character_war = {
+				limit = {
+					primary_attacker = scope:main_attacker
+					primary_defender = scope:founder
+				}
+				every_in_list = {
+					list = war_targets
+					limit = {
+						NOT = { is_participant_in_war = prev }
+					}
+					prev = {
+						add_attacker = prev
+					}
+				}
+			}
+		}	
+	}
+	trigger_event = cdol_major_decisions.0054
+}
+
+send_dominion_of_lust_subjugation_demand_effect = {
+	if = {
+		limit = {
+			NOT = { is_allied_to = scope:succubus_ruler }
+		}
+		trigger_event = {
+			id = cdol_major_decisions.0081
+			days = { 3 12 }
+		}
+
+		save_temporary_scope_as = subjugation_offer_recipient
+		scope:succubus_ruler = {
+			add_to_variable_list = {
+				name = subjugation_offer_under_consideration
+				target = scope:subjugation_offer_recipient
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				highest_held_title_tier >= tier_empire
+			}
+			trigger_event = {
+				id = cdol_major_decisions.0071
+				days = { 3 12 }
+			}
+		}
+		else = {
+			trigger_event = {
+				id = cdol_major_decisions.0061
+				days = { 3 12 }
+			}
+		}
+	}
+}
+
+# 0.15 - Bloodline stuff - temporarily here so that I can test shit
+character_bloodline_effect_lust_sovereign = {                  
+    add_trait = cdol_lust_sovereign_bloodline
+    every_child  = {
+        even_if_dead = yes
+        limit = { is_female = yes }
+        character_bloodline_effect_lust_sovereign = yes
+    }
+    set_global_variable = { name = cdol_lust_sovereign_bloodline value = ROOT }
+}
+
+character_bloodline_effect_divine_lilith = {                  
+    add_trait = cdol_lilith_bloodline
+    every_child  = {
+        even_if_dead = yes
+        limit = { is_female = yes }
+        character_bloodline_effect_divine_lilith = yes
+    }
+    set_global_variable = { name = cdol_lilith_bloodline value = flag:Lilith }
+    # something something God created humans on the sixth day
+    set_global_variable = { name = cdol_lilith_bloodline_date value = -37600106 }
+}
+
+character_bloodline_effect_helen_of_troy = {                  
+    add_trait = cdol_helen_bloodline
+    every_child  = {
+        even_if_dead = yes
+        limit = { is_female = yes }
+        character_bloodline_effect_helen_of_troy = yes
+    }
+    set_global_variable = { name = cdol_helen_bloodline value = flag:Helen_of_Troy }
+    # Approximately around the time of the Bronze Age Collapse, when the (real) Trojan War may have happened
+    set_global_variable = { name = cdol_helen_bloodline_date value = -12000101 }
+}
+
+character_bloodline_effect_sheba = {                  
+    add_trait = cdol_sheba_bloodline
+    every_child  = {
+        even_if_dead = yes
+        limit = { is_female = yes }
+        character_bloodline_effect_sheba = yes
+    }
+    set_global_variable = { name = cdol_sheba_bloodline value = flag:Queen_of_Sheba }
+    # Approximately around the latter half of Solomon's reign, if he was real at all, but after the finishing of the First Temple.
+    set_global_variable = { name = cdol_sheba_bloodline_date value = -9350101 }
+}
+
+# 0.18 - clone this over to remove the "looted by mongols" connotation
+lust_dominion_invasion_county_looting_chance_effect = {
+	save_temporary_scope_as = county
+	if = {
+		limit = {
+			NOR = {
+				exists = var:lust_dominion_devastation
+				holder = scope:attacker
+			}
+		}
+		random = {
+			chance = scope:attacker.martial
+			# Each County should only be devastated once
+			set_variable = {
+				name = lust_dominion_devastation
+				value = yes
+			}
+			# Send a message (and gold!) to the Mongol Emperor
+			scope:attacker = {
+				send_interface_message = {
+					type = event_war_good
+					title = lust_dominion_ransack.t
+					left_icon = scope:county.holder
+					right_icon = scope:county
+					if = {
+						limit = {
+							scope:county.prosperity_level >= 1
+						}
+						add_gold = {
+							add = scope:county.prosperity_level
+							multiply = 5
+						}
+					}
+					if = {
+						limit = { dread < 150 }
+						add_dread = 2
+					}
+				}
+				save_scope_as = mongol_emperor
+				# Send a message to the County's owner
+				scope:county.holder = {
+					send_interface_message = {
+						type = event_war_bad
+						title = lust_dominion_ransack.t
+						left_icon = scope:mongol_emperor
+						right_icon = scope:county
+						#scope:county = { mongols_devastate_county_effect = yes }
+					}
+				}
+			}
+		}
+	}
+}

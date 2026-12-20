@@ -1,0 +1,100 @@
+﻿# mostly for var tracking and stuff
+
+dol_succubus_story = {
+	visible = yes
+	icon = {
+		reference = "gfx/interface/icons/faith/cdol_lustmark_clean.dds"
+	}
+
+	background = {
+		reference = "gfx/interface/illustrations/event_story/cdol_succubus_revelation.dds"
+	}
+
+	visualization = {
+		# character = {
+			# variable_name = "cid_liege"
+			# label = "CID_LIEGE"
+		# }
+		custom_string_key = "CDOL_SUCCUBUS_CUSTOM"
+		traits = {
+			cdol_succubus
+		}
+		modifiers = {	
+			cdol_succubus_mastery
+		}
+		decisions = {
+			cdol_check_succubus_stats_decision
+			cdol_alter_self_decision
+			cdol_fix_succubus_initialization_decision
+			cdol_reveal_true_colors_decision
+			cdol_establish_lustborne_dynasty
+			cdol_conceal_succubus_identity_decision
+			tgp_dol_mandala_devotion_decision
+			dol_drain_all_prisoners_decision
+			cdol_start_succubus_birth_control_decision
+			cdol_stop_succubus_birth_control_decision
+			cdol_regenerate_decision
+			cdol_mirror_decision
+		}
+		# character_list = {
+			# variable_name = "succubus_children"
+			# label = "DOL_SUCCUBUS_STORY_SUCCUBUS_CHILDREN"
+		# }
+		character_list = {
+			variable_name = "succubus_miracle_birth_children"
+			label = "DOL_SUCCUBUS_STORY_SUCCUBUS_MIRACLE_BIRTH_CHILDREN"
+		}
+		character_list = {
+			variable_name = "succubus_cambion_children"
+			label = "DOL_SUCCUBUS_STORY_SUCCUBUS_CAMBION_CHILDREN"
+		}
+	}
+	on_setup = {
+	}
+	on_owner_death = {
+		end_story = yes
+	}
+	on_end = {
+	}
+	effect_group = {
+		days = { 180 270 }
+
+		triggered_effect = {
+			trigger = {
+				root.story_owner = { 
+					cdol_is_succubus_trigger = yes
+					# Players should use Regenerate options instead
+					is_ai = yes 
+				}
+			}
+			effect = {
+				root.story_owner = {
+					if = {
+						limit = { has_trait = infirm }
+						remove_trait = infirm
+					}
+					if = {
+						limit = { has_trait = withering_mind }
+						# add_trait_xp = { trait = withering_mind track = withering_mind value = { -50 -15 } }
+						remove_trait = withering_mind
+					}
+					if = {
+						limit = { has_trait = fragile_bones }
+						# add_trait_xp = { trait = fragile_bones track = fragile_bones value = { -50 -15 } }
+						remove_trait = fragile_bones
+					}
+					if = {
+						limit = { has_trait = clouded_eyes }
+						# add_trait_xp = { trait = clouded_eyes track = clouded_eyes value = { -50 -15 } }
+						remove_trait = clouded_eyes
+					}
+					if = {
+						limit = { has_trait = faltering_heart }
+						# add_trait_xp = { trait = faltering_heart track = faltering_heart value = { -50 -15 } }
+						remove_trait = faltering_heart
+					}
+				}
+			}
+		}	
+	}
+}

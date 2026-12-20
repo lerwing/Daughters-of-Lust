@@ -1,0 +1,1562 @@
+﻿# Named yakshini - for summoning - Buddhist and Jain names, the list of Hindu ones are incomplete.
+cdol_yakshi = {
+	category = fame
+
+	diplomacy = 2
+	martial = 2
+	stewardship = 2
+	intrigue = 2
+	learning = 2
+	prowess = 2
+	same_opinion = 10
+	dread_baseline_add = 10
+	stress_gain_mult = 0.25
+	# You're basically summoning demons
+	triggered_opinion = {
+		parameter = witchcraft_illegal
+		opinion_modifier = cdol_succubus_crime
+		ignore_opinion_value_if_same_trait = yes
+	}
+	triggered_opinion = {
+		parameter = witchcraft_shunned
+		opinion_modifier = cdol_succubus_intolerant
+		ignore_opinion_value_if_same_trait = yes
+	}
+
+	shown_in_ruler_designer = no
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_cdol_yakshi
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_hariti}
+				desc = cdol_yakshi_hariti
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_alika}
+				desc = cdol_yakshi_alika
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_venda}
+				desc = cdol_yakshi_venda
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_anopama}
+				desc = cdol_yakshi_anopama
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_vimalaprabha}
+				desc = cdol_yakshi_vimalaprabha
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_sri}
+				desc = cdol_yakshi_sri
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_sankhini}
+				desc = cdol_yakshi_sankhini
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_megha}
+				desc = cdol_yakshi_megha
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_timisika}
+				desc = cdol_yakshi_timisika
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_prabhavati}
+				desc = cdol_yakshi_prabhavati
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_bhima}
+				desc = cdol_yakshi_bhima
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_harita}
+				desc = cdol_yakshi_harita
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_mahadevi}
+				desc = cdol_yakshi_mahadevi
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_nali}
+				desc = cdol_yakshi_nali
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_udarya}
+				desc = cdol_yakshi_udarya
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_kunti}
+				desc = cdol_yakshi_kunti
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_sulocana}
+				desc = cdol_yakshi_sulocana
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_subhru}
+				desc = cdol_yakshi_subhru
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_susvara}
+				desc = cdol_yakshi_susvara
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_sumati}
+				desc = cdol_yakshi_sumati
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_vasumati}
+				desc = cdol_yakshi_vasumati
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_citraksi}
+				desc = cdol_yakshi_citraksi
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_purnasnisa}
+				desc = cdol_yakshi_purnasnisa
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_guhyka}
+				desc = cdol_yakshi_guhyka
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_suguhyaka}
+				desc = cdol_yakshi_suguhyaka
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_mekhala}
+				desc = cdol_yakshi_mekhala
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_sumekhala}
+				desc = cdol_yakshi_sumekhala
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_padmoccha}
+				desc = cdol_yakshi_padmoccha
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_abhaya}
+				desc = cdol_yakshi_abhaya
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_jaya}
+				desc = cdol_yakshi_jaya
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_vijaya}
+				desc = cdol_yakshi_vijaya
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_revatika}
+				desc = cdol_yakshi_revatika
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_kesini}
+				desc = cdol_yakshi_kesini
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_kesanta}
+				desc = cdol_yakshi_kesanta
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_anila}
+				desc = cdol_yakshi_anila
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_manohara}
+				desc = cdol_yakshi_manohara
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_manovati}
+				desc = cdol_yakshi_manovati
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_kusumavati}
+				desc = cdol_yakshi_kusumavati
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_kusumapuravasini}
+				desc = cdol_yakshi_kusumapuravasini
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_pingala}
+				desc = cdol_yakshi_pingala
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_viramati}
+				desc = cdol_yakshi_viramati
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_vira}
+				desc = cdol_yakshi_vira
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_suvira}
+				desc = cdol_yakshi_suvira
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_sughora}
+				desc = cdol_yakshi_sughora
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_ghora}
+				desc = cdol_yakshi_ghora
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_ghoravati}
+				desc = cdol_yakshi_ghoravati
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_surasundari}
+				desc = cdol_yakshi_surasundari
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_surasa}
+				desc = cdol_yakshi_surasa
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_guhyottamari}
+				desc = cdol_yakshi_guhyottamari
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_vatavasini}
+				desc = cdol_yakshi_vatavasini
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_asoka}
+				desc = cdol_yakshi_asoka
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_andharasunari}
+				desc = cdol_yakshi_andharasunari
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_alokasunari}
+				desc = cdol_yakshi_alokasunari
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_prabhavati}
+				desc = cdol_yakshi_prabhavati
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_atisayavati}
+				desc = cdol_yakshi_atisayavati
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_rupavati}
+				desc = cdol_yakshi_rupavati
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_surupa}
+				desc = cdol_yakshi_surupa
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_asita}
+				desc = cdol_yakshi_asita
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_saumya}
+				desc = cdol_yakshi_saumya
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_kana}
+				desc = cdol_yakshi_kana
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_mena}
+				desc = cdol_yakshi_mena
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_nandini}
+				desc = cdol_yakshi_nandini
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_upanandini}
+				desc = cdol_yakshi_upanandini
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_lokantara}
+				desc = cdol_yakshi_lokantara
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_kuvanna }
+				desc = cdol_yakshi_kuvanna 
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_cetiya }
+				desc = cdol_yakshi_cetiya 
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_piyankaramata }
+				desc = cdol_yakshi_piyankaramata 
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_punabbasumata }
+				desc = cdol_yakshi_punabbasumata 
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_bhesakala }
+				desc = cdol_yakshi_bhesakala 
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_kuveni }
+				desc = cdol_yakshi_kuveni 
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_tataka }
+				desc = cdol_yakshi_tataka 
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_cakresvari}
+				desc = cdol_yakshi_cakresvari
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_ajita }
+				desc = cdol_yakshi_ajita 
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_duritari }
+				desc = cdol_yakshi_duritari 
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_kalika }
+				desc = cdol_yakshi_kalika 
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_mahakali }
+				desc = cdol_yakshi_mahakali 
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_acyuta }
+				desc = cdol_yakshi_acyuta 
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_santa }
+				desc = cdol_yakshi_santa 
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_bhrkuti }
+				desc = cdol_yakshi_bhrkuti 
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_sutara }
+				desc = cdol_yakshi_sutara 
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_asoka }
+				desc = cdol_yakshi_asoka 
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_manavi }
+				desc = cdol_yakshi_manavi 
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_candra }
+				desc = cdol_yakshi_candra 
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_vidita }
+				desc = cdol_yakshi_vidita 
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_ankusa }
+				desc = cdol_yakshi_ankusa 
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_kandarpa }
+				desc = cdol_yakshi_kandarpa 
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_nirvani }
+				desc = cdol_yakshi_nirvani 
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_bala }
+				desc = cdol_yakshi_bala 
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_dharini }
+				desc = cdol_yakshi_dharini 
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_vairotya }
+				desc = cdol_yakshi_vairotya 
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_naradatta }
+				desc = cdol_yakshi_naradatta 
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_gandhari }
+				desc = cdol_yakshi_gandhari 
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_ambika}
+				desc = cdol_yakshi_ambika
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_padmavati}
+				desc = cdol_yakshi_padmavati
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_siddhayika}
+				desc = cdol_yakshi_siddhayika
+			}
+			triggered_desc = { # allegedly another epithet for Kubera - easter egg, like lilith for jc or sakhr for islam
+				trigger = { has_character_flag = cdol_possessed_yakshi_vaisravana}
+				desc = cdol_yakshi_vaisravana
+			}
+			desc = trait_cdol_yakshi
+		}
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_cdol_yakshi_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_hariti
+				}
+				desc = cdol_yakshi_hariti_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_alika
+				}
+				desc = cdol_yakshi_alika_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_venda
+				}
+				desc = cdol_yakshi_venda_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_anopama
+				}
+				desc = cdol_yakshi_anopama_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_vimalaprabha
+				}
+				desc = cdol_yakshi_vimalaprabha_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_sri
+				}
+				desc = cdol_yakshi_sri_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_sankhini
+				}
+				desc = cdol_yakshi_sankhini_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_megha
+				}
+				desc = cdol_yakshi_megha_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_timisika
+				}
+				desc = cdol_yakshi_timisika_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_prabhavati
+				}
+				desc = cdol_yakshi_prabhavati_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_bhima
+				}
+				desc = cdol_yakshi_bhima_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_harita
+				}
+				desc = cdol_yakshi_harita_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_mahadevi
+				}
+				desc = cdol_yakshi_mahadevi_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_nali
+				}
+				desc = cdol_yakshi_nali_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_udarya
+				}
+				desc = cdol_yakshi_udarya_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_kunti
+				}
+				desc = cdol_yakshi_kunti_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_sulocana
+				}
+				desc = cdol_yakshi_sulocana_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_subhru
+				}
+				desc = cdol_yakshi_subhru_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_susvara
+				}
+				desc = cdol_yakshi_susvara_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_sumati
+				}
+				desc = cdol_yakshi_sumati_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_vasumati
+				}
+				desc = cdol_yakshi_vasumati_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_citraksi
+				}
+				desc = cdol_yakshi_citraksi_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_purnasnisa
+				}
+				desc = cdol_yakshi_purnasnisa_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_guhyka
+				}
+				desc = cdol_yakshi_guhyka_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_suguhyaka
+				}
+				desc = cdol_yakshi_suguhyaka_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_mekhala
+				}
+				desc = cdol_yakshi_mekhala_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_sumekhala
+				}
+				desc = cdol_yakshi_sumekhala_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_padmoccha
+				}
+				desc = cdol_yakshi_padmoccha_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_abhaya
+				}
+				desc = cdol_yakshi_abhaya_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_jaya
+				}
+				desc = cdol_yakshi_jaya_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_vijaya
+				}
+				desc = cdol_yakshi_vijaya_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_revatika
+				}
+				desc = cdol_yakshi_revatika_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_kesini
+				}
+				desc = cdol_yakshi_kesini_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_kesanta
+				}
+				desc = cdol_yakshi_kesanta_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_anila
+				}
+				desc = cdol_yakshi_anila_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_manohara
+				}
+				desc = cdol_yakshi_manohara_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_manovati
+				}
+				desc = cdol_yakshi_manovati_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_kusumavati
+				}
+				desc = cdol_yakshi_kusumavati_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_kusumapuravasini
+				}
+				desc = cdol_yakshi_kusumapuravasini_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_pingala
+				}
+				desc = cdol_yakshi_pingala_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_viramati
+				}
+				desc = cdol_yakshi_viramati_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_vira
+				}
+				desc = cdol_yakshi_vira_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_suvira
+				}
+				desc = cdol_yakshi_suvira_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_sughora
+				}
+				desc = cdol_yakshi_sughora_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_ghora
+				}
+				desc = cdol_yakshi_ghora_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_ghoravati
+				}
+				desc = cdol_yakshi_ghoravati_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_surasundari
+				}
+				desc = cdol_yakshi_surasundari_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_surasa
+				}
+				desc = cdol_yakshi_surasa_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_guhyottamari
+				}
+				desc = cdol_yakshi_guhyottamari_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_vatavasini
+				}
+				desc = cdol_yakshi_vatavasini_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_asoka
+				}
+				desc = cdol_yakshi_asoka_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_andharasunari
+				}
+				desc = cdol_yakshi_andharasunari_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_alokasunari
+				}
+				desc = cdol_yakshi_alokasunari_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_prabhavati
+				}
+				desc = cdol_yakshi_prabhavati_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_atisayavati
+				}
+				desc = cdol_yakshi_atisayavati_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_rupavati
+				}
+				desc = cdol_yakshi_rupavati_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_surupa
+				}
+				desc = cdol_yakshi_surupa_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_asita
+				}
+				desc = cdol_yakshi_asita_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_saumya
+				}
+				desc = cdol_yakshi_saumya_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_kana
+				}
+				desc = cdol_yakshi_kana_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_mena
+				}
+				desc = cdol_yakshi_mena_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_nandini
+				}
+				desc = cdol_yakshi_nandini_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_upanandini
+				}
+				desc = cdol_yakshi_upanandini_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_lokantara
+				}
+				desc = cdol_yakshi_lokantara_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_kuvanna 
+				}
+				desc = cdol_yakshi_kuvanna_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_cetiya 
+				}
+				desc = cdol_yakshi_cetiya_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_piyankaramata 
+				}
+				desc = cdol_yakshi_piyankaramata_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_punabbasumata 
+				}
+				desc = cdol_yakshi_punabbasumata_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_bhesakala 
+				}
+				desc = cdol_yakshi_bhesakala_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_kuveni 
+				}
+				desc = cdol_yakshi_kuveni_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_tataka 
+				}
+				desc = cdol_yakshi_tataka_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_cakresvari
+				}
+				desc = cdol_yakshi_cakresvari_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_ajita 
+				}
+				desc = cdol_yakshi_ajita_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_duritari 
+				}
+				desc = cdol_yakshi_duritari_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_kalika 
+				}
+				desc = cdol_yakshi_kalika_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_mahakali 
+				}
+				desc = cdol_yakshi_mahakali_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_acyuta 
+				}
+				desc = cdol_yakshi_acyuta_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_santa 
+				}
+				desc = cdol_yakshi_santa_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_bhrkuti 
+				}
+				desc = cdol_yakshi_bhrkuti_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_sutara 
+				}
+				desc = cdol_yakshi_sutara_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_asoka 
+				}
+				desc = cdol_yakshi_asoka_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_manavi 
+				}
+				desc = cdol_yakshi_manavi_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_candra 
+				}
+				desc = cdol_yakshi_candra_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_vidita 
+				}
+				desc = cdol_yakshi_vidita_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_ankusa 
+				}
+				desc = cdol_yakshi_ankusa_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_kandarpa 
+				}
+				desc = cdol_yakshi_kandarpa_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_nirvani 
+				}
+				desc = cdol_yakshi_nirvani_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_bala 
+				}
+				desc = cdol_yakshi_bala_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_dharini 
+				}
+				desc = cdol_yakshi_dharini_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_vairotya 
+				}
+				desc = cdol_yakshi_vairotya_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_naradatta 
+				}
+				desc = cdol_yakshi_naradatta_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_gandhari 
+				}
+				desc = cdol_yakshi_gandhari_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_ambika
+				}
+				desc = cdol_yakshi_ambika_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_padmavati
+				}
+				desc = cdol_yakshi_padmavati_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_siddhayika
+				}
+				desc = cdol_yakshi_siddhayika_char_desc
+			}
+			triggered_desc = { 
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_yakshi_vaisravana
+				}
+				desc = cdol_yakshi_vaisravana_char_desc
+			}
+			triggered_desc = {
+				trigger = { exists = this }
+				desc = trait_cdol_yakshi_char_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_hariti}
+				desc = cdol_yakshi_hariti_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_alika}
+				desc = cdol_yakshi_alika_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_venda}
+				desc = cdol_yakshi_venda_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_anopama}
+				desc = cdol_yakshi_anopama_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_vimalaprabha}
+				desc = cdol_yakshi_vimalaprabha_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_sri}
+				desc = cdol_yakshi_sri_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_sankhini}
+				desc = cdol_yakshi_sankhini_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_megha}
+				desc = cdol_yakshi_megha_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_timisika}
+				desc = cdol_yakshi_timisika_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_prabhavati}
+				desc = cdol_yakshi_prabhavati_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_bhima}
+				desc = cdol_yakshi_bhima_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_harita}
+				desc = cdol_yakshi_harita_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_mahadevi}
+				desc = cdol_yakshi_mahadevi_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_nali}
+				desc = cdol_yakshi_nali_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_udarya}
+				desc = cdol_yakshi_udarya_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_kunti}
+				desc = cdol_yakshi_kunti_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_sulocana}
+				desc = cdol_yakshi_sulocana_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_subhru}
+				desc = cdol_yakshi_subhru_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_susvara}
+				desc = cdol_yakshi_susvara_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_sumati}
+				desc = cdol_yakshi_sumati_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_vasumati}
+				desc = cdol_yakshi_vasumati_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_citraksi}
+				desc = cdol_yakshi_citraksi_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_purnasnisa}
+				desc = cdol_yakshi_purnasnisa_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_guhyka}
+				desc = cdol_yakshi_guhyka_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_suguhyaka}
+				desc = cdol_yakshi_suguhyaka_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_mekhala}
+				desc = cdol_yakshi_mekhala_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_sumekhala}
+				desc = cdol_yakshi_sumekhala_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_padmoccha}
+				desc = cdol_yakshi_padmoccha_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_abhaya}
+				desc = cdol_yakshi_abhaya_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_jaya}
+				desc = cdol_yakshi_jaya_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_vijaya}
+				desc = cdol_yakshi_vijaya_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_revatika}
+				desc = cdol_yakshi_revatika_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_kesini}
+				desc = cdol_yakshi_kesini_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_kesanta}
+				desc = cdol_yakshi_kesanta_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_anila}
+				desc = cdol_yakshi_anila_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_manohara}
+				desc = cdol_yakshi_manohara_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_manovati}
+				desc = cdol_yakshi_manovati_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_kusumavati}
+				desc = cdol_yakshi_kusumavati_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_kusumapuravasini}
+				desc = cdol_yakshi_kusumapuravasini_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_pingala}
+				desc = cdol_yakshi_pingala_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_viramati}
+				desc = cdol_yakshi_viramati_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_vira}
+				desc = cdol_yakshi_vira_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_suvira}
+				desc = cdol_yakshi_suvira_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_sughora}
+				desc = cdol_yakshi_sughora_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_ghora}
+				desc = cdol_yakshi_ghora_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_ghoravati}
+				desc = cdol_yakshi_ghoravati_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_surasundari}
+				desc = cdol_yakshi_surasundari_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_surasa}
+				desc = cdol_yakshi_surasa_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_guhyottamari}
+				desc = cdol_yakshi_guhyottamari_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_vatavasini}
+				desc = cdol_yakshi_vatavasini_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_asoka}
+				desc = cdol_yakshi_asoka_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_andharasunari}
+				desc = cdol_yakshi_andharasunari_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_alokasunari}
+				desc = cdol_yakshi_alokasunari_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_prabhavati}
+				desc = cdol_yakshi_prabhavati_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_atisayavati}
+				desc = cdol_yakshi_atisayavati_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_rupavati}
+				desc = cdol_yakshi_rupavati_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_surupa}
+				desc = cdol_yakshi_surupa_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_asita}
+				desc = cdol_yakshi_asita_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_saumya}
+				desc = cdol_yakshi_saumya_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_kana}
+				desc = cdol_yakshi_kana_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_mena}
+				desc = cdol_yakshi_mena_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_nandini}
+				desc = cdol_yakshi_nandini_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_upanandini}
+				desc = cdol_yakshi_upanandini_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_lokantara}
+				desc = cdol_yakshi_lokantara_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_kuvanna }
+				desc = cdol_yakshi_kuvanna_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_cetiya }
+				desc = cdol_yakshi_cetiya_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_piyankaramata }
+				desc = cdol_yakshi_piyankaramata_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_punabbasumata }
+				desc = cdol_yakshi_punabbasumata_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_bhesakala }
+				desc = cdol_yakshi_bhesakala_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_kuveni }
+				desc = cdol_yakshi_kuveni_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_tataka }
+				desc = cdol_yakshi_tataka_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_cakresvari}
+				desc = cdol_yakshi_cakresvari_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_ajita }
+				desc = cdol_yakshi_ajita_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_duritari }
+				desc = cdol_yakshi_duritari_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_kalika }
+				desc = cdol_yakshi_kalika_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_mahakali }
+				desc = cdol_yakshi_mahakali_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_acyuta }
+				desc = cdol_yakshi_acyuta_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_santa }
+				desc = cdol_yakshi_santa_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_bhrkuti }
+				desc = cdol_yakshi_bhrkuti_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_sutara }
+				desc = cdol_yakshi_sutara_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_asoka }
+				desc = cdol_yakshi_asoka_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_manavi }
+				desc = cdol_yakshi_manavi_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_candra }
+				desc = cdol_yakshi_candra_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_vidita }
+				desc = cdol_yakshi_vidita_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_ankusa }
+				desc = cdol_yakshi_ankusa_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_kandarpa }
+				desc = cdol_yakshi_kandarpa_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_nirvani }
+				desc = cdol_yakshi_nirvani_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_bala }
+				desc = cdol_yakshi_bala_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_dharini }
+				desc = cdol_yakshi_dharini_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_vairotya }
+				desc = cdol_yakshi_vairotya_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_naradatta }
+				desc = cdol_yakshi_naradatta_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_gandhari }
+				desc = cdol_yakshi_gandhari_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_ambika}
+				desc = cdol_yakshi_ambika_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_padmavati}
+				desc = cdol_yakshi_padmavati_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_siddhayika}
+				desc = cdol_yakshi_siddhayika_desc
+			}
+			triggered_desc = { 
+				trigger = { has_character_flag = cdol_possessed_yakshi_vaisravana}
+				desc = cdol_yakshi_vaisravana_desc
+			}
+			desc = trait_cdol_yakshi_desc
+		}
+	}
+
+	track = { # These don't really do anything for yakshis since they don't have an Ars Goetia-style hierarchy, I'll just random it.
+		20 = { 
+			diplomacy = 1
+			martial = 1
+			stewardship = 1
+			intrigue = 1
+			learning = 1
+			prowess = 1
+			dread_baseline_add = 10
+			dread_decay_mult = -0.1
+			stress_gain_mult = -0.05
+		}
+		40 = { 
+			diplomacy = 1
+			martial = 1
+			stewardship = 1
+			intrigue = 1
+			learning = 1
+			prowess = 1
+			dread_baseline_add = 10
+			dread_decay_mult = -0.1
+			stress_gain_mult = -0.05
+		}
+		60 = { 
+			diplomacy = 1
+			martial = 1
+			stewardship = 1
+			intrigue = 1
+			learning = 1
+			prowess = 1
+			hostile_county_attrition = -0.05
+			dread_baseline_add = 10
+			dread_decay_mult = -0.1
+			min_combat_roll = 1
+			max_combat_roll = 2
+			stress_gain_mult = -0.05
+		}
+		80 = { 
+			diplomacy = 1
+			martial = 1
+			stewardship = 1
+			intrigue = 1
+			learning = 1
+			prowess = 1
+			health = 0.25
+			hostile_county_attrition = -0.05
+			dread_baseline_add = 10
+			dread_decay_mult = -0.1
+			min_combat_roll = 2
+			max_combat_roll = 4
+			stress_gain_mult = -0.05
+		}
+		100 = { 
+			diplomacy = 2
+			martial = 2
+			stewardship = 2
+			intrigue = 2
+			learning = 2
+			prowess = 2
+			health = 0.25
+			hostile_county_attrition = -0.05
+			dread_baseline_add = 10
+			dread_decay_mult = -0.1
+			min_combat_roll = 4
+			max_combat_roll = 8
+			stress_gain_mult = -0.05
+		}
+	}
+
+	ai_zeal = 20
+}

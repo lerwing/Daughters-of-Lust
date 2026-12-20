@@ -1,0 +1,130 @@
+﻿cdol_beckon_demon_child_interaction = {
+    category = interaction_category_friendly
+	interface_priority = 50
+    
+    desc = cdol_beckon_demon_child_interaction_desc
+    use_diplomatic_range = yes
+
+    is_shown = {
+        scope:actor = {
+		    cdol_has_succubus_powers_trigger = yes
+            NOT = { has_character_flag = concealing_succubus_identity }
+            dynasty = { has_dynasty_perk = cdol_lustborn_progeny_1 }
+        }
+        scope:recipient = {
+		    # cdol_has_succubus_powers_trigger = no
+            is_adult = yes
+            NOT = { this = scope:actor }
+            OR = {
+                AND = {
+                    has_trait = cdol_cambion
+                    var:succubus_father = scope:actor
+                }
+                AND = {
+                    has_trait = cdol_succubus_child
+                    OR = {
+                        var:succubus_father = scope:actor
+                        var:succubus_mother = scope:actor
+                    }
+                }
+            }
+            is_ruler = no
+            NOT = { is_courtier_of = scope:actor }
+        }
+    }
+
+	is_highlighted = {
+	}
+
+    is_valid_showing_failures_only = {
+        #cdol_recent_succubus_sex_partner_is_recipient_trigger = yes
+        scope:actor = {
+            has_hook_of_type = {
+                target = scope:recipient
+                type = cdol_cambion_hook
+            }
+        }
+    }
+
+    on_accept = {
+        scope:actor = { use_hook = scope:recipient }
+        scope:recipient = { set_employer = scope:actor }
+    }
+
+    auto_accept = yes
+
+
+    is_available = {
+        cdol_has_succubus_powers_trigger = yes
+    }
+    
+
+    ai_will_do = {
+        base = 100
+        
+        modifier = { # Basic Filtering
+            factor = 0
+            scope:recipient = {
+                NOR = {
+                    AND = {
+                        OR = {
+                            scope:actor = {
+                                any_liege_or_above = {
+                                    this = scope:recipient
+                                }
+                            }
+                            has_secret_relation_lover = scope:actor
+                            has_relation_lover = scope:actor
+                            has_relation_soulmate = scope:actor
+                            has_relation_friend = scope:actor
+                            has_relation_best_friend = scope:actor
+                        }
+                    }
+                    AND = { # Powerful vassals should be considered
+                        is_powerful_vassal_of = scope:actor
+                        opinion = {
+                            target = scope:actor
+                            value < 0
+                        }
+                        NOT ={
+                            has_opinion_modifier = {
+                                target = scope:actor
+                                modifier = gift_opinion
+                            }
+                        }
+                    }
+                    AND = { # Factioneering vassals should be considered
+                        is_vassal_of = scope:actor
+                        is_a_faction_member = yes
+                    }
+                    AND = { # Realm Priests should be considered
+                        scope:actor = {
+                            rite = { rite_has_doctrine = doctrine_theocracy_temporal }
+                            exists = cp:councillor_court_chaplain
+                            cp:councillor_court_chaplain = scope:recipient
+                        }
+                        opinion = {
+                            target = scope:actor
+                            value <= 25
+                        }
+                    }
+                }
+            }
+        }
+    
+
+        modifier = {
+            factor = 0
+            scope:recipient = {
+                has_relation_rival = scope:actor
+            }
+        }
+    }
+
+    ai_targets = {
+        ai_recipients = scripted_relations
+        chance = 1
+    }
+
+    ai_frequency = 75
+}

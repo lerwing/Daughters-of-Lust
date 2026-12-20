@@ -1,0 +1,166 @@
+﻿ars_goetia_scheme_prep_effect = {
+	save_scope_as = scheme
+	save_scope_value_as = {
+		name = follow_up_event
+		value = event_id:ars_goetia_critical_moments.0001
+	}
+	if = {
+		limit = {
+			NOT = { exists = scope:suppress_next_event }
+		}
+		scheme_owner = { trigger_event = scheme_critical_moments.0002 }
+	}
+}
+
+#Roll to check whether you conjured a demon or not
+ars_goetia_outcome_roll_effect = {
+	#SUCCESS ROLL
+	random = {
+		chance = scope:scheme.scheme_success_chance
+		custom_tooltip = ARS_GOETIA_SCHEME_SUCCESS_DESC
+		save_scope_value_as = {
+			name = scheme_successful
+			value = yes
+		}
+	}
+	### End Success roll
+
+	hidden_effect = {
+		#FIRE CORRECT ON ACTIONS
+		if = {
+			limit = {
+				exists = scope:scheme_successful
+			}
+			trigger_event = ars_goetia_outcome.1001
+		}
+		else = {
+			trigger_event = ars_goetia_outcome.1002
+		}
+	}
+}
+
+# DJINN - effectively the same as above lmao but we gotta demarcate it
+djinn_summon_scheme_prep_effect = {
+	save_scope_as = scheme
+	save_scope_value_as = {
+		name = follow_up_event
+		value = event_id:ars_goetia_critical_moments.0002 # don't let the name fool you it's the djinn event
+	}
+	if = {
+		limit = {
+			NOT = { exists = scope:suppress_next_event }
+		}
+		scheme_owner = { trigger_event = scheme_critical_moments.0002 }
+	}
+}
+
+#Roll to check whether you conjured a demon or not
+djinn_outcome_roll_effect = {
+	#SUCCESS ROLL
+	random = {
+		chance = scope:scheme.scheme_success_chance
+		custom_tooltip = DJINN_SUMMON_SCHEME_SUCCESS_DESC
+		save_scope_value_as = {
+			name = scheme_successful
+			value = yes
+		}
+	}
+	### End Success roll
+
+	hidden_effect = {
+		#FIRE CORRECT ON ACTIONS
+		if = {
+			limit = {
+				exists = scope:scheme_successful
+			}
+			trigger_event = djinn_outcome.1001
+		}
+		else = {
+			trigger_event = djinn_outcome.1002
+		}
+	}
+}
+
+# YAKSHI - effectively the same as above lmao but we gotta demarcate it
+yakshi_summon_scheme_prep_effect = {
+	save_scope_as = scheme
+	save_scope_value_as = {
+		name = follow_up_event
+		value = event_id:ars_goetia_critical_moments.0003 # don't let the name fool you it's the yakshi event
+	}
+	if = {
+		limit = {
+			NOT = { exists = scope:suppress_next_event }
+		}
+		scheme_owner = { trigger_event = scheme_critical_moments.0002 }
+	}
+}
+
+#Roll to check whether you conjured a demon or not
+yakshi_outcome_roll_effect = {
+	#SUCCESS ROLL
+	random = {
+		chance = scope:scheme.scheme_success_chance
+		custom_tooltip = YAKSHI_SUMMON_SCHEME_SUCCESS_DESC
+		save_scope_value_as = {
+			name = scheme_successful
+			value = yes
+		}
+	}
+	### End Success roll
+
+	hidden_effect = {
+		#FIRE CORRECT ON ACTIONS
+		if = {
+			limit = {
+				exists = scope:scheme_successful
+			}
+			trigger_event = yakshi_outcome.1001
+		}
+		else = {
+			trigger_event = yakshi_outcome.1002
+		}
+	}
+}
+
+# DEMON_GENERIC - effectively the same as above lmao but we gotta demarcate it
+demon_generic_summon_scheme_prep_effect = {
+	save_scope_as = scheme
+	save_scope_value_as = {
+		name = follow_up_event
+		value = event_id:ars_goetia_critical_moments.0004 # don't let the name fool you it's the generic event
+	}
+	if = {
+		limit = {
+			NOT = { exists = scope:suppress_next_event }
+		}
+		scheme_owner = { trigger_event = scheme_critical_moments.0002 }
+	}
+}
+
+#Roll to check whether you conjured a demon or not
+demon_generic_outcome_roll_effect = {
+	#SUCCESS ROLL
+	random = {
+		chance = scope:scheme.scheme_success_chance
+		custom_tooltip = DEMON_GENERIC_SUMMON_SCHEME_SUCCESS_DESC
+		save_scope_value_as = {
+			name = scheme_successful
+			value = yes
+		}
+	}
+	### End Success roll
+
+	hidden_effect = {
+		#FIRE CORRECT ON ACTIONS
+		if = {
+			limit = {
+				exists = scope:scheme_successful
+			}
+			trigger_event = demon_generic_outcome.1001
+		}
+		else = {
+			trigger_event = demon_generic_outcome.1002
+		}
+	}
+}

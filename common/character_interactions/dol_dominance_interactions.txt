@@ -1,0 +1,66 @@
+﻿dol_dominion_demand_subjugation_interaction = {
+	category = interaction_category_hostile
+	icon = icon_dismiss_temporary_regency
+
+	auto_accept = yes
+	use_diplomatic_range = yes
+
+	desc = dol_dominion_demand_subjugation_interaction_desc
+	
+	is_shown = {
+		scope:actor = {
+			#any_owned_story = {
+			#	story_type = story_dominion_of_lust
+			#}
+			#highest_held_title_tier >= tier_empire
+			# 0.14.3 - Make it so that this trigger only comes to play and is checked if said Dominion of Lust exists, invalidates otherwise
+			trigger_if = {
+				limit = { exists = global_var:dominion_of_lust_country }
+				any_held_title = {
+					this = global_var:dominion_of_lust_country
+				}
+			}
+			# 0.14.3 END
+			trigger_else = {
+				always = no
+			}
+			is_independent_ruler = yes
+			NOT = { has_global_variable = dol_dominion_war_lost }
+		}
+		scope:recipient = {
+			NOT = { this = scope:actor }
+			is_landless_adventurer = no
+			is_independent_ruler = yes
+			any_neighboring_top_liege_realm_owner = {
+				this = scope:actor
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = { is_at_war = no }
+		OR = {
+			scope:recipient = {
+				highest_held_title_tier <= scope:actor.highest_held_title_tier
+			}
+			scope:actor = {
+				is_target_in_variable_list = {
+					name = subjugation_offer_under_consideration
+					target = scope:recipient
+				}
+			}
+		}
+	}
+
+	on_accept = {
+		custom_tooltip = mongol_demand_subjugation_interaction_tooltip
+		hidden_effect = {
+			scope:actor = {
+				save_scope_as = succubus_ruler
+			}
+			scope:recipient = {
+				send_dominion_of_lust_subjugation_demand_effect = yes
+			}
+		}
+	}
+}

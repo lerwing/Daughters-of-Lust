@@ -1,0 +1,486 @@
+﻿namespace = dtr_transition
+
+# Overrides succubus_conversion.3001 to 3005
+
+# 0001 - Roll for success. No longer creates the female body before roll, so no killing off in scheme failure 
+dtr_transition.0001 = {
+	hidden = yes
+
+	immediate = {
+		debug_log = "DTR: transition scheme ending"
+		scope:scheme = {
+			save_scope_as = scheme
+			scheme_owner = { save_scope_as = owner }
+			scheme_target_character = { save_scope_as = target }
+			generic_scheme_process_ending_effect = {
+				RESULTS_TOOLTIP = forcefem_successful_roll_tt
+				SUCCESS_EVENT_TYPE = id
+				SUCCESS_EVENT_ID = dtr_transition.0004
+				FAILURE_EVENT_TYPE = id
+				FAILURE_EVENT_ID = dtr_transition.0005
+			}
+		}
+	}
+}
+
+dtr_transition.0002 = { 
+	type = character_event
+	content_source = dlc_CDOL
+	window = scheme_successful_event
+	title = succubus_conversion.3002.t
+	desc = {
+		desc = succubus_conversion.3002.desc
+		desc = board_games.0001.desc.no_counters
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:scheme_discovered }
+				desc = succubus_conversion.3002.desc.discovered
+			}
+			desc = succubus_conversion.3002.desc.undiscovered
+		}
+	}
+	theme = cdol_succubus
+	override_background = {
+		reference = sitting_room
+	}
+	left_portrait = {
+		character = scope:owner
+		animation = schadenfreude
+	}
+	center_portrait = {
+		character = scope:forcefem_result
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:target
+		animation = dead
+	}	
+
+	trigger = { 
+	}
+
+	immediate = {
+		# DTR: the transition itself already ran in dtr_transition.0004, before this window
+	}
+
+	#Great!
+	option = {
+		name = {
+			text = {
+				first_valid = {
+					triggered_desc = {
+						trigger = { exists = scope:scheme_discovered }
+						desc = succubus_conversion.3002.a.discovered
+					}
+					desc = succubus_conversion.3002.a
+				}
+			}
+		}
+		scope:scheme ?= { end_scheme = yes }
+	}
+}
+
+dtr_transition.0003 = { 
+	type = character_event
+	content_source = dlc_CDOL
+	window = scheme_failed_event
+	title = succubus_conversion.3003.t
+	desc = {
+		desc = succubus_conversion.3003.desc
+		desc = board_games.0001.desc.no_counters
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:scheme_discovered }
+				desc = succubus_conversion.3003.desc.discovered
+			}
+			desc = succubus_conversion.3003.desc.undiscovered
+		}
+	}
+	theme = cdol_succubus
+	override_background = {
+		reference = sitting_room
+	}
+	left_portrait = {
+		character = scope:owner
+		animation = shock
+	}
+
+	right_portrait = {
+		character = scope:target
+		animation = shock
+	}
+
+	trigger = { #Make sure the secrets are still unknown and that target is alive and kicking
+	}
+
+	immediate = {
+		debug_log = "forcefem failed"
+		# DTR: nothing to dispose of; the clone only exists on success
+		if = {
+			limit = { exists = scope:scheme_discovered }
+			scope:owner = {
+				every_secret = {
+					limit = { secret_type = cdol_secret_succubus }
+					reveal_to = scope:target
+				}
+			}
+			scope:target = { cdol_grab_important_relations_effect = yes }
+			every_in_list = {
+				list = important_relations
+				add_opinion = {
+					target = scope:owner
+					modifier = attempted_transition_important_person
+				}
+			}
+			scope:target = {
+				add_opinion = {
+					target = scope:owner
+					modifier = attempted_transition_me
+				}
+			}
+		}
+	}
+
+	
+	option = {
+		name = {
+			text = {
+				first_valid = {
+					triggered_desc = {
+						trigger = { exists = scope:scheme_discovered }
+						desc = succubus_conversion.3003.a.discovered
+					}
+					desc = succubus_conversion.3003.a
+				}
+			}
+		}
+		scope:scheme = { end_scheme = yes }
+	}
+
+	option = {
+		name = succubus_conversion.3003.b
+		trigger = { NOT = { exists = scope:scheme_discovered } }
+		show_as_tooltip = {
+			start_scheme = {
+				type = cdol_forcefem
+				target_character = scope:target
+			}
+		}
+		hidden_effect = {
+			scope:scheme = {
+				# Track how many times we've restarted, so we can reset progress.
+				increment_variable_effect = {
+					VAR = scheme_reset_to_zero_value
+					VAL = scheme_success_chance
+				}
+				# Reset our scheme.
+				reset_failed_scheme_effect = yes
+			}
+		}
+	}
+}
+
+# 0004 - Success (scheme scope). The transition runs here, in a hidden event, so the success window
+# that follows doesn't rebuild tooltips for a man who no longer exists.
+dtr_transition.0004 = {
+	hidden = yes
+	scope = scheme
+
+	immediate = {
+		debug_log = "DTR: transition succeeded"
+		dtr_transition_execute_effect = yes
+		scope:owner = {
+			trigger_event = { id = dtr_transition.0002 }
+		}
+	}
+}
+
+# 0005 - Failure relay (scheme scope), like DOL's 3005.
+dtr_transition.0005 = {
+	hidden = yes
+	scope = scheme
+
+	immediate = {
+		debug_log = "DTR: transition failed"
+		scheme_owner = {
+			trigger_event = { id = dtr_transition.0003 }
+		}
+	}
+}
+
+# 0010 - Classic: a day later, everyone who mattered to him feels about her as they did about him
+# (and she about them), through a fading "remembers him" opinion. Root = her.
+dtr_transition.0010 = {
+	hidden = yes
+
+	immediate = {
+		save_scope_as = her
+		if = {
+			limit = { has_variable = dtr_transition_owner }
+			var:dtr_transition_owner = { save_scope_as = dtr_succubus }
+		}
+		
+		if = {
+			limit = { has_variable = dtr_finish_inheritance }
+			remove_variable = dtr_finish_inheritance
+			save_scope_as = forcefem_result
+			dtr_finish_realm_effect = yes
+		}
+		
+		if = {
+			limit = { has_variable = dtr_settle_maa }
+			remove_variable = dtr_settle_maa
+			if = {
+				limit = { NOT = { exists = scope:forcefem_result } } # the inherited route above has saved it already
+				save_scope_as = forcefem_result
+			}
+			save_temporary_scope_value_as = { name = dtr_gold_before_maa value = gold }
+			dtr_settle_maa_effect = yes
+			if = {
+				limit = { gold < scope:dtr_gold_before_maa }
+				add_gold = { value = scope:dtr_gold_before_maa subtract = gold }
+			}
+		}
+		
+		if = {
+			limit = { has_variable = dtr_his_dread }
+			dtr_match_stat_effect = { STAT = dread TO = var:dtr_his_dread }
+			remove_variable = dtr_his_dread
+		}
+		if = {
+			limit = { has_variable = dtr_his_tyranny }
+			dtr_match_stat_effect = { STAT = tyranny TO = var:dtr_his_tyranny }
+			remove_variable = dtr_his_tyranny
+		}
+		
+		if = {
+			limit = { has_variable_list = dtr_watched_vassals }
+			every_in_list = {
+				variable = dtr_watched_vassals
+				save_temporary_scope_as = dtr_rightful
+				if = {
+					limit = {
+						is_alive = yes
+						has_variable_list = dtr_titles_held
+					}
+					every_in_list = {
+						variable = dtr_titles_held
+						limit = {
+							exists = holder
+							holder = scope:her
+							is_capital_barony = no # it goes back with its county
+						}
+						create_title_and_vassal_change = {
+							type = returned
+							save_scope_as = dtr_return
+							add_claim_on_loss = no
+						}
+						change_title_holder = {
+							holder = scope:dtr_rightful
+							change = scope:dtr_return
+						}
+						resolve_title_and_vassal_change = scope:dtr_return
+					}
+				}
+				if = {
+					limit = { has_variable_list = dtr_titles_held }
+					clear_variable_list = dtr_titles_held
+				}
+			}
+			clear_variable_list = dtr_watched_vassals
+		}
+
+		if = {
+			limit = { has_variable = dtr_his_reign_years }
+			save_temporary_scope_value_as = {
+				name = dtr_reign_bonus
+				value = {
+					value = var:dtr_his_reign_years
+					multiply = 2
+					max = 20
+				}
+			}
+			if = {
+				limit = { scope:dtr_reign_bonus > 0 }
+				every_vassal = {
+					add_opinion = {
+						target = scope:her
+						modifier = dtr_continuous_reign_opinion
+						opinion = scope:dtr_reign_bonus
+					}
+				}
+			}
+			remove_variable = dtr_his_reign_years
+		}
+
+		every_spouse = {
+			if = {
+				limit = { has_opinion_modifier = { target = scope:her modifier = same_sex_with_no_acceptance_opinion } }
+				remove_opinion = { target = scope:her modifier = same_sex_with_no_acceptance_opinion }
+			}
+		}
+		dtr_clean_grief_effect = yes
+		if = {
+			limit = { has_variable_list = dtr_remembered }
+			every_in_list = {
+				variable = dtr_remembered
+				limit = {
+					is_alive = yes
+					has_variable = dtr_op_of_him
+				}
+				save_scope_as = dtr_person
+
+				save_temporary_scope_value_as = {
+					name = dtr_diff_them
+					value = {
+						value = var:dtr_op_of_him
+						subtract = "opinion(scope:her)"
+					}
+				}
+				if = {
+					limit = { dtr_cushion_applies_trigger = { DIFF = scope:dtr_diff_them } }
+					add_opinion = {
+						target = scope:her
+						modifier = dtr_remembers_him_opinion
+						opinion = scope:dtr_diff_them
+					}
+				}
+
+				save_temporary_scope_value_as = {
+					name = dtr_diff_her
+					value = {
+						value = var:dtr_his_op
+						subtract = "reverse_opinion(scope:her)"
+					}
+				}
+				if = {
+					limit = {
+						trigger_if = {
+							limit = { exists = scope:dtr_succubus }
+							NOT = { this = scope:dtr_succubus }
+						}
+						dtr_cushion_applies_trigger = { DIFF = scope:dtr_diff_her }
+					}
+					scope:her = {
+						add_opinion = {
+							target = scope:dtr_person
+							modifier = dtr_remembers_him_opinion
+							opinion = scope:dtr_diff_her
+						}
+					}
+				}
+				remove_variable = dtr_op_of_him
+				remove_variable = dtr_his_op
+			}
+		}
+		if = {
+			limit = { has_variable = dtr_transition_owner }
+			remove_variable = dtr_transition_owner
+		}
+		trigger_event = { id = dtr_transition.0011 days = 10 } # death notices can arrive late
+	}
+}
+
+# 0011 - Classic: Sweep a second time to remove grief
+dtr_transition.0011 = {
+	hidden = yes
+
+	immediate = {
+		dtr_clean_grief_effect = yes
+		if = {
+			limit = { has_variable_list = dtr_remembered }
+			clear_variable_list = dtr_remembered
+		}
+	}
+}
+
+# 0050 - Settings (from the "Mystical Transition Settings" decision)
+dtr_transition.0050 = {
+	type = character_event
+	title = dtr_transition.0050.t
+	desc = {
+		desc = dtr_transition.0050.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_global_variable = dtr_no_memory_copy }
+				desc = dtr_transition.0050.memories_off
+			}
+			desc = dtr_transition.0050.memories_on
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_global_variable = dtr_children_keep_him }
+				desc = dtr_transition.0050.children_him
+			}
+			triggered_desc = {
+				trigger = { has_global_variable = dtr_children_keep_mother }
+				desc = dtr_transition.0050.children_mother
+			}
+			desc = dtr_transition.0050.children_rule
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_global_variable = dtr_cushion_off }
+				desc = dtr_transition.0050.cushion_off
+			}
+			triggered_desc = {
+				trigger = { has_global_variable = dtr_cushion_positive_only }
+				desc = dtr_transition.0050.cushion_positive
+			}
+			desc = dtr_transition.0050.cushion_full
+		}
+	}
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+
+	option = { # Classic: copy his memories (dated the day of the change) or not
+		name = dtr_transition.0050.e
+		if = {
+			limit = { has_global_variable = dtr_no_memory_copy }
+			remove_global_variable = dtr_no_memory_copy
+		}
+		else = {
+			set_global_variable = { name = dtr_no_memory_copy value = yes }
+		}
+		trigger_event = dtr_transition.0050
+	}
+	option = { # children: per child -> keep him -> keep mother -> per child
+		name = dtr_transition.0050.b
+		if = {
+			limit = { has_global_variable = dtr_children_keep_him }
+			remove_global_variable = dtr_children_keep_him
+			set_global_variable = { name = dtr_children_keep_mother value = yes }
+		}
+		else_if = {
+			limit = { has_global_variable = dtr_children_keep_mother }
+			remove_global_variable = dtr_children_keep_mother
+		}
+		else = {
+			set_global_variable = { name = dtr_children_keep_him value = yes }
+		}
+		trigger_event = dtr_transition.0050
+	}
+	option = { # cushion: full -> positive only -> off -> full
+		name = dtr_transition.0050.c
+		if = {
+			limit = { has_global_variable = dtr_cushion_positive_only }
+			remove_global_variable = dtr_cushion_positive_only
+			set_global_variable = { name = dtr_cushion_off value = yes }
+		}
+		else_if = {
+			limit = { has_global_variable = dtr_cushion_off }
+			remove_global_variable = dtr_cushion_off
+		}
+		else = {
+			set_global_variable = { name = dtr_cushion_positive_only value = yes }
+		}
+		trigger_event = dtr_transition.0050
+	}
+	option = {
+		name = dtr_transition.0050.d
+	}
+}
+

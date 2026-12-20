@@ -1,0 +1,30 @@
+# Removes every curable illness, disease and STD from the scoped character.
+# remove_trait is a safe no-op when the trait is absent (so no has_trait guards are needed) and
+# it is SILENT - unlike recover_from_disease_effect, which spams recovery events to kin/partners
+# and would be unbearable across a whole-court cleanse.
+# Deliberately does NOT touch permanent disfigurements / age ailments (maimed, one_eyed, infirm,
+# wounded_*, etc.) - those lack the vanilla "illness" flag and are not diseases.
+# All keys verified to carry flag = illness in game/common/traits/00_traits.txt.
+cdol_cleanse_all_illnesses_effect = {
+	# Generic illnesses
+	remove_trait = ill
+	remove_trait = pneumonic
+	remove_trait = gout_ridden
+	remove_trait = cancer
+	remove_trait = leper
+	remove_trait = sickly
+
+	# Sexually transmitted
+	remove_trait = great_pox
+	remove_trait = early_great_pox
+	remove_trait = lovers_pox
+
+	# Epidemic infections
+	remove_trait = consumption
+	remove_trait = typhus
+	remove_trait = bubonic_plague
+	remove_trait = smallpox
+	remove_trait = measles
+	remove_trait = dysentery
+	remove_trait = ergotism
+}

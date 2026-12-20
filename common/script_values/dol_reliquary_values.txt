@@ -1,0 +1,332 @@
+﻿dol_reliquary_opened = {
+	value = 0
+	if = {
+		limit = { exists = var:reliquary_opened_count }
+		add = var:reliquary_opened_count
+	}
+}
+
+dol_reliquary_opened_current_cycle = {
+	value = 0
+	if = {
+		limit = { exists = var:dol_reliquary_opened_current_cycle }
+		add = var:dol_reliquary_opened_current_cycle
+	}
+	max = dol_reliquary_opened_current_cycle_max
+}
+
+dol_reliquary_opened_current_cycle_max = {
+	# 0.17 - introducing gacha spark.
+	value = 200
+	# if = {
+		# limit = {
+			# NOT = { has_trait = reliquary_bonus_trait }
+		# }
+		# add = 1
+	# }
+	# if = {
+		# limit = {
+			# NOT = { has_character_flag = reliquary_county_bonus }
+		# }
+		# add = 105
+	# }	
+	# if = {
+		# limit = { 
+			# AND = {
+				# any_character_artifact = { has_variable = cdol_auterveltin_heart }
+				# any_character_artifact = { has_variable = arcenciel_sword }
+				# any_character_artifact = { has_variable = nordljoss_sword }	
+				# any_character_artifact = { has_variable = cdol_serpent_venom }
+				# any_character_artifact = { has_variable = cdol_testament_of_lilith }
+				# any_character_artifact = { has_variable = dol_lustborne_seal }
+				# any_character_artifact = { has_variable = dol_succubus_panoplia }	
+				# any_character_artifact = { has_variable = dol_lovelust_medallion }
+				# any_character_artifact = { has_variable = dol_sheba_crown }	
+				# any_character_artifact = { has_variable = first_teardrop }		
+			# }		
+		# }
+		# subtract = 8
+	# }
+}
+
+dol_reliquary_opened_current_cycle_max_minus1 = {
+	value = dol_reliquary_opened_current_cycle_max
+	subtract = 1
+}
+
+dol_reliquary_opened_current_cycle_max_minus5 = {
+	value = dol_reliquary_opened_current_cycle_max
+	subtract = 5
+}
+
+dol_remaining_reliquary = {
+	value = dol_reliquary_opened_current_cycle_max
+	subtract = dol_reliquary_opened_current_cycle
+	subtract = dol_current_reliquary_owned
+	min = 0
+	max = dol_reliquary_opened_current_cycle_max
+}
+
+dol_current_reliquary_owned = {
+	value = 0
+	if = {
+		limit = { exists = var:current_reliquary_owned }
+		add = var:current_reliquary_owned
+	}	
+}
+
+dol_reliquary_cost = {
+	value = 1000
+	if = {
+		limit = {
+			exists = var:current_reliquary_order
+		}
+		multiply = var:current_reliquary_order
+	}
+}
+
+dol_reliquary_grace_cost_base = {
+	value = 250
+	if = {
+		limit = {
+			exists = var:current_reliquary_order
+		}
+		multiply = var:current_reliquary_order
+	}	
+}
+
+outerworld_passive_grace_value_reward = {
+	value = outerworld_passive_grace_value
+	multiply = 12
+	min = 50
+}
+
+dol_reliquary_grace_cost = {
+	value = dol_reliquary_grace_cost_base
+	multiply = -1
+}
+
+# Add other shit later
+dol_expedition_moves_max = {
+	value = 8
+	if = {
+		limit = {
+			exists = this
+			highest_held_title_tier >= tier_kingdom
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			exists = this
+			highest_held_title_tier >= tier_empire
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			exists = this
+			highest_held_title_tier <= tier_county
+		}
+		subtract = 1
+	}
+	if = {
+		limit = {
+			exists = this
+			has_government = landless_adventurer_government
+		}
+		subtract = 1
+	}			
+	if = {
+		limit = {
+			exists = this
+			culture = { has_innovation = innovation_cdol_early_medieval_upgrade }
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			exists = this
+			culture = { has_innovation = innovation_cdol_high_medieval_upgrade }
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			exists = this
+			culture = { has_innovation = innovation_cdol_late_medieval_upgrade }
+		}
+		add = 1
+	}
+	add = {
+		value = cdol_succubus_mastery_seasoned_level_script_value
+		max = 5
+	}
+	if = {
+		limit = {
+			exists = this
+			has_trait = reliquary_bonus_trait
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			exists = this
+			has_trait = adventurer
+		}
+		add = 1
+	}	
+	if = {
+		limit = {
+			exists = this
+			has_trait = auterveltin_blood
+		}
+		add = 1
+	}		
+	# There are more based on location/climate but those are better parsed into the risk/moves effect itself
+}
+
+# Expedition rewards
+dol_expedition_currency_rewards = {
+	value = 0
+	add = { integer_range = { min = 5 max = 11 } }
+	add = { integer_range = { min = 5 max = 11 } }
+	add = { integer_range = { min = 5 max = 11 } }
+	add = { integer_range = { min = 5 max = 11 } }
+	add = { integer_range = { min = 5 max = 11 } }
+}
+
+dol_random_risk_range_min = {
+	value = 2
+	if = {
+		limit = { exists = var:dol_expedition_risk }
+		add = {
+			value = var:dol_expedition_risk
+			divide = 15
+			add = 0.5
+			round = yes
+			max = 6
+		}
+	}
+}
+
+dol_random_risk_range_min_neg = {
+	value = dol_random_risk_range_min
+	multiply = -1
+}
+
+dol_random_risk_range_max = {
+	value = 10
+	if = {
+		limit = { exists = var:dol_expedition_risk }
+		add = {
+			value = var:dol_expedition_risk
+			divide = 15
+			add = 0.5
+			round = yes
+			max = 6
+		}
+	}
+}
+
+dol_random_risk_range_max_neg = {
+	value = dol_random_risk_range_max
+	multiply = -1
+}
+
+dol_expedition_site_cap = {
+	value = 50 # 0.17 - Keep count manually with any added/removed site from cdol_on_actions/dol_reliquary_setup - there's not an elegant way to automate this
+	if = {
+		limit = { has_game_rule = cdol_expedition_site_cap_less }
+		add = 20
+	}
+	if = {
+		limit = { has_game_rule = cdol_expedition_site_cap_default }
+		add = 50
+	}
+	if = {
+		limit = { has_game_rule = cdol_expedition_site_cap_more }
+		add = 100
+	}
+	if = {
+		limit = { has_game_rule = cdol_expedition_site_cap_much_more }
+		add = 150
+	}
+	if = { # Arbitrarily large number that the game can't possibly exceed
+		limit = { has_game_rule = cdol_expedition_site_cap_uncapped	}
+		add = 999999
+	}
+}
+
+dol_expedition_attempts_cap = {
+	value = 0
+	if = {
+		limit = { has_game_rule = cdol_expedition_site_expedition_count_much_less }
+		add = 3
+	}	
+	if = {
+		limit = { has_game_rule = cdol_expedition_site_expedition_count_less }
+		add = 5
+	}
+	if = {
+		limit = { has_game_rule = cdol_expedition_site_expedition_count_default }
+		add = 7
+	}
+	if = {
+		limit = { has_game_rule = cdol_expedition_site_expedition_count_more }
+		add = 9
+	}
+	if = {
+		limit = { has_game_rule = cdol_expedition_site_expedition_count_much_more }
+		add = 12
+	}
+	if = { # Arbitrarily large number that the game can't possibly exceed
+		limit = { has_game_rule = cdol_expedition_site_expedition_count_uncapped }
+		add = 999999
+	}
+}
+
+# 0.17 
+dol_expedition_cooldown_months = {
+	value = 30
+	if = {
+		limit = { has_game_rule = cdol_expedition_site_expedition_cooldown_none }
+		subtract = 30
+	}	
+	if = {
+		limit = { has_game_rule = cdol_expedition_site_expedition_cooldown_muchmuch_less }
+		subtract = 18
+	}	
+	if = {
+		limit = { has_game_rule = cdol_expedition_site_expedition_cooldown_much_less }
+		subtract = 12
+	}	
+	if = {
+		limit = { has_game_rule = cdol_expedition_site_expedition_cooldown_less }
+		subtract = 6
+	}
+	if = {
+		limit = { has_game_rule = cdol_expedition_site_expedition_cooldown_default }
+		add = 0
+	}
+	if = {
+		limit = { has_game_rule = cdol_expedition_site_expedition_cooldown_more }
+		add = 6
+	}
+	if = {
+		limit = { has_game_rule = cdol_expedition_site_expedition_cooldown_much_more }
+		add = 18
+	}
+	if = {
+		limit = { has_game_rule = cdol_expedition_site_expedition_cooldown_muchmuch_more }
+		add = 30
+	}
+}
+
+dol_ruin_statcheck_value = {
+	value = 0
+	if = {
+		limit = { exists = var:dol_expedition_statcheck }
+		add = var:dol_expedition_statcheck 
+	}
+}

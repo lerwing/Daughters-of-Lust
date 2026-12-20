@@ -1,0 +1,233 @@
+﻿dol_gokturk_hegemony_story = {
+	on_setup = {
+		if = {
+			limit = {}
+			set_global_variable = {
+				name = gokturk_hegemony_progress
+				value = 100
+			}
+		}
+	}
+	on_owner_death = {
+		end_story = yes
+	}
+	on_end = {
+		if = {
+			limit = { exists = global_var:gokturk_hegemony_success }
+			story_owner = {
+				trigger_event = {
+					id = cdol_major_decisions.0120
+				}
+			}
+		}
+		else_if = {
+			limit = { exists = global_var:gokturk_hegemony_failure }
+			story_owner = {
+				trigger_event = {
+					id = cdol_major_decisions.0110
+				}
+			}
+		}
+		remove_global_variable = gokturk_hegemony_progress
+	}
+	# effect_group = {
+		# days = 30
+
+		# triggered_effect = {
+			# trigger = {
+				# always = yes
+			# }
+			# effect = {
+				# root.story_owner = {
+					# # save_scope_as = story_owner
+				# }
+			# }
+		# }	
+	# }
+
+	effect_group = {
+		days = 365
+
+		triggered_effect = {
+			trigger = {
+				root.story_owner = {
+					NOT = {
+						current_year >= global_var:gok_empire_crumble_date
+					}
+					dynasty = global_var:first_gok.dynasty
+					global_var:greatest_of_khans_title = {
+						holder = root.story_owner
+					}
+					is_independent_ruler = yes
+					trigger_if = {
+						limit = {
+							has_dlc_feature = legends
+							is_ai = no
+						}
+						legitimacy_level >= 5
+					}
+					trigger_else_if = {
+						limit = {
+							NOT = { has_dlc_feature = legends }
+							is_ai = yes
+						}
+						legitimacy_level >= 3
+					}
+					trigger_else = {
+						legitimacy_level >= 4
+					}
+				
+					highest_held_title_tier = tier_empire
+				
+					number_of_tributaries >= 30
+					any_tributary = {
+						count >= 5
+						highest_held_title_tier >= tier_kingdom
+					}
+					any_county_in_region = {
+						count = all
+    					region = dol_west_gokturk
+    					holder = {
+        					OR = {
+            					is_tributary_of_suzerain_or_above = root.story_owner
+            					this = root.story_owner
+								top_liege = root.story_owner
+        					}
+    					}
+					}
+					any_county_in_region = {
+						count = all
+    					region = dol_mongolia_gokturk_req
+    					holder = {
+        					OR = {
+            					is_tributary_of_suzerain_or_above = root.story_owner
+            					this = root.story_owner
+								top_liege = root.story_owner
+        					}
+    					}
+					}
+					any_county_in_region = {
+						count = all
+    					region = dol_fanyang_gokturk_req
+    					holder = {
+        					OR = {
+            					is_tributary_of_suzerain_or_above = root.story_owner
+            					this = root.story_owner
+								top_liege = root.story_owner
+        					}
+    					}
+					}
+					any_county_in_region = {
+						count = all
+    					region = dol_ganzhou_gokturk_req
+    					holder = {
+        					OR = {
+            					is_tributary_of_suzerain_or_above = root.story_owner
+            					this = root.story_owner
+								top_liege = root.story_owner
+        					}
+    					}
+					}
+					any_county_in_region = {
+						count = all
+    					region = dol_volga_gokturk_req
+    					holder = {
+        					OR = {
+            					is_tributary_of_suzerain_or_above = root.story_owner
+            					this = root.story_owner
+								top_liege = root.story_owner
+        					}
+    					}
+					}
+					
+					dread >= 90
+					any_held_title = {
+						count >= 2
+						tier = tier_empire
+					}
+					trigger_if = { # For performance
+						limit = {
+							any_realm_county = {
+								count >= 7
+								culture = {
+									THIS != root.story_owner.culture
+									has_cultural_pillar = heritage_turkic
+									cultural_acceptance = {
+										target = root.story_owner.culture
+										value >= 80
+									}
+								}
+							}
+						}
+						any_culture_global = {
+							count >= 7
+							has_cultural_pillar = heritage_turkic
+							cultural_acceptance = {
+								target = root.story_owner.culture
+								value >= 80
+							}
+							any_culture_county = { holder.top_liege = root.story_owner }
+						}
+					}
+					trigger_else = { always = no }
+				
+					trigger_if = { # For performance
+						limit = {
+							any_realm_county = {
+								count >= 2
+								culture = {
+									THIS != root.story_owner.culture
+									has_cultural_pillar = heritage_mongolic
+									cultural_acceptance = {
+										target = root.story_owner.culture
+										value >= 60
+									}
+								}
+							}
+						}
+						any_culture_global = {
+							count >= 2
+							has_cultural_pillar = heritage_mongolic
+							cultural_acceptance = {
+								target = root.story_owner.culture
+								value >= 60
+							}
+							any_culture_county = { holder.top_liege = root.story_owner }
+						}
+					}
+					trigger_else = { always = no }
+				}
+			}
+			effect = {
+				root.story_owner = {
+					set_global_variable = gokturk_hegemony_success
+					every_owned_story = {
+						limit = { story_type = dol_gokturk_hegemony_story }
+						end_story = yes
+					}
+				}
+			}
+		}	
+	}
+
+	# This runs concurrently with GoK already - doesn't need to punish you more than it already is.
+	effect_group = {
+		years = 75
+	
+		triggered_effect = {
+			trigger = {
+				exists = story_owner
+			}
+			effect = {
+				story_owner = {
+					save_scope_as = timed_out
+					set_global_variable = gokturk_hegemony_failure
+					every_owned_story = {
+						limit = { story_type = dol_gokturk_hegemony_story }
+						end_story = yes
+					}
+				}
+			}
+		}
+	}
+}

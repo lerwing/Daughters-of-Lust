@@ -1,0 +1,281 @@
+﻿cdol_mapmode = {
+	color_mode = baronies
+	small_map_names = counties
+	large_map_names = selected_character_realms
+	selection = selected_character_realms
+	fill_in_impassable = no
+	barony_description = {
+		desc = {
+			first_valid = {
+				triggered_desc = {
+					trigger = {
+						county.holder = {
+							has_trait = cdol_succubus
+						}
+					}
+					desc = cdol_mapmode_is_revealed_succubus
+				}
+				triggered_desc = {
+					trigger = {
+						county.holder = {
+							any_secret = { secret_type = cdol_secret_succubus }
+							NOT = { has_trait = cdol_succubus }
+						}
+					}
+					desc = cdol_mapmode_is_hidden_succubus
+				}
+				triggered_desc = {
+					trigger = {
+						county = {
+							any_county_province = {
+								any_character_in_location = { cdol_is_succubus_trigger = yes }
+							}
+						}
+					}
+					desc = cdol_mapmode_has_non_ruler_succubus
+				}
+				triggered_desc = {
+					trigger = {
+						county.holder = { cdol_is_succubus_trigger = no }
+					}
+					desc = cdol_mapmode_is_not_succubus
+				}
+			}
+		}
+	}
+
+	# CDOL_MAPMODE_DESC
+	
+	gradient_parameters = {
+		zoom_step =					2
+		gradient_alpha_inside = 	1
+		gradient_alpha_outside = 	1
+		gradient_width = 			0.4
+		gradient_color_mult =		1
+		edge_width = 				0
+		edge_sharpness = 			0
+		edge_alpha = 				0
+		edge_color_mult = 			0
+		before_lighting_blend =		1
+		after_lighting_blend =		1
+	}
+}
+
+cdol_expeditions_mapmode = {
+	color_mode = baronies
+	small_map_names = baronies
+	large_map_names = baronies
+	selection = holding
+	fill_in_impassable = no
+	barony_description = {
+		desc = {
+			triggered_desc = {
+				trigger = {
+					barony.title_province = {
+						has_province_modifier = dol_expedition_cooldown 
+						NOT = { has_province_modifier = dol_permanent_relic_site }					
+					}
+				}
+				desc = dol_expeditions_mapmode_is_cooldown
+			}
+			triggered_desc = {
+				trigger = {
+					barony.title_province = {
+						has_province_modifier = dol_permanent_relic_site			
+					}
+				}
+				desc = dol_expeditions_mapmode_is_permanent
+			}
+			triggered_desc = {
+				trigger = {
+					barony.title_province = {
+						has_province_modifier = dol_expedition_site_modifier			
+					}
+				}
+				desc = dol_expeditions_mapmode_is_available
+			}
+			triggered_desc = {
+				trigger = {
+					barony.title_province = {
+						is_target_in_global_variable_list = {
+							name = dol_exhausted_sites_list
+							target = this
+						}				
+					}
+				}
+				desc = dol_expeditions_mapmode_is_unavailable
+			}	
+			desc = single_line_newline
+			random_valid = {
+				triggered_desc = { 
+					trigger = { barony.title_province.var:dol_ruins_type ?= flag:court }
+					desc = dol_expeditions_mapmode_ruin_type_is_court
+				}
+				triggered_desc = { 
+					trigger = { barony.title_province.var:dol_ruins_type ?= flag:armory }
+					desc = dol_expeditions_mapmode_ruin_type_is_armory
+				}
+				triggered_desc = { 
+					trigger = { barony.title_province.var:dol_ruins_type ?= flag:urban }
+					desc = dol_expeditions_mapmode_ruin_type_is_urban
+				}
+				triggered_desc = { 
+					trigger = { barony.title_province.var:dol_ruins_type ?= flag:prison }
+					desc = dol_expeditions_mapmode_ruin_type_is_prison
+				}
+				triggered_desc = { 
+					trigger = { barony.title_province.var:dol_ruins_type ?= flag:archive }
+					desc = dol_expeditions_mapmode_ruin_type_is_archive
+				}
+				triggered_desc = { 
+					trigger = { barony.title_province.var:dol_ruins_type ?= flag:outpost }
+					desc = dol_expeditions_mapmode_ruin_type_is_outpost
+				}
+				triggered_desc = { 
+					trigger = { barony.title_province.var:dol_ruins_type ?= flag:generic }
+					desc = dol_expeditions_mapmode_ruin_type_is_generic
+				}
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						barony.title_province = {
+							has_province_modifier = dol_expedition_cooldown 
+							NOT = { has_province_modifier = dol_permanent_relic_site }					
+						}
+						barony.title_province = {
+							has_province_modifier = dol_permanent_relic_site			
+						}
+						barony.title_province = {
+							has_province_modifier = dol_expedition_site_modifier			
+						}
+						barony.title_province = {
+							is_target_in_global_variable_list = {
+								name = dol_exhausted_sites_list
+								target = this
+							}				
+						}					
+					}
+				}
+				desc = {
+					desc = DOL_PROVINCE_TOOLTIP_TERRAIN
+					first_valid = {
+						triggered_desc = {
+							trigger = { barony.title_province = { has_holding = no } }
+							desc = DOL_PROVINCE_TOOLTIP_NO_HOLDER
+						}
+						desc = DOL_PROVINCE_TOOLTIP_HAS_HOLDER
+					}
+					desc = DOL_PROVINCE_COUNTY_TOOLTIP
+				}
+			}
+		}
+	}
+	
+	gradient_parameters = {
+		zoom_step =					2
+		gradient_alpha_inside = 	1
+		gradient_alpha_outside = 	1
+		gradient_width = 			0.4
+		gradient_color_mult =		1
+		edge_width = 				0
+		edge_sharpness = 			0
+		edge_alpha = 				0
+		edge_color_mult = 			0
+		before_lighting_blend =		1
+		after_lighting_blend =		1
+	}
+}
+
+cdol_expeditions_ruintype_mapmode = {
+	color_mode = baronies
+	small_map_names = baronies
+	large_map_names = none
+	selection = holding
+	fill_in_impassable = yes
+	barony_description = {
+		desc = {
+			triggered_desc = {
+				trigger = {
+					barony.title_province = {
+						has_province_modifier = dol_expedition_cooldown 
+						NOT = { has_province_modifier = dol_permanent_relic_site }					
+					}
+				}
+				desc = dol_expeditions_mapmode_is_cooldown
+			}
+			triggered_desc = {
+				trigger = {
+					barony.title_province = {
+						has_province_modifier = dol_permanent_relic_site			
+					}
+				}
+				desc = dol_expeditions_mapmode_is_permanent
+			}
+			triggered_desc = {
+				trigger = {
+					barony.title_province = {
+						has_province_modifier = dol_expedition_site_modifier			
+					}
+				}
+				desc = dol_expeditions_mapmode_is_available
+			}
+			triggered_desc = {
+				trigger = {
+					barony.title_province = {
+						is_target_in_global_variable_list = {
+							name = dol_exhausted_sites_list
+							target = this
+						}				
+					}
+				}
+				desc = dol_expeditions_mapmode_is_unavailable
+			}	
+			desc = single_line_newline
+			random_valid = {
+				triggered_desc = { 
+					trigger = { barony.title_province.var:dol_ruins_type ?= flag:court }
+					desc = dol_expeditions_mapmode_ruin_type_is_court
+				}
+				triggered_desc = { 
+					trigger = { barony.title_province.var:dol_ruins_type ?= flag:armory }
+					desc = dol_expeditions_mapmode_ruin_type_is_armory
+				}
+				triggered_desc = { 
+					trigger = { barony.title_province.var:dol_ruins_type ?= flag:urban }
+					desc = dol_expeditions_mapmode_ruin_type_is_urban
+				}
+				triggered_desc = { 
+					trigger = { barony.title_province.var:dol_ruins_type ?= flag:prison }
+					desc = dol_expeditions_mapmode_ruin_type_is_prison
+				}
+				triggered_desc = { 
+					trigger = { barony.title_province.var:dol_ruins_type ?= flag:archive }
+					desc = dol_expeditions_mapmode_ruin_type_is_archive
+				}
+				triggered_desc = { 
+					trigger = { barony.title_province.var:dol_ruins_type ?= flag:outpost }
+					desc = dol_expeditions_mapmode_ruin_type_is_outpost
+				}
+				triggered_desc = { 
+					trigger = { barony.title_province.var:dol_ruins_type ?= flag:generic }
+					desc = dol_expeditions_mapmode_ruin_type_is_generic
+				}
+			}
+		}
+	}
+	
+	gradient_parameters = {
+		zoom_step =					2
+		gradient_alpha_inside = 	1
+		gradient_alpha_outside = 	1
+		gradient_width = 			0.4
+		gradient_color_mult =		1
+		edge_width = 				0
+		edge_sharpness = 			0
+		edge_alpha = 				0
+		edge_color_mult = 			0
+		before_lighting_blend =		1
+		after_lighting_blend =		1
+	}
+}

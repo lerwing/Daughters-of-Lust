@@ -1,0 +1,1013 @@
+﻿namespace = cdol_grand_debauch
+
+
+cdol_grand_debauch.1001 = {
+	type = activity_event
+	title = cdol_grand_debauch.1001.t
+	desc = cdol_grand_debauch.1001.desc
+	theme = cdol_succubus
+	override_background = {
+		reference = activity_cdol_grand_debauch
+	}	
+	left_portrait = {
+		character = root
+		triggered_animation = {
+			trigger = {
+				NOT = { this = scope:host }
+				opinion = {
+					target = scope:activity.activity_host
+					value < 0
+				}
+			}
+			animation = boredom
+		}
+		animation = happiness
+	}
+	center_portrait = {
+		trigger = { NOT = { root = scope:host } }
+		character = scope:host
+		animation = toast_goblet
+	}
+	right_portrait = {
+		character = scope:center_portrait
+		animation = drink_goblet
+	}
+	cooldown = { years = 1 }
+
+	immediate = {
+		play_music_cue = mx_cue_banquet
+		if = {
+			limit = {
+				involved_activity = {
+					any_attending_character = {
+						is_adult = yes
+						NOR = {
+							this = root
+							this = scope:host
+						}
+						is_travelling = no
+					}
+				}
+			}
+			involved_activity = {
+				random_attending_character = {
+					limit = {
+						is_adult = yes
+						NOR = {
+							this = root
+							this = scope:host
+						}
+						is_travelling = no
+					}
+					save_scope_as = center_portrait
+				}
+			}
+		}
+	}
+
+	option = {
+		name = cdol_grand_debauch.1001.a
+		add_prestige = miniscule_prestige_gain
+	}
+}
+
+
+cdol_grand_debauch.1002 = {
+	type = activity_event
+	title = cdol_grand_debauch.1002.t
+	desc = cdol_grand_debauch.1002.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	override_background = {
+		reference = activity_cdol_grand_debauch
+	}
+	left_portrait = {
+		character = scope:target
+		animation = sadness
+	}
+
+	option = {
+		name = cdol_grand_debauch.1002.a
+		
+		scope:activity = {
+			set_variable = activity_invalidated
+		}
+	}	
+}
+
+#Uninvited guest
+scripted_trigger cdol_grand_debauch_1003_potential_guest_trigger = {
+	is_adult = yes
+	is_female = yes
+	age >= 18
+}
+
+
+cdol_grand_debauch.1003 = {
+	type = activity_event
+	title = cdol_grand_debauch.1003.t
+	desc = cdol_grand_debauch.1003.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = scope:inviter
+	right_portrait = scope:new_guest
+	override_background = {
+		reference = activity_cdol_grand_debauch
+	}	
+	trigger = {
+		scope:activity = {
+			any_attending_character = {
+				NOT = { this = root }
+				NOT = { is_female = yes }
+			}
+		}
+	}
+
+	immediate = {
+		create_character = {
+			location = root.capital_province
+			template = hornypeasantfemale
+			# 0.16.1 fix culture and religion
+			culture = root.capital_province.culture
+			faith = root.capital_province.faith
+			save_scope_as = new_guest
+		}
+		hidden_effect = {
+			capital_province = { save_scope_as = capital }
+
+			#Find inviter
+			scope:activity = {
+				random_attending_character = {
+					limit = {
+						NOR = {
+							is_courtier_of = root
+							this = root
+						}
+						is_ai = yes
+						is_adult = yes
+					}
+					alternative_limit = {
+					 	is_ai = yes
+					 	is_adult = yes
+					}
+					alternative_limit = { is_adult = yes }
+					save_scope_as = inviter
+				}
+			}
+			scope:new_guest = {
+				add_character_flag = {
+					flag = deviantgo_orgy_new_guest
+					days = 30
+				}
+			}
+		}
+	}
+
+	#You are very welcome!
+	option = {
+		name = cdol_grand_debauch.1003.a
+		
+		scope:new_guest = {
+			add_to_activity = scope:activity
+		}
+		reverse_add_opinion = {
+			target = scope:new_guest
+			modifier = grateful_opinion
+			opinion = 15
+		}
+		reverse_add_opinion = {
+			target = scope:inviter
+			modifier = grateful_opinion
+			opinion = 15
+		}
+		scope:activity = {
+			add_activity_log_entry = {
+				key = femalebimbo_thanksforinvite_orgy
+				character = scope:new_guest
+			}	
+		}
+	}
+	#no, invite only and she not on the list
+	option = {
+		name = cdol_grand_debauch.1003.c
+		custom_tooltip = cdol_grand_debauch.1003.c.tt
+		reverse_add_opinion = {
+			target = scope:inviter
+			modifier = disappointed_opinion
+			opinion = -15
+		}
+	}
+}
+
+# Guest introduction.
+cdol_grand_debauch.1004 = {
+	type = activity_event
+	title = cdol_grand_debauch.1004.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					OR = {
+						has_relation_rival = scope:activity.activity_host
+						reverse_opinion = {
+							target = scope:activity.activity_host
+							value < -40
+						}
+					}
+				}
+				desc = cdol_grand_debauch.1004.dislikes_host
+			}
+			desc = cdol_grand_debauch.1004.likes_host
+		}
+	}
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = scope:activity.activity_host
+		animation = flirtation
+	}
+	center_portrait = {
+		character = scope:center_portrait
+		animation = toast_goblet
+	}
+	right_portrait = {
+		trigger = { 
+			NOT = { root = scope:center_portrait }
+		}
+		character = root
+		animation = happiness
+	}
+	override_background = {
+		reference = activity_cdol_grand_debauch
+	}
+	immediate = {
+		play_music_cue = mx_cue_banquet
+		involved_activity = {
+			random_attending_character = {
+				limit = {
+					is_adult = yes
+					NOT = {
+						this = root
+					}
+					NOT = {
+						this = scope:host
+					}
+				}
+				save_scope_as = center_portrait
+			}
+		}
+	}
+
+	option = {
+		name = {
+			trigger = {
+				opinion = {
+					target = scope:activity.activity_host
+					value < 0
+				}
+			}
+			text = cdol_grand_debauch.1004.b
+		}
+		name = {
+			trigger = {
+				#has_activity_intent = cdol_harvest_intent
+				cdol_is_succubus_trigger = yes
+			}
+			text = cdol_grand_debauch.1004.succ
+		}
+		name = { text = cdol_grand_debauch.1004.a }
+		custom_tooltip = cdol_grand_debauch_begins
+	}
+}
+
+# Guest ending event
+cdol_grand_debauch.1005 = {
+	type = activity_event
+	title = cdol_grand_debauch.1005.t
+	desc = cdol_grand_debauch.1005.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:host
+		animation = happiness
+	}
+	cooldown = { years = 5 }
+	override_background = {
+		reference = activity_cdol_grand_debauch
+	}
+	immediate = {
+		play_music_cue = "mx_cue_in_taberna_instrumental"
+	}
+
+	# Time to go home
+	option = {
+		name = cdol_grand_debauch.1005.a
+		hidden_effect = {
+			reveler_lifestyle_rank_up_check_effect = yes
+		}
+		show_as_tooltip = {
+			# disburse_feast_reveler_rewards = yes
+		}
+		#Stress loss
+		if = {
+			limit = {
+				OR = {
+					has_trait = shy
+					has_trait = reclusive
+				}
+			}
+			custom_tooltip = host_feast_decision_desc_shy
+		}
+	}
+}
+
+# Host ending event
+cdol_grand_debauch.1006 = {
+	type = activity_event
+	title = cdol_grand_debauch.1006.t
+	desc = cdol_grand_debauch.1006.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	center_portrait = {
+		character = root
+		animation = happiness
+	}
+	override_background = {
+		reference = activity_cdol_grand_debauch
+	}
+	immediate = {
+		save_scope_as = root_scope
+		play_music_cue = grandfeast_cue
+		if = {
+			limit = {
+				NOT = { exists = scope:spouse }
+				is_married = yes
+			}
+			random_spouse = {	
+				limit = {
+					is_available = yes
+					this = root.primary_spouse
+				}
+				alternative_limit = {
+					is_available = yes
+				}
+				save_scope_as = spouse
+			}
+		}
+	}
+
+	# Nice
+	option = {
+		name = cdol_grand_debauch.1006.a
+		hidden_effect = {
+			reveler_lifestyle_rank_up_check_effect = yes
+		}
+		show_as_tooltip = { 
+			disburse_cdol_grand_debauch_host_rewards_effect = yes #includes magnificence and stress loss rewards
+		}
+	}
+}
+
+cdol_grand_debauch.1007 = {
+	type = activity_event
+	title = cdol_grand_debauch.1007.t
+	desc = cdol_grand_debauch.1007.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = scope:activity.activity_host
+		animation = flirtation
+	}
+	override_background = {
+		reference = activity_cdol_grand_debauch
+	}
+	immediate = {
+		play_music_cue = mx_cue_banquet
+		involved_activity = {
+			random_attending_character = {
+				limit = {
+					is_adult = yes
+					NOT = {
+						this = root
+					}
+					NOT = {
+						this = scope:host
+					}
+				}
+				save_scope_as = center_portrait
+			}
+		}
+	}
+
+	option = {
+		name = {
+			trigger = {
+				#has_activity_intent = cdol_harvest_intent
+				cdol_is_succubus_trigger = yes
+			}
+			text = cdol_grand_debauch.1007.succ
+		}
+		name = { text = cdol_grand_debauch.1007.a }
+		custom_tooltip = cdol_grand_debauch_begins
+	}
+}
+
+cdol_grand_debauch.1008 = { # In the bedroom alone or with lover
+	type = activity_event
+	title = cdol_grand_debauch.1008.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:cdol_orgy_lover }
+				desc = cdol_grand_debauch.1008.desc.has_lover
+			}
+			desc = cdol_grand_debauch.1008.desc.alone
+		}
+	}
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:cdol_orgy_lover
+		animation = flirtation
+	}
+	override_background = { reference = bedchamber }
+
+	trigger = { 
+		is_ai = no # player only, so all the AI don't fuck off 
+		exists = scope:activity
+		NOT = {
+			has_character_flag = block_orgy_events
+		}
+	}
+
+	immediate = {
+		if = { # Priority list is primary spouse, any spouse, soulmate, any lover, any concubine. Note that a lover concubine for example will be pushed above others.
+			limit = { 
+				NOT = { exists = scope:cdol_orgy_lover }
+				exists = primary_spouse
+				primary_spouse = {
+					is_ai = yes
+					NOT = { this = root }
+					is_alive = yes
+					is_imprisoned = no
+					is_participant_in_activity = scope:activity #scope:activity should exist
+				}
+			}
+			primary_spouse = { save_scope_as = cdol_orgy_lover }
+		}
+		else_if = {
+			limit = {
+				NOT = { exists = scope:cdol_orgy_lover }
+				any_spouse = {
+					is_ai = yes
+					NOT = { this = root }
+					is_alive = yes
+					is_imprisoned = no
+					is_participant_in_activity = scope:activity #scope:activity should exist			
+				}
+			}
+			scope:activity = {
+				random_attending_character = {
+					limit = {
+						is_spouse_of = root
+						is_ai = yes
+						NOT = { this = root }
+						is_alive = yes
+						is_imprisoned = no
+						is_participant_in_activity = scope:activity #scope:activity should exist
+					}
+					weight = {
+						base = 1
+						opinion_modifier = {
+							who = root
+							opinion_target = this
+							multiplier = 1
+						}
+					}
+					save_scope_as = cdol_orgy_lover
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = { exists = scope:cdol_orgy_lover }
+				any_relation = {
+					type = soulmate
+					is_ai = yes
+					NOT = { this = root }
+					is_alive = yes
+					is_imprisoned = no
+					is_participant_in_activity = scope:activity #scope:activity should exist
+				}
+			}
+			scope:activity = {
+				random_attending_character = {
+					limit = {
+						has_relation_soulmate = root
+						is_ai = yes
+						NOT = { this = root }
+						is_alive = yes
+						is_imprisoned = no
+						is_participant_in_activity = scope:activity #scope:activity should exist
+					}
+					save_scope_as = cdol_orgy_lover
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = { exists = scope:cdol_orgy_lover }
+				any_relation = {
+					type = lover
+					is_ai = yes
+					NOT = { this = root }
+					is_alive = yes
+					is_imprisoned = no
+					is_participant_in_activity = scope:activity #scope:activity should exist
+				}
+			}
+			scope:activity = {
+				random_attending_character = {
+					limit = {
+						has_relation_lover = root
+						is_ai = yes
+						NOT = { this = root }
+						is_alive = yes
+						is_imprisoned = no
+						is_participant_in_activity = scope:activity #scope:activity should exist
+					}
+					weight = {
+						base = 1
+						opinion_modifier = {
+							who = root
+							opinion_target = this
+							multiplier = 1
+						}
+						modifier = {
+							is_concubine_of = root
+							factor = 2
+						}
+					}
+					save_scope_as = cdol_orgy_lover
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = { exists = scope:cdol_orgy_lover }
+				any_concubine = {
+					is_ai = yes
+					NOT = { this = root }
+					is_alive = yes
+					is_imprisoned = no
+					is_participant_in_activity = scope:activity #scope:activity should exist
+				}
+			}
+			scope:activity = {
+				random_attending_character = {
+					limit = {
+						is_concubine_of = root
+						is_ai = yes
+						NOT = { this = root }
+						is_alive = yes
+						is_imprisoned = no
+						is_participant_in_activity = scope:activity #scope:activity should exist
+					}
+					weight = {
+						base = 1
+						opinion_modifier = {
+							who = root
+							opinion_target = this
+							multiplier = 1
+						}
+					}
+					save_scope_as = cdol_orgy_lover
+				}
+			}
+		}
+
+		if = { # Priority list is primary spouse, any spouse, soulmate, any lover, any concubine. Note that a lover concubine for example will be pushed above others.
+			limit = { 
+				NOT = { exists = scope:cdol_orgy_lover2 }
+				exists = primary_spouse
+				primary_spouse = {
+					is_ai = yes
+					NOT = { this = root }
+					is_alive = yes
+					is_imprisoned = no
+					is_participant_in_activity = scope:activity #scope:activity should exist
+					NOT = { this = scope:cdol_orgy_lover }
+				}
+			}
+			primary_spouse = { save_scope_as = cdol_orgy_lover2 }
+		}
+		else_if = {
+			limit = {
+				NOT = { exists = scope:cdol_orgy_lover2 }
+				any_spouse = {
+					is_ai = yes
+					NOT = { this = root }
+					is_alive = yes
+					is_imprisoned = no
+					is_participant_in_activity = scope:activity #scope:activity should exist	
+					NOT = { this = scope:cdol_orgy_lover }		
+				}
+			}
+			scope:activity = {
+				random_attending_character = {
+					limit = {
+						is_spouse_of = root
+						is_ai = yes
+						NOT = { this = root }
+						is_alive = yes
+						is_imprisoned = no
+						is_participant_in_activity = scope:activity #scope:activity should exist
+					}
+					weight = {
+						base = 1
+						opinion_modifier = {
+							who = root
+							opinion_target = this
+							multiplier = 1
+						}
+					}
+					save_scope_as = cdol_orgy_lover2
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = { exists = scope:cdol_orgy_lover2 }
+				any_relation = {
+					type = soulmate
+					is_ai = yes
+					NOT = { this = root }
+					is_alive = yes
+					is_imprisoned = no
+					is_participant_in_activity = scope:activity #scope:activity should exist
+					NOT = { this = scope:cdol_orgy_lover }
+				}
+			}
+			scope:activity = {
+				random_attending_character = {
+					limit = {
+						has_relation_soulmate = root
+						is_ai = yes
+						NOT = { this = root }
+						is_alive = yes
+						is_imprisoned = no
+						is_participant_in_activity = scope:activity #scope:activity should exist
+					}
+					save_scope_as = cdol_orgy_lover2
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = { exists = scope:cdol_orgy_lover2 }
+				any_relation = {
+					type = lover
+					is_ai = yes
+					NOT = { this = root }
+					is_alive = yes
+					is_imprisoned = no
+					is_participant_in_activity = scope:activity #scope:activity should exist
+					NOT = { this = scope:cdol_orgy_lover }
+				}
+			}
+			scope:activity = {
+				random_attending_character = {
+					limit = {
+						has_relation_lover = root
+						is_ai = yes
+						NOT = { this = root }
+						is_alive = yes
+						is_imprisoned = no
+						is_participant_in_activity = scope:activity #scope:activity should exist
+					}
+					weight = {
+						base = 1
+						opinion_modifier = {
+							who = root
+							opinion_target = this
+							multiplier = 1
+						}
+						modifier = {
+							is_concubine_of = root
+							factor = 2
+						}
+					}
+					save_scope_as = cdol_orgy_lover2
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = { exists = scope:cdol_orgy_lover2 }
+				any_concubine = {
+					is_ai = yes
+					NOT = { this = root }
+					is_alive = yes
+					is_imprisoned = no
+					is_participant_in_activity = scope:activity #scope:activity should exist
+					NOT = { this = scope:cdol_orgy_lover }
+				}
+			}
+			scope:activity = {
+				random_attending_character = {
+					limit = {
+						is_concubine_of = root
+						is_ai = yes
+						NOT = { this = root }
+						is_alive = yes
+						is_imprisoned = no
+						is_participant_in_activity = scope:activity #scope:activity should exist
+					}
+					weight = {
+						base = 1
+						opinion_modifier = {
+							who = root
+							opinion_target = this
+							multiplier = 1
+						}
+					}
+					save_scope_as = cdol_orgy_lover2
+				}
+			}
+		}
+	}
+	
+	option = {  
+		# trigger = { NOT = { exists = scope:cdol_orgy_lover } }
+		name = cdol_grand_debauch.1008.a
+		custom_tooltip = cdol_grand_debauch.1008.a.tt
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = { #Stay with lover
+		trigger = { exists = scope:cdol_orgy_lover }
+		name = cdol_grand_debauch.1008.b
+		custom_tooltip = cdol_grand_debauch.1008.c.tt
+		add_character_flag = {
+			flag = block_orgy_events
+			days = 30
+		}
+		trigger_event = {
+			id = cdol_grand_debauch.1009
+			days = { 5 10 }
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				OR = {
+					has_trait = lustful
+					has_trait = rakish
+					has_trait = seducer
+					has_focus = intrigue_temptation_focus
+				}
+				factor = 0
+			}
+			modifier = {
+				has_relation_soulmate = scope:cdol_orgy_lover
+				add = 90
+			}
+		}
+	}
+
+	option = { #Stay with lover2
+		trigger = { exists = scope:cdol_orgy_lover2 }
+		name = cdol_grand_debauch.1008.c
+		custom_tooltip = cdol_grand_debauch.1008.c.tt
+		add_character_flag = {
+			flag = block_orgy_events
+			days = 30
+		}
+		trigger_event = {
+			id = cdol_grand_debauch.1010
+			days = { 5 10 }
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				OR = {
+					has_trait = lustful
+					has_trait = rakish
+					has_trait = seducer
+					has_focus = intrigue_temptation_focus
+				}
+				factor = 0
+			}
+			modifier = {
+				has_relation_soulmate = scope:cdol_orgy_lover2
+				add = 90
+			}
+		}
+	}
+
+	option = { # Stay out. idk what the point is, why are you not having sex at an orgy???
+		# trigger = { NOT = { exists = scope:cdol_orgy_lover } }
+		name = cdol_grand_debauch.1008.d
+		custom_tooltip = cdol_grand_debauch.1008.d.tt
+		add_character_flag = {
+			flag = block_orgy_events
+			days = 30
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				OR = {
+					has_trait = shy
+					has_trait = paranoid
+					has_trait = celibate
+					has_trait = chaste
+				}
+				factor = 50
+			}
+		}
+	}
+}
+
+cdol_grand_debauch.1009 = { # Stay with lover
+	type = activity_event
+	title = cdol_grand_debauch.1009.t
+	desc = cdol_grand_debauch.1009.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = happiness
+		triggered_outfit = { # Standard nudity
+			trigger = { age >= 18 }
+			remove_default_outfit = no
+			outfit_tags = { no_clothes }
+		}		
+	}
+	right_portrait = {
+		character = scope:cdol_orgy_lover
+		animation = happiness
+		triggered_outfit = { # Standard nudity
+			trigger = { age >= 18 }
+			remove_default_outfit = no
+			outfit_tags = { no_clothes }
+		}		
+	}
+	override_background = { reference = bedchamber }
+
+	trigger = { 
+		exists = scope:activity 
+		exists = scope:cdol_orgy_lover
+	}
+
+	immediate = {
+		if = {
+			limit = { exists = scope:cdol_orgy_lover }
+			carn_sex_scene_no_drama_effect = yes
+			save_scope_value_as = { name = carn_hide_sex_scene_event value = yes }
+        	carn_sex_scene_effect_v2 = {
+            	PARTNER = scope:cdol_orgy_lover
+        	}
+			add_character_modifier = {
+				modifier = cdol_sensual_afterglow
+				years = 5
+			}
+			scope:cdol_orgy_lover = {
+				add_character_modifier = {
+					modifier = cdol_sensual_afterglow
+					years = 5
+				}
+			}
+		}
+	}
+
+	option = { # Send to wrap-up
+		name = cdol_grand_debauch.1009.a
+		if = {
+			limit = { 
+				any_relation = {
+					type = soulmate
+					count < 1
+				}
+			}
+			set_relation_soulmate = { 
+				reason = cdol_grand_debauch_lover_relation
+				target = scope:cdol_orgy_lover
+				involved_character = scope:activity.activity_host
+				province = scope:activity.activity_location
+			}			
+		}
+		else_if = {
+			limit = { 
+				NOT = { has_relation_lover = scope:cdol_orgy_lover }
+			}
+			set_relation_lover = { 
+				reason = cdol_grand_debauch_lover_relation
+				target = scope:cdol_orgy_lover
+				involved_character = scope:activity.activity_host
+				province = scope:activity.activity_location
+			}			
+		}
+		reverse_add_opinion = {
+			target = scope:cdol_orgy_lover
+			modifier = romance_opinion
+			opinion = 50
+		}
+	}
+}
+
+
+cdol_grand_debauch.1010 = { # Stay with lover
+	type = activity_event
+	title = cdol_grand_debauch.1010.t
+	desc = cdol_grand_debauch.1010.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = happiness
+		triggered_outfit = { # Standard nudity
+			trigger = { age >= 18 }
+			remove_default_outfit = no
+			outfit_tags = { no_clothes }
+		}		
+	}
+	right_portrait = {
+		character = scope:cdol_orgy_lover2
+		animation = happiness
+		triggered_outfit = { # Standard nudity
+			trigger = { age >= 18 }
+			remove_default_outfit = no
+			outfit_tags = { no_clothes }
+		}		
+	}
+	override_background = { reference = bedchamber }
+
+	trigger = { 
+		exists = scope:activity 
+		exists = scope:cdol_orgy_lover2
+	}
+
+	immediate = {
+		if = {
+			limit = { exists = scope:cdol_orgy_lover2 }
+			carn_sex_scene_no_drama_effect = yes
+			save_scope_value_as = { name = carn_hide_sex_scene_event value = yes }
+        	carn_sex_scene_effect_v2 = {
+            	PARTNER = scope:cdol_orgy_lover2
+        	}
+			add_character_modifier = {
+				modifier = cdol_sensual_afterglow
+				years = 5
+			}
+			scope:cdol_orgy_lover2 = {
+				add_character_modifier = {
+					modifier = cdol_sensual_afterglow
+					years = 5
+				}
+			}
+		}
+	}
+
+	option = { # Send to wrap-up
+		name = cdol_grand_debauch.1010.a
+		if = {
+			limit = { 
+				any_relation = {
+					type = soulmate
+					count < 1
+				}
+			}
+			set_relation_soulmate = { 
+				reason = cdol_grand_debauch_lover_relation
+				target = scope:cdol_orgy_lover2
+				involved_character = scope:activity.activity_host
+				province = scope:activity.activity_location
+			}			
+		}
+		else_if = {
+			limit = { 
+				NOT = { has_relation_lover = scope:cdol_orgy_lover2 }
+			}
+			set_relation_lover = { 
+				reason = cdol_grand_debauch_lover_relation
+				target = scope:cdol_orgy_lover2
+				involved_character = scope:activity.activity_host
+				province = scope:activity.activity_location
+			}			
+		}
+		reverse_add_opinion = {
+			target = scope:cdol_orgy_lover2
+			modifier = romance_opinion
+			opinion = 50
+		}
+	}
+}

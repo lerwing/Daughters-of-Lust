@@ -1,0 +1,53 @@
+﻿cdol_on_drain_milk_production_effect = {
+	if = {
+		limit = {
+			carn_can_lactate_trigger = yes
+			has_game_rule = cdol_succubus_lactation_enabled
+		}
+		carn_create_milk_production_change_effect = yes
+		carn_change_milk_production_effect = {
+			VALUE = cdol_on_drain_milk_production_increase
+		}
+		carn_set_milk_production_maximum_effect = {
+			MAXIMUM = cdol_on_drain_milk_production_cap
+		}
+		carn_resolve_milk_production_change_effect = {
+			SEND_NOTIFICATION = yes
+		}
+	}
+}
+
+cdol_on_ability_milk_production_effect = {
+	if = {
+		limit = {
+			carn_can_lactate_trigger = yes
+			has_game_rule = cdol_succubus_lactation_enabled
+		}
+		carn_create_milk_production_change_effect = yes
+		carn_change_milk_production_effect = {
+			VALUE = cdol_on_ability_milk_production_increase
+		}
+		carn_set_milk_production_maximum_effect = {
+			MAXIMUM = cdol_on_ability_milk_production_cap
+		}
+		carn_resolve_milk_production_change_effect = {
+			SEND_NOTIFICATION = yes
+		}
+	}
+}
+
+# 0.16
+## Replaces the effect from Carnalitas, for localization print
+carn_change_milk_production_effect = {
+	custom_description = {
+		text = carn_change_milk_production_effect
+		value = $VALUE$
+		change_variable = {
+			name = carn_new_milk_production
+			add = $VALUE$
+		}
+		carn_set_milk_production_minimum_effect = {
+			MINIMUM = 0
+		}
+	}
+}

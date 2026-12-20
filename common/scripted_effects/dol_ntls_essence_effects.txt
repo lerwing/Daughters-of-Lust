@@ -1,0 +1,84 @@
+﻿dol_ntls_minmax_essence_effect = {
+	# 0.13 ADDITION
+	if = {
+		limit = {
+			AND = {
+				0 > {
+					value = var:dol_ntls_essence
+					add = $VALUE$
+				}
+				$VALUE$ < 0
+			}
+		}
+		custom_description = {
+			text = dol_ntls_lose_all_essence_effect
+			set_variable = {
+				name = dol_ntls_essence
+				value = 0
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			ntls_essence_max <= {
+				value = var:dol_ntls_essence
+				add = $VALUE$
+			}
+			$VALUE$ > 0
+		}
+		custom_description = {
+			text = dol_ntls_max_out_essence_effect
+			set_variable = {
+				name = dol_ntls_essence
+				value = ntls_essence_max
+			}
+		}
+	}
+}
+
+dol_ntls_change_essence_effect = {
+	# use the min/max effect if applicable
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					0 > {
+						value = var:dol_ntls_essence
+						add = $VALUE$
+					}
+					$VALUE$ < 0
+				}
+				AND = {
+					ntls_essence_max <= {
+						value = var:dol_ntls_essence
+						add = $VALUE$
+					}
+					$VALUE$ > 0
+				}
+			}
+		}
+		dol_ntls_minmax_essence_effect = { VALUE = $VALUE$ }
+	}
+	# else route to the change one
+	else = {
+		custom_description = {
+			text = dol_ntls_change_essence_effect
+			value = $VALUE$
+			change_variable = {
+				name = dol_ntls_essence
+				add = $VALUE$
+			}
+		}
+	}
+}
+
+dol_ntls_change_essence_simple_effect = {
+	custom_description = {
+		text = dol_ntls_change_essence_effect
+		value = $VALUE$
+		change_variable = {
+			name = dol_ntls_essence
+			add = $VALUE$
+		}
+	}
+}

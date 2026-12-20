@@ -1,0 +1,2057 @@
+﻿namespace = dol_ntls
+
+dol_ntls.0001 = {
+	scope = none
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				has_game_rule = dol_ntls_start_scenario_fox
+			}
+			every_player = {
+				if = {
+					limit = {
+						is_female = yes
+						dol_ntls_is_fox_spirit_trigger = no
+						cdol_is_succubus_trigger = no
+						dol_ntls_has_fox_spirit_ancestry_trigger = no
+						NOT = { has_character_flag = dol_ntls_deny_fox_ancestry }
+						is_adult = yes
+						NOT = { has_character_flag = dol_ntls_suppress_fox_start_scenario_flag }
+					}
+				}
+				trigger_event = {
+					id = dol_ntls.0002
+					days = 7
+				}
+			}
+		}
+	}
+}
+
+dol_ntls.0002 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = dol_ntls.0002.t
+	theme = dol_ntls
+	override_background = {
+		reference = study
+	}
+	cooldown = { years = 100 } #theoretically long enough so that you don't have to bother with it ever again
+	desc = dol_ntls.0002.desc
+
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+
+	trigger = {
+		is_female = yes
+		dol_ntls_is_fox_spirit_trigger = no
+		dol_ntls_has_fox_spirit_ancestry_trigger = no
+		NOT = { has_character_flag = dol_ntls_deny_fox_ancestry }
+	}
+
+	option = {
+		name = {
+			# Effectively "are witches accepted in my faith" triggers so these can be reused despite the name
+			trigger = { cdol_has_negative_attitude_towards_succubi_trigger = yes }
+			text = dol_ntls.0002.a
+		}
+		name = {
+			# Effectively "are witches accepted in my faith" triggers so these can be reused despite the name
+			trigger = { cdol_has_negative_attitude_towards_succubi_trigger = no }
+			text = dol_ntls.0002.b
+		}
+		add_character_flag = dol_ntls_has_fox_spirit_ancestry
+		custom_tooltip = dol_ntls.0002.a.t
+		if = {
+			limit = {
+				# Effectively "are witches accepted in my faith" triggers so these can be reused despite the name
+				cdol_has_negative_attitude_towards_succubi_trigger = yes
+			}
+			stress_impact = {
+				base = minor_stress_impact_gain
+				zealous = minor_stress_impact_gain
+			}
+		}
+	}
+
+	option = {
+		name = dol_ntls.0002.c
+		custom_tooltip = dol_ntls.0002.c.t
+		add_character_flag = dol_ntls_deny_fox_ancestry
+	}
+
+	option = {
+		trigger = { debug_only = yes }
+		name = dol_ntls.0002.d
+		custom_tooltip = dol_ntls.0002.d.t
+		trigger_event = dol_ntls.0010
+	}
+}
+
+dol_ntls.0003 = {
+	hidden = yes
+	trigger = {
+	}
+	immediate = {
+		# add some sort of global flag later that a succubus is public?
+		set_global_variable = {
+			name = fox_at_large
+			value = yes
+		}
+		debug_log = "what does the fox say"
+		if = { # Cheevos
+			limit = {
+				is_ai = no
+			}
+			set_global_variable = cdol_achievements_04
+		}
+		every_ruler = {
+			limit = {
+				is_ai = no
+				NOT = { has_character_flag = cdol_succubus_revelation_event_suppressed }
+			}
+			trigger_event = dol_ntls.0004
+		}
+	}
+}
+
+dol_ntls.0004 = {
+	type = character_event
+	content_source = dlc_CDOL
+	queue_icon = "gfx/interface/icons/message_feed/dol_ntls.dds"
+	window = fullscreen_event
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = dol_ntls_revelation_exposed 
+					exists = scope:secret_exposer
+				}
+				desc = dol_ntls.0004.t.exposed
+			}			
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = dol_ntls_revelation_announced 
+				}
+				desc = dol_ntls.0004.t
+			}
+			desc = dol_ntls.0004.t
+		}
+	}
+	
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = dol_ntls_revelation_exposed 
+					exists = scope:secret_exposer
+				}
+				desc = dol_ntls.0004.desc.start.exposed
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = dol_ntls_revelation_announced 
+				}
+				desc = dol_ntls.0004.desc.start
+			}
+			desc = dol_ntls.0004.desc.start
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { cdol_has_negative_attitude_towards_succubi_trigger = yes }
+				desc = dol_ntls.0004.desc.standard
+			}
+			triggered_desc = {
+				trigger = { cdol_has_negative_attitude_towards_succubi_trigger = no }
+				desc = dol_ntls.0004.desc.succubus
+			}
+			desc = dol_ntls.0004.desc.standard
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_character_flag = dol_ntls_revealed_true_colors }
+				desc = dol_ntls.0004.desc.succlead
+			}			
+			triggered_desc = {
+				trigger = { cdol_has_negative_attitude_towards_succubi_trigger = yes }
+				desc = dol_ntls.0004.desc.end
+			}
+			triggered_desc = {
+				trigger = { cdol_has_negative_attitude_towards_succubi_trigger = no }
+				desc = dol_ntls.0004.desc.endsucc
+			}
+			desc = dol_ntls.0004.desc.end
+		}
+	}
+	theme = cdol_succubus
+	
+	override_background = { reference = dol_ntls_fox_revelation }
+
+	trigger = { NOT = { has_character_flag = cdol_succubus_revelation_event_suppressed } }
+
+	immediate = {
+		# add some sort of global flag later that a succubus is public?
+		#set_global_variable = {
+			#name = succubus_at_large
+			#value = yes
+		#}
+		#debug_log = "who let the succ out"
+		#if = { # Cheevos
+			#limit = {
+				#is_ai = no
+			#}
+			#set_global_variable = cdol_achievements_04
+		#}
+	}
+
+	# acknowledge
+	option = { 
+		name = dol_ntls.0004.a 
+		#custom_tooltip = cdol_revelation.adventurers
+		#custom_tooltip = cdol_revelation.cb_unlocked
+		debug_log = "Preposterous!"
+	}
+
+	# play as the succ 
+	option = {
+		name = dol_ntls.0004.b
+		#custom_tooltip = cdol_revelation.adventurers
+		#custom_tooltip = cdol_revelation.cb_unlocked
+		trigger = { 
+			is_ai = no 
+			NOT = { root = scope:cdol_fox_public }
+		}
+		add_internal_flag = dangerous
+		set_player_character = scope:cdol_fox_public
+		debug_log = "play as succ!"
+	}
+
+	# delve into heritage 
+	option = {
+		name = dol_ntls.0004.c
+		#custom_tooltip = cdol_revelation.adventurers
+		#custom_tooltip = cdol_revelation.cb_unlocked
+		trigger = { 
+			dol_ntls_is_fox_spirit_trigger = no 
+			is_female = yes
+		}
+		if = {
+			limit = { is_ai = yes }
+			trigger_event = { # Just to initialise the numbers so that the AI can start stacking mastery too.
+				id = cdol_start_scenario.9999
+			}
+		}
+		debug_log = "Heritage!"
+	}
+
+	# acknowledge (Lilith)
+	option = { 
+		name = dol_ntls.0004.d 
+		#custom_tooltip = cdol_revelation.adventurers
+		#custom_tooltip = cdol_revelation.cb_unlocked
+		trigger = { 
+			OR = {
+				dol_ntls_is_fox_spirit_trigger = yes 
+				cdol_faith_has_negative_attitude_towards_succubi_trigger = no
+			}
+		}
+		debug_log = "Inari!"
+	}
+
+	after = { # Cleanup
+		scope:cdol_fox_public = { remove_character_flag = dol_ntls_revelation_announced }
+		scope:cdol_fox_public = { remove_character_flag = dol_ntls_revelation_exposed }
+	}
+}
+
+# Tutorial event
+dol_ntls.0005 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = dol_ntls.0005.t
+	desc = dol_ntls.0005.desc
+	theme = dol_ntls
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+
+	option = {
+		name = dol_ntls.0005.a
+	}
+}
+
+dol_ntls.0010 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = dol_ntls.0010.t
+	theme = dol_ntls
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+
+	desc = dol_ntls.0010.desc
+	
+	immediate = {
+		play_music_cue = "mx_cue_faith_conversion"
+		cdol_reveal_root_succubus_portrait_for_this_event_effect = yes
+		if = {
+			limit = { is_ai = no }
+			carn_undress_character_effect = yes
+			# Technically this is for succubi but whatever it works
+			set_global_variable = cdol_achievements_01 # Cheevo tracking
+		}
+		dol_ntls_become_floof_effect = yes
+		hidden_effect = {
+		}
+		# trigger_event = {
+			# id = cdol_cambion.0100
+			# days = { 20 40 }
+			# delayed = yes
+		# }
+	}
+
+	option = {
+		name = dol_ntls.0010.a
+	}
+
+	after = {
+		carn_dress_character_effect = yes
+		cdol_stop_reveal_root_succubus_portrait_effect = yes
+	}
+}
+
+# On-action stuff
+dol_ntls.0021 = {
+	hidden = yes
+
+	trigger = {
+		dol_ntls_is_fox_spirit_trigger = yes
+	}
+
+	immediate = {
+        send_interface_message = {
+            type = dol_ntls_event_good
+            title = dol_ntls_0021_title
+            left_icon = this
+			save_scope_value_as = {
+				name = dol_ntls_on_seduce_xp
+				value = dol_ntls_on_seduce_xp
+			}
+			dol_ntls_add_xp_with_guardrails_effect = { VALUE = scope:dol_ntls_on_seduce_xp }
+			add_dol_ntls_lifestyle_xp = dol_ntls_on_seduce_lifestyle_xp_mult
+        }
+	}
+}
+
+## Mechanical
+dol_ntls.0101 = {
+	hidden = yes
+
+	trigger = {
+		dol_ntls_is_fox_spirit_trigger = yes
+		scope:carn_sex_partner = { dol_ntls_is_fox_spirit_trigger = no }
+		NOT = { has_character_flag = processing_dol_succubus_drain_effect }
+		# NOT = { has_character_flag = concealing_succubus_identity }
+	}
+
+	immediate = {
+		debug_log = "fox sex"
+		# Mostly for consistency for scoping reasons
+		save_scope_as = succubus
+
+		set_variable = {
+			name = cdol_recent_succubus_sex_partner
+			value = scope:carn_sex_partner
+			days = 30
+		}
+
+		# if = {
+			# limit = {
+				# scope:carn_sex_partner = { is_male = yes }
+			# }
+			# scope:fox_spirit = {
+				# add_character_flag = { # cambions
+					# flag = incubus_mode
+					# days = 30
+				# }
+				# debug_log = "cambion on"
+			# }
+		# }
+		
+		save_scope_value_as = {
+			name = cdol_drain_outcome
+			value = flag:event
+		}
+
+		# Toggle drain
+		if = { # Manual - choose every time, as per normal CDOL experience
+			limit = {
+				OR = {
+					has_character_flag = cdol_toggle_drain_manual
+					NOT = {
+						has_character_flag = cdol_toggle_drain_never
+						has_character_flag = cdol_toggle_drain_auto
+					}
+				}
+			}
+			random_list = {
+				50 = { # health boost
+					save_scope_value_as = {
+						name = cdol_drain_outcome
+						value = flag:health_boost
+					}
+				}
+				30 = { # temptation perk unlock
+					trigger = {
+						NOT = { has_trait = seducer }
+					}
+					save_scope_value_as = {
+						name = cdol_drain_outcome
+						value = flag:perk
+					}
+					cdol_select_random_unlockable_temptation_tree_perk_effect = yes
+				}
+				10 = { # opportunity to drain diplomacy
+					trigger = {
+						scope:carn_sex_partner = {
+							diplomacy >= 10
+							NOT = { has_character_flag = cdol_diplomacy_drained }
+						}
+					}
+					trigger_event = {
+						id = dol_ntls_drain.0010
+						days = 1
+					}
+				}
+				10 = { # opportunity to drain martial
+					trigger = {
+						scope:carn_sex_partner = {
+							martial >= 10
+							NOT = { has_character_flag = cdol_martial_drained }
+						}
+					}
+					trigger_event = {
+						id = dol_ntls_drain.0020
+						days = 1
+					}
+				}
+				10 = { # opportunity to drain stewardship
+					trigger = {
+						scope:carn_sex_partner = {
+							stewardship >= 10
+							NOT = { has_character_flag = cdol_stewardship_drained }
+						}
+					}
+					trigger_event = {
+						id = dol_ntls_drain.0030
+						days = 1
+					}
+				}
+				10 = { # opportunity to drain intrigue
+					trigger = {
+						scope:carn_sex_partner = {
+							intrigue >= 10
+							NOT = { has_character_flag = cdol_intrigue_drained }
+						}
+					}
+					trigger_event = {
+						id = dol_ntls_drain.0040
+						days = 1
+					}
+				}
+				10 = { # opportunity to drain learning
+					trigger = {
+						scope:carn_sex_partner = {
+							learning >= 10
+							NOT = { has_character_flag = cdol_learning_drained }
+						}
+					}
+					trigger_event = {
+						id = dol_ntls_drain.0050
+						days = 1
+					}
+				}
+				10 = { # opportunity to drain prowess
+					trigger = {
+						scope:carn_sex_partner = {
+							prowess >= 10
+							NOT = { has_character_flag = cdol_prowess_drained }
+						}
+					}
+					trigger_event = {
+						id = dol_ntls_drain.0060
+						days = 1
+					}
+				}
+				10 = { # opportunity to drain beauty
+					trigger = {
+						trigger_if = {
+							limit = { has_perk = kitsune_left_4_2_perk }
+							NOT = { has_trait = beauty_good_3 }
+						}
+						trigger_else = {
+							NOT = { has_trait = beauty_good_2 }
+						}
+						scope:carn_sex_partner = {
+							has_trait = beauty_good
+							NOT = { has_character_flag = cdol_beauty_drained }
+						}
+					}
+					trigger_event = {
+						id = dol_ntls_drain.0070
+						days = 1
+					}
+				}
+				10 = { # opportunity to drain intellect
+					trigger = {
+						NOT = { has_trait = intellect_good_3 }
+						scope:carn_sex_partner = {
+							has_trait = intellect_good
+							NOT = { has_character_flag = cdol_intellect_drained }
+						}
+					}
+					trigger_event = {
+						id = dol_ntls_drain.0080
+						days = 1
+					}
+				}
+				10 = { # opportunity to drain dick/tit size
+					trigger = {
+						has_game_rule = carn_dt_enabled
+						trigger_if = {
+							limit = { has_perk = kitsune_left_4_2_perk }
+							carn_has_tits_big_3_trigger = no
+							OR = {
+								carn_should_have_dick_trigger = no
+								carn_has_dick_big_3_trigger = no
+							}
+						}
+						trigger_else = {
+							carn_has_tits_big_2_trigger = no
+							OR = {
+								carn_should_have_dick_trigger = no
+								carn_has_dick_big_2_trigger = no
+							}
+						}
+						scope:carn_sex_partner = {
+							OR = {
+								carn_has_big_tits_trigger = yes
+								carn_has_big_dick_trigger = yes
+							}
+							NOT = { has_character_flag = cdol_dt_drained }
+						}
+					}
+					trigger_event = {
+						id = dol_ntls_drain.0090
+						days = 1
+					}
+				}
+				60 = { # opportunity to drain health (generic)
+					trigger_event = {
+						id = dol_ntls_drain.0100
+						days = 1
+					}
+				}
+			}
+		}
+		else_if = { # Never - do not drain lovers - piled most of the buffs into health boost because the other option is a free perk kekw
+			limit = {
+				has_character_flag = cdol_toggle_drain_never
+			}
+			random_list = {
+				170 = { # health boost
+					save_scope_value_as = {
+						name = cdol_drain_outcome
+						value = flag:health_boost
+					}
+				}
+				30 = { # temptation perk unlock
+					trigger = {
+						NOT = { has_trait = seducer }
+					}
+					save_scope_value_as = {
+						name = cdol_drain_outcome
+						value = flag:perk
+					}
+					cdol_select_random_unlockable_temptation_tree_perk_effect = yes
+				}
+			}
+		}
+		else_if = { # Auto - drain all the time, but skips the event windows (hopefully)
+			limit = {
+				has_character_flag = cdol_toggle_drain_auto
+			}
+			random_list = {
+				50 = { # health boost
+					save_scope_value_as = {
+						name = cdol_drain_outcome
+						value = flag:health_boost
+					}
+				}
+				30 = { # temptation perk unlock
+					trigger = {
+						NOT = { has_trait = seducer }
+					}
+					save_scope_value_as = {
+						name = cdol_drain_outcome
+						value = flag:perk
+					}
+					cdol_select_random_unlockable_temptation_tree_perk_effect = yes
+				}
+				10 = { # opportunity to drain diplomacy
+					trigger = {
+						scope:carn_sex_partner = {
+							diplomacy >= 10
+							NOT = { has_character_flag = cdol_diplomacy_drained }
+						}
+					}
+					trigger_event = {
+						id = dol_ntls_drain.0012
+						days = 1
+					}
+					save_scope_value_as = {
+						name = cdol_drain_outcome
+						value = flag:diplomacy
+					}
+				}
+				10 = { # opportunity to drain martial
+					trigger = {
+						scope:carn_sex_partner = {
+							martial >= 10
+							NOT = { has_character_flag = cdol_martial_drained }
+						}
+					}
+					trigger_event = {
+						id = dol_ntls_drain.0022
+						days = 1
+					}
+					save_scope_value_as = {
+						name = cdol_drain_outcome
+						value = flag:martial
+					}
+				}
+				10 = { # opportunity to drain stewardship
+					trigger = {
+						scope:carn_sex_partner = {
+							stewardship >= 10
+							NOT = { has_character_flag = cdol_stewardship_drained }
+						}
+					}
+					trigger_event = {
+						id = dol_ntls_drain.0032
+						days = 1
+					}
+					save_scope_value_as = {
+						name = cdol_drain_outcome
+						value = flag:stewardship
+					}
+				}
+				10 = { # opportunity to drain intrigue
+					trigger = {
+						scope:carn_sex_partner = {
+							intrigue >= 10
+							NOT = { has_character_flag = cdol_intrigue_drained }
+						}
+					}
+					trigger_event = {
+						id = dol_ntls_drain.0042
+						days = 1
+					}
+					save_scope_value_as = {
+						name = cdol_drain_outcome
+						value = flag:intrigue
+					}					
+				}
+				10 = { # opportunity to drain learning
+					trigger = {
+						scope:carn_sex_partner = {
+							learning >= 10
+							NOT = { has_character_flag = cdol_learning_drained }
+						}
+					}
+					trigger_event = {
+						id = dol_ntls_drain.0052
+						days = 1
+					}
+					save_scope_value_as = {
+						name = cdol_drain_outcome
+						value = flag:learning
+					}					
+				}
+				10 = { # opportunity to drain prowess
+					trigger = {
+						scope:carn_sex_partner = {
+							prowess >= 10
+							NOT = { has_character_flag = cdol_prowess_drained }
+						}
+					}
+					trigger_event = {
+						id = dol_ntls_drain.0062
+						days = 1
+					}
+					save_scope_value_as = {
+						name = cdol_drain_outcome
+						value = flag:prowess
+					}					
+				}
+				10 = { # opportunity to drain beauty
+					trigger = {
+						trigger_if = {
+							limit = { has_perk = kitsune_left_4_2_perk }
+							NOT = { has_trait = beauty_good_3 }
+						}
+						trigger_else = {
+							NOT = { has_trait = beauty_good_2 }
+						}
+						scope:carn_sex_partner = {
+							has_trait = beauty_good
+							NOT = { has_character_flag = cdol_beauty_drained }
+						}
+					}
+					trigger_event = {
+						id = dol_ntls_drain.0072
+						days = 1
+					}
+				}
+				10 = { # opportunity to drain intellect
+					trigger = {
+						NOT = { has_trait = intellect_good_3 }
+						scope:carn_sex_partner = {
+							has_trait = intellect_good
+							NOT = { has_character_flag = cdol_intellect_drained }
+						}
+					}
+					trigger_event = {
+						id = dol_ntls_drain.0082
+						days = 1
+					}
+				}
+				10 = { # opportunity to drain dick/tit size
+					trigger = {
+						has_game_rule = carn_dt_enabled
+						trigger_if = {
+							limit = { has_perk = kitsune_left_4_2_perk }
+							carn_has_tits_big_3_trigger = no
+							OR = {
+								carn_should_have_dick_trigger = no
+								carn_has_dick_big_3_trigger = no
+							}
+						}
+						trigger_else = {
+							carn_has_tits_big_2_trigger = no
+							OR = {
+								carn_should_have_dick_trigger = no
+								carn_has_dick_big_2_trigger = no
+							}
+						}
+						scope:carn_sex_partner = {
+							OR = {
+								carn_has_big_tits_trigger = yes
+								carn_has_big_dick_trigger = yes
+							}
+							NOT = { has_character_flag = cdol_dt_drained }
+						}
+					}
+					trigger_event = {
+						id = dol_ntls_drain.0092
+						days = 1
+					}
+				}
+				60 = { # opportunity to drain health (generic)
+					trigger_event = {
+						id = dol_ntls_drain.0102
+						days = 1
+					}
+					save_scope_value_as = {
+						name = cdol_drain_outcome
+						value = flag:health
+					}
+				}
+			}
+		}		
+
+		cdol_on_drain_milk_production_effect = yes
+
+		if = {
+			limit = { NOT = { scope:carn_hide_sex_scene_event ?= flag:hide_all } }
+			send_interface_message = {
+				title = dol_ntls.0101.notification
+				type = dol_ntls_event_good
+				left_icon = this
+				right_icon = scope:carn_sex_partner
+	
+				cdol_ability_unlock_tooltip_effect = yes
+	
+				if = {
+					limit = {
+						scope:cdol_drain_outcome = flag:health_boost
+					}
+					# uses a vanilla modifier to make it look less sus
+					add_character_modifier = {
+						modifier = spouse_health_modifier
+						years = 2
+					}
+				}
+				else_if = {
+					limit = {
+						scope:cdol_drain_outcome = flag:perk
+					}
+					cdol_unlock_selected_temptation_tree_perk_effect = yes
+				}
+				if = {
+					limit = {
+						has_character_flag = cdol_toggle_drain_auto
+					}
+					cdol_toggle_drain_auto_tooltip_effect = yes
+				}
+			}
+		}
+		else = {
+			send_interface_message = {
+				title = dol_ntls.0101.notification
+				type = dol_ntls_event_good
+				left_icon = this
+				#right_icon = scope:carn_sex_partner
+	
+				cdol_ability_unlock_tooltip_effect = yes
+	
+				if = {
+					limit = {
+						scope:cdol_drain_outcome = flag:health_boost
+					}
+					# uses a vanilla modifier to make it look less sus
+					add_character_modifier = {
+						modifier = spouse_health_modifier
+						years = 2
+					}
+				}
+				else_if = {
+					limit = {
+						scope:cdol_drain_outcome = flag:perk
+					}
+					cdol_unlock_selected_temptation_tree_perk_effect = yes
+				}
+				if = {
+					limit = {
+						has_character_flag = cdol_toggle_drain_auto
+					}
+					cdol_toggle_drain_auto_tooltip_effect = yes
+				}
+			}
+		}
+	}
+}
+
+# 0111 - revert appearance
+dol_ntls.0111 = {
+	hidden = yes
+
+	trigger = {
+		has_variable = OG_appearance
+		#has_character_modifier = dol_ntls_copy_appearance
+	}
+
+	immediate = {
+        copy_inheritable_appearance_from = var:OG_appearance
+        remove_character_modifier = dol_ntls_copy_appearance
+	}
+}
+
+# 0200
+dol_ntls.0200 = {
+	hidden = yes
+
+	trigger = {
+		scope:army.location.county.holder.top_liege ?= {
+			dol_ntls_is_fox_spirit_trigger = yes
+			has_perk = kitsune_right_4_3_perk
+			this != ROOT
+		}
+		#A lot of jank would be introduced by multiplayer and armies continuing to move, unpaused
+		has_multiple_players = no
+		
+		NOT = { has_character_flag = used_foxfire_army }
+		#this event is really going to f up the enemy army in a way no player will appreciate
+		is_ai = yes
+		
+		any_war_enemy = {
+			is_landed = yes
+			dol_ntls_is_fox_spirit_trigger = yes
+			has_perk = kitsune_right_4_3_perk
+		}
+	}
+
+	immediate = {
+		save_scope_as = invader
+		scope:army.location = { save_scope_as = concerned_location }
+		scope:army.army_commander ?= { save_scope_as = invading_commander }
+		random_war_enemy ?= {
+			limit = {
+				is_landed = yes
+				this = scope:army.location.county.holder.top_liege
+				dol_ntls_is_fox_spirit_trigger = yes
+				has_perk = kitsune_right_4_3_perk
+				# dol_ntls_has_essence_trigger = { VALUE = dol_ntls_foxfire_army_req }
+			}
+			save_scope_as = ntls_defender
+		}
+		scope:ntls_defender = {
+			if = {
+				limit = { 
+					has_variable = dol_ntls_essence
+					var:dol_ntls_essence >= 90
+				}
+				save_scope_value_as = {
+					name = dol_ntls_foxfire_army_req
+					value = dol_ntls_foxfire_army_req 
+				}
+				trigger_event = dol_ntls.0201
+			}
+		}
+	}
+}
+
+dol_ntls.0201 = {
+	type = character_event
+	title = dol_ntls.0201.t
+	desc = dol_ntls.0201.desc
+	theme = dol_ntls
+	override_background = { reference = terrain }
+	left_portrait = {
+		character = scope:city_defender
+		animation = survey
+		#camera = camera_event_left_away
+	}
+	lower_right_portrait = {
+		character = scope:invading_commander
+	}
+
+	# nominal CD so that you don't get double-fire if two armies show up at the same time.
+	cooldown = { days = 30 }
+
+	immediate = {
+		#perspective character for event window
+		if = {
+			limit = {
+				is_available = yes
+			}
+			save_scope_as = city_defender
+		}
+		else_if = {
+			limit = {
+				cp:councillor_marshal ?= {
+					is_available = yes
+				}
+			}
+			cp:councillor_marshal = {
+				save_scope_as = city_defender
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_diarchy_type = temporary_regency
+					has_diarchy_type = regency
+				}
+				diarch = {
+					is_available = yes
+				}
+			}
+			diarch = { save_scope_as = city_defender }
+		}
+		else = {
+			save_scope_as = city_defender
+		}
+		scope:city_defender = {
+			add_character_flag = need_military_outfit
+		}
+		scope:invader = {
+			if = {
+				limit = {
+					any_knight = {
+						is_in_army = yes
+						this != scope:invading_commander
+					}
+				}
+				random_knight = {
+					limit = {
+						is_in_army = yes
+						this != scope:invading_commander
+					}
+					save_scope_as = knight_1
+				}
+			}
+			if = {
+				limit = {
+					any_knight = {
+						is_in_army = yes
+						NOR = {
+							this = scope:knight_1
+							this = scope:invading_commander
+						}
+					}
+				}
+				random_knight = {
+					limit = {
+						is_in_army = yes
+						NOR = {
+							this = scope:knight_1
+							this = scope:invading_commander
+						}
+					}
+					save_scope_as = knight_2
+				}
+			}
+			if = {
+				limit = {
+					any_knight = {
+						is_in_army = yes
+						NOR = {
+							this = scope:knight_1
+							this = scope:knight_2
+							this = scope:invading_commander
+						}
+					}
+				}
+				random_knight = {
+					limit = {
+						is_in_army = yes
+						NOR = {
+							this = scope:knight_1
+							this = scope:knight_2
+							this = scope:invading_commander
+						}
+					}
+					save_scope_as = knight_3
+				}
+			}
+			if = {
+				limit = {
+					any_knight = {
+						is_in_army = yes
+						NOR = {
+							this = scope:knight_1
+							this = scope:knight_2
+							this = scope:knight_3
+							this = scope:invading_commander
+						}
+					}
+				}
+				random_knight = {
+					limit = {
+						is_in_army = yes
+						NOR = {
+							this = scope:knight_1
+							this = scope:knight_2
+							this = scope:knight_3
+							this = scope:invading_commander
+						}
+					}
+					save_scope_as = knight_4
+				}
+			}
+			if = {
+				limit = {
+					any_knight = {
+						is_in_army = yes
+						NOR = {
+							this = scope:knight_1
+							this = scope:knight_2
+							this = scope:knight_3
+							this = scope:knight_4
+							this = scope:invading_commander
+						}
+					}
+				}
+				random_knight = {
+					limit = {
+						is_in_army = yes
+						NOR = {
+							this = scope:knight_1
+							this = scope:knight_2
+							this = scope:knight_3
+							this = scope:knight_4
+							this = scope:invading_commander
+						}
+					}
+					save_scope_as = knight_5
+				}
+			}
+		}
+	}
+	#Use the greek fire ships
+	option = {
+		name = dol_ntls.0201.a
+		add_character_flag = {
+			flag = used_foxfire_army
+			days = 180
+		}
+		custom_tooltip = dol_ntls_unable_to_use_big_foxfire_tooltip
+		scope:city_defender = {
+			duel = {
+				skill = learning
+				target = scope:invading_commander
+				30 = { #Your fleet ruins the enemy
+					desc = dol_ntls.0201.a.success
+					compare_modifier = {
+						value = scope:duel_value
+						multiplier = 3.5
+						min = -34
+					}
+					modifier = {
+						has_trait = forder
+						add = 20
+					}
+					modifier = {
+						highest_held_title_tier >= tier_empire
+						
+						add = 10
+					}
+					modifier = {
+						scope:army = {
+							army_size <= 1000
+						}
+						add = 10
+					}
+					modifier = {
+						scope:army = {
+							#Big enough army to actually siege the city
+							army_size < 2500
+						}
+						add = 10
+					}
+					modifier = {
+						scope:invading_commander = {
+							has_trait = reckless
+						}
+						add = 10
+					}
+					modifier = {
+						has_trait = reckless
+						add = 10
+					}
+					modifier = {
+						has_trait = aggressive_attacker
+						add = 10
+					}
+					modifier = {
+						has_trait = military_engineer
+						add = 10
+					}
+					modifier = {
+						scope:invading_commander = {
+							has_trait = aggressive_attacker
+						}
+						add = 10
+					}
+					modifier = {
+						scope:concerned_location = {
+							has_building_or_higher = moats_1
+						}
+						add = 5
+					}
+					modifier = {
+						scope:concerned_location = {
+							has_building_or_higher = outer_walls_1
+						}
+						add = 5
+					}
+					modifier = {
+						scope:concerned_location  = {
+							has_building_or_higher = outer_walls_3
+						}
+						add = 5
+					}
+					modifier = {
+						scope:concerned_location  = {
+							has_building_or_higher = outer_walls_5
+						}
+						add = 5
+					}
+					modifier = {
+						scope:concerned_location  = {
+							has_building_or_higher = pb_walls_01
+						}
+						add = 5
+					}
+					modifier = {
+						scope:concerned_location  = {
+							has_building_or_higher = pb_walls_02
+						}
+						add = 5
+					}
+					modifier = {
+						scope:concerned_location  = {
+							has_building_or_higher = pb_walls_03
+						}
+						add = 5
+					}
+					modifier = {
+						scope:concerned_location = {
+							has_building_or_higher = pb_walls_04
+						}
+						add = 5
+					}
+					show_as_tooltip = { dol_ntls_foxfire_army_success_effect = yes }
+					root = { add_character_flag = successful_foxfire_army_attack }
+				}
+				50 = { #Your fleet does some damage
+					desc = dol_ntls.0201.a.fail
+					compare_modifier = {
+						value = scope:duel_value
+						multiplier = -3.5
+						min = -49
+					}
+					modifier = {
+						has_trait = forder
+						add = 40
+					}
+					modifier = {
+						scope:army = {
+							#Big enough army to actually siege the city
+							army_size < 2500
+						}
+						add = 20
+					}
+					modifier = {
+						scope:army = {
+							army_size <= 1000
+						}
+						add = 20
+					}
+					modifier = {
+						scope:invading_commander = {
+							has_trait = reckless
+						}
+						add = 20
+					}
+					modifier = {
+						scope:invading_commander = {
+							has_trait = aggressive_attacker
+						}
+						add = 10
+					}
+					modifier = {
+						has_trait = aggressive_attacker
+						add = 20
+					}
+					modifier = {
+						has_trait = military_engineer
+						add = 20
+					}
+					modifier = {
+						scope:concerned_location = {
+							has_building_or_higher = moats_1
+						}
+						add = 10
+					}
+					modifier = {
+						scope:concerned_location = {
+							has_building_or_higher = outer_walls_1
+						}
+						add = 10
+					}
+					modifier = {
+						scope:concerned_location = {
+							has_building_or_higher = outer_walls_3
+						}
+						add = 10
+					}
+					modifier = {
+						scope:concerned_location = {
+							has_building_or_higher = outer_walls_5
+						}
+						add = 10
+					}
+					modifier = {
+						scope:concerned_location = {
+							has_building_or_higher = pb_walls_01
+						}
+						add = 10
+					}
+					modifier = {
+						scope:concerned_location = {
+							has_building_or_higher = pb_walls_02
+						}
+						add = 10
+					}
+					modifier = {
+						scope:concerned_location = {
+							has_building_or_higher = pb_walls_03
+						}
+						add = 10
+					}
+					modifier = {
+						scope:concerned_location = {
+							has_building_or_higher = pb_walls_04
+						}
+						add = 10
+					}
+					show_as_tooltip = { dol_ntls_foxfire_army_fail_effect = yes }
+					root = { add_character_flag = failed_foxfire_army_attack }
+				}
+				15 = { #Your fleet does a little damage and... ruins themselves
+					desc = dol_ntls.0201.a.crit_fail
+					compare_modifier = {
+						value = scope:duel_value
+						multiplier = -3.5
+						min = -14
+					}
+					modifier = {
+						scope:invading_commander = {
+							has_trait = forder
+						}
+						add = 40
+					}
+					modifier = {
+						scope:invading_commander = {
+							has_trait = organizer
+						}
+						add = 20
+					}
+					modifier = {
+						scope:invading_commander = {
+							has_trait = cautious_leader
+						}
+						add = 20
+					}
+					modifier = {
+						has_trait = cautious_leader
+						add = 20
+					}
+					
+					modifier = {
+						scope:army = {
+							army_size >= 5000
+						}
+						add = 20
+					}
+					modifier = {
+						scope:army = {
+							army_size >= 10000
+						}
+						add = 20
+					}
+					show_as_tooltip = { dol_ntls_foxfire_army_crit_fail_effect = yes }
+					root = { add_character_flag = crit_failed_foxfire_army_attack }
+				}
+			}
+			dol_ntls_change_essence_effect = { VALUE = dol_ntls_foxfire_army_cost }
+		}
+		trigger_event = dol_ntls.0202
+		stress_impact = {
+			compassionate = medium_stress_impact_gain
+			cautious_leader = medium_stress_impact_gain
+			patient = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_vengefulness = 1
+				ai_boldness = 1
+			}
+			modifier = {
+				add = 20
+				scope:city_defender = {
+					martial >= high_skill_rating
+				}
+			}
+			modifier = {
+				add = 20
+				scope:invading_commander = {
+					martial <= high_skill_rating
+				}
+			}
+			modifier = {
+				factor = 0.5
+				OR = {
+					has_trait = compassionate
+					has_trait = cautious_leader
+				}
+			}
+			modifier = {
+				factor = 2
+				scope:army = {
+					army_size >= 4000
+				}
+			}
+			modifier = {
+				factor = 2
+				scope:army = {
+					army_size >= 7000
+				}
+			}
+		}
+	}
+	#Don't attack
+	option = {
+		name = dol_ntls.0201.b
+		add_character_flag = {
+			flag = used_foxfire_army
+			days = 180
+		}
+		custom_tooltip = dol_ntls_wont_be_prompted_to_big_foxfire_tooltip
+		if = {
+			limit = {
+				scope:army = {
+					#Big enough army to actually siege the city
+					army_size >= 4000
+				}
+			}
+			add_prestige = medium_prestige_loss
+		}
+		else_if = {
+			limit = {
+				scope:army = {
+					army_size >= 3000
+				}
+			}
+			add_prestige = minor_prestige_loss
+		}
+		else = {
+			add_prestige = miniscule_prestige_loss
+		}
+		stress_impact = {
+			vengeful = medium_stress_impact_gain
+			wrathful = medium_stress_impact_gain
+			sadistic = miniscule_stress_impact_gain
+			reckless = minor_stress_impact_gain
+			brave = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_energy = -1
+				ai_boldness = -1
+			}
+			modifier = {
+				add = 20
+				scope:city_defender = {
+					martial < decent_skill_rating
+				}
+			}
+			modifier = {
+				add = 20
+				scope:invading_commander = {
+					martial > very_high_skill_rating
+				}
+			}
+			modifier = {
+				factor = 0.5
+				OR = {
+					has_trait = wrathful
+					has_trait = vengeful
+					has_trait = reckless
+					has_trait = brave
+				}
+			}
+			modifier = {
+				factor = 2
+				scope:army = {
+					army_size <= 2000
+				}
+			}
+			modifier = {
+				factor = 2
+				scope:army = {
+					army_size < 1000
+				}
+			}
+		}
+	}
+	after = {
+		scope:city_defender = { remove_character_flag = need_military_outfit }
+	}
+}
+
+dol_ntls.0202 = {
+	type = character_event
+	title = dol_ntls.0202.t
+	override_background = { reference = terrain }
+	desc = {
+		desc = dol_ntls.0202.intro
+		#Triggered desc based on success
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_character_flag = successful_foxfire_army_attack
+				}
+				desc = dol_ntls.0202.attack_success
+			}
+			triggered_desc = {
+				trigger = {
+					has_character_flag = failed_foxfire_army_attack
+				}
+				desc = dol_ntls.0202.attack_fail
+			}
+			triggered_desc = {
+				trigger = {
+					has_character_flag = crit_failed_foxfire_army_attack
+				}
+				desc = dol_ntls.0202.attack_crit_fail
+			}
+		}
+	}
+	theme = dol_ntls
+	override_background = { reference = ocean }
+	widget = {
+		gui = "event_window_widget_vfx_heavy_smoke"
+		container = "foreground_shader_vfx_container"
+	}
+	right_portrait = {
+		character = scope:invading_commander
+		triggered_animation = {
+			trigger = {
+				root = { has_character_flag = successful_foxfire_army_attack }
+			}
+			animation = sword_yield_start
+		}
+		triggered_animation = {
+			trigger = {
+				root = { has_character_flag = failed_foxfire_army_attack }
+			}
+			animation = fear
+		}
+		triggered_animation = {
+			trigger = {
+				root = { has_character_flag = crit_failed_foxfire_army_attack }
+			}
+			animation = sword_coup_degrace
+		}
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_war_declared"
+		#show effect as tooltip here
+		scope:invading_commander = {
+			create_character_memory = {
+				type = endured_fox_fire_memory
+				participants = {
+					attacker = root
+					defender = scope:invading_commander
+				}
+			}
+		}
+	}
+
+	option = {
+		name = {
+			trigger = { has_character_flag = successful_foxfire_army_attack }
+			text = dol_ntls.0202.a_success
+		}
+		name = {
+			trigger = { has_character_flag = failed_foxfire_army_attack }
+			text = dol_ntls.0202.a_fail
+		}
+		name = {
+			trigger = { has_character_flag = crit_failed_foxfire_army_attack }
+			text = dol_ntls.0202.a_crit_fail
+		}
+
+		if = {
+			limit = { has_character_flag = successful_foxfire_army_attack
+			}
+			dol_ntls_foxfire_army_success_effect = yes
+		}
+		if = {
+			limit = {
+				has_character_flag = failed_foxfire_army_attack
+			}
+			dol_ntls_foxfire_army_fail_effect = yes
+		}
+		if = {
+			limit = {
+				has_character_flag = crit_failed_foxfire_army_attack
+			}
+			dol_ntls_foxfire_army_crit_fail_effect = yes
+		}
+		#Apply memory to invading commander?
+		if = {
+			limit = {
+				has_character_flag = successful_foxfire_army_attack
+			}
+			stress_impact = {
+				sadistic = medium_stress_impact_loss
+				paranoid = minor_stress_impact_loss
+				vengeful = medium_stress_impact_loss
+				callous = minor_stress_impact_loss
+			}
+		}
+	}
+	after = {
+		if = {
+			limit = { has_character_flag = successful_foxfire_army_attack
+			}
+			remove_character_flag = successful_foxfire_army_attack
+		}
+		if = {
+			limit = {
+				has_character_flag = failed_foxfire_army_attack
+			}
+			remove_character_flag = failed_foxfire_army_attack
+		}
+		if = {
+			limit = {
+				has_character_flag = crit_failed_foxfire_army_attack
+			}
+			remove_character_flag = crit_failed_foxfire_army_attack
+		}
+	}
+}
+
+# 0211 - 0220 - Fluffs!
+dol_ntls.0211 = {
+	type = character_event
+	title = dol_ntls.0211.t
+	desc = dol_ntls.0211.desc
+	theme = dol_ntls
+	content_source = dlc_CDOL
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = scope:floofer
+		trigger = { scope:floofer != root }
+		animation = personality_content
+	}
+
+	immediate = {
+	}
+
+	option = {
+		name = dol_ntls.0211.a
+		add_stress = minor_stress_loss
+	}
+
+	option = {
+		name = dol_ntls.0211.b
+		add_stress = minor_stress_loss
+		show_as_tooltip = {
+			random_list = {
+				70 = {
+					desc = dol_ntls.0211.b.normal
+					save_scope_value_as = {
+						name = dol_ntls_0212_outcome
+						value = flag:outcome_normal
+					}
+					add_stress = minor_stress_loss
+				}
+				29 = {
+					desc = dol_ntls.0211.b.relaxed
+					save_scope_value_as = {
+						name = dol_ntls_0212_outcome
+						value = flag:outcome_relaxed
+					}
+					add_stress = major_stress_loss
+				}
+				1 = {
+					desc = dol_ntls.0211.b.death
+					save_scope_value_as = {
+						name = dol_ntls_0212_outcome
+						value = flag:outcome_death
+					}
+					death = { death_reason = death_floof }
+				}
+			}
+		}
+	}
+
+	after = {
+		trigger_event = dol_ntls.0212
+	}
+}
+
+dol_ntls.0212 = {
+	type = character_event
+	title = dol_ntls.0212.t
+	desc = dol_ntls.0212.desc
+	theme = dol_ntls
+	content_source = dlc_CDOL
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = root
+		triggered_animation = {
+			trigger = { scope:dol_ntls_0212_outcome = flag:outcome_death }
+			animation = fear
+		}
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = scope:floofer
+		trigger = { scope:floofer != root }
+		triggered_animation = {
+			trigger = { scope:dol_ntls_0212_outcome = flag:outcome_death }
+			animation = shock
+		}
+		animation = personality_content
+	}
+
+	option = {
+		name = {
+			trigger = { scope:dol_ntls_0212_outcome = flag:outcome_normal }
+			text = dol_ntls.0212.a
+		}
+		name = {
+			trigger = { scope:dol_ntls_0212_outcome = flag:outcome_relaxed }
+			text = dol_ntls.0212.b
+		}
+		name = {
+			trigger = { scope:dol_ntls_0212_outcome = flag:outcome_death }
+			text = dol_ntls.0212.c
+		}
+		switch = {
+			trigger = scope:dol_ntls_0212_outcome
+			flag:outcome_normal = {
+				add_stress = minor_stress_loss
+			}
+			flag:outcome_relaxed = {
+				add_stress = major_stress_loss
+			}
+			flag:outcome_death = {
+				death = { death_reason = death_floof }
+			}
+		}
+	}
+
+	after = {
+		clear_saved_scope = dol_ntls_0212_outcome
+	}
+}
+
+# 0221 
+# Fox counterpart to dol_ntls.1000 - passive transformation pulse
+dol_ntls.0221 = {
+	hidden = yes
+	trigger = {
+		is_female = yes
+		is_adult = yes
+		age <= 60
+		dol_ntls_is_fox_spirit_trigger = no
+		trigger_if = {
+			limit = { has_game_rule = dol_ntls_succubus_exclusivity_enabled }
+			cdol_is_succubus_trigger = no
+		}
+		NOT = { has_game_rule = cdol_passive_succubus_transformation_disabled }
+	}
+	immediate = {
+		random_list = {
+			1600 = {
+				modifier = {
+					add = -150
+					has_trait = seducer
+				}
+				modifier = {
+					add = 250
+					# Deprioritise new cultures that aren't part of the Sinosphere, or tangentially related to it.
+					OR = {
+						culture = { has_cultural_pillar = heritage_nivkh }
+						culture = { has_cultural_pillar = heritage_hmongic }
+						culture = { has_cultural_pillar = heritage_austronesian }
+						culture = { has_cultural_pillar = heritage_mongolic }
+					}
+				}
+			} # Nothing happens
+			300 = { # Discover ancestry
+				trigger = { NOT = { has_character_flag = dol_ntls_has_fox_spirit_ancestry } }
+				modifier = {
+					add = 150
+					has_trait = seducer
+				}
+				modifier = {
+					add = -150
+					# Deprioritise new cultures that aren't part of the Sinosphere, or tangentially related to it.
+					OR = {
+						culture = { has_cultural_pillar = heritage_nivkh }
+						culture = { has_cultural_pillar = heritage_hmongic }
+						culture = { has_cultural_pillar = heritage_austronesian }
+						culture = { has_cultural_pillar = heritage_mongolic }
+					}
+				}
+				add_character_flag = dol_ntls_has_fox_spirit_ancestry
+				debug_log = cdol_passive_ancestry.tt
+			}
+			300 = { # Embrace ancestry, after having discovered it
+				trigger = { has_character_flag = dol_ntls_has_fox_spirit_ancestry }
+				modifier = {
+					add = 150
+					has_trait = seducer
+				}
+				trigger_event = dol_ntls.0010
+				trigger_event = { # Just to initialise the numbers so that the AI can start stacking mastery too.
+					id = cdol_start_scenario.9999
+				}
+				modifier = {
+					add = -150
+					# Deprioritise new cultures that aren't part of the Sinosphere, or tangentially related to it.
+					OR = {
+						culture = { has_cultural_pillar = heritage_nivkh }
+						culture = { has_cultural_pillar = heritage_hmongic }
+						culture = { has_cultural_pillar = heritage_austronesian }
+						culture = { has_cultural_pillar = heritage_mongolic }
+					}
+				}
+				debug_log = cdol_passive_embrace.tt
+			}		
+			100 = { # Straight up transformation
+				modifier = {
+					add = -100
+					# Deprioritise new cultures that aren't part of the Sinosphere, or tangentially related to it.
+					OR = {
+						culture = { has_cultural_pillar = heritage_nivkh }
+						culture = { has_cultural_pillar = heritage_hmongic }
+						culture = { has_cultural_pillar = heritage_austronesian }
+						culture = { has_cultural_pillar = heritage_mongolic }
+					}
+				}
+				trigger_event = dol_ntls.0010
+				trigger_event = { # Just to initialise the numbers so that the AI can start stacking mastery too.
+					id = cdol_start_scenario.9999
+				}
+				debug_log = cdol_passive_transform.tt
+			}				
+		}
+		debug_log = "passive event fired"
+	}
+}
+
+# 0300 - 0399 - Enlightenment aka tail gaining
+# Something just, doesn't fucking work with this event in 1.20
+# The modifiers are not getting applied at all
+# I am sick of it, Paradox fix your shit
+dol_ntls.0300 = {
+	type = character_event
+	content_source = dlc_CDOL
+	window = dol_character_event
+	title = dol_ntls.0300.t
+	theme = dol_ntls
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+
+	override_background = { reference = terrain }
+
+	desc = dol_ntls.0300.desc
+	
+	immediate = {
+		play_music_cue = "mx_cue_faith_conversion"
+		cdol_reveal_root_succubus_portrait_for_this_event_effect = yes
+		location = { save_scope_as = destination }
+		save_scope_value_as = {
+			name = stat_check
+			value = dol_ntls_enlightenment_statcheck
+		}
+		save_scope_value_as = {
+			name = req_check
+			value = dol_ntls_enlightenment_duel_statcheck
+		}
+	}
+
+	# Spend money to "sanctify" the place for the time being
+	option = {
+		trigger = { 
+			NOT = { has_character_flag = dol_ntls_0300_a_modifier }
+			NOT = { exists = scope:0300a }
+			gold = medium_gold_value
+		}
+		show_as_unavailable = { always = yes }
+		name = dol_ntls.0300.a
+		save_scope_value_as = { name = 0300a value = yes }
+		add_character_flag = {
+			flag = dol_ntls_0300_a_modifier
+			days = 30
+		}
+		remove_short_term_gold = medium_gold_value
+		add_piety = major_piety_gain
+		hidden_effect = {
+			trigger_event = dol_ntls.0300
+			current_travel_plan ?= {
+				delay_travel_plan = {
+					days = 2
+				}
+			}
+		}
+	}
+
+	# Use Essence to boost physical and mental fortitude
+	option = {
+		trigger = { 
+			NOT = { has_character_flag = dol_ntls_0300_b_modifier }
+			NOT = { exists = scope:0300b }
+			dol_ntls_has_essence_trigger = { VALUE = dol_ntls_0300_b_req }
+		}
+		show_as_unavailable = { always = yes }
+		name = dol_ntls.0300.b
+		save_scope_value_as = { name = 0300b value = yes }
+		dol_ntls_change_essence_effect = { VALUE = dol_ntls_0300_b_cost }
+		add_character_flag = {
+			flag = dol_ntls_0300_b_modifier
+			days = 30
+		}
+		hidden_effect = {
+			trigger_event = dol_ntls.0300
+			current_travel_plan ?= {
+				delay_travel_plan = {
+					days = 2
+				}
+			}
+		}
+	}
+
+	# Use Essence to call for the intercession of a fellow fox spirit
+	## omg ran yakumo reference??? (i never played touhou i'm sorry)
+	option = {
+		trigger = { 
+			NOT = { has_character_flag = dol_ntls_0300_c_modifier }
+			NOT = { exists = scope:0300c }
+			dol_ntls_has_essence_trigger = { VALUE = dol_ntls_0300_c_req }
+		}
+		show_as_unavailable = { always = yes }
+		name = dol_ntls.0300.c
+		save_scope_value_as = { name = 0300c value = yes }
+		dol_ntls_change_essence_effect = { VALUE = dol_ntls_0300_c_cost }
+		add_character_flag = {
+			flag = dol_ntls_0300_c_modifier
+			days = 30
+		}
+		hidden_effect = {
+			trigger_event = dol_ntls.0300
+			current_travel_plan ?= {
+				delay_travel_plan = {
+					days = 2
+				}
+			}
+		}
+	}
+
+	# Finalise your preparations
+	option = {
+		add_internal_flag = dangerous
+		name = dol_ntls.0300.final
+		duel = {
+			skills = { diplomacy intrigue learning }
+			value = dol_ntls_enlightenment_duel_statcheck
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.5
+					min = -49
+				}
+				modifier = {
+					add = scope:stat_check
+					always = yes
+				}
+				# There really shouldn't be any chance you don't have this var, but just in case.
+				if = {
+					limit = {
+						has_variable = dol_ntls_fox_tails_unlocked
+					}
+					change_variable = {
+						name = dol_ntls_fox_tails_unlocked
+						add = 1
+					}
+				}
+				else = {
+					set_variable = {
+						name = dol_ntls_fox_tails_unlocked
+						value = 1
+					}
+				}
+				hidden_effect = { dol_ntls_add_xp_with_guardrails_effect = { VALUE = dol_ntls_annual_tail_xp_gain } }
+        		send_interface_message = {
+            		type = dol_ntls_event_good
+            		title = dol_ntls.0300.final.success
+            		left_icon = this
+        		}
+				desc = dol_ntls.0300.final.success
+			}
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -3.5
+					min = -49
+				}
+				set_variable = {
+					name = dol_tail_failure_timeout
+					days = 365
+				}
+        		send_interface_message = {
+            		type = event_toast_effect_bad
+            		title = dol_ntls.0300.final.failure
+            		left_icon = this
+					stress_impact = {
+						base = minor_stress_impact_gain
+						arrogant = medium_stress_impact_gain
+						ambitious = medium_stress_impact_gain
+						honest = medium_stress_impact_gain
+					}
+        		}
+				desc = dol_ntls.0300.final.failure
+			}
+		}
+	}
+
+	after = {
+		if = {
+			limit = { has_variable = determined_enlightenment_location }
+			remove_variable = determined_enlightenment_location
+		}
+		hidden_effect = {
+			remove_character_modifier = dol_ntls_0300_a_modifier
+			remove_character_modifier = dol_ntls_0300_b_modifier
+			remove_character_modifier = dol_ntls_0300_c_modifier
+			remove_character_flag = dol_ntls_0300_a_modifier
+			remove_character_flag = dol_ntls_0300_b_modifier
+			remove_character_flag = dol_ntls_0300_c_modifier
+		}
+		cdol_stop_reveal_root_succubus_portrait_effect = yes
+	}
+}
+
+dol_ntls.0301 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = dol_ntls.0301.t
+	theme = dol_ntls
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+
+	desc = dol_ntls.0301.desc
+	
+	immediate = {
+		play_music_cue = "mx_cue_faith_conversion"
+		cdol_reveal_root_succubus_portrait_for_this_event_effect = yes
+		add_trait = dol_ntls_celestial_fox
+		hidden_effect = {
+			add_diplomacy_skill = 3
+			add_martial_skill = 3
+			add_stewardship_skill = 3
+			add_intrigue_skill = 3
+			add_learning_skill = 3
+			add_prowess_skill = 3
+		}
+		# effectively maxes out
+		dol_ntls_change_essence_effect = { VALUE = 200 }
+	}
+
+	option = {
+		name = dol_ntls.0301.a
+	}
+
+	after = {
+		carn_dress_character_effect = yes
+		cdol_stop_reveal_root_succubus_portrait_effect = yes
+	}
+}

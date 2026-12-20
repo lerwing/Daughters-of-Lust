@@ -1,0 +1,443 @@
+﻿pod_wings = {
+	interface_position = 7
+	usage = both
+	fallback = POD_no_wings
+
+	POD_no_wings = {
+		dna_modifiers = {		
+			accessory = {
+				mode = add		
+				gene = POD_wings
+				template = no_wings
+				value = 1.0
+			}
+		}
+		
+		weight = {
+			base = 0		
+		}
+	}
+
+	POD_angel_wings_folded = {
+		dna_modifiers = {		
+			accessory = {
+				mode = add		
+				gene = POD_wings
+				template = angel_wings
+				value = 0.4
+			}
+		}
+		
+		weight = {
+			base = 0
+			
+			modifier = {
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}
+
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_wings_equipped_angel_wings
+				has_character_flag = cdol_wings_equipped
+				cdol_is_succubus_trigger = yes
+			}
+			
+		}
+	}
+	
+	POD_angel_wings_unfolded = {
+		dna_modifiers = {		
+			accessory = {
+				mode = add		
+				gene = POD_wings
+				template = angel_wings
+				value = 1.0
+			}
+		}
+		
+		weight = {
+			base = 0
+			
+			modifier = {
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}
+
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_wings_equipped_angel_wings
+				has_character_flag = cdol_wings_equipped
+				cdol_is_succubus_trigger = yes
+			}
+			
+		}
+	}
+
+	POD_demon_wings_folded = {
+		dna_modifiers = {		
+			accessory = {
+				mode = add		
+				gene = POD_wings
+				template = demon_wings
+				value = 0.4
+			}
+		}
+		
+		weight = {
+			base = 0
+			
+			modifier = {
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}
+
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_wings_equipped_demon_wings
+				has_character_flag = cdol_wings_equipped
+				cdol_is_succubus_trigger = yes
+			}
+			
+		}
+	}
+
+	POD_demon_wings_unfolded = {
+		dna_modifiers = {		
+			accessory = {
+				mode = add		
+				gene = POD_wings
+				template = demon_wings
+				value = 1.0
+			}
+		}
+		
+		weight = {
+			base = 0
+			
+			modifier = {
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}
+
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_wings_equipped_demon_wings
+				has_character_flag = cdol_wings_equipped
+				cdol_is_succubus_trigger = yes
+			}
+			
+		}
+	}
+
+	POD_dragon_wings = {
+		dna_modifiers = {		
+			accessory = {
+				mode = add		
+				gene = POD_wings
+				template = dragon_wings
+				value = 1.0
+			}
+		}
+		
+		weight = {
+			base = 0
+			
+			modifier = {
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}
+
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_wings_equipped_dragon_wings
+				has_character_flag = cdol_wings_equipped
+				cdol_is_succubus_trigger = yes
+			}
+			
+		}
+	}
+	
+	POD_bee_wings = {
+		dna_modifiers = {		
+			accessory = {
+				mode = add		
+				gene = POD_wings
+				template = bee_wings
+				value = 1.0
+			}
+		}
+  
+		weight = {
+			base = 0
+			modifier = {
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}
+
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_wings_equipped_bee_wings
+				has_character_flag = cdol_wings_equipped
+				cdol_is_succubus_trigger = yes
+			}
+		}
+	}
+	
+	POD_ant_wings = {
+		dna_modifiers = {		
+			accessory = {
+				mode = add		
+				gene = POD_wings
+				template = ant_wings
+				value = 1.0
+			}
+		}
+  
+		weight = {
+			base = 0
+			modifier = {
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}
+
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_wings_equipped_ant_wings
+				has_character_flag = cdol_wings_equipped
+				cdol_is_succubus_trigger = yes
+			}
+		}
+	}
+	
+	POD_butterfly_wings = {
+		dna_modifiers = {		
+			accessory = {
+				mode = add		
+				gene = POD_wings
+				template = butterfly_wings
+				value = 1.0
+			}
+		}
+  
+		weight = {
+			base = 0
+			modifier = {
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}
+
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_wings_equipped_butterfly_wings
+				has_character_flag = cdol_wings_equipped
+				cdol_is_succubus_trigger = yes
+			}
+		}
+	}
+	
+	POD_raven_wings = {
+		dna_modifiers = {		
+			accessory = {
+				mode = add		
+				gene = POD_wings
+				template = raven_wings
+				value = 1.0
+			}
+		}
+  
+		weight = {
+			base = 0
+			modifier = {
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}
+
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_wings_equipped_raven_wings
+				has_character_flag = cdol_wings_equipped
+				cdol_is_succubus_trigger = yes
+			}
+		}
+	}
+	
+	POD_flandre_wings = {
+		dna_modifiers = {		
+			accessory = {
+				mode = add		
+				gene = POD_wings
+				template = flandre_wings
+				value = 1.0
+			}
+		}
+  
+		weight = {
+			base = 0
+			modifier = {
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}
+
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_wings_equipped_flandre_wings
+				has_character_flag = cdol_wings_equipped
+				cdol_is_succubus_trigger = yes
+			}
+		}
+	}
+	
+	POD_bone_wings = {
+		dna_modifiers = {		
+			accessory = {
+				mode = add		
+				gene = POD_wings
+				template = bone_wings
+				value = 1.0
+			}
+		}
+  
+		weight = {
+			base = 0
+			modifier = {
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}
+
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_wings_equipped_bone_wings
+				has_character_flag = cdol_wings_equipped
+				cdol_is_succubus_trigger = yes
+			}
+		}
+	}
+
+	POD_angel_wings_fallen_folded = {
+		dna_modifiers = {		
+			accessory = {
+				mode = add		
+				gene = POD_wings
+				template = angel_wings_fallen
+				value = 0.4
+			}
+		}
+		
+		weight = {
+			base = 0
+			
+			modifier = {
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}
+
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_wings_equipped_angel_wings_fallen
+				has_character_flag = cdol_wings_equipped
+				cdol_is_succubus_trigger = yes
+			}
+			
+		}
+	}
+	
+	POD_angel_wings_fallen_unfolded = {
+		dna_modifiers = {		
+			accessory = {
+				mode = add		
+				gene = POD_wings
+				template = angel_wings_fallen
+				value = 1.0
+			}
+		}
+		
+		weight = {
+			base = 0
+			
+			modifier = {
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}
+
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_wings_equipped_angel_wings_fallen
+				has_character_flag = cdol_wings_equipped
+				cdol_is_succubus_trigger = yes
+			}
+			
+		}
+	}
+
+	POD_angel_wings_dark_folded = {
+		dna_modifiers = {		
+			accessory = {
+				mode = add		
+				gene = POD_wings
+				template = angel_wings_dark
+				value = 0.4
+			}
+		}
+		
+		weight = {
+			base = 0
+			
+			modifier = {
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}
+
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_wings_equipped_angel_wings_dark
+				has_character_flag = cdol_wings_equipped
+				cdol_is_succubus_trigger = yes
+			}
+			
+		}
+	}
+	
+	POD_angel_wings_dark_unfolded = {
+		dna_modifiers = {		
+			accessory = {
+				mode = add		
+				gene = POD_wings
+				template = angel_wings_dark
+				value = 1.0
+			}
+		}
+		
+		weight = {
+			base = 0
+			
+			modifier = {
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}
+
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_wings_equipped_angel_wings_dark
+				has_character_flag = cdol_wings_equipped
+				cdol_is_succubus_trigger = yes
+			}
+			
+		}
+	}
+}

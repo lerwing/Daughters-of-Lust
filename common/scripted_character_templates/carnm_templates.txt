@@ -1,0 +1,27 @@
+﻿carnm_waifu_template = {
+    age = { 16 21 }
+    gender_female_chance = carnm_female_unless_root_doesnt_like_women_chance
+    trait = lustful
+    random_traits_list = {
+        count = 1
+        beauty_good_2 = {}
+        beauty_good_3 = {}
+    }
+}
+
+carnm_invited_courtesan_template = {
+	age = { 16 21 }
+    gender_female_chance = carnm_prostitute_gender_or_root_attraction_gender_chance
+	trait = lustful
+	trait = beauty_good_3
+	random_traits_list = {
+		count = 1
+        education_diplomacy_2 = {}
+        education_diplomacy_3 = {}
+        education_diplomacy_4 = {}
+		education_intrigue_2 = {}
+		education_intrigue_3 = {}
+		education_intrigue_4 = {}
+	}
+	random_traits = yes
+}

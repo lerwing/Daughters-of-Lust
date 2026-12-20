@@ -1,0 +1,270 @@
+﻿cdol_unsoul_interaction = {
+    category = interaction_category_hostile
+	interface_priority = 10
+    
+    desc = cdol_unsoul_interaction_desc
+    use_diplomatic_range = yes
+
+    is_shown = {
+        scope:actor = {
+		    cdol_has_succubus_powers_trigger = yes
+            cdol_has_succubus_mastery_trigger = {
+                VALUE = cdol_unsoul_succubus_mastery_level
+            }
+            NOT = { has_character_flag = concealing_succubus_identity }
+        }
+        scope:recipient = {
+		    cdol_has_succubus_powers_trigger = no
+            is_ai = yes # Just so the AI doesn't try to instantly murder a player
+        }
+
+    }
+
+	# is_highlighted = {
+        # cdol_recent_succubus_sex_partner_is_recipient_trigger = yes
+        # scope:actor = {
+            # cdol_has_sexual_power_trigger = {
+                # VALUE = cdol_unsoul_sexual_power_cost
+            # }
+        # }
+	# }
+
+    is_valid_showing_failures_only = {
+        cdol_recent_succubus_sex_partner_is_recipient_trigger = yes
+        scope:actor = {
+            cdol_has_sexual_power_trigger = {
+                VALUE = cdol_unsoul_sexual_power_cost
+            }
+        }
+    }
+    cooldown = { years = 10 }
+    
+    send_option = {
+        is_shown = { scope:actor = { is_ai = no } }
+        flag = unsoul_death
+        localization = unsoul_death_choice
+        current_description = unsoul_death_choice_desc
+    }
+
+    send_option = {
+        is_shown = { scope:recipient = { NOT = { has_trait = incapable } } }
+        flag = unsoul_incapable
+        localization = unsoul_incapable_choice
+        current_description = unsoul_incapable_choice_desc
+    }    
+
+    on_accept = {
+
+        #trigger_event = cdol_unsoul.0001
+        scope:actor = {
+            cdol_lose_sexual_power_effect = {
+                VALUE = cdol_unsoul_sexual_power_cost
+            }
+            #send_interface_toast = {
+            #    title = cdol_unsoul_interaction_notification
+            #    left_icon = scope:actor
+            #    right_icon = scope:recipient
+            #    scope:actor = {
+            #        add_character_modifier = {
+            #            modifier = spouse_health_modifier
+            #            years = 2
+            #        }
+            #    }
+            #    scope:recipient = {
+            #        add_character_modifier = {
+            #            modifier = cdol_life_drained_modifier
+            #            years = 2
+            #        }
+            #    }
+            #}
+            #cdol_drain_stress_impact_effect = {
+            #    VICTIM = scope:recipient
+            #}
+            ## cdol_add_heavy_suspicion_effect = yes
+            #cdol_on_ability_milk_production_effect = yes
+            #scope:recipient = { 
+                #limit = { is_landed = yes }
+                #save_scope_as = landed_unsoul_victim 
+                #random_courtier = {
+                    #limit = {
+                        #is_adult = yes
+                        #has_any_good_relationship_with_character_trigger = { CHARACTER = scope:recipient }
+                    #}
+                    #save_scope_as = unsoul_susser
+                #}
+            #}
+
+            #scope:recipient.location = { save_scope_as = landed_victim_location }
+
+            if = {
+                limit = { always = scope:unsoul_death }
+                scope:actor = {
+                    add_character_modifier = {
+                        modifier = cdol_unsoul_backfire_heavy
+                        years = 10
+                    }
+                    add_character_flag = { 
+                        flag = unsoul_death_performed
+                        years = 10
+                    }
+                    add_secret = {
+                        type = secret_murder
+                        target = scope:recipient
+                    }
+                    cdol_suspicion_counter_effect = {
+                        VALUE = cdol_unsoul_succubus_suspicion
+                    }    
+                }
+                scope:recipient = {
+                    death = { death_reason = death_unsoul }
+                }
+          
+                cdol_on_ability_milk_production_effect = yes
+            }
+
+            if = {
+                limit = { always = scope:unsoul_incapable }
+                scope:actor = {
+                    add_character_modifier = {
+                        modifier = cdol_unsoul_backfire_light
+                        years = 10
+                    }
+                    add_character_flag = { 
+                        flag = unsoul_incapable_performed
+                        years = 10
+                    }
+                    cdol_suspicion_counter_effect = {
+                        VALUE = cdol_unsoul_light_succubus_suspicion
+                    }
+                }
+                scope:recipient = {
+                    add_trait = incapable
+                }
+
+                cdol_on_ability_milk_production_effect = yes
+            }
+            if = {
+                limit = { is_ai = no }
+                set_global_variable = cdol_achievements_08
+            }
+        }
+        # if = {
+            # limit = { scope:landed_unsoul_victim = { is_landed = yes } }
+            # random_list = {
+                # 66 = {}
+                # 33 = {
+                    # modifier = {
+                        # trigger = {
+                            # scope:unsoul_susser = { has_trait = cynical }
+                        # }
+                        # add = 5
+                    # }
+                    # modifier = {
+                        # trigger = {
+                            # scope:unsoul_susser = { has_trait = loyal }
+                        # }
+                        # add = 5
+                    # }
+                    # modifier = {
+                        # trigger = {
+                            # scope:unsoul_susser = { has_trait = paranoid }
+                        # }
+                        # add = 5
+                    # }
+                    # trigger_event = {
+                        # id = cdol_suspicion.0106
+                        # days = { 1 3 }
+                    # }
+                # }
+            # }
+        # }
+    } 
+
+    auto_accept = yes
+
+
+    is_available = {
+        cdol_has_succubus_powers_trigger = yes
+        cdol_has_succubus_mastery_trigger = {
+            VALUE = cdol_unsoul_succubus_mastery_level
+        }
+        is_ai = no
+    }
+
+    ai_will_do = {
+        # They shouldn't always do this.
+        base = -50
+
+        # Obvious factor.
+        opinion_modifier = {
+            opinion_target = scope:recipient
+            multiplier = -1
+        }
+        ai_value_modifier = { ai_honor = -1 }
+        # Traits.
+        ## Disloyal.
+        modifier = {
+            add = 100
+            has_trait = disloyal
+        }
+        ## Ambitious.
+        modifier = {
+            add = 75
+            has_trait = ambitious
+        }
+        ## Arrogant.
+        modifier = {
+            add = 25
+            has_trait = arrogant
+        }
+        ## Fickle.
+        modifier = {
+            add = 25
+            has_trait = fickle
+        }
+        ## Callous.
+        modifier = {
+            add = 25
+            has_trait = callous
+        }
+        ## Compassionate.
+        modifier = {
+            add = -50
+            has_trait = compassionate
+        }
+        ## Humble.
+        modifier = {
+            add = -50
+            has_trait = humble
+        }
+        ## Content.
+        modifier = {
+            add = -100
+            has_trait = content
+        }
+        ## Loyal.
+        modifier = {
+            add = -300
+            has_trait = loyal
+        }
+    }    
+
+    ai_targets = {
+        ai_recipients = liege
+        chance = 1
+    }
+    ai_targets = {
+        ai_recipients = vassals
+        ai_recipients = peer_vassals
+        chance = 0.5
+    }
+    ai_targets = {
+        ai_recipients = courtiers
+        ai_recipients = guests
+        # Friends, wards, etc.
+        ai_recipients = scripted_relations
+        chance = 0.1
+    }
+
+    ai_frequency = 0 # Discourage the AI from killing people willy nilly
+}

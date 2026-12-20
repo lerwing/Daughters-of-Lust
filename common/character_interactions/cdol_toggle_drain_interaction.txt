@@ -1,0 +1,74 @@
+﻿cdol_toggle_drain_interaction = {
+    category = interaction_category_diplomacy
+	interface_priority = 10
+    
+    desc = cdol_toggle_drain_interaction_desc
+    ignores_pending_interaction_block = yes
+
+    is_shown = {
+        scope:actor = {
+		    OR = {
+                cdol_has_succubus_powers_trigger = yes
+                dol_ntls_is_fox_spirit_trigger = yes
+            }
+            NOT = { has_character_flag = concealing_succubus_identity }
+        }
+        scope:recipient = scope:actor
+    }
+
+    send_option = {
+        is_valid = { scope:recipient = { NOT = { has_character_flag = cdol_toggle_drain_manual } } }
+        flag = cdol_toggle_drain_manual
+        localization = cdol_toggle_drain_manual
+        current_description = cdol_toggle_drain_manual_desc
+    }
+
+    send_option = {
+        is_valid = { scope:recipient = { NOT = { has_character_flag = cdol_toggle_drain_auto } } }
+        flag = cdol_toggle_drain_auto
+        localization = cdol_toggle_drain_auto
+        current_description = cdol_toggle_drain_auto_desc
+    }
+
+    send_option = {
+        is_valid = { scope:recipient = { NOT = { has_character_flag = cdol_toggle_drain_never } } }
+        flag = cdol_toggle_drain_never
+        localization = cdol_toggle_drain_never
+        current_description = cdol_toggle_drain_never_desc
+    }
+
+    on_accept = {
+        scope:actor = {
+            if = {
+                limit = { always = scope:cdol_toggle_drain_manual }
+                scope:actor = {
+                    remove_character_flag = cdol_toggle_drain_manual
+                    remove_character_flag = cdol_toggle_drain_auto
+                    remove_character_flag = cdol_toggle_drain_never
+                    add_character_flag = cdol_toggle_drain_manual
+                }
+            }
+
+            if = {
+                limit = { always = scope:cdol_toggle_drain_auto }
+                scope:actor = {
+                    remove_character_flag = cdol_toggle_drain_manual
+                    remove_character_flag = cdol_toggle_drain_auto
+                    remove_character_flag = cdol_toggle_drain_never
+                    add_character_flag = cdol_toggle_drain_auto
+                }
+            }
+
+            if = {
+                limit = { always = scope:cdol_toggle_drain_never }
+                scope:actor = {
+                    remove_character_flag = cdol_toggle_drain_manual
+                    remove_character_flag = cdol_toggle_drain_auto
+                    remove_character_flag = cdol_toggle_drain_never
+                    add_character_flag = cdol_toggle_drain_never
+                }
+            }
+        }
+    }
+    auto_accept = yes
+}

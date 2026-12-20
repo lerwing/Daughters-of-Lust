@@ -1,0 +1,172 @@
+﻿cdol_become_succubus_effect = {
+	if = {
+		limit = {
+			NOT = { has_trait = lustful }
+		}
+		carn_create_personality_replacement_effect = { NEW_TRAIT = lustful }
+		carn_resolve_personality_replacement_effect = yes
+	}
+	if = {
+		limit = { NOT = { has_sexuality = bisexual } }
+		set_sexuality = bisexual
+	}
+	carn_recover_from_all_diseases_effect = yes
+	carn_remove_all_negative_congenital_traits_effect = yes
+	
+	cdol_basic_become_succubus_effect = yes
+}
+
+cdol_become_succubus_tooltip_effect = {
+	if = {
+		limit = {
+			NOT = { has_trait = lustful }
+		}
+		add_trait = lustful
+	}
+	if = {
+		limit = { NOT = { has_sexuality = bisexual } }
+		set_sexuality = bisexual
+	}
+	carn_recover_from_all_diseases_effect = yes
+	carn_remove_all_negative_congenital_traits_effect = yes
+	#cdol_give_succubus_secret_or_trait_effect = yes
+	cdol_give_succubus_secret_effect = yes
+}
+
+cdol_basic_become_succubus_effect = {
+	# for ruler designer characters, we keep changes minimal as we assume that the player likes the character in her current state.
+	cdol_give_succubus_secret_or_trait_effect = yes
+	hidden_effect = {
+		add_character_flag = immune_to_disease
+		add_character_flag = carn_no_pregnancy_complications
+		add_character_flag = carn_lactation_ignores_effective_age
+		set_variable = {
+			name = my_quirk
+			value = flag:lustful
+		}
+		set_variable = {
+			name = cdol_sexual_power
+			value = 0
+		}
+		set_variable = {
+			name = cdol_succubus_mastery_level
+			value = 0
+		}
+		# set_variable = {
+			# name = cdol_succubus_mastery_level_incremental
+			# value = 0
+		# }
+		# set_variable = {
+			# name = cdol_succubus_mastery_seasoned_level
+			# value = 0
+		# }
+		add_character_flag = cdol_succubus_initialized
+		add_character_flag = cdol_toggle_drain_manual
+	}
+	# Variable tracking
+	if = {
+		limit = {
+			NOT = { any_owned_story = { type = dol_succubus_story } }
+		}
+		create_story = dol_succubus_story
+	}
+	# Variable tracking
+	if = {
+		limit = { dynasty = { has_dynasty_perk = cdol_lustborn_progeny_3 } }
+		custom_tooltip = {
+			text = cdol_lustborn_progeny_3_effect
+			set_variable = {
+				name = cdol_succubus_mastery_level
+				value = 20
+			}
+			# set_variable = {
+				# name = cdol_succubus_mastery_level_incremental
+				# value = 20
+			# }
+			cdol_refresh_succubus_mastery_scaled_effect = yes
+		}
+	}
+	if = {
+		limit = {
+			cdol_faith_has_negative_attitude_towards_succubi_trigger = no
+			NOT = { has_character_flag = outerworld_origin_courtier }
+		} # Optional choice for witchcraft-accepted rulers to conceal
+		trigger_event = {
+			id = cdol_transformation.0002
+			days = 1
+		}
+	}
+	cdol_succubus_lords_law_effect = yes
+}
+
+cdol_give_succubus_secret_or_trait_effect = {
+	save_temporary_scope_as = succubus_character
+	if = {
+		limit = {
+			cdol_is_succubus_trigger = no
+		}
+		if = {
+			limit = {
+				trait_is_shunned_or_criminal_in_my_or_lieges_rite_trigger = { TRAIT = trait:witch GENDER_CHARACTER = scope:succubus_character }
+			}
+			add_secret = {
+				type = cdol_secret_succubus
+			}
+		}
+		else = {
+			add_trait = cdol_succubus
+		}
+	}	
+}
+
+cdol_give_succubus_secret_effect = {
+	save_temporary_scope_as = succubus_character
+	if = {
+		limit = {
+			cdol_is_succubus_trigger = no
+		}
+		add_secret = {
+			type = cdol_secret_succubus
+		}
+	}	
+}
+
+# 0.18 - refresh scripted effect as succubus mastery is now a scaled modifier
+cdol_refresh_succubus_mastery_scaled_effect = {
+	hidden_effect = { remove_character_modifier = cdol_succubus_mastery }
+	add_character_modifier = cdol_succubus_mastery
+	# 0.18.6 - move the cheevos over 'ere
+	hidden_effect = {
+		if = { # Cheevos
+			limit = {
+				var:cdol_succubus_mastery_level >= 100
+				is_ai = no
+			}
+			set_global_variable = cdol_achievements_03
+		}
+	}
+}
+
+cdol_succubus_lords_law_effect = {
+	if = {
+		limit = {
+			OR = {
+				culture = { has_cultural_parameter = cdol_succubus_lords_sexual_tributary }
+				trigger_if = {
+					limit = { is_independent_ruler = no }
+					liege.culture ?= { has_cultural_parameter = cdol_succubus_lords_sexual_tributary }
+				}
+			}
+			highest_held_title_tier >= tier_duchy
+			is_landed = yes
+		}
+		add_realm_law = ius_carnalis
+	}
+}
+
+# Same as cdol_refresh_succubus_mastery_scaled_effect, but only for debug purposes
+dol_debug_set_succubus_mastery_effect = {
+	set_variable = { name = cdol_succubus_mastery_level value = $LEVEL$ }
+	hidden_effect = { remove_character_modifier = cdol_succubus_mastery }
+	add_character_modifier = cdol_succubus_mastery
+}

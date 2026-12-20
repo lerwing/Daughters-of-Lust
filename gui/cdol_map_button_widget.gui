@@ -1,0 +1,127 @@
+﻿widget = {
+	name = "cdol_succubus_map_widget"
+	parentanchor = bottom|right
+	widgetanchor = bottom|right
+	position = { -620 0 }
+	size = { 50 50 }
+	visible = "[Or( IsObserver, And( And( And( Not( IsPauseMenuShown ), IsDefaultGUIMode ), GetPlayer.IsValid), GetPlayer.HasTrait( GetTrait( 'cdol_succubus' ) )))]"
+	layer = bottom
+
+	# background = {
+		# texture = "gfx/interface/icons/flat_icons/cdol_flat_bg.dds"
+	# }
+
+	CustomMapModeLegends_CDOL = {}
+
+	button_hud_character_downbar = {
+		name = "cdol_open_map_button"
+		tooltip = "CDOL_OPEN_MAP_TOOLTIP"
+		parentanchor = center
+		size = { 50 50 }
+		visible = "[And(Or( IsObserver, And( GetPlayer.IsValid, GetPlayer.HasTrait( GetTrait( 'cdol_succubus' ) ))),Not(IsMapMode('cdol_mapmode')))]"
+		highlight_icon = {
+			parentanchor = center
+			position = { 0 0 }
+			size = { 50 50 }
+			texture = "gfx/interface/icons/cdol_map_icon.dds"
+			scale = 0.8
+			glow = {
+				color = { 0 0 0 0.8 }
+				glow_radius = 3
+				using = Glow_Standard
+			}
+		}
+
+		using = tooltip_above
+
+		onclick = "[SetMapMode('cdol_mapmode')]"
+		onclick = "[GetScriptedGui('cdol_mapmode').Execute(GuiScope.End)]"
+		down = "[And( GetScriptedGui('cdol_mapmode').IsShown(GuiScope.End), IsMapMode('cdol_mapmode') )]"
+		enabled = "[Not(IsMapMode('cdol_mapmode'))]"
+	}
+
+	button_hud_character_downbar = {
+		name = "cdol_close_map_button"
+		tooltip = "CDOL_OPEN_MAP_TOOLTIP"
+		parentanchor = center
+		size = { 50 50 }
+		visible = "[And(Or( IsObserver, And( GetPlayer.IsValid, GetPlayer.HasTrait( GetTrait( 'cdol_succubus' ) ))),IsMapMode('cdol_mapmode'))]"
+		highlight_icon = {
+			parentanchor = center
+			position = { 0 0 }
+			size = { 50 50 }
+			texture = "gfx/interface/icons/cdol_map_icon.dds"
+			scale = 0.8
+			glow = {
+				color = { 0.8 0.2 0.7 1 }
+				glow_radius = 2
+				using = Glow_Standard
+			}
+		}
+
+		using = tooltip_above
+
+		onclick = "[SetMapMode('realms')]"
+		down = "[IsMapMode('realms')]"
+		enabled = "[IsMapMode('cdol_mapmode')]"
+	}
+}
+
+types CdolCustomHUD {
+	type button_hud_character_downbar = button_normal {
+		effectname = "NoHighlight"
+		using = Animation_ShowHide_Quick
+
+		framesize = { 103 102}
+		size = { 52 52 }
+		texture = "gfx/interface/skinned/button_hud_character_bar.dds"
+		using = tooltip_ne
+
+		state = {
+			name = _show
+			# frame = 1
+			position_x = 0
+
+			using = Animation_FadeIn_Quick
+			#duration = 0.25
+		}
+
+		state = {
+			name = _hide
+			using = Animation_FadeOut_Standard
+		}
+
+		state = {
+			name = _mouse_hierarchy_enter
+			frame = 2
+			position_y = 3
+
+			using = Animation_Curve_Default
+			duration = 0.1
+		}
+
+		state = {
+			name = _mouse_leave
+			frame = 1
+			position_y = 0
+
+			using = Animation_Curve_Default
+			duration = 0.25
+		}
+
+		state = {
+			name = _mouse_press
+			frame = 3
+			position_y = 3
+		}
+
+		state = {
+			name = _mouse_release
+			frame = 2
+			position_y = 0
+
+			using = Animation_Curve_Default
+			duration = 0.25
+		}
+	}
+}

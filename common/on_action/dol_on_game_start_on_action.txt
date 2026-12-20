@@ -1,0 +1,66 @@
+﻿on_game_start = {
+	on_actions = {
+		dol_bookmark_on_game_start_setup
+	}
+}
+# 
+dol_bookmark_on_game_start_setup = {
+	trigger = { has_game_rule = cdol_game_setting_vanilla }
+	effect = {
+		# Asena
+		## Makes you a nomad if you have KotS
+		character:dol_ashina_asena = { set_house = dynasty:12269.dynasty_founder.house }
+		if = {
+			limit = { has_dlc_feature = khans_of_the_steppe }
+			random_ruler ?= {
+				limit = {
+					any_sub_realm_county = { this = province:1424.county }
+					highest_held_title_tier <= tier_kingdom
+				}
+				save_scope_as = suyab_guy
+			}
+			
+			if = {
+				limit = { exists = scope:suyab_guy }
+				character:dol_ashina_asena = { save_scope_as = asena }
+				if = {
+					limit = {
+						province:1424.county.holder != scope:suyab_guy
+					}
+					scope:suyab_guy = { get_title = province:1424.county }
+				}
+				province:1424.county = { save_scope_as = target }
+				create_title_and_vassal_change = {
+					type = usurped
+					save_scope_as = title_change
+				}
+				province:1424.county = {
+					add_to_list = purchased_titles
+				}
+				province:1424.county = {
+					change_title_holder = {
+						holder = character:dol_ashina_asena
+						change = scope:title_change
+					}
+				}
+				resolve_title_and_vassal_change = scope:title_change
+				scope:asena = {
+					if = {
+						limit = { 
+							has_dlc_feature = khans_of_the_steppe
+							NOT = { has_government = nomad_government } 
+						}
+					}
+					change_government = nomad_government
+				}
+			}
+		}
+		# Adventurer otherwise
+		else_if = {
+			limit = { 
+				NOT = { has_dlc_feature = khans_of_the_steppe }
+			}
+			# Nothing happens - Asena is already an adventurer in code
+		}
+	}
+}

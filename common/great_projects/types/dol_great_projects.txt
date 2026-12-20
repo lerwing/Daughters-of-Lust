@@ -1,0 +1,769 @@
+﻿@msg_completion_effect_generic = "event:/DLC/EP4/SFX/Stingers/China/tgp_mx_sting_finishing_great_project_generic"
+
+@great_project_default_icon = "gfx/interface/icons/great_projects/_default.dds"
+
+@babylon_illustration = "gfx/interface/illustrations/decisions/decision_cdol_babylon.dds"
+@default_illustration = "gfx/interface/illustrations/great_projects/asia_great_project_default.dds"
+
+babylon_hanging_gardens = {
+	icon = {
+		reference = @great_project_default_icon
+	}
+	illustration = {
+		reference = @babylon_illustration
+	}
+
+	name = {
+		desc = great_project_type_babylon_hanging_gardens
+	}
+
+	is_important = yes
+	is_shown = {
+		OR = {
+			cdol_is_succubus_trigger = yes
+			rite = { dol_is_lilithist_faith_in_general = yes }
+		}
+		province:4826 = { has_great_district = no } # al-Hila / Babylon
+		title:c_kufa.holder = root
+		NOT = { is_planning_great_project = babylon_hanging_gardens }
+	}
+
+	is_valid = {
+		province:4826.barony.holder = {
+			OR = {
+				cdol_is_succubus_trigger = yes
+				rite = { dol_is_lilithist_faith_in_general = yes }
+			}
+		}
+	}
+
+	can_start_planning = {
+		province:4826 = { has_great_district = no } # al-Hila / Babylon
+		NOT = { is_planning_great_project = babylon_hanging_gardens }
+		piety_level >= medium_piety_level
+		legitimacy_level >= 3
+		is_independent_ruler = yes
+	}
+
+	cost = {
+		# we pass the price onto components
+		gold = 2500
+		prestige = 2500
+	}
+	owner = province_owner
+
+	construction_time = very_slow_construction_time
+
+	contributor_cooldown = standard_contributor_cooldown_value
+
+	on_plan_build = {
+		scope:owner = {
+			#Memory
+			# create_character_memory = {
+				# type = started_planning_mandala_capital_memory
+				# participants = { founder = scope:owner }
+			# }
+			# scope:new_memory ?= {
+				# set_variable = {
+					# name = mandala_capital_planned_location
+					# value = scope:province
+				# }
+				# if = {
+					# limit = { exists = var:mandala_capital_planned_location }
+					# #To prevent 'unused except in loc' errors :catto:
+				# }
+			# }
+		}
+	}
+
+	on_complete = {
+		scope:owner = {
+			province:4826 = {
+				set_great_district = cdol_hanging_gardens_great_project
+				add_travel_point_of_interest = poi_dol_hanging_gardens
+				if = {
+					limit = { has_dlc_feature = coronations }
+					hidden_effect = { add_province_modifier = coronation_tradition_modifier }
+				}
+			}
+			#Owner rewards
+			#show_as_tooltip = { mandala_owner_reward_01_effect = yes }
+			#Memory
+			# create_character_memory = {
+				# type = completed_first_mandala_capital_memory
+				# participants = { founder = scope:founder }
+			# }
+			# scope:new_memory ?= {
+				# set_variable = {
+					# name = mandala_capital_location
+					# value = scope:province
+				# }
+				# if = {
+					# limit = { exists = var:mandala_capital_location }
+					# #To prevent 'unused except in loc' errors :catto:
+				# }
+			# }
+		}
+		#Tally the rewards
+		scope:great_project ?= {
+			#Stone Foundations
+			determine_if_contributed_and_save_scope_effect = { CONTRIBUTION = stone_foundations }
+			#Brick Walls
+			determine_if_contributed_and_save_scope_effect = { CONTRIBUTION = brick_walls }
+			#Aqueducts & Canals
+			determine_if_contributed_and_save_scope_effect = { CONTRIBUTION = aqueducts_and_canals }
+			#Workforce
+			determine_if_contributed_and_save_scope_effect = { CONTRIBUTION = work_force }
+			#Walkways & Pathways
+			determine_if_contributed_and_save_scope_effect = { CONTRIBUTION = walkways_and_pathways }
+			#Ornate reliefs
+			determine_if_contributed_and_save_scope_effect = { CONTRIBUTION = ornate_reliefs }
+			#Fruit trees
+			determine_if_contributed_and_save_scope_effect = { CONTRIBUTION = fruit_trees }
+			#Woody trees
+			determine_if_contributed_and_save_scope_effect = { CONTRIBUTION = woody_trees }
+			#Floral gardens
+			determine_if_contributed_and_save_scope_effect = { CONTRIBUTION = floral_gardens }
+			# Automatic Sluice Gates
+			determine_if_contributed_and_save_scope_effect = { CONTRIBUTION = automatic_sluice_gates }
+			# Bountiful Orchards
+			determine_if_contributed_and_save_scope_effect = { CONTRIBUTION = bountiful_orchards }
+			# Lush Trees
+			determine_if_contributed_and_save_scope_effect = { CONTRIBUTION = abundant_woody_trees }
+			# Exotic Flowers
+			determine_if_contributed_and_save_scope_effect = { CONTRIBUTION = exotic_flowers }			
+		}
+		#Dole out some rewards!
+		gather_contributors_in_list_effect = yes
+		every_in_list = {
+			list = contributors_to_reward
+			if = {
+				limit = { this = scope:owner }
+				# todo: clone event
+				trigger_event = cdol_building.0100
+			}
+			else = {
+				if = {
+					limit = { 
+						scope:owner = { is_ai = yes }
+					}
+					show_as_tooltip = { 
+						mandala_contributor_opinion_reward_effect = { OVERLORD = scope:owner }
+					}
+				}
+				# todo: clone event
+				trigger_event = cdol_building.0110
+			}
+		}
+	}
+
+	on_cancel = {
+		scope:owner = {
+			add_prestige = massive_prestige_loss
+		}
+		every_contribution = {
+			limit = {
+				contribution_is_funded = yes
+			}
+			contributor = {
+				if = {
+					limit = {
+						this != scope:owner
+						this != scope:founder
+					}
+					add_to_list = contributors_to_disappoint	
+				}
+			}
+		}
+		every_in_list = {
+			list = contributors_to_disappoint
+			add_opinion = {
+				modifier = wasted_our_efforts
+				target = scope:owner
+				opinion = -50
+			}
+		}
+	}
+
+	on_start_build = { 
+		scope:owner = {
+			add_legitimacy_effect = { LEGITIMACY = minor_legitimacy_gain }
+		}
+		scope:great_project = {
+			every_contribution = {
+				limit = {
+					contribution_is_funded = yes
+				}
+				contributor = {
+					add_prestige = minor_prestige_value 
+				}	
+			}
+		}
+	}
+
+	invite_interaction = request_great_project_contribution_interaction
+
+	allowed_contributor_filter = {
+		owner = yes
+		tributaries = yes
+		vassals = yes
+	}
+
+	project_contributions = {
+
+		stone_foundations = {
+			contributor_is_valid = { highest_held_title_tier > tier_barony }
+
+			cost = {
+				gold = {
+					value = great_project_base_contribution_cost
+				}
+			}
+
+			contributor_cooldown = individual_contribution_cooldown_value
+
+			on_complete = {
+				show_as_tooltip = { dol_gp_contributor_stone_foundations_reward_effect = yes }
+			}
+			ai_check_interval_by_tier = {							
+				barony = 0
+				county = 12
+				duchy = 12
+				kingdom = 6
+				empire = 6
+				hegemony = 6
+			}
+			ai_will_do = {
+				value = 100
+				if = {
+					limit = {
+						is_tributary = yes
+						overlord = { has_realm_law_flag = tributaries_more_likely_to_contribute_to_GPs }
+					}
+					multiply = 2
+				}
+			}
+		}
+
+		brick_walls = {
+			contributor_is_valid = { highest_held_title_tier > tier_barony }
+
+			cost = {
+				gold = {
+					value = great_project_base_contribution_cost
+				}
+				prestige = {
+					if = {
+						limit = { is_ai = yes }
+						value = 0
+					}
+					else = { value = mandala_contribution_high_piety_cost }
+				}
+			}
+
+			contributor_cooldown = individual_contribution_cooldown_value
+
+			on_complete = {
+				show_as_tooltip = { dol_gp_contributor_brick_walls_reward_effect = yes }
+			}
+			ai_check_interval_by_tier = {							
+				barony = 0
+				county = 12
+				duchy = 12
+				kingdom = 6
+				empire = 6
+				hegemony = 6
+			}
+			ai_will_do = {
+				value = 100
+				if = {
+					limit = {
+						is_tributary = yes
+						overlord = { has_realm_law_flag = tributaries_more_likely_to_contribute_to_GPs }
+					}
+					multiply = 2
+				}
+			}
+		}
+
+		aqueducts_and_canals = {
+			contributor_is_valid = { highest_held_title_tier > tier_barony }
+
+			cost = {
+				gold = {
+					value = great_project_base_contribution_cost
+				}
+				prestige = {
+					if = {
+						limit = { is_ai = yes }
+						value = 0
+					}
+					else = { value = mandala_contribution_low_piety_cost }
+				}
+			}
+
+			contributor_cooldown = individual_contribution_cooldown_value
+
+			on_complete = {
+				show_as_tooltip = { dol_gp_contributor_aqueducts_and_canals_reward_effect = yes }
+			}
+			ai_check_interval_by_tier = {							
+				barony = 0
+				county = 12
+				duchy = 12
+				kingdom = 6
+				empire = 6
+				hegemony = 6
+			}
+			ai_will_do = {
+				value = 100
+				if = {
+					limit = {
+						is_tributary = yes
+						overlord = { has_realm_law_flag = tributaries_more_likely_to_contribute_to_GPs }
+					}
+					multiply = 2
+				}
+			}
+		}
+
+		work_force = {
+			contributor_is_valid = { highest_held_title_tier > tier_barony }
+
+			cost = {
+				prestige = {
+					if = {
+						limit = { is_ai = yes }
+						value = 0
+					}
+					else = { value = mandala_contribution_high_piety_cost }
+				}
+			}
+
+			contributor_cooldown = individual_contribution_cooldown_value
+
+			on_complete = {
+				show_as_tooltip = { mandala_contributor_work_force_reward_effect = yes }
+			}
+			ai_check_interval_by_tier = {							
+				barony = 0
+				county = 12
+				duchy = 12
+				kingdom = 6
+				empire = 6
+				hegemony = 6
+			}
+			ai_will_do = {
+				value = 100
+				if = {
+					limit = {
+						is_tributary = yes
+						overlord = { has_realm_law_flag = tributaries_more_likely_to_contribute_to_GPs }
+					}
+					multiply = 2
+				}
+			}
+		}
+
+		walkways_and_pathways = {
+			# is_required = no
+
+			contributor_is_valid = { highest_held_title_tier > tier_barony }
+
+			cost = { 
+				prestige = {
+					if = {
+						limit = { is_ai = yes }
+						value = 0
+					}
+					else = { value = mandala_contribution_high_piety_cost }
+				}
+			}
+
+			contributor_cooldown = individual_contribution_cooldown_value
+
+			on_complete = {
+				show_as_tooltip = { dol_gp_contributor_walkways_and_pathways_reward_effect = yes }
+			}
+			ai_check_interval_by_tier = {							
+				barony = 0
+				county = 12
+				duchy = 12
+				kingdom = 6
+				empire = 6
+				hegemony = 6
+			}
+			ai_will_do = {
+				value = 50
+				if = {
+					limit = {
+						is_tributary = yes
+						overlord = { has_realm_law_flag = tributaries_more_likely_to_contribute_to_GPs }
+					}
+					multiply = 2
+				}
+			}
+		}
+
+		ornate_reliefs = {
+			# is_required = no
+
+			contributor_is_valid = { highest_held_title_tier > tier_barony }
+
+			cost = {
+				gold = {
+					value = great_project_base_contribution_cost
+				}
+			}
+
+			contributor_cooldown = individual_contribution_cooldown_value
+
+			on_complete = {
+				show_as_tooltip = { mandala_contributor_ornate_reliefs_reward_effect = yes }
+			}
+			ai_check_interval_by_tier = {							
+				barony = 0
+				county = 12
+				duchy = 12
+				kingdom = 6
+				empire = 6
+				hegemony = 6
+			}
+			ai_will_do = {
+				value = 50
+				if = {
+					limit = {
+						is_tributary = yes
+						overlord = { has_realm_law_flag = tributaries_more_likely_to_contribute_to_GPs }
+					}
+					multiply = 2
+				}
+			}
+		}
+
+		fruit_trees = {
+			# is_required = no
+
+			contributor_is_valid = { highest_held_title_tier > tier_barony }
+
+			cost = {
+				gold = {
+					value = great_project_base_contribution_cost
+				}
+				prestige = {
+					if = {
+						limit = { is_ai = yes }
+						value = 0
+					}
+					else = { value = mandala_contribution_high_piety_cost }
+				}
+			}
+
+			contributor_cooldown = individual_contribution_cooldown_value
+
+			on_complete = {
+				show_as_tooltip = { dol_gp_contributor_fruit_trees_reward_effect = yes }
+			}
+			ai_check_interval_by_tier = {							
+				barony = 0
+				county = 12
+				duchy = 12
+				kingdom = 6
+				empire = 6
+				hegemony = 6
+			}
+			ai_will_do = {
+				value = 50
+				if = {
+					limit = {
+						is_tributary = yes
+						overlord = { has_realm_law_flag = tributaries_more_likely_to_contribute_to_GPs }
+					}
+					multiply = 2
+				}
+			}
+		}
+
+		woody_trees = {
+			# is_required = no
+
+			contributor_is_valid = { highest_held_title_tier > tier_barony }
+
+			cost = {
+				gold = {
+					value = great_project_base_contribution_cost
+				}
+				prestige = {
+					if = {
+						limit = { is_ai = yes }
+						value = 0
+					}
+					else = { value = mandala_contribution_high_piety_cost }
+				}
+			}
+
+
+			contributor_cooldown = individual_contribution_cooldown_value
+
+			on_complete = {
+				show_as_tooltip = { dol_gp_contributor_woody_trees_reward_effect = yes }
+			}
+			ai_check_interval_by_tier = {							
+				barony = 0
+				county = 12
+				duchy = 12
+				kingdom = 6
+				empire = 6
+				hegemony = 6
+			}
+			ai_will_do = {
+				value = 50
+				if = {
+					limit = {
+						is_tributary = yes
+						overlord = { has_realm_law_flag = tributaries_more_likely_to_contribute_to_GPs }
+					}
+					multiply = 2
+				}
+			}
+		}
+
+		floral_gardens = {
+			# is_required = no
+
+			contributor_is_valid = { highest_held_title_tier > tier_barony }
+
+			cost = {
+				gold = {
+					value = great_project_base_contribution_cost
+				}
+				prestige = {
+					if = {
+						limit = { is_ai = yes }
+						value = 0
+					}
+					else = { value = mandala_contribution_high_piety_cost }
+				}
+			}
+
+
+			contributor_cooldown = individual_contribution_cooldown_value
+
+			on_complete = {
+				show_as_tooltip = { dol_gp_contributor_floral_gardens_reward_effect = yes }
+			}
+			ai_check_interval_by_tier = {							
+				barony = 0
+				county = 12
+				duchy = 12
+				kingdom = 6
+				empire = 6
+				hegemony = 6
+			}
+			ai_will_do = {
+				value = 50
+				if = {
+					limit = {
+						is_tributary = yes
+						overlord = { has_realm_law_flag = tributaries_more_likely_to_contribute_to_GPs }
+					}
+					multiply = 2
+				}
+			}
+		}
+
+		# optional
+
+		automatic_sluice_gates = {
+			is_required = no
+			contributor_is_valid = { 
+				highest_held_title_tier > tier_barony 
+				learning >= 12
+			}
+
+			cost = {
+				gold = great_project_base_contribution_cost
+				prestige = {
+					if = {
+						limit = { is_ai = yes }
+						value = 0
+					}
+					else = { value = mandala_contribution_low_piety_cost }
+				}
+			}
+
+			contributor_cooldown = individual_contribution_cooldown_value
+
+			on_complete = {
+				show_as_tooltip = { dol_gp_contributor_automatic_sluice_gates_reward_effect = yes }
+			}
+			ai_check_interval_by_tier = {							
+				barony = 0
+				county = 12
+				duchy = 12
+				kingdom = 6
+				empire = 6
+				hegemony = 6
+			}
+			ai_will_do = {
+				value = 100
+				if = {
+					limit = {
+						is_tributary = yes
+						overlord = { has_realm_law_flag = tributaries_more_likely_to_contribute_to_GPs }
+					}
+					multiply = 2
+				}
+			}
+		}
+
+		bountiful_orchards = {
+			is_required = no
+
+			contributor_is_valid = { highest_held_title_tier > tier_barony }
+
+			cost = {
+				gold = {
+					value = great_project_base_contribution_cost
+				}
+				prestige = {
+					if = {
+						limit = { is_ai = yes }
+						value = 0
+					}
+					else = { value = mandala_contribution_high_piety_cost }
+				}
+			}
+
+			contributor_cooldown = individual_contribution_cooldown_value
+
+			on_complete = {
+				show_as_tooltip = { dol_gp_contributor_bountiful_orchards_reward_effect = yes }
+			}
+			ai_check_interval_by_tier = {							
+				barony = 0
+				county = 12
+				duchy = 12
+				kingdom = 6
+				empire = 6
+				hegemony = 6
+			}
+			ai_will_do = {
+				value = 50
+				if = {
+					limit = {
+						is_tributary = yes
+						overlord = { has_realm_law_flag = tributaries_more_likely_to_contribute_to_GPs }
+					}
+					multiply = 2
+				}
+			}
+		}
+
+		abundant_woody_trees = {
+			is_required = no
+
+			contributor_is_valid = { highest_held_title_tier > tier_barony }
+
+			cost = {
+				gold = {
+					value = great_project_base_contribution_cost
+				}
+				prestige = {
+					if = {
+						limit = { is_ai = yes }
+						value = 0
+					}
+					else = { value = mandala_contribution_high_piety_cost }
+				}
+			}
+
+
+			contributor_cooldown = individual_contribution_cooldown_value
+
+			on_complete = {
+				show_as_tooltip = { dol_gp_contributor_abundant_woody_trees_reward_effect = yes }
+			}
+			ai_check_interval_by_tier = {							
+				barony = 0
+				county = 12
+				duchy = 12
+				kingdom = 6
+				empire = 6
+				hegemony = 6
+			}
+			ai_will_do = {
+				value = 50
+				if = {
+					limit = {
+						is_tributary = yes
+						overlord = { has_realm_law_flag = tributaries_more_likely_to_contribute_to_GPs }
+					}
+					multiply = 2
+				}
+			}
+		}
+
+		exotic_flowers = {
+			is_required = no
+
+			contributor_is_valid = { highest_held_title_tier > tier_barony }
+
+			cost = {
+				gold = {
+					value = great_project_base_contribution_cost
+				}
+				prestige = {
+					if = {
+						limit = { is_ai = yes }
+						value = 0
+					}
+					else = { value = mandala_contribution_high_piety_cost }
+				}
+			}
+
+			contributor_cooldown = individual_contribution_cooldown_value
+
+			on_complete = {
+				show_as_tooltip = { dol_gp_contributor_exotic_flowers_reward_effect = yes }
+			}
+			ai_check_interval_by_tier = {							
+				barony = 0
+				county = 12
+				duchy = 12
+				kingdom = 6
+				empire = 6
+				hegemony = 6
+			}
+			ai_will_do = {
+				value = 50
+				if = {
+					limit = {
+						is_tributary = yes
+						overlord = { has_realm_law_flag = tributaries_more_likely_to_contribute_to_GPs }
+					}
+					multiply = 2
+				}
+			}
+		}
+	}
+
+	ai_target_quick_trigger = {
+		adult = yes
+		#government_type = { mandala_government }
+		rank = empire
+	}
+	ai_check_interval_by_tier = {							
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 60
+		empire = 60
+		hegemony = 60
+	}
+	ai_will_do = {
+		value = 1000
+	}
+
+	completion_sound_effect = @msg_completion_effect_generic
+}

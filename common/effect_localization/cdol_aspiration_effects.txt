@@ -1,0 +1,287 @@
+﻿CDOL_CONTROLLED_CELTIC_CULTURE_PROVINCES_FRANCIA = {
+	first = cdol_controlled_celtic_culture_provinces_francia_tt
+	first_past = cdol_controlled_celtic_culture_provinces_francia_tt
+	third = cdol_controlled_celtic_culture_provinces_francia_tt
+	third_past = cdol_controlled_celtic_culture_provinces_francia_tt
+	global = cdol_controlled_celtic_culture_provinces_francia_tt
+	global_past = cdol_controlled_celtic_culture_provinces_francia_tt
+}
+
+CDOL_CONTROLLED_CELTIC_CULTURE_PROVINCES_BRITANNIA = {
+	first = cdol_controlled_celtic_culture_provinces_britannia_tt
+	first_past = cdol_controlled_celtic_culture_provinces_britannia_tt
+	third = cdol_controlled_celtic_culture_provinces_britannia_tt
+	third_past = cdol_controlled_celtic_culture_provinces_britannia_tt
+	global = cdol_controlled_celtic_culture_provinces_britannia_tt
+	global_past = cdol_controlled_celtic_culture_provinces_britannia_tt
+}
+
+CDOL_CONTROLLED_CELTIC_CULTURE_PROVINCES_IRELAND = {
+	first = cdol_controlled_celtic_culture_provinces_ireland_tt
+	first_past = cdol_controlled_celtic_culture_provinces_ireland_tt
+	third = cdol_controlled_celtic_culture_provinces_ireland_tt
+	third_past = cdol_controlled_celtic_culture_provinces_ireland_tt
+	global = cdol_controlled_celtic_culture_provinces_ireland_tt
+	global_past = cdol_controlled_celtic_culture_provinces_ireland_tt
+}
+
+CDOL_CONTROLLED_CELTIC_CULTURE_PROVINCES_SCOTLAND = {
+	first = cdol_controlled_celtic_culture_provinces_scotland_tt
+	first_past = cdol_controlled_celtic_culture_provinces_scotland_tt
+	third = cdol_controlled_celtic_culture_provinces_scotland_tt
+	third_past = cdol_controlled_celtic_culture_provinces_scotland_tt
+	global = cdol_controlled_celtic_culture_provinces_scotland_tt
+	global_past = cdol_controlled_celtic_culture_provinces_scotland_tt
+}
+
+CDOL_CONTROLLED_CELTIC_RELIGION_PROVINCES_IRELAND = {
+	first = cdol_completely_converted_ireland
+	first_past = cdol_completely_converted_ireland
+	third = cdol_completely_converted_ireland
+	third_past = cdol_completely_converted_ireland
+	global = cdol_completely_converted_ireland
+	global_past = cdol_completely_converted_ireland
+}
+
+CDOL_CONTROLLED_CELTIC_RELIGION_PROVINCES_SCOTLAND = {
+	first = cdol_completely_converted_scotland
+	first_past = cdol_completely_converted_scotland
+	third = cdol_completely_converted_scotland
+	third_past = cdol_completely_converted_scotland
+	global = cdol_completely_converted_scotland
+	global_past = cdol_completely_converted_scotland
+}
+
+CDOL_CONTROLLED_CELTIC_RELIGION_PROVINCES_BRITAIN = {
+	first = cdol_completely_converted_britain
+	first_past = cdol_completely_converted_britain
+	third = cdol_completely_converted_britain
+	third_past = cdol_completely_converted_britain
+	global = cdol_completely_converted_britain
+	global_past = cdol_completely_converted_britain
+}
+
+CDOL_SUCCESSFULLY_REGALLED_KING = {
+	first = cdol_regalled_kings
+	first_past = cdol_regalled_kings
+	third = cdol_regalled_kings
+	third_past = cdol_regalled_kings
+	global = cdol_regalled_kings
+	global_past = cdol_regalled_kings
+}
+
+CDOL_SUCCESSFULLY_REGALLED_EMPEROR = {
+	first = cdol_regalled_emperors
+	first_past = cdol_regalled_emperors
+	third = cdol_regalled_emperors
+	third_past = cdol_regalled_emperors
+	global = cdol_regalled_emperors
+	global_past = cdol_regalled_emperors
+}
+
+CDOL_COMPLETELY_CONTROLS_IRELAND = {
+	first = cdol_completely_controls_ireland_reason
+	first_past = cdol_completely_controls_ireland_reason
+	third = cdol_completely_controls_ireland_reason
+	third_past = cdol_completely_controls_ireland_reason
+	global = cdol_completely_controls_ireland_reason
+	global_past = cdol_completely_controls_ireland_reason
+}
+
+CDOL_COMPLETELY_CONTROLS_BRITTANY = {
+	first = cdol_completely_controls_brittany_reason
+	first_past = cdol_completely_controls_brittany_reason
+	third = cdol_completely_controls_brittany_reason
+	third_past = cdol_completely_controls_brittany_reason
+	global = cdol_completely_controls_brittany_reason
+	global_past = cdol_completely_controls_brittany_reason
+}
+
+CDOL_BYZANTINE_EMPEROR_LOVER = {
+	first = cdol_lovers_with_byz_reason
+	first_past = cdol_lovers_with_byz_reason
+	third = cdol_lovers_with_byz_reason
+	third_past = cdol_lovers_with_byz_reason
+	global = cdol_lovers_with_byz_reason
+	global_past = cdol_lovers_with_byz_reason	
+}
+
+CDOL_PERSONALLY_HOLDS_CAIRO_REASON = {
+	first = cdol_personally_holds_cairo_reason
+	first_past = cdol_personally_holds_cairo_reason
+	third = cdol_personally_holds_cairo_reason
+	third_past = cdol_personally_holds_cairo_reason
+	global = cdol_personally_holds_cairo_reason
+	global_past = cdol_personally_holds_cairo_reason
+}
+
+CDOL_PERSONALLY_HOLDS_ALEXANDRIA_REASON = {
+	first = cdol_personally_holds_alexandria_reason
+	first_past = cdol_personally_holds_alexandria_reason
+	third = cdol_personally_holds_alexandria_reason
+	third_past = cdol_personally_holds_alexandria_reason
+	global = cdol_personally_holds_alexandria_reason
+	global_past = cdol_personally_holds_alexandria_reason
+}
+
+CDOL_FAITH_IS_SERPENTINE_REASON = {
+	first = cdol_serpentine_faith_reason
+	first_past = cdol_serpentine_faith_reason
+	third = cdol_serpentine_faith_reason
+	third_past = cdol_serpentine_faith_reason
+	global = cdol_serpentine_faith_reason
+	global_past = cdol_serpentine_faith_reason
+}
+
+CDOL_FAITH_IS_EOSPHOROS_HELLENISM_REASON = {
+	first = cdol_eosphoros_or_hellenism_reason
+	first_past = cdol_eosphoros_or_hellenism_reason
+	third = cdol_eosphoros_or_hellenism_reason
+	third_past = cdol_eosphoros_or_hellenism_reason
+	global = cdol_eosphoros_or_hellenism_reason
+	global_past = cdol_eosphoros_or_hellenism_reason
+}
+
+CDOL_COMPLETELY_CONTROLS_STRYMON = {
+	first = cdol_completely_controls_strymon_reason
+	first_past = cdol_completely_controls_strymon_reason
+	third = cdol_completely_controls_strymon_reason
+	third_past = cdol_completely_controls_strymon_reason
+	global = cdol_completely_controls_strymon_reason
+	global_past = cdol_completely_controls_strymon_reason	
+}
+
+CDOL_COMPLETELY_CONTROLS_AEGEAN_ISLANDS = {
+	first = cdol_completely_controls_aegean_islands_reason
+	first_past = cdol_completely_controls_aegean_islands_reason
+	third = cdol_completely_controls_aegean_islands_reason
+	third_past = cdol_completely_controls_aegean_islands_reason
+	global = cdol_completely_controls_aegean_islands_reason
+	global_past = cdol_completely_controls_aegean_islands_reason	
+}
+
+CDOL_COMPLETELY_CONTROLS_THRACE = {
+	first = cdol_completely_controls_thrace_reason
+	first_past = cdol_completely_controls_thrace_reason
+	third = cdol_completely_controls_thrace_reason
+	third_past = cdol_completely_controls_thrace_reason
+	global = cdol_completely_controls_thrace_reason
+	global_past = cdol_completely_controls_thrace_reason	
+}
+
+CDOL_COMPLETELY_CONTROLS_THESSALONIKA = {
+	first = cdol_completely_controls_all_three_reason
+	first_past = cdol_completely_controls_all_three_reason
+	third = cdol_completely_controls_all_three_reason
+	third_past = cdol_completely_controls_all_three_reason
+	global = cdol_completely_controls_all_three_reason
+	global_past = cdol_completely_controls_all_three_reason	
+}
+
+CDOL_EVICTED_POPEMAN_REASON = {
+	first = cdol_evicted_popeman_reason
+	first_past = cdol_evicted_popeman_reason
+	third = cdol_evicted_popeman_reason
+	third_past = cdol_evicted_popeman_reason
+	global = cdol_evicted_popeman_reason
+	global_past = cdol_evicted_popeman_reason	
+}
+
+CDOL_COMPLETELY_CONTROLS_ROMA_REASON = {
+	first = cdol_completely_controls_roma_reason
+	first_past = cdol_completely_controls_roma_reason
+	third = cdol_completely_controls_roma_reason
+	third_past = cdol_completely_controls_roma_reason
+	global = cdol_completely_controls_roma_reason
+	global_past = cdol_completely_controls_roma_reason		
+}
+
+CDOL_EMPEROR_OF_ITALY_REASON = {
+	first = cdol_emperor_of_italy_reason
+	first_past = cdol_emperor_of_italy_reason
+	third = cdol_emperor_of_italy_reason
+	third_past = cdol_emperor_of_italy_reason
+	global = cdol_emperor_of_italy_reason
+	global_past = cdol_emperor_of_italy_reason
+}
+
+CDOL_PERSONALLY_HOLDS_ANTIOCH_REASON = {
+	first = cdol_personally_holds_antiocheia_reason
+	first_past = cdol_personally_holds_antiocheia_reason
+	third = cdol_personally_holds_antiocheia_reason
+	third_past = cdol_personally_holds_antiocheia_reason
+	global = cdol_personally_holds_antiocheia_reason
+	global_past = cdol_personally_holds_antiocheia_reason		
+}
+
+CDOL_PERSONALLY_HOLDS_BAGHDAD_REASON = {
+	first = cdol_personally_holds_baghdad_reason
+	first_past = cdol_personally_holds_baghdad_reason
+	third = cdol_personally_holds_baghdad_reason
+	third_past = cdol_personally_holds_baghdad_reason
+	global = cdol_personally_holds_baghdad_reason
+	global_past = cdol_personally_holds_baghdad_reason		
+}
+
+CDOL_IS_VENERATED_ANCESTOR = {
+	first = cdol_is_venerated_ancestor_reason
+	first_past = cdol_is_venerated_ancestor_reason
+	third = cdol_is_venerated_ancestor_reason
+	third_past = cdol_is_venerated_ancestor_reason
+	global = cdol_is_venerated_ancestor_reason
+	global_past = cdol_is_venerated_ancestor_reason		
+}
+
+CDOL_CORRECT_FAITH_PROVINCES = {
+	first = cdol_correct_faith_provinces_reason
+	first_past = cdol_correct_faith_provinces_reason
+	third = cdol_correct_faith_provinces_reason
+	third_past = cdol_correct_faith_provinces_reason
+	global = cdol_correct_faith_provinces_reason
+	global_past = cdol_correct_faith_provinces_reason
+}
+
+CDOL_DE_JURE_IN_HRE = {
+	first = cdol_de_jure_in_hre_reason
+	first_past = cdol_de_jure_in_hre_reason
+	third = cdol_de_jure_in_hre_reason
+	third_past = cdol_de_jure_in_hre_reason
+	global = cdol_de_jure_in_hre_reason
+	global_past = cdol_de_jure_in_hre_reason
+}
+
+CDOL_SUCCUBUS_IS_VIRTUE_IN_FAITH = {
+	first = cdol_succubus_is_virtue_in_faith_reason
+	first_past = cdol_succubus_is_virtue_in_faith_reason
+	third = cdol_succubus_is_virtue_in_faith_reason
+	third_past = cdol_succubus_is_virtue_in_faith_reason
+	global = cdol_succubus_is_virtue_in_faith_reason
+	global_past = cdol_succubus_is_virtue_in_faith_reason
+}
+
+CDOL_GOKTURK_COUNTIES_CONTROLLED = {
+	first = cdol_GOKTURK_COUNTIES_CONTROLLED_reason
+	first_past = cdol_GOKTURK_COUNTIES_CONTROLLED_reason
+	third = cdol_GOKTURK_COUNTIES_CONTROLLED_reason
+	third_past = cdol_GOKTURK_COUNTIES_CONTROLLED_reason
+	global = cdol_GOKTURK_COUNTIES_CONTROLLED_reason
+	global_past = cdol_GOKTURK_COUNTIES_CONTROLLED_reason
+}
+
+CDOL_UMAYIST_COUNTIES_COUNTER = {
+	first = cdol_UMAYIST_COUNTIES_COUNTER_reason
+	first_past = cdol_UMAYIST_COUNTIES_COUNTER_reason
+	third = cdol_UMAYIST_COUNTIES_COUNTER_reason
+	third_past = cdol_UMAYIST_COUNTIES_COUNTER_reason
+	global = cdol_UMAYIST_COUNTIES_COUNTER_reason
+	global_past = cdol_UMAYIST_COUNTIES_COUNTER_reason
+}
+
+CDOL_SUCCUBUS_CHILDREN_COUNT = {
+	first = cdol_succubus_children_count_reason
+	first_past = cdol_succubus_children_count_reason
+	third = cdol_succubus_children_count_reason
+	third_past = cdol_succubus_children_count_reason
+	global = cdol_succubus_children_count_reason
+	global_past = cdol_succubus_children_count_reason
+}

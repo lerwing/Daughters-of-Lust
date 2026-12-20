@@ -1,0 +1,82 @@
+﻿# A/N these are vanilla triggers that are otherwise also used by several other mods. you will notice that i have attempted to include all of them here. you may want to delete this file if you play it with a total conversion mod. Also, if more exists, then I'll append to this list.
+allowed_to_marry_same_sex_trigger = {
+	OR = {
+		AND = { # Game rule enables as usual
+			has_game_rule = accepted_same_sex_marriage
+			OR = {
+				rite = { # With this game rule homosexuality accepted enables for both men and women
+					NOR = {
+						rite_has_parameter = homosexuality_indifferent # ATE
+						rite_has_parameter = homosexuality_shunned 
+						rite_has_parameter = homosexuality_illegal
+					} 
+				}
+				# Medieval Matriarchs
+				AND = {
+					is_female = yes
+					rite = { rite_has_parameter = mz_lesbian_marriage_parameter } # Lesbian doctrines are only for women still
+				}	
+				# Sappho's Daughter II
+				AND = {
+					is_female = yes
+					rite = { rite_has_parameter = sd_lesbian_marriage_parameter } # Lesbian divinity is only for women still
+				}					
+			}
+		}
+		# Sappho's Daughter II
+		AND = { # Non-females can same-sex marriage / concubinage with proper doctrine
+			has_game_rule = default_same_sex_marriage
+			is_female = no
+			rite = { rite_has_parameter = sd_homosexuality_embraced }
+		}	
+		# Sappho's Daughter II
+		AND = { # Females need lesbian divinity for same-sex marriage / concubinage
+			has_game_rule = default_same_sex_marriage
+			is_female = yes
+			rite = { rite_has_parameter = sd_lesbian_marriage_parameter }
+		}
+		# Medieval Matriarchs
+		AND = { # Non-females can same-sex marriage / concubinage with proper doctrine
+			has_game_rule = default_same_sex_marriage
+			is_female = no
+			rite = { rite_has_parameter = mz_homosexuality_embraced }
+		}
+		# Medieval Matriarchs	
+		AND = { # Females need lesbian divinity for same-sex marriage / concubinage
+			has_game_rule = default_same_sex_marriage
+			is_female = yes
+			rite = { rite_has_parameter = mz_lesbian_marriage_parameter }
+		}
+		# Sappho's Daughter II
+		culture = { has_cultural_parameter = sd_samesex_marriage_tradition_parameter } # Cultural tradition allows regardless of game rule			
+		# Medieval Matriarchs
+		culture = { has_cultural_parameter = mz_samesex_marriage_tradition_parameter } # Cultural tradition allows regardless of game rule or gender
+		# Daughters of Lust
+		culture = { has_cultural_parameter = homosexuality_marriage_tradition_parameter } # Cultural tradition allows regardless of game rule or gender	
+		# Phaze's Futa Mod
+		AND = {
+			OR = {
+				culture = {
+					has_cultural_parameter = futa_unlock_futa_marriages
+				}
+				OR = {
+					domicile ?= {
+						has_domicile_parameter = futa_camp_unlock_futa_marriages
+					}
+					liege_or_court_owner.domicile ?= {
+						has_domicile_parameter = futa_camp_unlock_futa_marriages
+					}
+				}
+				rite = {
+					rite_has_parameter = homosexuality_accepted
+					rite_has_parameter = futa_doctrine_enables_marriages
+				}
+			}
+			OR = {
+				is_female = yes
+				has_trait = futa_genetic
+				has_trait = futa
+			}
+		}
+	}
+}

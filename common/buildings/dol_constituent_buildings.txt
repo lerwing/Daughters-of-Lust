@@ -1,0 +1,1317 @@
+﻿specialized_apothecary_01 = {
+	construction_time = slow_construction_time
+
+	can_construct_potential = {
+		building_requirement_castle_city_church = { LEVEL = 01 }
+		building_requirement_tribal = no
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = expensive_building_tier_3_cost
+
+	province_modifier = {
+		monthly_civic_tax = good_building_tax_tier_1
+	}
+	character_modifier = {
+		monthly_prestige = 0.1
+	}
+	market_modifier = {
+		trade_good_medicaments_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_medicaments
+		amount = metal_resource_need
+		modifiers = {
+			province_modifier = {
+				monthly_civic_tax = apothecary_artisan_tax_per_medicaments_need
+			}
+		}
+	}
+
+	next_building = specialized_apothecary_02
+
+	type_icon = "resource_buildings/apothecary.dds"
+
+	flag = duchy_building
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 1 }
+	}
+}
+
+specialized_apothecary_02 = {
+	construction_time = slow_construction_time
+	district_level_requirement = 2
+
+	can_construct_potential = {
+		building_requirement_castle_city_church = { LEVEL = 01 }
+		building_requirement_tribal = no
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = expensive_building_tier_4_cost
+
+	province_modifier = {
+		monthly_civic_tax = good_building_tax_tier_2
+	}
+	character_modifier = {
+		monthly_prestige = 0.2
+	}
+	market_modifier = {
+		trade_good_medicaments_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_medicaments
+		amount = metal_resource_need
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				monthly_civic_tax = apothecary_artisan_tax_per_medicaments_need
+			}
+		}
+	}
+
+	next_building = specialized_apothecary_03
+
+	flag = duchy_building
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 2 }
+	}
+}
+
+specialized_apothecary_03 = {
+	construction_time = slow_construction_time
+
+	district_level_requirement = 3
+	can_construct_potential = {
+		building_requirement_castle_city_church = { LEVEL = 01 }
+		building_requirement_tribal = no
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = expensive_building_tier_4_cost
+
+	province_modifier = {
+		monthly_civic_tax = good_building_tax_tier_3
+	}
+	character_modifier = {
+		monthly_prestige = 0.3
+	}
+	market_modifier = {
+		trade_good_medicaments_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_medicaments
+		amount = metal_resource_need
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				monthly_civic_tax = apothecary_artisan_tax_per_medicaments_need
+			}
+		}
+	}
+
+	next_building = specialized_apothecary_04
+
+	flag = duchy_building
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 3 }
+	}
+}
+
+specialized_apothecary_04 = {
+	construction_time = slow_construction_time
+
+	district_level_requirement = 4
+	can_construct_potential = {
+		building_requirement_castle_city_church = { LEVEL = 01 }
+		building_requirement_tribal = no
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = expensive_building_tier_5_cost
+
+	province_modifier = {
+		monthly_civic_tax = good_building_tax_tier_4
+	}
+	character_modifier = {
+		monthly_prestige = 0.4
+	}
+	market_modifier = {
+		trade_good_medicaments_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_medicaments
+		amount = metal_resource_need
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				monthly_civic_tax = apothecary_artisan_tax_per_medicaments_need
+			}
+		}
+	}
+
+	next_building = specialized_apothecary_05
+
+	flag = duchy_building
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 4 }
+	}
+}
+
+specialized_apothecary_05 = {
+	construction_time = slow_construction_time
+
+	district_level_requirement = 4
+	can_construct_potential = {
+		building_requirement_castle_city_church = { LEVEL = 01 }
+		building_requirement_tribal = no
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = expensive_building_tier_5_cost
+
+	province_modifier = {
+		monthly_civic_tax = good_building_tax_tier_5
+	}
+	character_modifier = {
+		monthly_prestige = 0.5
+	}
+	market_modifier = {
+		trade_good_medicaments_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_medicaments
+		amount = metal_resource_need
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				monthly_civic_tax = apothecary_artisan_tax_per_medicaments_need
+			}
+		}
+	}
+
+	flag = duchy_building
+	flag = fully_upgraded_duchy_capital_building
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 5 }
+	}
+}
+
+pleasure_district_budgetary_01 = {
+	construction_time = slow_construction_time
+
+	can_construct_potential = {
+		building_requirement_castle_city_church = { LEVEL = 01 }
+		building_requirement_tribal = no
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = expensive_building_tier_3_cost
+
+	province_modifier = {
+		monthly_commerce_tax = good_building_tax_tier_1
+	}
+	market_modifier = {
+		trade_good_books_paper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_books_paper
+		amount = metal_resource_need
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = apothecary_artisan_tax_per_medicaments_need
+			}
+		}
+	}
+
+	next_building = pleasure_district_budgetary_02
+
+	type_icon = "regular_buildings/monastic_schools.dds"
+
+	flag = duchy_building
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 1 }
+	}
+}
+
+pleasure_district_budgetary_02 = {
+	construction_time = slow_construction_time
+	district_level_requirement = 2
+
+	can_construct_potential = {
+		building_requirement_castle_city_church = { LEVEL = 01 }
+		building_requirement_tribal = no
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = expensive_building_tier_4_cost
+
+	province_modifier = {
+		monthly_commerce_tax = good_building_tax_tier_2
+	}
+	market_modifier = {
+		trade_good_books_paper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_books_paper
+		amount = metal_resource_need
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = apothecary_artisan_tax_per_medicaments_need
+			}
+		}
+	}
+
+	next_building = pleasure_district_budgetary_03
+
+	flag = duchy_building
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 2 }
+	}
+}
+
+pleasure_district_budgetary_03 = {
+	construction_time = slow_construction_time
+
+	district_level_requirement = 3
+	can_construct_potential = {
+		building_requirement_castle_city_church = { LEVEL = 01 }
+		building_requirement_tribal = no
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = expensive_building_tier_4_cost
+
+	province_modifier = {
+		monthly_commerce_tax = good_building_tax_tier_3
+	}
+	market_modifier = {
+		trade_good_books_paper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_books_paper
+		amount = metal_resource_need
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = apothecary_artisan_tax_per_medicaments_need
+			}
+		}
+	}
+
+	next_building = pleasure_district_budgetary_04
+
+	flag = duchy_building
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 3 }
+	}
+}
+
+pleasure_district_budgetary_04 = {
+	construction_time = slow_construction_time
+
+	district_level_requirement = 4
+	can_construct_potential = {
+		building_requirement_castle_city_church = { LEVEL = 01 }
+		building_requirement_tribal = no
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = expensive_building_tier_5_cost
+
+	province_modifier = {
+		monthly_commerce_tax = good_building_tax_tier_4
+	}
+	market_modifier = {
+		trade_good_books_paper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_books_paper
+		amount = metal_resource_need
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = apothecary_artisan_tax_per_medicaments_need
+			}
+		}
+	}
+
+	next_building = pleasure_district_budgetary_05
+
+	flag = duchy_building
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 4 }
+	}
+}
+
+pleasure_district_budgetary_05 = {
+	construction_time = slow_construction_time
+
+	district_level_requirement = 4
+	can_construct_potential = {
+		building_requirement_castle_city_church = { LEVEL = 01 }
+		building_requirement_tribal = no
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = expensive_building_tier_5_cost
+
+	province_modifier = {
+		monthly_commerce_tax = good_building_tax_tier_5
+	}
+	market_modifier = {
+		trade_good_books_paper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_books_paper
+		amount = metal_resource_need
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = apothecary_artisan_tax_per_medicaments_need
+			}
+		}
+	}
+
+	flag = duchy_building
+	flag = fully_upgraded_duchy_capital_building
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 5 }
+	}
+}
+
+pleasure_inns_01 = {
+	construction_time = slow_construction_time
+
+	can_construct_potential = {
+		building_requirement_castle_city_church = { LEVEL = 01 }
+		building_requirement_tribal = no
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = expensive_building_tier_3_cost
+	county_modifier = {
+		travel_danger = -5
+	}
+	province_modifier = {
+		monthly_commerce_tax = good_building_tax_tier_1
+		prosperity_per_province_size_level = 0.004
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+		trade_category_alcohol_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = metal_resource_need
+		modifiers = {
+			province_modifier = {
+				monthly_province_size_change_when_below_baseline_add = 0.05
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = metal_resource_need
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = good_building_tax_halved_tier_1
+			}
+		}
+	}
+
+	next_building = pleasure_inns_02
+
+	type_icon = "regular_buildings/high_street_market.dds"
+
+	flag = duchy_building
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 1 }
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts }
+		ai_urban_district_building_modifier = yes		
+	}
+}
+
+pleasure_inns_02 = {
+	construction_time = slow_construction_time
+	district_level_requirement = 2
+
+	can_construct_potential = {
+		building_requirement_castle_city_church = { LEVEL = 01 }
+		building_requirement_tribal = no
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = expensive_building_tier_4_cost
+	county_modifier = {
+		travel_danger = -10
+	}
+	province_modifier = {
+		monthly_commerce_tax = good_building_tax_tier_2
+		prosperity_per_province_size_level = 0.004
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+		trade_category_alcohol_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = metal_resource_need
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				monthly_province_size_change_when_below_baseline_add = 0.05
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = metal_resource_need
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = good_building_tax_halved_tier_1
+			}
+		}
+	}
+
+	next_building = pleasure_inns_03
+
+	flag = duchy_building
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 2 }
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts }
+		ai_urban_district_building_modifier = yes		
+	}
+}
+
+pleasure_inns_03 = {
+	construction_time = slow_construction_time
+
+	district_level_requirement = 3
+	can_construct_potential = {
+		building_requirement_castle_city_church = { LEVEL = 01 }
+		building_requirement_tribal = no
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = expensive_building_tier_4_cost
+	county_modifier = {
+		travel_danger = -15
+	}
+	province_modifier = {
+		monthly_commerce_tax = good_building_tax_tier_3
+		prosperity_per_province_size_level = 0.004
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+		trade_category_alcohol_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = metal_resource_need
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				monthly_province_size_change_when_below_baseline_add = 0.05
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = metal_resource_need
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = good_building_tax_halved_tier_1
+			}
+		}
+	}
+
+	next_building = pleasure_inns_04
+
+	flag = duchy_building
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 3 }
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts }
+		ai_urban_district_building_modifier = yes		
+	}
+}
+
+pleasure_inns_04 = {
+	construction_time = slow_construction_time
+
+	district_level_requirement = 4
+	can_construct_potential = {
+		building_requirement_castle_city_church = { LEVEL = 01 }
+		building_requirement_tribal = no
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = expensive_building_tier_5_cost
+	county_modifier = {
+		travel_danger = -20
+	}
+	province_modifier = {
+		monthly_commerce_tax = good_building_tax_tier_4
+		prosperity_per_province_size_level = 0.004
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+		trade_category_alcohol_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = metal_resource_need
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				monthly_province_size_change_when_below_baseline_add = 0.05
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = metal_resource_need
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = good_building_tax_halved_tier_1
+			}
+		}
+	}
+
+	next_building = pleasure_inns_05
+
+	flag = duchy_building
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 4 }
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts }
+		ai_urban_district_building_modifier = yes		
+	}
+}
+
+pleasure_inns_05 = {
+	construction_time = slow_construction_time
+
+	district_level_requirement = 4
+	can_construct_potential = {
+		building_requirement_castle_city_church = { LEVEL = 01 }
+		building_requirement_tribal = no
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = expensive_building_tier_5_cost
+	county_modifier = {
+		travel_danger = -25
+	}
+	province_modifier = {
+		monthly_commerce_tax = good_building_tax_tier_5
+		prosperity_per_province_size_level = 0.004
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+		trade_category_alcohol_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = metal_resource_need
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				monthly_province_size_change_when_below_baseline_add = 0.05
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = metal_resource_need
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = good_building_tax_halved_tier_1
+			}
+		}
+	}
+
+	flag = duchy_building
+	flag = fully_upgraded_duchy_capital_building
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 5 }
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts }
+		ai_urban_district_building_modifier = yes		
+	}
+}
+
+aspasia_scriptorium_01 = {
+	construction_time = slow_construction_time
+
+	can_construct_potential = {
+		building_requirement_castle_city_church = { LEVEL = 01 }
+		building_requirement_tribal = no
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = expensive_building_tier_3_cost
+
+	market_modifier = {
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+	}
+	province_modifier = {
+		monthly_religious_tax = good_building_tax_tier_1
+		trade_good_books_paper_production_add = minor_paper_output_1
+	}
+	province_culture_modifier = {
+		parameter = block_printing_scriptorium_bonuses
+		monthly_control_change_when_below_baseline_add = innovation_block_printing_control_growth_value_1
+		prosperity_growth = innovation_block_printing_prosperity_growth_value_1
+	}
+	province_rite_modifier = {
+		parameter = tenet_religious_legal_pronouncements_paper_output
+		trade_good_books_paper_production_add = minor_paper_output_1
+	}
+	province_rite_modifier = {
+		parameter = tenet_scholasticism_scriptorium_bonus
+		trade_good_books_paper_production_add = minor_paper_output_1
+	}
+	character_rite_modifier = {
+		parameter = tenet_scholasticism_scriptorium_bonus
+		monthly_piety = 0.01
+	}
+	market_modifier = {
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = metal_resource_need
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = apothecary_artisan_tax_per_medicaments_need
+			}
+		}
+	}
+
+	next_building = aspasia_scriptorium_02
+
+	type_icon = "regular_buildings/monastic_schools.dds"
+
+	flag = duchy_building
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 1 }
+	}
+}
+
+aspasia_scriptorium_02 = {
+	construction_time = slow_construction_time
+	district_level_requirement = 2
+
+	can_construct_potential = {
+		building_requirement_castle_city_church = { LEVEL = 01 }
+		building_requirement_tribal = no
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = expensive_building_tier_4_cost
+
+	market_modifier = {
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+	}
+	province_modifier = {
+		monthly_religious_tax = good_building_tax_tier_1
+		trade_good_books_paper_production_add = minor_paper_output_1
+	}
+	province_culture_modifier = {
+		parameter = block_printing_scriptorium_bonuses
+		monthly_control_change_when_below_baseline_add = innovation_block_printing_control_growth_value_1
+		prosperity_growth = innovation_block_printing_prosperity_growth_value_1
+	}
+	province_rite_modifier = {
+		parameter = tenet_religious_legal_pronouncements_paper_output
+		trade_good_books_paper_production_add = minor_paper_output_1
+	}
+	province_rite_modifier = {
+		parameter = tenet_scholasticism_scriptorium_bonus
+		trade_good_books_paper_production_add = minor_paper_output_1
+	}
+	character_rite_modifier = {
+		parameter = tenet_scholasticism_scriptorium_bonus
+		monthly_piety = 0.01
+	}
+	market_modifier = {
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = metal_resource_need
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = apothecary_artisan_tax_per_medicaments_need
+			}
+		}
+	}
+
+	next_building = aspasia_scriptorium_03
+
+	flag = duchy_building
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 2 }
+	}
+}
+
+aspasia_scriptorium_03 = {
+	construction_time = slow_construction_time
+
+	district_level_requirement = 3
+	can_construct_potential = {
+		building_requirement_castle_city_church = { LEVEL = 01 }
+		building_requirement_tribal = no
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = expensive_building_tier_4_cost
+
+	market_modifier = {
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+	}
+	province_modifier = {
+		monthly_religious_tax = good_building_tax_tier_1
+		trade_good_books_paper_production_add = minor_paper_output_1
+	}
+	province_culture_modifier = {
+		parameter = block_printing_scriptorium_bonuses
+		monthly_control_change_when_below_baseline_add = innovation_block_printing_control_growth_value_1
+		prosperity_growth = innovation_block_printing_prosperity_growth_value_1
+	}
+	province_rite_modifier = {
+		parameter = tenet_religious_legal_pronouncements_paper_output
+		trade_good_books_paper_production_add = minor_paper_output_1
+	}
+	province_rite_modifier = {
+		parameter = tenet_scholasticism_scriptorium_bonus
+		trade_good_books_paper_production_add = minor_paper_output_1
+	}
+	character_rite_modifier = {
+		parameter = tenet_scholasticism_scriptorium_bonus
+		monthly_piety = 0.01
+	}
+	market_modifier = {
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = metal_resource_need
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = apothecary_artisan_tax_per_medicaments_need
+			}
+		}
+	}
+
+	next_building = aspasia_scriptorium_04
+
+	flag = duchy_building
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 3 }
+	}
+}
+
+aspasia_scriptorium_04 = {
+	construction_time = slow_construction_time
+
+	district_level_requirement = 4
+	can_construct_potential = {
+		building_requirement_castle_city_church = { LEVEL = 01 }
+		building_requirement_tribal = no
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = expensive_building_tier_5_cost
+
+	market_modifier = {
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+	}
+	province_modifier = {
+		monthly_religious_tax = good_building_tax_tier_1
+		trade_good_books_paper_production_add = minor_paper_output_1
+	}
+	province_culture_modifier = {
+		parameter = block_printing_scriptorium_bonuses
+		monthly_control_change_when_below_baseline_add = innovation_block_printing_control_growth_value_1
+		prosperity_growth = innovation_block_printing_prosperity_growth_value_1
+	}
+	province_rite_modifier = {
+		parameter = tenet_religious_legal_pronouncements_paper_output
+		trade_good_books_paper_production_add = minor_paper_output_1
+	}
+	province_rite_modifier = {
+		parameter = tenet_scholasticism_scriptorium_bonus
+		trade_good_books_paper_production_add = minor_paper_output_1
+	}
+	character_rite_modifier = {
+		parameter = tenet_scholasticism_scriptorium_bonus
+		monthly_piety = 0.01
+	}
+	market_modifier = {
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = metal_resource_need
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = apothecary_artisan_tax_per_medicaments_need
+			}
+		}
+	}
+
+	next_building = aspasia_scriptorium_05
+
+	flag = duchy_building
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 4 }
+	}
+}
+
+aspasia_scriptorium_05 = {
+	construction_time = slow_construction_time
+
+	district_level_requirement = 4
+	can_construct_potential = {
+		building_requirement_castle_city_church = { LEVEL = 01 }
+		building_requirement_tribal = no
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = expensive_building_tier_5_cost
+
+	market_modifier = {
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+	}
+	province_modifier = {
+		monthly_religious_tax = good_building_tax_tier_1
+		trade_good_books_paper_production_add = minor_paper_output_1
+	}
+	province_culture_modifier = {
+		parameter = block_printing_scriptorium_bonuses
+		monthly_control_change_when_below_baseline_add = innovation_block_printing_control_growth_value_1
+		prosperity_growth = innovation_block_printing_prosperity_growth_value_1
+	}
+	province_rite_modifier = {
+		parameter = tenet_religious_legal_pronouncements_paper_output
+		trade_good_books_paper_production_add = minor_paper_output_1
+	}
+	province_rite_modifier = {
+		parameter = tenet_scholasticism_scriptorium_bonus
+		trade_good_books_paper_production_add = minor_paper_output_1
+	}
+	character_rite_modifier = {
+		parameter = tenet_scholasticism_scriptorium_bonus
+		monthly_piety = 0.01
+	}
+	market_modifier = {
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = metal_resource_need
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = apothecary_artisan_tax_per_medicaments_need
+			}
+		}
+	}
+
+	flag = duchy_building
+	flag = fully_upgraded_duchy_capital_building
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 5 }
+	}
+}
+
+salon_herb_garden_01 = {
+	construction_time = slow_construction_time
+
+	can_construct_potential = {
+		building_requirement_castle_city_church = { LEVEL = 01 }
+		building_requirement_tribal = no
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = expensive_building_tier_3_cost
+
+	market_modifier = {
+		trade_good_wood_sell_price_mult = price_basic_building_1
+		trade_good_fruit_sell_price_mult = price_basic_building_1
+	}
+	province_modifier = {
+		monthly_religious_tax = good_building_tax_tier_1
+		trade_good_medicaments_production_add = tier_1_rural_resource
+		trade_good_fruit_production_add = tier_1_rural_resource
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = metal_resource_need
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+
+	next_building = salon_herb_garden_02
+
+	type_icon = "resource_buildings/medicaments_buildings.dds"
+
+	flag = duchy_building
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 1 }
+	}
+}
+
+salon_herb_garden_02 = {
+	construction_time = slow_construction_time
+	district_level_requirement = 2
+
+	can_construct_potential = {
+		building_requirement_castle_city_church = { LEVEL = 01 }
+		building_requirement_tribal = no
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = expensive_building_tier_4_cost
+
+	market_modifier = {
+		trade_good_wood_sell_price_mult = price_basic_building_1
+		trade_good_fruit_sell_price_mult = price_basic_building_1
+	}
+	province_modifier = {
+		monthly_religious_tax = good_building_tax_tier_1
+		trade_good_medicaments_production_add = tier_2_rural_resource
+		trade_good_fruit_production_add = tier_2_rural_resource
+	}
+	province_rite_me_gooodifier = {
+		parameter = tenet_scholasticism_scriptorium_bonus
+		trade_good_books_paper_production_add = minor_paper_output_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = metal_resource_need
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = apothecary_artisan_tax_per_medicaments_need
+			}
+		}
+	}
+
+	next_building = salon_herb_garden_03
+
+	flag = duchy_building
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 2 }
+	}
+}
+
+salon_herb_garden_03 = {
+	construction_time = slow_construction_time
+
+	district_level_requirement = 3
+	can_construct_potential = {
+		building_requirement_castle_city_church = { LEVEL = 01 }
+		building_requirement_tribal = no
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = expensive_building_tier_4_cost
+
+	market_modifier = {
+		trade_good_wood_sell_price_mult = price_basic_building_1
+		trade_good_fruit_sell_price_mult = price_basic_building_1
+	}
+	province_modifier = {
+		monthly_religious_tax = good_building_tax_tier_1
+		trade_good_medicaments_production_add = tier_3_rural_resource
+		trade_good_fruit_production_add = tier_3_rural_resource
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = metal_resource_need
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = apothecary_artisan_tax_per_medicaments_need
+			}
+		}
+	}
+
+	next_building = salon_herb_garden_04
+
+	flag = duchy_building
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 3 }
+	}
+}
+
+salon_herb_garden_04 = {
+	construction_time = slow_construction_time
+
+	district_level_requirement = 4
+	can_construct_potential = {
+		building_requirement_castle_city_church = { LEVEL = 01 }
+		building_requirement_tribal = no
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = expensive_building_tier_5_cost
+
+	market_modifier = {
+		trade_good_wood_sell_price_mult = price_basic_building_1
+		trade_good_fruit_sell_price_mult = price_basic_building_1
+	}
+	province_modifier = {
+		monthly_religious_tax = good_building_tax_tier_1
+		trade_good_medicaments_production_add = tier_4_rural_resource
+		trade_good_fruit_production_add = tier_4_rural_resource
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = metal_resource_need
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = apothecary_artisan_tax_per_medicaments_need
+			}
+		}
+	}
+
+	next_building = salon_herb_garden_05
+
+	flag = duchy_building
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 4 }
+	}
+}
+
+salon_herb_garden_05 = {
+	construction_time = slow_construction_time
+
+	district_level_requirement = 4
+	can_construct_potential = {
+		building_requirement_castle_city_church = { LEVEL = 01 }
+		building_requirement_tribal = no
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = expensive_building_tier_5_cost
+
+	market_modifier = {
+		trade_good_wood_sell_price_mult = price_basic_building_1
+		trade_good_fruit_sell_price_mult = price_basic_building_1
+	}
+	province_modifier = {
+		monthly_religious_tax = good_building_tax_tier_1
+		trade_good_medicaments_production_add = tier_5_rural_resource
+		trade_good_fruit_production_add = tier_5_rural_resource
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = metal_resource_need
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = apothecary_artisan_tax_per_medicaments_need
+			}
+		}
+	}
+
+	flag = duchy_building
+	flag = fully_upgraded_duchy_capital_building
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 5 }
+	}
+}

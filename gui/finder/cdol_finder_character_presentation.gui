@@ -1,0 +1,166 @@
+﻿types CDOL_finder_character_presentation_types {
+    type CDOL_finder_character_presentation = widget {
+        datacontext = "[Scope.GetCharacter]"
+        size = { 885 94 }
+
+        portrait_head_small = {
+            #size = { 85 90 }
+        }
+
+        widget = {
+            position = { 85 0 }
+            size = { 800 94 }
+
+            # Name and age
+            CDOL_finder_character_header = {}
+
+            ### BOTTOM ROW ###
+            widget = {
+
+                position = { 0 34 }
+                size = { 800 60 }
+                
+                flowcontainer = {
+                    direction = horizontal
+    
+                    divider_light = {
+                        layoutpolicy_vertical = expanding
+                    }
+    
+                    CDOL_finder_character_presentation_traits = {
+                        position = { 90 0 }
+                    }
+                    divider_light = {
+                        layoutpolicy_vertical = expanding
+                    }
+                    spacer = {
+                        size = { 10 0 }
+                    }
+                    # Dynasty
+                    widget = {
+                        size = { 45 40 }
+                        # margin = { 10 0}
+                        # parentanchor = vcenter|left
+                        # widgetanchor = vcenter|left
+                        coa_dynasty_small = {
+                            datacontext = "[Character.GetDynasty]"
+                            # parentanchor = center
+                            # scale = 0.8
+                        }
+                    }
+                    divider_light = {
+                        layoutpolicy_vertical = expanding
+                    }
+                    spacer = {
+                        size = { 20 0 }
+                    }
+
+                    flowcontainer = {
+                        direction = vertical
+                        text_single = {
+                            text = "[Character.GetDynasty.GetBaseNameNoTooltip]"
+                            autoresize = yes
+                            maximumsize = { 0 60 }
+                            max_width = 390
+                            using = Font_Type_Standard
+                            using = Font_Size_Big
+                            default_format = "#high"
+                        }
+
+                        flowcontainer = {
+                            direction = horizontal
+
+                            coa_house_tiny = {
+                                datacontext = "[Character.GetHouse]"
+                                scale = 0.8
+                            }
+    
+                            text_single = {
+                                layoutpolicy_vertical = expanding
+                                text = "[Character.GetDynastyHouseNameNoTooltip]"
+                                max_width = 320
+    							margin_top = 5
+
+                                # autoresize = yes
+                                # fontsize_min = 14
+                                # align = left
+                                using = Font_Type_Standard
+                                # using = Font_Size_Big
+                                # default_format = "#high"
+        
+                                state = {
+                                    name = "house_view_refresh"
+                                    using = Animation_Refresh_FadeOut
+                                }
+        
+                                state = {
+                                    using = Animation_Refresh_FadeIn
+                                }
+                            }
+                        }
+                    }
+
+                }
+
+                CDOL_finder_character_buttom_right = {
+                    parentanchor = top|right
+                    widgetanchor = top|right
+                }
+            }
+        }
+    }
+
+    type CDOL_finder_character_presentation_traits = widget {
+        
+        layoutpolicy_vertical = expanding
+        size = { 240 60 }
+
+        scrollbox = {
+            layoutpolicy_horizontal = fixed
+            layoutpolicy_vertical = expanding
+			scrollbarpolicy_vertical = as_needed
+            using = Animation_Tab_Switch
+			size = { 240 73 }
+
+            blockoverride "scrollbox_margins" {
+                margin = { 0 5 }
+                margin_right = 10
+            }
+
+            blockoverride "scrollbox_content"
+            {
+                dynamicgridbox = {
+                    datamodel = "[Character.GetTraitIndices]"
+                    # spacing = 3
+                    # addcolumn = 24
+                    # addrow = 32
+                    maxhorizontalslots = 7 ### URF
+                    datamodel_wrap = 7 ### URF
+                    # maxverticalslots = 8
+                    flipdirection = yes
+
+                    item = {
+                        # spacing = 2
+
+                        icon_trait = {
+                            # visible = "[Trait.GetGroup]"
+                           # visible = "[Not( ObjectsEqual( Trait.GetGroup, GetTraitGroup( '' )))]"
+                            datacontext = "[GetTraitForIndex(int32.GetInt)]"
+                            # visible = no
+                            blockoverride "icon_size"
+                            {
+                                size = { 31 31 }
+                            }
+    
+                            blockoverride "glow_radius"
+                            {
+                                glow_radius = 2
+                            }
+                        }
+        
+                    }
+                }
+            }
+        }
+    }
+}

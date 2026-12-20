@@ -1,0 +1,209 @@
+﻿cdol_demonology_ascension_interaction = {
+	icon = cdol_pentagram
+	interface_priority = 70
+	category = interaction_category_friendly
+
+	send_name = START_SCHEME
+
+	scheme = demonology_ascension
+	ignores_pending_interaction_block = yes
+	
+	is_shown = {
+        scope:actor = {
+		    cdol_has_succubus_powers_trigger = yes
+            cdol_has_succubus_mastery_trigger = {
+                VALUE = cdol_succubus_conversion_succubus_mastery_level
+            }
+            NOT = { has_character_flag = concealing_succubus_identity }
+        }
+		scope:recipient = {
+			cdol_demonology_is_demon_trigger = yes
+			is_adult = yes
+		}
+	}
+
+	is_valid = {
+		scope:recipient = {
+			is_incapable = no
+			is_imprisoned = no
+			cdol_demonology_is_demon_trigger = yes
+			trigger_if = {
+				limit = { has_trait = cdol_ars_goetia }			
+				has_trait_xp = {
+					trait = cdol_ars_goetia
+					value < 100
+				}
+			}
+			trigger_else_if = {
+				limit = { has_trait = cdol_djinn }			
+				has_trait_xp = {
+					trait = cdol_djinn
+					value < 100
+				}
+			}
+			trigger_else_if = {
+				limit = { has_trait = cdol_yakshi }			
+				has_trait_xp = {
+					trait = cdol_yakshi
+					value < 100
+				}
+			}
+			trigger_else_if = {
+				limit = { has_trait = cdol_demon_generic }			
+				has_trait_xp = {
+					trait = cdol_demon_generic
+					value < 100
+				}
+			}
+			trigger_else = {
+				always = no
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			can_start_scheme = {
+				type = demonology_ascension
+				target_character = scope:recipient
+			}
+		}
+		#limit range for landless adventurers
+		trigger_if = {
+			limit = {
+				scope:actor = {
+					is_landless_adventurer = yes
+				}
+			}
+			#Has to be used instead of diplo range checks in laamp to landed interactions
+			ep3_laamp_diplo_range_trigger = {
+				TARGET = scope:recipient
+				LAAMP = scope:actor
+			}
+		}
+	}
+
+	desc = {
+		triggered_desc = {
+			trigger = {
+				scope:actor = {
+					can_start_scheme = {
+						type = demonology_ascension
+						target_character = scope:recipient
+					}
+				}
+			}
+			desc = cdol_demonology_ascension_interaction_desc
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+		}
+		hidden_effect = {
+			scope:actor = {
+				send_interface_toast = {
+					title = start_cdol_demonology_ascension_title
+
+					left_icon = scope:actor					
+					right_icon = scope:recipient
+
+					begin_scheme_basic_effect = {
+						SCHEME_TYPE = demonology_ascension
+						TARGET_TYPE = target_character
+						TARGET_SCOPE = scope:recipient
+					}
+				}
+			}
+		}
+	}
+	
+	auto_accept = yes
+
+	is_available = {
+		cdol_has_succubus_powers_trigger = yes
+        cdol_has_succubus_mastery_trigger = {
+            VALUE = cdol_succubus_conversion_succubus_mastery_level
+        }
+	}
+	
+	ai_target_quick_trigger = {
+		adult = yes
+	}
+
+	ai_targets = {
+		ai_recipients = family
+		max = 5
+	}
+	ai_targets = {
+		ai_recipients = guests
+		ai_recipients = courtiers
+		ai_recipients = liege
+		ai_recipients = vassals
+		ai_recipients = scripted_relations
+		chance = 0.2
+	}
+	
+	ai_frequency = 72
+
+
+	ai_will_do = {
+		base = -45
+		
+		# Do I like recipient & are they trustworthy
+		opinion_modifier = {
+			who = scope:actor
+			opinion_target = scope:recipient
+			multiplier = 0.5
+		}
+		compatibility_modifier = {
+			who = scope:actor
+			compatibility_target = scope:recipient
+			multiplier = 0.2
+		}
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 0.5
+		}
+		ai_value_modifier = {
+			who = scope:recipient
+			ai_honor = 0.2
+			ai_compassion = 0.1
+			ai_rationality = 0.2
+			ai_greed = 0.2
+			ai_sociability = 0.1
+		}
+
+		modifier = {
+			OR = {
+				is_close_family_of = scope:recipient
+				is_consort_of = scope:recipient
+				has_relation_lover = scope:recipient
+				has_relation_friend = scope:recipient
+			}
+			add = 60
+		}
+		modifier = {
+			OR = {
+				has_relation_best_friend = scope:recipient
+				has_relation_soulmate = scope:recipient
+			}
+			add = 100
+		}
+		modifier = {
+			exists = house
+			exists = scope:recipient.house
+			house = scope:recipient.house
+			add = 20
+		}
+
+		# Do I want to spread the word
+		ai_value_modifier = {
+			ai_sociability = 0.2
+			ai_compassion = 0.1
+			ai_boldness = 0.4
+			min = -20
+		}
+	}
+}

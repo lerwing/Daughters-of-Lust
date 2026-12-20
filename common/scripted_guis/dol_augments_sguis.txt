@@ -1,0 +1,70 @@
+﻿dol_augment_artifact_sgui = {
+	scope = character
+	is_valid = {
+		any_character_artifact = { 
+			exists = this 
+			custom_tooltip = {
+				text = artifact_is_rarer_than_masterwork_tt
+				NOR = {
+					scope:target ?= { rarity = common }
+					scope:target ?= { rarity = masterwork }
+				}
+			}
+			NOT = { has_variable = max_augments }
+		}
+		any_character_artifact = { 
+			exists = this 
+			artifact_type = dol_artifact_augment
+		}
+	}
+	effect = {
+		root = {
+			open_interaction_window = {
+				interaction = dol_augment_artifact_interaction
+				actor = root
+				recipient = root
+			}
+		}
+	}
+}
+
+dol_choose_augment_sgui = {
+	scope = character
+	is_valid = {
+		has_variable = augment_target
+		any_character_artifact = { 
+			exists = this 
+			artifact_type = dol_artifact_augment
+		}
+	}
+	effect = {
+		root = {
+			open_interaction_window = {
+				interaction = dol_choose_augment_interaction
+				actor = root
+				recipient = root
+			}
+		}
+	}
+}
+
+dol_refactor_artifact_sgui = {
+	scope = character
+	is_valid = {
+		any_character_artifact = { 
+			exists = this 
+			NOT = { rarity = illustrious }
+			NOT = { artifact_type = dol_artifact_augment }
+			is_unique = no
+		}
+	}
+	effect = {
+		root = {
+			open_interaction_window = {
+				interaction = dol_refactor_artifact_interaction
+				actor = root
+				recipient = root
+			}
+		}
+	}
+}

@@ -1,0 +1,62 @@
+﻿cdol_succ_commander_phase = {
+	type = commander
+
+	is_valid = {
+		exists = root
+		cdol_is_succubus_trigger = yes
+		NOT = {
+			has_character_flag = cdol_recent_battlefield_event
+		}
+	}
+
+	chance = {
+		base = 500
+		modifier = {
+			add = 1000
+			is_ai = no
+		}		
+		modifier = {
+			add = -400
+			# Less able to sneaky if they know you are one
+			has_trait = cdol_succubus
+		}		
+	}
+
+	effect = {
+		save_scope_as = succ_commander
+		if = {
+			limit = {
+				scope:combat_side.enemy_side.side_commander = {
+					exists = this
+				}
+			}
+			scope:combat_side.enemy_side.side_commander = {
+				save_scope_as = succ_enemy_commander
+			}
+		}
+		if = {
+			limit = {
+				scope:combat_side.enemy_side = {
+					any_side_knight = {
+						exists = this
+					}					
+				}
+			}
+			scope:combat_side.enemy_side = {
+				random_side_knight = {
+					save_scope_as = succ_enemy_knight
+				}				
+			}
+		}
+		#scope:combat_side.enemy_side.side_primary_participant = {
+		#	save_scope_as = succ_enemy_war_leader
+		#}
+		trigger_event = cdol_combat_event.0200
+		
+		# Put a soft cooldown on the event so it will not trigger constantly - Otherwise it will trigger during the same battle multiple times.
+		add_character_flag = {
+			flag = succ_recent_battlefield_event
+			months = 6
+		}
+	}
+}

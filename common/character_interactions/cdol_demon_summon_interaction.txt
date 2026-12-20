@@ -1,0 +1,257 @@
+﻿cdol_demon_generic_summon_interaction = {
+	interface_priority = 70
+	category = interaction_category_friendly
+
+	send_name = START_SCHEME
+
+	scheme = cdol_demon_generic_summon
+	ignores_pending_interaction_block = yes
+	
+	is_shown = {
+        NOT = { has_game_rule = cdol_demonology_disabled }
+        scope:actor = {
+        	NOR = { # Generic scheme - the other three already had their fun
+        		# Ars Goetia
+				faith = { religion_tag = christianity_religion }
+				faith = { religion_tag = judaism_religion }
+				# Yakshini
+				faith = { religion_tag = hinduism_religion }
+				faith = { religion_tag = buddhism_religion }
+				faith = { religion_tag = jainism_religion }
+				# Jinn
+				cdol_succubus_name_qarinah_trigger = yes 
+        	}
+		    cdol_has_succubus_powers_trigger = yes
+            cdol_has_succubus_mastery_trigger = {
+                VALUE = cdol_succubus_conversion_succubus_mastery_level
+            }
+            NOT = { has_character_flag = concealing_succubus_identity }
+
+        }
+		scope:recipient = {
+			cdol_has_succubus_powers_trigger = no
+			NOT = { has_trait = cdol_demon_generic }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			can_start_scheme = {
+				type = cdol_demon_generic_summon
+				target_character = scope:recipient
+			}
+		}
+		#limit range for landless adventurers
+		trigger_if = {
+			limit = {
+				scope:actor = {
+					is_landless_adventurer = yes
+				}
+			}
+			#Has to be used instead of diplo range checks in laamp to landed interactions
+			ep3_laamp_diplo_range_trigger = {
+				TARGET = scope:recipient
+				LAAMP = scope:actor
+			}
+		}
+	}
+
+	desc = {
+		triggered_desc = {
+			trigger = {
+				scope:actor = {
+					can_start_scheme = {
+						type = cdol_demon_generic_summon
+						target_character = scope:recipient
+					}
+				}
+			}
+			desc = cdol_demon_generic_summon_interaction_desc
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			stress_impact = {
+				zealous = medium_stress_impact_loss
+				lustful = minor_stress_impact_loss
+				cynical = minor_stress_impact_gain
+			}
+		}
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = start_cdol_demon_generic_summon_notification
+
+				left_icon = scope:actor					
+				right_icon = scope:recipient
+
+				# Success.
+				if = {
+					limit = { scope:agent_focus_success ?= yes }
+					begin_scheme_with_agents_effect = {
+						SCHEME_TYPE = cdol_demon_generic_summon
+						TARGET_TYPE = target_character
+						TARGET_SCOPE = scope:recipient
+						AGENT_1 = agent_cdol_acolyte
+						AGENT_2 = agent_cdol_acolyte
+						AGENT_3 = agent_cdol_ritualist
+						AGENT_4 = agent_cdol_ritualist
+						AGENT_5 = agent_cdol_invoker
+					}
+				}
+				# Speed.
+				else_if = {
+					limit = { scope:agent_focus_speed ?= yes }
+					begin_scheme_with_agents_effect = {
+						SCHEME_TYPE = cdol_demon_generic_summon
+						TARGET_TYPE = target_character
+						TARGET_SCOPE = scope:recipient
+						AGENT_1 = agent_cdol_acolyte
+						AGENT_2 = agent_cdol_ritualist
+						AGENT_3 = agent_cdol_cantor
+						AGENT_4 = agent_cdol_invoker
+						AGENT_5 = agent_cdol_invoker
+					}
+				}
+				# Balanced.
+				else = {
+					begin_scheme_with_agents_effect = {
+						SCHEME_TYPE = cdol_demon_generic_summon
+						TARGET_TYPE = target_character
+						TARGET_SCOPE = scope:recipient
+						AGENT_1 = agent_cdol_acolyte
+						AGENT_2 = agent_cdol_acolyte
+						AGENT_3 = agent_cdol_ritualist
+						AGENT_4 = agent_cdol_cantor
+						AGENT_5 = agent_cdol_invoker
+					}
+				}
+			}
+            cdol_suspicion_counter_effect = {
+            	VALUE = cdol_succubus_conversion_succubus_suspicion
+            }
+		}
+	}
+
+	# Scheme Starter Packages
+	options_heading = schemes.t.agent_packages
+	send_options_exclusive = yes
+	## Balanced agents.
+	send_option = {
+		flag = agent_focus_balance
+		current_description = start_cdol_ars_goetia.tt.agent_focus_balance
+	}
+	## Focused on Success Chance.
+	send_option = {
+		flag = agent_focus_success
+		current_description = start_cdol_ars_goetia.tt.agent_focus_success
+	}
+	## Focused on Speed.
+	send_option = {
+		flag = agent_focus_speed
+		current_description = start_cdol_ars_goetia.tt.agent_focus_speed
+	}
+	
+	auto_accept = yes
+
+	is_available = {
+		cdol_has_succubus_powers_trigger = yes
+        cdol_has_succubus_mastery_trigger = {
+            VALUE = cdol_succubus_conversion_succubus_mastery_level
+        }
+	}
+	
+	ai_target_quick_trigger = {
+		adult = yes
+	}
+
+	ai_targets = {
+		ai_recipients = family
+		max = 5
+	}
+	ai_targets = {
+		ai_recipients = guests
+		ai_recipients = courtiers
+		ai_recipients = liege
+		ai_recipients = vassals
+		ai_recipients = scripted_relations
+		chance = 0.2
+	}
+	
+	ai_frequency = 72
+
+
+	ai_will_do = {
+		base = -45
+		
+		# Do I like recipient & are they trustworthy
+		opinion_modifier = {
+			who = scope:actor
+			opinion_target = scope:recipient
+			multiplier = 0.5
+		}
+		compatibility_modifier = {
+			who = scope:actor
+			compatibility_target = scope:recipient
+			multiplier = 0.2
+		}
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 0.5
+		}
+		ai_value_modifier = {
+			who = scope:recipient
+			ai_honor = 0.2
+			ai_compassion = 0.1
+			ai_rationality = 0.2
+			ai_greed = 0.2
+			ai_sociability = 0.1
+		}
+		ai_value_modifier = {
+			trigger = { trait_is_shunned_or_criminal_in_rite_trigger = { RITE = scope:recipient.rite TRAIT = trait:witch GENDER_CHARACTER = scope:actor } }
+			ai_zeal = -0.5
+			max = 20
+		}
+
+		# Are they important (to me)
+		modifier = {
+			add = {
+				value = scope:recipient.highest_held_title_tier
+				subtract = scope:actor.highest_held_title_tier
+				multiply = 10
+			}
+		}
+		modifier = {
+			OR = {
+				is_close_family_of = scope:recipient
+				is_consort_of = scope:recipient
+				has_relation_lover = scope:recipient
+				has_relation_friend = scope:recipient
+			}
+			add = 60
+		}
+		modifier = {
+			OR = {
+				has_relation_best_friend = scope:recipient
+				has_relation_soulmate = scope:recipient
+			}
+			add = 100
+		}
+		modifier = {
+			exists = house
+			exists = scope:recipient.house
+			house = scope:recipient.house
+			add = 20
+		}
+
+		# Do I want to spread the word
+		ai_value_modifier = {
+			ai_sociability = 0.2
+			ai_compassion = 0.1
+			ai_boldness = 0.4
+			min = -20
+		}
+	}
+}

@@ -1,0 +1,30 @@
+﻿d_dol_lilith_bloodline = {
+	color = { 200 100 50 }
+	can_create = { always = no }
+}
+
+d_dol_lust_sovereign_bloodline = {
+	color = { 100 200 50 }
+	can_create = { always = no }
+}
+
+d_dol_helen_bloodline = {
+	color = { 200 100 50 }
+	can_create = { always = no }
+}
+
+d_dol_sheba_bloodline = {
+	color = { 200 100 50 }
+	can_create = { always = no }
+}
+
+k_dol_wasteland = {
+	# color = { 0.5 0.1 0.7 0.1 }
+	color = { 0 0 0 0 }
+	# capital = c_vestisland
+		
+	definite_form = yes
+	can_create = {
+		always = no
+	}
+}

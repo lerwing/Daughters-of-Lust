@@ -1,0 +1,11 @@
+﻿carn_on_sex = {
+	on_actions = {
+		carnd_religion_flavor_on_action
+	}
+}
+
+carnd_religion_flavor_on_action = {
+	events = {
+		carnd_religion_flavor.0001 # Count number of times you had sex for Xuansu
+	}
+}

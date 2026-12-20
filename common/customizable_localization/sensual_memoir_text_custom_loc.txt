@@ -1,0 +1,288 @@
+﻿SensualAccountNoun = {
+	type = character
+	random_valid = yes
+
+	text = {
+		localization_key = sensual_poem
+		trigger = {
+			OR = {
+				has_trait = lifestyle_poet
+				has_trait = violet_poet
+			}
+		}
+	}	
+
+	text = {
+		localization_key = sensual_limerick
+		trigger = {
+			OR = {
+				has_trait = lifestyle_poet
+				has_trait = violet_poet
+			}
+			culture = { has_cultural_pillar = heritage_goidelic }
+		}
+	}
+
+	text = {
+		localization_key = sensual_sonnet
+		trigger = {
+			OR = {
+				has_trait = lifestyle_poet
+				has_trait = violet_poet
+			}
+		}
+	}
+
+	text = {
+		localization_key = sensual_sonetto
+		trigger = {
+			OR = {
+				has_trait = lifestyle_poet
+				has_trait = violet_poet
+			}
+			culture = { has_cultural_pillar = heritage_latin }
+		}
+	}
+
+	text = {
+		localization_key = sensual_ghazal
+		trigger = {
+			OR = {
+				has_trait = lifestyle_poet
+				has_trait = violet_poet
+			}
+			culture = { has_cultural_pillar = heritage_arabic }
+		}
+	}
+
+	text = {
+		localization_key = sensual_account
+	}
+
+	text = {
+		localization_key = sensual_recollection
+	}		
+
+	text = {
+		localization_key = sensual_story
+	}	
+
+	text = {
+		localization_key = sensual_record
+	}
+
+	text = {
+		localization_key = sensual_narration
+	}	
+
+	text = {
+		localization_key = sensual_description
+	}	
+
+	text = {
+		localization_key = sensual_depiction
+	}
+
+	text = {
+		localization_key = sensual_passage
+	}
+
+	text = {
+		localization_key = sensual_tale
+	}
+
+	text = {
+		localization_key = sensual_vignette
+	}
+}
+
+GoodWritingAdj = {
+	type = character
+	random_valid = yes
+
+	text = {
+		localization_key = sensual_wellwritten
+	}
+
+	text = {
+		localization_key = sensual_fascinating
+	}
+
+	text = {
+		localization_key = sensual_explicit
+	}
+
+	text = {
+		localization_key = sensual_graphic
+	}
+
+	text = {
+		localization_key = sensual_sensual
+	}
+
+	text = {
+		localization_key = sensual_erotic
+	}
+
+	text = {
+		localization_key = sensual_arousing
+	}
+
+	text = {
+		localization_key = sensual_exciting
+	}
+
+	text = {
+		localization_key = sensual_elegant
+	}
+
+	text = {
+		localization_key = sensual_captivating
+	}
+
+	text = {
+		localization_key = sensual_daring
+	}
+
+	text = {
+		localization_key = sensual_charming
+	}
+
+	text = {
+		localization_key = sensual_enchanting
+	}
+
+	text = {
+		localization_key = sensual_dreamy
+	}
+
+	text = {
+		localization_key = sensual_tasty
+	}
+
+	text = {
+		localization_key = sensual_concupiscible
+	}
+}
+
+DecentWritingAdj = {
+	type = character
+	random_valid = yes
+
+	text = {
+		localization_key = sensual_understandable
+	}
+
+	text = {
+		localization_key = sensual_concise
+	}
+
+	text = {
+		localization_key = sensual_detailed
+	}
+
+	text = {
+		localization_key = sensual_pleasurable
+	}
+
+	text = {
+		localization_key = sensual_legible
+	}
+
+	text = {
+		localization_key = sensual_succinct
+	}
+
+	text = {
+		localization_key = sensual_horny
+	}
+
+	text = {
+		localization_key = sensual_raunchy
+	}
+}
+
+BadWritingAdj = {
+	type = character
+	random_valid = yes
+
+	text = {
+		localization_key = sensual_clumsy
+	}
+
+	text = {
+		localization_key = sensual_clumsilywritten
+	}
+
+	text = {
+		localization_key = sensual_bad
+	}
+
+	text = {
+		localization_key = sensual_trite
+	}
+
+	text = {
+		localization_key = sensual_hackneyed
+	}
+
+	text = {
+		localization_key = sensual_passe
+	}
+
+	text = {
+		localization_key = sensual_banal
+	}
+
+	text = {
+		localization_key = sensual_vapid
+	}
+
+	text = {
+		localization_key = sensual_corny
+	}
+
+	text = {
+		localization_key = sensual_stale
+	}
+
+	text = {
+		localization_key = sensual_boring
+	}
+
+	text = {
+		localization_key = sensual_bland
+	}
+
+	text = {
+		localization_key = sensual_lame
+	}
+
+	text = {
+		localization_key = sensual_drab
+	}
+
+	text = {
+		localization_key = sensual_dull
+	}
+
+	text = {
+		localization_key = sensual_uninteresting
+	}
+
+	text = {
+		localization_key = sensual_tedious
+	}
+
+	text = {
+		localization_key = sensual_lifeless
+	}
+
+	text = {
+		localization_key = sensual_insipid
+	}
+
+	text = {
+		localization_key = sensual_wearisome
+	}
+}

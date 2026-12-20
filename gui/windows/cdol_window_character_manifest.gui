@@ -1,0 +1,88 @@
+﻿window = {
+	name = "cdol_window_character_manifest"
+	size = { 980 88% }
+	layer = middle
+	parentanchor = center
+	widgetanchor = center
+	visible = "[GetVariableSystem.Exists('cdol_list')]"
+
+	using = Window_Background
+	using = Window_Decoration
+	using = Animation_ShowHide_Standard
+
+	state = {
+		name = _show
+		using = Animation_FadeIn_Quick
+	}
+
+	state = {
+		name = _hide
+		using = Animation_FadeOut_Quick
+	}
+
+    widget = {
+        size = { 980 100% }
+        allow_outside = yes
+        vbox = {
+            name = "CDOL_finder_character_list"
+            layoutpolicy_horizontal = expanding
+            layoutpolicy_vertical = expanding
+            allow_outside = yes
+            using = Window_Margins
+            widget = {
+                size = { 1  95 }
+            }
+            scrollbox = {
+                layoutpolicy_vertical = expanding
+                layoutpolicy_horizontal = expanding
+    
+                blockoverride "scrollbox_content" {
+    
+                    fixedgridbox = {
+                        addcolumn = 900
+                        addrow = 102
+                        name = "characters_grid"
+                        datamodel = "[GetPlayer.MakeScope.GetList('all_alive_succs')]"
+                       # visible = "[GetScriptedGui('CDOL_finder_window').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                        layoutpolicy_horizontal = expanding
+                        item = {
+                            CDOL_finder_character_presentation = {
+                                datacontext = "[Scope.GetCharacter]"
+                                # size = { 900 94 }
+                            }
+                        }
+                    }
+                }
+            }
+
+            widget = {
+                size = { 2 60 }
+            } 
+        }
+    
+        CDOL_finder_header_pattern = {
+            parentanchor = top|hcenter
+            widgetanchor = top|hcenter
+            size = { 910 56 }
+            position = { 12 18 }
+        }
+
+        cdol_finder_hbox_list_sort_buttons_lite = {
+            layoutpolicy_horizontal = expanding
+            position = { 0 56 }
+            size = { 910 56 }
+            parentanchor = top|hcenter
+            widgetanchor = top|hcenter
+            allow_outside = yes
+        }
+
+        CDOL_finder_footer = {
+            parentanchor = bottom|hcenter
+            widgetanchor = bottom|hcenter
+            size = { 910 56 }
+            position = { 0 -15 }
+        }
+    }
+
+	expand = {}
+}

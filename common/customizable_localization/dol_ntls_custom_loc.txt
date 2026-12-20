@@ -1,0 +1,105 @@
+﻿CdolFoxSpiritName = {
+	type = character
+
+	text = {
+		trigger = {
+			dol_ntls_custom_loc_kitsune_trigger = yes
+		}
+		localization_key = dol_ntls_kitsune_cap
+	}
+
+	text = {
+		trigger = {
+			dol_ntls_custom_loc_yeowoo_trigger = yes
+		}
+		localization_key = dol_ntls_yeowoo_cap
+	}
+
+	text = {
+		trigger = {
+			dol_ntls_custom_loc_hulijing_trigger = yes
+		}
+		localization_key = dol_ntls_hulijing_cap
+	}
+
+	text = {
+		trigger = {
+			dol_ntls_custom_loc_ho_ly_tinh_trigger = yes
+		}
+		localization_key = dol_ntls_ho_ly_tinh_cap
+	}
+
+	text = {
+		localization_key = dol_ntls_fox_spirit_normal
+		fallback = yes
+	}
+}
+
+# We probably don't need the plural - most of these forms outside of the fallback don't really have a "plural" designation
+
+CdolFoxSpiritPatron = {
+	type = character
+
+	text = { # Inari
+		trigger = {
+			culture = { has_name_list = name_list_yamato }
+		}
+		localization_key = dol_ntls_kitsune_patron
+	}
+
+	# text = { # A Koreanised Daji/Dal-ji???? There isn't really one otherwise because records on fox spirit lore in Korea is frankly wank
+		# trigger = {
+			# culture = { has_name_list = name_list_korean }
+		# }
+		# localization_key = dol_ntls_yeowoo_patron
+	# }
+
+	text = { # Xiwangmu / Queen Mother of the West
+		trigger = {
+			culture = { has_name_list = name_list_han }
+		}
+		localization_key = dol_ntls_hulijing_patron
+	}
+
+	text = { # Tây Vương Mẫu - Vietnamese name for Xiwangmu
+		trigger = {
+			culture = { has_name_list = name_list_vietnamese }
+		}
+		localization_key = dol_ntls_ho_ly_tinh_patron
+	}
+
+	text = {
+		localization_key = dol_ntls_fox_spirit_patron
+		fallback = yes
+	}
+}
+
+CdolFoxSpiritNameGameConcept = {
+	type = character
+
+	text = {
+		trigger = {
+			culture = { has_name_list = name_list_yamato }
+		}
+		localization_key = game_concept_kitsune
+	}
+
+	text = {
+		trigger = {
+			culture = { has_name_list = name_list_korean }
+		}
+		localization_key = game_concept_yeowoo
+	}
+
+	text = {
+		trigger = {
+			culture = { has_name_list = name_list_han }
+		}
+		localization_key = game_concept_hulijing
+	}
+
+	text = {
+		localization_key = game_concept_dol_ntls_fox_spirit
+		fallback = yes
+	}
+}

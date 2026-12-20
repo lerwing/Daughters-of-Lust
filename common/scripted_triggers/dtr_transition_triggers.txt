@@ -1,0 +1,13 @@
+﻿# DOL Transition Rework - triggers.
+
+# Whether an opinion difference ($DIFF$ = old opinion minus new) should be cushioned.
+dtr_cushion_applies_trigger = {
+	NOT = { has_global_variable = dtr_cushion_off }
+	OR = {
+		$DIFF$ >= 3
+		AND = {
+			NOT = { has_global_variable = dtr_cushion_positive_only }
+			$DIFF$ <= -3
+		}
+	}
+}

@@ -1,0 +1,534 @@
+﻿dol_gokturk_culture_interaction = {
+    category = interaction_category_friendly
+	interface_priority = 50
+    cooldown = { years = 1 }
+    cooldown_against_recipient = { months = 30 }
+    desc = dol_gokturk_culture_interaction_desc
+    use_diplomatic_range = yes
+
+    is_shown = {
+        scope:actor = {
+		    culture = { has_cultural_pillar = heritage_turkic }
+            OR = {
+                AND = {
+                    this = character:dol_ashina_asena
+                    has_character_modifier = cdol_aspiration_restore_gokturk_khanate
+                }
+                has_title = title:e_dol_gokturk
+                has_title = title:h_dol_gokturk
+            }
+        }
+        scope:recipient = {
+            is_adult = yes
+            this = this.culture.culture_head
+            OR = {
+                culture = { has_cultural_pillar = heritage_turkic }
+                culture = { has_cultural_pillar = heritage_mongolic }
+            }
+        }
+    }
+
+	# is_highlighted = {
+	# }
+
+    is_valid_showing_failures_only = {
+    }
+
+    on_accept = {
+        scope:recipient = { 
+            add_opinion = {
+                modifier = respect_opinion
+                target = scope:actor
+                opinion = 20
+            }
+            culture = {
+                change_cultural_acceptance = {
+                    target = scope:actor.culture
+                    value = 5
+                    desc = culture_acceptance_gain_steppe_concordance
+                }
+            }
+        }
+    }
+    cost = { 
+        prestige = { 
+            value = {
+                add = 300
+                if = {
+                    limit = { scope:actor = { is_ai = yes } }
+                    # Make the AI more likely to do it with lower cost
+                    multiply = 0.33                    
+                }
+            }
+        } 
+    }
+    auto_accept = yes
+
+
+    is_available = {
+    }
+    
+
+    ai_will_do = {
+        base = 100
+    }
+
+    ai_targets = {
+        ai_recipients = scripted_relations
+        chance = 1
+    }
+
+    ai_frequency = 75
+}
+
+dol_asena_lilit_conversion_interaction = {
+    category = interaction_category_religion
+    icon = religious
+
+    desc = dol_asena_lilit_conversion_interaction_desc
+
+    ai_targets = {
+        ai_recipients = neighboring_rulers_including_tributary_borders
+    }
+    ai_target_quick_trigger = {
+        adult = yes
+    }
+    ai_frequency_by_tier = {
+        barony = 0
+        county = 0
+        duchy = 12
+        kingdom = 12
+        empire = 12
+        hegemony = 0
+    }
+
+    is_shown = {
+        scope:actor = {
+            # is_landed = no
+            this = character:dol_ashina_asena
+            has_character_modifier = cdol_aspiration_proseltyse_lilit_steppe
+            faith = faith:cdol_tengri_umayism
+        }
+
+        scope:recipient = {
+            this != scope:actor
+            OR = {
+                capital_county.title_province ?= { geographical_region = world_steppe }
+                faith.religion ?= religion:tengrism_religion
+                faith ?= faith:cdol_tengri_umayism
+            }
+        }
+        scope:recipient = {
+            this != scope:actor
+            is_playable_character = yes
+        }
+        # Temujin cannot make Jamukha his subject once he leaves him
+    }
+    cooldown = { months = 1 }
+    cooldown_against_recipient = { years = 15 }
+
+    is_valid_showing_failures_only = {
+        valid_demand_conversion_conditions_trigger = yes
+    }
+    greeting = positive
+    notification_text = REQUEST_CONVERT_LILIT_INTERACTION_NOTIFICATION
+
+    cost = {
+        influence = {
+            value = 0
+            if = {
+                limit = { scope:influence_send_option = yes }
+                add = scope:actor.medium_influence_value
+                desc = INFLUENCE_INTERACTION_ACCEPTANCE_SEND_OPTION
+            }
+        }
+        piety = {
+            value = medium_piety_value
+            scope:actor = {
+                if = {
+                    limit = { government_has_flag = government_is_mandala }
+                    subtract = minor_piety_value
+                }
+            }
+        }
+    }
+
+    ai_min_reply_days = 5
+    ai_max_reply_days = 10
+
+    send_option = {
+        is_valid = {
+            scope:actor = {
+                has_strong_usable_hook = scope:recipient
+            }
+        }
+        flag = demand_conversion_hook
+        localization = GENERIC_SPEND_A_HOOK
+    }
+    should_use_extra_icon = {
+        scope:actor = { has_strong_usable_hook = scope:recipient }
+    }
+    extra_icon = "gfx/interface/icons/character_interactions/hook_icon.dds"
+
+
+    send_options_exclusive = no
+
+    auto_accept = {
+        custom_description = {
+            text = "spending_hook"
+            subject = scope:actor
+            object = scope:recipient
+            scope:demand_conversion_hook = yes
+        }
+    }
+
+    on_auto_accept = {
+        demand_conversion_player_ruler_interaction_effect = yes
+
+        scope:actor = {
+            trigger_event = char_interaction.0190
+        }
+
+        scope:recipient = {
+            save_scope_value_as = {
+                name = forcibly_converted
+                value = yes
+            }
+            trigger_event = religious_interaction.2021
+        }
+    }
+    ai_accept = {
+        base = -25
+        religion_demand_conversion_default_modifier = yes
+
+        modifier = {
+            add = -25
+            "scope:actor.capital_province.squared_distance(scope:recipient.capital_province)" >= squared_distance_medium
+            "scope:actor.capital_province.squared_distance(scope:recipient.capital_province)" < squared_distance_almost_massive
+            desc = PT_AI_IS_FAR_AWAY
+        }
+        modifier = {
+            add = -75
+            "scope:actor.capital_province.squared_distance(scope:recipient.capital_province)" >= squared_distance_almost_massive
+            desc = PT_AI_IS_VERY_FAR_AWAY
+        }
+        modifier = {
+            scope:actor = {
+                tier_difference = {
+                    target = scope:recipient
+                    value >= 1
+                }
+            }
+            add = {
+                value = 40
+                if = {
+                    limit = {
+                        tier_difference = {
+                            target = scope:recipient
+                            value = 2
+                        }
+                    }
+                    add = 40
+                }
+                if = {
+                    limit = {
+                        tier_difference = {
+                            target = scope:recipient
+                            value = 3
+                        }
+                    }
+                    add = 20
+                }
+                if = {
+                    limit = {
+                        tier_difference = {
+                            target = scope:recipient
+                            value = 4
+                        }
+                    }
+                    add = 30
+                }
+                if = {
+                    limit = {
+                        tier_difference = {
+                            target = scope:recipient
+                            value = 5
+                        }
+                    }
+                    add = 40
+                }
+            }
+            desc = RANK_DIFFERENCE_REASON
+        }
+        modifier = {
+            scope:actor = {
+                tier_difference = {
+                    target = scope:recipient
+                    value <= -1
+                }
+            }
+            add = {
+                value = -10
+                if = {
+                    limit = {
+                        tier_difference = {
+                            target = scope:recipient
+                            value = -2
+                        }
+                    }
+                    add = -10
+                }
+                if = {
+                    limit = {
+                        tier_difference = {
+                            target = scope:recipient
+                            value = -3
+                        }
+                    }
+                    add = -20
+                }
+                if = {
+                    limit = {
+                        tier_difference = {
+                            target = scope:recipient
+                            value = -4
+                        }
+                    }
+                    add = -30
+                }
+                if = {
+                    limit = {
+                        tier_difference = {
+                            target = scope:recipient
+                            value = -5
+                        }
+                    }
+                    add = -40
+                }
+            }
+            desc = RANK_DIFFERENCE_REASON
+        }
+        modifier = {
+            desc = might_ask_for_something_in_return_warning_line_break
+            add = 0
+        }
+    }
+
+    on_accept = {
+        # Do conversion
+        demand_conversion_player_ruler_interaction_effect = yes
+        scope:actor = {
+            trigger_event = char_interaction.0190
+        }
+
+        # If we're a clan this interaction affects unity
+        accept_faith_conversion_add_clan_unity_effect = yes
+
+        # If character is converting to the state faith, we add influence
+        state_faith_conversion_add_piety_effect = yes
+
+        scope:actor = {
+            if = {
+                limit = {
+                    any_character_struggle = {
+                        involvement = involved
+                        has_struggle_phase_parameter = piety_from_converting_involved_rulers
+                        is_secondary_character_involvement_involved_trigger = {
+                            CHAR = scope:recipient
+                        }
+                    }
+                }
+                add_piety = medium_piety_gain
+            }
+        }
+
+        scope:recipient = {
+            if = {
+                limit = { exists = domicile }
+                domicile ?= {
+                    set_domicile_faith = scope:actor.faith
+                }
+            }
+        }
+    }
+
+    on_decline = {
+        scope:actor = {
+            #Crime if relevant
+            if = {
+                limit = {
+                    refusing_conversion_is_crime_trigger = {
+                        CHARACTER = scope:recipient
+                    }
+                }
+                add_opinion = {
+                    target = scope:recipient
+                    modifier = illegal_resisted_conversion_opinion
+                    years = 15
+                }
+            }
+            else = {
+                add_opinion = {
+                    target = scope:recipient
+                    modifier = resisted_conversion_opinion
+                    years = 15
+                }
+            }
+            trigger_event = char_interaction.0191
+        }
+
+        # If we're a clan this interaction affects unity
+        refuse_faith_conversion_add_clan_unity_effect = yes
+
+        state_faith_refuse_conversion_add_piety_effect = yes
+    }
+
+    is_available = {
+        is_adult = yes
+    }
+
+    ai_will_do = {
+        base = 100
+
+        modifier = {
+            scope:hook = yes
+            add = 1
+        }
+
+        modifier = {
+            factor = 0
+            scope:recipient.demand_conversion_likelihood_calculation < 10
+        }
+
+        modifier = { # Do not convert Righteous faith subjects, unless disturbingly zealous
+            factor = 0
+            scope:actor = {
+                ai_zeal < 100
+                ai_rationality > -50
+                faith = {
+                    faith_hostility_level = {
+                        target = scope:recipient.faith
+                        value <= faith_fully_accepted_level
+                    }
+                }
+            }
+            NOT = { # If the subject has one of your holy sites, always try to convert
+                scope:recipient = {
+                    any_sub_realm_county = {
+                        any_county_province = {
+                            barony = {
+                                is_holy_site_of = scope:actor.faith
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        modifier = { # Astray faiths require specific circumstances to demand conversion of
+            factor = 0
+            scope:actor = {
+                has_tolerant_faith_or_culture_trigger = yes
+                ai_zeal < 100
+                faith = {
+                    faith_hostility_level = {
+                        target = scope:recipient.faith
+                        value <= faith_astray_level
+                    }
+                }
+            }
+            NOT = { # If the subject has one of your holy sites, always try to convert
+                scope:recipient = {
+                    any_sub_realm_county = {
+                        any_county_province = {
+                            barony = {
+                                is_holy_site_of = scope:actor.faith
+                            }
+                        }
+                    }
+                }
+            }
+            NOT = {
+                scope:recipient = {
+                    is_close_family_of = scope:actor
+                }
+            }
+        }
+
+        modifier = { # Astray faiths require specific circumstances to demand conversion of
+            factor = 0
+            scope:actor = {
+                faith = { has_doctrine = doctrine_pluralism_fundamentalist }
+                ai_zeal < -10
+                faith = {
+                    faith_hostility_level = {
+                        target = scope:recipient.faith
+                        value <= faith_astray_level
+                    }
+                }
+            }
+            NOT = { # If the subject has one of your holy sites, always try to convert
+                scope:recipient = {
+                    any_sub_realm_county = {
+                        any_county_province = {
+                            barony = {
+                                is_holy_site_of = scope:actor.faith
+                            }
+                        }
+                    }
+                }
+            }
+            NOT = {
+                scope:recipient = {
+                    is_close_family_of = scope:actor
+                }
+            }
+        }
+
+        modifier = { # Astray faiths require specific circumstances to demand conversion of
+            factor = 0
+            scope:actor = {
+                NOR = {
+                    faith = { has_doctrine = doctrine_pluralism_fundamentalist }
+                    has_tolerant_faith_or_culture_trigger = yes
+                }
+                ai_zeal < 25
+                faith = {
+                    faith_hostility_level = {
+                        target = scope:recipient.faith
+                        value <= faith_astray_level
+                    }
+                }
+            }
+            NOT = { # If the subject has one of your holy sites, always try to convert
+                scope:recipient = {
+                    any_sub_realm_county = {
+                        any_county_province = {
+                            barony = {
+                                is_holy_site_of = scope:actor.faith
+                            }
+                        }
+                    }
+                }
+            }
+            NOT = {
+                scope:recipient = {
+                    is_close_family_of = scope:actor
+                }
+            }
+        }
+
+        modifier = { # Rulers with state faith won't try to convert people with faiths that are astray or better
+            factor = 0
+            scope:actor = {
+                government_allows = state_faith
+                primary_title.state_faith ?= {
+                    faith_hostility_level = {
+                        target = scope:recipient.faith
+                        value <= faith_astray_level
+                    }
+                }
+            }
+        }
+    }
+}

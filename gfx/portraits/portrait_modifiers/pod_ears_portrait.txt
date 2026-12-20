@@ -1,0 +1,26 @@
+﻿DOL_POD_monster_ear_accessories = {
+	usage = game	
+	
+	DOL_POD_fox_ears_accessory = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = DOL_POD_ears_accessory
+				template = foxear
+				value = 1.0
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 9000
+				dol_ntls_is_fox_spirit_trigger = yes
+				OR = {
+					has_trait = dol_ntls_fox_spirit
+					has_character_flag = cdol_show_succubus_revealed_portrait
+				}
+				NOT = { has_character_flag = fox_features_suppressed }
+			}
+		}
+	}
+}

@@ -1,0 +1,145 @@
+﻿dol_ntls_imbibitor_animae_interaction = {
+    category = interaction_category_hostile
+	interface_priority = 30
+    
+    desc = dol_ntls_imbibitor_animae_interaction_desc
+    use_diplomatic_range = yes
+
+    icon = dol_ntls_fox_interactions
+
+    is_shown = {
+        scope:actor = {
+            dol_ntls_is_fox_spirit_trigger = yes
+            has_perk = kitsune_right_7_perk
+        }
+        scope:recipient = {
+            dol_ntls_is_fox_spirit_trigger = no
+            is_ai = yes
+        }
+    }
+
+	# is_highlighted = {
+        # cdol_recent_succubus_sex_partner_is_recipient_trigger = yes
+	# }
+
+    is_valid_showing_failures_only = {
+        cdol_recent_succubus_sex_partner_is_recipient_trigger = yes
+    }
+    cooldown = { years = 5 }
+    on_accept = {
+
+        #trigger_event = cdol_unsoul.0001
+        scope:actor = {
+            add_character_modifier = {
+                modifier = cdol_unsoul_backfire_heavy
+                years = 10
+            }
+            add_character_flag = { 
+                flag = unsoul_death_performed
+                years = 10
+            }
+            add_secret = {
+                type = secret_murder
+                target = scope:recipient
+            }
+            # More dynamic calc later
+            dol_ntls_change_essence_effect = { VALUE = 60 }
+            hidden_effect = { cdol_on_ability_milk_production_effect = yes }
+            save_scope_value_as = {
+                name = dol_ntls_on_eat_soul_xp
+                value = dol_ntls_on_eat_soul_xp
+            }
+            dol_ntls_add_xp_with_guardrails_effect = { VALUE = scope:dol_ntls_on_eat_soul_xp }
+            add_dol_ntls_lifestyle_xp = dol_ntls_on_eat_soul_lifestyle_xp_mult
+        }
+        scope:recipient = {
+            death = { death_reason = death_soul_devoured }
+        }
+
+    } 
+
+    auto_accept = yes
+
+
+    is_available = {
+        dol_ntls_is_fox_spirit_trigger = yes
+        has_perk = kitsune_right_7_perk
+    }
+
+    ai_will_do = {
+        # They shouldn't always do this.
+        base = -50
+
+        # Obvious factor.
+        opinion_modifier = {
+            opinion_target = scope:recipient
+            multiplier = -1
+        }
+        ai_value_modifier = { ai_honor = -1 }
+        # Traits.
+        ## Disloyal.
+        modifier = {
+            add = 100
+            has_trait = disloyal
+        }
+        ## Ambitious.
+        modifier = {
+            add = 75
+            has_trait = ambitious
+        }
+        ## Arrogant.
+        modifier = {
+            add = 25
+            has_trait = arrogant
+        }
+        ## Fickle.
+        modifier = {
+            add = 25
+            has_trait = fickle
+        }
+        ## Callous.
+        modifier = {
+            add = 25
+            has_trait = callous
+        }
+        ## Compassionate.
+        modifier = {
+            add = -50
+            has_trait = compassionate
+        }
+        ## Humble.
+        modifier = {
+            add = -50
+            has_trait = humble
+        }
+        ## Content.
+        modifier = {
+            add = -100
+            has_trait = content
+        }
+        ## Loyal.
+        modifier = {
+            add = -300
+            has_trait = loyal
+        }
+    }    
+
+    ai_targets = {
+        ai_recipients = liege
+        chance = 1
+    }
+    ai_targets = {
+        ai_recipients = vassals
+        ai_recipients = peer_vassals
+        chance = 0.5
+    }
+    ai_targets = {
+        ai_recipients = courtiers
+        ai_recipients = guests
+        # Friends, wards, etc.
+        ai_recipients = scripted_relations
+        chance = 0.1
+    }
+
+    ai_frequency = 1 # Discourage the AI from killing people willy nilly
+}

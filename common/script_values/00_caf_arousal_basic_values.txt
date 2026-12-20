@@ -1,0 +1,88 @@
+﻿# These are only here so that the game stops screaming about nonexistent values
+# File starts with 00_ so that they get overwritten if CAF is loaded.
+
+caf_arousal_gain_difficulty_multiplier = {
+	value = 1
+	# if = {
+		# limit = { has_game_rule = carn_arousal_management_very_easy }
+		# value = 0.66
+	# }
+	# else_if = {
+		# limit = { has_game_rule = carn_arousal_management_easy }
+		# value = 0.8
+	# }
+	# else_if = {
+		# limit = { has_game_rule = carn_arousal_management_hard }
+		# value = 1.25
+	# }
+	# else_if = {
+		# limit = { has_game_rule = carn_arousal_management_very_hard }
+		# value = 1.5
+	# }
+	# else = {
+		# value = 1
+	# }
+}
+
+caf_arousal_loss_difficulty_multiplier = {
+	value = 1
+	# if = {
+		# limit = { has_game_rule = carn_arousal_management_very_easy }
+		# value = 1.5
+	# }
+	# else_if = {
+		# limit = { has_game_rule = carn_arousal_management_easy }
+		# value = 1.25
+	# }
+	# else_if = {
+		# limit = { has_game_rule = carn_arousal_management_hard }
+		# value = 0.8
+	# }
+	# else_if = {
+		# limit = { has_game_rule = carn_arousal_management_very_hard }
+		# value = 0.66
+	# }
+	# else = {
+		# value = 1
+	# }
+}
+
+caf_arousal = {
+	value = var:arousal
+}
+
+caf_arousal_level = {
+	if = {
+		limit = { caf_arousal < 100 }
+		value = 0
+	}
+	else_if = {
+		limit = { caf_arousal < 200 }
+		value = 1
+	}
+	else_if = {
+		limit = { caf_arousal < 300 }
+		value = 2
+	}
+	else = {
+		value = 3
+	}
+}
+
+caf_arousal_gain_total = {
+	value = scope:arousal_change
+	multiply = caf_arousal_gain_difficulty_multiplier
+	# Max. one decimal place
+	multiply = 10
+	ceiling = yes
+	divide = 10
+}
+
+caf_arousal_loss_total = {
+	value = scope:arousal_change
+	multiply = caf_arousal_loss_difficulty_multiplier
+	# Max. one decimal place
+	multiply = 10
+	floor = yes
+	divide = 10
+}

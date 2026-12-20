@@ -1,0 +1,392 @@
+﻿# 0.18
+## Asena - she-wolf mother of the Turks
+### Fix the damn tree too - borrowing this from the abandoned Wolves of Steppe mod.
+wos_bumin_khagan = {
+	name = "Bumin"
+	dynasty = 12269
+	father = dol_ashina_tuwu
+
+	# Use Khazar for now, as a standin for Gokturk
+	culture = "khazar"
+	rite = "tengri_pagan"
+	
+	diplomacy = 9
+	martial = 6
+	stewardship = 9
+	intrigue = 13
+	learning = 9
+	prowess = 15
+	
+	trait = education_martial_5
+	
+	trait = brave
+	trait = ambitious
+	trait = vengeful
+	
+	trait = intellect_good_2
+
+	500.1.1 = {
+		birth = "500.1.1"
+	}
+	552.1.1 = {
+		death = "552.1.1"
+	}
+}
+
+## Muqan/Muhan has to be changed too, PDX borked his birthdate by two decades for some bloody reason
+74000 = {
+	name = "Muqan"
+	dynasty = 12269
+	father = wos_bumin_khagan
+	# Use Khazar for now, as a standin for Gokturk
+	culture = "khazar"
+	rite = "tengri_pagan"
+
+	# Thank you UGCx Team
+	history_override_priority = 1000
+	
+	diplomacy = 9
+	martial = 6
+	stewardship = 9
+	intrigue = 13
+	learning = 9
+	prowess = 15
+	
+	trait = education_martial_5
+	
+	trait = brave
+	trait = ambitious
+	trait = just
+	
+	trait = intellect_good_2
+
+	540.1.1 = {
+		birth = "540.1.1"
+	}
+	611.1.1 = {
+		death = "611.1.1"
+	}
+}
+
+### Yes, we're going back until the she-wolf herself. 
+### Birth dates of these guys are all speculative/made up since nothing about this period is particularly well attested
+dol_ashina_tuwu = {
+	name = "Tuwu"
+	dynasty = 12269
+	father = dol_axian_shad
+
+	# Use Khazar for now, as a standin for Gokturk
+	culture = "khazar"
+	rite = "tengri_pagan"
+	
+	diplomacy = 4
+	martial = 10
+	stewardship = 8
+	intrigue = 5
+	learning = 2
+	prowess = 15
+	
+	trait = education_martial_3
+	# trait = brave
+	# trait = ambitious
+	# trait = vengeful
+	
+	trait = intellect_good_2
+
+	470.1.1 = {
+		birth = "470.1.1"
+	}
+	540.1.1 = {
+		death = "540.1.1"
+	}
+}
+
+dol_axian_shad = {
+	name = "Axian_Shad"
+	dynasty = 12269
+	father = dol_ashina_ashina
+
+	# Use Khazar for now, as a standin for Gokturk
+	culture = "khazar"
+	rite = "tengri_pagan"
+	
+	trait = education_martial_3
+	# trait = brave
+	# trait = ambitious
+	# trait = vengeful
+	
+	trait = intellect_good_2
+
+	440.1.1 = {
+		birth = "440.1.1"
+	}
+	510.1.1 = {
+		death = "510.1.1"
+	}
+}
+
+# Legendary founder of the Ashina clan
+dol_ashina_ashina = {
+	name = "Ashina_Ashina"
+	dynasty = 12269
+	father = dol_neduliu_shad
+
+	# Use Khazar for now, as a standin for Gokturk
+	culture = "khazar"
+	rite = "tengri_pagan"
+	
+	trait = education_martial_5
+	# trait = brave
+	# trait = ambitious
+	# trait = vengeful
+	
+	trait = intellect_good_2
+	trait = physique_good_1
+
+	400.1.1 = {
+		birth = "400.1.1"
+	}
+	475.1.1 = {
+		death = "475.1.1"
+	}
+}
+
+# There's two more guys before we get to Asena, actually
+dol_neduliu_shad = {
+	name = "Neduliu_Shad"
+	# dynasty = 0
+	father = dol_yishi_nishidu
+
+	# Use Khazar for now, as a standin for Gokturk
+	culture = "khazar"
+	rite = "tengri_pagan"
+	
+	trait = intellect_good_1
+
+	360.1.1 = {
+		birth = "360.1.1"
+	}
+	420.1.1 = {
+		death = "420.1.1"
+	}
+}
+
+# One more. Direct descendant of Asena, for one
+dol_yishi_nishidu = {
+	name = "Yishi_Nishidu"
+	# dynasty = 0
+	mother = dol_ashina_asena
+
+	# Use Khazar for now, as a standin for Gokturk
+	culture = "khazar"
+	rite = "tengri_pagan"
+	
+	trait = intellect_good_1
+
+	330.1.1 = {
+		birth = "330.1.1"
+	}
+	390.1.1 = {
+		death = "390.1.1"
+	}
+}
+
+# We're finally landing
+dol_ashina_asena = {
+	name = "Asena"
+	# AKA: Genghis Khan
+	dna = "dol_ashina_asena"
+	female = yes
+	# dynasty = 0 # Technically not part of the Ashina clan yet, but we'll set through effect to not fuck with house head bullshit
+	martial = 12
+	diplomacy = 6
+	intrigue = 10
+	stewardship = 12
+	learning = 6
+	prowess = 13
+	health = 7
+	rite = "tengri_pagan"
+	# Use Khazar for now, as a standin for Gokturk
+	culture = "khazar"
+	trait = vengeful
+	trait = ambitious
+	trait = diligent
+	trait = lifestyle_hunter
+	trait = open_terrain_expert
+	trait = education_martial_4
+	trait = shrewd
+	sexuality = bisexual
+	300.1.1 = {
+		birth = "300.1.1"
+	}
+
+	320.1.1 = {
+		effect = {
+			add_character_flag = immune_to_disease
+			add_character_flag = had_POD_character_initialization
+			add_character_flag = carn_no_pregnancy_complications
+			add_character_flag = ai_will_not_convert
+			add_character_flag = converted_culture_this_lifetime_ais
+			add_character_flag = carn_lactation_ignores_effective_age
+			add_character_flag = has_scripted_appearance
+			add_character_flag = do_not_generate_starting_family
+			add_character_modifier = cdol_asena_shewolf_modifier
+			add_character_modifier = cdol_echo_of_the_past
+			add_secret = {
+				type = cdol_secret_succubus
+			}
+			add_trait = immortal			
+			set_immortal_age = 20
+			set_variable = {
+				name = cdol_times_had_sex
+				value = 1
+			}
+			set_variable = {
+				name = carn_milk_production
+				value = 0
+			}
+			set_variable = {
+				name = cdol_sexual_power
+				value = 0
+			}
+			set_variable = {
+				name = cdol_succubus_mastery_level
+				value = 1
+			}
+			cdol_refresh_succubus_mastery_scaled_effect = yes
+			# set_variable = {
+				# name = cdol_succubus_mastery_level_incremental
+				# value = 0
+			# }
+			# set_variable = {
+				# name = cdol_succubus_mastery_seasoned_level
+				# value = 0
+			# }
+			add_character_flag = cdol_succubus_initialized
+			add_character_flag = cdol_toggle_drain_manual
+			# 0.18 - some under-the-hood management to get the "historical" ones to not unceremoniously die of Infirm two years in.
+			## Especially you, Deirdre.
+			create_story = dol_historical_succs_story
+			create_story = dol_succubus_story
+			set_variable = {
+				name = cdol_old_age_succubus_prowess_offset_value
+				value = 13
+			}
+			add_character_modifier = cdol_old_age_succubus_prowess_offset
+			remove_variable = cdol_old_age_succubus_prowess_offset_value
+		}	
+	}
+
+	400.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+		remove_trait = immortal
+	}
+
+	500.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	600.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	700.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	800.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	900.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	1000.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	1100.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	1200.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	1300.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	1400.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	1500.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	1600.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	1700.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	1800.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	1900.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	2000.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	2100.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	2200.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	2300.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	2400.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	2500.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	2600.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	2700.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	2800.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	2900.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	3000.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	10000.1.1 = {
+		death = yes 
+	}	
+}

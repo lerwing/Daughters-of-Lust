@@ -1,0 +1,142 @@
+﻿dol_mandala_lust_child_counter = {
+	every_child = {
+		even_if_dead = yes
+		add = 1
+	}
+	# Includes Miracle Births
+	every_in_list = {
+		variable = succubus_birth_children
+		limit = {
+			# Filter out Actual Children so that it doesn't double count
+			NOT = { is_child_of = root }
+			NOT = { is_target_in_variable_list = { name = futa_pregnancy_children target = this } }
+		}
+		add = 1
+	}
+	# Hi Phaze and Finisher
+	every_in_list = {
+		variable = futa_pregnancy_children
+		limit = {
+			# Filter out Actual Children so that it doesn't double count
+			NOT = { is_child_of = root }
+			NOT = { is_target_in_variable_list = { name = succubus_birth_children target = this } }
+		}
+		add = 1
+	}
+	# Includes Cambions, since it's just "give life"
+	every_in_list = {
+		variable = succubus_cambion_children
+		limit = {
+			# Filter out Actual Children so that it doesn't double count
+			NOT = { is_child_of = root }
+			NOT = { is_target_in_variable_list = { name = futa_pregnancy_children target = this } }
+			NOT = { is_target_in_variable_list = { name = succubus_birth_children target = this } }
+		}
+		add = 1
+	}
+}
+
+dol_miracle_birth_child_counter = {
+	every_in_list = {
+		variable = succubus_birth_children
+		limit = {
+			# Filter out Actual Children so that it doesn't double count
+			NOT = { is_child_of = root }
+			NOT = { is_target_in_variable_list = { name = futa_pregnancy_children target = this } }
+		}
+		add = 1
+	}
+}
+
+dol_cambion_child_counter = {
+	every_in_list = {
+		variable = succubus_cambion_children
+		limit = {
+			# Filter out Actual Children so that it doesn't double count
+			NOT = { is_child_of = root }
+			NOT = { is_target_in_variable_list = { name = futa_pregnancy_children target = this } }
+			NOT = { is_target_in_variable_list = { name = succubus_birth_children target = this } }
+		}
+		add = 1
+	}
+}
+
+cdol_tgp_libidinist_aspect_lover_count = {
+	value = 0
+	every_relation = {
+		type = lover
+		add = 1
+	}
+	max = cdol_tgp_libidinist_aspect_lover_count_max
+}
+
+cdol_tgp_libidinist_aspect_lover_count_max = {
+	if = {
+		limit = { house = { has_house_aspiration_parameter = aspect_of_lust_05 } }
+		value = num_lust_mandala_lovers_have_5
+	}
+	else_if = {
+		limit = { house = { has_house_aspiration_parameter = aspect_of_lust_04 } }
+		value = num_lust_mandala_lovers_have_4
+	}
+	else_if = {
+		limit = { house = { has_house_aspiration_parameter = aspect_of_lust_03 } }
+		value = num_lust_mandala_lovers_have_3
+	}
+	else_if = {
+		limit = { house = { has_house_aspiration_parameter = aspect_of_lust_02 } }
+		value = num_lust_mandala_lovers_have_2
+	}
+	else_if = {
+		limit = { house = { has_house_aspiration_parameter = aspect_of_lust_01 } }
+		value = num_lust_mandala_lovers_have_1
+	}
+	else = {
+		value = 0
+	}
+}
+
+num_lust_mandala_children_born_1 = 5
+num_lust_mandala_children_born_2 = 10
+num_lust_mandala_children_born_3 = 14
+num_lust_mandala_children_born_4 = 17
+num_lust_mandala_children_born_5 = 20
+
+num_lust_mandala_lovers_have_1 = 5
+num_lust_mandala_lovers_have_2 = 8
+num_lust_mandala_lovers_have_3 = 12
+num_lust_mandala_lovers_have_4 = 16
+num_lust_mandala_lovers_have_5 = 20
+
+dol_tgp_lust_req_level_01 = 0
+dol_tgp_lust_req_level_02 = 50
+dol_tgp_lust_req_level_03 = 100
+dol_tgp_lust_req_level_04 = 200
+dol_tgp_lust_req_level_05 = 300
+
+dol_merit_from_sex_from_house_aspiration_value = {
+	if = {
+		limit = { house = { has_house_aspiration_parameter = influence_on_make_love_bonus_4 } }
+		value = influence_on_make_love_bonus_4
+	}
+	else_if = {
+		limit = { house = { has_house_aspiration_parameter = influence_on_make_love_bonus_3 } }
+		value = influence_on_make_love_bonus_3
+	}
+	else_if = {
+		limit = { house = { has_house_aspiration_parameter = influence_on_make_love_bonus_2 } }
+		value = influence_on_make_love_bonus_2
+	}
+	else_if = {
+		limit = { house = { has_house_aspiration_parameter = influence_on_make_love_bonus_1 } }
+		value = influence_on_make_love_bonus_1
+	}
+	else = {
+		value = 0
+	}
+}
+
+influence_on_make_love_bonus_1 = 6
+influence_on_make_love_bonus_2 = 12
+influence_on_make_love_bonus_3 = 16
+influence_on_make_love_bonus_4 = 20

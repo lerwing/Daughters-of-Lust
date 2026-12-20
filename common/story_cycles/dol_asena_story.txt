@@ -1,0 +1,471 @@
+﻿story_asena = { 
+	visible = yes
+	
+	icon = {
+		trigger = {
+			always = yes
+		}
+		reference = "gfx/interface/icons/traits/asena_steppe_wolf_trait.dds"
+	}
+	
+	visualization = {
+		# character = {
+			# variable_name = "debug_test_story_liege"
+			# label = "DEBUG_TEST_LIEGE"
+		# }
+		# character = {
+			# variable_name = "debug_test_story_enemy"
+			# label = "DEBUG_TEST_ENEMY"
+		# }
+		# character_list = { 
+			# variable_name = "debug_test_story_courtiers" 
+			# label = "DEBUG_TEST_COURTIERS" 
+		# }
+		# title = {
+			# variable_name = "debug_test_story_test_title" 
+			# label = "DEBUG_TEST_TITLE"
+		# }
+		title_list = {
+			variable_name = "dol_kokbori_titles" 
+			label = "DOL_KOKBORI_FEATS_LIST" 
+		}
+		artifact = {
+			variable_name = "asena_kokbori_sword" 
+			label = "ASENA_ARTIFACT"
+		}
+		# artifact_list = {
+			# variable_name = "debug_test_story_artifact_list" 
+			# label = "DEBUG_TEST_ARTIFACT_LIST" 
+		# }
+		# basic_counter = { 
+			# variable_name = "dol_kokbori_upgrades" 
+			# min = 0 
+			# max = 18
+			# label = "DOL_KOKBORI_UPGRADES"
+		# }
+		tug_of_war_counter = { 
+			variable_name = "dol_kokbori_upgrades" 
+			min = 0
+			max = 18 
+			label = "DOL_KOKBORI_UPGRADES"
+		}
+		modifiers = { 
+			cdol_asena_shewolf_modifier
+		}
+		traits = {
+			asena_steppe_wolf_trait
+		}
+		# custom_string_key = "DEBUG_TEST_CUSTOM_STRING_KEY"
+	}
+
+
+	on_setup = {
+		story_owner = {
+			set_variable = conqueror
+		}
+	}
+	on_owner_death = {
+		end_story = yes
+	}
+	on_end = {
+	}
+
+	effect_group = { # Handouts for Asena
+		days = { 60 75 }
+
+		triggered_effect = {
+			trigger = {
+				story_owner = {
+					# to a point
+					gold <= 1000
+					# The player doesn't need the handout.
+					is_ai = yes
+					NOT = { has_game_rule = cdol_asena_power_nerfed }
+				}
+			}
+			effect = {
+				story_owner = { add_gold = massive_gold_value }
+			}
+		}
+	}
+
+	# Something happens - random events
+	effect_group = {
+		days = { 365 500 }
+	
+		trigger = {
+			# story_owner = {
+				# is_independent_ruler = yes
+			# }
+		}
+	
+		first_valid = {
+			triggered_effect = {
+				trigger = { 
+					story_owner = { 
+						is_ai = yes 
+						NOT = { has_trait = conqueror }
+						has_character_modifier = cdol_aspiration_restore_gokturk_khanate
+						NOT = { has_game_rule = cdol_asena_power_nerfed }
+					} 
+				}
+				effect = {
+					story_owner = {
+						trigger_event = {
+							on_action = ongoing_conqueror_events
+						}
+					}
+				}
+			}
+		}
+		
+		triggered_effect = { # Recover slowly over time
+			trigger = {
+				story_owner = {
+					has_variable = lost_wars
+					var:lost_wars >= 2
+					is_at_war = no
+					NOT = { has_trait = conqueror }
+					has_character_modifier = cdol_aspiration_restore_gokturk_khanate
+				}
+			}
+			effect = {
+				story_owner = {
+					random = {
+						chance = {
+							value = 15
+							if = {
+								limit = { has_game_rule = cdol_asena_power_default }
+								add = 10
+							}
+						}
+						change_variable = {
+							name = lost_wars
+							add = -1
+						}
+					}
+				}
+			}
+		}
+	}
+
+	effect_group = { # Handles the AI behavior
+		days = { 60 180 }
+
+		triggered_effect = {
+			trigger = {
+				story_owner = {
+					is_ai = yes
+					# NOT = { has_trait = conqueror }
+					has_character_modifier = cdol_aspiration_restore_gokturk_khanate
+					NOT = { has_game_rule = cdol_asena_power_nerfed }
+				}
+			}
+			effect = {
+				story_owner = {
+					save_scope_as = root
+					cdol_ai_aspirant_yearly_effect = yes
+				}
+			}
+		}
+
+		triggered_effect = {
+			trigger = {
+				story_owner = {
+					is_ai = yes
+					has_variable = nomadic_authority_cooldown
+					NOT = { has_game_rule = cdol_asena_power_nerfed }
+				}
+			}
+			effect = {
+				random = {
+					chance = 20
+					story_owner = {
+						remove_variable = nomadic_authority_cooldown
+					}
+				}
+			}
+		}
+
+		# Terminates any Overrun CB because that ruins the point of Asena entirely.
+		triggered_effect = {
+			trigger = {
+				story_owner = {
+					is_at_war = yes
+					any_character_war = {
+						using_cb = mpo_nomad_invasion_cb
+						primary_attacker = prev
+					}
+				}
+			}
+			effect = {
+				story_owner = {
+					every_character_war = {
+						limit = { 
+							using_cb = mpo_nomad_invasion_cb 
+							primary_attacker = prev
+						}
+						primary_defender = { save_scope_as = defender }
+						end_war = invalidated
+					}
+					cancel_truce_both_ways = scope:defender
+				}
+			}
+		}
+	}
+
+	effect_group = { # Handles the AI behavior
+		days = { 300 360 }
+
+		triggered_effect = {
+			trigger = {
+				story_owner = {
+					is_ai = yes
+					# NOT = { has_trait = conqueror }
+					has_character_modifier = cdol_aspiration_restore_gokturk_khanate
+					has_game_rule = cdol_asena_power_nerfed
+				}
+			}
+			effect = {
+				story_owner = {
+					save_scope_as = root
+					cdol_ai_aspirant_yearly_effect = yes
+				}
+			}
+		}
+
+		triggered_effect = {
+			trigger = {
+				story_owner = {
+					is_ai = yes
+					has_variable = nomadic_authority_cooldown
+					has_game_rule = cdol_asena_power_nerfed
+				}
+			}
+			effect = {
+				random = {
+					chance = 20
+					story_owner = {
+						remove_variable = nomadic_authority_cooldown
+					}
+				}
+			}
+		}
+	}
+
+	effect_group = {
+		days = { 180 185 }
+		
+		triggered_effect = {
+			effect = {
+				story_owner = { # Picks a random event to fire for Asena
+					random_list = {
+						80 = {}
+						80 = { 
+							trigger = {
+								NOT = { has_character_flag = has_umayist_event }
+								NOT = { faith = faith:cdol_tengri_umayism }
+								OR = {
+									NOT = { exists = secret_faith }
+									AND = {
+										exists = secret_faith
+										NOT = { secret_faith = faith:cdol_tengri_umayism }
+									}
+								}
+							}
+							trigger_event = cdol_religion_events.0004
+							add_character_flag = has_umayist_event
+						}
+						40 = { # It's Matilda's event, but it works in this context as well
+							trigger = {
+								NOT = { has_character_flag = has_matilda_event }
+							}
+							trigger_event = bookmark.1067
+							add_character_flag = has_matilda_event
+						}
+						20 = {
+							trigger_event = {
+								on_action = dol_asena_random_events_on_action
+							}
+						}
+					}
+					# Give some handouts for our conqueror-lite
+					if = {
+						limit = { 
+							is_ai = yes 
+							NOT = { has_game_rule = cdol_asena_power_nerfed }
+						}
+						add_gold = { medium_gold_laamps_value major_gold_laamps_value }
+						trigger_event = cdol_start_scenario.1353
+					}
+				}
+				if = {
+					limit = { 
+						story_owner = {
+							has_character_flag = has_umayist_event 
+							is_ai = yes
+							OR = {
+								faith.religion = { is_in_family = rf_abrahamic }
+							}
+						}
+					}
+					# Re-sets Asena to Umayism if she ever converts to fucking Maturidi, as often is in that region for some reason
+					hidden_effect = {
+						story_owner = { set_character_faith = faith:cdol_tengri_umayism }
+						story_owner.domicile ?= { set_domicile_faith = faith:cdol_tengri_umayism }
+						hidden_effect = {
+							# Family at court also convert
+							story_owner = {
+								every_close_family_member = {
+									limit = {
+										is_courtier_of = root.story_owner
+										faith != faith:cdol_tengri_umayism
+									}
+									set_character_faith = faith:cdol_tengri_umayism
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	effect_group = {
+		days = { 180 185 }
+		triggered_effect = {
+			trigger = {
+				story_owner = {
+					has_character_modifier = cdol_aspiration_proseltyse_lilit_steppe
+					# faith = faith:cdol_tengri_umayism
+				}
+			}
+			effect = {
+				if = {
+					limit = {
+						dol_umayist_provinces_counter > dol_tengri_provinces_counter
+						is_target_in_global_variable_list = {
+							name = unavailable_unique_decisions
+							target = flag:flag_cdol_introduced_lilith_to_umayism
+						}		
+					}
+					story_owner = {
+						trigger_event = {
+							id = cdol_start_scenario.1372
+						}
+					}
+				}
+			}
+		}
+	}
+
+	effect_group = {
+		days = { 180 185 }
+		triggered_effect = {
+			trigger = {
+				story_owner = {
+					has_character_modifier = cdol_aspiration_mother_of_succubus_steppe
+					# faith = faith:cdol_tengri_umayism
+				}
+			}
+			effect = {
+				if = {
+					limit = {
+						story_owner.dol_asena_succubus_children_counter >= 10
+					}
+					story_owner = {
+						trigger_event = {
+							id = cdol_start_scenario.1373
+						}
+					}
+				}
+			}
+		}
+	}
+
+
+	# effect_group = {
+		# days = { 180 185 }
+		# triggered_effect = {
+			# trigger = {
+				# story_owner = {
+					# has_character_modifier = cdol_aspiration_mother_of_succubus_steppe
+				# }
+			# }
+			# effect = {
+				# if = {
+					# limit = {
+						# story_owner = { 
+							# has_variable_list = asena_succubus_children_list 
+							# any_in_list = {
+								# variable = asena_succubus_children_list
+								# count >= 10
+								# is_alive = yes
+								# culture != story_owner.culture
+								# cdol_is_succubus_trigger = yes
+								# culture = { has_cultural_pillar = heritage_turkic }
+							# }
+						# }
+					# }
+					# story_owner = {
+						# trigger_event = {
+							# id = cdol_start_scenario.1373
+						# }
+					# }
+				# }
+			# }
+		# }
+	# }
+
+	# Makes the AI conqueror after a while so that it does shit
+	# I cannot prevent the game from giving it ahead of time, however
+	effect_group = {
+		days = { 7000 14000 }
+
+		triggered_effect = {
+			trigger = {
+				story_owner = {
+					is_ai = yes
+					NOT = { has_trait = conqueror }
+					has_character_modifier = cdol_aspiration_restore_gokturk_khanate
+					NOT = { has_game_rule = cdol_asena_power_nerfed }
+				}
+			}
+			effect = {
+				story_owner = {
+					save_scope_as = root
+					if = {
+						limit = { has_trait = cdol_succubus_aspirant }
+						remove_trait = cdol_succubus_aspirant
+					}
+					every_owned_story = {
+						limit = { story_type = story_succubus_aspirant }
+						end_story = yes
+					}
+					trigger_event = conqueror.0001
+				}
+			}
+		}
+	}
+
+	# End Asena story if settled down for a while
+	## Conqueror story still up though I'm sorry LMFAO
+	effect_group = {
+		months = 12
+		triggered_effect = {
+			trigger = {
+				story_owner = {
+					is_ai = yes
+					NOR = {
+						has_government = nomad_government
+						has_government = tribal_government
+						has_government = steppe_admin_government
+					}
+				}
+			}
+			effect = {
+				end_story = yes
+			}
+		}
+	}
+}

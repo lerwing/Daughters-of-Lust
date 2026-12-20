@@ -1,0 +1,66 @@
+﻿story_succubus_investigation = {
+	
+	on_setup = {
+		
+	}
+#
+	on_end = {
+		debug_log = "Succubus investigation story ended on:"
+		debug_log_date = yes
+	}
+#
+	on_owner_death = {
+		# var:doppelganger_character = {
+			# if = {
+				# limit = { is_alive = yes }
+				# silent_disappearance_effect = yes
+			# }
+		# }
+	}
+
+	# Doppelganger dies, end the story
+	effect_group = {
+		days = { 40 60 }
+
+		trigger = { # obviously you can't investigate a succubus if they're dead.
+			exists = var:suspected_succubus
+		}
+
+		first_valid = {
+			triggered_effect = {
+				trigger = {
+					exists = var:suspected_succubus
+					var:suspected_succubus = {
+						is_alive = no
+					}
+				}
+				effect = {
+					end_story = yes
+				}
+			}
+		}
+	}
+
+	# Something happens - random events
+	effect_group = {
+		days = { 365 600 }
+		chance = 50
+
+		trigger = {
+			exists = var:suspected_succubus
+		}
+
+		first_valid = {
+			triggered_effect = {
+				trigger = { always = yes }
+				effect = {
+					story_owner = {
+						#trigger_event = {
+						#	on_action = ongoing_succubus_investigation_events
+						#}
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,11 @@
+﻿# loc key: dlc_dummy & dlc_dummy_desc
+# icon in gfx/interface/icons/dlc
+dlc_dummy = {
+	key = "unique dummy"
+	type = major
+	priority = 50
+	# used for mark dlc, don't change or add it.
+	features = {
+		fake_dlc
+	}
+}

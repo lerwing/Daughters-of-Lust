@@ -1,0 +1,17 @@
+﻿bhakti_hermaphroditus_hermaphroditus = {
+	icon = cdol_herm_positive
+	diplomacy = medium_skill_bonus
+	attraction_opinion = 10
+}
+
+bhakti_hermaphroditus_aphroditus = {	
+	icon = cdol_herm_positive
+	learning = major_skill_bonus
+	intrigue = medium_skill_bonus
+}
+
+bhakti_hermaphroditus_agdistis = {	
+	icon = cdol_herm_positive
+	fertility = 0.2
+	monthly_control_change_when_below_baseline_add = 0.15
+}

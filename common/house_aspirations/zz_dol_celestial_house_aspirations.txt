@@ -1,0 +1,228 @@
+﻿@celestial_aspiration_level_1_cost = 250
+@celestial_aspiration_level_2_cost = 750
+@celestial_aspiration_level_3_cost = 1500
+@celestial_aspiration_level_4_cost = 2500
+@celestial_aspiration_level_5_cost = 5000
+
+@celestial_aspiration_cooldown_duration = 0
+
+celestial_lust = {
+	show_in_main_hud = yes
+	is_shown = {
+		house_head ?= {
+			government_has_flag = government_uses_merit_family_aspirations
+			OR = {
+				is_female = yes
+				cdol_is_succubus_trigger = yes
+				dol_ntls_is_fox_spirit_trigger = yes
+				has_trait = lustful
+				has_trait = seducer
+				has_trait = lifestyle_prostitute
+				NOR = { 
+					faith = { has_doctrine = carnd_doctrine_lust_shunned } 
+					# the "accepted" level is at best neutral
+					faith = { has_doctrine = carnd_doctrine_lust_accepted } 
+				}
+			}
+		}
+	}
+
+	level = {
+		cost = {
+			influence = @celestial_aspiration_level_1_cost
+		}
+
+		powerful_family_member_modifier = {
+			domicile_monthly_gold_mult = 0.04
+		}
+
+		any_house_member_modifier = {
+			attraction_opinion = 2
+			lifestyle_poet_xp_gain_mult = 0.02
+			monthly_prestige_gain_mult = 0.02
+		}
+
+		parameters = {
+			orgies_costs_treasury = yes
+			movement_power_per_prestige_level_1 = yes
+		}
+
+		ai_score = {
+			value = 0
+			
+			# Base AI
+			if = {
+				limit = {
+					ai_has_cautious_personality = yes
+				}
+				add = 25
+			}
+			
+			# Traits
+			if = {
+				limit = { has_trait = education_learning }
+				add = 10
+			}
+			if = {
+				limit = { has_trait = confucian_education }
+				add = 10
+			}
+			if = {
+				limit = { has_trait = stubborn }
+				add = 5
+			}
+			if = {
+				limit = { has_trait = humble }
+				add = 5
+			}
+			
+			# AI Values
+			if = {
+				limit = { ai_boldness > 0 }
+				add = {
+					value = ai_zeal
+					multiply = 0.5
+				}
+			}
+			if = {
+				limit = { ai_vengefulness < 0 }
+				add = {
+					value = ai_vengefulness
+					multiply = -0.3
+				}
+			}
+		}
+	}
+
+	level = {
+		cost = {
+			influence = @celestial_aspiration_level_2_cost
+		}
+
+		powerful_family_member_modifier = {
+			domicile_monthly_gold_mult = 0.08
+		}
+
+		any_house_member_modifier = {
+			attraction_opinion = 4
+			lifestyle_poet_xp_gain_mult = 0.04
+			monthly_prestige_gain_mult = 0.04
+		}
+
+		parameters = {
+			orgies_costs_treasury = yes
+			movement_power_per_prestige_level_2 = yes
+			# inherit_merit_bonus_1 = yes
+			influence_on_make_love_bonus_1 = yes
+		}
+
+		ai_score = {
+			value = 500 # AI always wants to upgrade - No switching!
+		}
+	}
+
+	level = {
+		cost = {
+			influence = @celestial_aspiration_level_3_cost
+		}
+
+		powerful_family_member_modifier = {
+			domicile_monthly_gold_mult = 0.12
+			owned_political_scheme_success_chance_growth_add = 1
+			owned_personal_scheme_success_chance_growth_add = 1
+		}
+
+		any_house_member_modifier = {
+			attraction_opinion = 6
+			lifestyle_poet_xp_gain_mult = 0.06
+			monthly_prestige_gain_mult = 0.06
+		}
+
+		parameters = {
+			orgies_costs_treasury = yes
+			movement_power_per_prestige_level_3 = yes
+			# inherit_merit_bonus_2 = yes
+			influence_on_make_love_bonus_2 = yes
+		}
+
+		ai_score = {
+			value = 500 # AI always wants to upgrade - No switching!
+		}
+	}
+
+	level = {
+		cost = {
+			influence = @celestial_aspiration_level_4_cost
+		}
+
+		powerful_family_member_modifier = {
+			domicile_monthly_gold_mult = 0.16
+			owned_political_scheme_success_chance_growth_add = 3
+			owned_personal_scheme_success_chance_growth_add = 3
+			max_seduce_schemes_add = 1
+			max_personal_schemes_add = 1
+		}
+
+		any_house_member_modifier = {
+			attraction_opinion = 8
+			lifestyle_poet_xp_gain_mult = 0.08
+			monthly_prestige_gain_mult = 0.08
+		}
+
+		parameters = {
+			orgies_costs_treasury = yes
+			movement_power_per_prestige_level_4 = yes
+			# inherit_merit_bonus_3 = yes
+			influence_on_make_love_bonus_3 = yes
+		}
+
+		ai_score = {
+			value = 500 # AI always wants to upgrade - No switching!
+		}
+	}
+
+	level = {
+		cost = {
+			influence = @celestial_aspiration_level_5_cost
+		}
+
+		powerful_family_member_modifier = {
+			domicile_monthly_gold_mult = 0.2
+			owned_political_scheme_success_chance_growth_add = 5
+			owned_personal_scheme_success_chance_growth_add = 5
+			max_seduce_schemes_add = 1
+			max_personal_schemes_add = 1
+		}
+
+		any_house_member_modifier = {
+			attraction_opinion = 10
+			lifestyle_poet_xp_gain_mult = 0.1
+			monthly_prestige_gain_mult = 0.1
+			max_seduce_schemes_add = 1
+			max_personal_schemes_add = 1
+		}
+
+		parameters = {
+			orgies_costs_treasury = yes
+			movement_power_per_prestige_level_5 = yes
+			# inherit_merit_bonus_4 = yes
+			influence_on_make_love_bonus_4 = yes
+		}
+
+		ai_score = {
+			value = 500 # AI always wants to upgrade - No switching!
+		}
+	}
+
+	cooldown = { days = @celestial_aspiration_cooldown_duration }
+
+	on_upgraded = {
+		update_character_movement_power_effect = yes # Make sure to update movement power
+	}
+
+	on_changed = {
+		update_character_movement_power_effect = yes # Make sure to update movement power
+	}
+
+	illustration = "gfx/interface/icons/culture_pillars/ethos_courtly.dds"
+}

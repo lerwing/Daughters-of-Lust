@@ -1,0 +1,1058 @@
+﻿dol_ntls_shapeshift_decision = {
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 120
+		duchy = 60
+		kingdom = 60
+		empire = 60
+		hegemony = 60
+	}
+
+	sort_order = 100
+	decision_group_type = dol_ntls
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_dol_ntls_kitsune_3.dds" 
+	}
+	desc = dol_ntls_shapeshift_decision_desc
+
+	selection_tooltip = dol_ntls_shapeshift_decision_tooltip
+
+	is_shown = {
+		is_adult = yes
+		dol_ntls_is_fox_spirit_trigger = yes
+		has_perk = kitsune_left_4_perk
+	}
+
+    is_valid_showing_failures_only = {
+        dol_ntls_has_essence_trigger = {
+            VALUE = dol_ntls_shapeshift_decision_req
+        }
+    }
+
+    widget = {
+    	gui = "decision_view_widget_cdol_alter_self_decision"
+		controller = decision_option_list_controller
+		show_from_start = yes
+    	
+		#decision_has_second_step = yes
+		#decision_custom_widget_container = "custom_widgets_container_step_two"
+		decision_to_second_step_button = "cdol_alter_self_decision_type" 
+		# Remove infirm
+		item = {
+			is_valid = {
+				has_trait = infirm
+				has_perk = kitsune_left_4_1_perk
+			}
+			value = ntls_infirm
+			current_description = cdol_ability.0200.infirm
+			localization = cdol_ability.0200.infirm
+			icon = "gfx/interface/icons/traits/infirm.dds"
+		}		
+		item = {
+			is_valid = { 
+				has_trait = withering_mind 
+				has_perk = kitsune_left_4_1_perk
+			}
+			value = ntls_withering_mind
+			current_description = cdol_ability.0200.withering_mind
+			localization = cdol_ability.0200.withering_mind
+			icon = "gfx/interface/icons/traits/withering_mind.dds"
+		}
+		item = {
+			is_valid = { 
+				has_trait = faltering_heart 
+				has_perk = kitsune_left_4_1_perk
+			}
+			value = ntls_faltering_heart
+			current_description = cdol_ability.0200.faltering_heart
+			localization = cdol_ability.0200.faltering_heart
+			icon = "gfx/interface/icons/traits/faltering_heart.dds"
+		}
+		item = {
+			is_valid = { 
+				has_trait = fragile_bones 
+				has_perk = kitsune_left_4_1_perk
+			}
+			value = ntls_fragile_bones
+			current_description = cdol_ability.0200.fragile_bones
+			localization = cdol_ability.0200.fragile_bones
+			icon = "gfx/interface/icons/traits/fragile_bones.dds"
+		}
+		item = {
+			is_valid = { 
+				has_trait = clouded_eyes 
+				has_perk = kitsune_left_4_1_perk
+			}
+			value = ntls_clouded_eyes
+			current_description = cdol_ability.0200.clouded_eyes
+			localization = cdol_ability.0200.clouded_eyes
+			icon = "gfx/interface/icons/traits/clouded_eyes.dds"
+		}
+		# Beauty+
+		item = {
+			is_valid = {
+				trigger_if = {
+					limit = { DOL_FSB_is_loaded = yes }
+					NOT = { has_trait = beauty_good_4 }
+				}
+				trigger_else = { NOT = { has_trait = beauty_good_3 } }
+				trigger_if = {
+					limit = { has_trait = beauty_good_2 }
+					has_perk = kitsune_left_4_2_perk
+				}
+			}
+			value = ntls_beauty_up
+			current_description = cdol_ability.0200.beauty_up
+			localization = cdol_ability.0200.beauty_up
+			icon = "gfx/interface/icons/traits/beauty_good_3.dds"
+		}
+		# Beauty-
+		item = {
+			is_valid = {
+				NOT = { has_trait = beauty_bad_3 }
+				trigger_if = {
+					limit = { has_trait = beauty_bad_2 }
+					has_perk = kitsune_left_4_2_perk
+				}
+			}
+			value = ntls_beauty_down
+			current_description = cdol_ability.0200.beauty_down
+			localization = cdol_ability.0200.beauty_down
+			icon = "gfx/interface/icons/traits/beauty_good_1.dds"
+		}
+		# Elf Destiny - regular beauty
+		item = {
+			is_shown = { 
+				NOT = { has_trait = beauty_good } 
+				NOT = { has_trait = beauty_good_4 }
+				OR = {
+					has_trait = beauty_good_exotic
+					has_trait = beauty_good_unconventional				
+				}
+				DOL_FSB_is_loaded = yes
+			}
+			is_valid = { NOT = { has_trait = beauty_good } }
+			value = ntls_fsb_beauty_good
+			current_description = cdol_ability.0200.fsb_beauty_good
+			localization = cdol_ability.0200.fsb_beauty_good
+			icon = "gfx/interface/icons/traits/beauty_good_3.dds"
+		}
+		# Elf Destiny - regular beauty
+		item = {
+			is_shown = { 
+				NOT = { has_trait = beauty_good_unconventional } 
+				NOT = { has_trait = beauty_good_4 }
+				OR = {
+					has_trait = beauty_good
+					has_trait = beauty_good_exotic			
+				}
+				DOL_FSB_is_loaded = yes
+			}
+			is_valid = { NOT = { has_trait = beauty_good_unconventional } }
+			value = ntls_fsb_beauty_good_unconventional
+			current_description = cdol_ability.0200.fsb_beauty_good_unconventional
+			localization = cdol_ability.0200.fsb_beauty_good_unconventional
+			icon = "gfx/interface/icons/traits/unconventional_beauty_good_3.dds"
+		}
+		# Elf Destiny - regular beauty
+		item = {
+			is_shown = { 
+				NOT = { has_trait = beauty_good_exotic } 
+				NOT = { has_trait = beauty_good_4 }
+				OR = {
+					has_trait = beauty_good
+					has_trait = beauty_good_unconventional				
+				}
+				DOL_FSB_is_loaded = yes
+			}
+			is_valid = { NOT = { has_trait = beauty_good_exotic } }
+			value = ntls_fsb_beauty_good_exotic
+			current_description = cdol_ability.0200.fsb_beauty_good_exotic
+			localization = cdol_ability.0200.fsb_beauty_good_exotic
+			icon = "gfx/interface/icons/traits/exotic_beauty_good_3.dds"
+		}
+		# Physique+
+		item = {
+			is_valid = {
+				trigger_if = {
+					limit = { DOL_FSB_is_loaded = yes }
+					NOT = { has_trait = physique_good_4 }
+				}
+				trigger_else = { NOT = { has_trait = physique_good_3 } }
+				trigger_if = {
+					limit = { has_trait = physique_good_2 }
+					has_perk = kitsune_left_4_2_perk
+				}
+			}
+			value = ntls_physique_up
+			current_description = cdol_ability.0200.physique_up
+			localization = cdol_ability.0200.physique_up
+			icon = "gfx/interface/icons/traits/physique_good_3.dds"
+		}
+		# Physique-
+		item = {
+			is_valid = {
+				NOT = { has_trait = physique_bad_3 }
+				trigger_if = {
+					limit = { has_trait = physique_bad_2 }
+					has_perk = kitsune_left_4_2_perk
+				}
+			}
+			value = ntls_physique_down
+			current_description = cdol_ability.0200.physique_down
+			localization = cdol_ability.0200.physique_down
+			icon = "gfx/interface/icons/traits/physique_good_1.dds"
+		}
+		# Fecund+
+		item = {
+			is_valid = {
+				NOT = { has_trait = fecund }
+			}
+			value = ntls_gain_fecund
+			current_description = cdol_ability.0200.gain_fecund
+			localization = cdol_ability.0200.gain_fecund
+			icon = "gfx/interface/icons/traits/fecund.dds"
+		}
+		# Fecund-
+		item = {
+			is_valid = {
+				has_trait = fecund
+			}
+			value = ntls_lose_fecund
+			current_description = cdol_ability.0200.lose_fecund
+			localization = cdol_ability.0200.lose_fecund
+			icon = "gfx/interface/icons/traits/fecund.dds"
+		}
+		# Lose disability
+		item = {
+			is_valid = {
+				OR = {
+					has_trait = clubfooted
+					has_trait = hunchbacked
+					has_trait = lisping
+					has_trait = stuttering
+					has_trait = dwarf
+					has_trait = inbred
+					has_trait = spindly
+					has_trait = scaly
+					has_trait = wheezing
+					has_trait = bleeder
+					has_trait = infertile
+				}
+				has_perk = kitsune_left_4_1_perk
+			}
+			value = ntls_lose_disability
+			current_description = cdol_ability.0200.lose_disability
+			localization = cdol_ability.0200.lose_disability
+			icon = "gfx/interface/icons/traits/sickly.dds"
+		}
+		# Giant+
+		item = {
+			is_valid = {
+				NOR = {
+					has_trait = giant
+					has_trait = dwarf
+				}
+			}
+			value = ntls_gain_giant
+			current_description = cdol_ability.0200.gain_giant
+			localization = cdol_ability.0200.gain_giant
+			icon = "gfx/interface/icons/traits/giant.dds"
+		}
+		# Giant-
+		item = {
+			is_valid = {
+				has_trait = giant
+			}
+			value = ntls_lose_giant
+			current_description = cdol_ability.0200.lose_giant
+			localization = cdol_ability.0200.lose_giant
+			icon = "gfx/interface/icons/traits/giant.dds"
+		}
+		# Albino+
+		item = {
+			is_valid = {
+				NOT = { has_trait = albino }
+			}
+			value = ntls_gain_albino
+			current_description = cdol_ability.0200.gain_albino
+			localization = cdol_ability.0200.gain_albino
+			icon = "gfx/interface/icons/traits/albino.dds"
+		}
+		# Albino-
+		item = {
+			is_valid = {
+				has_trait = albino
+			}
+			value = ntls_lose_albino
+			current_description = cdol_ability.0200.lose_albino
+			localization = cdol_ability.0200.lose_albino
+			icon = "gfx/interface/icons/traits/albino.dds"
+		}
+		# Tit size+
+		item = {
+			is_valid = {
+				has_game_rule = carn_dt_enabled
+				carn_should_have_tits_trigger = yes
+				carn_has_tits_big_3_trigger = no
+				trigger_if = {
+					limit = { carn_has_tits_big_2_trigger = yes }
+					has_perk = kitsune_left_4_2_perk
+				}
+			}
+			value = ntls_tits_up
+			current_description = cdol_ability.0201.tits_up
+			localization = cdol_ability.0201.tits_up
+			icon = "gfx/interface/icons/traits/tits_big_good_3.dds"
+		}
+		# Tit size-
+		item = {
+			is_valid = {
+				has_game_rule = carn_dt_enabled
+				carn_should_have_tits_trigger = yes
+				carn_has_tits_small_3_trigger = no
+			}
+			value = ntls_tits_down
+			current_description = cdol_ability.0201.tits_down
+			localization = cdol_ability.0201.tits_down
+			icon = "gfx/interface/icons/traits/tits_small_good_3.dds"
+		}
+		# Dick size+
+		item = {
+			is_valid = {
+				has_game_rule = carn_dt_enabled
+				carn_should_have_dick_trigger = yes
+				carn_has_dick_big_3_trigger = no
+				trigger_if = {
+					limit = { carn_has_dick_big_2_trigger = yes }
+					has_perk = kitsune_left_4_2_perk
+				}
+			}
+			value = ntls_dick_up
+			current_description = cdol_ability.0201.dick_up
+			localization = cdol_ability.0201.dick_up
+			icon = "gfx/interface/icons/traits/dick_big_good_3.dds"
+		}
+		# Dick size-
+		item = {
+			is_valid = {
+				has_game_rule = carn_dt_enabled
+				carn_should_have_dick_trigger = yes
+				carn_has_dick_small_3_trigger = no
+			}
+			value = ntls_dick_down
+			current_description = cdol_ability.0201.dick_down
+			localization = cdol_ability.0201.dick_down
+			icon = "gfx/interface/icons/traits/dick_small_good_3.dds"
+		}
+		# Milk+
+		item = {
+			is_valid = {
+				carn_can_lactate_trigger = yes
+			}
+			value = ntls_milk_up
+			current_description = cdol_ability.0201.milk_up
+			localization = cdol_ability.0201.milk_up
+			icon = "gfx/interface/icons/traits/pregnant.dds"
+		}
+		# Milk-
+		item = {
+			is_valid = {
+				carn_is_lactating_trigger = yes
+			}
+			value = ntls_milk_stop
+			current_description = cdol_ability.0201.milk_stop
+			localization = cdol_ability.0201.milk_stop
+			icon = "gfx/interface/icons/traits/pregnant.dds"
+		}
+		# Futa+
+		item = {
+			is_valid = {
+				NOT = { has_game_rule = carn_futa_content_disabled }
+				is_female = yes
+				carn_is_futa_trigger = no
+				has_perk = kitsune_left_4_2_perk
+			}
+			value = ntls_gain_futa
+			current_description = cdol_ability.0201.gain_futa
+			localization = cdol_ability.0201.gain_futa
+			icon = "gfx/interface/icons/traits/futa_genetic.dds"
+		}
+		# Futa-
+		item = {
+			is_valid = {
+				is_female = yes
+				carn_is_futa_trigger = yes
+			}
+			value = ntls_lose_futa
+			current_description = cdol_ability.0201.lose_futa
+			localization = cdol_ability.0201.lose_futa
+			icon = "gfx/interface/icons/traits/futa_genetic.dds"
+		}
+		# Weight+
+		item = {
+			is_valid = {
+				is_female = yes
+				current_weight < 100
+			}
+			value = ntls_gain_weight
+			current_description = cdol_ability.0201.gain_weight
+			localization = cdol_ability.0201.gain_weight
+			icon = "gfx/interface/icons/traits/gluttonous.dds"
+		}
+		# Weight-
+		item = {
+			is_valid = {
+				is_female = yes
+				current_weight > -100
+			}
+			value = ntls_lose_weight
+			current_description = cdol_ability.0201.lose_weight
+			localization = cdol_ability.0201.lose_weight
+			icon = "gfx/interface/icons/traits/temperate.dds"
+		}		
+	}
+	
+	effect = {
+		custom_tooltip = cdol_alter_self_decision_effect_tooltip
+		dol_ntls_change_essence_effect = { VALUE = dol_ntls_shapeshift_decision_cost }
+		hidden_effect = {
+			if = {
+				limit = {
+					scope:ntls_infirm = yes
+				}
+				remove_trait = infirm
+			}
+			if = {
+				limit = { scope:ntls_withering_mind = yes }
+				remove_trait = withering_mind 
+			}
+			if = {
+				limit = { scope:ntls_faltering_heart = yes }
+				remove_trait = faltering_heart 
+			}
+			if = {
+				limit = { scope:ntls_fragile_bones = yes }
+				remove_trait = fragile_bones 
+			}
+			if = {
+				limit = { scope:ntls_clouded_eyes = yes }
+				remove_trait = clouded_eyes 
+			}
+			if = {
+				limit = {
+					scope:ntls_beauty_up = yes
+				}
+				if = {
+					limit = { 
+						OR = {
+							has_trait = beauty_good_3 
+							has_trait = unconventional_beauty_good_3
+							has_trait = exotic_beauty_good_3
+						}
+					}
+					# SPlit later. Elf Destiny does not support beauty for the other two yet.
+					remove_trait = beauty_good_3
+					remove_trait = unconventional_beauty_good_3
+					remove_trait = exotic_beauty_good_3
+					add_trait = beauty_good_4
+				}
+				# +2 > +3
+				else_if = {
+					limit = { has_trait = beauty_good_2 }
+					remove_trait = beauty_good_2
+					add_trait = beauty_good_3
+				}
+				else_if = {
+					limit = { has_trait = unconventional_beauty_good_2 }
+					remove_trait = unconventional_beauty_good_2
+					add_trait = unconventional_beauty_good_3
+				}
+				else_if = {
+					limit = { has_trait = exotic_beauty_good_2 }
+					remove_trait = exotic_beauty_good_2
+					add_trait = exotic_beauty_good_3
+				}
+				# +1 -> +2
+				else_if = {
+					limit = { has_trait = beauty_good_1 }
+					remove_trait = beauty_good_1
+					add_trait = beauty_good_2
+				}
+				else_if = {
+					limit = { has_trait = unconventional_beauty_good_1 }
+					remove_trait = unconventional_beauty_good_1
+					add_trait = unconventional_beauty_good_2
+				}
+				else_if = {
+					limit = { has_trait = exotic_beauty_good_1 }
+					remove_trait = exotic_beauty_good_1
+					add_trait = exotic_beauty_good_2
+				}
+				# -3 > -2
+				else_if = {
+					limit = { has_trait = beauty_bad_3 }
+					remove_trait = beauty_bad_3
+					add_trait = beauty_bad_2
+				}
+				# -2 > -1
+				else_if = {
+					limit = { has_trait = beauty_bad_2 }
+					remove_trait = beauty_bad_2
+					add_trait = beauty_bad_1
+				}
+				# -1 > 0
+				else_if = {
+					limit = { has_trait = beauty_bad_1 }
+					remove_trait = beauty_bad_1
+				}
+				# 0 > +1
+				else = {
+					add_trait = beauty_good_1
+				}
+        		hidden_effect = {
+        		}
+        		debug_log_scopes = yes
+			}
+			if = {
+				limit = {
+					scope:ntls_beauty_down = yes
+				}
+				if = {
+					limit = { has_trait = beauty_good_4 }
+					remove_trait = beauty_good_4
+					add_trait = beauty_good_3
+				}
+
+				else_if = {
+					limit = { has_trait = beauty_good_3 }
+					remove_trait = beauty_good_3
+					add_trait = beauty_good_2
+				}
+				else_if = {
+					limit = { has_trait = unconventional_beauty_good_3 }
+					remove_trait = unconventional_beauty_good_3
+					add_trait = unconventional_beauty_good_2
+				}
+				else_if = {
+					limit = { has_trait = exotic_beauty_good_3 }
+					remove_trait = exotic_beauty_good_3
+					add_trait = exotic_beauty_good_2
+				}
+
+				else_if = {
+					limit = { has_trait = beauty_good_2 }
+					remove_trait = beauty_good_2
+					add_trait = beauty_good_1
+				}
+				else_if = {
+					limit = { has_trait = unconventional_beauty_good_2 }
+					remove_trait = unconventional_beauty_good_2
+					add_trait = unconventional_beauty_good_1
+				}
+				else_if = {
+					limit = { has_trait = exotic_beauty_good_2 }
+					remove_trait = exotic_beauty_good_2
+					add_trait = exotic_beauty_good_1
+				}
+
+				else_if = {
+					limit = { has_trait = beauty_good_1 }
+					remove_trait = beauty_good_1
+				}
+				else_if = {
+					limit = { has_trait = beauty_bad_1 }
+					remove_trait = beauty_bad_1
+					add_trait = beauty_bad_2
+				}
+				else_if = {
+					limit = { has_trait = beauty_bad_2 }
+					remove_trait = beauty_bad_2
+					add_trait = beauty_bad_3
+				}
+				else = {
+					add_trait = beauty_bad_1
+				}
+        		hidden_effect = {
+        		}
+        		debug_log_scopes = yes
+			}
+			if = {
+				limit = { scope:ntls_fsb_beauty_good = yes }
+				switch = {
+					trigger = has_trait
+					unconventional_beauty_good_3 = { 
+						remove_trait = unconventional_beauty_good_3
+						add_trait = beauty_good_3
+					}
+					unconventional_beauty_good_2 = { 
+						remove_trait = unconventional_beauty_good_2
+						add_trait = beauty_good_2
+					}
+					unconventional_beauty_good_1 = { 
+						remove_trait = unconventional_beauty_good_1
+						add_trait = beauty_good_1
+					}
+					exotic_beauty_good_3 = { 
+						remove_trait = exotic_beauty_good_3
+						add_trait = beauty_good_3
+					}
+					exotic_beauty_good_2 = { 
+						remove_trait = exotic_beauty_good_2
+						add_trait = beauty_good_2
+					}
+					exotic_beauty_good_1 = { 
+						remove_trait = exotic_beauty_good_1
+						add_trait = beauty_good_1
+					}
+				}
+			}
+			if = {
+				limit = { scope:ntls_fsb_beauty_good_unconventional = yes }
+				switch = {
+					trigger = has_trait
+					beauty_good_3 = { 
+						remove_trait = beauty_good_3
+						add_trait = unconventional_beauty_good_3
+					}
+					beauty_good_2 = { 
+						remove_trait = beauty_good_2
+						add_trait = unconventional_beauty_good_2
+					}
+					beauty_good_1 = { 
+						remove_trait = beauty_good_1
+						add_trait = unconventional_beauty_good_1
+					}
+					exotic_beauty_good_3 = { 
+						remove_trait = exotic_beauty_good_3
+						add_trait = unconventional_beauty_good_3
+					}
+					exotic_beauty_good_2 = { 
+						remove_trait = exotic_beauty_good_2
+						add_trait = unconventional_beauty_good_2
+					}
+					exotic_beauty_good_1 = { 
+						remove_trait = exotic_beauty_good_1
+						add_trait = unconventional_beauty_good_1
+					}
+				}
+			}
+			if = {
+				limit = { scope:ntls_fsb_beauty_good_exotic = yes }
+				switch = {
+					trigger = has_trait
+					unconventional_beauty_good_3 = { 
+						remove_trait = unconventional_beauty_good_3
+						add_trait = exotic_beauty_good_3
+					}
+					unconventional_beauty_good_2 = { 
+						remove_trait = unconventional_beauty_good_2
+						add_trait = exotic_beauty_good_2
+					}
+					unconventional_beauty_good_1 = { 
+						remove_trait = unconventional_beauty_good_1
+						add_trait = exotic_beauty_good_1
+					}
+					beauty_good_3 = { 
+						remove_trait = beauty_good_3
+						add_trait = exotic_beauty_good_3
+					}
+					beauty_good_2 = { 
+						remove_trait = beauty_good_2
+						add_trait = exotic_beauty_good_2
+					}
+					beauty_good_1 = { 
+						remove_trait = beauty_good_1
+						add_trait = exotic_beauty_good_1
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:ntls_physique_up = yes
+				}
+				if = {
+					limit = { has_trait = physique_good_3 }
+					remove_trait = physique_good_3
+					add_trait = physique_good_4
+				}
+				# +2 > +3
+				else_if = {
+					limit = { has_trait = physique_good_2 }
+					remove_trait = physique_good_2
+					add_trait = physique_good_3
+				}
+				else_if = {
+					limit = { has_trait = physique_good_1 }
+					remove_trait = physique_good_1
+					add_trait = physique_good_2
+				}
+				else_if = {
+					limit = { has_trait = physique_bad_3 }
+					remove_trait = physique_bad_3
+					add_trait = physique_bad_2
+				}
+				else_if = {
+					limit = { has_trait = physique_bad_2 }
+					remove_trait = physique_bad_2
+					add_trait = physique_bad_1
+				}
+				else_if = {
+					limit = { has_trait = physique_bad_1 }
+					remove_trait = physique_bad_1
+				}
+				else = {
+					add_trait = physique_good_1
+				}
+        		hidden_effect = {
+        		}
+        		debug_log_scopes = yes
+			}
+			if = {
+				limit = {
+					scope:ntls_physique_down = yes
+				}
+				if = {
+					limit = { has_trait = physique_good_4 }
+					remove_trait = physique_good_4
+					add_trait = physique_good_3
+				}
+				# +2 > +3
+				else_if = {
+					limit = { has_trait = physique_good_3 }
+					remove_trait = physique_good_3
+					add_trait = physique_good_2
+				}
+				else_if = {
+					limit = { has_trait = physique_good_2 }
+					remove_trait = physique_good_2
+					add_trait = physique_good_1
+				}
+				else_if = {
+					limit = { has_trait = physique_good_1 }
+					remove_trait = physique_good_1
+				}
+				else_if = {
+					limit = { has_trait = physique_bad_1 }
+					remove_trait = physique_bad_1
+					add_trait = physique_bad_2
+				}
+				else_if = {
+					limit = { has_trait = physique_bad_2 }
+					remove_trait = physique_bad_2
+					add_trait = physique_bad_3
+				}
+				else = {
+					add_trait = physique_bad_1
+				}
+        		hidden_effect = {
+        		}
+        		debug_log_scopes = yes
+			}
+			if = {
+				limit = {
+					scope:ntls_gain_fecund = yes
+				}
+				add_trait = fecund
+        		hidden_effect = {
+        		}
+        		debug_log_scopes = yes
+			}
+			if = {
+				limit = {
+					scope:ntls_lose_fecund = yes
+				}
+				remove_trait = fecund
+        		hidden_effect = {
+        		}
+        		debug_log_scopes = yes
+			}
+			if = {
+				limit = {
+					scope:ntls_lose_disability = yes
+				}
+				if = {
+					limit = {
+						has_trait = inbred
+					}
+					remove_trait = inbred
+				}
+				else_if = {
+					limit = {
+						has_trait = scaly
+					}
+					remove_trait = scaly
+				}
+				else_if = {
+					limit = {
+						has_trait = hunchbacked
+					}
+					remove_trait = hunchbacked
+				}
+				else_if = {
+					limit = {
+						has_trait = clubfooted
+					}
+					remove_trait = clubfooted
+				}
+				else_if = {
+					limit = {
+						has_trait = wheezing
+					}
+					remove_trait = wheezing
+				}
+				else_if = {
+					limit = {
+						has_trait = bleeder
+					}
+					remove_trait = bleeder
+				}
+				else_if = {
+					limit = {
+						has_trait = spindly
+					}
+					remove_trait = spindly
+				}
+				else_if = {
+					limit = {
+						has_trait = stuttering
+					}
+					remove_trait = stuttering
+				}
+				else_if = {
+					limit = {
+						has_trait = lisping
+					}
+					remove_trait = lisping
+				}
+				else_if = {
+					limit = {
+						has_trait = infertile
+					}
+					remove_trait = infertile
+				}
+				else = {
+					remove_trait = dwarf
+				}
+        		hidden_effect = {
+        		}
+        		debug_log_scopes = yes
+			}
+			if = {
+				limit = {
+					scope:ntls_gain_giant = yes
+				}
+				add_trait = giant
+        		hidden_effect = {
+        		}
+        		debug_log_scopes = yes
+			}
+			if = {
+				limit = {
+					scope:ntls_lose_giant = yes
+				}
+				remove_trait = giant
+        		hidden_effect = {
+        		}
+        		debug_log_scopes = yes
+			}
+			if = {
+				limit = {
+					scope:ntls_gain_albino = yes
+				}
+				add_trait = albino
+        		hidden_effect = {
+        		}
+        		debug_log_scopes = yes
+			}
+			if = {
+				limit = {
+					scope:ntls_lose_albino = yes
+				}
+				remove_trait = albino
+        		hidden_effect = {
+        		}
+        		debug_log_scopes = yes
+			}
+			if = {
+				limit = {
+					scope:ntls_tits_up = yes
+				}
+				carn_increase_tits_size_one_step_effect = yes
+        		hidden_effect = {
+        		}
+        		debug_log_scopes = yes
+			}
+			if = {
+				limit = {
+					scope:ntls_tits_down = yes
+				}
+				carn_decrease_tits_size_one_step_effect = yes
+        		hidden_effect = {
+        		}
+        		debug_log_scopes = yes
+			}
+			if = {
+				limit = {
+					scope:ntls_dick_up = yes
+				}
+				carn_increase_dick_size_one_step_effect = yes
+        		hidden_effect = {
+        		}
+        		debug_log_scopes = yes
+			}
+			if = {
+				limit = {
+					scope:ntls_dick_down = yes
+				}
+				carn_decrease_dick_size_one_step_effect = yes
+        		hidden_effect = {
+        		}
+        		debug_log_scopes = yes
+			}
+			if = {
+				limit = {
+					scope:ntls_milk_up = yes
+				}
+				custom_tooltip = carn_milk_production_increases_tooltip
+				hidden_effect = {
+					carn_change_milk_production_effect = {
+						VALUE = cdol_alter_self_milk_production_change
+					}
+					carn_resolve_milk_production_change_effect = {
+						SEND_NOTIFICATION = yes
+					}
+				}
+        		hidden_effect = {
+        		}
+        		debug_log_scopes = yes
+			}
+			if = {
+				limit = {
+					scope:ntls_milk_stop = yes
+				}
+				custom_tooltip = carn_stops_lactating_tooltip
+				hidden_effect = {
+					carn_stop_milk_production_effect = yes
+					carn_resolve_milk_production_change_effect = {
+						SEND_NOTIFICATION = yes
+					}
+				}
+        		hidden_effect = {
+        		}
+        		debug_log_scopes = yes
+			}
+			if = {
+				limit = {
+					scope:ntls_gain_futa = yes
+					NOT = { has_game_rule = carn_futa_content_disabled }
+					is_female = yes
+					carn_is_futa_trigger = no
+				}
+				carn_add_futa_effect = yes
+        		hidden_effect = {
+        		}	
+        		debug_log_scopes = yes
+			}
+			if = {
+				limit = {
+					scope:ntls_lose_futa = yes
+				}
+				carn_remove_futa_effect = yes
+        		hidden_effect = {
+        		}
+        		debug_log_scopes = yes
+			}
+			if = {
+				limit = {
+					scope:ntls_gain_weight = yes
+					is_female = yes
+				}
+				change_current_weight = 10
+        		hidden_effect = {
+        		}	
+        		debug_log_scopes = yes
+			}
+			if = {
+				limit = {
+					scope:ntls_lose_weight = yes
+				}
+				change_current_weight = -10
+        		hidden_effect = {
+        		}
+        		debug_log_scopes = yes
+			}			
+		}
+		clear_saved_scope = beauty_up
+		clear_saved_scope = beauty_down
+		clear_saved_scope = physique_up
+		clear_saved_scope = physique_down
+		clear_saved_scope = gain_fecund
+		clear_saved_scope = lose_fecund
+		clear_saved_scope = lose_disability
+		clear_saved_scope = gain_giant
+		clear_saved_scope = lose_giant
+		clear_saved_scope = gain_albino
+		clear_saved_scope = lose_albino
+		clear_saved_scope = tits_up
+		clear_saved_scope = tits_down
+		clear_saved_scope = dick_up
+		clear_saved_scope = dick_down
+		clear_saved_scope = milk_up
+		clear_saved_scope = milk_stop
+		clear_saved_scope = gain_futa
+		clear_saved_scope = lose_futa
+		clear_saved_scope = gain_weight
+		clear_saved_scope = lose_weight
+		if = {
+			limit = { has_perk = kitsune_left_4_3_perk }
+			random_list = {
+				1 = {
+					add_character_modifier = {
+						modifier = dol_ntls_4_3_shapeshift_buff_1
+						months = 6
+					}
+				}
+				1 = {
+					add_character_modifier = {
+						modifier = dol_ntls_4_3_shapeshift_buff_2
+						months = 6
+					}
+				}
+				1 = {
+					add_character_modifier = {
+						modifier = dol_ntls_4_3_shapeshift_buff_3
+						months = 6
+					}
+				}
+				1 = {
+					add_character_modifier = {
+						modifier = dol_ntls_4_3_shapeshift_buff_4
+						months = 6
+					}
+				}
+				1 = {
+					add_character_modifier = {
+						modifier = dol_ntls_4_3_shapeshift_buff_5
+						months = 6
+					}
+				}
+			}
+		}
+		#if = {
+		#	limit = { is_ai = no }
+		#	carn_undress_character_effect = yes
+		#}
+		#cdol_reveal_root_succubus_portrait_for_this_event_effect = yes
+		#trigger_event = { id = cdol_ability.0200 }
+	}
+	
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 10
+	}
+}

@@ -1,0 +1,104 @@
+﻿dol_toggle_succubus_exact_tribute = {
+    category = interaction_category_diplomacy
+	interface_priority = 10
+    
+    desc = dol_toggle_succubus_exact_tribute_desc
+    ignores_pending_interaction_block = yes
+
+    is_shown = {
+        scope:actor = {
+            cdol_has_succubus_powers_trigger = yes
+            has_realm_law = ius_carnalis
+        }
+        scope:recipient = scope:actor
+    }
+
+    send_option = {
+        is_valid = { 
+            scope:recipient = { 
+                OR = { 
+                    has_character_flag = dol_succubus_exact_tribute_not_accepting_females
+                    has_character_flag = dol_succubus_exact_tribute_not_accepting_males
+                    has_character_flag = dol_succubus_exact_tribute_not_accepting_all
+                }
+            } 
+        }
+        flag = dol_succubus_exact_tribute_accepting_all
+        localization = dol_succubus_exact_tribute_accepting_all
+        current_description = dol_succubus_exact_tribute_accepting_all_desc
+    }
+
+    send_option = {
+        is_valid = { scope:recipient = { NOT = { has_character_flag = dol_succubus_exact_tribute_not_accepting_females } } }
+        flag = dol_succubus_exact_tribute_not_accepting_females
+        localization = dol_succubus_exact_tribute_not_accepting_females
+        current_description = dol_succubus_exact_tribute_not_accepting_females_desc
+    }
+
+    send_option = {
+        is_valid = { scope:recipient = { NOT = { has_character_flag = dol_succubus_exact_tribute_not_accepting_males } } }
+        flag = dol_succubus_exact_tribute_not_accepting_males
+        localization = dol_succubus_exact_tribute_not_accepting_males
+        current_description = dol_succubus_exact_tribute_not_accepting_males_desc
+    }
+
+    send_option = {
+        is_valid = { scope:recipient = { NOT = { has_character_flag = dol_succubus_exact_tribute_not_accepting_all } } }
+        flag = dol_succubus_exact_tribute_not_accepting_all
+        localization = dol_succubus_exact_tribute_not_accepting_all
+        current_description = dol_succubus_exact_tribute_not_accepting_all_desc
+    }
+
+    send_option = {
+        # is_valid = { scope:recipient = { NOT = { has_character_flag = dol_succubus_exact_tribute_not_accepting_all } } }
+        flag = dol_succubus_exact_tribute_popup
+        localization = dol_succubus_exact_tribute_popup
+        current_description = dol_succubus_exact_tribute_popup_desc
+    }
+
+    on_accept = {
+        scope:actor = {
+            remove_character_flag = dol_succubus_exact_tribute_not_accepting_females
+            remove_character_flag = dol_succubus_exact_tribute_not_accepting_males
+            remove_character_flag = dol_succubus_exact_tribute_not_accepting_all
+            if = {
+                limit = { always = scope:dol_succubus_exact_tribute_accepting_all }
+                scope:actor = {
+                }
+            }
+
+            if = {
+                limit = { always = scope:dol_succubus_exact_tribute_not_accepting_females }
+                scope:actor = {
+                    add_character_flag = dol_succubus_exact_tribute_not_accepting_females
+                }
+            }
+
+            if = {
+                limit = { always = scope:dol_succubus_exact_tribute_not_accepting_males }
+                scope:actor = {
+                    add_character_flag = dol_succubus_exact_tribute_not_accepting_males
+                }
+            }
+
+            if = {
+                limit = { always = scope:dol_succubus_exact_tribute_not_accepting_all }
+                scope:actor = {
+                    add_character_flag = dol_succubus_exact_tribute_not_accepting_all
+                }
+            }
+
+            if = {
+                limit = { always = scope:dol_succubus_exact_tribute_popup }
+                if = {
+                    limit = { has_global_variable = dol_carnal_tribute_msg_feed }
+                    remove_global_variable = dol_carnal_tribute_msg_feed
+                }
+                else = {
+                    set_global_variable = dol_carnal_tribute_msg_feed
+                }
+            }
+        }
+    }
+    auto_accept = yes
+}

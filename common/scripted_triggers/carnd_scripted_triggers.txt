@@ -1,0 +1,36 @@
+﻿carnd_venerates_sodom_and_gomorrah_trigger = {
+	rite = {
+		rite_has_doctrine = doctrine_homosexuality_accepted
+		OR = {
+			rite_has_doctrine = doctrine_adultery_men_accepted
+			rite_has_doctrine = doctrine_adultery_women_accepted
+		}
+		rite_has_doctrine = doctrine_deviancy_accepted
+		OR = {
+			rite_has_doctrine = carnd_doctrine_lust_exalted
+			rite_has_tenet = tenet_carnal_exaltation
+		}
+	}
+	OR = {
+		title:b_zughar = { is_holy_site_of = prev.faith }
+		title:b_kerak = { is_holy_site_of = prev.faith }
+	}
+}
+
+carnd_faith_can_attempt_xuansu_immortality_trigger = {
+	OR = {
+		# religion = religion:carnd_carnal_religion
+		religion = religion:taoism_religion
+		rite = {
+			rite_has_parameter = sinitic_syncretic_actor
+		}
+	}
+	rite = {
+		OR = {
+			rite_has_doctrine = carnd_doctrine_lust_exalted
+			rite_has_doctrine = carnd_doctrine_lust_mystical
+			rite_has_parameter = carnd_tantric_sex_active
+			rite_has_tenet = tenet_carnal_exaltation
+		}
+	}
+}

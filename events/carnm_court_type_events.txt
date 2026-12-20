@@ -1,0 +1,153 @@
+﻿namespace = carnm_court_type_events
+
+#
+# 0001. Add decadent courtier trait
+# 0002. Invite Waifus
+#
+
+#
+# 0001. Add decadent courtier trait
+#
+
+carnm_court_type_events.0001 = {
+	hidden = yes
+
+	trigger = {
+		has_royal_court = yes
+		has_court_type = carnm_court_decadent
+	}
+
+	immediate = {
+		save_scope_value_as = {
+			name = cgv_value
+			value = root.court_grandeur_current_level
+		}
+		# Diplomatic Court
+		if = {
+			limit = {
+				any_courtier = {
+					days_since_joined_court >= days_to_gain_court_type_trait
+					OR = { #Either they have no trait, or they have one we can level
+						AND = {
+							ep1_courtier_valid_for_court_trait_1_trigger = { TYPE = carnm_decadent }
+						}
+						AND = {
+							ep1_courtier_valid_for_court_trait_2_trigger = { TYPE = carnm_decadent }
+						}
+					}
+				}
+			}
+			court_trait_save_scopes_and_send_interface_message_effect = { COURT_TYPE = carnm_decadent }
+		}
+	}
+}
+
+#
+# 0002. Invite Waifus
+#
+
+carnm_court_type_events.0002 = {
+	type = character_event
+	title = carnm_court_type_events.0002.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { effective_age < 13 }
+				desc = carnm_court_type_events.0002.opening.child
+			}
+			desc = carnm_court_type_events.0002.opening
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { effective_age < 13 }
+				desc = carnm_court_type_events.0002.ending.child
+			}
+			triggered_desc = {
+				trigger = { is_adult = no }
+				desc = carnm_court_type_events.0002.ending.teenage
+			}
+			desc = carnm_court_type_events.0002.ending
+		}
+	}
+
+	theme = seduction
+
+	left_portrait = {
+		character = scope:invited_courtesan_1
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = scope:invited_courtesan_2
+		animation = flirtation
+	}
+
+	lower_left_portrait = scope:invited_courtesan_3
+
+	immediate = {
+		if = {
+			limit = {
+				exists = capital_province
+			}
+			capital_province = { save_scope_as = target_location }
+		}
+		else = {
+			location = { save_scope_as = target_location }
+		}
+
+		random_sub_realm_county = {
+			save_scope_as = origin
+		}
+		create_character = {
+			template = carnm_invited_courtesan_template
+			employer = root
+			faith = scope:origin.faith
+			culture = scope:origin.culture
+			save_scope_as = invited_courtesan_1	
+		}
+		scope:invited_courtesan_1 = {
+			carnm_seed_good_dt_traits_effect = yes
+			carnm_set_sexuality_compatible_with_root_effect = yes
+			carnm_chance_of_prostitute_trait_effect = yes
+		}
+
+		random_sub_realm_county = {
+			save_scope_as = origin
+		}
+		create_character = {
+			template = carnm_invited_courtesan_template
+			employer = root
+			faith = scope:origin.faith
+			culture = scope:origin.culture
+			save_scope_as = invited_courtesan_2
+		}
+		scope:invited_courtesan_2 = {
+			carnm_seed_good_dt_traits_effect = yes
+			carnm_set_sexuality_compatible_with_root_effect = yes
+			carnm_chance_of_prostitute_trait_effect = yes
+		}
+
+		random_sub_realm_county = {
+			save_scope_as = origin
+		}
+		create_character = {
+			template = carnm_invited_courtesan_template
+			employer = root
+			faith = scope:origin.faith
+			culture = scope:origin.culture
+			save_scope_as = invited_courtesan_3
+		}
+		scope:invited_courtesan_3 = {
+			carnm_seed_good_dt_traits_effect = yes
+			carnm_set_sexuality_compatible_with_root_effect = yes
+			carnm_chance_of_prostitute_trait_effect = yes
+		}
+	}
+
+	option = {
+		name = carnm_court_type_events.0002.a
+		add_courtier = scope:invited_courtesan_1
+		add_courtier = scope:invited_courtesan_2
+		add_courtier = scope:invited_courtesan_3
+	}
+}

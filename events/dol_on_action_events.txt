@@ -1,0 +1,23 @@
+﻿# Stores events to be fired via on action, to reduce the use of appends for another block of on_action just to trigger an effect.
+namespace = dol_on_action
+
+dol_on_action.0001 = {
+	hidden = yes
+
+	trigger = {
+		has_trait = seducer
+	}
+
+	immediate = {
+		if = {
+			limit = { has_trait = seducer }
+			add_trait_xp = {
+				trait = seducer
+				track = romance
+				value = {
+					fixed_range = { min = 0.5 max = 1.5 }
+				}
+			}
+		}
+	}
+}

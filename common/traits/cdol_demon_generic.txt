@@ -1,0 +1,113 @@
+﻿cdol_demon_generic = {
+	category = fame
+
+	diplomacy = 2
+	martial = 2
+	stewardship = 2
+	intrigue = 2
+	learning = 2
+	prowess = 2
+	same_opinion = 10
+	dread_baseline_add = 10
+	stress_gain_mult = 0.25
+	# You're basically summoning demons
+	triggered_opinion = {
+		parameter = witchcraft_illegal
+		opinion_modifier = cdol_succubus_crime
+		ignore_opinion_value_if_same_trait = yes
+	}
+	triggered_opinion = {
+		parameter = witchcraft_shunned
+		opinion_modifier = cdol_succubus_intolerant
+		ignore_opinion_value_if_same_trait = yes
+	}
+
+	shown_in_ruler_designer = no
+
+	name = trait_cdol_demon_generic
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_cdol_demon_generic_desc
+			}
+			triggered_desc = {
+				trigger = { exists = this }
+				desc = trait_cdol_demon_generic_char_desc
+			}
+			desc = trait_cdol_demon_generic_desc
+		}
+	}
+
+	track = { # No hierarchy, hence random. though "demons" they're meant to be the generic options for non-Goetia/Djinn/Yakshi summons
+		20 = { 
+			diplomacy = 1
+			martial = 1
+			stewardship = 1
+			intrigue = 1
+			learning = 1
+			prowess = 1
+			dread_baseline_add = 10
+			dread_decay_mult = -0.1
+			stress_gain_mult = -0.05
+		}
+		40 = { 
+			diplomacy = 1
+			martial = 1
+			stewardship = 1
+			intrigue = 1
+			learning = 1
+			prowess = 1
+			dread_baseline_add = 10
+			dread_decay_mult = -0.1
+			stress_gain_mult = -0.05
+		}
+		60 = { 
+			diplomacy = 1
+			martial = 1
+			stewardship = 1
+			intrigue = 1
+			learning = 1
+			prowess = 1
+			hostile_county_attrition = -0.05
+			dread_baseline_add = 10
+			dread_decay_mult = -0.1
+			min_combat_roll = 1
+			max_combat_roll = 2
+			stress_gain_mult = -0.05
+		}
+		80 = { 
+			diplomacy = 1
+			martial = 1
+			stewardship = 1
+			intrigue = 1
+			learning = 1
+			prowess = 1
+			health = 0.25
+			hostile_county_attrition = -0.05
+			dread_baseline_add = 10
+			dread_decay_mult = -0.1
+			min_combat_roll = 2
+			max_combat_roll = 4
+			stress_gain_mult = -0.05
+		}
+		100 = { 
+			diplomacy = 2
+			martial = 2
+			stewardship = 2
+			intrigue = 2
+			learning = 2
+			prowess = 2
+			health = 0.25
+			hostile_county_attrition = -0.05
+			dread_baseline_add = 10
+			dread_decay_mult = -0.1
+			min_combat_roll = 4
+			max_combat_roll = 8
+			stress_gain_mult = -0.05
+		}
+	}
+
+	ai_zeal = 20
+}

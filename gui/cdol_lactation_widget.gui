@@ -1,0 +1,40 @@
+﻿widget = {
+	name = "cdol_lactation_widget"
+	parentanchor = bottom|left
+	widgetanchor = bottom|left
+	position = { 70 -50 }
+	size = { 45 45 }
+	layer = bottom
+	visible = "[And( And( Not( IsPauseMenuShown ), IsDefaultGUIMode ), GetPlayer.IsValid)]"
+	flowcontainer = {
+		name = "dol_fetish_lactation_container"
+		visible = "[And(Or(GetScriptedGui('should_use_legitimacy_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ),Not(GetScriptedGui('caf_has_arousal_sgui').IsShown( GuiScope.End ))),And(And( Not(IsGameViewOpen('barbershop')), And( Not( IsPauseMenuShown ), And(And(IsDefaultGUIMode, GetPlayer.IsValid), Not(GetVariableSystem.Exists( 'hide_bottom_left_HUD'))))), Not( GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('hide_ui_bottom_left_bar').GetValue, '(CFixedPoint)0' ) )))]"
+		ignoreinvisible = yes
+		alwaystransparent = no
+		allow_outside = yes
+		spacing = -1
+
+		icon = {
+			name = "cdol_lactation_button"
+			parentanchor = left
+			size = { 30 30 }
+			texture = "gfx/interface/icons/icon_carn_lactation_gui.dds"
+			tooltip = "[GetScriptedGui( 'cdol_lactation_show_tooltip' ).BuildTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			datacontext = "[GetScriptedGui( 'carn_lactation_gui' )]"
+			visible = "[GetScriptedGui('carn_lactation_gui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			using = tooltip_ne
+		}
+	
+		icon = {
+			name = "cdol_fetishes_button"
+			# parentanchor = right
+			size = { 30 30 }
+			texture = "gfx/interface/icons/icon_carn_fetish_gui.dds"
+			datacontext = "[GetScriptedGui( 'carn_fetish_gui_list' )]"
+			visible = "[GetScriptedGui('carn_fetish_gui_list').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			using = tooltip_ne
+			tooltip = "[GetScriptedGui( 'cdol_fetishes_show_tooltip' ).BuildTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		}
+	}
+	expand = {}
+}

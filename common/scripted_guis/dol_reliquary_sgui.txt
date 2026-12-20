@@ -1,0 +1,44 @@
+﻿dol_reliquary_change_current_num = {
+	scope = character
+	saved_scopes = {
+		function
+	}
+	effect = {
+		switch = {
+			trigger = scope:function
+			flag:subtract = {
+				change_variable = {
+					name = current_reliquary_order
+					subtract = 1
+				}
+			}
+			flag:add = {
+				change_variable = {
+					name = current_reliquary_order
+					add = 1
+				}
+			}
+			flag:subtract5 = {
+				if = {
+					limit = { var:current_reliquary_order > 5 }
+					change_variable = {
+						name = current_reliquary_order
+						subtract = 5
+					}
+				}
+				else = { 
+					set_variable = {
+						name = current_reliquary_order
+						value = 0
+					}
+				}
+			}
+			flag:add5 = {
+				change_variable = {
+					name = current_reliquary_order
+					add = 5
+				}
+			}			
+		}
+	}	
+}

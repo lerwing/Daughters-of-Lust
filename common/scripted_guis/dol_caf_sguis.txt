@@ -1,0 +1,14 @@
+﻿should_use_legitimacy_sgui = {
+	scope = character
+	is_shown = {
+		has_legitimacy = yes
+	}
+}
+
+caf_has_arousal_sgui = {
+	# scope = character
+	is_shown = {
+		# has_variable = arousal
+		caf_is_enabled = yes
+	}
+}

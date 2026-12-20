@@ -1,0 +1,78 @@
+﻿cdol_gain_sexual_power_effect = {
+	first = cdol_gain_sexual_power_effect_first
+	first_past = cdol_gain_sexual_power_effect_first_past
+	third = cdol_gain_sexual_power_effect_third
+	third_past = cdol_gain_sexual_power_effect_third_past
+	global = cdol_gain_sexual_power_effect
+	global_past = cdol_gain_sexual_power_past
+}
+
+cdol_max_out_sexual_power_effect = {
+	first = cdol_max_out_sexual_power_effect_first
+	first_past = cdol_max_out_sexual_power_effect_first_past
+	third = cdol_max_out_sexual_power_effect_third
+	third_past = cdol_max_out_sexual_power_effect_third_past
+	global = cdol_max_out_sexual_power_effect
+	global_past = cdol_max_out_sexual_power_past
+}
+
+cdol_lose_sexual_power_effect = {
+	first = cdol_lose_sexual_power_effect_first
+	first_past = cdol_lose_sexual_power_effect_first_past
+	third = cdol_lose_sexual_power_effect_third
+	third_past = cdol_lose_sexual_power_effect_third_past
+	global = cdol_lose_sexual_power_effect
+	global_past = cdol_lose_sexual_power_past
+}
+
+cdol_lose_all_sexual_power_effect = {
+	first = cdol_lose_all_sexual_power_effect_first
+	first_past = cdol_lose_all_sexual_power_effect_first_past
+	third = cdol_lose_all_sexual_power_effect_third
+	third_past = cdol_lose_all_sexual_power_effect_third_past
+	global = cdol_lose_all_sexual_power_effect
+	global_past = cdol_lose_all_sexual_power_past
+}
+
+cdol_current_sexual_power_description = {
+	first = cdol_current_sexual_power_description
+	first_past = cdol_current_sexual_power_description
+	third = cdol_current_sexual_power_description
+	third_past = cdol_current_sexual_power_description
+	global = cdol_current_sexual_power_description
+	global_past = cdol_current_sexual_power_description
+}
+
+cdol_current_succubus_mastery_level_description = {
+	first = cdol_current_succubus_mastery_level_description
+	first_past = cdol_current_succubus_mastery_level_description
+	third = cdol_current_succubus_mastery_level_description
+	third_past = cdol_current_succubus_mastery_level_description
+	global = cdol_current_succubus_mastery_level_description
+	global_past = cdol_current_succubus_mastery_level_description
+}
+
+cdol_unlocked_abilities_text = {
+	first = cdol_unlocked_abilities_text
+}
+
+cdol_line_break_spacer = {
+	first = cdol_line_break_spacer
+}
+
+# ADDED IN 0.10
+## CHANGED IN 0.16
+carn_change_milk_production_effect = {
+	first = carn_change_milk_production_effect_first
+	first_neg = carn_change_milk_production_effect_first_neg
+	first_past = carn_change_milk_production_effect_first_past
+	first_past_neg = carn_change_milk_production_effect_first_past_neg
+	third = carn_change_milk_production_effect_third
+	third_neg = carn_change_milk_production_effect_third_neg
+	third_past = carn_change_milk_production_effect_third_past
+	third_past_neg = carn_change_milk_production_effect_third_past_neg
+	global = carn_change_milk_production_effect
+	global_neg = carn_change_milk_production_effect_neg
+	global_past = carn_change_milk_production_past
+	global_past_neg = carn_change_milk_production_past_neg
+}

@@ -1,0 +1,153 @@
+﻿action_CDOL_full_sexual_power = {
+	type = alert
+
+	check_create_action = {
+		if = {
+			limit = {
+				has_variable = cdol_sexual_power
+				var:cdol_sexual_power >= cdol_sexual_power_maximum
+			}
+			try_create_important_action = {
+				important_action_type = action_CDOL_full_sexual_power
+			}
+		}
+	}
+
+	effect = {
+		#scope:decision_type = { open_view_data = decision_detail }
+		# dynasty = {
+		# 	open_view_data = {
+		# 		view = dynasty_view
+		# 	}
+		# }
+        open_view_data = {
+            view = decision_detail
+            data = decision:cdol_check_succubus_stats_decision
+            player = root
+        }
+	}
+}
+
+action_CDOL_empty_pantheon = {
+	type = alert
+
+	check_create_action = {
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_variable = pantheon_deity_01 }
+					NOT = { has_variable = pantheon_deity_02 }
+					NOT = { has_variable = pantheon_deity_03 }
+					NOT = { has_variable = pantheon_deity_04 }
+				}
+				OR = { # This should be synced with the is_shown block in the Pantheon decision
+					rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = rite:insular_celtic
+					faith.religion = { is_in_family = rf_pagan }
+					faith = { has_doctrine_parameter = unreformed } 
+				}
+			}
+			try_create_important_action = {
+				important_action_type = action_CDOL_empty_pantheon
+			}
+		}
+	}
+
+	effect = {
+
+	}
+}
+
+action_CDOL_bookmark_active_aspiration = {
+	type = alert
+
+	check_create_action = {
+		if = {
+			limit = {
+				OR = {
+					has_character_modifier = cdol_aspiration_form_stronghold
+					has_character_modifier = cdol_aspiration_conquer_ireland
+					has_character_modifier = cdol_aspiration_conquer_brittany
+					has_character_modifier = cdol_aspiration_reclaim_britannia
+					has_character_modifier = cdol_aspiration_reclaim_gallia
+					has_character_modifier = cdol_aspiration_proselytize_celtic
+					has_character_modifier = cdol_aspiration_great_bard
+					has_character_modifier = cdol_aspiration_laureate_developer
+					has_character_modifier = cdol_aspiration_athens_regent
+					has_character_modifier = cdol_aspiration_athens_rule
+					has_character_modifier = cdol_aspiration_byzantine_regent
+					has_character_modifier = cdol_aspiration_reclaim_egypt
+					has_character_modifier = cdol_aspiration_reclaim_macedonia
+					has_character_modifier = cdol_aspiration_conquer_latium
+					has_character_modifier = cdol_aspiration_conquer_persia
+					has_character_modifier = cdol_aspiration_restore_hermaphroditus
+					has_character_modifier = cdol_aspiration_proselytise_christianity
+					has_character_modifier = cdol_aspiration_claim_birthright_italy
+					has_character_modifier = cdol_aspiration_claim_birthright_hre
+					has_character_modifier = cdol_aspiration_outer_heaven
+					has_character_modifier = cdol_aspiration_restore_gokturk_khanate
+					has_character_modifier = cdol_aspiration_proseltyse_lilit_steppe
+					has_character_modifier = cdol_aspiration_mother_of_succubus_steppe
+					has_character_modifier = cdol_aspiration_build_up_bohemia
+					has_character_modifier = cdol_aspiration_bohemian_imperial_ambitions
+				}
+			}
+			try_create_important_action = {
+				important_action_type = action_CDOL_bookmark_active_aspiration
+			}			
+		}
+	}
+}
+
+action_dol_ntls_full_essence = {
+	type = alert
+
+	check_create_action = {
+		if = {
+			limit = {
+				has_variable = dol_ntls_essence
+				var:dol_ntls_essence >= ntls_essence_max
+			}
+			try_create_important_action = {
+				important_action_type = action_dol_ntls_full_essence
+			}
+		}
+	}
+
+	effect = {
+		#scope:decision_type = { open_view_data = decision_detail }
+		# dynasty = {
+		# 	open_view_data = {
+		# 		view = dynasty_view
+		# 	}
+		# }
+        open_view_data = {
+            view = decision_detail
+            data = decision:dol_ntls_fox_stats_decision
+            player = root
+        }
+	}
+}
+
+action_CDOL_pending_spatioquake = {
+	type = alert
+
+	check_create_action = {
+		if = {
+			limit = {
+				has_global_variable = dol_spatioquake_days
+			}
+			try_create_important_action = {
+				important_action_type = action_CDOL_pending_spatioquake
+			}
+		}
+	}
+
+	effect = {
+        open_view_data = {
+            view = decision_detail
+            data = decision:dol_spatioquake_preparation_decision
+            player = root
+        }
+	}
+}

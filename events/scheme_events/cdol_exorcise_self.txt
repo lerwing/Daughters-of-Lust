@@ -1,0 +1,1331 @@
+﻿namespace = cdol_exorcise 
+
+cdol_exorcise.0011 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_exorcise.0011.title
+	desc = cdol_exorcise.0011.desc
+
+	left_portrait = {
+		character = scope:target
+		animation = personality_zealous
+	}
+	right_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+	theme = cdol_demonology
+
+	immediate = {
+		if = {
+			limit = { has_trait = cdol_ars_goetia }
+			remove_trait = cdol_ars_goetia
+			set_global_variable = {
+				name = num_goetia_demon_summoned
+				value = {
+					value = global_var:num_goetia_demon_summoned
+					subtract = 1
+				}
+			}	
+		}
+		if = {
+			limit = { has_trait = cdol_djinn }
+			remove_trait = cdol_djinn
+			set_global_variable = {
+				name = num_djinn_summoned
+				value = {
+					value = global_var:num_djinn_summoned
+					subtract = 1
+				}
+			}	
+		}
+		if = {
+			limit = { has_trait = cdol_yakshi }
+			remove_trait = cdol_yakshi
+			set_global_variable = {
+				name = num_yakshi_summoned
+				value = {
+					value = global_var:num_yakshi_summoned
+					subtract = 1
+				}
+			}	
+		}
+		if = {
+			limit = { has_trait = cdol_demon_generic }
+			remove_trait = cdol_demon_generic
+			set_global_variable = {
+				name = num_demon_generic_summoned
+				value = {
+					value = global_var:num_demon_generic_summoned
+					subtract = 1
+				}
+			}	
+		}
+		if = { 
+			limit = { has_character_flag = cdol_possessed_demon_bael }
+			remove_character_flag = cdol_possessed_demon_bael
+			remove_global_variable = cdol_possessed_demon_bael
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_agares }
+			remove_character_flag = cdol_possessed_demon_agares
+			remove_global_variable = cdol_possessed_demon_agares
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_vassago }
+			remove_character_flag = cdol_possessed_demon_vassago
+			remove_global_variable = cdol_possessed_demon_vassago
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_samigina }
+			remove_character_flag = cdol_possessed_demon_samigina
+			remove_global_variable = cdol_possessed_demon_samigina
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_marbas }
+			remove_character_flag = cdol_possessed_demon_marbas
+			remove_global_variable = cdol_possessed_demon_marbas
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_valefor }
+			remove_character_flag = cdol_possessed_demon_valefor
+			remove_global_variable = cdol_possessed_demon_valefor
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_amon }
+			remove_character_flag = cdol_possessed_demon_amon
+			remove_global_variable = cdol_possessed_demon_amon
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_barbatos }
+			remove_character_flag = cdol_possessed_demon_barbatos
+			remove_global_variable = cdol_possessed_demon_barbatos
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_paimon }
+			remove_character_flag = cdol_possessed_demon_paimon
+			remove_global_variable = cdol_possessed_demon_paimon
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_buer }
+			remove_character_flag = cdol_possessed_demon_buer
+			remove_global_variable = cdol_possessed_demon_buer
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_gusion }
+			remove_character_flag = cdol_possessed_demon_gusion
+			remove_global_variable = cdol_possessed_demon_gusion
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_sitri }
+			remove_character_flag = cdol_possessed_demon_sitri
+			remove_global_variable = cdol_possessed_demon_sitri
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_byleth }
+			remove_character_flag = cdol_possessed_demon_byleth
+			remove_global_variable = cdol_possessed_demon_byleth
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_leraie }
+			remove_character_flag = cdol_possessed_demon_leraie
+			remove_global_variable = cdol_possessed_demon_leraie
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_eligos }
+			remove_character_flag = cdol_possessed_demon_eligos
+			remove_global_variable = cdol_possessed_demon_eligos
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_zepar }
+			remove_character_flag = cdol_possessed_demon_zepar
+			remove_global_variable = cdol_possessed_demon_zepar
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_botis }
+			remove_character_flag = cdol_possessed_demon_botis
+			remove_global_variable = cdol_possessed_demon_botis
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_bathin }
+			remove_character_flag = cdol_possessed_demon_bathin
+			remove_global_variable = cdol_possessed_demon_bathin
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_sallos }
+			remove_character_flag = cdol_possessed_demon_sallos
+			remove_global_variable = cdol_possessed_demon_sallos
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_purson }
+			remove_character_flag = cdol_possessed_demon_purson
+			remove_global_variable = cdol_possessed_demon_purson
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_marax }
+			remove_character_flag = cdol_possessed_demon_marax
+			remove_global_variable = cdol_possessed_demon_marax
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_ipos }
+			remove_character_flag = cdol_possessed_demon_ipos
+			remove_global_variable = cdol_possessed_demon_ipos
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_aim }
+			remove_character_flag = cdol_possessed_demon_aim
+			remove_global_variable = cdol_possessed_demon_aim
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_naberius }
+			remove_character_flag = cdol_possessed_demon_naberius
+			remove_global_variable = cdol_possessed_demon_naberius
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_glasya_labolas }
+			remove_character_flag = cdol_possessed_demon_glasya_labolas
+			remove_global_variable = cdol_possessed_demon_glasya_labolas
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_bune }
+			remove_character_flag = cdol_possessed_demon_bune
+			remove_global_variable = cdol_possessed_demon_bune
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_ronove }
+			remove_character_flag = cdol_possessed_demon_ronove
+			remove_global_variable = cdol_possessed_demon_ronove
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_berith }
+			remove_character_flag = cdol_possessed_demon_berith
+			remove_global_variable = cdol_possessed_demon_berith
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_astaroth }
+			remove_character_flag = cdol_possessed_demon_astaroth
+			remove_global_variable = cdol_possessed_demon_astaroth
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_forneus }
+			remove_character_flag = cdol_possessed_demon_forneus
+			remove_global_variable = cdol_possessed_demon_forneus
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_foras }
+			remove_character_flag = cdol_possessed_demon_foras
+			remove_global_variable = cdol_possessed_demon_foras
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_asmodeus }
+			remove_character_flag = cdol_possessed_demon_asmodeus
+			remove_global_variable = cdol_possessed_demon_asmodeus
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_gaap }
+			remove_character_flag = cdol_possessed_demon_gaap
+			remove_global_variable = cdol_possessed_demon_gaap
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_furfur }
+			remove_character_flag = cdol_possessed_demon_furfur
+			remove_global_variable = cdol_possessed_demon_furfur
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_marchosias }
+			remove_character_flag = cdol_possessed_demon_marchosias
+			remove_global_variable = cdol_possessed_demon_marchosias
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_stolas }
+			remove_character_flag = cdol_possessed_demon_stolas
+			remove_global_variable = cdol_possessed_demon_stolas
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_phenex }
+			remove_character_flag = cdol_possessed_demon_phenex
+			remove_global_variable = cdol_possessed_demon_phenex
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_halphas }
+			remove_character_flag = cdol_possessed_demon_halphas
+			remove_global_variable = cdol_possessed_demon_halphas
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_malphas }
+			remove_character_flag = cdol_possessed_demon_malphas
+			remove_global_variable = cdol_possessed_demon_malphas
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_raum }
+			remove_character_flag = cdol_possessed_demon_raum
+			remove_global_variable = cdol_possessed_demon_raum
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_focalor }
+			remove_character_flag = cdol_possessed_demon_focalor
+			remove_global_variable = cdol_possessed_demon_focalor
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_vepar }
+			remove_character_flag = cdol_possessed_demon_vepar
+			remove_global_variable = cdol_possessed_demon_vepar
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_sabnac }
+			remove_character_flag = cdol_possessed_demon_sabnac
+			remove_global_variable = cdol_possessed_demon_sabnac
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_shax }
+			remove_character_flag = cdol_possessed_demon_shax
+			remove_global_variable = cdol_possessed_demon_shax
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_vine }
+			remove_character_flag = cdol_possessed_demon_vine
+			remove_global_variable = cdol_possessed_demon_vine
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_bifrons }
+			remove_character_flag = cdol_possessed_demon_bifrons
+			remove_global_variable = cdol_possessed_demon_bifrons
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_vual }
+			remove_character_flag = cdol_possessed_demon_vual
+			remove_global_variable = cdol_possessed_demon_vual
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_haagenti }
+			remove_character_flag = cdol_possessed_demon_haagenti
+			remove_global_variable = cdol_possessed_demon_haagenti
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_crocell }
+			remove_character_flag = cdol_possessed_demon_crocell
+			remove_global_variable = cdol_possessed_demon_crocell
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_furcas }
+			remove_character_flag = cdol_possessed_demon_furcas
+			remove_global_variable = cdol_possessed_demon_furcas
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_balam }
+			remove_character_flag = cdol_possessed_demon_balam
+			remove_global_variable = cdol_possessed_demon_balam
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_alloces }
+			remove_character_flag = cdol_possessed_demon_alloces
+			remove_global_variable = cdol_possessed_demon_alloces
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_camio }
+			remove_character_flag = cdol_possessed_demon_camio
+			remove_global_variable = cdol_possessed_demon_camio
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_murmur }
+			remove_character_flag = cdol_possessed_demon_murmur
+			remove_global_variable = cdol_possessed_demon_murmur
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_orobas }
+			remove_character_flag = cdol_possessed_demon_orobas
+			remove_global_variable = cdol_possessed_demon_orobas
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_gremory }
+			remove_character_flag = cdol_possessed_demon_gremory
+			remove_global_variable = cdol_possessed_demon_gremory
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_ose }
+			remove_character_flag = cdol_possessed_demon_ose
+			remove_global_variable = cdol_possessed_demon_ose
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_amy }
+			remove_character_flag = cdol_possessed_demon_amy
+			remove_global_variable = cdol_possessed_demon_amy
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_orias }
+			remove_character_flag = cdol_possessed_demon_orias
+			remove_global_variable = cdol_possessed_demon_orias
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_vapula }
+			remove_character_flag = cdol_possessed_demon_vapula
+			remove_global_variable = cdol_possessed_demon_vapula
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_zagan }
+			remove_character_flag = cdol_possessed_demon_zagan
+			remove_global_variable = cdol_possessed_demon_zagan
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_valac }
+			remove_character_flag = cdol_possessed_demon_valac
+			remove_global_variable = cdol_possessed_demon_valac
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_andras }
+			remove_character_flag = cdol_possessed_demon_andras
+			remove_global_variable = cdol_possessed_demon_andras
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_haures }
+			remove_character_flag = cdol_possessed_demon_haures
+			remove_global_variable = cdol_possessed_demon_haures
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_andrealphus }
+			remove_character_flag = cdol_possessed_demon_andrealphus
+			remove_global_variable = cdol_possessed_demon_andrealphus
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_cimeies }
+			remove_character_flag = cdol_possessed_demon_cimeies
+			remove_global_variable = cdol_possessed_demon_cimeies
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_amdusias }
+			remove_character_flag = cdol_possessed_demon_amdusias
+			remove_global_variable = cdol_possessed_demon_amdusias
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_belial }
+			remove_character_flag = cdol_possessed_demon_belial
+			remove_global_variable = cdol_possessed_demon_belial
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_decarabia }
+			remove_character_flag = cdol_possessed_demon_decarabia
+			remove_global_variable = cdol_possessed_demon_decarabia
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_seir }
+			remove_character_flag = cdol_possessed_demon_seir
+			remove_global_variable = cdol_possessed_demon_seir
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_dantalion }
+			remove_character_flag = cdol_possessed_demon_dantalion
+			remove_global_variable = cdol_possessed_demon_dantalion
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_andromalius }
+			remove_character_flag = cdol_possessed_demon_andromalius
+			remove_global_variable = cdol_possessed_demon_andromalius
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_demon_lilith }
+			remove_character_flag = cdol_possessed_demon_lilith
+			remove_global_variable = cdol_possessed_demon_lilith
+		}
+		if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_mahmas }
+			remove_character_flag = cdol_possessed_djinn_mahmas
+			remove_global_variable = cdol_possessed_djinn_mahmas
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_munis }
+			remove_character_flag = cdol_possessed_djinn_munis
+			remove_global_variable = cdol_possessed_djinn_munis
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_naqiq }
+			remove_character_flag = cdol_possessed_djinn_naqiq
+			remove_global_variable = cdol_possessed_djinn_naqiq
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_majid }
+			remove_character_flag = cdol_possessed_djinn_majid
+			remove_global_variable = cdol_possessed_djinn_majid
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_jadhbah }
+			remove_character_flag = cdol_possessed_djinn_jadhbah
+			remove_global_variable = cdol_possessed_djinn_jadhbah
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_aqel }
+			remove_character_flag = cdol_possessed_djinn_aqel
+			remove_global_variable = cdol_possessed_djinn_aqel
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_al-ghul }
+			remove_character_flag = cdol_possessed_djinn_al-ghul
+			remove_global_variable = cdol_possessed_djinn_al-ghul
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_sajiz }
+			remove_character_flag = cdol_possessed_djinn_sajiz
+			remove_global_variable = cdol_possessed_djinn_sajiz
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_ar-rawah }
+			remove_character_flag = cdol_possessed_djinn_ar-rawah
+			remove_global_variable = cdol_possessed_djinn_ar-rawah
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_amdyan }
+			remove_character_flag = cdol_possessed_djinn_amdyan
+			remove_global_variable = cdol_possessed_djinn_amdyan
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_latush }
+			remove_character_flag = cdol_possessed_djinn_latush
+			remove_global_variable = cdol_possessed_djinn_latush
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_ad-dulat }
+			remove_character_flag = cdol_possessed_djinn_ad-dulat
+			remove_global_variable = cdol_possessed_djinn_ad-dulat
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_al-uq }
+			remove_character_flag = cdol_possessed_djinn_al-uq
+			remove_global_variable = cdol_possessed_djinn_al-uq
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_danhash }
+			remove_character_flag = cdol_possessed_djinn_danhash
+			remove_global_variable = cdol_possessed_djinn_danhash
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_nazjush }
+			remove_character_flag = cdol_possessed_djinn_nazjush
+			remove_global_variable = cdol_possessed_djinn_nazjush
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_ad-dabah }
+			remove_character_flag = cdol_possessed_djinn_ad-dabah
+			remove_global_variable = cdol_possessed_djinn_ad-dabah
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_al-musrif }
+			remove_character_flag = cdol_possessed_djinn_al-musrif
+			remove_global_variable = cdol_possessed_djinn_al-musrif
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_zubaghah }
+			remove_character_flag = cdol_possessed_djinn_zubaghah
+			remove_global_variable = cdol_possessed_djinn_zubaghah
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_al-haja }
+			remove_character_flag = cdol_possessed_djinn_al-haja
+			remove_global_variable = cdol_possessed_djinn_al-haja
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_al-auiah }
+			remove_character_flag = cdol_possessed_djinn_al-auiah
+			remove_global_variable = cdol_possessed_djinn_al-auiah
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_abqar_dhat }
+			remove_character_flag = cdol_possessed_djinn_abqar_dhat
+			remove_global_variable = cdol_possessed_djinn_abqar_dhat
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_az-zubdah }
+			remove_character_flag = cdol_possessed_djinn_az-zubdah
+			remove_global_variable = cdol_possessed_djinn_az-zubdah
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_al-quah }
+			remove_character_flag = cdol_possessed_djinn_al-quah
+			remove_global_variable = cdol_possessed_djinn_al-quah
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_as-sisan }
+			remove_character_flag = cdol_possessed_djinn_as-sisan
+			remove_global_variable = cdol_possessed_djinn_as-sisan
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_qelnematah }
+			remove_character_flag = cdol_possessed_djinn_qelnematah
+			remove_global_variable = cdol_possessed_djinn_qelnematah
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_fajyan }
+			remove_character_flag = cdol_possessed_djinn_fajyan
+			remove_global_variable = cdol_possessed_djinn_fajyan
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_saih }
+			remove_character_flag = cdol_possessed_djinn_saih
+			remove_global_variable = cdol_possessed_djinn_saih
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_ar-ruah }
+			remove_character_flag = cdol_possessed_djinn_ar-ruah
+			remove_global_variable = cdol_possessed_djinn_ar-ruah
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_al-qarsa }
+			remove_character_flag = cdol_possessed_djinn_al-qarsa
+			remove_global_variable = cdol_possessed_djinn_al-qarsa
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_ruimnah }
+			remove_character_flag = cdol_possessed_djinn_ruimnah
+			remove_global_variable = cdol_possessed_djinn_ruimnah
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_al-khnamen }
+			remove_character_flag = cdol_possessed_djinn_al-khnamen
+			remove_global_variable = cdol_possessed_djinn_al-khnamen
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_habshahesh }
+			remove_character_flag = cdol_possessed_djinn_habshahesh
+			remove_global_variable = cdol_possessed_djinn_habshahesh
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_lahif }
+			remove_character_flag = cdol_possessed_djinn_lahif
+			remove_global_variable = cdol_possessed_djinn_lahif
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_smahel }
+			remove_character_flag = cdol_possessed_djinn_smahel
+			remove_global_variable = cdol_possessed_djinn_smahel
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_beqasmin }
+			remove_character_flag = cdol_possessed_djinn_beqasmin
+			remove_global_variable = cdol_possessed_djinn_beqasmin
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_al-junda }
+			remove_character_flag = cdol_possessed_djinn_al-junda
+			remove_global_variable = cdol_possessed_djinn_al-junda
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_talyaba }
+			remove_character_flag = cdol_possessed_djinn_talyaba
+			remove_global_variable = cdol_possessed_djinn_talyaba
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_sefir }
+			remove_character_flag = cdol_possessed_djinn_sefir
+			remove_global_variable = cdol_possessed_djinn_sefir
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_hamudi }
+			remove_character_flag = cdol_possessed_djinn_hamudi
+			remove_global_variable = cdol_possessed_djinn_hamudi
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_an-nefis }
+			remove_character_flag = cdol_possessed_djinn_an-nefis
+			remove_global_variable = cdol_possessed_djinn_an-nefis
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_hurta }
+			remove_character_flag = cdol_possessed_djinn_hurta
+			remove_global_variable = cdol_possessed_djinn_hurta
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_ar-rahiah }
+			remove_character_flag = cdol_possessed_djinn_ar-rahiah
+			remove_global_variable = cdol_possessed_djinn_ar-rahiah
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_ad-darban }
+			remove_character_flag = cdol_possessed_djinn_ad-darban
+			remove_global_variable = cdol_possessed_djinn_ad-darban
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_al-khataf }
+			remove_character_flag = cdol_possessed_djinn_al-khataf
+			remove_global_variable = cdol_possessed_djinn_al-khataf
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_al-wiswas }
+			remove_character_flag = cdol_possessed_djinn_al-wiswas
+			remove_global_variable = cdol_possessed_djinn_al-wiswas
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_yed_um_meldem }
+			remove_character_flag = cdol_possessed_djinn_yed_um_meldem
+			remove_global_variable = cdol_possessed_djinn_yed_um_meldem
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_az-zuah }
+			remove_character_flag = cdol_possessed_djinn_az-zuah
+			remove_global_variable = cdol_possessed_djinn_az-zuah
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_an-nabah }
+			remove_character_flag = cdol_possessed_djinn_an-nabah
+			remove_global_variable = cdol_possessed_djinn_an-nabah
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_al-mula }
+			remove_character_flag = cdol_possessed_djinn_al-mula
+			remove_global_variable = cdol_possessed_djinn_al-mula
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_al-wiswas_al-akbar }
+			remove_character_flag = cdol_possessed_djinn_al-wiswas_al-akbar
+			remove_global_variable = cdol_possessed_djinn_al-wiswas_al-akbar
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_al-khanas }
+			remove_character_flag = cdol_possessed_djinn_al-khanas
+			remove_global_variable = cdol_possessed_djinn_al-khanas
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_al-hamqa }
+			remove_character_flag = cdol_possessed_djinn_al-hamqa
+			remove_global_variable = cdol_possessed_djinn_al-hamqa
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_hasen }
+			remove_character_flag = cdol_possessed_djinn_hasen
+			remove_global_variable = cdol_possessed_djinn_hasen
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_al-masur }
+			remove_character_flag = cdol_possessed_djinn_al-masur
+			remove_global_variable = cdol_possessed_djinn_al-masur
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_balem }
+			remove_character_flag = cdol_possessed_djinn_balem
+			remove_global_variable = cdol_possessed_djinn_balem
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_shakhya }
+			remove_character_flag = cdol_possessed_djinn_shakhya
+			remove_global_variable = cdol_possessed_djinn_shakhya
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_bardun }
+			remove_character_flag = cdol_possessed_djinn_bardun
+			remove_global_variable = cdol_possessed_djinn_bardun
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_bezid }
+			remove_character_flag = cdol_possessed_djinn_bezid
+			remove_global_variable = cdol_possessed_djinn_bezid
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_maruz }
+			remove_character_flag = cdol_possessed_djinn_maruz
+			remove_global_variable = cdol_possessed_djinn_maruz
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_al-mliah }
+			remove_character_flag = cdol_possessed_djinn_al-mliah
+			remove_global_variable = cdol_possessed_djinn_al-mliah
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_marweya }
+			remove_character_flag = cdol_possessed_djinn_marweya
+			remove_global_variable = cdol_possessed_djinn_marweya
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_al-falija }
+			remove_character_flag = cdol_possessed_djinn_al-falija
+			remove_global_variable = cdol_possessed_djinn_al-falija
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_al-watheq }
+			remove_character_flag = cdol_possessed_djinn_al-watheq
+			remove_global_variable = cdol_possessed_djinn_al-watheq
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_al-asari }
+			remove_character_flag = cdol_possessed_djinn_al-asari
+			remove_global_variable = cdol_possessed_djinn_al-asari
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_luq }
+			remove_character_flag = cdol_possessed_djinn_luq
+			remove_global_variable = cdol_possessed_djinn_luq
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_al-marikh }
+			remove_character_flag = cdol_possessed_djinn_al-marikh
+			remove_global_variable = cdol_possessed_djinn_al-marikh
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_amer_abu }
+			remove_character_flag = cdol_possessed_djinn_amer_abu
+			remove_global_variable = cdol_possessed_djinn_amer_abu
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_al-hilyah }
+			remove_character_flag = cdol_possessed_djinn_al-hilyah
+			remove_global_variable = cdol_possessed_djinn_al-hilyah
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_qodsa }
+			remove_character_flag = cdol_possessed_djinn_qodsa
+			remove_global_variable = cdol_possessed_djinn_qodsa
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_shrahi }
+			remove_character_flag = cdol_possessed_djinn_shrahi
+			remove_global_variable = cdol_possessed_djinn_shrahi
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_maghshaghas }
+			remove_character_flag = cdol_possessed_djinn_maghshaghas
+			remove_global_variable = cdol_possessed_djinn_maghshaghas
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_ashara }
+			remove_character_flag = cdol_possessed_djinn_ashara
+			remove_global_variable = cdol_possessed_djinn_ashara
+		}
+		else_if = { 
+			limit = { has_character_flag = cdol_possessed_djinn_sakhr }
+			remove_character_flag = cdol_possessed_djinn_sakhr
+			remove_global_variable = cdol_possessed_djinn_sakhr
+		}
+	    if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_hariti } 
+		    remove_character_flag = cdol_possessed_yakshi_hariti
+		    remove_global_variable = cdol_possessed_yakshi_hariti
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_alika } 
+		    remove_character_flag = cdol_possessed_yakshi_alika
+		    remove_global_variable = cdol_possessed_yakshi_alika
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_venda } 
+		    remove_character_flag = cdol_possessed_yakshi_venda
+		    remove_global_variable = cdol_possessed_yakshi_venda
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_anopama } 
+		    remove_character_flag = cdol_possessed_yakshi_anopama
+		    remove_global_variable = cdol_possessed_yakshi_anopama
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_vimalaprabha } 
+		    remove_character_flag = cdol_possessed_yakshi_vimalaprabha
+		    remove_global_variable = cdol_possessed_yakshi_vimalaprabha
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_sri } 
+		    remove_character_flag = cdol_possessed_yakshi_sri
+		    remove_global_variable = cdol_possessed_yakshi_sri
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_sankhini } 
+		    remove_character_flag = cdol_possessed_yakshi_sankhini
+		    remove_global_variable = cdol_possessed_yakshi_sankhini
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_megha } 
+		    remove_character_flag = cdol_possessed_yakshi_megha
+		    remove_global_variable = cdol_possessed_yakshi_megha
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_timisika } 
+		    remove_character_flag = cdol_possessed_yakshi_timisika
+		    remove_global_variable = cdol_possessed_yakshi_timisika
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_prabhavati } 
+		    remove_character_flag = cdol_possessed_yakshi_prabhavati
+		    remove_global_variable = cdol_possessed_yakshi_prabhavati
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_bhima } 
+		    remove_character_flag = cdol_possessed_yakshi_bhima
+		    remove_global_variable = cdol_possessed_yakshi_bhima
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_harita } 
+		    remove_character_flag = cdol_possessed_yakshi_harita
+		    remove_global_variable = cdol_possessed_yakshi_harita
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_mahadevi } 
+		    remove_character_flag = cdol_possessed_yakshi_mahadevi
+		    remove_global_variable = cdol_possessed_yakshi_mahadevi
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_nali } 
+		    remove_character_flag = cdol_possessed_yakshi_nali
+		    remove_global_variable = cdol_possessed_yakshi_nali
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_udarya } 
+		    remove_character_flag = cdol_possessed_yakshi_udarya
+		    remove_global_variable = cdol_possessed_yakshi_udarya
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_kunti } 
+		    remove_character_flag = cdol_possessed_yakshi_kunti
+		    remove_global_variable = cdol_possessed_yakshi_kunti
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_sulocana } 
+		    remove_character_flag = cdol_possessed_yakshi_sulocana
+		    remove_global_variable = cdol_possessed_yakshi_sulocana
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_subhru } 
+		    remove_character_flag = cdol_possessed_yakshi_subhru
+		    remove_global_variable = cdol_possessed_yakshi_subhru
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_susvara } 
+		    remove_character_flag = cdol_possessed_yakshi_susvara
+		    remove_global_variable = cdol_possessed_yakshi_susvara
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_sumati } 
+		    remove_character_flag = cdol_possessed_yakshi_sumati
+		    remove_global_variable = cdol_possessed_yakshi_sumati
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_vasumati } 
+		    remove_character_flag = cdol_possessed_yakshi_vasumati
+		    remove_global_variable = cdol_possessed_yakshi_vasumati
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_citraksi } 
+		    remove_character_flag = cdol_possessed_yakshi_citraksi
+		    remove_global_variable = cdol_possessed_yakshi_citraksi
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_purnasnisa } 
+		    remove_character_flag = cdol_possessed_yakshi_purnasnisa
+		    remove_global_variable = cdol_possessed_yakshi_purnasnisa
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_guhyka } 
+		    remove_character_flag = cdol_possessed_yakshi_guhyka
+		    remove_global_variable = cdol_possessed_yakshi_guhyka
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_suguhyaka } 
+		    remove_character_flag = cdol_possessed_yakshi_suguhyaka
+		    remove_global_variable = cdol_possessed_yakshi_suguhyaka
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_mekhala } 
+		    remove_character_flag = cdol_possessed_yakshi_mekhala
+		    remove_global_variable = cdol_possessed_yakshi_mekhala
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_sumekhala } 
+		    remove_character_flag = cdol_possessed_yakshi_sumekhala
+		    remove_global_variable = cdol_possessed_yakshi_sumekhala
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_padmoccha } 
+		    remove_character_flag = cdol_possessed_yakshi_padmoccha
+		    remove_global_variable = cdol_possessed_yakshi_padmoccha
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_abhaya } 
+		    remove_character_flag = cdol_possessed_yakshi_abhaya
+		    remove_global_variable = cdol_possessed_yakshi_abhaya
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_jaya } 
+		    remove_character_flag = cdol_possessed_yakshi_jaya
+		    remove_global_variable = cdol_possessed_yakshi_jaya
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_vijaya } 
+		    remove_character_flag = cdol_possessed_yakshi_vijaya
+		    remove_global_variable = cdol_possessed_yakshi_vijaya
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_revatika } 
+		    remove_character_flag = cdol_possessed_yakshi_revatika
+		    remove_global_variable = cdol_possessed_yakshi_revatika
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_kesini } 
+		    remove_character_flag = cdol_possessed_yakshi_kesini
+		    remove_global_variable = cdol_possessed_yakshi_kesini
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_kesanta } 
+		    remove_character_flag = cdol_possessed_yakshi_kesanta
+		    remove_global_variable = cdol_possessed_yakshi_kesanta
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_anila } 
+		    remove_character_flag = cdol_possessed_yakshi_anila
+		    remove_global_variable = cdol_possessed_yakshi_anila
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_manohara } 
+		    remove_character_flag = cdol_possessed_yakshi_manohara
+		    remove_global_variable = cdol_possessed_yakshi_manohara
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_manovati } 
+		    remove_character_flag = cdol_possessed_yakshi_manovati
+		    remove_global_variable = cdol_possessed_yakshi_manovati
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_kusumavati } 
+		    remove_character_flag = cdol_possessed_yakshi_kusumavati
+		    remove_global_variable = cdol_possessed_yakshi_kusumavati
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_kusumapuravasini } 
+		    remove_character_flag = cdol_possessed_yakshi_kusumapuravasini
+		    remove_global_variable = cdol_possessed_yakshi_kusumapuravasini
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_pingala } 
+		    remove_character_flag = cdol_possessed_yakshi_pingala
+		    remove_global_variable = cdol_possessed_yakshi_pingala
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_viramati } 
+		    remove_character_flag = cdol_possessed_yakshi_viramati
+		    remove_global_variable = cdol_possessed_yakshi_viramati
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_vira } 
+		    remove_character_flag = cdol_possessed_yakshi_vira
+		    remove_global_variable = cdol_possessed_yakshi_vira
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_suvira } 
+		    remove_character_flag = cdol_possessed_yakshi_suvira
+		    remove_global_variable = cdol_possessed_yakshi_suvira
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_sughora } 
+		    remove_character_flag = cdol_possessed_yakshi_sughora
+		    remove_global_variable = cdol_possessed_yakshi_sughora
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_ghora } 
+		    remove_character_flag = cdol_possessed_yakshi_ghora
+		    remove_global_variable = cdol_possessed_yakshi_ghora
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_ghoravati } 
+		    remove_character_flag = cdol_possessed_yakshi_ghoravati
+		    remove_global_variable = cdol_possessed_yakshi_ghoravati
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_surasundari } 
+		    remove_character_flag = cdol_possessed_yakshi_surasundari
+		    remove_global_variable = cdol_possessed_yakshi_surasundari
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_surasa } 
+		    remove_character_flag = cdol_possessed_yakshi_surasa
+		    remove_global_variable = cdol_possessed_yakshi_surasa
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_guhyottamari } 
+		    remove_character_flag = cdol_possessed_yakshi_guhyottamari
+		    remove_global_variable = cdol_possessed_yakshi_guhyottamari
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_vatavasini } 
+		    remove_character_flag = cdol_possessed_yakshi_vatavasini
+		    remove_global_variable = cdol_possessed_yakshi_vatavasini
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_asoka } 
+		    remove_character_flag = cdol_possessed_yakshi_asoka
+		    remove_global_variable = cdol_possessed_yakshi_asoka
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_andharasunari } 
+		    remove_character_flag = cdol_possessed_yakshi_andharasunari
+		    remove_global_variable = cdol_possessed_yakshi_andharasunari
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_alokasunari } 
+		    remove_character_flag = cdol_possessed_yakshi_alokasunari
+		    remove_global_variable = cdol_possessed_yakshi_alokasunari
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_prabhavati } 
+		    remove_character_flag = cdol_possessed_yakshi_prabhavati
+		    remove_global_variable = cdol_possessed_yakshi_prabhavati
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_atisayavati } 
+		    remove_character_flag = cdol_possessed_yakshi_atisayavati
+		    remove_global_variable = cdol_possessed_yakshi_atisayavati
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_rupavati } 
+		    remove_character_flag = cdol_possessed_yakshi_rupavati
+		    remove_global_variable = cdol_possessed_yakshi_rupavati
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_surupa } 
+		    remove_character_flag = cdol_possessed_yakshi_surupa
+		    remove_global_variable = cdol_possessed_yakshi_surupa
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_asita } 
+		    remove_character_flag = cdol_possessed_yakshi_asita
+		    remove_global_variable = cdol_possessed_yakshi_asita
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_saumya } 
+		    remove_character_flag = cdol_possessed_yakshi_saumya
+		    remove_global_variable = cdol_possessed_yakshi_saumya
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_kana } 
+		    remove_character_flag = cdol_possessed_yakshi_kana
+		    remove_global_variable = cdol_possessed_yakshi_kana
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_mena } 
+		    remove_character_flag = cdol_possessed_yakshi_mena
+		    remove_global_variable = cdol_possessed_yakshi_mena
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_nandini } 
+		    remove_character_flag = cdol_possessed_yakshi_nandini
+		    remove_global_variable = cdol_possessed_yakshi_nandini
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_upanandini } 
+		    remove_character_flag = cdol_possessed_yakshi_upanandini
+		    remove_global_variable = cdol_possessed_yakshi_upanandini
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_lokantara } 
+		    remove_character_flag = cdol_possessed_yakshi_lokantara
+		    remove_global_variable = cdol_possessed_yakshi_lokantara
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_kuvanna } 
+		    remove_character_flag = cdol_possessed_yakshi_kuvanna
+		    remove_global_variable = cdol_possessed_yakshi_kuvanna
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_cetiya } 
+		    remove_character_flag = cdol_possessed_yakshi_cetiya
+		    remove_global_variable = cdol_possessed_yakshi_cetiya
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_piyankaramata } 
+		    remove_character_flag = cdol_possessed_yakshi_piyankaramata
+		    remove_global_variable = cdol_possessed_yakshi_piyankaramata
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_punabbasumata } 
+		    remove_character_flag = cdol_possessed_yakshi_punabbasumata
+		    remove_global_variable = cdol_possessed_yakshi_punabbasumata
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_bhesakala } 
+		    remove_character_flag = cdol_possessed_yakshi_bhesakala
+		    remove_global_variable = cdol_possessed_yakshi_bhesakala
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_kuveni } 
+		    remove_character_flag = cdol_possessed_yakshi_kuveni
+		    remove_global_variable = cdol_possessed_yakshi_kuveni
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_tataka } 
+		    remove_character_flag = cdol_possessed_yakshi_tataka
+		    remove_global_variable = cdol_possessed_yakshi_tataka
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_cakresvari } 
+		    remove_character_flag = cdol_possessed_yakshi_cakresvari
+		    remove_global_variable = cdol_possessed_yakshi_cakresvari
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_ajita } 
+		    remove_character_flag = cdol_possessed_yakshi_ajita
+		    remove_global_variable = cdol_possessed_yakshi_ajita
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_duritari } 
+		    remove_character_flag = cdol_possessed_yakshi_duritari
+		    remove_global_variable = cdol_possessed_yakshi_duritari
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_kalika } 
+		    remove_character_flag = cdol_possessed_yakshi_kalika
+		    remove_global_variable = cdol_possessed_yakshi_kalika
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_mahakali } 
+		    remove_character_flag = cdol_possessed_yakshi_mahakali
+		    remove_global_variable = cdol_possessed_yakshi_mahakali
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_acyuta } 
+		    remove_character_flag = cdol_possessed_yakshi_acyuta
+		    remove_global_variable = cdol_possessed_yakshi_acyuta
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_santa } 
+		    remove_character_flag = cdol_possessed_yakshi_santa
+		    remove_global_variable = cdol_possessed_yakshi_santa
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_bhrkuti } 
+		    remove_character_flag = cdol_possessed_yakshi_bhrkuti
+		    remove_global_variable = cdol_possessed_yakshi_bhrkuti
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_sutara } 
+		    remove_character_flag = cdol_possessed_yakshi_sutara
+		    remove_global_variable = cdol_possessed_yakshi_sutara
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_asoka } 
+		    remove_character_flag = cdol_possessed_yakshi_asoka
+		    remove_global_variable = cdol_possessed_yakshi_asoka
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_manavi } 
+		    remove_character_flag = cdol_possessed_yakshi_manavi
+		    remove_global_variable = cdol_possessed_yakshi_manavi
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_candra } 
+		    remove_character_flag = cdol_possessed_yakshi_candra
+		    remove_global_variable = cdol_possessed_yakshi_candra
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_vidita } 
+		    remove_character_flag = cdol_possessed_yakshi_vidita
+		    remove_global_variable = cdol_possessed_yakshi_vidita
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_ankusa } 
+		    remove_character_flag = cdol_possessed_yakshi_ankusa
+		    remove_global_variable = cdol_possessed_yakshi_ankusa
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_kandarpa } 
+		    remove_character_flag = cdol_possessed_yakshi_kandarpa
+		    remove_global_variable = cdol_possessed_yakshi_kandarpa
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_nirvani } 
+		    remove_character_flag = cdol_possessed_yakshi_nirvani
+		    remove_global_variable = cdol_possessed_yakshi_nirvani
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_bala } 
+		    remove_character_flag = cdol_possessed_yakshi_bala
+		    remove_global_variable = cdol_possessed_yakshi_bala
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_dharini } 
+		    remove_character_flag = cdol_possessed_yakshi_dharini
+		    remove_global_variable = cdol_possessed_yakshi_dharini
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_vairotya } 
+		    remove_character_flag = cdol_possessed_yakshi_vairotya
+		    remove_global_variable = cdol_possessed_yakshi_vairotya
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_naradatta } 
+		    remove_character_flag = cdol_possessed_yakshi_naradatta
+		    remove_global_variable = cdol_possessed_yakshi_naradatta
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_gandhari } 
+		    remove_character_flag = cdol_possessed_yakshi_gandhari
+		    remove_global_variable = cdol_possessed_yakshi_gandhari
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_ambika } 
+		    remove_character_flag = cdol_possessed_yakshi_ambika
+		    remove_global_variable = cdol_possessed_yakshi_ambika
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_padmavati } 
+		    remove_character_flag = cdol_possessed_yakshi_padmavati
+		    remove_global_variable = cdol_possessed_yakshi_padmavati
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_siddhayika } 
+		    remove_character_flag = cdol_possessed_yakshi_siddhayika
+		    remove_global_variable = cdol_possessed_yakshi_siddhayika
+	    }
+	    else_if = { 
+		    limit = { has_character_flag = cdol_possessed_yakshi_vaisravana } 
+		    remove_character_flag = cdol_possessed_yakshi_vaisravana
+		    remove_global_variable = cdol_possessed_yakshi_vaisravana
+	    }
+	}
+
+	option = {
+		name = cdol_exorcise.0011.a
+		# Reused the vanilla effect since it does the job.
+		successful_abduct_outcome_event_option_effect = yes 
+	}
+}
+
+# Failed conjuration
+cdol_exorcise.0012 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_exorcise.0012.title
+	desc = cdol_exorcise.0012.desc
+
+	left_portrait = {
+		character = scope:target
+		animation = worry
+	}
+	right_portrait = {
+		character = root
+		animation = anger
+	}
+	theme = cdol_demonology
+
+
+	option = { # Abandon scheme
+		name = cdol_exorcise.0012.a
+		scope:scheme = {
+			end_scheme = yes
+		}
+		stress_impact = {
+			stubborn = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = { # Try again!
+		name = cdol_exorcise.0012.b
+		play_music_cue = "mx_cue_stress"
+		custom_tooltip = restart_scheme_tt
+
+		scope:scheme = {
+			reset_failed_scheme_effect = yes
+		}
+
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 200
+				has_trait = stubborn
+			}
+		}
+	}	
+}

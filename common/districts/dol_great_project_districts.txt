@@ -1,0 +1,10 @@
+﻿cdol_hanging_gardens_great_project_01_district = {
+	primary_building = cdol_hanging_gardens_great_project
+	
+	#Fallback
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/gdp_mena_merchant_domicile.dds"
+	}
+
+	type = great_district
+}

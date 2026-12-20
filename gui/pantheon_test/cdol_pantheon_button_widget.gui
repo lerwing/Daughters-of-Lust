@@ -1,0 +1,40 @@
+﻿widget = {
+	name = "cdol_pantheon_button_widget"
+	parentanchor = left|vcenter
+	widgetanchor = left|vcenter
+	position = { -5 -285 }
+	size = { 60 60 }
+	visible = "[And(And(And( Not( IsPauseMenuShown ), And(And(IsDefaultGUIMode, Character.IsValid), Not(GetVariableSystem.Exists( 'hide_bottom_left_HUD')))), Not( GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('hide_ui_bottom_left_bar').GetValue, '(CFixedPoint)0' ) )), GetPlayer.IsValid)]"
+	layer = bottom
+
+	using = Animation_ShowHide_Standard
+	# container = {
+		# visible = "[GetPlayer.IsValid]"
+		button_hud_character_bar = {
+			name = "cdol_pantheon_button"
+			tooltip = "cdol_pantheon_button_tt"
+			parentanchor = vcenter|left
+	
+			size = { 50 50 }
+			visible = "[And( And( And( Not( IsPauseMenuShown ), IsDefaultGUIMode ), GetPlayer.IsValid), GetScriptedGui('cdol_eligible_for_pantheon_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ))]"
+			using = tooltip_es
+			tooltip_offset = { 20 0 }
+			highlight_icon = {
+				parentanchor = center
+				position = { 0 1 }
+				size = { 40 40 }
+				texture = "gfx/interface/icons/dol_pantheon_icon.dds"
+				scale = 1
+				glow = {
+					color = { 0 0 0 0.8 }
+					glow_radius = 3
+					using = Glow_Standard
+				}
+			}
+	
+			onclick = "[GetVariableSystem.Toggle('cdol_pantheon_panel')]"
+			#down = "[And( GetScriptedGui('cdol_mapmode').IsShown(GuiScope.End), IsMapMode('cdol_mapmode') )]"
+			#enabled = "[GetScriptedGui('cdol_mapmode').IsValid(GuiScope.End)]"
+		}
+	# }
+}

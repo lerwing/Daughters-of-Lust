@@ -1,0 +1,150 @@
+﻿# Borrowed from Phaze's Futanari Mod's Enclave Point counter
+
+widget = {
+	name = "decision_view_widget_reliquary_buy"
+	size = { 450 50 }
+	reliquary_count_buy = {
+		parentanchor = center|vcenter
+	}
+}
+
+types reliquary_count_buy_types {
+	type reliquary_count_buy = widget {
+		size = { 450 50 }
+		vbox = {
+			spacing = 3
+			margin_top = -11
+			widget = {
+				size = { 450 25 }
+				reliquary_count_buy_value = {
+					parentanchor = center|vcenter
+				}
+			}
+		}
+	}
+
+
+
+	type reliquary_count_buy_value = widget {
+		size = { 330 40 }
+		parentanchor = center|vcenter
+		hbox = {
+			layoutpolicy_horizontal = expanding
+		
+			widget = {
+				size = { 1 40 }
+				layoutpolicy_horizontal = expanding
+				
+				background = {
+					size = { 100% 100% }
+					block "background_texture" {
+						texture = "gfx/interface/colors/gold_darker.dds"
+					}
+					modify_texture = {
+						texture = "gfx/interface/component_masks/mask_fade_horizontal.dds"
+						blend_mode = alphamultiply
+						alpha = 0.3
+					}
+			
+					modify_texture = {
+						texture = "gfx/interface/component_masks/mask_scratches.dds"
+						blend_mode = alphamultiply
+						spriteType = corneredtiled
+						alpha = 0.3
+						texture_density = 3
+					}
+				}
+				background = {
+					margin_left = 40
+					margin_right = 40
+					alpha = 0.5
+
+					texture = "gfx/interface/component_tiles/tile_title_bg_01.dds"
+					spriteType = Corneredtiled
+					spriteborder = { 40 8 }
+					texture_density = 1
+
+					modify_texture = {
+						name = "mask"
+						texture = "gfx/interface/component_masks/mask_fade_horizontal_middle_thick.dds"
+						spriteType = Corneredstretched
+						spriteborder = { 0 0 }
+						blend_mode = alphamultiply
+
+					}
+					
+				}
+				background = {
+					texture = "gfx/interface/buttons/button_standard.dds"
+			
+				
+					spriteType = Corneredtiled
+					spriteborder = { 4 4 }
+					framesize = { 252 80 }										
+				}
+
+				button_round = {
+					name = "reliquary_subtract5"
+					parentanchor = vcenter|left
+					size = { 30 30 }
+					texture = "gfx/interface/icons/symbols/icon_minus_small.dds"
+					enabled = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('current_reliquary_order').GetValue, '(CFixedPoint)4' )]"
+					onclick = "[GetScriptedGui('dol_reliquary_change_current_num').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('function', MakeScopeFlag('subtract5')).End )]"
+					tooltip = "reliquary_subtract5_tooltip"
+				}
+
+				button_round = {
+					name = "reliquary_subtract"
+					parentanchor = vcenter|left
+					position = { 30 0 }
+					size = { 30 30 }
+					texture = "gfx/interface/icons/symbols/icon_minus_small.dds"
+					enabled = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('current_reliquary_order').GetValue, '(CFixedPoint)0' )]"
+					onclick = "[GetScriptedGui('dol_reliquary_change_current_num').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('function', MakeScopeFlag('subtract')).End )]"
+					tooltip = "reliquary_subtract_tooltip"
+				}
+
+				vbox = {
+					allow_outside = yes
+					layoutpolicy_horizontal = expanding
+		
+					hbox = {
+						#margin_top = 20
+						spacing = 5
+						text_label_center = { # it wouldn't fucking get it right so i have to manually nudge it
+							text = "current_reliquary_amount"
+							default_format = "#high"
+							using = Font_Size_Big
+							align = top|hcenter
+							#position = { 50 15 }
+						}			
+						#text_single = {
+						#	text = "current_reliquary_amount"
+						#	default_format = "#high"
+						#}
+					}	
+				}
+
+				button_round = {
+					name = "reliquary_add"
+					parentanchor = vcenter|right
+					size = { 30 30 }
+					position = { -30 0 }
+					texture = "gfx/interface/icons/symbols/icon_plus_small.dds"
+					enabled = "[And(GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('dol_remaining_reliquary'), '(CFixedPoint)0' ),GreaterThan_CFixedPoint(Subtract_CFixedPoint(GetPlayer.MakeScope.ScriptValue('dol_remaining_reliquary'), GetPlayer.MakeScope.Var('current_reliquary_order').GetValue),'(CFixedPoint)0'))]"
+					onclick = "[GetScriptedGui('dol_reliquary_change_current_num').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('function', MakeScopeFlag('add')).End )]"
+					tooltip = "reliquary_add_tooltip"
+				}
+				button_round = {
+					name = "reliquary_add5"
+					parentanchor = vcenter|right
+					size = { 30 30 }
+					texture = "gfx/interface/icons/symbols/icon_plus_small.dds"
+					enabled = "[And(GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('dol_remaining_reliquary'), '(CFixedPoint)4' ),GreaterThan_CFixedPoint(Subtract_CFixedPoint(GetPlayer.MakeScope.ScriptValue('dol_remaining_reliquary'), GetPlayer.MakeScope.Var('current_reliquary_order').GetValue),'(CFixedPoint)4'))]"
+					onclick = "[GetScriptedGui('dol_reliquary_change_current_num').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('function', MakeScopeFlag('add5')).End )]"
+					tooltip = "reliquary_add5_tooltip"
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,475 @@
+﻿
+CdolCleopatraI = { #
+	dynasty = Ptolemy
+	female = yes
+	name = "Cleopatra" 
+	rite = "hellenic_pagan"
+	culture = "macedonian"
+	-204.1.1 = {
+		birth = yes
+	}
+	-193.1.1 = {
+		give_nickname = nick_cdol_syra
+	}
+	-176.1.1 = {
+		death = yes
+	}
+}
+
+CdolCleopatraII = { #
+	dynasty = Ptolemy
+	female = yes
+	name = "Cleopatra" 
+	rite = "hellenic_pagan"
+	culture = "macedonian"
+	mother = CdolCleopatraI
+	-185.1.1 = {
+		birth = yes
+	}
+	-175.1.1 = {
+		give_nickname = nick_cdol_philometer_soteira
+	}
+	-116.1.1 = {
+		death = yes
+	}
+}
+
+CdolCleopatraIII = { #
+	dynasty = Ptolemy
+	female = yes
+	name = "Cleopatra" 
+	rite = "hellenic_pagan"
+	culture = "macedonian"
+	mother = CdolCleopatraII
+	-160.1.1 = {
+		birth = yes
+	}
+	-142.1.1 = {
+		give_nickname = nick_cdol_kokke
+	}
+	-101.1.1 = {
+		death = yes
+	}
+}
+
+CdolCleopatraIV = { #
+	dynasty = Ptolemy
+	female = yes
+	name = "Cleopatra" 
+	rite = "hellenic_pagan"
+	culture = "macedonian"
+	mother = CdolCleopatraIII
+	-138.1.1 = {
+		birth = yes
+	}
+	-112.1.1 = {
+		death = yes
+	}
+}
+
+CdolCleopatraV = { #
+	dynasty = Ptolemy
+	female = yes
+	name = "Cleopatra" 
+	rite = "hellenic_pagan"
+	culture = "macedonian"
+	mother = CdolCleopatraIV
+	-95.1.1 = {
+		birth = yes
+	}
+	-79.1.1 = {
+		give_nickname = nick_cdol_tryphaena
+	}
+	-69.1.1 = {
+		death = yes
+	}
+}
+
+CdolCleopatraVI = { #
+	dynasty = Ptolemy
+	female = yes
+	name = "Cleopatra" 
+	rite = "hellenic_pagan"
+	culture = "macedonian"
+	mother = CdolCleopatraV
+	-75.1.1 = {
+		birth = yes
+	}
+	-59.1.1 = {
+		give_nickname = nick_cdol_tryphaena
+	}
+	-57.1.1 = {
+		death = yes
+	}
+}
+
+
+CdolCleopatraVII = { #
+	dynasty = Ptolemy
+	female = yes
+	dna = Cdol_Cleopatra
+	name = "Cleopatra" 
+	rite = "cdol_serpentine"
+	culture = "macedonian"
+	trait = beauty_good_2
+	trait = intellect_good_2
+	trait = ambitious
+	trait = fickle
+	trait = callous
+	trait = "education_learning_4"
+	sexuality = bisexual
+	health = 8
+	martial = 4
+	diplomacy = 6
+	intrigue = 12
+	prowess = 3
+	stewardship = 5
+	learning = 12
+	disallow_random_traits = yes
+	mother = CdolCleopatraV
+	-69.1.1 = {
+		birth = yes
+		effect = {
+			add_character_flag = immune_to_disease
+			add_character_flag = had_POD_character_initialization
+			add_character_flag = carn_no_pregnancy_complications
+			add_character_flag = ai_will_not_convert
+			add_character_flag = carn_lactation_ignores_effective_age
+			add_character_flag = has_scripted_appearance
+			# 0.18 - some under-the-hood management to get the "historical" ones to not unceremoniously die of Infirm two years in.
+			## Especially you, Deirdre.
+			create_story = dol_historical_succs_story
+			create_story = dol_succubus_story
+			add_secret = {
+				type = cdol_secret_succubus
+			}
+			add_trait = immortal			
+			set_immortal_age = 20
+			set_variable = {
+				name = cdol_times_had_sex
+				value = 1
+			}
+			set_variable = {
+				name = carn_milk_production
+				value = 0
+			}
+			set_variable = {
+				name = cdol_sexual_power
+				value = 0
+			}
+			set_variable = {
+				name = cdol_succubus_mastery_level
+				value = 1
+			}
+			cdol_refresh_succubus_mastery_scaled_effect = yes
+			# set_variable = {
+				# name = cdol_succubus_mastery_level_incremental
+				# value = 0
+			# }
+			# set_variable = {
+				# name = cdol_succubus_mastery_seasoned_level
+				# value = 0
+			# }
+			add_character_flag = cdol_succubus_initialized
+			add_character_flag = cdol_toggle_drain_manual
+		}	
+	}
+	-51.1.1 = {
+		remove_trait = immortal
+		give_nickname = nick_cdol_thea_philopator
+		effect = {
+			learn_language = language_egyptian
+			learn_language = language_aramaic
+			learn_language = language_israelite
+			learn_language = language_ethiopic
+			learn_language = language_arabic
+			learn_language = language_latin
+		}
+	}
+
+	2.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+		remove_trait = immortal
+		effect = {
+			set_employer = title:c_alexandria.holder
+			# set_focus = diplomacy_majesty_focus
+			set_variable = {
+				name = cdol_old_age_succubus_prowess_offset_value
+				value = 3
+			}
+			add_character_modifier = cdol_old_age_succubus_prowess_offset
+			remove_variable = cdol_old_age_succubus_prowess_offset_value
+		}
+	}
+
+	100.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	200.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	300.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	400.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	500.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	600.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	700.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	800.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	900.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	1000.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	1100.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	1200.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	1300.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	1400.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	1500.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	1600.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	1700.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	1800.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	1900.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	2000.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	2100.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	2200.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	2300.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	2400.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	2500.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	2600.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	2700.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	2800.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	2900.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	3000.1.1 = {
+		add_character_modifier = cdol_echo_of_the_past
+	}
+
+	10000.1.1 = {
+		death = yes 
+	}	
+}
+
+CdolCaesar = { # Mostly 
+	name = "Gaius-Caesar" # Technically his pronomen is Gaius but there isn't really a clean way to fit all that in without writing a custom name
+	# Imperator Gaius Iulius Caesar Pater Patriae Divus # Yeah it's that long, goddamn romans
+	history_override_priority = 200
+	dna = CdolGaiusJuliusCaesar
+	dynasty = "gensJulii"
+	rite = "hellenic_pagan"
+	culture = "roman"
+	trait = "generous"
+	trait = "forgiving"
+	trait = "lustful"
+	trait = "ambitious"
+	trait = "strategist"
+	trait = "logistician"
+	trait = "profligate"
+	trait = "adulterer" # look it's Caesar
+	trait = "military_engineer"
+	trait = "intellect_good_3"
+	trait = "unyielding_defender"
+	trait = "journaller"
+	trait = "education_martial_5"
+	trait = "shrewd"
+	trait = "possessed_1" # closest thing to epileptic
+	disallow_random_traits = yes
+	-100.7.12 = {
+		birth = yes
+		effect = {
+			add_character_flag = has_scripted_appearance
+		}	
+	}
+	-48.10.1 = { set_relation_lover = { reason = lover_history target = character:CdolCleopatraVII } } # Around the time Caesar got to Egypt, also plausible gap for Caesarion
+	-44.3.15 = { 
+		death = { death_reason = death_assassination } 
+		effect_even_if_dead = {
+			pam_canonize_saint_effect = {	
+				CANONIZER = character:145290 #SPQR Actually, that said we don't even have characters that date back this much
+				CANDIDATE = root
+				CONSECRATION_PROVINCE = province:2575 #Roma, both Temple of Divus Augustus and Mausoleum of Augustus
+				PRESET = yes
+			}
+		}
+	} # Ides of March
+}
+
+CdolCaesarion = { # Allegedly Cleopatra and Caesar's child
+	name = "Ptolemy"
+	history_override_priority = 20
+	mother = CdolCleopatraVII
+	father = CdolCaesar
+	rite = "hellenic_pagan"
+	culture = "roman" # Antony's whole thing with the Donations of Alexandria	
+
+	-47.6.23 = {
+		birth = yes
+	}
+	-34.1.1 = {
+		give_nickname = nick_cdol_caesarion
+	}
+	-30.8.29 = {
+		death = { 
+			death_reason = death_execution
+			killer = 145290 # Killed by Octavian to not be a political detriment
+		}
+	}
+}
+
+CdolAlexanderHelios = { # Cleopatra and Antony's child
+	name = "Alexander"
+	mother = CdolCleopatraVII
+	father = CdolMarcusAntonius
+	rite = "hellenic_pagan"
+	culture = "macedonian" 
+	trait = twin
+
+	-40.1.1 = {
+		birth = yes
+	}
+	-39.1.1 = {
+		give_nickname = nick_cdol_helios
+	}
+	-25.1.1 = {
+		death = yes
+	}
+}
+
+CdolCleopatraSelene = { # Cleopatra and Antony's child
+	female = yes
+	name = "Cleopatra"
+	mother = CdolCleopatraVII
+	father = CdolMarcusAntonius
+	rite = "hellenic_pagan"
+	culture = "macedonian" 
+	trait = twin
+
+	-40.1.1 = {
+		birth = yes
+	}
+	-39.1.1 = {
+		give_nickname = nick_cdol_selene
+	}
+	-5.1.1 = {
+		death = yes
+	}
+}
+
+CdolPtolemyPhiladelphus = { # Cleopatra and Antony's child
+	name = "Ptolemy"
+	mother = CdolCleopatraVII
+	father = CdolMarcusAntonius
+	rite = "hellenic_pagan"
+	culture = "macedonian" 
+
+	-40.1.1 = {
+		birth = yes
+	}
+	-39.1.1 = {
+		give_nickname = nick_cdol_philadelphus
+	}
+	-29.1.1 = {
+		death = yes
+	}
+}
+
+CdolMarcusAntonius = { # Mark Antony
+	name = "Marcus" 
+	dna = CdolGaiusJuliusCaesar
+	dynasty = "gensAntonia"
+	rite = "hellenic_pagan"
+	culture = "roman"
+	trait = "vengeful" # Antony is a petty sort in general but that whole thing with Armenia sounds like "vengeful" to me
+	trait = "arrogant"
+	trait = "lustful"
+	trait = "profligate"
+	trait = "rakish"
+	trait = "drunkard"
+	trait = "adulterer" # Antony isn't immune to this shit either
+	trait = "education_martial_2"
+	trait = "aggressive_attacker"
+	trait = loyal # Definitely a Caesarian loyalist
+	disallow_random_traits = yes
+	-83.1.14 = {
+		birth = yes
+	}
+	-41.1.1 = { set_relation_lover = { reason = lover_history target = character:CdolCleopatraVII } } 
+	-30.1.8 = { death = { death_reason = death_suicide } }
+}

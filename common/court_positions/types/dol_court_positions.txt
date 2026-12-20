@@ -1,0 +1,422 @@
+﻿autervelt_emissary_court_position = {
+	sort_order = 371
+	max_available_positions = 1
+	minimum_rank = duchy
+	skill = intrigue
+
+	court_position_asset = {
+		animation = reading
+		background = "gfx/interface/illustrations/event_scenes/ep3_constantinople.dds"
+	}
+
+	opinion = {
+		value = 20
+	}
+
+	aptitude_level_breakpoints = { 20 40 60 80 }
+
+	aptitude = {
+		value = 1
+		# Skills
+		add = {
+			value = intrigue
+			multiply = 1
+			max = 50
+			desc = court_position_skill_stewardship
+		}
+		add = {
+			value = diplomacy
+			multiply = 1
+			max = 50
+			desc = court_position_skill_diplomacy
+		}
+		
+		# Lifestyle traits - 1 trait from each lifestyle
+		if = {
+			limit = { has_trait = diplomat }
+			add = {
+				value = 10
+				desc = court_position_diplomat_trait
+			}
+		}
+		if = {
+			limit = { has_trait = seducer }
+			add = {
+				value = 10
+				desc = court_position_seducer_trait
+			}
+		}
+		if = {
+			limit = { has_trait = schemer }
+			add = {
+				value = 10
+				desc = court_position_schemer_trait
+			}
+		}
+		if = {
+			limit = { has_trait = erudite }
+			add = {
+				value = 10
+				desc = court_position_scholar_trait
+			}
+		}
+		
+		# Personality traits
+		if = {
+			limit = { has_trait = diligent }
+			add = {
+				value = 5
+				desc = court_position_diligent_trait
+			}
+		}
+		if = {
+			limit = { has_trait = just }
+			add = {
+				value = 5
+				desc = court_position_just_trait
+			}
+		}
+		if = {
+			limit = { has_trait = stubborn }
+			add = {
+				value = 5
+				desc = court_position_stubborn_trait
+			}
+		}
+		if = {
+			limit = { has_trait = fickle }
+			add = {
+				value = -10
+				desc = court_position_fickle
+			}
+		}
+		if = {
+			limit = { has_trait = impatient }
+			add = {
+				value = -10
+				desc = court_position_impatient_trait
+			}
+		}
+		
+		# DOL traits
+		if = {
+			limit = { has_trait = witch }
+			add = {
+				value = 10
+				desc = court_position_witch_trait
+			}
+		}
+		if = {
+			limit = { has_trait = lifestyle_herbalist }
+			add = {
+				value = 10
+				desc = court_position_lifestyle_herbalist_trait
+			}
+		}
+		if = {
+			limit = { has_trait = lifestyle_mystic }
+			add = {
+				value = 10
+				desc = court_position_lifestyle_mystic_trait
+			}
+		}
+		if = {
+			limit = { has_trait = cdol_ars_goetia }
+			add = {
+				value = 10
+				desc = court_position_cdol_ars_goetia_trait
+			}
+		}
+		if = {
+			limit = { has_trait = cdol_djinn }
+			add = {
+				value = 10
+				desc = court_position_cdol_djinn_trait
+			}
+		}
+		if = {
+			limit = { has_trait = cdol_yakshi }
+			add = {
+				value = 10
+				desc = court_position_cdol_yakshi_trait
+			}
+		}
+		if = {
+			limit = { has_trait = cdol_demon_generic   }
+			add = {
+				value = 10
+				desc = court_position_cdol_demon_generic_trait
+			}
+		}
+		if = {
+			limit = { has_trait = cdol_succubus_child }
+			add = {
+				value = 10
+				desc = court_position_cdol_succubus_child_trait
+			}
+		}
+		if = {
+			limit = { has_trait = auterveltin_blood }
+			add = {
+				value = 10
+				desc = court_position_auterveltin_blood_trait
+			}
+		}
+		if = {
+			limit = { has_trait = magically_transitioned }
+			add = {
+				value = 10
+				desc = court_position_magically_transitioned_trait
+			}
+		}
+		if = {
+			limit = { cdol_is_succubus_trigger = yes }
+			add = {
+				value = 20
+				desc = court_position_cdol_succubus_trait
+			}
+		}
+
+		# Admin specific bonuses
+		# Influence level
+		if = {
+			limit = { influence_level >= 1 }
+			add = {
+				value = influence_level
+				subtract = 1
+				multiply = 5
+				desc = "[influence_level|E]"
+			}
+		}
+		
+		# Powerful and dominant family
+		if = {
+			limit = {
+				house ?= {
+					is_powerful_family = yes
+					NOT = { this = root.liege.house }
+				}
+			}
+			add = {
+				value = 8
+				desc = is_powerful_family_desc
+			}
+		}
+		if = {
+			limit = {
+				house ?= {
+					is_dominant_family = yes
+				}
+			}
+			add = {
+				value = 12
+				desc = is_dominant_family_desc
+			}
+		}
+		
+
+		
+		# Other
+		add = court_position_aptitude_traveling_friends_value
+		add = court_position_aptitude_eunuch_tradition_value
+		add = court_position_aptitude_family_business_value
+	}
+
+	# Is this an available position for this court? (root is court owner)
+	is_shown = {
+		cdol_is_succubus_trigger = yes
+		NOT = { has_game_rule = cdol_outerworld_disabled }
+		# is_independent_ruler = yes
+	}
+
+	is_shown_character = {
+		scope:employee = {
+			is_imprisoned = no
+		}
+	}
+
+	valid_position = {
+	}
+
+	valid_character = {
+		scope:employee = {
+			liege = scope:liege # To ensure invalidation if they leave court
+			
+			OR = { # Is either unlanded (a courtier or landless family head) or a governor of a nearby theme
+				is_landed = no
+				custom_tooltip = {
+					text = eparch_distance_trigger_desc
+					capital_province ?= {
+						squared_distance = {
+							target = scope:liege.capital_province
+							value < 50000
+						}
+					}
+				}
+			}
+			
+			OR = {
+				has_trait = witch
+				has_trait = lifestyle_herbalist
+				has_trait = lifestyle_mystic
+				cdol_is_succubus_trigger = yes
+                has_trait = cdol_ars_goetia
+                has_trait = cdol_djinn
+                has_trait = cdol_yakshi
+                has_trait = cdol_demon_generic  
+                has_trait = cdol_succubus_child
+				has_trait = auterveltin_blood
+				has_trait = magically_transitioned
+			}
+		}
+	}
+
+	revoke_cost = {
+		prestige = {
+			value = major_court_position_prestige_revoke_cost
+			# Set to 0 via obligation hook
+			if = {
+				limit = {
+					court_position_obligation_hook_salary_trigger = {
+						POS = autervelt_emissary
+						LIEGE = scope:liege
+					}
+				}
+				multiply = 0
+			}
+			if = {
+				limit = {
+					exists = this
+					is_ai = yes
+				}
+				multiply = 0
+			}
+		}
+	}
+
+	salary = {
+		round = no
+		gold = {
+			value = major_court_position_salary # Update X_salary_tooltip if script_value is changed
+			# Set to 0 with Dynasty Perk Inner Circle
+			if = {
+				limit = { court_position_inner_circle_salary_trigger = { POS = autervelt_emissary } }
+				multiply = {
+					value = 0
+					desc = inner_circle_salary_mod
+					format = "BASE_VALUE_FORMAT_DECIMALS_MINUS_POSITIVE"
+				}
+			}
+			# Halved with obligation hook
+			else_if = {
+				limit = {
+					court_position_obligation_hook_salary_trigger = {
+						POS = autervelt_emissary
+						LIEGE = scope:liege
+					}
+				}
+				multiply = {
+					value = 0.5
+					desc = obligation_hook_salary
+				}
+			}
+			# Halved salary
+			if = {
+				limit = {
+					court_position_halved_salary_trigger = { POS = autervelt_emissary }
+				}
+				multiply = {
+					value = 0.5
+					desc = court_position_halved_salary
+					format = "BASE_VALUE_FORMAT_DECIMALS_MINUS_POSITIVE"
+				}
+			}
+			# Increased salary
+			if = {
+				limit = {
+					court_position_increased_salary_trigger = { POS = autervelt_emissary }
+				}
+				multiply = {
+					value = 1.5
+					desc = court_position_increased_salary
+					format = "BASE_VALUE_FORMAT_DECIMALS_MINUS_POSITIVE"
+				}
+			}
+			#You're working with LAAMPS now
+			if = {
+				limit = { 
+					scope:liege ?= { government_has_flag = government_is_landless_adventurer }
+				}
+				multiply = {
+					value = 0
+					desc = court_position_laamps_free
+					format = "BASE_VALUE_FORMAT_DECIMALS_MINUS_POSITIVE"
+				}
+			}
+		}
+	}
+
+	# Employeer bonuses
+	base_employer_modifier = {
+	}
+
+	scaling_employer_modifiers = {
+	}
+	
+	custom_scaling_employer_modifier_description = {
+		terrible = autervelt_emissary_terrible_desc
+		poor = autervelt_emissary_poor_desc
+		average = autervelt_emissary_average_desc
+		good = autervelt_emissary_good_desc
+		excellent = autervelt_emissary_excellent_desc
+		range = autervelt_emissary_range_desc
+	}
+	
+	#custom_employer_modifier_description = eparch_custom_effect_desc
+
+	# Employee bonuses
+	modifier = {
+		monthly_prestige = 1
+		monthly_influence_mult = 0.25
+	}
+
+	# Effects on received/revoked/invalidated
+	on_court_position_received = {
+		basic_gained_court_position_effect = yes
+	}
+	on_court_position_revoked = {
+		basic_revoked_court_position_effect = yes
+	}
+	on_court_position_invalidated = {
+		basic_invalidated_court_position_effect = yes
+	}
+
+	# Scripted value to determine whether an AI will hire/fire a position or not. Hires over 0, fires under -50. Look in _court_positions.info for more extensive documentation!
+	ai_position_score = {
+		value = 100
+		scope:liege = {
+			# More likely if you have a lot of gold and can afford it
+			if = {
+				limit = {
+					monthly_character_income > monthly_character_expenses_plus_fourty_percent
+				}
+				add = 50
+			}
+			
+			if = {
+				limit = {
+					cdol_is_succubus_trigger = yes
+				}
+				add = 100
+			}
+		}
+		add = court_position_debt_considerations_value
+	}
+
+	ai_candidate_score = {
+		value = 100
+		add = scope:base_value
+		add = court_position_candidate_score_base_value
+		add = court_position_candidate_aptitude_value
+	}
+}

@@ -1,0 +1,30 @@
+﻿endured_fox_fire_memory = {
+	categories = { negative martial war battle } 
+	icon = "death_negative.dds"
+	participants = {
+		attacker defender
+	}
+	description = {
+		random_valid = {
+			desc = endured_fox_fire_memory_desc
+		}
+	}
+
+	second_perspective_description = {
+		random_valid = {
+			desc = endured_fox_fire_memory_desc_second_perspective
+		}
+	}
+
+	third_perspective_description = {
+		random_valid = {
+			desc = endured_fox_fire_memory_desc_third_perspective
+		}
+	}
+
+	#participants = { host }
+
+	duration = {
+		years = memory_default_duration
+	}
+}

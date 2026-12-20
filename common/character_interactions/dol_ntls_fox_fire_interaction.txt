@@ -1,0 +1,301 @@
+﻿dol_ntls_fox_fire = {
+    category = interaction_category_hostile
+	interface_priority = 20
+
+    desc = dol_ntls_fox_fire_desc
+    use_diplomatic_range = yes
+	cooldown_against_recipient = { years = 5 }
+
+    icon = dol_ntls_fox_interactions
+
+    is_shown = {
+        scope:actor = {
+		    dol_ntls_is_fox_spirit_trigger = yes
+            has_perk = kitsune_right_4_perk
+        }
+        scope:recipient = {
+		    dol_ntls_is_fox_spirit_trigger = no
+        }
+    }
+
+    is_valid_showing_failures_only = {
+        # Fox Fire scorching doesn't require direct interaction with the target, so we move specific trigger to the options that need it.
+        # cdol_recent_succubus_sex_partner_is_recipient_trigger = yes
+        scope:actor = {
+            dol_ntls_has_essence_trigger = {
+                VALUE = dol_ntls_foxfire_light_req
+            }
+        }
+        scope:recipient = {
+            stress_level < 3
+        }
+    }
+
+    send_option = {
+        is_valid = { 
+            scope:actor = { 
+                has_perk = kitsune_right_4_perk 
+                dol_ntls_has_essence_trigger = {
+                    VALUE = dol_ntls_foxfire_light_req
+                }
+            }
+            cdol_recent_succubus_sex_partner_is_recipient_trigger = yes
+        }
+        flag = fox_fire_stress
+        localization = dol_ntls_fox_fire_stress
+        current_description = dol_ntls_fox_fire_stress_desc
+    }
+    send_option = {
+        is_valid = { 
+            scope:actor = { 
+                has_perk = kitsune_right_4_1_perk 
+                NOT = { has_character_flag = unsoul_death_performed }
+                dol_ntls_has_essence_trigger = {
+                    VALUE = dol_ntls_foxfire_heavy_req
+                }
+            }
+            scope:recipient = {
+                is_ai = yes
+            }
+            cdol_recent_succubus_sex_partner_is_recipient_trigger = yes
+        }
+        flag = fox_fire_lethal
+        localization = dol_ntls_fox_fire_lethal
+        current_description = dol_ntls_fox_fire_lethal_desc
+    }
+    send_option = {
+        is_valid = { 
+            scope:actor = { 
+                has_perk = kitsune_right_4_2_perk 
+                dol_ntls_has_essence_trigger = {
+                    VALUE = dol_ntls_foxfire_heavy_req
+                }
+            }
+            scope:recipient = {
+                is_landed = yes
+                highest_held_title_tier >= tier_county
+            }
+        }
+        flag = fox_fire_scorch
+        localization = dol_ntls_fox_fire_scorch
+        current_description = dol_ntls_fox_fire_scorch_desc
+    }
+
+    on_accept = {
+        switch = {
+            trigger = yes
+            scope:fox_fire_stress = {
+                scope:actor = {
+                    send_interface_toast = {
+                        title = dol_ntls_fox_fire_notification
+                        left_icon = scope:actor
+                        right_icon = scope:recipient
+                        show_as_tooltip = {
+                            scope:recipient = {
+                                add_stress = massive_stress_gain
+                            }
+                        }
+                    }
+                    cdol_manipulation_stress_impact_effect = {
+                        VICTIM = scope:recipient
+                    }
+                    if = {
+                        limit = { is_ai = no }
+                        set_global_variable = cdol_achievements_08
+                    }
+                    dol_ntls_change_essence_effect = { VALUE = dol_ntls_foxfire_light_cost }
+                    hidden_effect = { cdol_on_ability_milk_production_effect = yes }
+                }
+                hidden_effect = {
+                    scope:recipient = {
+				        trigger_event = { id = cdol_ability.0400 }
+                    }
+                }
+            }
+            scope:fox_fire_lethal = {
+                scope:actor = {
+                    add_character_modifier = {
+                        modifier = cdol_unsoul_backfire_heavy
+                        years = 10
+                    }
+                    add_character_flag = { 
+                        flag = unsoul_death_performed
+                        years = 10
+                    }
+                    add_secret = {
+                        type = secret_murder
+                        target = scope:recipient
+                    }
+                    dol_ntls_change_essence_effect = { VALUE = dol_ntls_foxfire_heavy_cost }
+                    hidden_effect = { cdol_on_ability_milk_production_effect = yes }
+                }
+                scope:recipient = {
+                    death = { death_reason = death_foxfire }
+                }
+            }
+            scope:fox_fire_scorch = {
+                scope:recipient = {
+                    if = {
+                        limit = {
+                            any_sub_realm_duchy = { scope:recipient = { completely_controls = prev } }
+                        }
+                        random_sub_realm_duchy ?= {
+                            limit = { 
+                                OR = {
+                                    scope:recipient = { completely_controls = prev } 
+                                    this = scope:recipient.capital_county.duchy
+                                }
+                                any_de_jure_county = {
+                                    NOT = { has_county_modifier = dol_ntls_scorched_earth }
+                                }
+                            }
+                            save_scope_as = target_duchy
+                        }
+                    }
+                    else = {
+                        capital_county.duchy = { save_scope_as = target_duchy }
+                    }
+
+                    if = {
+                        limit = { scope:actor = { has_perk = kitsune_right_4_2_perk } }
+                        random_sub_realm_duchy ?= {
+                            limit = { 
+                                OR = {
+                                    scope:recipient = { completely_controls = prev } 
+                                    this = scope:recipient.capital_county.duchy
+                                }
+                                NOT = { this = scope:target_duchy }
+                            }
+                            save_scope_as = target_duchy_2
+                        }
+                    }
+                }
+                scope:actor = {
+                    custom_tooltip = {
+                        text = dol_ntls_fox_fire_scorch_notification_effect
+                    }
+                    hidden_effect = {
+                        send_interface_toast = {
+                            title = dol_ntls_fox_fire_scorch_notification
+                            left_icon = scope:actor
+                            right_icon = scope:target_duchy
+                            scope:target_duchy = {
+                                every_de_jure_county = {
+                                    save_scope_as = target_county
+                                    add_county_modifier = {
+                                        modifier = dol_ntls_scorched_earth
+                                        years = 10
+                                    }
+                                }
+                            }
+                            if = {
+                                limit = { exists = scope:target_duchy_2 }
+                                scope:target_duchy_2 = {
+                                    every_de_jure_county = {
+                                        save_scope_as = target_county
+                                        add_county_modifier = {
+                                            modifier = dol_ntls_scorched_earth
+                                            years = 10
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    dol_ntls_change_essence_effect = { VALUE = dol_ntls_foxfire_heavy_cost }
+                    hidden_effect = { cdol_on_ability_milk_production_effect = yes }
+                    cdol_manipulation_stress_impact_effect = {
+                        VICTIM = scope:recipient
+                    }
+                }
+                scope:recipient = {
+                    trigger_event = { 
+                        id = dol_ntls_drain.0201
+                        days = 1
+                    }
+                }
+            }
+        }
+    }
+
+    is_available = {
+        dol_ntls_is_fox_spirit_trigger = yes
+        # dol_ntls_has_essence_trigger = {
+            # VALUE = dol_ntls_foxfire_heavy_req
+        # }
+    }
+
+    auto_accept = yes
+
+    ai_will_do = {
+        # They shouldn't always do this.
+        base = -50
+
+        # Obvious factor.
+        opinion_modifier = {
+            opinion_target = scope:recipient
+            multiplier = -1
+        }
+        ai_value_modifier = { ai_honor = -1 }
+        # Traits.
+        ## Disloyal.
+        modifier = {
+            add = 100
+            has_trait = disloyal
+        }
+        ## Ambitious.
+        modifier = {
+            add = 75
+            has_trait = ambitious
+        }
+        ## Arrogant.
+        modifier = {
+            add = 25
+            has_trait = arrogant
+        }
+        ## Fickle.
+        modifier = {
+            add = 25
+            has_trait = fickle
+        }
+        ## Callous.
+        modifier = {
+            add = 25
+            has_trait = callous
+        }
+        ## Compassionate.
+        modifier = {
+            add = -50
+            has_trait = compassionate
+        }
+        ## Humble.
+        modifier = {
+            add = -50
+            has_trait = humble
+        }
+        ## Content.
+        modifier = {
+            add = -100
+            has_trait = content
+        }
+        ## Loyal.
+        modifier = {
+            add = -300
+            has_trait = loyal
+        }
+    }    
+    ai_targets = {
+        ai_recipients = liege
+        chance = 1
+    }
+    ai_targets = {
+        ai_recipients = vassals
+        ai_recipients = peer_vassals
+        chance = 1
+    }
+    ai_targets = {
+        ai_recipients = scripted_relations
+        chance = 0.8
+    }
+    ai_frequency = 70
+}

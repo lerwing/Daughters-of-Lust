@@ -1,0 +1,336 @@
+﻿cdol_demon_generic_summon = {
+	# Basic Setup
+	skill = learning
+	desc = "demon_generic_summon_scheme_desc_general"
+	success_desc = "DEMON_GENERIC_SUMMON_SCHEME_SUCCESS_DESC"
+	#discovery_desc = "demon_generic_summon_SCHEME_DISCOVERY_DESC"
+	icon = icon_scheme_demon_generic_summon
+	illustration = "gfx/interface/illustrations/event_scenes/corridor.dds"
+	category = personal
+	target_type = character
+	# is_secret = yes
+	maximum_breaches = 5
+	cooldown = { years = 10 }
+
+	# Parameters
+	speed_per_skill_point = t2_spsp_owner_value
+	speed_per_target_skill_point = t3_spsp_target_value
+	base_progress_goal = t1_base_phase_length_value
+	#maximum_secrecy = 85
+	base_maximum_success = 35
+	phases_per_agent_charge = 1
+	success_chance_growth_per_skill_point = t2_scgpsp_value
+
+	# Core Triggers
+	allow = {
+		is_adult = yes
+		# is_landed = yes
+		is_imprisoned = no
+		is_female = yes
+		cdol_is_succubus_trigger = yes 
+
+		scope:target = {
+			is_adult = yes
+			cdol_has_succubus_powers_trigger = no
+			is_imprisoned = no
+			is_travelling = no 
+		}
+	}
+	valid = {
+		is_playable_character = yes
+		is_incapable = no
+		scope:target = {
+			is_imprisoned = no
+			cdol_has_succubus_powers_trigger = no
+			exists = location
+			OR = {
+				is_courtier_of = scope:owner
+				is_vassal_of = scope:owner
+			}
+		}
+		custom_tooltip = {
+			text = cdol_demon_generic_summon_all_demons_summoned
+			#exists = global_var:num_goetia_demon_summoned
+			global_var:num_demon_generic_summoned < 73 # Just to equalise
+		}
+	}
+
+	# Agents
+	agent_leave_threshold = -25
+	agent_join_chance = {
+		base = 0
+
+		ai_agent_join_chance_basic_suite_modifier = yes
+		# ai_agent_join_chance_hostile_grievous_modifier = yes
+	}
+	agent_groups_owner_perspective = { courtiers guests scripted_relations vassals }
+	agent_groups_target_character_perspective = { courtiers vassals }
+	valid_agent = { is_valid_agent_standard_trigger = yes }
+
+	odds_prediction = {
+		add = hostile_scheme_base_odds_prediction_target_is_char_value
+		add = odds_skill_contribution_intrigue_value
+		add = agent_groups_owner_perspective_value
+		# add = agent_groups_target_character_perspective_value
+		# add = odds_abduct_scheme_misc_value 
+		min = 0
+	}
+	
+	# Base Chances
+	base_success_chance = {
+		base = 0
+		scheme_type_skill_success_chance_modifier = { SKILL = LEARNING }
+		scheme_type_skill_success_chance_modifier = { SKILL = INTRIGUE }
+
+		hostile_scheme_base_chance_modifier = yes
+
+		# Countermeasures.
+		apply_calculated_scheme_success_chance_adjustments_modifier = yes
+		
+		# Family Feud
+		house_feud_hostile_scheme_success_modifier = yes
+
+		# Various penalties
+		first_valid = {
+			modifier = { # Foreign Rulers are very hard to kidnap
+				add = -75
+				desc = "sway_foreign_target"
+				scope:target = {
+					is_ruler = yes
+					NOT = {
+						scope:target.top_liege = scope:owner.top_liege
+					}
+				}
+			}
+			modifier = { # Foreign subjects less so
+				add = -40
+				desc = "sway_foreign_target"
+				scope:target = {
+					is_foreign_court_or_pool_guest = no
+					NOT = {
+						scope:target.top_liege = scope:owner.top_liege
+					}
+				}
+			}
+			modifier = { # Rulers are harder to kidnap
+				add = -50
+				desc = "FABRICATE_HOOK_RULER_TARGET"
+				scope:target = {
+					is_ruler = yes
+					scope:target.top_liege = scope:owner.top_liege
+					highest_held_title_tier >= tier_duchy
+				}
+			}
+			modifier = { # Rulers are harder to kidnap
+				add = -20
+				desc = "FABRICATE_HOOK_RULER_TARGET"
+				scope:target = {
+					is_ruler = yes
+					scope:target.top_liege = scope:owner.top_liege
+					highest_held_title_tier = tier_county
+				}
+			}
+		}
+
+		# At War
+		first_valid = {
+			modifier = {
+				add = -200
+				desc = "SCHEME_AT_WAR"
+				scope:target = {
+					is_at_war_with = scope:owner
+				}
+			}
+			modifier = {
+				add = -150
+				scope:target = {
+					is_playable_character = no
+					exists = liege
+					liege = {
+						is_at_war_with = scope:owner
+					}
+				}
+				desc = "SCHEME_AT_WAR_WITH_LIEGE"
+			}
+			modifier = {
+				add = -100
+				scope:target = {
+					is_playable_character = yes
+					exists = liege
+					liege = {
+						is_at_war_with = scope:owner
+					}
+				}
+				desc = "SCHEME_AT_WAR_WITH_LIEGE"
+			}
+		}
+
+		# Diarchs are better at schemes within their liege's realm
+		diarch_scheming_within_realm_bonus_modifier = yes
+		
+		# Tailor
+		modifier = {
+			add = 10
+			scope:owner = {
+				has_character_modifier = tournament_tailor_mixup_scheme_modifier
+				exists = var:tailor_mixup_house
+				exists = scope:target.house
+				var:tailor_mixup_house = scope:target.house
+			}
+			desc = "tournament_tailor_mixup_scheme_modifier_value"
+		}
+	}
+	# base_secrecy = {
+		# add = secrecy_base_value
+		# add = countermeasure_apply_secrecy_maluses_value
+	# }
+
+	# On Actions
+	on_start = {
+		set_variable = {
+			name = apply_countermeasures
+			value = flag:calculating
+		}
+		add_scheme_starting_opportunities_intrigue_effect = yes
+		# Fallback agents — a balanced config if you start the scheme from script.
+		if = {
+			limit = {
+				scheme_owner = {
+					NOT = { has_variable = agents_added }
+				}
+			}
+			add_agent_slot = agent_cdol_acolyte
+			add_agent_slot = agent_cdol_acolyte
+			add_agent_slot = agent_cdol_ritualist
+			add_agent_slot = agent_cdol_cantor
+			add_agent_slot = agent_cdol_invoker
+		}
+	}
+	on_phase_completed = {
+		suppress_scheme_follow_up_event_till_input_given_effect = yes
+		demon_generic_summon_scheme_prep_effect = yes
+		cap_schemes_and_fire_reminders_effect = yes
+		scope:owner = {
+			if = {
+				limit = {
+            		var:cdol_sexual_power >= 10
+				}
+				cdol_lose_sexual_power_effect = {
+                	VALUE = 10
+            	}
+			}
+			if = { # or lose scheme progress if you can't afford the maintenance cost. 
+				limit = {
+					var:cdol_sexual_power < 10
+				}
+				scope:scheme = {
+					change_opportunities = -1	
+				}				
+			}
+		}	
+	}
+	on_hud_click  = { demon_generic_summon_scheme_prep_effect = yes }
+	on_semiyearly = {
+		if = {
+			limit = {
+				scheme_owner = { is_ai = yes }
+			}
+			demon_generic_summon_scheme_prep_effect = yes
+		}
+	}
+	on_monthly = {
+		#hostile_scheme_monthly_discovery_chance_effect = yes
+
+		#if = {
+			#limit = {
+			#	NOT = { exists = scope:discovery_event_happening }
+			#}
+			scheme_owner = {
+				trigger_event = {
+					on_action = demon_generic_summon_ongoing
+					days = { 1 30 }
+				}
+			}
+		#}
+	}
+	on_invalidated = {
+		scheme_target_character = {
+			save_scope_as = target
+		}
+		scheme_owner = {
+			save_scope_as = owner
+		}
+		if = {
+			limit = {
+				scope:target = { is_alive = no }
+			}
+			scope:owner = {
+				send_interface_toast = {
+					title = demon_generic_summon_scheme_invalidated_title
+					left_icon = scope:target
+					custom_description_no_bullet = {
+						object = scope:target
+						text = scheme_target_died
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:target = {
+					is_imprisoned = yes
+					NOT = { imprisoner = scope:owner }
+				}
+			}
+			scope:target.imprisoner = {
+				save_scope_as = other_imprisoner
+			}
+			scope:owner = {
+				send_interface_toast = {
+					title = demon_generic_summon_scheme_invalidated_title
+					left_icon = scope:target
+					right_icon = scope:other_imprisoner
+					custom_description_no_bullet = {
+						subject = scope:other_imprisoner
+						object = scope:target
+						text = scheme_target_imprisoned_by_other
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:target = {
+					NOT = { in_diplomatic_range = scope:owner }
+				}
+			}
+			scope:owner = {
+				send_interface_toast = {
+					title = demon_generic_summon_scheme_invalidated_title
+					left_icon = scope:target
+					custom_description_no_bullet = {
+						object = scope:target
+						text = scheme_target_not_in_diplomatic_range
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:target = {
+					has_trait = cdol_demon_generic
+				}
+			}
+			scope:owner = {
+				send_interface_toast = {
+					title = demon_generic_summon_scheme_invalidated_title
+					left_icon = scope:target
+					custom_description_no_bullet = {
+						object = scope:target
+						text = scheme_target_already_possessed_by_demon
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,144 @@
+﻿carnd_doctrine_lust_mystical = { # Basicaly Tantric Sex in a different hood
+	doctrine_group_type = carnd_doctrine_lust
+	index = 0
+	divergence = 7
+	icon = "carnd_doctrine_lust_mystical"
+	piety_cost = {
+		if = {
+			limit = {
+				OR = {
+					religion_tag = hinduism_religion
+					religion_tag = buddhism_religion
+					rite_has_doctrine = eastern_hostility_doctrine
+				}
+			}
+			value = faith_doctrine_cost_low
+		}
+		else = {
+			value = faith_doctrine_cost_high
+		}
+		if = {
+			limit = { rite_has_doctrine = carnd_doctrine_lust_exalted }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = { rite_has_doctrine = carnd_doctrine_lust_shunned }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+		multiply = faith_changed_doctrine_cost_mult_four_step
+	}
+	character_modifier = {
+		fertility = 0.25
+	}
+	parameters = { # Combine tantric sex to carnal exaltation
+		carnd_piety_from_prostitution
+		carnd_tantric_sex_active
+		# The new BGA carnal exaltation stuff
+		sanctify_artifacts_debauched
+		piety_from_seduction_active
+		tenet_carnal_exaltation_clergy_no_continence
+		tenet_carnal_exaltation_deviancy_virtuous
+		tenet_carnal_exaltation_sensual_bonus
+		tenet_carnal_exaltation_sensual_seduction
+		# Personal tenet
+		tenet_carnal_exaltation_seduction_fulfillment
+		# Unfortunately Paradox is unfun and lock the penis commissions behind the entire decision and not some easy to edit scripted trigger
+		# tenet_carnal_exaltation_commission_artifacts_debauched		
+	}
+	traits = {
+		# Tantric/Bacchic identity: sanctified vs. shunned sexuality is the tenet's whole content.
+		virtues = {
+			lustful = { weight = 50 scale = 2 }
+		}
+		sins = {
+			chaste = { weight = 25 scale = 2 }
+		}
+	}
+}
+carnd_doctrine_lust_exalted = {
+	doctrine_group_type = carnd_doctrine_lust
+	index = 1
+	divergence = 7
+	icon = "carnd_doctrine_lust_exalted"
+	piety_cost = {
+		value = faith_doctrine_cost_high
+		if = {
+			limit = { rite_has_doctrine = carnd_doctrine_lust_exalted }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = { rite_has_doctrine = carnd_doctrine_lust_shunned }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+	}
+	character_modifier = {
+		fertility = 0.25
+	}
+	parameters = { # Combine tantric sex to carnal exaltation
+		carnd_piety_from_prostitution
+		# The new BGA carnal exaltation stuff
+		sanctify_artifacts_debauched
+		piety_from_seduction_active
+		tenet_carnal_exaltation_clergy_no_continence
+		tenet_carnal_exaltation_deviancy_virtuous
+		tenet_carnal_exaltation_sensual_bonus
+		tenet_carnal_exaltation_sensual_seduction
+		# Personal tenet
+		tenet_carnal_exaltation_seduction_fulfillment
+		# Unfortunately Paradox is unfun and lock the penis commissions behind the entire decision and not some easy to edit scripted trigger
+		# tenet_carnal_exaltation_commission_artifacts_debauched
+	}
+	traits = {
+		# Tantric/Bacchic identity: sanctified vs. shunned sexuality is the tenet's whole content.
+		virtues = {
+			lustful = { weight = 40 scale = 2 }
+		}
+		sins = {
+			chaste = { weight = 25 scale = 2 }
+		}
+	}
+}
+
+carnd_doctrine_lust_accepted = {
+	doctrine_group_type = carnd_doctrine_lust
+	index = 2
+	divergence = 5
+	icon = "carnd_doctrine_lust_accepted"
+	piety_cost = {
+		value = faith_doctrine_cost_high
+		if = {
+			limit = { rite_has_doctrine = carnd_doctrine_lust_accepted }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+	# traits = {
+		# virtues = { 
+			# lustful = { weight = 10 scale = 1 }
+		# }
+	# }
+}
+carnd_doctrine_lust_shunned = {
+	doctrine_group_type = carnd_doctrine_lust
+	index = 3
+	divergence = 0
+	icon = "carnd_doctrine_lust_shunned"
+	piety_cost = {
+		value = faith_doctrine_cost_high
+		if = {
+			limit = { rite_has_doctrine = carnd_doctrine_lust_shunned }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = { rite_has_doctrine = carnd_doctrine_lust_exalted }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+	}
+	traits = {
+		virtues = { 
+			chaste = { weight = 50 scale = 1 }
+		}
+		sins = { 
+			lustful = { weight = 20 scale = 1 }
+		}
+	}
+}

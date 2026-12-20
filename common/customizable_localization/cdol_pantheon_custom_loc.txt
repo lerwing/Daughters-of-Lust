@@ -1,0 +1,281 @@
+﻿CdolSynergyPantheonBonusName = {
+	type = character
+	text = {
+		localization_key = cdol_pantheon_blessing_lustborne_synergy
+		trigger = { has_character_modifier = cdol_pantheon_blessing_lustborne_synergy }
+	}
+	text = {
+		localization_key = cdol_pantheon_blessing_gaelic_synergy
+		trigger = { has_character_modifier = cdol_pantheon_blessing_gaelic_synergy }
+	}
+	text = {
+		localization_key = cdol_pantheon_blessing_pangallic_synergy
+		trigger = { has_character_modifier = cdol_pantheon_blessing_pangallic_synergy }
+	}
+	text = {
+		localization_key = cdol_pantheon_blessing_brythonic_synergy
+		trigger = { has_character_modifier = cdol_pantheon_blessing_brythonic_synergy }
+	}
+	text = {
+		localization_key = cdol_pantheon_blessing_hellenic_synergy
+		trigger = { has_character_modifier = cdol_pantheon_blessing_hellenic_synergy }
+	}
+	text = {
+		localization_key = cdol_pantheon_blessing_roman_synergy
+		trigger = { has_character_modifier = cdol_pantheon_blessing_roman_synergy }
+	}
+	text = {
+		localization_key = cdol_pantheon_blessing_norse2_synergy
+		trigger = { has_character_modifier = cdol_pantheon_blessing_norse2_synergy }
+	}
+	text = {
+		localization_key = cdol_pantheon_blessing_norse_synergy
+		trigger = { has_character_modifier = cdol_pantheon_blessing_norse_synergy }
+	}
+	text = {
+		localization_key = cdol_pantheon_blessing_finnic_synergy
+		trigger = { has_character_modifier = cdol_pantheon_blessing_finnic_synergy }
+	}
+	text = {
+		localization_key = cdol_pantheon_blessing_slavic_synergy
+		trigger = { has_character_modifier = cdol_pantheon_blessing_slavic_synergy }
+	}
+	text = {
+		localization_key = cdol_pantheon_blessing_baltic_synergy
+		trigger = { has_character_modifier = cdol_pantheon_blessing_baltic_synergy }
+	}
+	text = {
+		localization_key = cdol_pantheon_blessing_four_evangelists_synergy
+		trigger = { has_character_modifier = cdol_pantheon_blessing_four_evangelists_synergy }
+	}	
+	text = {
+		localization_key = cdol_pantheon_blessing_christianity_synergy
+		trigger = { has_character_modifier = cdol_pantheon_blessing_christianity_synergy }
+	}
+	text = {
+		localization_key = cdol_pantheon_blessing_judaism_synergy
+		trigger = { has_character_modifier = cdol_pantheon_blessing_judaism_synergy }
+	}
+	text = {
+		localization_key = cdol_pantheon_blessing_zoroastrian_synergy
+		trigger = { has_character_modifier = cdol_pantheon_blessing_zoroastrian_synergy }
+	}
+	text = {
+		localization_key = cdol_pantheon_blessing_jain_synergy
+		trigger = { has_character_modifier = cdol_pantheon_blessing_jain_synergy }
+	}
+	text = {
+		localization_key = cdol_pantheon_blessing_hinduism_synergy
+		trigger = { has_character_modifier = cdol_pantheon_blessing_hinduism_synergy }
+	}
+	text = {
+		localization_key = cdol_pantheon_blessing_theravada_synergy
+		trigger = { has_character_modifier = cdol_pantheon_blessing_theravada_synergy }
+	}
+	text = {
+		localization_key = cdol_pantheon_blessing_mahayana_synergy
+		trigger = { has_character_modifier = cdol_pantheon_blessing_mahayana_synergy }
+	}
+	text = {
+		localization_key = cdol_pantheon_blessing_kushite_synergy
+		trigger = { has_character_modifier = cdol_pantheon_blessing_kushite_synergy }
+	}
+	text = {
+		localization_key = cdol_pantheon_blessing_yoruba_synergy
+		trigger = { has_character_modifier = cdol_pantheon_blessing_yoruba_synergy }
+	}
+	text = {
+		localization_key = cdol_pantheon_blessing_ptolemy_synergy
+		trigger = { has_character_modifier = cdol_pantheon_blessing_ptolemy_synergy }
+	}
+	text = { 
+		localization_key = cdol_pantheon_blessing_khemenyu_synergy 
+		trigger = { has_character_modifier = cdol_pantheon_blessing_khemenyu_synergy }
+	}
+	text = { 
+		localization_key = cdol_pantheon_blessing_pesedjet_synergy 
+		trigger = { has_character_modifier = cdol_pantheon_blessing_pesedjet_synergy }
+	}
+	text = { 
+		localization_key = cdol_pantheon_blessing_egypt_synergy 
+		trigger = { has_character_modifier = cdol_pantheon_blessing_egypt_synergy }
+	}
+	text = {
+		localization_key = cdol_pantheon_blessing_cn_bedchamber_arts
+		trigger = { has_character_modifier = cdol_pantheon_blessing_cn_bedchamber_arts }
+	}
+	text = {
+		localization_key = cdol_pantheon_blessing_cn_synergy
+		trigger = { has_character_modifier = cdol_pantheon_blessing_cn_synergy }
+	}
+	text = {
+		localization_key = cdol_pantheon_blessing_jp_synergy
+		trigger = { has_character_modifier = cdol_pantheon_blessing_jp_synergy }
+	}
+	text = {
+		localization_key = cdol_pantheon_blessing_koreanic_synergy
+		trigger = { has_character_modifier = cdol_pantheon_blessing_koreanic_synergy }
+	}
+	text = {
+		localization_key = cdol_pantheon_blessing_koreanic_synergy_2
+		trigger = { has_character_modifier = cdol_pantheon_blessing_koreanic_synergy_2 }
+	}
+	text = {
+		localization_key = cdol_pantheon_blessing_arabic_synergy
+		trigger = { has_character_modifier = cdol_pantheon_blessing_arabic_synergy }
+	}
+	text = {
+		localization_key = cdol_pantheon_blessing_syncretic_synergy
+		trigger = { has_character_modifier = cdol_pantheon_blessing_syncretic_synergy }
+	}
+	text = {
+		localization_key = cdol_selected_pantheon_deity_none
+		fallback = yes 
+	}				
+}
+
+CdolSynergyPantheonBonusHighlightName = {
+	type = character
+	parent = CdolSynergyPantheonBonusName
+	suffix = _highlight
+}
+
+
+CdolSynergyPantheonBonusIcon = {
+	type = character
+	text = {
+		localization_key = special_pantheon_icon_gloss
+		trigger = { has_character_modifier = cdol_pantheon_blessing_lustborne_synergy }
+	}
+	text = {
+		localization_key = gaelic_pantheon_icon_gloss
+		trigger = { has_character_modifier = cdol_pantheon_blessing_gaelic_synergy }
+	}
+	text = {
+		localization_key = gallic_pantheon_icon_gloss
+		trigger = { has_character_modifier = cdol_pantheon_blessing_pangallic_synergy }
+	}
+	text = {
+		localization_key = brythonic_pantheon_icon_gloss
+		trigger = { has_character_modifier = cdol_pantheon_blessing_brythonic_synergy }
+	}
+	text = {
+		localization_key = hellenic_pantheon_icon_gloss
+		trigger = { has_character_modifier = cdol_pantheon_blessing_hellenic_synergy }
+	}
+	text = {
+		localization_key = roman_pantheon_icon_gloss
+		trigger = { has_character_modifier = cdol_pantheon_blessing_roman_synergy }
+	}
+	text = {
+		localization_key = norse_pantheon_icon_gloss
+		trigger = { 
+			OR = { 
+				has_character_modifier = cdol_pantheon_blessing_norse_synergy 
+				has_character_modifier = cdol_pantheon_blessing_norse2_synergy
+			}
+		}
+	}
+	text = {
+		localization_key = finnic_pantheon_icon_gloss
+		trigger = { has_character_modifier = cdol_pantheon_blessing_finnic_synergy }
+	}
+	text = {
+		localization_key = west_slavic_pantheon_icon_gloss
+		trigger = { has_character_modifier = cdol_pantheon_blessing_slavic_synergy }
+	}
+	text = {
+		localization_key = baltic_pantheon_icon_gloss
+		trigger = { has_character_modifier = cdol_pantheon_blessing_baltic_synergy }
+	}
+	text = {
+		localization_key = christianity_pantheon_icon_gloss
+		trigger = { 
+			OR = {
+				has_character_modifier = cdol_pantheon_blessing_christianity_synergy 
+				has_character_modifier = cdol_pantheon_blessing_four_evangelists_synergy
+			}
+		}
+	}
+	text = {
+		localization_key = judaism_pantheon_icon_gloss
+		trigger = { has_character_modifier = cdol_pantheon_blessing_judaism_synergy }
+	}
+	text = {
+		localization_key = zoroastrian_pantheon_icon_gloss
+		trigger = { has_character_modifier = cdol_pantheon_blessing_zoroastrian_synergy }
+	}
+	text = {
+		localization_key = jain_pantheon_icon_gloss
+		trigger = { has_character_modifier = cdol_pantheon_blessing_jain_synergy }
+	}
+	text = {
+		localization_key = hindu_pantheon_icon_gloss
+		trigger = { has_character_modifier = cdol_pantheon_blessing_hinduism_synergy }
+	}
+	text = {
+		localization_key = theravada_pantheon_icon_gloss
+		trigger = { has_character_modifier = cdol_pantheon_blessing_theravada_synergy }
+	}
+	text = {
+		localization_key = mahayana_pantheon_icon_gloss
+		trigger = { has_character_modifier = cdol_pantheon_blessing_mahayana_synergy }
+	}
+	text = {
+		localization_key = kushite_pantheon_icon_gloss
+		trigger = { has_character_modifier = cdol_pantheon_blessing_kushite_synergy }
+	}
+	text = {
+		localization_key = yoruba_pantheon_icon_gloss
+		trigger = { has_character_modifier = cdol_pantheon_blessing_yoruba_synergy }
+	}
+	text = {
+		localization_key = tengri_pantheon_icon_gloss
+		trigger = { has_character_modifier = cdol_pantheon_blessing_tengri_synergy }
+	}
+	text = {
+		localization_key = japanese_pantheon_icon_gloss
+		trigger = { has_character_modifier = cdol_pantheon_blessing_jp_synergy }
+	}
+	text = {
+		localization_key = syncretic_pantheon_icon_gloss
+		trigger = { has_character_modifier = cdol_pantheon_blessing_syncretic_synergy }
+	}
+	text = {
+		localization_key = arabic_pantheon_icon_gloss
+		trigger = { has_character_modifier = cdol_pantheon_blessing_arabic_synergy }
+	}
+	text = {
+		localization_key = egypt_pantheon_icon_gloss
+		trigger = {
+			OR = {
+				has_character_modifier = cdol_pantheon_blessing_khemenyu_synergy
+				has_character_modifier = cdol_pantheon_blessing_pesedjet_synergy
+				has_character_modifier = cdol_pantheon_blessing_egypt_synergy
+				has_character_modifier = cdol_pantheon_blessing_ptolemy_synergy
+			}
+		}
+	}
+	text = {
+		localization_key = chinese_pantheon_icon_gloss
+		trigger = {
+			OR = {
+				has_character_modifier = cdol_pantheon_blessing_cn_bedchamber_arts
+				has_character_modifier = cdol_pantheon_blessing_cn_synergy
+			}
+		}
+	}
+	text = {
+		localization_key = koreanic_pantheon_icon_gloss
+		trigger = {
+			OR = {
+				has_character_modifier = cdol_pantheon_blessing_koreanic_synergy_2
+				has_character_modifier = cdol_pantheon_blessing_koreanic_synergy
+			}
+		}
+	}
+	text = {
+		localization_key = ACHIEVEMENT # blank key
+		fallback = yes 
+	}				
+}

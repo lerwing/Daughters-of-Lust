@@ -1,0 +1,112 @@
+﻿# Sensual
+house_bloc_dol_jpn_sensuality = {
+	diplomatic_icon_frame_index = 5
+
+	confederation_base = house
+
+	is_valid_confederation = {
+		cohesion > 0
+	}
+
+	on_confederation_destroyed = {
+		tgp_on_bloc_destroyed_shared_effect = yes
+	}
+
+	cohesion_level = {
+		cohesion_threshold = 25
+
+		parameters = {
+			any_member_house_governor_appointment_score = yes
+		}
+
+		any_member_house_member = {
+			monthly_influence_mult = 0.025
+			attraction_opinion = 10
+		}
+	}
+	cohesion_level = {
+		cohesion_threshold = 50
+
+		parameters = {
+			any_member_house_governor_efficiency_boost = yes
+			# From previous levels
+			any_member_house_governor_appointment_score = yes
+		}
+
+		any_member_house_member = {
+			owned_political_scheme_success_chance_growth_add = 5
+			owned_personal_scheme_success_chance_growth_add = -5
+			# From previous levels
+			monthly_influence_mult = 0.025
+			attraction_opinion = 10
+		}
+	}
+	cohesion_level = {
+		cohesion_threshold = 75
+
+		parameters = {
+			bloc_leader_unlocks_restore_emperor_faction = yes
+			# From previous levels
+			any_member_house_governor_appointment_score = yes
+			any_member_house_governor_efficiency_boost = yes
+		}
+
+		any_member_house_member = {
+			# From previous levels
+			monthly_influence_mult = 0.025
+			attraction_opinion = 10
+			owned_political_scheme_success_chance_growth_add = 5
+			owned_personal_scheme_success_chance_growth_add = -5
+		}
+	}
+
+	# Monthly Cohesion general change
+	cohesion_base_change_monthly = {
+		value = tgp_shared_bloc_cohesion_base_change_monthly_value
+	}
+
+	# Monthly Cohesion change per house
+	cohesion_base_change_per_house_monthly = {
+		value = tgp_shared_bloc_cohesion_base_change_per_house_monthly_value
+	}
+
+	# Monthly Cohesion per house from member-to-member House Relations
+	cohesion_contribution = {
+		value = tgp_shared_bloc_cohesion_contribution_value
+	}
+
+	# At what point do cohesion growth start slowing down?
+	cohesion_soft_cap = {
+		value = tgp_shared_bloc_cohesion_soft_cap_value
+	}
+
+	# Can this character be a member of this bloc?
+	is_valid_member_character = {
+		tgp_is_valid_member_character_shared_trigger = yes
+	}
+
+	# Can this house be a member of this bloc?
+	is_valid_member_house = {
+		tgp_is_valid_member_house_shared_trigger = yes
+	}
+
+	# Fired when a character joins the bloc
+	on_member_character_joined = {
+		tgp_on_member_joined_shared_effect = yes
+	}
+
+	# Fired when a character leaves the bloc
+	on_member_character_left = {
+		tgp_on_member_left_shared_effect = yes
+	}
+
+	# Fired when a house joins the bloc
+	on_member_house_joined = {
+		tgp_on_member_house_joined_shared_effect = yes
+	}
+
+	# Fired when a house leaves the bloc
+	on_member_house_left = {
+		tgp_on_member_house_left_shared_effect = yes
+	}
+}

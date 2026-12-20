@@ -1,0 +1,62 @@
+﻿# Cleanse Court - a Mastery 110 succubus purges her whole court of disease for 100 Sexual Power.
+cdol_cleanse_court_decision = {
+	ai_check_interval = 0
+	decision_group_type = cdol
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_plague.dds"  
+	}
+	desc = cdol_cleanse_court_decision_desc
+
+	selection_tooltip = cdol_cleanse_court_decision_tooltip
+
+	is_shown = {
+		is_adult = yes
+		cdol_has_succubus_powers_trigger = yes
+		cdol_has_succubus_mastery_trigger = {
+			VALUE = cdol_cleanse_court_succubus_mastery_level
+		}
+		NOT = { has_character_flag = concealing_succubus_identity }
+	}
+
+	is_valid_showing_failures_only = {
+		cdol_has_sexual_power_trigger = {
+			VALUE = cdol_cleanse_court_sexual_power_cost
+		}
+	}
+
+	effect = {
+		cdol_lose_sexual_power_effect = {
+			VALUE = cdol_cleanse_court_sexual_power_cost
+		}
+		custom_tooltip = cdol_cleanse_court_effect_tt
+		send_interface_toast = {
+			title = cdol_cleanse_court_decision_notification
+			left_icon = root
+			hidden_effect = {
+				# The caster herself, then every courtier. remove_trait is silent + no-op-safe.
+				cdol_cleanse_all_illnesses_effect = yes
+				every_courtier = {
+					cdol_cleanse_all_illnesses_effect = yes
+				}
+				random_activity ?= {
+					limit = { root = activity_host }
+					every_attending_character ?= {
+						limit = {
+							location = scope:prev.activity_location
+							this != scope:host
+						}
+						cdol_cleanse_all_illnesses_effect = yes
+					}
+				}
+			}
+		}
+	}
+
+	ai_potential = {
+		always = no
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}

@@ -1,0 +1,34 @@
+﻿# title_succession_laws = { # Ham-fisted way to make succ realm female succ
+	cdol_succubus_elective_succession_law = { #Succubus Succession
+		law_group_type = title_succession_laws
+		index = 101
+		can_have = {
+			OR = {
+				has_government = feudal_government
+				has_government = tribal_government
+			}
+			highest_held_title_tier >= tier_duchy
+		}
+		can_pass = {
+			can_change_title_law_trigger = yes
+			cdol_is_succubus_trigger = yes
+		}
+		can_title_have = {
+			tier >= tier_duchy
+		}
+		succession = {
+			order_of_succession = election
+			election_type = cdol_succubus_elective
+		}
+		flag = elective_succession_law
+		#modifier = {
+		#	direct_vassal_opinion = 5
+		#}
+		revoke_cost = {
+			prestige = 30000
+		}
+		pass_cost = {
+			prestige = change_title_succession_law_prestige_cost
+		}
+	}
+# }

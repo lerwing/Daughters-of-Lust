@@ -1,0 +1,116 @@
+﻿carnm_tradition_courtesans = {
+	category = societal
+
+	layers = {
+		0 = intrigue
+		1 = mediterranean
+		4 = musician.dds
+	}
+
+	can_pick = {
+		NOT = { has_game_rule = carn_prostitution_content_disabled }
+	}
+	
+	parameters = {
+		carn_prostitution_accepted = yes
+		carnm_prostitution_grants_lifestyle_experience = yes
+		carn_more_good_prostitution_events = yes
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:carnm_ethos_erotic = { is_in_list = traits }
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = carnm_not_courtly_or_erotic_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						scope:character.rite = {
+                            rite_has_doctrine = carn_doctrine_prostitution_accepted
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = cheaper_tradition_from_faith
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+	
+	ai_will_do = { value = 0 }
+}
+
+carnm_tradition_polyamorous = {
+	category = societal
+
+	layers = {
+		0 = diplo
+		1 = indian
+		4 = temple.dds
+	}
+	
+	parameters = {
+		lustful_trait_more_common = yes
+		adultery_always_accepted = yes
+        carn_no_consequences_for_extramarital_sex_with_others = yes
+	}
+    character_modifier = {
+        stress_loss_mult = 0.2
+    }
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:carnm_ethos_erotic = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = carnm_not_communal_or_erotic_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						scope:character.rite = {
+                            rite_has_tenet = tenet_polyamory
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = cheaper_tradition_from_faith
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+	
+	ai_will_do = { value = 0 }
+}

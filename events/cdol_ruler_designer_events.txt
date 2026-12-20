@@ -1,0 +1,50 @@
+﻿namespace = cdol_ruler_designer
+
+# 0001. Initialize ruler designed succubi on game start
+
+cdol_ruler_designer.0001 = {
+	scope = none
+	hidden = yes
+
+	immediate = {
+		every_player = {
+			if = {
+				limit = {
+					has_trait = cdol_succubus
+					NOT = { has_character_flag = cdol_succubus_initialized }
+				}
+				remove_trait = cdol_succubus
+				cdol_basic_become_succubus_effect = yes
+			}
+			if = {
+				limit = {
+					has_trait = dol_ntls_fox_spirit
+					NOT = { has_character_flag = dol_ntls_floof_initialized }
+				}
+				remove_trait = dol_ntls_fox_spirit
+				dol_ntls_basic_become_floof_effect = yes
+			}
+			# # Cleanse Elf Destiny trait(s)
+			# if = {
+				# limit = {
+					# OR = {
+						# has_trait = passionate
+						# has_trait = passionate_valar
+					# }
+					# NOT = { exists = global_var:FSB_is_loaded }
+				# }
+				# switch = {
+					# trigger = has_trait
+					# passionate = {
+						# remove_trait = passionate
+						# add_trait = lustful
+					# }
+					# passionate_valar = {
+						# remove_trait = passionate_valar
+						# add_trait = lustful
+					# }
+				# }
+			# }
+		}
+	}
+}

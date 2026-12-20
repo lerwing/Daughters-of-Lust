@@ -1,0 +1,232 @@
+﻿# Devotion +1
+tgp_dol_mandala_devotion_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_devaraja_ascendancy.dds"
+	}
+	desc = tgp_dol_mandala_devotion_decision_desc
+	selection_tooltip = tgp_dol_mandala_devotion_decision_tooltip
+	decision_group_type = cdol
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 60
+		kingdom = 36
+		empire = 36
+		# realistically, there would never be AI mandala hegemonies.
+		hegemony = 240
+	}
+
+	is_shown = {
+		OR = {
+			cdol_is_succubus_trigger = yes
+			dol_ntls_is_fox_spirit_trigger = yes
+		}
+		government_has_flag = government_is_mandala
+		#OR = {
+		#	NOT = { has_variable = tgp_dol_mandala_devotion_decision_track }
+		#}
+		NOT = { has_character_modifier = budding_godhood_modifier }
+	}
+
+	is_valid = {
+		# proclaimed divinity should supersede other reqs
+		trigger_if = {
+			limit = {
+				faith.var:proclaimed_divinity_person ?= root
+			}
+			custom_tooltip = {
+				text = tgp_dol_mandala_devotion_decision_proclaimed_divinity
+				faith.var:proclaimed_divinity_person ?= root
+			}
+		}
+		trigger_else_if = {
+			limit = {
+				NOT = { has_character_modifier = budding_divinity_modifier }
+				NOT = { has_character_modifier = budding_deity_modifier }
+				NOT = { has_character_modifier = budding_godhood_modifier }
+			}
+			trigger_if = {
+				limit = { cdol_is_succubus_trigger = yes }
+				cdol_has_succubus_mastery_trigger = { VALUE = 100 }
+			}
+			trigger_else_if = {
+				limit = { dol_ntls_is_fox_spirit_trigger = yes }
+				dol_ntls_has_tails_level_trigger = { VALUE = 3 }
+			}
+			trigger_else = {
+				always = no
+			}
+			highest_held_title_tier >= tier_duchy
+			trigger_if = {
+				limit = { cdol_is_succubus_trigger = yes }
+				dynasty ?= { has_dynasty_perk = cdol_lustborn_destiny_1 }
+			}
+		}
+		trigger_else_if = {
+			limit = {
+				has_character_modifier = budding_divinity_modifier
+				NOT = { has_character_modifier = budding_deity_modifier }
+				NOT = { has_character_modifier = budding_godhood_modifier }
+			}
+			trigger_if = {
+				limit = { cdol_is_succubus_trigger = yes }
+				cdol_has_succubus_mastery_trigger = { VALUE = 200 }
+			}
+			trigger_else_if = {
+				limit = { dol_ntls_is_fox_spirit_trigger = yes }
+				dol_ntls_has_tails_level_trigger = { VALUE = 5 }
+			}
+			trigger_else = {
+				always = no
+			}
+			highest_held_title_tier >= tier_kingdom
+			trigger_if = {
+				limit = { cdol_is_succubus_trigger = yes }
+				dynasty ?= { has_dynasty_perk = cdol_lustborn_destiny_1 }
+				dynasty ?= {
+					any_dynasty_member = {
+						count >= 3
+						cdol_is_succubus_trigger = yes
+					}
+				}
+			}
+			trigger_else = {
+				limit = { dol_ntls_is_fox_spirit_trigger = yes }
+				# dynasty ?= {
+					# any_dynasty_member = {
+						# count >= 3
+						# dol_ntls_is_fox_spirit_trigger = yes
+					# }
+				# }
+			}
+			custom_tooltip = {
+				text = tgp_dol_mandala_devotion_decision_lovers_three
+				any_relation ?= {
+					count >= 3
+					type = lover
+				}
+			}
+		}
+		trigger_else_if = {
+			limit = {
+				NOT = { has_character_modifier = budding_divinity_modifier }
+				has_character_modifier = budding_deity_modifier
+				NOT = { has_character_modifier = budding_godhood_modifier }
+			}
+			trigger_if = {
+				limit = { cdol_is_succubus_trigger = yes }
+				cdol_has_succubus_mastery_trigger = { VALUE = 400 }
+			}
+			trigger_else_if = {
+				limit = { dol_ntls_is_fox_spirit_trigger = yes }
+				dol_ntls_has_tails_level_trigger = { VALUE = 7 }
+			}
+			trigger_else = {
+				always = no
+			}
+			highest_held_title_tier >= tier_empire
+			trigger_if = {
+				limit = { cdol_is_succubus_trigger = yes }
+				dynasty ?= { has_dynasty_perk = cdol_lustborn_destiny_1 }
+				dynasty ?= {
+					any_dynasty_member = {
+						count >= 7
+						cdol_is_succubus_trigger = yes
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { dol_ntls_is_fox_spirit_trigger = yes }
+				# dynasty ?= {
+					# any_dynasty_member = {
+						# count >= 7
+						# dol_ntls_is_fox_spirit_trigger = yes
+					# }
+				# }
+			}
+			trigger_else = {
+				always = no
+			}
+			
+			custom_tooltip = {
+				text = tgp_dol_mandala_devotion_decision_lovers_seven
+				any_relation ?= {
+					count >= 7
+					type = lover
+				}
+			}
+		}
+		trigger_else = { always = no }
+	}
+
+	is_valid_showing_failures_only = {
+		is_at_war = no
+		is_imprisoned = no
+		NOT = { has_trait = incapable }
+	}
+
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_character_modifier = budding_divinity_modifier }
+				NOT = { has_character_modifier = budding_deity_modifier }
+				NOT = { has_character_modifier = budding_godhood_modifier }
+			}
+			save_scope_value_as = {
+				name = devaraja_outcome
+				value = flag:budding_divinity_modifier
+			}
+			show_as_tooltip = { add_character_modifier = budding_divinity_modifier }
+		}
+		else_if = {
+			limit = {
+				has_character_modifier = budding_divinity_modifier
+				NOT = { has_character_modifier = budding_deity_modifier }
+				NOT = { has_character_modifier = budding_godhood_modifier }
+			}
+			save_scope_value_as = {
+				name = devaraja_outcome
+				value = flag:budding_deity_modifier
+			}
+			show_as_tooltip = { add_character_modifier = budding_deity_modifier }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_character_modifier = budding_divinity_modifier }
+				has_character_modifier = budding_deity_modifier
+				NOT = { has_character_modifier = budding_godhood_modifier }
+			}
+			save_scope_value_as = {
+				name = devaraja_outcome
+				value = flag:budding_godhood_modifier
+			}
+			show_as_tooltip = { add_character_modifier = budding_godhood_modifier }
+		}
+
+		trigger_event = { id = cdol_revelation.0004 }
+	}
+	
+	cost = {
+		piety = {
+			value = 1000
+			if = {
+				limit = { has_character_modifier = budding_divinity_modifier } 
+				multiply = 2
+			}
+			if = {
+				limit = { has_character_modifier = budding_deity_modifier } 
+				multiply = 4
+			}
+		}
+	}
+
+	ai_potential = {
+		is_at_war = no
+		#ai_greed < medium_positive_ai_value
+		#ai_should_focus_on_building_in_their_capital = yes
+	}
+
+	ai_will_do = {
+		base = 20
+	}
+}

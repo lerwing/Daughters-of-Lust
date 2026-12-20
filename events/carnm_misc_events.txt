@@ -1,0 +1,72 @@
+﻿namespace = carnm_misc_events
+
+#
+# 0001. Consider Sexuality decision
+#
+
+#
+# 0001. Consider Sexuality decision
+#
+
+carnm_misc_events.0001 = {
+	type = character_event
+	title = carnm_misc_events.0001.t
+	desc = carnm_misc_events.0001.desc
+
+	theme = physical_health
+	override_background = {
+		reference = study
+	}
+
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+
+	option = {
+		name = {
+			trigger = { is_female = yes }
+			text = carnm_misc_events.0001.men
+		}
+		name = {
+			trigger = { is_female = no }
+			text = carnm_misc_events.0001.women
+		}
+		set_sexuality = heterosexual
+		add_character_flag = carnm_considered_sexuality
+	}
+
+	option = {
+		name = {
+			trigger = { is_female = yes }
+			text = carnm_misc_events.0001.women
+		}
+		name = {
+			trigger = { is_female = no }
+			text = carnm_misc_events.0001.men
+		}
+		set_sexuality = homosexual
+		add_character_flag = carnm_considered_sexuality
+	}
+
+	option = {
+		name = carnm_misc_events.0001.bi
+		set_sexuality = bisexual
+		add_character_flag = carnm_considered_sexuality
+	}
+
+	option = {
+		name = carnm_misc_events.0001.ace
+		set_sexuality = asexual
+		add_character_flag = carnm_considered_sexuality
+	}
+
+	option = {
+		name = carnm_misc_events.0001.cancel
+		custom_tooltip = carnm_misc_events.0001.cancel.tt
+	}
+
+	after = {
+		remove_character_flag = carnm_considering_sexuality
+	}
+}

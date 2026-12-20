@@ -1,0 +1,48 @@
+﻿dol_ntls_is_fox_spirit_trigger = {
+	OR = {
+		has_trait = dol_ntls_fox_spirit
+		has_trait = dol_ntls_celestial_fox
+		any_secret = { secret_type = cdol_ntls_secret_fox }
+	}
+}
+
+dol_ntls_has_fox_spirit_ancestry_trigger = {
+	OR = {
+		has_character_flag = dol_ntls_has_fox_spirit_ancestry
+		has_trait_with_flag = dol_ntls_has_fox_spirit_ancestry
+		any_ancestor = {
+			dol_ntls_is_fox_spirit_trigger = yes
+		}
+	}
+}
+
+dol_ntls_has_essence_trigger = {
+	custom_description = {
+		text = "dol_ntls_has_essence_trigger_text"
+		value = $VALUE$
+		has_variable = dol_ntls_essence
+		var:dol_ntls_essence >= $VALUE$
+	}
+}
+
+dol_ntls_has_tails_level_trigger = {
+	custom_description = {
+		text = "dol_ntls_has_tails_level_trigger_text"
+		value = $VALUE$
+		trigger_if = {
+			limit = { has_trait = dol_ntls_fox_spirit }
+			has_trait_xp = {
+				trait = dol_ntls_fox_spirit
+				value >= dol_ntls_$VALUE$_tail_level
+			}
+		}
+		trigger_else_if = {
+			limit = { any_secret = { type = cdol_ntls_secret_fox } }
+			has_variable = fox_tail_xp
+			var:fox_tail_xp >= dol_ntls_$VALUE$_tail_level
+		}
+		trigger_else = {
+			always = no
+		}
+	}
+}

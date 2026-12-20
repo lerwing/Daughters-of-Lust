@@ -1,0 +1,45 @@
+﻿dol_historical_succs_story = { 
+	# Governs certain effects for historical succs to stop them from fucking dying
+	on_setup = {
+		story_owner = {
+		}
+	}
+	on_owner_death = {
+		end_story = yes
+	}
+	on_end = {
+	}
+
+	# Something happens - random events
+	effect_group = {
+		days = 180
+	
+		trigger = {
+		}
+	
+		triggered_effect = { # Remove otherwise lethal effects
+			trigger = {
+				story_owner.health >= poor_health
+			}
+			effect = {
+				story_owner = {
+					switch = {
+						trigger = has_trait
+						infirm = { remove_trait = infirm }
+						wounded_3 = {
+							show_as_tooltip = { remove_trait = wounded_3 }
+							change_trait_rank = {
+								trait = wounded
+								rank = -1
+							}
+						}
+						withering_mind = { remove_trait = withering_mind }
+						clouded_eyes = { remove_trait = clouded_eyes }
+						faltering_heart = { remove_trait = faltering_heart }
+						fragile_bones = { remove_trait = fragile_bones }
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,66 @@
+﻿story_arwa_al_sulayhi = { # Placeholder - for now
+	on_setup = {
+		story_owner = {
+		}
+	}
+	on_owner_death = {
+		end_story = yes
+	}
+	on_end = {
+	}
+	effect_group = {
+		days = { 365 500 }
+		
+		triggered_effect = {
+			effect = {
+				story_owner = { # Picks a random event to fire for Arwa
+					random_list = {
+						20 = {}
+						100 = { 
+							trigger = {
+								NOT = { has_character_flag = has_jiblah_event }
+							}
+							trigger_event = cdol_start_scenario.1254
+							add_character_flag = has_jiblah_event
+						}
+						50 = { 
+							trigger = {
+								NOT = { has_character_flag = has_sanaa_event }
+								NOR = {
+									has_title = title:c_sanaa
+									any_vassal = {
+										has_title = title:c_sanaa
+									}
+								}
+							}
+							trigger_event = cdol_start_scenario.1255
+							add_character_flag = has_sanaa_event
+						}
+						20 = { 
+							trigger = {
+								NOT = { has_character_flag = has_khadimist_event }
+								NOT = { faith = faith:cdol_khadimiyya }
+								OR = {
+									NOT = { exists = secret_faith }
+									AND = {
+										exists = secret_faith
+										NOT = { secret_faith = faith:cdol_khadimiyya }
+									}
+								}
+							}
+							trigger_event = cdol_religion_events.0003 
+							add_character_flag = has_khadimist_event
+						}
+						40 = { # It's Matilda's event, but it works in this context as well
+							trigger = {
+								NOT = { has_character_flag = has_matilda_event }
+							}
+							trigger_event = bookmark.1067
+							add_character_flag = has_matilda_event
+						}
+					}
+				}
+			}
+		}
+	}
+}

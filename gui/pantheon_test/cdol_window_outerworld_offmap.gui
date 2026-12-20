@@ -1,0 +1,751 @@
+﻿window = {
+	name = "cdol_window_outerworld_offmap"
+	size = { 600 800 }
+	layer = middle
+	parentanchor = center
+	widgetanchor = center
+	# 0.14.3 - moving unlocalized text into localization keys for ease of translation
+	visible = "[GetVariableSystem.Exists('cdol_outerworld_panel')]"
+
+	using = Window_Background
+	#using = Window_Decoration
+	using = Animation_ShowHide_Standard
+
+	state = {
+		name = _show
+		using = Animation_FadeIn_Quick
+	}
+
+	state = {
+		name = _hide
+		using = Animation_FadeOut_Quick
+	}
+	background = {
+		texture = "gfx/interface/window_character/china_background_bottom.dds"
+		margin = { 0 30 }	
+		using = Mask_Rough_Edges		
+	}	
+	vbox = {
+		using = Window_Margins
+		restrictparent_min = yes
+        spacing = 0
+		ignoreinvisible = yes
+		allow_outside = yes
+		parentanchor = top|hcenter
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = expanding
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+
+			header_pattern = {
+				layoutpolicy_horizontal = expanding
+
+				blockoverride "header_text"
+				{
+					text = "dol_gui_autervelt_name_header_text"
+					margin = { 0 5 }	# 0.14.3 - offset so that the Autervelt text doesn't clip out
+				}
+				# Hide the og button
+				blockoverride "button_close"
+				{
+					#onclick = "[GetVariableSystem.Clear('cdol_outerworld_panel')]"
+					visible = no
+				}
+				# Place our own so that we can juke it around
+				buttons_window_control = {
+					parentanchor = vcenter|right
+					position = { -15 -3 }
+			
+					blockoverride "button_close"
+					{
+						onclick = "[GetVariableSystem.Clear('cdol_outerworld_panel')]"
+					}
+				}
+				background = {
+					texture = "gfx/interface/window_character/china_emperor_greensub.dds"
+					margin = { -20 20 }	
+					using = Mask_Rough_Edges		
+				}					
+			}
+
+			expand = {}
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			minimumsize = { 630 180 }
+			parentanchor = top
+			margin_left = 20
+			margin_right = 20
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				minimumsize = { 630 180 }
+
+				spacing = 30
+				background = {
+					texture = "gfx/interface/window_character/china_background_bottom.dds"
+				}				
+				vbox = {
+					parentanchor = hcenter
+					spacing = 20
+					vbox = {
+						text_multi = {
+							name = "description"
+							minimumsize = { 630 -1 }
+							maximumsize = { 630 -1 }
+							margin = { 0 0 }
+							autoresize = yes
+							align = top|hcenter
+							text = "dol_gui_autervelt_status_text"
+							using = Font_Size_Medium
+							default_format = "#V;bold;size:24"
+							margin_left = 10
+						}
+					}	
+					container = {
+						#layoutpolicy_horizontal = fixed
+						minimumsize = { 630 -1 }
+						maximumsize = { 630 -1 }
+						parentanchor = hcenter	
+		
+						container = {
+							hbox = {	
+								size = { 630 100 }
+							}
+							background = {
+								texture = "gfx/interface/window_character/china_emperor_greensub.dds"
+								margin = { -15 50 }	
+								using = Mask_Rough_Edges
+							}	
+						}	
+						hbox = {
+							expand = {}
+							container = {							
+								text_label_center = {
+									name = "current_phase"
+									minimumsize = { 290 -1 }
+									maximumsize = { 290 -1 }
+									#margin = { 5 5 }
+									align = top|hcenter
+									autoresize = yes
+									text = "outerworld_current_phase_ticker"
+									using = Font_Size_Medium
+									default_format = "#V;size:20"
+									tooltip = "outerworld_current_phase_tooltip"
+									using = tooltip_ws								
+								}					
+							}	
+							container = {
+								text_label_center = {
+									name = "next_phase"
+									minimumsize = { 290 -1 }
+									maximumsize = { 290 -1 }
+									#margin = { 5 5 }
+									align = top|hcenter
+									autoresize = yes
+									text = "outerworld_predicted_phase_ticker"
+									using = Font_Size_Medium
+									default_format = "#V;size:20"
+									tooltip = "outerworld_predicted_phase_tooltip"	
+									using = tooltip_es
+								}
+							}
+							expand = {}
+						}						
+					}					
+					vbox = {
+						spacing = -20
+						hbox = {
+							widget = { 
+								size = { 400 400 }
+								vbox = {
+									container = {
+										#tooltip = ""
+										hbox = {
+											size = {  400 400  }
+											#enabled = ""
+											#onclick = ""				
+										}										
+										text_label_center = {
+											text = "current_regent_loc"
+											using = Font_Size_Medium
+											parentanchor = top|hcenter
+											position = { 0 15 }
+										}									
+										icon = {
+											name = "outerworld_lustmark_icon"
+											texture = "gfx/interface/icons/faith/cdol_lustmark_clean.dds"
+											#visible = ""
+											size = { 200 200 }
+											parentanchor = center
+										}		
+										icon = {
+											name = "regent_frame"
+											texture = "gfx/interface/window_character/china_emperor_portrait_ring.dds"
+											size = { 300 300 }
+											parentanchor = center
+										}
+										container = {
+											hbox = {
+												size = { 200 75 }
+											}
+											parentanchor = bottom|hcenter
+
+											background = {
+												texture = "gfx/interface/window_character/china_emperor_china_banner.dds"
+												#margin = { 10 10 }
+											}		
+											position = { 0 -15 }
+										}
+										text_label_center = {
+											text = "outerworld_current_regent_name"
+											default_format = "#D;high;font:Font_Milonga"
+											using = Font_Size_Big
+											parentanchor = bottom|hcenter
+											position = {0 -40}	
+											tooltip = "outerworld_current_regent_tooltip" 
+										}	
+										container = {
+											hbox = {
+												size = { 150 50 }
+											}
+											parentanchor = bottom|hcenter
+
+											background = {
+												texture = "gfx/interface/window_character/china_emperor_china_banner.dds"
+												#margin = { 10 10 }
+											}		
+											position = { 0 10 }
+											visible = "[GetScriptedGui('outerworld_has_strife').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+										}
+										text_label_center = {
+											text = "outerworld_aspiring_regent_name"
+											default_format = "#D;high;font:Font_Milonga"
+											using = Font_Size_Medium
+											parentanchor = bottom|hcenter
+											position = {0 -5}	
+											tooltip = "outerworld_aspiring_regent_tooltip" 
+											using = tooltip_es
+											visible = "[GetScriptedGui('outerworld_has_strife').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+										}											
+									}
+								}
+								align = hcenter|vcenter
+							}
+						}
+						expand = {}
+					}
+					vbox = {
+						size = {240 125}
+						text_label_center = {
+							text = "outerworld_current_grace"
+							default_format = "#D;high"
+							using = Font_Size_Medium
+							align = hcenter|vcenter
+						}		
+						container = {
+							hbox = { 
+								size = { 150 75 } 
+								text_label_center = { # it wouldn't fucking get it right so i have to manually nudge it
+									text = "outerworld_current_grace_amount"
+									default_format = "#high"
+									using = Font_Size_Big
+									align = top|hcenter
+									# position = { 50 15 }
+									margin = { 5 0 }
+								}								
+							}
+							parentanchor = hcenter
+							background = {
+								texture = "gfx/interface/window_character/china_grace_china_banner.dds"
+								margin = { 0 0 }
+							}		
+							# position = { 0 0 }
+						}
+						tooltip = "outerworld_grace_tooltip" 
+					}	
+				}
+				#background = {
+					#name = "illustrations"
+					#texture = "gfx/interface/illustrations/decisions/decision_cdol_achievements.dds"
+					#margin_top = 10
+					#alpha = 0.7
+					#using = Mask_Rough_Edges
+				#}
+	
+				expand = {}
+			}	
+			
+			spacer = { size = { -5 -5 } }  
+			vbox = {
+				spacing = 5
+				hbox = {
+					text_multi = {
+						name = "description"
+						minimumsize = { 400 -1 }
+						maximumsize = { 400 -1 }
+						margin = { 0 0 }
+						autoresize = yes
+						align = center
+						parentanchor = hcenter
+						text = "dol_gui_autervelt_gain_grace_text"
+						using = Font_Size_Medium
+						default_format = "#V;"
+					}	
+				}
+				scrollbox = {
+            		size = { 400 350 }
+		
+            		background = {
+                		using = Background_Area
+						alpha = 0.1
+            		}
+		
+            		blockoverride "scrollbox_content"
+            		{
+						vbox = {
+							layoutpolicy_horizontal = expanding
+							spacing = 6
+
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								spacing = 6
+								vbox = {
+									layoutpolicy_horizontal = expanding
+									spacing = 6
+			
+									# visible = ""
+									hbox = {
+										cdol_outerworld_select_button = {
+											# visible = ""
+											enabled = "[And(GetScriptedGui('outerworld_send_artifact_req').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not(GetScriptedGui('outerworld_send_artifact_action_tooltip_cooldown').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )))]"
+											onclick = "[GetScriptedGui('outerworld_send_artifact_open').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End)]"
+											blockoverride "cdol_outerworld_action_name" { text = "outerworld_send_artifact_action_name" }
+											blockoverride "cdol_outerworld_action_desc" { text = "outerworld_send_artifact_action_desc" }
+											tooltip = "outerworld_send_artifact_action_tooltip" 
+											using = tooltip_es
+										}
+									}
+									hbox = {
+										cdol_outerworld_select_button = {
+											# visible = ""
+											enabled = "[And(GetScriptedGui('outerworld_send_gift_req').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not(GetScriptedGui('outerworld_send_gold_action_tooltip_cooldown').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )))]"
+											onclick = "[GetScriptedGui('outerworld_send_gold_open').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End)]"
+											blockoverride "cdol_outerworld_action_name" { text = "outerworld_send_gold_gift_action_name" }
+											blockoverride "cdol_outerworld_action_desc" { text = "outerworld_send_gold_gift_action_desc" }
+											tooltip = "outerworld_send_gold_gift_action_tooltip" 
+											using = tooltip_es
+										}
+									}
+									hbox = {
+										cdol_outerworld_select_button = {
+											# visible = ""
+											enabled = "[And(GetScriptedGui('outerworld_send_debutante_req').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not(GetScriptedGui('outerworld_send_debutante_action_tooltip_cooldown').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )))]"
+											onclick = "[GetScriptedGui('outerworld_send_debutante_open').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End)]"
+											blockoverride "cdol_outerworld_action_name" { text = "outerworld_send_debutante_action_name" }
+											blockoverride "cdol_outerworld_action_desc" { text = "outerworld_send_debutante_action_desc" }
+											tooltip = "outerworld_send_debutante_action_tooltip" 
+											using = tooltip_es
+										}
+									}
+									hbox = {
+										cdol_outerworld_select_button = {
+											# visible = ""
+											enabled = "[And(GetScriptedGui('outerworld_send_strategist_req').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not(GetScriptedGui('outerworld_send_strategist_action_tooltip_cooldown').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )))]"
+											onclick = "[GetScriptedGui('outerworld_send_strategist_open').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End)]"
+											blockoverride "cdol_outerworld_action_name" { text = "outerworld_send_strategist_action_name" }
+											blockoverride "cdol_outerworld_action_desc" { text = "outerworld_send_strategist_action_desc" }
+											tooltip = "outerworld_send_strategist_action_tooltip" 
+											using = tooltip_es
+										}
+									}
+									hbox = {
+										cdol_outerworld_select_button = {
+											# visible = ""
+											enabled = "[And(Not(GetScriptedGui('outerworld_not_allowed_request_tributary').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )),And(GetScriptedGui('outerworld_become_tributary_req').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not(GetScriptedGui('outerworld_become_tributary_action_tooltip_cooldown').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ))))]"
+											onclick = "[GetScriptedGui('outerworld_become_tributary_open').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End)]"
+											blockoverride "cdol_outerworld_action_name" { text = "outerworld_send_tributary_offer_action_name" }
+											blockoverride "cdol_outerworld_action_desc" { text = "outerworld_send_tributary_offer_action_desc" }
+											tooltip = "outerworld_send_tributary_offer_action_tooltip" 
+											using = tooltip_es
+										}
+									}
+									hbox = {
+										cdol_outerworld_select_button = {
+											# visible = ""
+											enabled = "[And(Not(GetScriptedGui('outerworld_punished_for_failed_revoke_tributary').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )),And(Not(GetScriptedGui('outerworld_become_tributary_req').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )),GetScriptedGui('outerworld_revoke_tributary_landed_req').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )))]"
+											onclick = "[GetScriptedGui('outerworld_revoke_tributary_open').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End)]"
+											blockoverride "cdol_outerworld_action_name" { text = "outerworld_send_tributary_revoke_action_name" }
+											blockoverride "cdol_outerworld_action_desc" { text = "outerworld_send_tributary_revoke_action_desc" }
+											tooltip = "outerworld_send_tributary_revoke_action_tooltip" 
+											using = tooltip_es
+										}
+									}
+									hbox = {
+										cdol_outerworld_select_button = {
+											# visible = ""
+											enabled = "[And(GetScriptedGui('outerworld_pay_respects_req').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not(GetScriptedGui('outerworld_pay_respects_action_tooltip_cooldown').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )))]"
+											onclick = "[GetScriptedGui('outerworld_pay_respects_open').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+											blockoverride "cdol_outerworld_action_name" { text = "outerworld_send_respects_action_name" }
+											blockoverride "cdol_outerworld_action_desc" { text = "outerworld_send_respects_action_desc" }
+											tooltip = "outerworld_send_respects_action_tooltip" 
+											using = tooltip_es
+										}
+									}
+									hbox = {
+										cdol_outerworld_select_button = {
+											# visible = ""
+											enabled = "[And(GetScriptedGui('outerworld_recovery_actions_req').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ),And(GetScriptedGui('outerworld_send_convoys_req').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not(GetScriptedGui('outerworld_send_convoys_action_tooltip_cooldown').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ))))]"
+											onclick = "[GetScriptedGui('outerworld_send_convoys_open').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+											blockoverride "cdol_outerworld_action_name" { text = "outerworld_send_relief_action_name" }
+											blockoverride "cdol_outerworld_action_desc" { text = "outerworld_send_relief_action_desc" }
+											tooltip = "outerworld_send_relief_action_tooltip" 
+											using = tooltip_es
+										}
+									}
+									hbox = {
+										cdol_outerworld_select_button = {
+											# visible = ""
+											enabled = "[And(GetScriptedGui('outerworld_recovery_actions_req').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ),And(GetScriptedGui('outerworld_send_doctor_req').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not(GetScriptedGui('outerworld_send_doctor_tooltip_cooldown').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ))))]"
+											onclick = "[GetScriptedGui('outerworld_send_doctor_open').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+											blockoverride "cdol_outerworld_action_name" { text = "outerworld_send_wise_man_action_name" }
+											blockoverride "cdol_outerworld_action_desc" { text = "outerworld_send_wise_man_action_desc" }
+											tooltip = "outerworld_send_wise_man_action_tooltip" 
+											using = tooltip_es
+										}
+									}
+									hbox = {
+										cdol_outerworld_select_button = {
+											# visible = ""
+											enabled = "[And(GetScriptedGui('outerworld_carnal_sacrifice_req').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not(GetScriptedGui('outerworld_carnal_sacrifice_tooltip_cooldown').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )))]"
+											onclick = "[GetScriptedGui('outerworld_carnal_sacrifice_open').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+											blockoverride "cdol_outerworld_action_name" { text = "outerworld_send_carnal_sacrifice_action_name" }
+											blockoverride "cdol_outerworld_action_desc" { text = "outerworld_send_carnal_sacrifice_action_desc" }
+											tooltip = "outerworld_send_carnal_sacrifice_action_tooltip" 
+											using = tooltip_es
+										}
+									}
+									hbox = {
+										cdol_outerworld_select_button = {
+											# visible = ""
+											enabled = "[And(GetScriptedGui('outerworld_leylines_sacrifice_req').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not(GetScriptedGui('outerworld_leylines_sacrifice_action_tooltip_cooldown').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )))]"
+											onclick = "[GetScriptedGui('outerworld_leylines_sacrifice_open').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+											blockoverride "cdol_outerworld_action_name" { text = "outerworld_send_leyline_sacrifice_action_name" }
+											blockoverride "cdol_outerworld_action_desc" { text = "outerworld_send_leyline_sacrifice_action_desc" }
+											tooltip = "outerworld_send_leyline_sacrifice_action_tooltip" 
+											using = tooltip_es
+										}
+									}
+									hbox = {
+										cdol_outerworld_select_button = {
+											# visible = ""
+											enabled = "[And(GetScriptedGui('outerworld_has_strife').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ),Not(GetScriptedGui('outerworld_backed_strife_character').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )))]"
+											onclick = "[GetScriptedGui('outerworld_strife_backing_open').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+											blockoverride "cdol_outerworld_action_name" { text = "outerworld_back_side_in_strife_action_name" }
+											blockoverride "cdol_outerworld_action_desc" { text = "outerworld_back_side_in_strife_action_desc" }
+											tooltip = "outerworld_back_side_in_strife_tooltip" 
+											using = tooltip_es
+										}
+									}
+								}
+							}			
+						}
+            		}
+        		}
+				hbox = {
+					text_multi = {
+						name = "description"
+						minimumsize = { 400 -1 }
+						maximumsize = { 400 -1 }
+						margin = { 0 0 }
+						autoresize = yes
+						align = center
+						parentanchor = hcenter
+						text = "dol_gui_autervelt_spend_grace_text"
+						using = Font_Size_Medium
+						default_format = "#V;"
+					}								
+				}
+				scrollbox = {
+            		size = { 400 350 }
+		
+            		background = {
+                		using = Background_Area
+						alpha = 0.1
+            		}
+		
+            		blockoverride "scrollbox_content"
+            		{
+						vbox = {
+							layoutpolicy_horizontal = expanding
+							spacing = 6
+
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								spacing = 6
+								#visible = ""
+								vbox = {
+									layoutpolicy_horizontal = expanding
+									spacing = 6
+			
+									# visible = "[GetVariableSystem.Exists('cdol_pantheon_category_gaelic')]"
+									hbox = {
+										cdol_outerworld_select_button = {										
+											# visible = ""
+											enabled = "[And(GetScriptedGui('outerworld_grace_requirement').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('grace_amount', MakeScopeFlag('outerworld_request_strategist_cost_base')).End),And(Not(GetScriptedGui('outerworld_has_strife').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )), Not(GetScriptedGui('outerworld_asked_for_strategist_action_tooltip_cooldown').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ))))]"
+											onclick = "[GetScriptedGui('outerworld_asked_for_strategist_action_open').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+											blockoverride "cdol_outerworld_action_name" { text = "outerworld_request_strategist_action_name" }
+											blockoverride "cdol_outerworld_action_desc" { text = "outerworld_request_strategist_action_desc" }
+											tooltip = "outerworld_request_strategist_action_tooltip" 
+										}
+									}
+
+									hbox = {
+										cdol_outerworld_select_button = {										
+											# visible = ""
+											enabled = "[And(GetScriptedGui('outerworld_grace_requirement').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('grace_amount', MakeScopeFlag('outerworld_request_reinforcements_cost_base')).End),And(Not(GetScriptedGui('outerworld_has_strife').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )), Not(GetScriptedGui('outerworld_asked_for_reinforcements_action_tooltip_cooldown').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ))))]"
+											onclick = "[GetScriptedGui('outerworld_asked_for_reinforcements_action_open').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+											blockoverride "cdol_outerworld_action_name" { text = "outerworld_request_reinforcements_action_name" }
+											blockoverride "cdol_outerworld_action_desc" { text = "outerworld_request_reinforcements_action_desc" }
+											tooltip = "outerworld_request_reinforcements_action_tooltip" 
+										}
+									}
+
+									hbox = {
+										cdol_outerworld_select_button = {										
+											# visible = ""
+											enabled = "[And(GetScriptedGui('outerworld_grace_requirement').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('grace_amount', MakeScopeFlag('outerworld_request_apothecary_cost_base')).End),And(Not(GetScriptedGui('outerworld_has_strife').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )), Not(GetScriptedGui('outerworld_asked_for_apothecary_action_tooltip_cooldown').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ))))]"
+											onclick = "[GetScriptedGui('outerworld_asked_for_apothecary_action_open').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+											blockoverride "cdol_outerworld_action_name" { text = "outerworld_request_apothecary_action_name" }
+											blockoverride "cdol_outerworld_action_desc" { text = "outerworld_request_apothecary_action_desc" }
+											tooltip = "outerworld_request_apothecary_action_tooltip" 
+										}
+									}
+									
+									hbox = {
+										cdol_outerworld_select_button = {										
+											# visible = ""
+											enabled = "[And(GetScriptedGui('outerworld_request_marriage_req').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ),And(GetScriptedGui('outerworld_grace_requirement').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('grace_amount', MakeScopeFlag('outerworld_request_marriage_cost_base')).End),And(Not(GetScriptedGui('outerworld_has_strife').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )), Not(GetScriptedGui('outerworld_asked_for_marriage_action_tooltip_cooldown').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )))))]"
+											onclick = "[GetScriptedGui('outerworld_asked_for_marriage_action_open').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+											blockoverride "cdol_outerworld_action_name" { text = "outerworld_request_marriage_action_name" }
+											blockoverride "cdol_outerworld_action_desc" { text = "outerworld_request_marriage_action_desc" }
+											tooltip = "outerworld_request_marriage_action_tooltip" 
+										}
+									}
+									
+									hbox = {
+										cdol_outerworld_select_button = {										
+											# visible = ""
+											enabled = "[And(GetScriptedGui('outerworld_grace_requirement').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('grace_amount', MakeScopeFlag('outerworld_request_leyline_boon_cost_base')).End),And(Not(GetScriptedGui('outerworld_has_strife').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )), Not(GetScriptedGui('outerworld_asked_for_leyline_boon_action_tooltip_cooldown').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ))))]"
+											onclick = "[GetScriptedGui('outerworld_asked_for_leyline_boon_action_open').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+											blockoverride "cdol_outerworld_action_name" { text = "outerworld_request_leyline_boon_action_name" }
+											blockoverride "cdol_outerworld_action_desc" { text = "outerworld_request_leyline_boon_action_desc" }
+											tooltip = "outerworld_request_leyline_boon_action_tooltip" 
+										}
+									}
+									
+									hbox = {
+										cdol_outerworld_select_button = {										
+											# visible = ""
+											enabled = "[And(GetScriptedGui('outerworld_allowed_request_invasion').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ),And(GetScriptedGui('outerworld_grace_requirement').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('grace_amount', MakeScopeFlag('outerworld_request_invasion_cost_base')).End),And(Not(GetScriptedGui('outerworld_has_strife').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )), Not(GetScriptedGui('outerworld_asked_for_invasion_action_tooltip_cooldown').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )))))]"
+											onclick = "[GetScriptedGui('outerworld_asked_for_invasion_action_open').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"	
+											blockoverride "cdol_outerworld_action_name" { text = "outerworld_request_invasion_action_name" }
+											blockoverride "cdol_outerworld_action_desc" { text = "outerworld_request_invasion_action_desc" }
+											tooltip = "outerworld_request_invasion_action_tooltip" 
+										}
+									}
+									
+									hbox = {
+										cdol_outerworld_select_button = {										
+											# visible = ""
+											enabled = "[And(GetScriptedGui('outerworld_grace_requirement').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('grace_amount', MakeScopeFlag('outerworld_request_carnal_relations_cost_base')).End),And(Not(GetScriptedGui('outerworld_has_strife').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )), Not(GetScriptedGui('outerworld_asked_for_relations_action_tooltip_cooldown').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ))))]"
+											onclick = "[GetScriptedGui('outerworld_asked_for_relations_action_open').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"											
+											blockoverride "cdol_outerworld_action_name" { text = "outerworld_request_sex_action_name" }
+											blockoverride "cdol_outerworld_action_desc" { text = "outerworld_request_sex_action_desc" }
+											tooltip = "outerworld_request_sex_action_tooltip" 
+										}
+									}
+
+									hbox = {
+										cdol_outerworld_select_button = {										
+											# visible = ""
+											enabled = "[And(GetScriptedGui('outerworld_grace_requirement').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('grace_amount', MakeScopeFlag('outerworld_request_outerworld_artifact_cost_base')).End),And(Not(GetScriptedGui('outerworld_has_strife').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )), Not(GetScriptedGui('outerworld_asked_for_artifact_action_tooltip_cooldown').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ))))]"
+											onclick = "[GetScriptedGui('outerworld_asked_for_artifact_action_open').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"											
+											blockoverride "cdol_outerworld_action_name" { text = "outerworld_request_artifact_action_name" }
+											blockoverride "cdol_outerworld_action_desc" { text = "outerworld_request_artifact_action_desc" }
+											tooltip = "outerworld_request_artifact_action_tooltip" 
+										}
+									}
+
+									hbox = {
+										cdol_outerworld_select_button = {		
+											# visible = ""
+											enabled = "[And(GetScriptedGui('outerworld_grace_requirement').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('grace_amount', MakeScopeFlag('outerworld_request_augment_cost_base')).End),And(Not(GetScriptedGui('outerworld_has_strife').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )), Not(GetScriptedGui('outerworld_asked_for_augment_action_tooltip_cooldown').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ))))]"
+											onclick = "[GetScriptedGui('outerworld_asked_for_augment_action_open').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"											
+											blockoverride "cdol_outerworld_action_name" { text = "outerworld_request_augment_action_name" }
+											blockoverride "cdol_outerworld_action_desc" { text = "outerworld_request_augment_action_desc" }
+											tooltip = "outerworld_request_augment_action_tooltip" 
+										}
+									}
+
+									hbox = {
+										cdol_outerworld_select_button = {										
+											# visible = ""
+											enabled = "[And(GetScriptedGui('outerworld_ask_for_heir_fertility_req').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ),And(GetScriptedGui('outerworld_grace_requirement').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('grace_amount', MakeScopeFlag('outerworld_request_carnal_relations_cost_base')).End),And(Not(GetScriptedGui('outerworld_has_strife').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )), Not(GetScriptedGui('outerworld_asked_for_heir_action_tooltip_cooldown').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )))))]"
+											onclick = "[GetScriptedGui('outerworld_asked_for_heir_action_open').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"											
+											blockoverride "cdol_outerworld_action_name" { text = "outerworld_request_heir_action_name" }
+											blockoverride "cdol_outerworld_action_desc" { text = "outerworld_request_heir_action_desc" }
+											tooltip = "outerworld_request_heir_action_tooltip" 
+										}
+									}	
+								}
+							}			
+						}
+            		}
+        		}      
+        		# 0.14.3 lil widget to pad out the bottom a bit so taht the Grace boxes don't overlap with the BG
+        		hbox = {
+        			widget = {
+        				size = { 400 20 }
+        			}
+        		}  		
+        	}
+        	expand = {}
+        }
+		expand = {}
+	}
+}
+
+types CDOLOuterworld
+{
+	type cdol_outerworld_category = widget {
+	 	size = { 380 30 }
+		background = {
+			using = Background_Area
+			alpha = 1
+		}
+							
+		button_expand = {
+			size = { 20 20 }
+			parentanchor = vcenter|left
+
+			block "button" {
+				frame   = "[BoolTo1And2(GetVariableSystem.Exists('cdol_easy_achievements'))]"
+				onclick = "[GetVariableSystem.Toggle('cdol_easy_achievements')]"
+			}
+
+			position = { 10 0 }
+		}
+
+		text_single = {
+			layoutpolicy_horizontal = expanding
+			block "text" { text = "CDOL_easy_achievements_title" }
+			size = { 81 81 }
+			fontsize = 18
+			position = { 0 -2 }
+			default_format = "#high;font:Font_Milonga"
+			align = center
+			parentanchor = center
+		}
+	}
+	type cdol_outerworld_select_button = button_standard
+	{
+		layoutpolicy_horizontal = expanding
+
+		size = { 380 60 }
+		margin = { 5 5 }
+		clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_advance"
+			
+		#enabled = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			spacing = 5
+			margin_left = 5
+			
+			icon = {
+				name = "outerworldregenticon"
+				block "texture" { texture = "gfx/interface/icons/faith/cdol_lustmark_clean.dds" }
+				size = { 50 50 }
+				#parentanchor = top
+				#framesize = { 238 240 }
+				#position = { 10 8 }
+				block "background" {
+					# background = {
+						# alpha = 0.9
+						# texture = "gfx/interface/icons/tabby_texture_square.dds"
+						# #mirror = horizontal
+						# #spriteType = corneredtiled
+						# #spriteborder_left = 340
+						# texture_density = 2
+						# #using = Mask_Rough_Edges
+					# }	
+				}
+			}
+			
+			vbox = {
+				name = "cdol_outerworld_info"
+				#margin_left = 5
+				margin_bottom = 5
+			
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding			
+
+				background = {
+					#visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+					using = Color_Grey
+					alpha = 0.2
+					texture = "gfx/interface/component_masks/mask_header_lines.dds"
+					mirror = horizontal
+					spriteType = corneredtiled
+					spriteborder_left = 340
+					texture_density = 2
+					using = Mask_Rough_Edges
+					modify_texture = {
+						texture = "gfx/interface/component_masks/mask_rough_texture.dds"
+						blend_mode = alphamultiply
+						alpha = 0.5
+					}
+				}					
+				expand = {}
+				cdol_outerworld_action_name = {
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					block "cdol_outerworld_action_name" { text = "ACHIEVEMENT" }
+					default_format = "#clickable;glow_color:{1.0,1.0,1.0,0.4};font:Font_Milonga;bold"
+				}
+				cdol_outerworld_action_desc = {
+					visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+					block "cdol_outerworld_action_desc" { text = "ACHIEVEMENT" }
+					default_format = "#V;italic"
+				}
+				expand = {}
+			}
+			background = {
+				alpha = 0.4
+				texture = "gfx/interface/window_character/china_background_bottom.dds"
+				texture_density = 2
+				using = Color_White
+				#using = Mask_Rough_Edges
+			}				
+		}
+	}
+	type cdol_outerworld_action_name = text_multi
+	{
+		using = Font_Type_Script
+		max_width = 380
+		autoresize = yes
+		align = center
+		fontsize = 16
+	}
+	type cdol_outerworld_action_desc = text_multi
+	{
+		max_width = 380
+		autoresize = yes
+		align = center
+		fontsize = 14
+	}
+}

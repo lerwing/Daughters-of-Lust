@@ -1,0 +1,185 @@
+﻿
+#CREATION
+# dol_lust_children_trigger = {
+	# custom_tooltip = {
+		# text = dol_rite_of_worthiness_creation_2
+		# save_temporary_scope_value_as = {
+			# name = num_lust_mandala_children_born_req
+			# value = num_lust_mandala_children_born_2
+		# }
+		# dol_mandala_lust_child_counter >= num_lust_mandala_children_born_2
+	# }
+# }
+
+dol_lust_first_tier_trigger = {
+	is_house_head = yes
+	has_pilgrimage_trait_level_trigger = { TIER = 01 }
+	trigger_if = {
+		limit = { cdol_is_succubus_trigger = yes }
+		cdol_has_succubus_mastery_trigger = { VALUE = dol_tgp_lust_req_level_01 }
+	}
+	trigger_else_if = {
+		limit = { dol_ntls_is_fox_spirit_trigger = yes }
+		dol_ntls_has_tails_level_trigger = { VALUE = 1 }
+	}
+	trigger_else = {}
+}
+
+dol_lust_second_tier_trigger = {
+	is_house_head = yes
+	has_pilgrimage_trait_level_trigger = { TIER = 02 }
+	custom_tooltip = {
+		text = dol_rite_of_worthiness_creation_2
+		save_temporary_scope_value_as = {
+			name = num_lust_mandala_children_born_req
+			value = num_lust_mandala_children_born_2
+		}
+		dol_mandala_lust_child_counter >= num_lust_mandala_children_born_2
+	}
+	trigger_if = {
+		limit = { cdol_is_succubus_trigger = yes }
+		cdol_has_succubus_mastery_trigger = { VALUE = dol_tgp_lust_req_level_02 }
+	}
+	trigger_else_if = {
+		limit = { dol_ntls_is_fox_spirit_trigger = yes }
+		dol_ntls_has_tails_level_trigger = { VALUE = 1 }
+	}
+	trigger_else = {}
+	custom_tooltip = {
+		text = dol_lust_lover_1
+		any_relation = {
+			type = lover
+			count >= num_lust_mandala_children_born_1
+		}
+	}
+	trigger_if = {
+		limit = { is_ai = no }
+		gold >= creation_mandala_stashed_gold_t2
+	}	
+}
+
+dol_lust_third_tier_trigger = {
+	is_house_head = yes
+	has_pilgrimage_trait_level_trigger = { TIER = 03 }
+	custom_tooltip = {
+		text = dol_rite_of_worthiness_creation_3
+		save_temporary_scope_value_as = {
+			name = num_lust_mandala_children_born_req
+			value = num_lust_mandala_children_born_3
+		}
+		dol_mandala_lust_child_counter >= num_lust_mandala_children_born_3
+	}
+	trigger_if = {
+		limit = { cdol_is_succubus_trigger = yes }
+		cdol_has_succubus_mastery_trigger = { VALUE = dol_tgp_lust_req_level_03 }
+	}
+	trigger_else_if = {
+		limit = { dol_ntls_is_fox_spirit_trigger = yes }
+		dol_ntls_has_tails_level_trigger = { VALUE = 3 }
+	}
+	trigger_else = {}
+	custom_tooltip = {
+		text = dol_lust_lover_2
+		any_relation = {
+			type = lover
+			count >= num_lust_mandala_children_born_2
+		}
+	}
+	trigger_if = {
+		limit = { is_ai = no }
+		gold >= creation_mandala_stashed_gold_t3
+	}
+	trigger_if = {
+		limit = { is_ai = no }
+		custom_tooltip = {
+			text = rite_of_worthiness_creation_house_size_t3
+			house = {
+				any_house_member = { count >= num_creation_mandala_house_size_t3 }
+			}
+		}
+	}
+}
+
+dol_lust_fourth_tier_trigger = {
+	is_house_head = yes
+	has_pilgrimage_trait_level_trigger = { TIER = 04 }
+	custom_tooltip = {
+		text = dol_rite_of_worthiness_creation_4
+		save_temporary_scope_value_as = {
+			name = num_lust_mandala_children_born_req
+			value = num_lust_mandala_children_born_4
+		}
+		dol_mandala_lust_child_counter >= num_lust_mandala_children_born_4
+	}
+	trigger_if = {
+		limit = { cdol_is_succubus_trigger = yes }
+		cdol_has_succubus_mastery_trigger = { VALUE = dol_tgp_lust_req_level_04 }
+	}
+	trigger_else_if = {
+		limit = { dol_ntls_is_fox_spirit_trigger = yes }
+		dol_ntls_has_tails_level_trigger = { VALUE = 5 }
+	}
+	trigger_else = {}
+	custom_tooltip = {
+		text = dol_lust_lover_3
+		any_relation = {
+			type = lover
+			count >= num_lust_mandala_children_born_3
+		}
+	}
+	trigger_if = {
+		limit = { is_ai = no }
+		gold >= creation_mandala_stashed_gold_t4
+	}
+	trigger_if = {
+		limit = { is_ai = no }
+		custom_tooltip = {
+			text = rite_of_worthiness_creation_house_size_t4
+			house = {
+				any_house_member = { count >= num_creation_mandala_house_size_t4 }
+			}
+		}
+	}
+}
+
+dol_lust_fifth_tier_trigger = {
+	is_house_head = yes
+	has_pilgrimage_trait_level_trigger = { TIER = 05 }
+	custom_tooltip = {
+		text = dol_rite_of_worthiness_creation_5
+		save_temporary_scope_value_as = {
+			name = num_lust_mandala_children_born_req
+			value = num_lust_mandala_children_born_5
+		}
+		dol_mandala_lust_child_counter >= num_lust_mandala_children_born_5
+	}
+	trigger_if = {
+		limit = { cdol_is_succubus_trigger = yes }
+		cdol_has_succubus_mastery_trigger = { VALUE = dol_tgp_lust_req_level_05 }
+	}
+	trigger_else_if = {
+		limit = { dol_ntls_is_fox_spirit_trigger = yes }
+		dol_ntls_has_tails_level_trigger = { VALUE = 7 }
+	}
+	trigger_else = {}
+	custom_tooltip = {
+		text = dol_lust_lover_4
+		any_relation = {
+			type = lover
+			count >= num_lust_mandala_children_born_4
+		}
+	}
+	trigger_if = {
+		limit = { is_ai = no }
+		gold >= creation_mandala_stashed_gold_t5
+	}
+	trigger_if = {
+		limit = { is_ai = no }
+		custom_tooltip = {
+			text = rite_of_worthiness_creation_house_size_t5
+			house = {
+				any_house_member = { count >= num_creation_mandala_house_size_t5 }
+			}
+		}
+	}
+}

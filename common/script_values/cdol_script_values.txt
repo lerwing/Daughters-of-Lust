@@ -1,0 +1,1715 @@
+﻿cdol_sexual_power_sex_gain_value = {
+	value = 10
+	if = {
+		limit = { any_equipped_character_artifact = { has_variable = sp_gain_flat } }
+		every_equipped_character_artifact = {
+			limit = { has_variable = sp_gain_flat }
+			add = {
+				value = var:sp_gain_flat
+				multiply = 1
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = sp_gain_flat }
+		add = {
+			value = var:sp_gain_flat
+			multiply = 1
+		}
+	}
+	if = {
+		limit = {
+			root = {
+				OR = {
+					has_character_modifier = outerworld_leylines_gimped
+					has_character_modifier = outerworld_leylines_gimped_3
+					has_character_modifier = outerworld_leylines_gimped_5			
+				}
+			}
+		}
+		multiply = 0
+	}
+	if = {
+		limit = {
+			exists = scope:carn_sex_partner
+			cdol_same_humour_resonance_check_trigger = {
+				FROM = ROOT
+				TARGET = scope:carn_sex_partner
+			}
+		}
+		multiply = 1.2
+	}
+	multiply = cdol_sexual_power_gain_multiplier
+	round = yes
+}
+
+cdol_sexual_power_drain_extra_gain_value = {
+	value = 5
+	add = {
+		value = cdol_succubus_mastery_seasoned_level_script_value
+	}
+	multiply = cdol_sexual_power_gain_multiplier
+	round = yes
+}
+
+cdol_sexual_power_gain_multiplier = {
+	value = 1
+	if = {
+		limit = { any_equipped_character_artifact = { has_variable = sp_gain_percent } }
+		every_equipped_character_artifact = {
+			limit = { has_variable = sp_gain_percent }
+			add = {
+				value = var:sp_gain_percent
+				multiply = 0.05
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = sp_gain_percent }
+		add = {
+			value = var:sp_gain_percent
+			multiply = 0.05
+		}
+	}
+	if = {
+		limit = { has_character_modifier = outerworld_leylines_boon }
+		add = 0.3
+	}
+	if = {
+		limit = { 
+			global_var:cdol_outerworld_phase ?= flag:EPICUREAN 
+			has_game_rule = cdol_outerworld_sp_enabled
+		}
+		add = 0.5
+	}
+	if = {
+		limit = { 
+			global_var:cdol_outerworld_phase ?= flag:BLISS 
+			has_game_rule = cdol_outerworld_sp_enabled
+		}
+		add = 0.2
+	}
+	if = {
+		limit = { 
+			global_var:cdol_outerworld_phase ?= flag:DUSK 
+			has_game_rule = cdol_outerworld_sp_enabled
+		}
+		subtract = 0.4
+	}	
+	if = {
+		limit = { 
+			global_var:cdol_outerworld_phase ?= flag:DAWN 
+			has_game_rule = cdol_outerworld_sp_enabled
+		}
+		subtract = 0.2
+	}	
+	if = {
+		limit = { 
+			global_var:cdol_outerworld_phase ?= flag:ECLIPSE 
+			has_game_rule = cdol_outerworld_sp_enabled
+		}
+		subtract = 0.7
+	}	
+	if = {
+		limit = { dynasty ?= { has_dynasty_modifier = cdol_succubus_dynasty } }
+		add = 0.2
+	}
+	if = {
+		limit = {
+			root = {
+				OR = {
+					has_character_modifier = outerworld_leylines_gimped
+					has_character_modifier = outerworld_leylines_gimped_3
+					has_character_modifier = outerworld_leylines_gimped_5			
+				}
+			}
+		}
+		multiply = 0
+	}	
+}
+
+cdol_sexual_power_maximum = {
+	value = 100
+	add = {
+		value = cdol_succubus_mastery_seasoned_level_script_value
+		multiply = 10
+	}
+	if = {
+		limit = { any_equipped_character_artifact = { has_variable = sp_cap_flat } }
+		every_equipped_character_artifact = {
+			limit = { has_variable = sp_cap_flat }
+			add = {
+				value = var:sp_cap_flat
+				multiply = 5
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = sp_cap_flat }
+		add = {
+			value = var:sp_cap_flat
+			multiply = 5
+		}
+	}
+	if = {
+		limit = {
+			any_sub_realm_county = {
+				OR = {
+					has_county_modifier = dol_wasteland_lust_embers
+					has_county_modifier = dol_wasteland_lust_embers_2
+				}
+			}
+		}
+		every_sub_realm_county = {
+			limit = { has_county_modifier = dol_wasteland_lust_embers }
+			add = 5
+		}
+		every_sub_realm_county = {
+			limit = { has_county_modifier = dol_wasteland_lust_embers_2 }
+			add = 10
+		}
+	}
+	multiply = {
+		value = cdol_sexual_power_maximum_multiplier
+	}
+	round = yes
+}
+
+cdol_sexual_power_maximum_multiplier = {
+	value = 1
+	if = {
+		limit = { any_equipped_character_artifact = { has_variable = sp_cap_percent } }
+		every_equipped_character_artifact = {
+			limit = { has_variable = sp_cap_percent }
+			add = {
+				value = var:sp_cap_percent
+				multiply = 0.05
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = sp_cap_percent }
+		add = {
+			value = var:sp_cap_percent
+			multiply = 0.05
+		}
+	}
+	if = {
+		limit = { has_character_modifier = outerworld_leylines_boon }
+		add = 0.3
+	}
+	if = {
+		limit = { 
+			global_var:cdol_outerworld_phase ?= flag:EPICUREAN 
+			has_game_rule = cdol_outerworld_sp_enabled
+		}
+		add = 0.5
+	}
+	if = {
+		limit = { 
+			global_var:cdol_outerworld_phase ?= flag:BLISS 
+			has_game_rule = cdol_outerworld_sp_enabled
+		}
+		add = 0.2
+	}
+	if = {
+		limit = { 
+			global_var:cdol_outerworld_phase ?= flag:DUSK 
+			has_game_rule = cdol_outerworld_sp_enabled
+		}
+		subtract = 0.4
+	}	
+	if = {
+		limit = { 
+			global_var:cdol_outerworld_phase ?= flag:DAWN 
+			has_game_rule = cdol_outerworld_sp_enabled
+		}
+		subtract = 0.2
+	}	
+	if = {
+		limit = { 
+			global_var:cdol_outerworld_phase ?= flag:ECLIPSE 
+			has_game_rule = cdol_outerworld_sp_enabled
+		}
+		subtract = 0.5
+	}	
+	if = {
+		limit = { dynasty ?= { has_dynasty_modifier = cdol_succubus_dynasty } }
+		add = 0.2
+	}	
+	if = {
+		limit = {
+			any_sub_realm_county = {
+				OR = {
+					has_county_modifier = dol_wasteland_lust_embers_percent
+					has_county_modifier = dol_wasteland_lust_embers_percent_2
+				}
+			}
+		}
+		every_sub_realm_county = {
+			limit = { has_county_modifier = dol_wasteland_lust_embers_percent }
+			add = 0.05
+		}
+		every_sub_realm_county = {
+			limit = { has_county_modifier = dol_wasteland_lust_embers_percent_2 }
+			add = 0.1
+		}
+	}
+}
+
+major_succubus_count = {
+	value = 0
+	# if = {
+		# limit = { exists = global_var:major_succubus_count }
+		# add = global_var:major_succubus_count
+	# }	
+	every_ruler = {
+		limit = { 
+			has_trait = cdol_succubus
+			OR = {
+				highest_held_title_tier >= tier_duchy
+				cdol_has_succubus_mastery_trigger = { VALUE = 100 }
+			}
+		}
+		add = 1
+	}
+}
+
+cdol_succubus_mastery_level_script_value = {
+	value = 0
+	add = var:cdol_succubus_mastery_level
+}
+
+cdol_succubus_mastery_seasoned_level_script_value = {
+	value = 0
+	add = var:cdol_succubus_mastery_level
+	divide = 100
+	floor = yes
+}
+
+cdol_concealing_succubus_identity_duration = {
+	value = cdol_sexual_power_maximum
+	multiply = 0.1
+}
+
+cdol_drain_life_succubus_mastery_level = 1
+cdol_drain_life_sexual_power_cost = {
+	value = 20
+	multiply = cdol_sexual_power_cost_multiplier
+	round = yes	
+}
+
+cdol_fascinate_succubus_mastery_level = 5
+cdol_fascinate_sexual_power_cost = {
+	value = 20
+	multiply = cdol_sexual_power_cost_multiplier
+	round = yes	
+}
+
+cdol_mesmerize_succubus_mastery_level = 10
+cdol_mesmerize_sexual_power_cost = {
+	value = 50
+	multiply = cdol_sexual_power_cost_multiplier
+	round = yes	
+}
+cdol_mesmerize_cooldown_years = 1
+
+cdol_alter_self_succubus_mastery_level = 15
+cdol_alter_self_sexual_power_cost = { # You're using it on yourself. No point.
+	value = 50
+}
+cdol_alter_self_milk_production_change = 100
+
+cdol_alter_sexuality_succubus_mastery_level = 20
+cdol_alter_sexuality_sexual_power_cost = {
+	value = 30
+	multiply = cdol_sexual_power_cost_multiplier
+	round = yes	
+}
+
+cdol_regenerate_succubus_mastery_level = 25
+cdol_regenerate_sexual_power_cost = {
+	value = 10
+}
+
+cdol_torment_succubus_mastery_level = 30
+cdol_torment_sexual_power_cost = {
+	value = 20
+	multiply = cdol_sexual_power_cost_multiplier
+	round = yes	
+}
+cdol_torment_cooldown_years = 1
+
+cdol_inspire_succubus_mastery_level = 35
+cdol_inspire_sexual_power_cost = {
+	value = 50
+	multiply = cdol_sexual_power_cost_multiplier
+	round = yes	
+}
+cdol_inspire_cooldown_years = 1
+
+cdol_incite_rivalry_succubus_mastery_level = 40
+cdol_incite_rivalry_sexual_power_cost = {
+	value = 60
+	multiply = cdol_sexual_power_cost_multiplier
+	round = yes	
+}
+cdol_incite_rivalry_cooldown_years = 1
+
+cdol_incite_lust_succubus_mastery_level = 45
+cdol_incite_lust_sexual_power_cost = {
+	value = 60
+	multiply = cdol_sexual_power_cost_multiplier
+	round = yes	
+}
+cdol_incite_lust_cooldown_years = 1
+
+cdol_hypnotize_succubus_mastery_level = 50
+cdol_hypnotize_sexual_power_cost = {
+	value = 70
+	multiply = cdol_sexual_power_cost_multiplier
+	round = yes	
+}
+cdol_hypnotize_cooldown_years = 5
+
+cdol_drain_prisoner_succubus_mastery_level = 50
+cdol_drain_prisoner_cooldown_years = 2
+
+cdol_alter_personality_succubus_mastery_level = 60
+cdol_alter_personality_sexual_power_cost = {
+	value = 80
+	multiply = cdol_sexual_power_cost_multiplier
+	round = yes	
+}
+cdol_alter_personality_cooldown_years = 5
+
+cdol_sense_secrets_succubus_mastery_level = 70
+cdol_sense_secrets_sexual_power_cost = {
+	value = 80
+	multiply = cdol_sexual_power_cost_multiplier
+	round = yes	
+}
+cdol_sense_secrets_cooldown_years = 5
+
+cdol_mindbreak_succubus_mastery_level = 80
+cdol_mindbreak_sexual_power_cost = {
+	value = 100
+	multiply = cdol_sexual_power_cost_multiplier
+	round = yes	
+}
+cdol_mindbreak_cooldown_years = 5
+
+cdol_turn_into_lover_succubus_mastery_level = 80
+cdol_turn_into_lover_sexual_power_cost = {
+	value = 60
+	multiply = cdol_sexual_power_cost_multiplier
+	round = yes	
+}
+cdol_turn_into_lover_cooldown_years = 5
+
+cdol_unsoul_succubus_mastery_level = 90
+cdol_unsoul_sexual_power_cost = {
+	value = 100
+	multiply = cdol_sexual_power_cost_multiplier
+	round = yes	
+}
+cdol_unsoul_cooldown_years = 10
+
+cdol_succubus_conversion_succubus_mastery_level = 100
+# 0.16
+cdol_forcefem_succubus_mastery_level = 200
+cdol_forcefem_sexual_power_cost = {
+	value = 50
+	multiply = cdol_sexual_power_cost_multiplier
+	round = yes	
+}
+
+dol_miracle_birth_sexual_power_cost = {
+	value = 80
+	if = {
+		limit = { dynasty ?= { has_dynasty_perk = cdol_lustborn_progeny_4 } }
+		multiply = 0.75
+	}
+	round = yes # just in case
+}
+# 0.19.4 - Bestow Plague
+# cre. Talski
+cdol_bestow_plague_succubus_mastery_level = 150
+cdol_bestow_plague_black_death_mastery_level = 200   # apocalyptic bubonic_plague (the Black Death) gate; kept above the 150 unlock
+cdol_bestow_plague_cooldown_years = 5
+cdol_bestow_plague_recipient_cooldown_years = 10
+cdol_bestow_plague_minor_sexual_power_cost = {
+	value = 100
+	multiply = cdol_sexual_power_cost_multiplier
+	round = yes
+}
+cdol_bestow_plague_major_sexual_power_cost = {
+	value = 150
+	multiply = cdol_sexual_power_cost_multiplier
+	round = yes
+}
+cdol_bestow_plague_apocalyptic_sexual_power_cost = {
+	value = 200
+	multiply = cdol_sexual_power_cost_multiplier
+	round = yes
+}
+# Base blow-back % per intensity (a distance bonus is added on top in cdol_bestow_plague_outbreak_effect)
+cdol_bestow_plague_blowback_base_minor = 5
+cdol_bestow_plague_blowback_base_major = 15
+cdol_bestow_plague_blowback_base_apocalyptic = 30
+cdol_purify_realm_succubus_mastery_level = 150
+cdol_purify_realm_cooldown_years = 5
+cdol_purify_realm_sexual_power_cost = {
+	value = 100
+	multiply = cdol_sexual_power_cost_multiplier
+	round = yes
+}
+cdol_cleanse_court_succubus_mastery_level = 110
+cdol_cleanse_court_sexual_power_cost = {
+	value = 100
+	multiply = cdol_sexual_power_cost_multiplier
+	round = yes
+}
+
+cdol_conversion_maintenance_drain = 2
+cdol_conversion_finish_failed_drain = 50
+cdol_conversion_finish_drain = 100
+
+# 0.19
+cdol_succubus_breastfeeding_cost = {
+	value = 20
+	multiply = cdol_sexual_power_cost_multiplier
+	round = yes	
+}
+# 0.19 end
+
+cdol_sexual_power_cost_multiplier = {
+	value = 1
+	# if = {
+		# limit = {
+			# exists = scope:recipient
+			# cdol_same_humour_resonance_check_trigger = {
+				# FROM = scope:actor
+				# TARGET = scope:recipient
+			# }
+		# }
+		# subtract = 0.2
+	# }	
+}
+cdol_on_drain_milk_production_increase = 50
+cdol_on_drain_milk_production_cap = {
+	value = 550
+	add = {
+		value = 50
+		multiply = var:cdol_succubus_mastery_level
+		divide = 100
+		floor = yes
+	}
+	if = {
+		limit = { has_character_modifier = cdol_pantheon_blessing_cheri }
+		multiply = 1.2
+	}
+	round = yes
+}
+cdol_on_ability_milk_production_increase = 50
+cdol_on_ability_milk_production_cap = {
+	value = 550
+	add = {
+		value = 50
+		multiply = var:cdol_succubus_mastery_level
+		divide = 100
+		floor = yes
+	}
+	if = {
+		limit = { has_character_modifier = cdol_pantheon_blessing_cheri }
+		multiply = 1.2
+	}	
+	round = yes
+}
+
+cdol_become_succubus_gold_cost = {
+	value = 500
+	# 0.15 - Learning above 8 will decrease cost to become succubus, up to a certain amount.
+	subtract = {
+		value = 10
+		multiply = learning
+		subtract = 80
+		min = 0
+		max = 350
+	}
+}
+
+cdol_sexual_power = 0
+cdol_succubus_mastery = 0
+cdol_times_had_sex = 0
+cdol_succubus_mastery_level_incremental = 0
+
+# Adventurer stuff
+##################################################
+# Adventurer System
+
+succubus_adventurer_priority_value = {
+	value = 0
+
+	# Weight up preferred adventurers.
+	if = {
+		limit = { 
+			# has_character_flag = is_major_revealed_succubus 
+			has_trait = cdol_succubus
+			is_ruler = yes
+		}
+		add = -1000
+	}
+	#Add martial score directly
+	add = martial
+	#Add prowess score directly
+	add = prowess
+	#Add reduced diplomacy score
+	add = {
+		value = diplomacy
+		multiply = 0.5
+	}
+	#Add intrigue score
+	add = {
+		value = intrigue
+		multiply = 1
+	}
+	#Weight up for prestige level
+	add = {
+		value = prestige_level
+		multiply = 10
+	}
+	#+++Ambitious
+	if = {
+		limit = { has_trait = ambitious }
+		add = 15
+	}
+	#+++Viking
+	if = {
+		limit = { has_trait = viking }
+		add = 15
+	}
+	#++Strategist
+	if = {
+		limit = { has_trait = strategist }
+		add = 10
+	}
+	#++Brave
+	if = {
+		limit = { has_trait = brave }
+		add = 10
+	}
+	#++Stubborn
+	if = {
+		limit = { has_trait = stubborn }
+		add = 10
+	}
+	#++Varangian
+	if = {
+		limit = { has_trait = varangian }
+		add = 10
+	}
+	#+Any blademaster
+	if = {
+		limit = { has_trait = lifestyle_blademaster }
+		add = 5
+	}
+	#+Diligent
+	if = {
+		limit = { has_trait = diligent }
+		add = 5
+	}
+	#+Wrathful
+	if = {
+		limit = { has_trait = wrathful }
+		add = 5
+	}
+	#+Impatient
+	if = {
+		limit = { has_trait = impatient }
+		add = 5
+	}
+	#+Arrogant
+	if = {
+		limit = { has_trait = arrogant }
+		add = 5
+	}
+	#+Vengeful
+	if = {
+		limit = { has_trait = vengeful }
+		add = 5
+	}
+	#+Berserker
+	if = {
+		limit = { has_trait = berserker }
+		add = 5
+	}
+	#+Shieldmaiden
+	if = {
+		limit = { has_trait = shieldmaiden }
+		add = 5
+	}
+	#-Forgiving
+	if = {
+		limit = { has_trait = forgiving }
+		add = -5
+	}
+	#-Humble
+	if = {
+		limit = { has_trait = humble }
+		add = -5
+	}
+	#-Patient
+	if = {
+		limit = { has_trait = patient }
+		add = -5
+	}
+	#-Calm
+	if = {
+		limit = { has_trait = calm }
+		add = -5
+	}
+	#-Lazy
+	if = {
+		limit = { has_trait = lazy }
+		add = -5
+	}
+	#--Craven
+	if = {
+		limit = { has_trait = craven }
+		add = -10
+	}
+	#---Content
+	if = {
+		limit = { has_trait = content }
+		add = -15
+	}
+	#Weight down heavily for pacifist faith.
+	if = {
+		limit = {
+			faith = { has_doctrine_parameter = pacifist_opinion_active }
+		}
+		add = -30
+	}
+	#Weight up substantially if they have a (potential) relationship with a player.
+	if = {
+		limit = {
+			OR = {
+				any_relation = { type = soulmate this = { is_ai = no } }
+				any_relation = { type = best_friend this = { is_ai = no } }
+				any_relation = { type = nemesis this = { is_ai = no } }
+			}
+		}
+		add = 300
+	}
+	else_if = {
+		limit = {
+			OR = {
+				any_relation = { type = lover this = { is_ai = no } }
+				any_relation = { type = friend this = { is_ai = no } }
+				any_relation = { type = rival this = { is_ai = no } }
+			}
+		}
+		add = 200
+	}
+	else_if = {
+		limit = {
+			OR = {
+				any_relation = { type = potential_lover this = { is_ai = no } }
+				any_relation = { type = potential_friend this = { is_ai = no } }
+				any_relation = { type = potential_rival this = { is_ai = no } }
+			}
+		}
+		add = 100
+	}
+}
+
+succubus_adventurer_target_title_priority_value = {
+	value = 0
+	#Mark up larger sub-realms
+	add = {
+		value = 5
+		multiply = holder.domain_size
+	}
+	#Mark up coastal counties.
+	if = {
+		limit = { is_coastal_county = yes }
+		add = 20
+	}
+	#Don't target succubi cmon
+	if = {
+		limit = {
+			holder = {
+				cdol_is_succubus_trigger = yes
+			}
+		}
+		add = -1000
+	}
+	#Mark up potential rivals & rivals.
+	if = {
+		limit = {
+			holder = {
+				any_relation = {
+					type = potential_rival
+					this = scope:succ_adventurer
+				}
+			}
+		}
+		add = 25
+	}
+	if = {
+		limit = {
+			scope:succ_adventurer = {
+				any_relation = {
+					type = rival
+					this = scope:succ_adventurer
+				}
+			}
+		}
+		add = 50
+	}
+	#Mark down potential friends & friends.
+	if = {
+		limit = {
+			scope:succ_adventurer = {
+				any_relation = {
+					type = potential_friend
+					this = scope:succ_adventurer
+				}
+			}
+		}
+		add = -25
+	}
+	if = {
+		limit = {
+			scope:succ_adventurer = {
+				any_relation = {
+					type = friend
+					this = scope:succ_adventurer
+				}
+			}
+		}
+		add = -50
+	}
+	#Mark down potential lovers & lovers.
+	if = {
+		limit = {
+			scope:succ_adventurer = {
+				any_relation = {
+					type = potential_lover
+					this = scope:succ_adventurer
+				}
+			}
+		}
+		add = -25
+	}
+	if = {
+		limit = {
+			scope:succ_adventurer = {
+				any_relation = {
+					type = lover
+					this = scope:succ_adventurer
+				}
+			}
+		}
+		add = -50
+	}
+	#Mark up farmland, as it's good terrain.
+	if = {
+		limit = {
+			title_province = { terrain = farmlands }
+		}
+		add = 15
+	}
+	#Mark up plains, as it's not bad terrain.
+	if = {
+		limit = {
+			title_province = { terrain = plains }
+		}
+		add = 10
+	}
+	#Mark up wetlands, as it beats forests & taiga.
+	if = {
+		limit = {
+			title_province = { terrain = wetlands}
+		}
+		add = 5
+	}
+	#Mark down hills, as there who wants to walk uphill?
+	if = {
+		limit = {
+			title_province = { terrain = hills }
+		}
+		add = -5
+	}
+	#Non-tribal lands are desirable, since they're richer.
+	if = {
+		limit = {
+			holder = {
+				NOT = { government_has_flag = government_is_tribal }
+			}
+		}
+		add = 10
+	}
+	#Mark down players a little more, since we don't want them to be constantly fending off pagans unless they've got the juciest lands around.
+	if = {
+		limit = {
+			holder = { is_ai = no }
+		}
+		add = -20
+	}
+	#Mark down if holder has same faith.
+	if = {
+		limit = { holder.faith = scope:succ_adventurer.faith }
+		add = -20
+	}
+}
+
+# From Historic Invasions - will tweak as needed
+war_enemy_total_strength_value = {
+	value = 0
+	#every_war_enemy = { add = max_military_strength } # incl. primary defender; doesn't consider enemies that join later
+	add = { scope:defender = { value = current_military_strength } }
+	add = {
+		scope:defender = {
+			every_ally = {
+				limit = { NOT = { is_vassal_of = prev } }
+				value = current_military_strength
+			}
+		}
+	}
+}
+
+war_ally_total_strength_value = {
+	value = 0
+	add = { scope:attacker = { value = current_military_strength } } # invaders only declare war when 90% refreshed
+	add = { scope:attacker = { every_war_ally = { value = current_military_strength } } } # doesn't count primary attacker; doesn't consider allies that join later
+}
+
+war_enemy_total_strength_difference_value = {
+	value = 0
+	add = war_enemy_total_strength_value
+	subtract = war_ally_total_strength_value
+	min = 0
+}
+
+# Suspicion
+cdol_succubus_suspicion_periodic_reduction = -1
+cdol_succubus_suspicion_threshold_light = { 
+	value = 50
+	if = {
+		limit = { has_game_rule = cdol_suspicion_lenient }
+		multiply = 2
+	}
+	if = {
+		limit = { has_game_rule = cdol_suspicion_very_lenient }
+		multiply = 3
+	}	
+	if = { # Just an arbitrarily high number you could never hit.
+		limit = { has_game_rule = cdol_suspicion_never }
+		value = 1048576
+	}
+	if = {
+		limit = { has_game_rule = cdol_suspicion_strict }
+		multiply = 0.5
+	}
+	if = {
+		limit = { has_game_rule = cdol_suspicion_very_strict }
+		multiply = 0.2
+	}	
+}
+cdol_succubus_suspicion_threshold_medium = { 
+	value = 100
+	if = {
+		limit = { has_game_rule = cdol_suspicion_lenient }
+		multiply = 2
+	}
+	if = {
+		limit = { has_game_rule = cdol_suspicion_very_lenient }
+		multiply = 3
+	}	
+	if = { # Just an arbitrarily high number you could never hit.
+		limit = { has_game_rule = cdol_suspicion_never }
+		value = 2097152
+	}
+	if = {
+		limit = { has_game_rule = cdol_suspicion_strict }
+		multiply = 0.5
+	}
+	if = {
+		limit = { has_game_rule = cdol_suspicion_very_strict }
+		multiply = 0.2
+	}
+}
+cdol_succubus_suspicion_threshold_severe = { 
+	value = 150
+	if = {
+		limit = { has_game_rule = cdol_suspicion_lenient }
+		multiply = 2
+	}
+	if = {
+		limit = { has_game_rule = cdol_suspicion_very_lenient }
+		multiply = 3
+	}	
+	if = { # Just an arbitrarily high number you could never hit.
+		limit = { has_game_rule = cdol_suspicion_never }
+		value = 4194304
+	}
+	if = {
+		limit = { has_game_rule = cdol_suspicion_strict }
+		multiply = 0.5
+	}
+	if = {
+		limit = { has_game_rule = cdol_suspicion_very_strict }
+		multiply = 0.2
+	}
+}
+cdol_succubus_suspicion_threshold_doomsday = { 
+	value = 200
+	if = {
+		limit = { has_game_rule = cdol_suspicion_lenient }
+		multiply = 2
+	}
+	if = {
+		limit = { has_game_rule = cdol_suspicion_very_lenient }
+		multiply = 3
+	}	
+	if = { # Just an arbitrarily high number you could never hit.
+		limit = { has_game_rule = cdol_suspicion_never }
+		value = 8388608
+	}
+	if = {
+		limit = { has_game_rule = cdol_suspicion_strict }
+		multiply = 0.5
+	}
+	if = {
+		limit = { has_game_rule = cdol_suspicion_very_strict }
+		multiply = 0.2
+	}
+}
+
+cdol_drain_life_succubus_suspicion = 1
+cdol_fascinate_succubus_suspicion = 2
+cdol_mesmerize_succubus_suspicion = 4
+cdol_alter_self_succubus_suspicion = 10
+cdol_alter_sexuality_succubus_suspicion = 5
+cdol_regenerate_succubus_suspicion = 15
+cdol_torment_succubus_suspicion = 5
+cdol_inspire_succubus_suspicion = 5
+cdol_drain_prisoner_succubus_suspicion = 5
+cdol_incite_rivalry_succubus_suspicion = 10
+cdol_incite_lust_succubus_suspicion = 10
+cdol_hypnotize_succubus_suspicion = 10
+cdol_alter_personality_succubus_suspicion = 10
+cdol_sense_secrets_succubus_suspicion = 10
+cdol_mindbreak_succubus_suspicion = 15
+cdol_unsoul_light_succubus_suspicion = 20
+cdol_unsoul_succubus_suspicion = 30
+cdol_succubus_conversion_succubus_suspicion = 40
+# Bestow Plague - suspicion scales with the severity of the outbreak you unleash
+cdol_bestow_plague_minor_succubus_suspicion = 10
+cdol_bestow_plague_major_succubus_suspicion = 20
+cdol_bestow_plague_apocalyptic_succubus_suspicion = 35
+
+# Pregnancy
+succubus_pregnancy_days = {	# Turns the variable into a scripted value to be used with body morphing and localization
+	value = 0
+	if = {
+		limit = {
+			exists = var:succubus_pregnancy_days
+		}
+		add = var:succubus_pregnancy_days
+	}
+}
+
+succubus_pregnancy_month = {
+	value = succubus_pregnancy_days
+	divide = 30
+	floor = yes
+	min = 1
+}
+
+# Cheese
+cdol_cheese_artifact_strength = {
+	value = scope:succubus_cheese_artifact.artifact_max_durability
+	subtract = scope:succubus_cheese_artifact.artifact_durability
+	multiply = -1
+}
+
+# cdol_enriched_cheese_milk_regen = {
+	# value = scope:succubus_cheese_artifact.artifact_max_durability
+	# subtract = scope:succubus_cheese_artifact.artifact_durability
+	# multiply = 50
+# }
+
+cdol_enriched_cheese_sexual_power_regen = {
+	value = scope:succubus_cheese_artifact.artifact_max_durability
+	subtract = scope:succubus_cheese_artifact.artifact_durability
+	multiply = 2
+}
+
+# Aspiration bullshit
+dol_catholic_provinces_counter = {
+	value = 0 
+	every_county = {
+		limit = {
+			OR = {
+				faith = faith:catholic
+				faith = faith:christian_faith
+			}
+		}
+		add = 1
+	}
+}
+
+dol_catholic_provinces_target = {
+	value = dol_catholic_provinces_counter
+	multiply = 1.3
+	round = yes
+}
+
+dol_catholic_provinces_reward = {
+	value = dol_catholic_provinces_counter
+	multiply = 3
+}
+
+dol_hre_de_jure_count = {
+	value = 0
+	title:e_hre = {
+		every_in_de_jure_hierarchy = {
+			limit = {
+				tier = tier_kingdom
+				NOT = { this = title:k_italy }
+			}
+			add = 1
+		}
+	}
+}
+
+dol_hre_de_jure_count_reward = {
+	value = dol_hre_de_jure_count
+	multiply = 250
+}
+
+# 0.15 - Reassert Destiny
+dol_reassert_destiny_req = {
+	value = 100
+	multiply = dol_reassert_destiny_req_count
+}
+
+dol_reassert_destiny_req_count = {
+	value = 1
+	if = {
+		limit = { has_character_flag = dol_used_lifetime_invasion_reset }
+		add = 1
+	}
+	if = {
+		limit = { has_character_flag = dol_converted_culture_this_lifetime_reset }
+		add = 1
+	}
+	if = {
+		limit = { has_character_flag = dol_used_lifetime_subjugation_reset }
+		add = 1
+	}
+	if = {
+		limit = { has_character_flag = dol_has_created_a_faith_reset }
+		add = 1
+	}
+	if = {
+		limit = { has_character_flag = dol_declared_major_religious_war_flag_reset }
+		add = 1
+	}
+}
+
+# 0.15 - Recent Lilithist Heresy
+# recent_lilithist_heresy_days = {
+	# value = 3650
+	# if = {
+		# limit = { has_game_rule = cdol_heresy_timer_default }
+		# multiply = 1
+	# }
+	# if = {
+		# limit = { has_game_rule = cdol_heresy_timer_long }
+		# multiply = 2
+	# }
+	# if = {
+		# limit = { has_game_rule = cdol_heresy_timer_very_long }
+		# multiply = 3
+	# }	
+	# if = {
+		# limit = { has_game_rule = cdol_heresy_timer_astronomically_long }
+		# multiply = 5
+	# }
+	# if = {
+		# limit = { has_game_rule = cdol_heresy_timer_ridiculously_long }
+		# multiply = 10
+	# }
+	# if = { # Just an arbitrarily high number you could never hit.
+		# limit = { has_game_rule = cdol_heresy_timer_disabled }
+		# value = 8388608
+	# }
+# }
+
+# 0.16
+dol_forcefem_secrecy_reinforced_count = {
+	value = 0
+	if = {
+		limit = { has_variable = cdol_sexual_power }
+		add = {
+			value = var:cdol_sexual_power
+			divide = 10
+			floor = yes
+			max = 10
+		}
+	}
+}
+
+# 0.18
+dol_gokturk_western_county_total = {
+	value = 0
+	every_county = {
+		limit = {
+			OR = {
+				empire = title:e_caspian-pontic_steppe
+				empire = title:e_tartaria
+				empire = title:e_turan
+			}
+		}
+		add = 1
+	}
+}
+
+dol_gokturk_western_county_reqs = {
+	value = dol_gokturk_western_county_total
+	multiply = 0.5
+	round = yes
+}
+
+dol_gokturk_western_county_reqs_tributary = {
+	value = dol_gokturk_western_county_total
+	multiply = 0.75
+	round = yes
+}
+
+## More aspiration bullshit
+dol_umayist_provinces_counter = {
+	value = 0 
+	every_county = {
+		limit = {
+			is_titular = no
+			faith = faith:cdol_tengri_umayism
+		}
+		add = 1
+	}
+}
+
+dol_tengri_provinces_counter = {
+	value = 0 
+	every_county = {
+		limit = {
+			is_titular = no
+			faith = faith:tengri_pagan
+		}
+		add = 1
+	}
+}
+
+dol_umayist_provinces_counter_reward = {
+	value = dol_umayist_provinces_counter
+	multiply = 5
+}
+
+dol_gokturk_counties_aspiration_reward = {
+	value = 0
+	every_sub_realm_county = {
+		add = 1
+	}
+	multiply = 5
+}
+
+dol_asena_succubus_children_counter = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				any_child = {
+					is_adult = yes
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					culture = culture:turkish
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+				any_in_list = {
+					variable = succubus_birth_children
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					NOT = { is_child_of = root }
+					culture = culture:turkish
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			OR = {
+				any_child = {
+					is_adult = yes
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					culture = culture:pecheneg
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+				any_in_list = {
+					variable = succubus_birth_children
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					NOT = { is_child_of = root }
+					culture = culture:pecheneg
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			OR = {
+				any_child = {
+					is_adult = yes
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					culture = culture:cuman
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+				any_in_list = {
+					variable = succubus_birth_children
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					NOT = { is_child_of = root }
+					culture = culture:cuman
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			OR = {
+				any_child = {
+					is_adult = yes
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					culture = culture:khazar
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+				any_in_list = {
+					variable = succubus_birth_children
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					NOT = { is_child_of = root }
+					culture = culture:khazar
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			OR = {
+				any_child = {
+					is_adult = yes
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					culture = culture:bolghar
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+				any_in_list = {
+					variable = succubus_birth_children
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					NOT = { is_child_of = root }
+					culture = culture:bolghar
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			OR = {
+				any_child = {
+					is_adult = yes
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					culture = culture:bashkir
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+				any_in_list = {
+					variable = succubus_birth_children
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					NOT = { is_child_of = root }
+					culture = culture:bashkir
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			OR = {
+				any_child = {
+					is_adult = yes
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					culture = culture:avar
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+				any_in_list = {
+					variable = succubus_birth_children
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					NOT = { is_child_of = root }
+					culture = culture:avar
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			OR = {
+				any_child = {
+					is_adult = yes
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					culture = culture:karluk
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+				any_in_list = {
+					variable = succubus_birth_children
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					NOT = { is_child_of = root }
+					culture = culture:karluk
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			OR = {
+				any_child = {
+					is_adult = yes
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					culture = culture:kimek
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+				any_in_list = {
+					variable = succubus_birth_children
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					NOT = { is_child_of = root }
+					culture = culture:kimek
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			OR = {
+				any_child = {
+					is_adult = yes
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					culture = culture:kipchak
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+				any_in_list = {
+					variable = succubus_birth_children
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					NOT = { is_child_of = root }
+					culture = culture:kipchak
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			OR = {
+				any_child = {
+					is_adult = yes
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					culture = culture:laktan
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+				any_in_list = {
+					variable = succubus_birth_children
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					NOT = { is_child_of = root }
+					culture = culture:laktan
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			OR = {
+				any_child = {
+					is_adult = yes
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					culture = culture:kirghiz
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+				any_in_list = {
+					variable = succubus_birth_children
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					NOT = { is_child_of = root }
+					culture = culture:kirghiz
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			OR = {
+				any_child = {
+					is_adult = yes
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					culture = culture:uyghur
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+				any_in_list = {
+					variable = succubus_birth_children
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					NOT = { is_child_of = root }
+					culture = culture:uyghur
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			OR = {
+				any_child = {
+					is_adult = yes
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					culture = culture:yughur
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+				any_in_list = {
+					variable = succubus_birth_children
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					NOT = { is_child_of = root }
+					culture = culture:yughur
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			OR = {
+				any_child = {
+					is_adult = yes
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					culture = culture:uriankhai
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+				any_in_list = {
+					variable = succubus_birth_children
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					NOT = { is_child_of = root }
+					culture = culture:uriankhai
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			OR = {
+				any_child = {
+					is_adult = yes
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					culture = culture:chuvash
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+				any_in_list = {
+					variable = succubus_birth_children
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					NOT = { is_child_of = root }
+					culture = culture:chuvash
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			OR = {
+				any_child = {
+					is_adult = yes
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					culture = culture:ongud
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+				any_in_list = {
+					variable = succubus_birth_children
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					NOT = { is_child_of = root }
+					culture = culture:ongud
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			OR = {
+				any_child = {
+					is_adult = yes
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					culture = culture:turkmen
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+				any_in_list = {
+					variable = succubus_birth_children
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					NOT = { is_child_of = root }
+					culture = culture:turkmen
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			OR = {
+				any_child = {
+					is_adult = yes
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					culture = { any_parent_culture_or_above = { has_cultural_pillar = heritage_turkic } }
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+				any_in_list = {
+					variable = succubus_birth_children
+					highest_held_title_tier >= tier_duchy
+					is_landed = yes
+					NOT = { is_child_of = root }
+					culture = { any_parent_culture_or_above = { has_cultural_pillar = heritage_turkic } }
+					culture != character:dol_ashina_asena.culture
+					cdol_is_succubus_trigger = yes
+				}
+			}
+		}
+		add = 1
+	}
+}
+
+dol_asena_children_reward = {
+	value = 0
+	every_child = {
+		limit = {
+			is_alive = yes
+		}
+		add = 1
+	}
+	every_in_list = {
+		variable = succubus_birth_children
+		limit = {
+			# Filter out Actual Children so that it doesn't double count
+			NOT = { is_child_of = root }
+		}
+		add = 1
+	}
+	multiply = 100
+	max = 10000
+}
+
+dol_lustful_xp_value = {
+	value = 0
+	add = scope:target.primary_title.tier
+	divide = 2
+	add = { fixed_range = { min = 0 max = 0.5 } }
+}

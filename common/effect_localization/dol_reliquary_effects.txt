@@ -1,0 +1,151 @@
+﻿dol_reliquary_addremove_boxes_effect = {
+	global = GAIN_RELIQUARY_BOX
+	global_neg = LOSE_RELIQUARY_BOX
+	first = GAIN_RELIQUARY_BOX
+	first_neg = LOSE_RELIQUARY_BOX
+	third = GAIN_RELIQUARY_BOX
+	third_neg = LOSE_RELIQUARY_BOX
+	global_past = GAIN_RELIQUARY_BOX_PAST
+	global_past_neg = LOSE_RELIQUARY_BOX_PAST
+	first_past = GAIN_RELIQUARY_BOX_PAST
+	first_past_neg = LOSE_RELIQUARY_BOX_PAST
+	third_past = GAIN_RELIQUARY_BOX_PAST	
+	third_past_neg = LOSE_RELIQUARY_BOX_PAST	
+}
+
+dol_expedition_change_risk_effect = {
+	global = GAIN_RISK
+	global_neg = LOSE_RISK
+	first = GAIN_RISK
+	first_neg = LOSE_RISK
+	third = GAIN_RISK
+	third_neg = LOSE_RISK
+	global_past = GAIN_RISK_PAST
+	global_past_neg = LOSE_RISK_PAST
+	first_past = GAIN_RISK_PAST
+	first_past_neg = LOSE_RISK_PAST
+	third_past = GAIN_RISK_PAST	
+	third_past_neg = LOSE_RISK_PAST	
+}
+
+dol_expedition_change_risk_with_base_effect = {
+	global = GAIN_RISK_BASE
+	global_neg = LOSE_RISK_BASE
+	first = GAIN_RISK_BASE
+	first_neg = LOSE_RISK_BASE
+	third = GAIN_RISK_BASE
+	third_neg = LOSE_RISK_BASE
+	global_past = GAIN_RISK_BASE_PAST
+	global_past_neg = LOSE_RISK_BASE_PAST
+	first_past = GAIN_RISK_BASE_PAST
+	first_past_neg = LOSE_RISK_BASE_PAST
+	third_past = GAIN_RISK_BASE_PAST	
+	third_past_neg = LOSE_RISK_BASE_PAST		
+}
+
+dol_expedition_change_risk_to_zero_effect = {
+	global = GAIN_RISK_ZERO
+	global_neg = LOSE_RISK_ZERO
+	first = GAIN_RISK_ZERO
+	first_neg = LOSE_RISK_ZERO
+	third = GAIN_RISK_ZERO
+	third_neg = LOSE_RISK_ZERO
+	global_past = GAIN_RISK_ZERO_PAST
+	global_past_neg = LOSE_RISK_ZERO_PAST
+	first_past = GAIN_RISK_ZERO_PAST
+	first_past_neg = LOSE_RISK_ZERO_PAST
+	third_past = GAIN_RISK_ZERO_PAST	
+	third_past_neg = LOSE_RISK_ZERO_PAST	
+}
+
+
+dol_expedition_change_risk_range_effect = {
+	global = GAIN_RISK_RANGE
+	global_neg = LOSE_RISK_RANGE
+	first = GAIN_RISK_RANGE
+	first_neg = LOSE_RISK_RANGE
+	third = GAIN_RISK_RANGE
+	third_neg = LOSE_RISK_RANGE
+	global_past = GAIN_RISK_RANGE_PAST
+	global_past_neg = LOSE_RISK_RANGE_PAST
+	first_past = GAIN_RISK_RANGE_PAST
+	first_past_neg = LOSE_RISK_RANGE_PAST
+	third_past = GAIN_RISK_RANGE_PAST	
+	third_past_neg = LOSE_RISK_RANGE_PAST		
+}
+
+
+dol_expedition_change_moves_effect = {
+	global = GAIN_MOVE
+	global_neg = LOSE_MOVE
+	first = GAIN_MOVE
+	first_neg = LOSE_MOVE
+	third = GAIN_MOVE
+	third_neg = LOSE_MOVE
+	global_past = GAIN_MOVE_PAST
+	global_past_neg = LOSE_MOVE_PAST
+	first_past = GAIN_MOVE_PAST
+	first_past_neg = LOSE_MOVE_PAST
+	third_past = GAIN_MOVE_PAST	
+	third_past_neg = LOSE_MOVE_PAST	
+}
+
+cdol_expedition_high_risk_warning_tt = {
+	global = cdol_expedition_high_risk_warning_tt
+	global_neg = cdol_expedition_high_risk_warning_tt
+	first = cdol_expedition_high_risk_warning_tt
+	first_neg = cdol_expedition_high_risk_warning_tt
+	third = cdol_expedition_high_risk_warning_tt
+	third_neg = cdol_expedition_high_risk_warning_tt
+	global_past = cdol_expedition_high_risk_warning_tt
+	global_past_neg = cdol_expedition_high_risk_warning_tt
+	first_past = cdol_expedition_high_risk_warning_tt
+	first_past_neg = cdol_expedition_high_risk_warning_tt
+	third_past = cdol_expedition_high_risk_warning_tt
+	third_past_neg = cdol_expedition_high_risk_warning_tt
+}
+
+cdol_reliquary_0101_injury_risk = {
+	global = cdol_reliquary_0101_injury_risk
+	global_neg = cdol_reliquary_0101_injury_risk
+	first = cdol_reliquary_0101_injury_risk
+	first_neg = cdol_reliquary_0101_injury_risk
+	third = cdol_reliquary_0101_injury_risk
+	third_neg = cdol_reliquary_0101_injury_risk
+	global_past = cdol_reliquary_0101_injury_risk
+	global_past_neg = cdol_reliquary_0101_injury_risk
+	first_past = cdol_reliquary_0101_injury_risk
+	first_past_neg = cdol_reliquary_0101_injury_risk
+	third_past = cdol_reliquary_0101_injury_risk
+	third_past_neg = cdol_reliquary_0101_injury_risk
+}
+
+dol_expedition_change_risk_range_with_base_effect = {
+	global = GAIN_RISK_RANGE_BASE
+	global_neg = LOSE_RISK_RANGE_BASE
+	first = GAIN_RISK_RANGE_BASE
+	first_neg = LOSE_RISK_RANGE_BASE
+	third = GAIN_RISK_RANGE_BASE
+	third_neg = LOSE_RISK_RANGE_BASE
+	global_past = GAIN_RISK_RANGE_BASE_PAST
+	global_past_neg = LOSE_RISK_RANGE_BASE_PAST
+	first_past = GAIN_RISK_RANGE_BASE_PAST
+	first_past_neg = LOSE_RISK_RANGE_BASE_PAST
+	third_past = GAIN_RISK_RANGE_BASE_PAST	
+	third_past_neg = LOSE_RISK_RANGE_BASE_PAST	
+}
+
+dol_expedition_change_risk_range_to_zero_effect = {
+	global = GAIN_RISK_RANGE_ZERO
+	global_neg = LOSE_RISK_RANGE_ZERO
+	first = GAIN_RISK_RANGE_ZERO
+	first_neg = LOSE_RISK_RANGE_ZERO
+	third = GAIN_RISK_RANGE_ZERO
+	third_neg = LOSE_RISK_RANGE_ZERO
+	global_past = GAIN_RISK_RANGE_ZERO_PAST
+	global_past_neg = LOSE_RISK_RANGE_ZERO_PAST
+	first_past = GAIN_RISK_RANGE_ZERO_PAST
+	first_past_neg = LOSE_RISK_RANGE_ZERO_PAST
+	third_past = GAIN_RISK_RANGE_ZERO_PAST	
+	third_past_neg = LOSE_RISK_RANGE_ZERO_PAST		
+}

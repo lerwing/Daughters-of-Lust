@@ -1,0 +1,90 @@
+﻿dol_drain_all_prisoners_decision = {
+	ai_check_interval = 0
+	decision_group_type = cdol
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_check_succubus_stats.dds" 
+	}
+	sort_order = 0
+
+	desc = dol_drain_all_prisoners_decision_desc
+
+	selection_tooltip = dol_drain_all_prisoners_decision_tooltip
+
+	is_shown = {
+		cdol_has_succubus_powers_trigger = yes
+		cdol_has_succubus_mastery_trigger = {
+			VALUE = cdol_drain_prisoner_succubus_mastery_level
+		}
+		NOT = { has_character_flag = concealing_succubus_identity }
+		any_prisoner = {
+			root = {
+				is_character_interaction_valid = {
+					recipient = prev
+					interaction = cdol_drain_prisoner_interaction
+				}
+			}
+			NOT = { has_character_flag = recently_drained_prisoner }
+		}
+	}
+	
+	is_valid = {
+		NOT = { cdol_has_sexual_power_trigger = { VALUE = cdol_sexual_power_maximum } }
+		custom_tooltip = {
+			text = dol_drain_all_prisoners_decision_req
+			any_prisoner = {
+				root = {
+					is_character_interaction_valid = {
+						recipient = prev
+						interaction = cdol_drain_prisoner_interaction
+					}
+				}
+				NOT = { has_character_flag = recently_drained_prisoner }
+			}
+		}
+	}
+
+	effect = {
+		custom_tooltip = dol_drain_all_prisoners_decision_tooltip
+		while = {
+			limit = { 
+				AND = {
+					NOT = { cdol_has_sexual_power_trigger = { VALUE = cdol_sexual_power_maximum } } 
+					any_prisoner = {
+						root = {
+							is_character_interaction_valid = {
+								recipient = prev
+								interaction = cdol_drain_prisoner_interaction
+							}
+						}
+						NOT = { has_character_flag = recently_drained_prisoner }
+					}
+				}
+			}
+			random_prisoner = {
+				limit = {
+					root = {
+						is_character_interaction_valid = {
+							recipient = prev
+							interaction = cdol_drain_prisoner_interaction
+						}
+					}
+					NOT = { has_character_flag = recently_drained_prisoner }
+				}
+				run_interaction = {
+					interaction = cdol_drain_prisoner_interaction
+					actor = root
+					recipient = this
+					execute_threshold = decline
+				}
+			}
+		}
+	}
+	
+	ai_potential = {
+		always = no
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}

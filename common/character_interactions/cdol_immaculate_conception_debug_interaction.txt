@@ -1,0 +1,139 @@
+﻿cdol_immaculate_conception_interaction = { # This is the debug interaction - shouldn't actually require the dynasty stuff
+    category = interaction_debug_main
+	interface_priority = 50
+    
+    desc = cdol_immaculate_conception_interaction_desc
+    use_diplomatic_range = no
+
+    is_shown = {
+        debug_only = yes
+        scope:actor = {
+		    cdol_has_succubus_powers_trigger = yes
+            NOT = { has_character_flag = concealing_succubus_identity }
+        }
+        scope:recipient = {
+		    # cdol_has_succubus_powers_trigger = no
+            is_female = yes
+            is_adult = yes # it's debug but i can't believe i forgot this.
+            NOT = { this = scope:actor }
+            NOT = { has_trait = cdol_succubus_pregnancy }
+        }
+    }
+
+	# is_highlighted = {
+        # #cdol_recent_succubus_sex_partner_is_recipient_trigger = yes
+        # scope:actor = {
+            # cdol_has_sexual_power_trigger = {
+                # VALUE = 100
+            # }
+        # }
+	# }
+
+    is_valid_showing_failures_only = {
+        #cdol_recent_succubus_sex_partner_is_recipient_trigger = yes
+        # It's a debug decision, it shouldn't cost power
+        # scope:actor = {
+            # cdol_has_sexual_power_trigger = {
+                # VALUE = 100
+            # }
+        # }
+        scope:recipient = {
+            is_pregnant = no
+            #NOT = { has_trait = futa_impregnated } # For stuff with Phaze's mods
+            # NOT = { any_owned_story = { type = futa_pregnancy_story } }
+            NOt = { has_character_flag = futa_impregnated_flag }
+        }
+    }
+
+    on_accept = {
+        scope:actor = { save_scope_as = succubus_giver }
+        scope:recipient = { save_scope_as = succubus_receiver }
+        custom_tooltip = {
+            text = succubus_immaculate_conception_interaction_tooltip
+            create_character = {
+                age = 20 # Just in case the succubus is too old
+                dynasty = none
+                random_traits = no
+                gender = male # CK3 still practices very traditional pregnancy so this is our way to get around it.
+                intrigue = 0
+                martial = 0
+                diplomacy = 0
+                stewardship = 0
+                learning = 0
+                culture = scope:succubus_giver.culture
+                faith = scope:succubus_giver.faith
+                location = scope:succubus_giver.location
+                save_scope_as = dummy_succubus
+            }        
+            scope:dummy_succubus = {
+                copy_inheritable_appearance_from = scope:succubus_giver
+                copy_traits = scope:succubus_giver
+                set_variable = { # Some nonsense so that you can't recruit them
+                    name = escaped_imprisonment_from
+                    value = scope:succubus_giver
+                    years = 20
+                }
+            }
+            create_character = {
+                age = 20
+                dynasty = none
+                random_traits = no
+                gender = female
+                intrigue = 0
+                martial = 0
+                diplomacy = 0
+                stewardship = 0
+                learning = 0
+                health = 6
+                culture = scope:succubus_receiver.culture
+                faith = scope:succubus_receiver.faith
+                location = scope:succubus_receiver.location
+                save_scope_as = dummy_wife
+            }        
+            scope:dummy_wife = {
+                copy_inheritable_appearance_from = scope:succubus_receiver
+                copy_traits = scope:succubus_receiver
+                set_variable = { # Some nonsense so that you can't recruit them
+                    name = escaped_imprisonment_from
+                    value = scope:succubus_giver
+                    years = 20
+                }
+                add_character_flag = blocked_from_leaving                
+                add_character_flag = immaculate_conception_mother
+                add_character_flag = is_immortal
+            }
+            scope:dummy_wife = {
+                marry = scope:dummy_succubus
+                make_pregnant_no_checks = {
+                     father = scope:dummy_succubus
+                }
+            }   
+            scope:dummy_succubus = { silent_disappearance_effect = yes }   
+            scope:succubus_receiver = { add_courtier = scope:dummy_wife }
+        }
+        scope:actor = {
+            cdol_lose_sexual_power_effect = {
+                VALUE = dol_miracle_birth_sexual_power_cost
+            }
+            cdol_on_ability_milk_production_effect = yes
+            hidden_effect = {
+                cdol_suspicion_counter_effect = {
+                    VALUE = cdol_drain_life_succubus_suspicion
+                }
+            }
+            show_as_tooltip = {
+                carn_had_sex_with_effect_v2 = {
+                    PARTNER = scope:recipient
+                }
+            }
+            carn_sex_scene_effect_v2 = {
+                PARTNER = scope:recipient
+            }
+            trigger_event = {
+                id = cdol_pregnancy.0001 #Pregnancy
+                days = { 2 5 }
+            }
+        }
+    }
+    auto_accept = yes
+}

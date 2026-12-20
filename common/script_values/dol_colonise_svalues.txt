@@ -1,0 +1,567 @@
+﻿dol_colonization_cost_value = {
+	if = {
+		limit = { scope:actor ?= { government_has_flag = government_is_tribal } }
+		value = {
+			value = 1000
+			desc = colonization_cost_value_base_desc
+			format = "COLONIZATION_PRESTIGE_COST_FORMAT"
+		}
+	}
+	else = {
+		value = {
+			value = 300
+			desc = colonization_cost_value_base_desc
+			format = "COLONIZATION_GOLD_COST_FORMAT"
+		}
+	}
+	if = { 
+		limit = { scope:actor = { is_ai = yes } }
+		multiply = 0.35
+	}
+}
+
+dol_colonization_herd_cost_value = {
+	value = {
+		if = {
+			limit = { scope:actor ?= { government_has_flag = government_is_nomadic } }
+			value = 250
+		}
+		else = { value = 0 }
+	}
+}
+
+dol_monthly_colonization_progress_value = {
+	value = {
+		value = 1.5
+		desc = monthly_colonization_progress_value_base_desc
+		format = "DOL_COLONIZATION_PROGRESS_VALUE_FORMAT"
+	}
+	multiply = {
+		value = 1
+		add = {
+			value = holder.stewardship
+			subtract = 8
+			multiply = 0.25
+			multiply = 100
+			divide = 10000
+			desc = monthly_colonization_progress_value_stewardship_desc
+			format = "DOL_COLONIZATION_PROGRESS_PERCENTAGE_VALUE_FORMAT"
+		}
+		add = {
+			value = holder.var:cdol_succubus_mastery_level
+			multiply = 100
+			divide = 10000
+			desc = monthly_colonization_progress_value_sexual_power_desc
+			format = "DOL_COLONIZATION_PROGRESS_PERCENTAGE_VALUE_FORMAT"
+			max = 2
+		}
+	}
+	if = {
+		limit = { has_county_modifier = dol_wasteland_afterquake_level_1_modifier }
+		subtract = {
+			value = 0.25
+			desc = dol_wasteland_afterquake_level_1_modifier_cprog_tt
+			format = "DOL_COLONIZATION_PROGRESS_VALUE_FORMAT"
+		}
+	}
+	if = {
+		limit = { has_county_modifier = dol_wasteland_afterquake_level_2_modifier }
+		subtract = {
+			value = 0.4
+			desc = dol_wasteland_afterquake_level_2_modifier_cprog_tt
+			format = "DOL_COLONIZATION_PROGRESS_VALUE_FORMAT"
+		}
+	}
+	if = {
+		limit = { has_county_modifier = dol_wasteland_afterquake_level_3_modifier }
+		subtract = {
+			value = 0.7
+			desc = dol_wasteland_afterquake_level_3_modifier_cprog_tt
+			format = "DOL_COLONIZATION_PROGRESS_VALUE_FORMAT"
+		}
+	}
+	if = {
+		limit = { has_county_modifier = dol_wasteland_epicenter_modifier }
+		subtract = {
+			value = 1
+			desc = dol_wasteland_epicenter_modifier_cprog_tt
+			format = "DOL_COLONIZATION_PROGRESS_VALUE_FORMAT"
+		}
+	}
+	if = {
+		limit = { has_county_modifier = dol_wasteland_failed_colony_modifier }
+		subtract = {
+			value = 0.25
+			desc = dol_wasteland_failed_colony_modifier_cprog_tt
+			format = "DOL_COLONIZATION_PROGRESS_VALUE_FORMAT"
+		}
+	}
+	if = {
+		limit = { title_province = { has_province_modifier = winter_mild_modifier } }
+		subtract = {
+			value = 0.25
+			desc = dol_wasteland_winter_mild_modifier_cprog_tt
+			format = "DOL_COLONIZATION_PROGRESS_VALUE_FORMAT"
+		}
+	}
+	if = {
+		limit = { title_province = { has_province_modifier = winter_normal_modifier } }
+		subtract = {
+			value = 0.35
+			desc = dol_wasteland_winter_normal_modifier_cprog_tt
+			format = "DOL_COLONIZATION_PROGRESS_VALUE_FORMAT"
+		}
+	}
+	if = {
+		limit = { title_province = { has_province_modifier = winter_harsh_modifier } }
+		subtract = {
+			value = 0.50
+			desc = dol_wasteland_winter_harsh_modifier_cprog_tt
+			format = "DOL_COLONIZATION_PROGRESS_VALUE_FORMAT"
+		}
+	}
+	if = {
+		limit = {
+			has_county_modifier = mpo_siberian_permafrost_modifier
+			holder.culture ?= {
+				NOT = { has_cultural_tradition = tradition_mpo_northern_tribes }
+			}			
+		}
+		subtract = {
+			value = 0.25
+			desc = dol_wasteland_mpo_siberian_permafrost_modifier_cprog_tt
+			format = "DOL_COLONIZATION_PROGRESS_VALUE_FORMAT"
+		}
+	}
+	# Terrain
+	if = {
+		limit = {
+			OR = {
+				AND = { # Wetlands
+					title_province = { terrain = wetlands } 
+					holder.culture = { # It's literally just one tradition.
+						NOR = { 
+							has_cultural_parameter = wetlands_hunt_success_chance
+						} 
+					}
+				}	
+				AND = { # Hills
+					title_province = { terrain = hills } 
+					holder.culture = {  # Also Desert
+						NOR = { 
+							has_cultural_parameter = hill_trait_bonuses
+							has_cultural_parameter = can_recruit_hill_specialist
+							has_cultural_parameter = hills_nomadic_cultrad_stationing_bonus
+							has_cultural_parameter = hill_farms_building_bonuses
+							has_cultural_parameter = hills_hunt_success_chance
+							has_cultural_parameter = windmills_hill_farms_unlock									
+						} 
+					}
+				}	
+				AND = { # Drylands and not desert culture
+					title_province = { terrain = jungle } 
+					holder.culture = {  # Also Desert
+						NOR = { 
+							has_cultural_parameter = jungle_stalker_trait_more_common
+							has_cultural_parameter = jungle_trait_bonuses
+							has_cultural_parameter = can_recruit_jungle_specialist
+							has_cultural_parameter = jungle_hunt_success_chance
+							has_cultural_parameter = tribal_holding_fort_level_in_jungle_bonus
+							has_cultural_parameter = castle_holding_fort_level_in_jungle_bonus									
+						} 
+					}
+				}	
+				AND = { # Drylands and not desert culture
+					title_province = { terrain = desert } 
+					holder.culture = {  # Also Desert
+						NOR = { 
+							has_cultural_parameter = resistant_to_desert_privation
+							has_cultural_parameter = drylands_hunt_success_chance
+							has_cultural_parameter = can_recruit_dry_specialist
+							has_cultural_parameter = dry_trait_bonuses
+							has_cultural_parameter = desert_warrior_trait_more_common
+							has_cultural_parameter = desert_nomadic_cultrad_stationing_bonus	
+							has_cultural_parameter = desert_hunt_success_chance		
+							has_cultural_parameter = desert_warrior_trait_is_better						
+						} 
+					}
+				}	
+				AND = { # Desert Mountains
+					title_province = { terrain = desert_mountains } 
+					holder.culture = {  
+						AND = {
+							NOR = { 
+								has_cultural_parameter = resistant_to_desert_privation
+								has_cultural_parameter = drylands_hunt_success_chance
+								has_cultural_parameter = can_recruit_dry_specialist
+								has_cultural_parameter = dry_trait_bonuses
+								has_cultural_parameter = desert_warrior_trait_more_common
+								has_cultural_parameter = desert_nomadic_cultrad_stationing_bonus	
+								has_cultural_parameter = desert_hunt_success_chance		
+								has_cultural_parameter = desert_warrior_trait_is_better						
+							} 
+							NOR = { 
+								has_cultural_parameter = mountain_trait_bonuses
+								has_cultural_parameter = can_recruit_mountain_specialist
+								has_cultural_parameter = resistant_to_mountain_privation
+								has_cultural_parameter = mountains_nomadic_cultrad_stationing_bonus
+								has_cultural_parameter = mountains_hunt_success_chance
+								has_cultural_parameter = mountain_trait_bonuses
+							} 							
+						}
+					}
+				}	
+				AND = { # Drylands and not desert culture
+					title_province = { terrain = mountains } 
+					holder.culture = {  # Also Desert
+						NOR = { 
+							has_cultural_parameter = mountain_trait_bonuses
+							has_cultural_parameter = can_recruit_mountain_specialist
+							has_cultural_parameter = resistant_to_mountain_privation
+							has_cultural_parameter = mountains_nomadic_cultrad_stationing_bonus
+							has_cultural_parameter = mountains_hunt_success_chance
+							has_cultural_parameter = mountain_trait_bonuses
+						} 
+					}
+				}	 					
+			}
+		}
+		subtract = {
+			value = 0.3
+			desc = dol_wasteland_treacherous_terrain_modifier_cprog_tt
+			format = "DOL_COLONIZATION_PROGRESS_VALUE_FORMAT"
+		}
+	}	
+	if = {
+		limit = {
+			OR = {
+				title_province = { terrain = farmlands }
+				title_province = { terrain = plains }
+				title_province = { terrain = terraced_hills }
+			}
+		}
+		add = {
+			value = 0.2
+			desc = dol_wasteland_good_terrain_modifier_cprog_tt
+			format = "DOL_COLONIZATION_PROGRESS_VALUE_FORMAT"
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				is_riverside_county = yes
+				is_lakeside_county = yes
+				is_coastal_county = yes
+			}
+		}
+		add = {
+			value = 0.2
+			desc = dol_wasteland_borders_water_modifier_cprog_tt
+			format = "DOL_COLONIZATION_PROGRESS_VALUE_FORMAT"
+		}
+	}
+	# Will have to change this when SNS comes out, but still
+	add = {
+		value = 0
+		holder = {
+			every_sub_realm_barony = {
+				limit = { 
+					county = { NOT = { has_county_modifier = dol_wasteland_county_modifier } }
+					has_holding = yes
+				}
+				add = title_province.province_size
+			}
+		}
+		add = 10
+		divide = holder.sub_realm_size
+		divide = 125
+		desc = dol_wasteland_average_development
+	}
+	if = {
+		limit = {
+			has_variable = dol_colonization_0003_var
+		}
+		add = {
+			value = 0.15
+			desc = dol_colonization_0003_buff
+		}
+	}
+	if = {
+		limit = {
+			has_variable = dol_colonization_1002_var
+		}
+		subtract = {
+			value = 0.2
+			desc = dol_colonization_1002_buff
+		}
+	}
+	min = 0.1
+}
+
+dol_concurrent_colonies_count = {
+	value = 0
+	every_owned_story = {
+		limit = {
+			story_type = story_cycle_dol_colonization
+		}
+		add = 1
+	}
+}
+
+dol_concurrent_colonies_cap = {
+	value = {
+		value = 2
+		desc = dol_concurrent_colonies_cap_base
+	}
+	if = {
+		limit = { 
+			highest_held_title_tier >= tier_empire
+		}
+		add = {
+			value = 1
+			desc = dol_concurrent_colonies_cap_empire
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				highest_held_title_tier <= tier_county
+				is_landless_adventurer = yes
+			}
+		}
+		subtract = {
+			value = 1
+			desc = dol_concurrent_colonies_cap_count
+		}
+	}
+}
+
+dol_original_culture_faith_stage = {
+	value = 1
+	if = {
+		limit = { 
+			has_variable = former_faith 
+			var:former_faith ?= holder.faith
+		}
+		add = 1
+	}
+	if = {
+		limit = { 
+			has_variable = former_culture 
+			var:former_culture ?= holder.culture
+		}
+		add = 2
+	}
+}
+
+dol_colony_completion_control_gain = {
+	value = 50
+	if = {
+		limit = { has_variable = dol_colonization_0002_control }
+		add = 5
+	}
+	if = {
+		limit = { has_variable = dol_colonization_0002_expel }
+		add = -5
+	}
+	if = {
+		limit = { has_variable = slaughtered_former_inhabitants }
+		add = 10
+	}
+	if = {
+		limit = { has_variable = autonomy_granted }
+		subtract = 7
+	}
+}
+
+dol_colony_completion_dev_gain = {
+	value = 0
+	if = {
+		limit = { has_variable = former_development }
+		add = {
+			value = var:former_development
+			multiply = 100
+			divide = 2
+			round = yes
+		}
+	}
+	if = {
+		limit = { has_variable = dol_colonization_0002_expel }
+		add = { integer_range = { min = 25 max = 60 } }
+	}
+	if = {
+		limit = { has_variable = former_pops_integrated }
+		add = { integer_range = { min = 50 max = 100 } }
+	}
+	if = {
+		limit = { has_variable = slaughtered_former_inhabitants }
+		subtract = { integer_range = { min = 50 max = 100 } }
+	}
+}
+
+dol_nuke_sexmastery_req = {
+	value = 25
+}
+
+dol_nuke_sexmastery_unlock_req = {
+	value = 200
+}
+
+# In days
+dol_spatioquake_days_min = {
+	value = 500
+	if = {
+		limit = {
+			OR = {
+				has_game_rule = cdol_spatioquake_timing_short_short
+				has_game_rule = cdol_spatioquake_timing_short_normal
+				has_game_rule = cdol_spatioquake_timing_short_long
+			}
+		}
+		subtract = 135
+	}
+	if = {
+		limit = {
+			OR = {
+				has_game_rule = cdol_spatioquake_timing_long_short
+				has_game_rule = cdol_spatioquake_timing_long_normal
+				has_game_rule = cdol_spatioquake_timing_long_long
+			}
+		}
+		add = 220
+	}
+}
+
+dol_spatioquake_days_max = {
+	value = 1500
+	if = {
+		limit = {
+			OR = {
+				has_game_rule = cdol_spatioquake_timing_short_short
+				has_game_rule = cdol_spatioquake_timing_long_short
+			}
+		}
+		subtract = 500
+	}
+	if = {
+		limit = {
+			OR = {
+				has_game_rule = cdol_spatioquake_timing_short_long
+				has_game_rule = cdol_spatioquake_timing_long_long
+			}
+		}
+		add = 500
+	}
+}
+
+dol_spatioquake_days_svalue = {
+	value = 0
+	if = {
+		limit = { has_global_variable = dol_spatioquake_days }
+		add = global_var:dol_spatioquake_days
+	}
+}
+
+dol_recent_spatioquake_cd = {
+	value = 2500
+	if = {
+		limit = {
+			OR = {
+				has_game_rule = cdol_spatioquake_timing_short_short
+				has_game_rule = cdol_spatioquake_timing_long_short
+			}
+		}
+		subtract = 1000
+	}
+	if = {
+		limit = {
+			OR = {
+				has_game_rule = cdol_spatioquake_timing_short_long
+				has_game_rule = cdol_spatioquake_timing_long_long
+			}
+		}
+		add = 1150
+	}
+}
+
+dol_spatioquake_combined_cd = {
+	value = dol_recent_spatioquake_cd
+	add = dol_spatioquake_days_svalue
+}
+
+dol_spatioquake_preparation_ward_counties_cost = {
+	value = 100
+}
+
+dol_ntls_spatioquake_ward_counties_cost_value = {
+	value = 40
+}
+
+dol_ntls_spatioquake_ward_counties_cost = {
+	value = dol_ntls_spatioquake_dampen_cost_value
+	multiply = -1
+}
+
+dol_spatioquake_preparation_remove_affected_county_cost = {
+	value = 50
+}
+
+dol_spatioquake_preparation_strike_opponent_cost = {
+	value = 200
+}
+
+dol_spatioquake_dampen_cost = {
+	value = 20
+	if = {
+		limit = { has_global_variable = dampened_counties_num }
+		add = {
+			value = global_var:dampened_counties_num
+			multiply = 5
+		}
+	}
+}
+
+dol_ntls_spatioquake_dampen_cost_value = {
+	value = 4
+	if = {
+		limit = { has_global_variable = dampened_counties_num }
+		add = {
+			value = global_var:dampened_counties_num
+			multiply = 2
+		}
+	}
+}
+
+dol_ntls_spatioquake_dampen_cost = {
+	value = dol_ntls_spatioquake_dampen_cost_value
+	multiply = -1
+}
+
+dol_nuke_opp_cost = {
+	value = 200
+	if = {
+		limit = { has_variable = dampened_counties_num }
+		add = {
+			value = var:dampened_counties_num
+			max = 4
+			multiply = 20
+		}
+	}
+}
+
+dol_ntls_nuke_opp_cost_value = {
+	value = 100
+	if = {
+		limit = { has_variable = dampened_counties_num }
+		add = {
+			value = var:dampened_counties_num
+			max = 4
+			multiply = 12
+		}
+	}
+}
+
+dol_ntls_nuke_opp_cost = {
+	value = dol_ntls_nuke_opp_cost_value
+	multiply = -1
+}

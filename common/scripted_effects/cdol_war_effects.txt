@@ -1,0 +1,131 @@
+﻿cdol_spawn_human_army_cb_effect = {
+	if = {
+		limit = { NOT = { has_character_flag = declared_depose_succubus_war } }
+		custom_tooltip = {
+			text = "cdol_human_army_spawned"
+			hidden_effect = {
+				random_list = {
+					30 = { cdol_spawn_human_army_small_effect = yes }
+					30 = { cdol_spawn_human_army_effect = yes }
+					30 = { cdol_spawn_human_army_big_effect = yes }
+					10 = {}
+				}
+			}
+		}
+		send_interface_message = {
+			title = cdol_spawn_human_army_cb_effect.notification
+			type = cdol_human_army
+			desc = cdol_spawn_human_army_cb_effect.desc
+			left_icon = this
+			right_icon = scope:defender
+		}
+	}
+}
+
+cdol_spawn_human_army_effect = {
+	spawn_army = {
+		name = cdol_human_army
+		location = scope:attacker.capital_province
+		war = scope:war
+		war_keep_on_attacker_victory = no
+		uses_supply = yes
+		inheritable = no
+		
+		levies = {
+			value = 0
+			add = war_enemy_total_strength_difference_value
+			multiply = 0.6
+			min = 0
+			max = 6000
+		}
+		men_at_arms = {
+			type = light_horsemen
+			stacks = 4
+		}
+		men_at_arms = {
+			type = armored_horsemen
+			stacks = 2
+		}
+		men_at_arms = {
+			type = light_footmen
+			stacks = 2
+		}
+		# siege
+		men_at_arms = {
+			type = mangonel
+			stacks = 2
+		}
+	}
+}
+
+cdol_spawn_human_army_big_effect = {
+	spawn_army = {
+		name = cdol_human_army
+		location = scope:attacker.capital_province
+		war = scope:war
+		war_keep_on_attacker_victory = no
+		uses_supply = yes
+		inheritable = no
+		
+		levies = {
+			value = 0
+			add = war_enemy_total_strength_difference_value
+			multiply = 0.85
+			min = 0
+			max = 6000
+		}
+		men_at_arms = {
+			type = light_horsemen
+			stacks = 5
+		}
+		men_at_arms = {
+			type = armored_horsemen
+			stacks = 3
+		}
+		men_at_arms = {
+			type = light_footmen
+			stacks = 3
+		}
+		# siege
+		men_at_arms = {
+			type = mangonel
+			stacks = 4
+		}
+	}
+}
+
+cdol_spawn_human_army_small_effect = {
+	spawn_army = {
+		name = cdol_human_army
+		location = scope:attacker.capital_province
+		war = scope:war
+		war_keep_on_attacker_victory = no
+		uses_supply = yes
+		inheritable = no
+		
+		levies = {
+			value = 0
+			add = war_enemy_total_strength_difference_value
+			multiply = 0.3
+			min = 0
+			max = 6000
+		}
+		men_at_arms = {
+			type = light_horsemen
+			stacks = 3
+		}
+		men_at_arms = {
+			type = armored_horsemen
+			stacks = 2
+		}
+		men_at_arms = {
+			type = light_footmen
+			stacks = 2
+		}
+		# siege
+		men_at_arms = {
+			type = mangonel
+			stacks = 2
+		}
+	}
+}

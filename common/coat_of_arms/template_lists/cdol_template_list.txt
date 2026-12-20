@@ -1,0 +1,29 @@
+﻿coat_of_arms_template_lists = {
+	# Root may be the set character, if in the ruler designer it will not exist yet but the saved scopes will so use them instead of checking the character
+	# scope:faith is the faith of the character, always set
+	# scope:culture is the culture of the character, always set
+	# scope:title is the primary title of the character, may be unset
+
+	cdol_succubus = {
+		100 = cdol_succubus_icon_01
+		100 = cdol_succubus_icon_01_metal
+		100 = cdol_succubus_icon_02
+		100 = cdol_succubus_icon_02_metal
+		100 = cdol_succubus_icon_03
+		100 = cdol_succubus_icon_03_metal
+		100 = cdol_succubus_icon_04
+		100 = cdol_succubus_icon_04_metal
+		100 = cdol_succubus_icon_05
+		100 = cdol_succubus_icon_05_metal
+		100 = cdol_succubus_icon_06
+		100 = cdol_succubus_icon_06_metal
+		100 = cdol_succubus_icon_07
+		100 = cdol_succubus_icon_07_metal
+		100 = cdol_succubus_icon_08
+		100 = cdol_succubus_icon_08_metal
+		100 = cdol_succubus_icon_09
+		100 = cdol_succubus_icon_09_metal
+		100 = cdol_succubus_icon_10
+		100 = cdol_succubus_icon_10_metal
+	}
+}

@@ -1,0 +1,273 @@
+﻿types InventoryTooltips
+{
+	type artifact_tooltip = widget
+	{
+		using = GeneralTooltipSetup
+		alwaystransparent = no
+
+		widget = {
+			name = "background"
+			using = DefaultTooltipBackground
+			size = { 100% 100% }
+			alwaystransparent = no
+		}
+
+		vbox = {
+			set_parent_size_to_minimum = yes
+			margin = { 20 10 }
+			margin_bottom = 20
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				margin = { 5 5 }
+				margin_bottom = 15
+
+				background = {
+					using = Background_Header
+				}
+
+				background = {
+					using = Background_Header_Pattern
+				}
+
+				hbox = {
+					layoutpolicy_horizontal = expanding
+
+					vbox = {
+						text_single = {
+							layoutpolicy_horizontal = expanding
+							name = "rarity"
+							text = "[Artifact.GetRarityAndSlotType]"
+							align = top
+							using = Font_Size_Medium
+							fonttintcolor = "[TooltipInfo.GetTintColor]"
+						}
+
+						text_single = {
+							layoutpolicy_horizontal = expanding
+							name = "title"
+							text = "[Artifact.GetNameNoTooltip]"
+							align = top
+							using = Font_Size_Big
+							fonttintcolor = "[TooltipInfo.GetTintColor]"
+						}
+					}
+
+					expand = {}
+
+					vbox = {
+						layoutpolicy_vertical = expanding
+
+						expand = {}
+
+						text_single = {
+							name = "artifact_category"
+							text = "[Artifact.GetCategory]"
+							align = right|nobaseline
+							fonttintcolor = "[TooltipInfo.GetTintColor]"
+						}
+
+						expand = {}
+					}
+				}
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				spacing = 5
+
+				hbox = { #icon, durability and effects
+					layoutpolicy_horizontal = expanding
+
+					background = {
+						layoutpolicy_horizontal = expanding
+						using = Background_Area
+						margin = { 15 0 }
+					}
+
+					vbox = {
+						layoutpolicy_vertical = expanding
+						margin_bottom = 10
+
+						icon_artifact = {
+							size = { 160 160 }
+
+							blockoverride "tooltipwidget" {}
+						}
+
+						hbox_artifact_durability = {}
+
+						expand = {}
+					}
+
+					vbox = {
+						name = "main_text"
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+						margin_top = 10
+						spacing = 5
+
+						scrollbox = {
+							# size = { 350 160 }
+							min_width = 350
+							name = "modifiers"
+							layoutpolicy_horizontal = expanding
+							layoutpolicy_vertical = expanding
+							blockoverride "scrollbox_content" {
+								hbox = {
+  									layoutpolicy_horizontal = expanding
+									text_multi = {
+										align = top|left
+										visible = "[Artifact.CanBenefitPlayer]"
+										max_width = 320
+										autoresize = yes
+										text = ARTIFACT_EFFECT
+										fonttintcolor = "[TooltipInfo.GetTintColor]"
+									}
+  									# text_multi = {}
+  									expand = {}
+								}
+								hbox = {
+  									layoutpolicy_horizontal = expanding
+									text_multi = {
+										visible = "[Not( Artifact.CanBenefitPlayer )]"
+										max_width = 320
+										autoresize = yes
+										align = top|left
+										text = ARTIFACT_EFFECT
+										default_format = "#low"
+										format_override = { P low }
+										format_override = { E low }
+										fonttintcolor = "[TooltipInfo.GetTintColor]"
+									}
+  									# text_multi = {}
+  									expand = {}
+								}	
+								# expand = {}
+							}
+							# expand = {}
+						}
+
+						hbox = {
+							name = "fallback"
+							layoutpolicy_horizontal = expanding
+
+							visible = "[Not( Artifact.CanBenefitPlayer )]"
+
+							text_multi = {
+								max_width = 300
+								autoresize = yes
+								text = "ARTIFACT_FALLBACK_EFFECT"
+								fonttintcolor = "[TooltipInfo.GetTintColor]"
+							}
+							expand = {}
+						}
+						expand = {}
+					}
+
+					expand = {}
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					spacing = 5
+
+					hbox = {
+						name = "current_holder"
+						layoutpolicy_horizontal = expanding
+
+						text_single = {
+							name = "imminent_claim"
+							visible = "[Artifact.HasImminentHouseClaim( Artifact.GetOwner.Self )]"
+							text = "IMMINENT_HOUSE_CLAIMANT"
+							max_width = 230
+							fonttintcolor = "[TooltipInfo.GetTintColor]"
+						}
+						expand = {}
+					}
+
+					hbox = {
+						layoutpolicy_horizontal = expanding
+
+						text_single = {
+							name = "owner"
+							text = "ARTIFACT_CURRENT_HOLDER"
+							max_width = 350
+							fonttintcolor = "[TooltipInfo.GetTintColor]"
+						}
+						expand = {}
+					}
+
+					hbox = {
+						name = "artifact_creator"
+						visible = "[Artifact.HasCreator()]"
+						layoutpolicy_horizontal = expanding
+
+						text_single = {
+							name = "creator"
+							text = "ARTIFACT_CREATOR"
+							max_width = 350
+							fonttintcolor = "[TooltipInfo.GetTintColor]"
+						}
+
+						expand = {}
+					}
+
+					hbox = {
+						datacontext = "[Artifact.GetAssociatedTitle]"
+						visible = "[Title.IsValid]"
+						layoutpolicy_horizontal = expanding
+
+						coa_title_tiny_crown = {
+							size = { 40 50 }
+							blockoverride "coa_tooltip" {}
+							blockoverride "coa_hover_glow_visible"
+							{
+								visible = no
+							}
+						}
+
+						text_single = {
+							name = "association"
+							text = "ARTIFACT_TITLE_ASSOCIATION"
+							fonttintcolor = "[TooltipInfo.GetTintColor]"
+						}
+						expand = {}
+					}
+
+					text_multi = {
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+
+						text = "[Artifact.GetDesc]"
+						align = left
+						autoresize = yes
+						default_format = "#F"
+						fonttintcolor = "[TooltipInfo.GetTintColor]"
+						max_width = 490
+					}
+
+					expand = {}
+				}
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				block "extra_information"
+				{
+					text_multi = {
+						visible = "[Not( Artifact.CanPlayerEquip )]"
+						text = "[Artifact.GetCanPlayerEquipDesc]"
+						max_width = 300
+						autoresize = yes
+						fonttintcolor = "[TooltipInfo.GetTintColor]"
+					}
+				}
+				expand = {}
+			}
+		}
+	} # type artifact_tooltip = widget
+}

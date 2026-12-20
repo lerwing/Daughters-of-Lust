@@ -1,0 +1,28 @@
+﻿dol_ntls_lifestyle = {
+	is_valid = {
+		# sync with dol_ntls_is_fox_spirit_trigger if any changes
+		## DO NOT use the actual scripted trigger because CK3 will throw a hissy fit.
+		# dol_ntls_is_fox_spirit_trigger = yes
+		OR = {
+			has_trait = dol_ntls_fox_spirit
+			has_trait = dol_ntls_celestial_fox
+			any_secret = { type = cdol_ntls_secret_fox }
+		}
+	}
+
+	is_highlighted = {
+		# sync with dol_ntls_is_fox_spirit_trigger if any changes
+		## DO NOT use the actual scripted trigger because CK3 will throw a hissy fit.
+		# dol_ntls_is_fox_spirit_trigger = yes
+		OR = {
+			has_trait = dol_ntls_fox_spirit
+			has_trait = dol_ntls_celestial_fox
+			any_secret = { type = cdol_ntls_secret_fox }
+		}
+	}
+
+	icon = dol_ntls_lifestyle
+
+	xp_per_level = 1000
+	base_xp_gain = 40
+}

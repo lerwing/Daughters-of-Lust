@@ -1,0 +1,18 @@
+﻿gui/cdol_map_button_widget.gui = cdol_succubus_map_widget
+gui/windows/cdol_hud_resource_bars.gui = cdol_hud_resource_bars
+gui/cdol_lactation_widget.gui = cdol_lactation_widget
+gui/cdol_fetishes_widget.gui = cdol_fetishes_widget
+gui/cdol_cheevo_button_widget.gui = cdol_cheevo_button_widget
+gui/windows/cdol_window_achievements.gui = cdol_window_achievements
+gui/finder/cdol_character_list_widget.gui = cdol_succubus_list_widget
+gui/windows/cdol_window_character_manifest.gui = cdol_window_character_manifest
+gui/pantheon_test/cdol_window_pantheon.gui = cdol_window_pantheon
+gui/pantheon_test/cdol_window_outerworld_offmap.gui = cdol_window_outerworld_offmap
+gui/dol_hud_bottom.gui = dol_hud_bottom
+gui/windows/cdol_expedition_listings.gui = find_expedition_sites_view
+
+# 0.18.6 - obsolete due to merger of all left hand sidetab into one single widget.
+# gui/cdol_expeditions_button_widget.gui = cdol_expeditions_button_widget
+# gui/pantheon_test/cdol_pantheon_button_widget.gui = cdol_pantheon_button_widget
+# gui/pantheon_test/cdol_outerworld_offmap_button_widget.gui = cdol_outerworld_offmap_button_widget
+# gui/cdol_augments_button_widget.gui = cdol_augments_button_widget

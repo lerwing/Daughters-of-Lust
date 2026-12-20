@@ -1,0 +1,1063 @@
+﻿tradition_cdol_homosexual_marriage = {
+	category = ritual
+
+	layers = {
+		0 = learning
+		1 = western
+		2 = "rec1 copy 2.dds"
+		3 = 3.dds
+		4 = greeting.dds
+	}
+	
+	can_pick = {
+		custom_tooltip = {
+			text = tradition_cdol_homosexual_marriage_samesex_lover_req
+			OR = {
+				scope:character.faith = { # Thank fuck Medieval Matriarchs and SDII "embraced" also has this param
+					has_doctrine_parameter = homosexuality_accepted
+				}
+				scope:character = {
+					OR = {
+						any_relation = {
+							type = lover
+							trigger_if = {
+								limit = { prev = { is_male = yes } }
+								this = { is_male = yes }
+							}
+							trigger_if = {
+								limit = { prev = { is_female = yes } }
+								this = { is_female = yes }
+							}					
+						}
+						any_relation = {
+							type = soulmate
+							trigger_if = {
+								limit = { prev = { is_male = yes } }
+								this = { is_male = yes }
+							}
+							trigger_if = {
+								limit = { prev = { is_female = yes } }
+								this = { is_female = yes }
+							}					
+						}						
+					}				
+				}
+			}
+		}			
+	}
+	can_pick_for_hybridization = {
+
+	}
+	
+	parameters = {
+		homosexuality_marriage_tradition_parameter = yes
+	}
+	
+	character_modifier = {
+		spouse_opinion = 10
+		attraction_opinion = 5
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_double_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOT = {
+						culture_pillar:ethos_egalitarian = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_egalitarian_desc
+				}
+			}		
+			if = {
+				limit = {
+					NOT = {
+						scope:character.faith = { # Thank fuck Medieval Matriarchs and SDII "embraced" also has this param
+							has_doctrine_parameter = homosexuality_accepted
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = not_faith_accept_homosexuality_desc
+				}
+			}				
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+	
+	ai_will_do = { value = 10 }
+}
+
+tradition_cdol_succubus_acceptance = {
+	category = societal
+
+	layers = {
+		0 = lustborne
+		1 = lustborne
+		4 = conversation.dds
+	}
+	
+	can_pick = {
+		custom_tooltip = {
+			text = tradition_cdol_succubus_acceptance_req
+			scope:character = { 
+				OR = {
+					cdol_is_succubus_trigger = yes 
+					any_close_family_member = { cdol_is_succubus_trigger = yes }
+					any_spouse = { cdol_is_succubus_trigger = yes }				
+				}
+			}
+		}			
+	}
+	can_pick_for_hybridization = {
+
+	}
+	
+	parameters = {
+		lustful_trait_more_common = yes
+		cdol_succubus_acceptance_tradition_parameter = yes
+		female_preference_inheritance = yes
+	}
+	
+	culture_modifier = {
+		cultural_acceptance_gain_mult = 0.1
+	}
+
+	character_modifier = {
+		opinion_of_female_rulers = 10
+		attraction_opinion = 10
+		fertility = 0.05
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_double_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_egalitarian = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_communal_or_egalitarian_desc
+				}
+			}
+			if = {
+				limit = { 
+					custom_tooltip = {
+						text = culture_adoption_not_succubus_tt
+						scope:character = { cdol_is_succubus_trigger = no } 
+					}
+				}
+				multiply = {
+					value = tradition_replacement_cost_factor
+					desc = culture_adoption_not_succubus_tt
+				}
+			}
+			multiply = tradition_replacement_cost_if_relevant
+		}
+
+		piety = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+
+			if = {
+				limit = {
+					scope:character.faith = {
+						OR = { 
+							has_doctrine_parameter = witchcraft_accepted
+							trait_is_virtue = cdol_succubus
+						}
+					}
+				}
+				multiply = 0
+			}
+		}
+	}
+	
+	ai_will_do = { 
+		value = 100
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						is_female = yes
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
+tradition_cdol_lustborne_warriors = {
+	category = combat
+
+	layers = {
+		0 = lustborne
+		1 = lustborne
+		4 = swords.dds
+	}
+	
+	can_pick = {
+		custom_tooltip = {
+			text = tradition_cdol_succubus_acceptance_req
+			scope:character = { 
+				OR = {
+					cdol_is_succubus_trigger = yes 
+					any_close_family_member = { cdol_is_succubus_trigger = yes }
+					any_spouse = { cdol_is_succubus_trigger = yes }										
+				}
+			}
+		}				
+	}
+	
+	parameters = {
+		cdol_succubus_prowess_buff = yes
+		has_access_to_shieldmaidens = yes
+		high_prowess_ignores_knight_restrictions = yes
+		martial_education_more_valued = yes
+	}
+	character_modifier = {
+		prowess_per_prestige_level = 1
+		accolade_glory_gain_mult = 0.1
+		martial = 2
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_double_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+						culture_pillar:ethos_egalitarian = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_egalitarian_or_communal_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						scope:character = {
+							any_courtier = {
+								count >= 5
+								prowess >= 10
+								is_adult = yes
+								NOT = {
+									can_be_knight_trigger = { ARMY_OWNER = prev }
+								}
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = courtiers_with_prowess_who_cant_be_knight_desc
+				}
+			}
+			if = {
+				limit = { scope:character = { cdol_is_succubus_trigger = no } }
+				multiply = tradition_replacement_cost_factor
+			}
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+	
+	ai_will_do = {
+		value = 150
+		if = {
+			limit = {
+				NOR = {
+					culture_pillar:ethos_egalitarian = { is_in_list = traits }
+					scope:character = {
+						NOT = {
+							can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = this }
+						}
+					}
+				}
+			}
+			multiply = 0.25
+		}
+		else_if = {
+			limit = {
+				scope:character ?= {
+					ai_has_warlike_personality = yes
+				}
+			}
+			multiply = 4
+		}
+	}
+}
+
+tradition_cdol_lust_initiations = {
+	category = ritual
+
+	layers = {
+		0 = lustborne
+		1 = lustborne
+		4 = greeting.dds
+	}
+	
+	can_pick = {
+		#custom_tooltip = {
+			#text = tradition_cdol_succubus_acceptance_req
+			#scope:character = { 
+				#OR = {
+					#cdol_is_succubus_trigger = yes 
+					#any_close_family_member = { cdol_is_succubus_trigger = yes }
+					#any_spouse = { cdol_is_succubus_trigger = yes }										
+				#}
+			#}
+		#}	
+		scope:character = { 
+			custom_tooltip = {
+				text = tradition_cdol_lust_initiations_reqs
+				OR = {
+					has_trait = lustful 
+					cdol_is_succubus_trigger = yes
+					has_character_flag = tradition_cdol_lust_initiations_allowed	
+				}
+			}
+			#any_courtier = {
+			#	count >= 5
+			#	has_trait = lustful
+			#	is_adult = yes
+			#}
+		}
+	}
+	
+	parameters = {
+		lustful_trait_more_common = yes
+		cdol_succubus_intrigue_buff = yes
+		adulthood_lust_initiation_rites = yes
+		more_frequent_feasts = yes
+		reveler_traits_more_common = yes
+		reveler_traits_more_valued = yes
+	}
+	character_modifier = {
+		intrigue_per_prestige_level = 1
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_double_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOT = {
+						scope:character.faith = {
+							OR = {
+								has_doctrine = doctrine_polygamy
+								has_doctrine = doctrine_concubines
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = cheaper_tradition_from_faith
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						scope:character = {
+							any_courtier = {
+								count >= 10
+								has_trait = lustful
+								is_adult = yes
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = not_enough_lustful_courtiers_in_court
+				}
+			}
+			if = {
+				limit = { scope:character = { cdol_is_succubus_trigger = no } }
+				multiply = tradition_replacement_cost_factor
+			}
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_cdol_lust_initiations }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+	
+	ai_will_do = {
+		value = 150
+		if = {
+			limit = {
+				scope:character ?= {
+					ai_has_warlike_personality = yes
+				}
+			}
+			multiply = 0.25
+		}
+		if = {
+			limit = { scope:character ?= { has_trait = lustful } }
+			multiply = 1.25
+		}
+	}
+}
+
+tradition_cdol_succubus_lords = {
+	category = realm
+
+	layers = {
+		0 = lustborne
+		1 = lustborne
+		4 = crown.dds
+	}
+
+	can_pick = {
+		scope:character = {
+			cdol_is_succubus_trigger = yes
+			highest_held_title_tier >= tier_kingdom
+			primary_title = {
+				NOR = {
+					has_title_law = male_only_law
+					has_title_law = male_preference_law
+				}
+			}
+			NOR = {
+				has_realm_law = male_only_law
+				has_realm_law = male_preference_law
+			}
+		}
+		NOT = { culture_tradition:tradition_cdol_succubus_primacy = { is_in_list = traits } }
+	}
+	
+	parameters = {
+		cdol_succubus_lords_sexual_tributary = yes
+		cdol_succubus_lords_succubus_renown_on_title_gain = yes
+		cdol_succubus_acceptance_tradition_parameter = yes
+		female_only_inheritance = yes
+		female_preference_inheritance = yes
+	}
+	character_modifier = {
+		monthly_piety_gain_per_legitimacy_level_add = 0.1
+		court_grandeur_baseline_add = 5
+		opinion_of_female_rulers = 20
+		opinion_of_male_rulers = -10
+	}
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_double_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					trigger_if = {
+						limit = {
+							scope:character = {
+								is_ai = no
+							}
+						}
+						NOT = {
+							any_ruler = {
+								count >= 3
+								culture = prev
+								primary_title.tier >= tier_duchy
+								is_female = yes
+								cdol_is_succubus_trigger = yes
+							}
+						}
+					}
+					trigger_else = {
+						always = yes
+					}
+				}
+				add = {
+					value = {
+						value = tradition_unfulfilled_criteria_penalty
+						multiply = 3
+					}
+					desc = three_succubus_rulers_desc
+				}
+			}
+			if = {
+				limit = { scope:character = { cdol_is_succubus_trigger = no } }
+				multiply = tradition_replacement_cost_factor
+			}
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_cdol_succubus_lords }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+	
+	ai_will_do = {
+		value = 25
+		if = {
+			limit = {
+				NOR = {
+					scope:character = {
+						is_female = yes
+					}
+				}
+			}
+			multiply = 2
+		}
+	}
+}
+
+# this really shouldn't be pickable outside of lustborne cultures.
+tradition_cdol_succubus_primacy = {
+	category = ritual
+
+	layers = {
+		0 = lustborne
+		1 = lustborne
+		4 = instrument.dds
+	}
+
+	is_shown = {
+		# Practically this means you should never see it.
+		has_cultural_tradition = tradition_cdol_succubus_primacy
+	}
+
+	can_pick = {
+		scope:character = { 
+			cdol_is_succubus_trigger = yes
+			trigger_if = {
+				limit = { is_ai = no }
+				always = no
+			}
+		}
+		# Mutually exclusive with other Isolationist
+		NOR = {
+			culture_tradition:tradition_isolationist = { is_in_list = traits }
+			culture_tradition:tradition_tgp_inward_perfection = { is_in_list = traits }
+			culture_tradition:tradition_cultural_primacy = { is_in_list = traits }
+			culture_tradition:tradition_cdol_succubus_lords = { is_in_list = traits }
+		}
+	}
+	
+	parameters = {
+		lustful_trait_more_common = yes
+		courtiers_less_likely_to_leave_same_culture_court = yes
+		dislikes_marrying_outside_of_culture = yes
+		ai_doesnt_marry_outside_culture = yes
+		less_likely_to_culture_convert = yes
+		less_plague_spread_culture = yes
+		harder_to_hybridize = yes
+
+		cdol_succubus_lords_sexual_tributary = yes
+		cdol_succubus_lords_succubus_renown_on_title_gain = yes
+		cdol_succubus_acceptance_tradition_parameter = yes
+		female_only_inheritance = yes
+		female_preference_inheritance = yes
+	}
+	culture_modifier = {
+		cultural_acceptance_gain_mult = -0.25
+	}
+	character_modifier = {
+		diplomacy_per_prestige_level = 1
+		court_grandeur_baseline_add = 5
+		different_culture_opinion = -20
+		opinion_of_different_culture = -20
+	}
+	county_modifier = {
+		monthly_control_change_when_below_baseline_add = 0.25
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = 15000
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_spiritual_communal_or_stoic_desc
+				}
+			}
+			if = {
+				limit = { scope:character = { cdol_is_succubus_trigger = no } }
+				multiply = tradition_replacement_cost_factor
+			}
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_cdol_lust_initiations }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+	
+	ai_will_do = {
+		value = 0
+		if = {
+			limit = {
+				scope:character ?= {
+					ai_has_warlike_personality = yes
+				}
+			}
+			multiply = 0.25
+		}
+		if = {
+			limit = { scope:character ?= { has_trait = lustful } }
+			multiply = 1.25
+		}
+	}
+}
+
+# Lyskorian Architecture variants
+## Lyskorian Paradises 
+### "Paradise" in the sense of a Persian walled garden, but it's also where we get the word "paradise" from in a biblical sense
+### Excuse my bad attempts at a double entendre.
+tradition_lyskorian_gardening = {
+	category = realm
+
+	layers = {
+		0 = lustborne
+		1 = lustborne
+		4 = garden_architects.dds
+	}
+
+	can_pick = {
+		custom_tooltip = {
+			text = cultrad_not_nomadic_government_type
+			scope:character = {
+				NOT = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+		}
+		# Ephemeral Grace is basically Gardening + Poety + Japanese swag
+		NOT = { culture_tradition:tradition_tgp_ephemeral_grace = { is_in_list = traits } }
+		# Basically a buffed Gardening
+		NOT = { culture_tradition:tradition_gardening = { is_in_list = traits } }
+	}
+	
+	parameters = {
+		dol_unlocks_fourth_tier_brothel = yes
+		enable_garden_duchy_building = yes
+		can_appoint_court_gardener = yes
+		can_recruit_gardeners = yes
+	}
+
+	county_modifier = {
+		prosperity_growth_factor = 0.1
+		build_speed = -0.1
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_courtly_communal_or_spiritual_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_culture_county = {
+							count >= 10
+							any_county_province = {
+								has_farming_district_or_building = yes
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = gardening_buildings_percentage_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_lyskorian_gardening }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+	
+	ai_will_do = {
+		value = 50
+		if = {
+			limit = {
+				NOT = {
+					culture_pillar:ethos_courtly = { is_in_list = traits }
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
+#### Ephemeral Grace sidegrade for Japanese
+tradition_tgp_lyskorian_gardening = {
+	category = regional
+
+	layers = {
+		0 = lustborne
+		1 = lustborne
+		4 = calligraphy.dds
+	}
+
+
+	is_shown = {
+		has_tgp_dlc_trigger = yes
+		culture_head = {
+			OR = {
+				faith = { has_doctrine = special_doctrine_immaterial_harmony }
+				has_religion = religion:shintoism_religion
+			}
+		}
+	}
+
+	can_pick = {
+		custom_tooltip = {
+			text = cultrad_not_nomadic_government_type
+			scope:character = {
+				NOT = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+		}
+		# Ephemeral Grace is basically Gardening + Poety + Japanese swag
+		# NOT = { culture_tradition:tradition_tgp_ephemeral_grace = { is_in_list = traits } }
+		# Basically a buffed Gardening
+		NOT = { culture_tradition:tradition_gardening = { is_in_list = traits } }
+	}
+	
+	parameters = {
+		dol_unlocks_fourth_tier_brothel = yes
+		stress_loss_bonus_from_harmonious_traits = yes
+		poet_trait_gives_bonuses = yes
+		poet_trait_more_common = yes
+		ai_romance_scheme_increase = yes
+		poet_trait_romance_bonuses = yes
+		can_appoint_court_gardener = yes
+		can_recruit_gardeners = yes
+	}
+
+	county_modifier = {
+		prosperity_growth_factor = 0.1
+		build_speed = -0.1
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_double_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_courtly_communal_or_spiritual_desc
+				}
+			}
+			if = {
+				limit = {
+					trigger_if = {
+						limit = {
+							scope:character = {
+								is_ai = no
+							}
+						}
+						NOT = {
+							any_ruler = {
+								count >= 3
+								culture = prev
+								primary_title.tier >= tier_county
+								has_trait = lifestyle_poet
+							}
+						}
+					}
+					trigger_else = {
+						always = no
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = rulers_with_poet_desc
+				}
+			}
+
+			if = {
+				limit = {
+					scope:character = {
+						has_variable = tradition_poetry_travel_discount
+					}
+				}
+
+				add = {
+					value = tradition_travel_discount
+					desc = tradition_travel_discount_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_tgp_lyskorian_gardening }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+	
+	ai_will_do = {
+		value = 50
+		if = {
+			# Only Courtly cultures should pick this
+			limit = { NOT = { culture_pillar:ethos_courtly = { is_in_list = traits } } }
+			multiply = 0
+		}
+		if = {
+		 	# AI should avoid stacking traditions for courtly court positions
+			limit = { culture_tradition:tradition_music_theory = { is_in_list = traits } }
+			multiply = 0.25
+		}
+	}
+}
+
+# Dummy tradition for compatibility reasons - and so that the game stops screaming at me.
+tradition_cdol_homosexual_marriage_dummy = {
+	category = ritual
+
+	layers = {
+		0 = learning
+		1 = western
+		4 = knight.dds
+	}
+	
+	is_shown = {
+		always = no
+	}
+
+	can_pick = {
+		always = no			
+	}
+	can_pick_for_hybridization = {
+
+	}
+	
+	parameters = {
+		lustful_trait_more_common = yes
+		carnm_lewd_trait_bonuses = yes
+		sd_samesex_marriage_tradition_parameter = yes
+		mz_samesex_marriage_tradition_parameter = yes
+		mz_mandatory_female_only = yes
+	}
+	
+	character_modifier = {
+	}
+	
+	cost = {
+		prestige = 999999
+	}
+	
+	ai_will_do = { value = 0 }
+}
+
+
+tradition_wasteland = {
+	category = realm
+
+	layers = {
+		0 = intrigue
+		1 = mediterranean
+		4 = noble.dds
+	}
+	
+	parameters = {
+	}
+	culture_modifier = {
+		cultural_acceptance_gain_mult = -0.99
+	}
+	character_modifier = {
+		diplomatic_range_mult = -0.999
+		
+		ai_war_chance = -0.99
+		ai_war_cooldown = 99
+	}
+	county_modifier = {
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_communal_spiritual_or_stoic_desc
+				}
+			}
+			if = {
+				limit = {
+					scope:character = {
+						any_sub_realm_county = {
+							culture = scope:character.culture
+							any_neighboring_county = {
+								culture != scope:character.culture
+								culture = {
+									cultural_acceptance = { target = scope:character.culture value >= 40 }
+								}
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = non_tolerated_cultures_desc
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						has_variable = defensive_traditionalist_discount
+						has_variable = aggressive_traditionalist_discount
+					}
+				}
+				add = {
+					value = traditionalist_discount
+					desc = traditionalist_discount_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_isolationist }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+	
+	can_pick = {
+		# Mutually exclusive with other Isolationist
+		NOR = {
+			culture_tradition:tradition_tgp_inward_perfection = { is_in_list = traits }
+			culture_tradition:tradition_cultural_primacy = { is_in_list = traits }
+		}
+	}
+
+	ai_will_do = {
+		value = 100
+		if = {
+			limit = {
+				NOT = {
+					is_divergent_culture = yes
+				}
+			}
+			multiply = 0
+		}
+		if = {
+			limit = {
+				culture_pillar:ethos_egalitarian = { is_in_list = traits }
+			}
+			multiply = 0
+		}
+	}
+}

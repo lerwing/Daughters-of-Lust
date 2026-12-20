@@ -1,0 +1,81 @@
+﻿fontfiles = {
+	name = "Milonga"
+	always_load = yes
+
+	group = {
+		languages = { "l_english" "l_french" "l_german" "l_spanish" "l_polish"}
+		files = { "fonts/DOL_Display/Milonga.ttf" "fonts/DOL_Display/Quivira.otf" "fonts/Open_Sans_Condensed/OpenSansCondensed-Bold.ttf" }
+	}
+
+	group = {
+		languages = { "l_russian" }
+		files = { "fonts/DOL_Display/KyivRegion-Regular.ttf" "fonts/DOL_Display/KyivRegion-Regular.ttf" "fonts/DOL_Display/KyivRegion-Regular.ttf" }
+	}
+
+	group = {
+		languages = { "l_simp_chinese" }
+		files = { "fonts/DOL_Display/ZCOOLKuaiLe-Regular.otf" "fonts/Open_Sans_Condensed/OpenSansCondensed-Bold.ttf" "fonts/Korean_fontset/IropkeBatangB.ttf" }
+	}
+
+	group = {
+		languages = { "l_korean" }
+		files = { "fonts/DOL_Display/Dokdo-Regular.ttf" "fonts/Open_Sans/OpenSans-SemiBold.ttf" "fonts/Noto_Sans_SC/NotoSansSC-Bold.otf" }
+	}
+
+	group = {
+		languages = { "l_japanese" }
+		files = { "fonts/DOL_Display/Stick-Regular.ttf" "fonts/Genryu_JP/GenRyuMin2JP-B.otf" "fonts/Noto_Sans_SC/NotoSansSC-Bold.otf" "fonts/Korean_fontset/IropkeBatangM.ttf" }
+	}
+}
+
+font = {
+	name = "Font_Milonga"
+
+	fontstyle = {
+		style = regular
+		fontfiles = "Milonga"
+	}
+
+	fontstyle = {
+		style = bold
+		fontfiles = "Milonga"
+	}
+
+	underlineformats = {
+		default = {
+			thickness = 1
+			offset = 0.12
+		}
+	}	
+}
+
+fontfiles = {
+	name = "DOLRunic"
+	always_load = yes
+
+	group = {
+		languages = { "l_english" "l_french" "l_german" "l_spanish" "l_polish" "l_russian" "l_simp_chinese" "l_korean" "l_japanese"}
+		files = { "fonts/DOL_Display/BabelStoneRunic.ttf" "fonts/DOL_Display/BabelStoneRunic.ttf" "fonts/DOL_Display/BabelStoneRunic.ttf" }
+	}
+}
+
+font = {
+	name = "DOLRunic"
+
+	fontstyle = {
+		style = regular
+		fontfiles = "DOLRunic"
+	}
+
+	fontstyle = {
+		style = bold
+		fontfiles = "DOLRunic"
+	}
+
+	underlineformats = {
+		default = {
+			thickness = 1
+			offset = 0.12
+		}
+	}	
+}

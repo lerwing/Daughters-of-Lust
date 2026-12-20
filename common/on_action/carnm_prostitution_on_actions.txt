@@ -1,0 +1,24 @@
+﻿carn_prostitution_yearly_maintenance_pulse = {
+	on_actions = {
+		carnm_carn_prostitution_yearly_maintenance_pulse
+	}
+}
+
+carnm_carn_prostitution_yearly_maintenance_pulse = {
+	events = {
+		carnm_tradition_events.0001 # Gain lifestyle xp from Courtesans tradition
+	}
+}
+
+carn_prostitution_random_events_pulse = {
+	on_actions = {
+		carnm_carn_prostitution_random_events_pulse
+	}
+}
+
+carnm_carn_prostitution_random_events_pulse = {
+	random_events = {
+		50 = carnm_prostitution_random_events.0001 # Woman of the People
+		100 = carnm_prostitution_random_events.0002 # Learned a secret
+	}
+}

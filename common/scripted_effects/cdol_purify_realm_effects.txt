@@ -1,0 +1,34 @@
+# ===== Purify Realm ability =====
+# Self-cast by an independent succubus ruler. root = the caster (the realm's top liege).
+cdol_purify_realm_effect = {
+	custom_tooltip = cdol_purify_realm_effect_tt
+
+	# THE WARD. Two jobs:
+	#  - Blocks succubus-bestowed plague (checked in cdol_bestow_plague_* via top_liege).
+	#  - Makes the realm immune to NEW NATURAL outbreaks (the overridden base value
+	#    recent_epidemics_outbreak_mult_value zeroes outbreak chance for purified realms).
+	# Its 5-year lifespan is also this decision's cooldown.
+	add_character_flag = { flag = cdol_realm_purified years = cdol_purify_realm_cooldown_years }
+
+	hidden_effect = {
+		every_sub_realm_county = {
+			every_county_province = {
+				# Suppress further spread (engine reads this province var in its spread formula).
+				set_variable = { name = epidemic_cooldown_general years = cdol_purify_realm_cooldown_years }
+				# Smother any outbreak ALREADY burning in the realm. There is no remove-epidemic effect,
+				# so step each down to the engine floor (minor) - its spread collapses and it burns out.
+				# Two sequential ifs walk apocalyptic -> major -> minor in a single pass.
+				every_province_epidemic = {
+					if = {
+						limit = { outbreak_intensity = apocalyptic }
+						set_epidemic_outbreak_intensity = major
+					}
+					if = {
+						limit = { outbreak_intensity = major }
+						set_epidemic_outbreak_intensity = minor
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,27 @@
+﻿cdol_is_succubus_artifact_trigger = {
+	scope:artifact ?= {
+		OR = {
+			artifact_type = cdol_succubus_horns
+			artifact_type = cdol_succubus_lock_hair
+			artifact_type = cdol_succubus_horn_throne
+			artifact_type = cdol_miscellaneous
+			artifact_type = cdol_dildo
+			# artifact_type = cdol_succubus_genealogy_book
+		}
+	}	
+}
+
+cdol_has_specific_sex_memory_trigger = {
+	any_memory = {
+		OR = {
+			has_memory_type = had_sex_giving_player_vaginal_cum_inside_consensual
+			has_memory_type = had_sex_receiving_player_vaginal_cum_inside_consensual
+			has_memory_type = had_sex_giving_player_vaginal_cum_outside_consensual
+			has_memory_type = had_sex_receiving_player_vaginal_cum_outside_consensual
+			has_memory_type = had_sex_giving_player_anal_consensual
+			has_memory_type = had_sex_receiving_player_anal_consensual
+			has_memory_type = had_sex_giving_player_oral_consensual
+			has_memory_type = had_sex_receiving_player_oral_consensual
+		}
+	}
+}

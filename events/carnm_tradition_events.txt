@@ -1,0 +1,30 @@
+﻿namespace = carnm_tradition_events
+
+#
+# 0001. Gain lifestyle xp from Courtesans tradition
+#
+
+#
+# 0001. Gain lifestyle xp from Courtesans tradition
+#
+
+carnm_tradition_events.0001 = {
+	hidden = yes
+
+	trigger = {
+		is_landed = yes
+		culture = {
+			has_cultural_parameter = carnm_prostitution_grants_lifestyle_experience
+		}
+	}
+
+	immediate = {
+		send_interface_message = {
+			title = carnm_tradition_events.0001.notification
+			type = carn_prostitute_random_event_good
+			right_icon = this
+			add_diplomacy_lifestyle_xp = miniscule_lifestyle_xp
+			add_intrigue_lifestyle_xp = miniscule_lifestyle_xp
+		}
+	}
+}

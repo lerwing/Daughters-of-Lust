@@ -1,0 +1,1067 @@
+﻿namespace = cdol_pregnancy
+
+# Succubus pregnancy - "Father" (aka the succubus that expended the sexual power)
+cdol_pregnancy.0001 = {
+    type = character_event
+	title = cdol_pregnancy.0001.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { ROOT = scope:carn_sex_partner }
+				desc = cdol_pregnancy.0001.desc.selfpreg
+			}
+			desc = cdol_pregnancy.0001.desc
+		}
+	}
+	content_source = dlc_CDOL
+	theme = pregnancy
+	override_background = { reference = bedchamber }
+	
+	trigger = {		
+		scope:succubus_receiver = {
+			NOR = {
+				has_trait = pregnant
+				# has_trait = futa_impregnated 
+				# any_owned_story = { type = futa_pregnancy_story }
+				has_trait = cdol_succubus_pregnancy
+				is_pregnant = yes
+				has_character_flag = futa_impregnated_flag
+				has_character_flag = succubus_impregnated_flag
+				has_character_flag = carn_absolute_birth_control
+			}
+			is_female = yes
+			fertility > 0
+		}		
+	}
+	
+	left_portrait = {
+ 		character = ROOT
+		animation = love
+	}
+	
+	right_portrait = {
+		trigger = { ROOT != scope:succubus_receiver }
+ 		character = scope:succubus_receiver
+		animation = love
+	}
+	
+	immediate = {
+        ROOT = { save_scope_as = succubus_giver }
+        scope:carn_sex_partner ?= { save_scope_as = succubus_receiver }
+        if = {
+        	limit = { NOT = { exists = scope:dummy_wife } }
+        	custom_tooltip = {
+            	text = succubus_immaculate_conception_tooltip
+            	create_character = {
+                	age = 20 # Just in case the succubus is too old
+                	dynasty = none
+                	random_traits = no
+                	gender = male # CK3 still practices very traditional pregnancy so this is our way to get around it.
+                	intrigue = 0
+                	martial = 0
+                	diplomacy = 0
+                	stewardship = 0
+                	learning = 0
+                	culture = scope:succubus_giver.culture
+                	faith = scope:succubus_giver.faith
+                	location = scope:succubus_giver.location
+                	save_scope_as = dummy_succubus
+            	}        
+            	scope:dummy_succubus = {
+                	copy_inheritable_appearance_from = scope:succubus_giver
+                	copy_traits = scope:succubus_giver
+                	set_variable = { # Some nonsense so that you can't recruit them
+                    	name = escaped_imprisonment_from
+                    	value = scope:succubus_giver
+                    	years = 20
+                	}
+            	}
+            	create_character = {
+                	age = 20
+                	dynasty = none
+                	random_traits = no
+                	gender = female
+                	intrigue = 0
+                	martial = 0
+                	diplomacy = 0
+                	stewardship = 0
+                	learning = 0
+                	health = 6
+                	culture = scope:succubus_receiver.culture
+                	faith = scope:succubus_receiver.faith
+                	location = scope:succubus_receiver.location
+                	save_scope_as = dummy_wife
+            	}        
+            	scope:dummy_wife = {
+                	copy_inheritable_appearance_from = scope:succubus_receiver
+                	copy_traits = scope:succubus_receiver
+                	set_variable = { # Some nonsense so that you can't recruit them
+                    	name = escaped_imprisonment_from
+                    	value = scope:succubus_giver
+                    	years = 20
+                	}
+					add_character_flag = blocked_from_leaving
+                	add_character_flag = immaculate_conception_mother
+                	add_character_flag = is_immortal
+            	}
+            	scope:dummy_wife = {
+                	marry = scope:dummy_succubus # Avoid adultery checks so that the dummy wife won't have an abortion
+                	make_pregnant_no_checks = {
+                     	father = scope:dummy_succubus
+                	}
+                	trigger_event = {
+                		id = cdol_pregnancy.0009 # Make sure the dummy wife is *dead* dead
+                		days = 291
+                	}
+            	}   
+            	scope:dummy_succubus = { silent_disappearance_effect = yes }   
+            	scope:succubus_receiver = { add_courtier = scope:dummy_wife }
+        	}	
+        }	
+		save_scope_as = succubus	# To not have to overwrite every loc and other scopes related to pregnancy, overwriting the scopes with these
+		scope:succubus_receiver = {	# To not have to overwrite every loc and other scopes related to pregnancy, overwriting the scopes with these
+			save_scope_as = lover
+		}
+		if = {
+			limit = { NOT = { has_character_flag = auterveltin_father_surrendering_custody } }
+			trigger_event = {
+				id = cdol_pregnancy.0004 #Birth
+				days = 281
+			}
+		}
+		else = {
+			scope:lover = {
+				trigger_event = {
+					id = cdol_pregnancy.0004 #Birth
+					days = 281
+				}				
+			}
+		}
+	    scope:lover = {
+		    add_trait = cdol_succubus_pregnancy
+			add_character_flag = {
+				flag = succubus_impregnated_flag
+				days = 281
+			}
+			# set_variable = {
+				# name = succubus_pregnancy_surrogate
+				# value = scope:dummy_wife
+			# }
+			create_story = {
+				type = story_succubus_pregnancy
+				save_scope_as = succubus_pregnancy_story	# Saves the story as scope, not character, just in case
+			}
+			random_owned_story = {
+				limit = {
+					story_type = story_succubus_pregnancy
+				}
+				set_variable = {
+					name = dummy_wife
+					value = scope:dummy_wife
+				}
+			}
+			if = {
+				limit = { this != scope:succubus }
+				trigger_event = {
+			    	id = cdol_pregnancy.0002 #Mother's pregancy alert
+		    	}
+		    }
+		}
+		scope:dummy_wife = {
+			remove_character_flag = birth_child_will_become_sickly
+			remove_character_flag = birth_mother_will_become_ill
+		}
+	}
+	
+	option = {
+        name = cdol_pregnancy.0001.a		
+    }
+}
+
+cdol_pregnancy.0002 = {
+    type = character_event
+	title = cdol_pregnancy.0002.title
+	desc = cdol_pregnancy.0002.desc
+	theme = pregnancy
+	override_background = { reference = bedchamber }
+	
+	left_portrait = {
+ 		character = ROOT
+		animation = pregnant
+	}
+
+	right_portrait = {
+		character = scope:succubus
+		animation = flirtation
+	}
+
+	option = {
+        name = cdol_pregnancy.0002.a
+    }
+}
+
+#cdol_pregnancy_0003 = { # Handling stuff with the surrogates # Unneeded
+#	hidden = yes
+#
+#	trigger = {
+#		AND = {
+#			exists = mother
+#			mother = {
+#				has_character_flag = immaculate_conception_mother
+#			}
+#		}
+#	}
+#
+#	immediate = {
+#		if = {
+#			limit = { scope:child = { is_female = yes } }
+#        	create_character = {
+#            	age = 0
+#            	random_traits = no
+#            	gender = female
+#            	intrigue = 0
+#            	martial = 0
+#            	diplomacy = 0
+#            	stewardship = 0
+#            	learning = 0
+#            	culture = root.culture
+#            	faith = root.faith
+#            	location = scope:mother.location
+#            	save_scope_as = actual_child
+#        	}   
+#		}
+#		if = {
+#			limit = { scope:child = { is_male = yes } }
+#        	create_character = {
+#            	age = 0
+#            	random_traits = no
+#            	gender = male
+#            	intrigue = 0
+#            	martial = 0
+#            	diplomacy = 0
+#            	stewardship = 0
+#            	learning = 0
+#            	culture = root.culture
+#            	faith = root.faith
+#            	location = scope:mother.location
+#            	save_scope_as = actual_child
+#        	}   
+#		}
+#		#scope:actual_child = {
+#			copy_inheritable_appearance_from = scope:child
+#			add_trait = cdol_cambion 
+#			add_character_flag = cdol_has_succubus_ancestry
+#			add_character_flag = actual_succubus_child
+#		}
+#	}
+#}
+
+cdol_pregnancy.0004 = { # Actually handle the spawning of the baby
+    type = character_event
+	title = cdol_pregnancy.0004.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:succubus = { has_character_flag = auterveltin_father_surrendering_custody } }
+				desc = cdol_pregnancy.0004.desc.requestedheir
+			}
+			triggered_desc = {
+				trigger = { ROOT = scope:carn_sex_partner }
+				desc = cdol_pregnancy.0004.desc.selfpreg
+			}
+			desc = cdol_pregnancy.0004.desc
+		}
+	}
+	content_source = dlc_CDOL
+	theme = pregnancy
+	override_background = { reference = bedchamber }	
+
+	left_portrait = {
+ 		character = scope:succubus
+		animation = love
+	}
+
+	lower_center_portrait = {
+		character = scope:actual_child
+	}
+
+	right_portrait = {
+		trigger = { scope:succubus != scope:succubus_receiver }
+ 		character = scope:succubus_receiver
+		animation = love
+	}
+
+	immediate = {
+		scope:dummy_wife = {
+			random_child = {
+				limit = { age = 0 }
+				save_scope_as = child
+			}
+		}
+		if = {
+			limit = { 
+				OR = {
+					scope:child = { is_female = yes } 
+					# Here so that we can always guarantee the Autervelt-requested heir to be female
+					scope:succubus = { has_character_flag = auterveltin_father_surrendering_custody }
+				}
+			}
+        	create_character = {
+            	age = 0
+            	random_traits = no
+            	gender = female
+            	intrigue = 0
+            	martial = 0
+            	diplomacy = 0
+            	stewardship = 0
+            	learning = 0
+            	dynasty = none
+            	culture = scope:child.culture
+            	faith = scope:child.faith
+            	location = scope:child.location
+            	save_scope_as = actual_child
+        	}   
+        	hidden_effect = {
+				scope:actual_child = {
+					copy_inheritable_appearance_from = scope:child
+					copy_traits = scope:child
+					#add_character_flag = cdol_has_succubus_ancestry
+					# add_character_flag = actual_succubus_child
+					change_first_name = { template_character = scope:child }
+					set_variable = {
+						name = succubus_father
+						value = scope:succubus
+					}
+					set_variable = {
+						name = succubus_mother
+						value = scope:lover
+					}
+					add_trait = cdol_succubus_child
+					urf_template_base_race_init = yes
+				}
+			}
+		}
+		else_if = {
+			limit = { scope:child = { is_male = yes } }
+        	create_character = {
+            	age = 0
+            	random_traits = no
+            	gender = male
+            	intrigue = 0
+            	martial = 0
+            	diplomacy = 0
+            	stewardship = 0
+            	learning = 0
+            	dynasty = none
+            	culture = scope:child.culture
+            	faith = scope:child.faith
+            	location = scope:child.location
+            	save_scope_as = actual_child
+        	}   
+        	hidden_effect = {
+				scope:actual_child = {
+					copy_inheritable_appearance_from = scope:child
+					copy_traits = scope:child 
+					# add_character_flag = cdol_has_succubus_ancestry
+					# add_character_flag = actual_succubus_child
+					change_first_name = { template_character = scope:child }
+					set_variable = {
+						name = succubus_father
+						value = scope:succubus
+					}
+					set_variable = {
+						name = succubus_mother
+						value = scope:lover
+					}
+					add_trait = cdol_succubus_child
+					urf_template_base_race_init = yes
+					make_trait_inactive = futa_genetic
+					make_trait_inactive = futa
+				}
+			}
+		}
+		else = { # fallback - just in case the surrogate mother disappears for some reason
+        	create_character = {
+            	age = 0
+            	random_traits = no
+            	gender_female_chance = 80
+            	intrigue = 0
+            	martial = 0
+            	diplomacy = 0
+            	stewardship = 0
+            	learning = 0
+            	dynasty = none
+            	culture = scope:lover.culture
+            	faith = scope:lover.faith
+            	location = scope:lover.location
+            	save_scope_as = actual_child
+        	} 	
+        	hidden_effect = {
+				scope:actual_child = { 
+					copy_inheritable_appearance_from = scope:lover
+					# Give some inheritable traits at least, but nerfed. Purely vanilla stuff. I'm pretty sure Carnalitas has its own seeding.
+					if = {
+						limit = { scope:lover = { has_trait = beauty_good } }
+						add_trait = beauty_good_1
+					}
+					if = {
+						limit = { scope:lover = { has_trait = beauty_bad } }
+						add_trait = beauty_bad_1
+					}
+					if = {
+						limit = { scope:lover = { has_trait = physique_good } }
+						add_trait = physique_good_1
+					}
+					if = {
+						limit = { scope:lover = { has_trait = physique_bad } }
+						add_trait = physique_bad_1
+					}
+					if = {
+						limit = { scope:lover = { has_trait = intellect_good } }
+						add_trait = intellect_good_1
+					}
+					if = {
+						limit = { scope:lover = { has_trait = intellect_bad } }
+						add_trait = intellect_bad_1
+					}
+					if = {
+						limit = { scope:lover = { has_trait = fecund } }
+						random_list = { 
+							1 = {
+								add_trait = fecund
+							}
+							1 = {}
+						}
+					}
+					if = {
+						limit = { scope:lover = { has_trait = pure_blooded } }
+						random_list = { 
+							15 = {
+								modifier = { # 340/85 gives an approx. 75% chance of inheriting pure blooded if both parents have it
+									add = 325
+									scope:succubus = { has_trait = pure_blooded }
+								}
+								add_trait = pure_blooded
+							}
+							85 = {}
+						}
+					}
+					#copy_traits = scope:lover # it copies all traits god fucking dammit
+					# add_character_flag = cdol_has_succubus_ancestry
+					# add_character_flag = actual_succubus_child
+					set_variable = {
+						name = succubus_father
+						value = scope:succubus
+					}
+					set_variable = {
+						name = succubus_mother
+						value = scope:lover
+					}
+					add_trait = cdol_succubus_child
+					urf_template_base_race_init = yes
+					if = { 
+						limit = { is_male = yes }
+						make_trait_inactive = futa_genetic
+						make_trait_inactive = futa
+					}
+					remove_trait = cdol_succubus_pregnancy # Just in case. I don't trust PDX.
+				}
+			}
+		}
+		scope:lover = {
+			remove_trait = cdol_succubus_pregnancy
+			every_owned_story = {
+				limit = {
+					story_type = story_succubus_pregnancy
+				}
+				end_story = yes
+				# More cleanup
+				var:dummy_wife ?= {
+					silent_disappearance_effect = yes
+				}
+			}
+		}
+		scope:dummy_wife ?= { silent_disappearance_effect = yes }   
+		scope:child ?= { silent_disappearance_effect = yes }   
+		if = { # handle memories
+			limit = {
+				any_child = {
+					even_if_dead = yes
+					NOT = {
+						this = scope:actual_child
+					}
+				}
+			}
+			create_character_memory = {
+				type = first_born
+				participants = {
+					child = scope:actual_child
+				}
+			}
+		}
+		else = {
+			create_character_memory = {
+				type = child_born
+				participants = {
+					child = scope:actual_child
+				}
+			}
+		}
+		scope:succubus = {
+			add_hook = {
+				target = scope:actual_child
+				type = cdol_cambion_hook
+			}
+            if = {
+                limit = { is_ai = no }
+                set_global_variable = cdol_achievements_09
+            }
+			if = {
+				limit = {
+					has_trait = cdol_succubus
+				}
+				random_list = { # Rebalancing, since there are more ways for you to get XP now.
+					5 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_matriarch 
+							value = 2
+						} 
+					}
+					65 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_matriarch 
+							value = 1
+						} 
+					}
+					30 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_matriarch 
+							value = 0
+						} 
+					}
+				}
+			}
+			if = { 
+				limit = { any_secret = { secret_type = cdol_secret_succubus } }
+				change_variable = { # Count, to increment track xp when trait is finally revealed
+					name = cdol_matriarch_count
+					add = 1
+				}
+			}	
+			# else = {
+				# if = {
+					# limit = { NOT = { has_variable = cdol_matriarch_count } }
+					# set_variable = { # Count, to increment track xp when trait is finally revealed
+						# name = cdol_matriarch_count
+						# value = 1
+					# }
+				# }
+				# else = {
+					# change_variable = { # Count, to increment track xp when trait is finally revealed
+						# name = cdol_matriarch_count
+						# add = 1
+					# }
+				# }
+			# }            
+		}
+		hidden_effect = {
+			if = {
+				limit = { NOT = { scope:actual_child.culture = scope:lover.culture } }
+				scope:actual_child = {
+					set_culture = scope:lover.culture
+				}
+			}
+			if = {
+				limit = { NOT = { scope:actual_child.faith = scope:lover.faith } }
+				scope:actual_child = {
+					set_character_faith = scope:lover.faith
+				}
+			}			
+		}		
+	}	
+
+	#NAMING WIDGET
+	widgets = {
+		widget = {
+			# is_shown = {
+				# allow_naming_on_birth_of_child_trigger = { CHILD = scope:actual_child }
+			# }
+			gui = "event_window_widget_name_child"
+			container = "dynamic_birth_name"
+			controller = name_character
+			setup_scope = { scope:actual_child = { save_scope_as = name_character_target } }
+		}
+	}
+
+	option = {
+		trigger = {
+			scope:succubus != scope:lover
+		}
+        name = {
+        	trigger = {
+        		this = scope:succubus 
+        	}
+        	text = cdol_pregnancy.0004.a
+        }
+        name = {
+        	trigger = { 
+        		OR = {
+        			scope:succubus = { has_character_flag = auterveltin_father_surrendering_custody }
+        			this = scope:lover
+        		}
+        	}
+        	text = cdol_pregnancy.0004.a.lover
+        }
+        scope:actual_child = {
+			set_mother = scope:lover
+			set_house = scope:lover.house
+        }
+        # If chosen parent is somehow unlanded, put the baby in the court of where the parent is
+        if = {
+        	limit = { 
+        		scope:lover = { 
+        			OR = {
+        				is_landless_ruler = yes
+        				is_landed = yes
+        			}
+        		} 
+        	}
+        	scope:lover = { add_courtier = scope:actual_child }
+        }
+        else = {
+        	scope:lover.location.county.holder ?= { add_courtier = scope:actual_child }
+        }
+        if = {
+        	limit = { scope:succubus = { has_character_flag = auterveltin_father_surrendering_custody } }
+        	scope:lover = { set_designated_heir_unsafe = scope:actual_child }
+        }
+	}
+
+	option = {
+        name = cdol_pregnancy.0004.b
+        trigger = { scope:succubus = { NOT = { has_character_flag = auterveltin_father_surrendering_custody } } }
+        scope:actual_child = {
+			set_mother = scope:succubus
+			set_house = scope:succubus.house
+        }
+        # If chosen parent is somehow unlanded, put the baby in the court of where the parent is
+        if = {
+        	limit = { 
+        		scope:succubus = { 
+        			OR = {
+        				is_landless_ruler = yes
+        				is_landed = yes
+        			}
+        		} 
+        	}
+        	scope:succubus = { add_courtier = scope:actual_child }
+        }
+        else = {
+        	scope:succubus.location.county.holder ?= { add_courtier = scope:actual_child }
+        }
+        # scope:succubus = { add_courtier = scope:actual_child }
+	}
+
+	after = {
+		scope:actual_child = { 
+			custom_tooltip = { 
+				text = cdol_pregnancy_0004_child_has_succubus_ancestry
+				if = { # 0.14.2 change - AI anyway, so this shouldn't really be happening for males.
+					limit = { is_female = yes } 
+					add_character_flag = cdol_has_succubus_ancestry 
+				} # end of 0.14.2 change
+				if = {
+					limit = { scope:succubus = { has_character_flag = auterveltin_father_surrendering_custody } }
+					add_trait = auterveltin_blood
+					add_character_flag = auterveltin_heir_requested
+				}
+			} 
+		}
+		scope:succubus = {
+			add_to_variable_list = {
+				name = succubus_birth_children
+				target = scope:actual_child	
+			}
+			random_owned_story ?= {
+				type = dol_succubus_story
+				add_to_variable_list = {
+					name = succubus_children
+					target = scope:actual_child
+				}
+				add_to_variable_list = {
+					name = succubus_miracle_birth_children
+					target = scope:actual_child
+				}
+			}
+		}
+		scope:lover = {
+			add_to_variable_list = {
+				name = succubus_birth_children
+				target = scope:actual_child	
+			}
+			random_owned_story ?= {
+				type = dol_succubus_story
+				add_to_variable_list = {
+					name = succubus_children
+					target = scope:actual_child
+				}
+				add_to_variable_list = {
+					name = succubus_miracle_birth_children
+					target = scope:actual_child
+				}
+			}
+		}
+		# If chosen mother is a slave, make the kid also a slave
+		hidden_effect = {
+			if = {
+				limit = { scope:actual_child.mother = { has_trait = slave } }
+				scope:actual_child.mother = {
+					random_relation ?= {
+						type = slave_owner
+						save_scope_as = mother_owner
+					}
+				}
+				# scope:actual_child = {
+					# add_trait = slave
+					# set_relation_slave_owner = scope:mother_owner
+				# }
+				carn_enslave_effect = {
+					SLAVE = scope:actual_child
+					OWNER = scope:mother_owner
+					DRAMA = no
+				}
+			}
+			if = {
+				limit = { 
+					NOT = { scope:succubus = { has_character_flag = auterveltin_father_surrendering_custody } }
+					scope:lover != scope:succubus
+				}
+				scope:lover = {
+					trigger_event = {
+						id = cdol_pregnancy.0007
+						days = 1
+					}
+				}
+			}
+		}
+	}
+}
+
+cdol_pregnancy.0005 = {
+    type = character_event
+	title = cdol_pregnancy.0005.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 
+					NOT = { has_character_flag = first_succubus_impregnation }
+				}
+				desc = cdol_pregnancy.0005.desc.first
+			}			
+			desc = cdol_pregnancy.0005.desc.intro
+		}
+		desc = cdol_pregnancy.0005.desc.main
+	}
+	cooldown = { months = 9 } # make it not too spammy if you're having a lot of sex somehow if you rejected it
+	left_portrait = {
+ 		character = ROOT
+		animation = love
+	}
+	
+	right_portrait = {
+		trigger = { ROOT != scope:carn_sex_partner }
+ 		character = scope:carn_sex_partner
+		animation = love
+	}
+	
+
+	theme = cdol_succubus
+	override_background = { reference = bedchamber }
+	
+	trigger = {		
+		cdol_has_succubus_powers_trigger = yes
+		NOT = { has_game_rule = cdol_ic_disabled }
+		NOT = { has_character_flag = concealing_succubus_identity }
+		NOT = { has_character_flag = recent_succubus_impregnation }		
+        cdol_has_sexual_power_trigger = {
+            VALUE = 100
+        }
+		scope:carn_sex_partner = {
+			NOR = {
+				has_trait = pregnant
+				# has_trait = futa_impregnated 
+				# any_owned_story = { type = futa_pregnancy_story }
+				has_trait = cdol_succubus_pregnancy
+				is_pregnant = yes
+				has_character_flag = futa_impregnated_flag
+				has_character_flag = succubus_impregnated_flag
+			}
+			is_female = yes
+			fertility > 0
+		}		
+	}
+	
+	option = {
+		name = cdol_pregnancy.0005.a
+		trigger = { cdol_has_sexual_power_trigger = { VALUE = 100 } }
+		show_as_unavailable = { always = yes }
+		add_character_flag = {
+			flag = first_succubus_impregnation
+		}
+		add_character_flag = {
+			flag = recent_succubus_impregnation
+			months = 9
+		}
+        ROOT = { save_scope_as = succubus_giver }
+        scope:carn_sex_partner ?= { save_scope_as = succubus_receiver }
+        custom_tooltip = {
+            text = succubus_immaculate_conception_tooltip
+            create_character = {
+                age = 20 # Just in case the succubus is too old
+                dynasty = none
+                random_traits = no
+                gender = male # CK3 still practices very traditional pregnancy so this is our way to get around it.
+                intrigue = 0
+                martial = 0
+                diplomacy = 0
+                stewardship = 0
+                learning = 0
+                culture = scope:succubus_giver.culture
+                faith = scope:succubus_giver.faith
+                location = scope:succubus_giver.location
+                save_scope_as = dummy_succubus
+            }        
+            scope:dummy_succubus = {
+                copy_inheritable_appearance_from = scope:succubus_giver
+                copy_traits = scope:succubus_giver
+                set_variable = { # Some nonsense so that you can't recruit them
+                    name = escaped_imprisonment_from
+                    value = scope:succubus_giver
+                    years = 20
+                }
+            }
+            create_character = {
+                age = 20
+                dynasty = none
+                random_traits = no
+                gender = female
+                intrigue = 0
+                martial = 0
+                diplomacy = 0
+                stewardship = 0
+                learning = 0
+                health = 6
+                culture = scope:succubus_receiver.culture
+                faith = scope:succubus_receiver.faith
+                location = scope:succubus_receiver.location
+                save_scope_as = dummy_wife
+            }        
+            scope:dummy_wife = {
+                copy_inheritable_appearance_from = scope:succubus_receiver
+                copy_traits = scope:succubus_receiver
+                set_variable = { # Some nonsense so that you can't recruit them
+                    name = escaped_imprisonment_from
+                    value = scope:succubus_giver
+                    years = 20
+                }
+				add_character_flag = blocked_from_leaving
+                add_character_flag = immaculate_conception_mother
+                add_character_flag = is_immortal
+                add_character_flag = has_been_offered_as_concubine # To block them from the offer courtier interaction.
+
+                marry = scope:dummy_succubus # Avoid adultery checks so that the dummy wife won't have an abortion
+                make_pregnant_no_checks = {
+                     father = scope:dummy_succubus
+                }
+            }   
+            scope:dummy_succubus = { 
+				death = {
+		 			death_reason = death_disappearance
+		 		}
+            }   
+            scope:succubus_receiver = { add_courtier = scope:dummy_wife }
+        }
+        # hidden_effect = {
+        	# carn_enslave_effect = { # Please stop fucking leaving/dying/whatever.
+            	# SLAVE = scope:dummy_wife
+            	# OWNER = scope:succubus_receiver
+            	# DRAMA = no
+        	# }
+        # }
+        ROOT = {
+        	# if = { # 0.12 LEGACIES CHANGE
+        		# limit = {
+        			# exists = dynasty 
+        			# dynasty = { has_dynasty_perk = cdol_lustborn_progeny_4 }
+        		# }
+            	# cdol_lose_sexual_power_effect = {
+                	# VALUE = 80
+            	# }        		
+        	# }
+        	# else = {
+            	cdol_lose_sexual_power_effect = {
+                	VALUE = dol_miracle_birth_sexual_power_cost
+            	}
+        	# }
+            cdol_on_ability_milk_production_effect = yes
+            hidden_effect = {
+                cdol_suspicion_counter_effect = {
+                    VALUE = cdol_drain_life_succubus_suspicion
+                }
+            }
+            # Don't need this again since this triggers through making love anyway.
+            # show_as_tooltip = {
+                # carn_had_sex_with_effect_v2 = {
+                    # PARTNER = scope:recipient
+                # }
+            # }
+            # carn_sex_scene_effect_v2 = {
+                # PARTNER = scope:recipient
+            # }
+            trigger_event = {
+                id = cdol_pregnancy.0001 #Pregnancy
+                days = { 2 5 }
+            }
+        }
+        ai_chance = { base = 100 }
+	}
+
+	option = {
+		name = cdol_pregnancy.0005.b		
+		trigger = { is_ai = no }
+        ai_chance = { base = 0 }		
+	}	
+}
+
+cdol_pregnancy.0007 = { # Actually handle the spawning of the baby
+    type = character_event
+	title = cdol_pregnancy.0007.title
+	desc = {
+		desc = cdol_pregnancy.0007.desc.opening
+		desc = board_games.0001.desc.no_counters
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:actual_child.mother ?= scope:lover }
+				desc = cdol_pregnancy.0007.desc.lover
+			}
+			triggered_desc = {
+				trigger = { scope:actual_child.mother ?= scope:succubus }
+				desc = cdol_pregnancy.0007.desc.succubus
+			}
+			desc = cdol_pregnancy.0007.desc.generic
+		}
+	}
+	content_source = dlc_CDOL
+	theme = pregnancy
+	override_background = { reference = bedchamber }	
+
+	left_portrait = {
+ 		character = scope:succubus
+		animation = love
+	}
+
+	lower_center_portrait = {
+		character = scope:actual_child
+	}
+
+	right_portrait = {
+ 		character = scope:succubus_receiver
+		animation = love
+	}
+
+	option = {
+		name = cdol_pregnancy.0007.a
+	}
+}
+
+cdol_pregnancy.0009 = {
+	hidden = yes
+	trigger = {
+		is_alive = yes
+		is_ai = yes # just in case
+	}
+	immediate = {
+		silent_disappearance_effect = yes
+	}
+}
+
+cdol_pregnancy.0010 = {
+	type = character_event
+	title = birth.9004.t
+	desc = {
+		first_valid = {
+			#If we're renaming ourself
+			triggered_desc = {
+				trigger = {
+					root = scope:child
+				}
+				desc = cdol_pregnancy.0010.desc.me
+			}
+			#If we're renaming someone else
+			triggered_desc = {
+				desc = cdol_pregnancy.0010.desc
+			}
+		}
+		
+	}
+	theme = cdol_succubus
+	content_source = dlc_CDOL
+	override_background = { reference = relaxing_room }
+	right_portrait = {
+		character = scope:child
+		animation = happiness
+	}
+	#NAMING WIDGET
+	widgets = {
+		widget = {
+			is_shown = {
+				allow_naming_on_birth_of_child_trigger = { CHILD = scope:child }
+			}
+			gui = "event_window_widget_name_child"
+			container = "dynamic_birth_name"
+			controller = name_character
+			setup_scope = {
+				scope:child = { save_scope_as = name_character_target }
+			}
+		}
+	}
+	#Go ahead
+	option = {
+		name = birth.9004.a
+	}
+	#On second though...
+	option = {
+		name = {
+			text = {
+				first_valid = {
+					#If we're renaming ourself
+					triggered_desc = {
+						trigger = { root = scope:child }
+						desc = birth.9004.b
+					}
+					#If we're renaming someone else
+					triggered_desc = {
+						desc = birth.9004.b.other
+					}
+				}
+			}
+		}
+		flavor = {
+			first_valid = {
+				#If we're renaming ourself
+				triggered_desc = {
+					trigger = { root = scope:child }
+					desc = birth.9004.b.tt
+				}
+				#If we're renaming someone else
+				triggered_desc = {
+					desc = birth.9004.b.tt.other
+				}
+			}
+		}
+		is_cancel_option = yes
+	}
+}

@@ -1,0 +1,266 @@
+﻿aspect_of_lust = {
+	# Due to code limitations and my unwillingness to touch vanilla - this is essentially
+	# Aspect of Creation with some horny and some stuff from other paths sprinkled in
+	show_in_main_hud = yes
+	is_shown = {
+		house_head ?= { 
+			government_has_flag = government_is_mandala 
+			OR = {
+				cdol_is_succubus_trigger = yes
+				dol_ntls_is_fox_spirit_trigger = yes
+			}
+		}
+	}
+	cooldown = { years = 5 }
+	#Creation First Level
+	level = {
+		#From this level to the next level
+		can_upgrade = { dol_lust_second_tier_trigger = yes }
+
+		cost = {
+			piety = mandala_aspect_piety_cost_first_level
+		}
+
+		any_house_member_modifier = {
+			monthly_learning_lifestyle_xp_gain_mult = 0.01
+		}
+
+		house_head_modifier = {
+			learning_per_piety_level = 1
+			monthly_learning_lifestyle_xp_gain_mult = 0.025
+		}
+
+		parameters = {
+			aspect_of_creation = yes
+			aspect_of_creation_01 = yes
+			aspect_of_lust = yes
+			aspect_of_lust_01 = yes
+		}
+
+		house_head_parameters = {
+			can_enact_reverence_decree = yes
+			can_enact_prosperity_decree = yes
+			aspect_of_creation_ways_to_die = yes
+			lust_5_lovers_modifier = yes
+			unlock_befriend_scheme = yes
+			improved_befriend_schemes = yes
+			can_build_in_tributaries = yes
+			unlock_coerce_contribution_scheme = yes
+		}
+
+		ai_score = {
+			value = 0
+			if = {
+				limit = { 
+					house = { has_default_house_aspiration = yes }
+				}
+				add = 1000
+			}
+			if = {
+				limit = { ai_has_economical_boom_personality = yes }
+				add = 25
+			}
+			if = {
+				limit = { has_mandala_capital_trigger = yes }
+				add = 25
+			}
+			if = {
+				limit = { cdol_is_succubus_trigger = yes }
+				add = 2500
+			}
+			if = {
+				limit = { 
+					highest_skill = intrigue
+					OR = {
+						months_from_game_start >= 1
+						highest_held_title_tier >= tier_kingdom
+					}
+				}
+				add = 26
+			}
+			if = {
+				limit = { has_mandala_aspect_trigger = yes }
+				multiply = 0
+			}
+		}
+	}
+	#Creation Second Level
+	level = {
+		#From this level to the next level
+		can_upgrade = { dol_lust_third_tier_trigger = yes }
+
+		cost = {
+			prestige = mandala_aspect_prestige_cost_second_level
+			piety = mandala_aspect_piety_cost_second_level
+		}
+
+		any_house_member_modifier = {
+			monthly_learning_lifestyle_xp_gain_mult = 0.02
+		}
+
+		house_head_modifier = {
+			learning_per_piety_level = 1
+			monthly_learning_lifestyle_xp_gain_mult = 0.05
+		}
+
+		parameters = {
+			aspect_of_creation = yes
+			aspect_of_creation_02 = yes
+			aspect_of_lust = yes
+			aspect_of_lust_02 = yes
+			births_give_piety = yes
+		}
+
+		house_head_parameters = {
+			can_enact_reverence_decree = yes
+			can_enact_prosperity_decree = yes
+			aspect_of_creation_ways_to_die = yes
+			lust_8_lovers_modifier = yes
+			unlock_befriend_scheme = yes
+			improved_befriend_schemes = yes
+			can_build_in_tributaries = yes
+			unlock_coerce_contribution_scheme = yes
+		}
+
+		ai_score = {
+			value = 25
+		}
+	}
+	#Creation Third Level
+	level = {
+		#From this level to the next level
+		can_upgrade = { dol_lust_fourth_tier_trigger = yes }
+
+		cost = {
+			prestige = mandala_aspect_prestige_cost_third_level
+			piety = mandala_aspect_piety_cost_third_level
+		}
+
+		any_house_member_modifier = {
+			monthly_learning_lifestyle_xp_gain_mult = 0.03
+		}
+
+		house_head_modifier = {
+			learning_per_piety_level = 2
+			monthly_learning_lifestyle_xp_gain_mult = 0.075
+		}
+
+		parameters = {
+			aspect_of_creation = yes
+			aspect_of_creation_03 = yes
+			aspect_of_lust = yes
+			aspect_of_lust_03 = yes
+			births_give_piety = yes
+		}
+
+		house_head_parameters = {
+			can_enact_reverence_decree = yes
+			can_enact_prosperity_decree = yes
+			aspect_of_creation_ways_to_die = yes
+			lust_12_lovers_modifier = yes
+			unlock_befriend_scheme = yes
+			improved_befriend_schemes = yes
+			can_build_in_tributaries = yes
+			unlock_coerce_contribution_scheme = yes
+		}
+
+		ai_score = {
+			value = 25
+		}
+	}
+	#Creation Fourth Level
+	level = {
+		#From this level to the next level
+		can_upgrade = { dol_lust_fifth_tier_trigger = yes }
+
+		cost = {
+			prestige = mandala_aspect_prestige_cost_fourth_level
+			piety = mandala_aspect_piety_cost_fourth_level
+		}
+
+		any_house_member_modifier = {
+			monthly_learning_lifestyle_xp_gain_mult = 0.04
+		}
+
+		house_head_modifier = {
+			learning_per_piety_level = 2
+			monthly_learning_lifestyle_xp_gain_mult = 0.1
+			max_seduce_schemes_add = 1
+			max_personal_schemes_add = 1
+		}
+
+		parameters = {
+			aspect_of_creation = yes
+			aspect_of_creation_04 = yes
+			aspect_of_lust = yes
+			aspect_of_lust_04 = yes
+			births_give_piety = yes
+		}
+
+		house_head_parameters = {
+			can_enact_reverence_decree = yes
+			can_enact_prosperity_decree = yes
+			aspect_of_creation_ways_to_die = yes
+			lust_16_lovers_modifier = yes
+			unlock_befriend_scheme = yes
+			improved_befriend_schemes = yes
+			can_build_in_tributaries = yes
+			unlock_coerce_contribution_scheme = yes
+		}
+
+		ai_score = {
+			value = 25
+		}
+	}
+	#Creation Fifth Level
+	level = {
+		cost = {
+			prestige = mandala_aspect_prestige_cost_fifth_level
+			piety = mandala_aspect_piety_cost_fifth_level
+		}
+
+		any_house_member_modifier = {
+			monthly_learning_lifestyle_xp_gain_mult = 0.05
+			max_seduce_schemes_add = 1
+			max_personal_schemes_add = 1
+		}
+
+		house_head_modifier = {
+			learning_per_piety_level = 3
+			monthly_learning_lifestyle_xp_gain_mult = 0.15
+			max_seduce_schemes_add = 1
+			max_personal_schemes_add = 1
+		}
+
+		parameters = {
+			aspect_of_creation = yes
+			aspect_of_creation_05 = yes
+			aspect_of_lust = yes
+			aspect_of_lust_05 = yes
+			births_give_piety = yes
+		}
+
+		house_head_parameters = {
+			can_enact_reverence_decree = yes
+			can_enact_prosperity_decree = yes
+			aspect_of_creation_ways_to_die = yes
+			lust_20_lovers_modifier = yes
+			unlock_befriend_scheme = yes
+			improved_befriend_schemes = yes
+			can_build_in_tributaries = yes
+			unlock_coerce_contribution_scheme = yes
+			may_override_stewardship_succession_trial = yes
+		}
+
+		ai_score = {
+			value = 25
+		}
+	}
+
+	#When we change to this Aspect
+	on_changed = {
+		mandala_change_between_aspects_effect = yes
+	}
+
+	illustration = "gfx/interface/icons/culture_pillars/carnm_ethos_erotic.dds"
+}

@@ -1,0 +1,141 @@
+﻿# 0.18
+## Spun these off into their own files so that I can git push the other stuff
+on_war_won_attacker = {
+	on_actions = {
+		dol_shambhala_bellicose_war_win
+		dol_asena_kokbori_increment
+	}
+}
+
+on_war_won_defender = {
+	on_actions = {
+		dol_shambhala_bellicose_war_loss
+	}
+}
+
+dol_asena_kokbori_increment = {
+	trigger = {
+		scope:attacker = {
+			this = character:dol_ashina_asena
+			any_owned_story = {
+				type = story_asena
+			}
+			any_character_artifact = { has_variable = asena_kokbori_sword }
+		}
+	}
+	effect = {
+		scope:attacker = { 
+			save_scope_as = winner 
+			if = {
+				limit = { NOT = { has_variable = dol_asena_kokbori_increment } }
+				set_variable = { name = dol_asena_kokbori_increment value = 1 }
+			}
+			else = {
+				change_variable = { name = dol_asena_kokbori_increment add = 1 }
+			}
+			if = {
+				limit = { var:dol_asena_kokbori_increment ?= 5 }
+				dol_create_feat_of_war_story_title_effect = { NUMBER = 1 STORY = story_asena LIST = dol_kokbori_titles TITLE = scope:new_title }
+				trigger_event = cdol_start_scenario.1381
+			}
+			else_if = {
+				limit = { var:dol_asena_kokbori_increment ?= 10 }
+				dol_create_feat_of_war_story_title_effect = { NUMBER = 2 STORY = story_asena LIST = dol_kokbori_titles TITLE = scope:new_title }
+				trigger_event = cdol_start_scenario.1381
+			}
+			else_if = {
+				limit = { var:dol_asena_kokbori_increment ?= 25 }
+				dol_create_feat_of_war_story_title_effect = { NUMBER = 3 STORY = story_asena LIST = dol_kokbori_titles TITLE = scope:new_title }
+				trigger_event = cdol_start_scenario.1381
+			}
+			else_if = {
+				limit = { var:dol_asena_kokbori_increment ?= 50 }
+				dol_create_feat_of_war_story_title_effect = { NUMBER = 4 STORY = story_asena LIST = dol_kokbori_titles TITLE = scope:new_title }
+				trigger_event = cdol_start_scenario.1381
+			}
+		}
+	}
+}
+
+dol_shambhala_bellicose_war_win = {
+	effect = {
+		scope:attacker = { save_scope_as = winner }
+		scope:defender = { save_scope_as = loser }
+		if = {
+			limit = {
+				scope:winner = {
+					any_owned_story = { type = dol_shambhala_hegemony_story }
+					has_variable = dol_shambhala_hegemony_war_progress
+				}
+			}
+			scope:winner = {
+				change_variable = {
+					name = dol_shambhala_hegemony_war_progress
+					add = {
+						value = scope:loser.primary_title.tier
+						multiply = scope:loser.primary_title.tier
+						subtract = 0.7
+						multiply = 2.718
+						divide = 1.2
+						multiply = 100
+						round = yes
+						divide = 100
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				scope:loser = {
+					any_owned_story = { type = dol_shambhala_hegemony_story }
+					has_variable = dol_shambhala_hegemony_war_progress
+				}
+			}
+			scope:loser = {
+				change_variable = {
+					name = dol_shambhala_hegemony_war_progress
+					add = {
+						value = scope:loser.primary_title.tier
+						multiply = scope:loser.primary_title.tier
+						subtract = 37
+						multiply = 2.718
+						multiply = 100
+						round = yes
+						divide = 100
+						multiply = 1.7
+					}
+				}
+			}
+		}
+	}
+}
+
+dol_shambhala_bellicose_war_loss = {
+	effect = {
+		scope:attacker = { save_scope_as = loser }
+		scope:defender = { save_scope_as = winner }
+		if = {
+			limit = {
+				scope:loser = {
+					any_owned_story = { type = dol_shambhala_hegemony_story }
+					has_variable = dol_shambhala_hegemony_war_progress
+				}
+			}
+			scope:loser = {
+				change_variable = {
+					name = dol_shambhala_hegemony_war_progress
+					add = {
+						value = scope:loser.primary_title.tier
+						multiply = scope:loser.primary_title.tier
+						subtract = 37
+						multiply = 2.718
+						multiply = 100
+						round = yes
+						divide = 100
+						multiply = 1.7
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,355 @@
+﻿cdol_start_scenario = {
+	default = cdol_start_scenario_succubus
+	categories = { tweaks cdol }
+	cdol_start_scenario_none = {}
+	cdol_start_scenario_succubus = {}
+}
+
+# 0.18
+dol_ntls_start_scenario = {
+	default = dol_ntls_start_scenario_fox
+	categories = { tweaks cdol dol_ntls }
+	dol_ntls_start_scenario_none = {}
+	dol_ntls_start_scenario_fox = {}
+}
+
+dol_ntls_succubus_exclusivity = {
+	default = dol_ntls_succubus_exclusivity_enabled
+	categories = { tweaks cdol dol_ntls }
+	dol_ntls_succubus_exclusivity_enabled = {}
+	dol_ntls_succubus_exclusivity_disabled = {}
+}
+
+dol_ntls_years_to_tail_asc_duration = {
+	default = dol_ntls_years_to_tail_asc_normal
+	categories = { tweaks cdol dol_ntls }
+	dol_ntls_years_to_tail_asc_halved = {}
+	dol_ntls_years_to_tail_asc_normal = {}
+	dol_ntls_years_to_tail_asc_doubled = {}
+}
+
+cdol_succubus_lactation = {
+	default = cdol_succubus_lactation_enabled
+	categories = { tweaks cdol }
+	cdol_succubus_lactation_disabled = {}
+	cdol_succubus_lactation_enabled = {}
+}
+
+cdol_succubus_suspicion_value = {
+	default = cdol_succubus_suspicion_default
+	categories = { tweaks cdol }
+	cdol_suspicion_never = {}
+	cdol_suspicion_very_lenient = {}
+	cdol_suspicion_lenient = {}
+	cdol_succubus_suspicion_default = {}
+	cdol_suspicion_strict = {}
+	cdol_suspicion_very_strict = {}
+}
+
+cdol_succubus_revelation_hard_mode = {
+	default = cdol_succubus_revelation_hard_mode_disabled
+	categories = { tweaks cdol }	
+	cdol_succubus_revelation_hard_mode_enabled = {}
+	cdol_succubus_revelation_hard_mode_enabled_player = {}
+	cdol_succubus_revelation_hard_mode_enabled_ai = {}
+	cdol_succubus_revelation_hard_mode_disabled = {}
+}
+
+cdol_succubus_adventurers = {
+	default = cdol_succubus_adventurers_frequent
+	categories = { tweaks cdol }
+	cdol_succubus_adventurers_never = {}
+	cdol_succubus_adventurers_very_rare = {}
+	cdol_succubus_adventurers_rare = {}
+	cdol_succubus_adventurers_occasional = {}
+	cdol_succubus_adventurers_frequent = {}
+	cdol_succubus_adventurers_apocalyptic = {}
+}
+
+cdol_demonology = {
+	default = cdol_demonology_enabled
+	categories = { tweaks cdol }	
+	cdol_demonology_disabled = {}
+	cdol_demonology_enabled = {}
+}
+
+cdol_game_setting = {
+	default = cdol_game_setting_vanilla
+	categories = { tweaks cdol cdol_compat }	
+	cdol_game_setting_vanilla = {}
+	cdol_game_setting_tc = {}
+}
+
+cdol_passive_succubus_transformation = {
+	default = cdol_passive_succubus_transformation_enabled
+	categories = { tweaks cdol }
+	cdol_passive_succubus_transformation_enabled = {}
+	cdol_passive_succubus_transformation_disabled = {}
+}
+
+cdol_passive_age_sus_tick = {
+	default = cdol_passive_age_sus_tick_disabled
+	categories = { tweaks cdol }	
+	cdol_passive_age_sus_tick_enabled = {}
+	cdol_passive_age_sus_tick_disabled = {}
+}
+
+cdol_asena_power = {
+	default = cdol_asena_power_default
+	categories = { tweaks cdol }	
+	cdol_asena_power_default = {}
+	cdol_asena_power_nerfed = {}
+}
+
+cdol_humours_resonance = {
+	default = cdol_humours_resonance_disabled
+	categories = { tweaks cdol }	
+	# cdol_humours_resonance_enabled = {}
+	# cdol_humours_resonance_enabled_noviz = {}
+	cdol_humours_resonance_disabled = {}
+}
+
+# 0.16 - Epidemics
+cdol_carn_dt_epidemics = {
+	default = cdol_carn_dt_epidemics_enabled
+	categories = { tweaks cdol }	
+	cdol_carn_dt_epidemics_enabled = {}
+	cdol_carn_dt_epidemics_disabled = {}
+}
+
+# 0.18.6 - optional cambion-ination
+cdol_cambion_creation = {
+	default = cdol_cambion_creation_enabled
+	categories = { tweaks cdol }	
+	cdol_cambion_creation_enabled = {}
+	cdol_cambion_creation_disabled = {}
+}
+
+# 0.15 - new game rule for cambion negative traits
+cdol_cambion_negative = {
+	default = cdol_cambion_negative_enabled
+	categories = { tweaks cdol }	
+	cdol_cambion_negative_enabled = {}
+	cdol_cambion_negative_disabled = {}
+}
+
+# 0.15 - new game rule governing heresies
+# Not needed with BGA
+# cdol_heresy_timer = {
+	# default = cdol_heresy_timer_very_long
+	# categories = { tweaks cdol }	
+	# cdol_heresy_timer_disabled = {}
+	# cdol_heresy_timer_default = {}
+	# cdol_heresy_timer_long = {}
+	# cdol_heresy_timer_very_long = {}
+	# cdol_heresy_timer_astronomically_long = {}
+	# cdol_heresy_timer_ridiculously_long = {}
+# }
+
+# 0.15 - Arwa al-Sulayhi fasttrack governing
+
+cdol_arwa_content = {
+	default = cdol_arwa_content_enabled
+	categories = { tweaks cdol }	
+	cdol_arwa_content_enabled = {}
+	cdol_arwa_content_disabled = {}
+}
+
+dol_religions_scatter = {
+	default = dol_religions_scatter_disabled
+	categories = { tweaks cdol }	
+	dol_religions_scatter_disabled = {
+		flag = GG_cannot_change_rule
+	}
+	dol_religions_scatter_enabled = {
+		flag = GG_cannot_change_rule
+	}
+}
+
+cdol_khadimiyya_alignment = {
+	default = cdol_khadimiyya_alignment_default
+	categories = { tweaks cdol }	
+	cdol_khadimiyya_alignment_default = {}
+	cdol_khadimiyya_alignment_own_hof = {}
+	cdol_khadimiyya_alignment_zandaqa = {}
+}
+
+cdol_ic = {
+	default = cdol_ic_enabled
+	categories = { tweaks cdol }
+	cdol_ic_disabled = {
+	}
+	cdol_ic_enabled = {
+	}
+}
+
+cdol_ic_target = {
+	default = cdol_ic_target_forbid_self
+	categories = { tweaks cdol }
+	cdol_ic_target_allow_self = {}
+	cdol_ic_target_forbid_self = {}
+}
+
+cdol_outerworld = {
+	default = cdol_outerworld_enabled
+	categories = { tweaks cdol cdol_outerworld }	
+	cdol_outerworld_disabled = {
+		flag = GG_cannot_change_rule
+	}
+	cdol_outerworld_enabled = {
+		flag = GG_cannot_change_rule
+	}
+}
+
+cdol_outerworld_sp = {
+	default = cdol_outerworld_sp_enabled
+	categories = { tweaks cdol cdol_outerworld }	
+	cdol_outerworld_sp_disabled = {
+		flag = GG_cannot_change_rule
+	}
+	cdol_outerworld_sp_enabled = {
+		flag = GG_cannot_change_rule
+	}
+}
+
+cdol_outerworld_phase_progress = {
+	default = cdol_outerworld_phase_progress_default
+	categories = { tweaks cdol cdol_outerworld }	
+	cdol_outerworld_phase_progress_half = {
+	}
+	cdol_outerworld_phase_progress_default = {
+	}
+	cdol_outerworld_phase_progress_more = {
+	}
+	cdol_outerworld_phase_progress_doubled = {
+	}
+}
+
+cdol_outerworld_phase_limit = {
+	default = cdol_outerworld_phase_limit_default
+	categories = { tweaks cdol cdol_outerworld }	
+	cdol_outerworld_phase_limit_half = {
+	}
+	cdol_outerworld_phase_limit_default = {
+	}
+	cdol_outerworld_phase_limit_more = {
+	}
+}
+
+# 0.18
+cdol_poi_holy_site = {
+	default = cdol_poi_holy_site_enabled
+	categories = { tweaks cdol }	
+	cdol_poi_holy_site_disabled = {
+		flag = GG_cannot_change_rule
+	}
+	cdol_poi_holy_site_enabled = {
+		flag = GG_cannot_change_rule
+	}
+}
+
+cdol_poi_expedition = {
+	default = cdol_poi_expedition_enabled
+	categories = { tweaks cdol cdol_rne }	
+	cdol_poi_expedition_disabled = {
+		flag = GG_cannot_change_rule
+	}
+	cdol_poi_expedition_enabled = {
+		flag = GG_cannot_change_rule
+	}
+}
+# 0.18 end
+
+cdol_expedition_site_cap = {
+	default = cdol_expedition_site_cap_default
+	categories = { tweaks cdol cdol_rne }	
+	cdol_expedition_site_cap_none = {
+	}	
+	cdol_expedition_site_cap_less = {
+	}
+	cdol_expedition_site_cap_default = {
+	}
+	cdol_expedition_site_cap_more = {
+	}
+	cdol_expedition_site_cap_much_more = {
+	}
+	cdol_expedition_site_cap_uncapped = {
+	}	
+}
+
+cdol_expedition_site_expedition_count = {
+	default = cdol_expedition_site_expedition_count_default
+	categories = { tweaks cdol cdol_rne }	
+	cdol_expedition_site_expedition_count_much_less = {
+	}	
+	cdol_expedition_site_expedition_count_less = {
+	}
+	cdol_expedition_site_expedition_count_default = {
+	}
+	cdol_expedition_site_expedition_count_more = {
+	}
+	cdol_expedition_site_expedition_count_much_more = {
+	}
+	cdol_expedition_site_expedition_count_uncapped = {
+	}	
+}
+
+cdol_expedition_site_expedition_cooldown = {
+	default = cdol_expedition_site_expedition_cooldown_default
+	categories = { tweaks cdol cdol_rne }	
+	cdol_expedition_site_expedition_cooldown_none = {
+	}	
+	cdol_expedition_site_expedition_cooldown_muchmuch_less = {
+	}
+	cdol_expedition_site_expedition_cooldown_much_less = {
+	}
+	cdol_expedition_site_expedition_cooldown_less = {
+	}
+	cdol_expedition_site_expedition_cooldown_default = {
+	}
+	cdol_expedition_site_expedition_cooldown_more = {
+	}
+	cdol_expedition_site_expedition_cooldown_much_more = {
+	}	
+	cdol_expedition_site_expedition_cooldown_muchmuch_more = {
+	}
+}
+
+# 0.19.4
+dol_succubus_artifact_availability = {
+	default = dol_succubus_artifact_availability_all
+	categories = { tweaks cdol cdol_rne }	
+	dol_succubus_artifact_availability_succonly = {
+	}
+	dol_succubus_artifact_availability_all = {
+	}
+}
+# 0.19
+cdol_augments_fail_chance = {
+	default = cdol_augments_fail_chance_enabled
+	categories = { tweaks cdol dol_aug }	
+	cdol_augments_fail_chance_disabled = {
+	}
+	cdol_augments_fail_chance_enabled = {
+	}
+}
+
+# 0.20
+cdol_spatioquake_timing = {
+	default = cdol_spatioquake_timing_default
+	categories = { tweaks cdol dol_spatioquake }	
+	cdol_spatioquake_timing_short_short = {
+	}
+	cdol_spatioquake_timing_short_normal = {
+	}
+	cdol_spatioquake_timing_short_long = {
+	}
+	cdol_spatioquake_timing_default = {
+	}
+	cdol_spatioquake_timing_long_short = {
+	}
+	cdol_spatioquake_timing_long_normal = {
+	}
+	cdol_spatioquake_timing_long_long = {
+	}
+}

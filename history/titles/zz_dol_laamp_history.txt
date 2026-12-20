@@ -1,0 +1,81 @@
+﻿# d_libuses_second_life = { 
+	# 745.1.1 = {
+		# liege = 0
+		# holder = cdol_libuse 
+		# government = landless_adventurer_government
+		# succession_laws = { landless_adventurer_succession_law }
+		# effect = {
+			# create_landless_adventurer_title_history_effect = yes
+			# set_variable = { name = adventurer_creation_reason value = flag:historical }
+			# # destroy_landless_title_no_dlc_effect = { DATE = 745.1.1 }
+		# }
+	# }
+	# 867.1.1 = {
+		# effect = {
+			# # destroy_landless_title_no_dlc_effect = { DATE = 867.1.1 }
+		# }
+	# }
+	# 1066.9.15 = {
+		# effect = {
+			# # destroy_landless_title_no_dlc_effect = { DATE = 1066.9.15 }
+		# }
+	# }
+	# 1178.10.1 = {
+		# effect = {
+			# # destroy_landless_title_no_dlc_effect = { DATE = 1178.10.1 }
+		# }
+	# }
+	# 3000.1.1 = {
+		# holder = 0
+	# }
+# }
+
+d_asena_celestial_wolves = { 
+	400.1.1 = {
+		liege = 0
+		holder = dol_ashina_asena 
+		government = landless_adventurer_government
+		succession_laws = { landless_adventurer_succession_law }
+		effect = {
+			create_landless_adventurer_title_history_effect = yes
+			set_variable = { name = adventurer_creation_reason value = flag:historical }
+			set_coa = d_asena_celestial_wolves
+			# destroy_landless_title_no_dlc_effect = { DATE = 400.1.1 }
+		}
+	}
+	867.1.1 = {
+		effect = {
+			# destroy_landless_title_no_dlc_effect = { DATE = 867.1.1 }
+		}
+	}
+	1066.9.15 = {
+		effect = {
+			holder = { save_scope_as = asena }
+			# destroy_landless_title_no_dlc_effect = { DATE = 1066.9.15 }
+
+		}
+	}
+	1178.10.1 = {
+		effect = {
+			# destroy_landless_title_no_dlc_effect = { DATE = 1178.10.1 }
+		}
+	}
+	3000.1.1 = {
+		holder = 0
+	}
+}
+
+# nonsense landless "county" to let you actually be able to select Asena on bookmark if you have neither KOTS or RTP
+c_suyab_holdings = {
+	400.1.1 = {
+		liege = 0
+		holder = dol_ashina_asena 
+	}
+}
+
+# c_vysehrad_holdings = { 
+	# 745.1.1 = {
+		# liege = 0
+		# holder = cdol_libuse 
+	# }
+# }

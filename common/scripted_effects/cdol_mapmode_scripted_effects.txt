@@ -1,0 +1,130 @@
+﻿cdol_mapmode_coloring = {
+	every_county = {
+		if = {
+			limit = {
+				holder = {
+					has_trait = cdol_succubus
+				}
+			}
+			every_county_province = {
+				barony = { set_color_from_title = title:d_cdol_succrealm_public }
+			}
+		}
+		else_if = {
+			limit = {
+				holder = {
+					any_secret = { secret_type = cdol_secret_succubus }
+				}
+			}
+			every_county_province = {
+				barony = { set_color_from_title = title:d_cdol_succrealm_hidden }
+			}
+		}
+		else_if = {
+			limit = {
+				any_county_province = {
+					any_character_in_location = { cdol_is_succubus_trigger = yes }
+				}
+			}
+			every_county_province = {
+				barony = { set_title_color = { 3 230 240 } }
+			}
+		}
+		# Debug only - do not activate on final build
+		# else_if = {
+			# limit = {
+				# holder = {
+					# has_character_flag = cdol_has_succubus_ancestry
+				# }
+			# }
+			# every_county_province = {
+				# barony = { set_color_from_title = title:k_bohemia }
+			# }
+		# }
+		else = {
+			every_county_province = {
+				barony = { set_color_from_title = title:d_cdol_succrealm_not }
+			}
+		}
+	}
+}
+
+cdol_expeditions_mapmode_coloring = {
+	every_province = {		
+		if = {
+			limit = { 
+				has_province_modifier = dol_expedition_cooldown 
+				NOT = { has_province_modifier = dol_permanent_relic_site }
+			}
+			barony = { set_color_from_title = title:d_cdol_succrealm_public }
+		}	
+		else_if = {
+			limit = { has_province_modifier = dol_permanent_relic_site }
+			barony = { set_color_from_title = title:d_cdol_succrealm_hidden }
+		}			
+		else_if = {
+			limit = { has_province_modifier = dol_expedition_site_modifier }
+			barony = { set_color_from_title = title:d_dol_expedition_available }
+		}		
+		else_if = {
+			limit = {
+				is_target_in_global_variable_list = {
+					name = dol_exhausted_sites_list
+					target = this
+				}
+			}
+			barony = { set_title_color = { 3 3 3 } }
+		}
+		else = {
+			barony = { set_color_from_title = title:d_cdol_succrealm_not }
+		}
+	}
+}
+
+cdol_expeditions_ruintype_mapmode_coloring = {
+	every_province = {		
+		if = {
+			limit = { 
+				var:dol_ruins_type ?= flag:court
+			}
+			barony = { set_color_from_title = title:d_dol_expedition_diplo }
+		}	
+		else_if = {
+			limit = { 
+				var:dol_ruins_type ?= flag:armory
+			}
+			barony = { set_color_from_title = title:d_cdol_succrealm_public }
+		}			
+		else_if = {
+			limit = { 
+				var:dol_ruins_type ?= flag:urban
+			}
+			barony = { set_color_from_title = title:d_dol_expedition_stewardship }
+		}		
+		else_if = {
+			limit = {
+				var:dol_ruins_type ?= flag:prison
+			}
+			barony = { set_color_from_title = title:d_cdol_succrealm_hidden }
+		}
+		else_if = {
+			limit = {
+				var:dol_ruins_type ?= flag:archive
+			}
+			barony = { set_color_from_title = title:d_dol_expedition_learning }
+		}
+		else_if = {
+			limit = {
+				var:dol_ruins_type ?= flag:outpost
+			}
+			barony = { set_color_from_title = title:d_dol_expedition_generic }
+		}
+		else_if = {
+			limit = {
+				var:dol_ruins_type ?= flag:generic
+			}
+			barony = { set_color_from_title = title:d_dol_expedition_available }
+		}
+		else = { barony = { set_title_color = { 3 3 3 } } }
+	}
+}

@@ -1,0 +1,114 @@
+﻿carn_on_sex = {
+	on_actions = {
+		dol_ntls_sex_pulse
+	}
+}
+
+dol_ntls_sex_pulse = {
+	trigger = {
+		dol_ntls_is_fox_spirit_trigger = yes
+		# NOT = { has_character_flag = dol_ntls_sex_essence_cd }
+	}
+	effect = {
+		if = {
+			limit = { NOT = { has_character_flag = dol_ntls_sex_essence_cd } }
+			send_interface_message = {
+				title = dol_ntls_sex_essence_cd.notification
+				type = dol_ntls_event_good
+				left_icon = this
+				add_character_flag = {
+					flag = dol_ntls_sex_essence_cd
+					days = dol_ntls_essence_sex_regen_cd
+				}
+				dol_ntls_change_essence_effect = { VALUE = dol_ntls_essence_sex_regen }
+			}
+		}
+		# If you choose to be able to be both, prioritise the succubus drain.
+		if = {
+			limit = { cdol_is_succubus_trigger = no }
+			trigger_event = {
+				id = dol_ntls.0101
+				delayed = yes
+			}
+		}
+	}
+	# events = {
+		# #delay = { days = 1 }
+	# }
+}
+
+####
+
+on_set_relation_lover = {
+	on_actions = {
+		dol_ntls_on_set_relation_lover
+		dol_tgp_on_set_relation_lover
+		dol_lustful_xp_on_set_relation_lover
+	}
+}
+
+on_remove_relation_lover = {
+	on_actions = {
+		dol_ntls_on_remove_relation_lover
+		dol_tgp_on_remove_relation_lover
+	}
+}
+
+dol_ntls_on_set_relation_lover = {
+	effect = {
+		root = { dol_ntls_refresh_libidinist_perk_effect = yes }
+		scope:target = { dol_ntls_refresh_libidinist_perk_effect = yes }
+	}
+}
+
+dol_ntls_on_remove_relation_lover = {
+	effect = {
+		root = { dol_ntls_refresh_libidinist_perk_effect = yes }
+		scope:target = { dol_ntls_refresh_libidinist_perk_effect = yes }
+	}
+}
+
+dol_tgp_on_set_relation_lover = {
+	trigger = {
+		exists = house
+		root.house = { has_house_aspiration_parameter = aspect_of_lust }
+		root = root.house.house_head
+	}
+	effect = {
+		remove_character_modifier = cdol_tgp_libidinist_aspect
+		add_character_modifier = cdol_tgp_libidinist_aspect
+	}
+}
+
+dol_tgp_on_remove_relation_lover = {
+	trigger = {
+		exists = house
+		root.house = { has_house_aspiration_parameter = aspect_of_lust }
+		root = root.house.house_head
+	}
+	effect = {
+		remove_character_modifier = cdol_tgp_libidinist_aspect
+		add_character_modifier = cdol_tgp_libidinist_aspect
+	}
+}
+
+dol_lustful_xp_on_set_relation_lover = {
+	trigger = {
+		OR = {
+			has_trait = seducer
+			# Elf Destiny
+			# has_trait = passionate
+			# has_trait = passionate_valar
+		}
+	}
+	effect = {
+		if = {
+			limit = { has_trait = seducer }
+			add_trait_xp = {
+				trait = seducer
+				track = seduction
+				value = dol_lustful_xp_value
+			}
+		}
+	}
+}

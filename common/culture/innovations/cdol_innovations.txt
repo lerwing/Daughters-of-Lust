@@ -1,0 +1,67 @@
+﻿@weapons_and_armor_02 = "gfx/interface/icons/culture_innovations/innovation_weapons_and_armor_02.dds"
+
+innovation_cdol_early_medieval_upgrade = {
+	group = culture_group_military
+	culture_era = culture_era_early_medieval
+	icon =  @weapons_and_armor_02
+	
+	maa_upgrade = {
+		men_at_arms = cdol_wild_huntress
+		damage = 20
+		toughness = 4
+	}
+
+	maa_upgrade = {
+		men_at_arms = cdol_dragonewt
+		damage = 30
+		screen = 10
+		pursuit = 10
+	}
+
+	flag = global_regular
+	flag = early_medieval_era_regular
+}
+
+innovation_cdol_high_medieval_upgrade = {
+	group = culture_group_military
+	culture_era = culture_era_high_medieval
+	icon =  @weapons_and_armor_02
+	
+	maa_upgrade = {
+		men_at_arms = cdol_wild_huntress
+		damage = 20
+		toughness = 4
+	}
+
+	maa_upgrade = {
+		men_at_arms = cdol_dragonewt
+		damage = 30
+		screen = 10
+		pursuit = 10
+	}
+
+	flag = global_regular
+	flag = early_medieval_era_regular
+}
+
+innovation_cdol_late_medieval_upgrade = {
+	group = culture_group_military
+	culture_era = culture_era_late_medieval
+	icon =  @weapons_and_armor_02
+	
+	maa_upgrade = {
+		men_at_arms = cdol_wild_huntress
+		damage = 20
+		toughness = 4
+	}
+
+	maa_upgrade = {
+		men_at_arms = cdol_dragonewt
+		damage = 30
+		screen = 10
+		pursuit = 10
+	}
+
+	flag = global_regular
+	flag = early_medieval_era_regular
+}

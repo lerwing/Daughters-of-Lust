@@ -1,0 +1,2281 @@
+﻿namespace = cdol_transformation
+
+# 0001. Perform Succubus Transformation Ritual / Awaken Succubus Ancestry
+
+# 0001. Perform Succubus Transformation Ritual / Awaken Succubus Ancestry
+
+cdol_transformation.0001 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_transformation.0001.t
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+
+	desc = {
+		desc = cdol_transformation.0001.intro
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					cdol_faith_has_negative_attitude_towards_succubi_trigger = yes
+				}
+				desc = cdol_transformation.0001.negative
+			}
+			desc = cdol_transformation.0001.positive
+		}
+	}
+	
+	immediate = {
+		play_music_cue = "mx_cue_faith_conversion"
+		cdol_reveal_root_succubus_portrait_for_this_event_effect = yes
+		if = {
+			limit = { is_ai = no }
+			carn_undress_character_effect = yes
+			set_global_variable = cdol_achievements_01 # Cheevo tracking
+		}
+		cdol_become_succubus_effect = yes
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = { exists = var:cdol_succubus_suspicion }
+				}
+				set_variable = {
+					name = cdol_succubus_suspicion
+					value = 0
+				}
+			}
+			if = {
+				limit = {
+					NOT = { exists = var:cdol_succubus_suspicion_critfails }
+				}
+				set_variable = {
+					name = cdol_succubus_suspicion_critfails
+					value = 0
+				}
+			}
+			if = {
+				limit = {
+					NOT = { exists = var:cdol_matriarch_count }
+				}
+				set_variable = {
+					name = cdol_matriarch_count
+					value = 0
+				}
+			}
+			if = {
+				limit = {
+					NOT = { exists = var:cdol_seductress_count }
+				}
+				set_variable = {
+					name = cdol_seductress_count
+					value = 0
+				}
+			}
+			if = {
+				limit = {
+					NOT = { exists = var:cdol_sorceress_count }
+				}
+				set_variable = {
+					name = cdol_sorceress_count
+					value = 0
+				}
+			}
+			if = {
+				limit = {
+					NOT = { exists = var:cdol_vanquisher_count }
+				}
+				set_variable = {
+					name = cdol_vanquisher_count
+					value = 0
+				}
+			}
+			if = {
+				limit = {
+					NOT = { exists = var:cdol_benefactress_count }
+				}
+				set_variable = {
+					name = cdol_benefactress_count
+					value = 0
+				}
+			}
+		}
+		if = {
+			limit = { is_ai = no }
+			trigger_event = {
+				id = cdol_cambion.0100
+				days = { 20 40 }
+				delayed = yes
+			}
+		}
+	}
+
+	option = {
+		name = cdol_transformation.0001.a
+	}
+
+	after = {
+		carn_dress_character_effect = yes
+		cdol_stop_reveal_root_succubus_portrait_effect = yes
+		if = {
+			limit = {
+				character:163172 = { is_alive = yes }
+				ROOT = character:163172
+			}
+			trigger_event = cdol_start_scenario.1210
+		}
+	}
+}
+
+cdol_transformation.0002 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_transformation.0002.t
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+
+	desc = cdol_transformation.0002.desc
+
+	# immediate = {
+		# save_scope_as = cdol_succubus_public 
+		# add_character_flag = cdol_revealed_true_colors
+		# add_character_flag = cdol_succubus_revelation_announced
+		# add_character_flag = is_major_revealed_succubus
+	# }
+
+	option = {
+		name = cdol_transformation.0002.a
+		remove_trait = cdol_succubus
+		add_secret = {
+			type = cdol_secret_succubus
+		}
+		ai_chance = { base = 200 }
+	}
+
+	option = {
+		name = cdol_transformation.0002.b
+		custom_tooltip = {
+			text = "cdol_reveal_true_colors_effect"
+			hidden_effect = { 
+				add_trait = cdol_succubus 
+			}
+		}
+		ROOT = { 
+			save_scope_as = cdol_succubus_public 
+			add_character_flag = cdol_revealed_true_colors
+			add_character_flag = cdol_succubus_revelation_announced
+			# add_character_flag = is_major_revealed_succubus
+			cdol_random_nickname_effect = yes
+			cdol_resolve_revelation_effect = yes
+		}
+		#set_global_variable = { 
+			#name = cdol_succubus_revelation_announced
+			#days = 3
+		#}
+		every_ruler = {
+			limit = { 
+				# in_diplomatic_range = scope:cdol_succubus_public 
+				is_ai = no
+				NOT = { has_character_flag = cdol_succubus_revelation_event_suppressed }
+				root = { highest_held_title_tier >= tier_duchy }
+			}
+			add_character_flag = {
+				flag = cdol_succubus_revelation_announced
+				days = 3
+			}
+			add_character_flag = cdol_succubus_fate_notification
+			trigger_event = {
+				id = cdol_revelation.0001 
+				days = 1
+			}
+		}
+        #hidden_effect = {
+            # if = {
+                # limit = { 
+                    # NOT = { has_global_variable = major_succubus_count } 
+                    # #is_ai = no
+                # }
+                # set_global_variable = {
+                    # name = major_succubus_count
+                    # value = 1
+                # }
+            # }
+            # else = {
+                # set_global_variable = {
+                    # name = major_succubus_count
+                    # value = {
+                    	# value = global_var:major_succubus_count
+                    	# add = 1
+                    # }
+                # }
+            # }
+        #}
+		ai_chance = {
+			base = 400
+			modifier = {
+				add = -300
+				any_neighboring_top_liege_realm_owner = { #There are same reli neighboring Realms/Empires to take people from.
+					faith = { has_doctrine = doctrine_witchcraft_crime }
+				}
+			}
+			modifier = {
+				add = -150
+				top_liege = { #There are same reli neighboring Realms/Empires to take people from.
+					faith = { has_doctrine = doctrine_witchcraft_crime }
+				}
+			}
+			modifier = {
+				add = -150
+				liege = { #There are same reli neighboring Realms/Empires to take people from.
+					faith = { has_doctrine = doctrine_witchcraft_crime }
+				}
+			}
+			modifier = {
+				add = -250
+				any_neighboring_top_liege_realm_owner = { #There are same reli neighboring Realms/Empires to take people from.
+					faith = { has_doctrine = doctrine_witchcraft_shunned }
+				}
+			}
+			ai_value_modifier = {
+				ai_rationality = 1	
+			}
+		}
+	}
+}
+
+# 0.12 ADDITION
+cdol_transformation.0003 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_transformation.0003.t
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+
+	lower_right_portrait = {
+		character = scope:dynasty_head
+		animation = personality_zealous
+	}
+	desc = cdol_transformation.0003.desc
+
+	trigger = {
+		exists = dynasty
+		dynasty = { has_dynasty_perk = cdol_lustborn_progeny_5 }
+		dynasty.dynast = { cdol_is_succubus_trigger = yes }
+		is_female = yes
+	}
+
+	immediate = {
+		dynasty.dynast = { save_scope_as = dynasty_head } # For loc
+		dynasty = { save_scope_as = dynasty }
+	}
+
+	option = { # Accept
+		name = cdol_transformation.0003.a
+		custom_tooltip = {
+			text = cdol_lustborn_progeny_5_effect_tooltip
+			if = {
+				limit = { is_ai = no }
+				carn_undress_character_effect = yes
+				set_global_variable = cdol_achievements_01 # Cheevo tracking
+			}
+			cdol_become_succubus_effect = yes
+		}
+		if = {
+			limit = { dynasty = { has_dynasty_perk = cdol_lustborn_progeny_3 } }
+			custom_tooltip = {
+				text = cdol_lustborn_progeny_3_effect_tooltip
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = { exists = var:cdol_succubus_suspicion }
+				}
+				set_variable = {
+					name = cdol_succubus_suspicion
+					value = 0
+				}
+			}
+			if = {
+				limit = {
+					NOT = { exists = var:cdol_succubus_suspicion_critfails }
+				}
+				set_variable = {
+					name = cdol_succubus_suspicion_critfails
+					value = 0
+				}
+			}
+			if = {
+				limit = {
+					NOT = { exists = var:cdol_matriarch_count }
+				}
+				set_variable = {
+					name = cdol_matriarch_count
+					value = 0
+				}
+			}
+			if = {
+				limit = {
+					NOT = { exists = var:cdol_seductress_count }
+				}
+				set_variable = {
+					name = cdol_seductress_count
+					value = 0
+				}
+			}
+			if = {
+				limit = {
+					NOT = { exists = var:cdol_sorceress_count }
+				}
+				set_variable = {
+					name = cdol_sorceress_count
+					value = 0
+				}
+			}
+			if = {
+				limit = {
+					NOT = { exists = var:cdol_vanquisher_count }
+				}
+				set_variable = {
+					name = cdol_vanquisher_count
+					value = 0
+				}
+			}
+			if = {
+				limit = {
+					NOT = { exists = var:cdol_benefactress_count }
+				}
+				set_variable = {
+					name = cdol_benefactress_count
+					value = 0
+				}
+			}
+		}
+		if = {
+			limit = { 
+				is_ruler = yes 
+				is_ai = no
+			}
+
+			trigger_event = {
+				id = cdol_cambion.0100
+				days = { 20 40 }
+				delayed = yes
+			}
+		}
+
+		ai_chance = { 
+			base = 50 
+			modifier = { 
+				add = 100
+				house.house_head = { cdol_is_succubus_trigger = yes }
+			}
+			modifier = { 
+				add = 100
+				faith = {
+					NOR = {
+						has_doctrine = doctrine_witchcraft_crime
+						has_doctrine = doctrine_witchcraft_shunned
+					}
+				}
+			}
+			modifier = { 
+				add = 50
+				has_trait = brave
+			}
+			modifier = {
+				add = 50
+				has_trait = ambitious
+			}
+			modifier = {
+				add = 50
+				has_trait = lustful
+			}
+			modifier = {
+				add = 30
+				OR = {
+					has_trait = witch
+					has_trait = lifestyle_herbalist
+					has_trait = lifestyle_mystic
+				}
+			}
+			ai_value_modifier = {
+				ai_honor = 0.5
+				ai_boldness = 0.5
+			}
+		}
+	}
+
+	option = { # Reject
+		name = cdol_transformation.0003.b
+		ai_chance = { base = 200 }
+	}
+}
+
+cdol_transformation.0004 = {
+	hidden = yes
+
+	trigger = {
+		has_trait = cdol_succubus # Track publics only
+		exists = dynasty
+		
+		is_landed = yes
+		is_ruler = yes
+		has_trait_xp = { # Don't fire if you have over 100, obviously.
+			trait = cdol_succubus
+			track = cdol_fautress
+			value < 100
+		}
+	}
+
+	immediate = {
+		if = { # 0.17 - moving condition down here so that I can append other Fautress track stuff down here.
+			limit = { dynasty = { has_dynasty_perk = cdol_lustborn_destiny_3 } }
+			every_held_title = {
+				limit = {
+					tier = tier_county
+				}
+				holder = {
+					add_trait_xp = {
+						trait = cdol_succubus
+						track = cdol_fautress
+						value = 0.15
+					}
+				}
+			}
+		}
+		# 0.17 - now also give Benefactress track xp based on yearly income - requires +1000 income p/a (average +83,3 monthly) to actually max out, so theoretcically LD3 Dynasty perk is still more efficient.
+		add_trait_xp = {
+			trait = cdol_succubus
+			track = cdol_fautress
+			value = {
+				value = yearly_character_income
+				round = yes
+				divide = 1000
+				max = 1
+			}
+		}
+	}
+}
+
+cdol_transformation.0005 = {
+	hidden = yes
+
+	trigger = {
+		is_female = yes
+		exists = dynasty
+		dynasty = { has_dynasty_perk = cdol_lustborn_destiny_4 }
+		dynasty.dynast = { cdol_is_succubus_trigger = yes }
+	}
+
+	immediate = {
+		switch = {
+			trigger = has_trait
+			education_diplomacy = {
+				add_character_modifier = cdol_succubus_legacy_warmaiden
+			}
+			education_martial = {
+				add_character_modifier = cdol_succubus_legacy_motivator
+			}
+			education_stewardship = {
+				add_character_modifier = cdol_succubus_legacy_procurer
+			}
+			education_intrigue = {
+				add_character_modifier = cdol_succubus_legacy_heartbreaker
+			}
+			education_learning = {
+				add_character_modifier = cdol_succubus_legacy_sanctifier
+			}
+		}
+	}
+}
+
+# 0.12 ADDITION END
+
+# 0.13 ADDITION
+## 0006 - dynasty
+cdol_transformation.0006 = {
+	type = character_event
+	title = cdol_transformation.0006.t
+	desc = cdol_transformation.0006.desc
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = war_over_win 
+	}
+
+	immediate = {
+		dynasty = {
+			add_dynasty_modifier = { modifier = cdol_succubus_dynasty }
+			add_dynasty_prestige = 400
+			hidden_effect = {
+				every_dynasty_member = {
+					limit = {
+						is_female = yes
+						highest_held_title_tier = tier_empire
+						cdol_is_succubus_trigger = yes
+					}
+					custom = cdol_for_every_empress
+					add_character_flag = succubus_trigger_tier_empire
+					prev = { add_dynasty_prestige = 300 }
+				}
+				every_dynasty_member = {
+					limit = {
+						is_female = yes
+						highest_held_title_tier = tier_kingdom
+						cdol_is_succubus_trigger = yes
+					}
+					custom = cdol_for_every_queen
+					add_character_flag = succubus_trigger_tier_kingdom
+					prev = { add_dynasty_prestige = 150 }
+				}
+				every_dynasty_member = {
+					limit = {
+						is_female = yes
+						highest_held_title_tier = tier_duchy
+						cdol_is_succubus_trigger = yes
+					}
+					custom = cdol_for_every_duchess
+					add_character_flag = succubus_trigger_tier_duchy
+					prev = { add_dynasty_prestige = 80 }
+				}
+				every_dynasty_member = {
+					limit = {
+						is_female = yes
+						highest_held_title_tier = tier_county
+						cdol_is_succubus_trigger = yes
+					}
+					custom = cdol_for_every_countess
+					add_character_flag = succubus_trigger_tier_county
+					prev = { add_dynasty_prestige = 20 }
+				}
+				every_dynasty_member = {
+					limit = {
+						is_female = yes
+						highest_held_title_tier = tier_barony
+					}
+					custom = cdol_for_every_baroness
+					add_character_flag = succubus_trigger_tier_barony
+					prev = { add_dynasty_prestige = 2 }
+				}
+			}
+			every_dynasty_member = {
+				limit = {
+					OR = {
+						is_female = no
+						OR = {
+							NOT = { rite = { trait_is_virtue_rite = cdol_succubus } }
+							NOT = { rite = { rite_has_parameter = witchcraft_accepted } }
+						}
+					} 
+				}
+				custom = cdol_male_dynasty_opinion_loss
+				add_opinion = {
+					modifier = angry_opinion
+					target = root
+					opinion = -80
+				}
+			}
+		}
+		save_scope_value_as = {
+			name = succubus_mastery_stacks_count
+			value = {
+				value = scope:succubus_dynast.cdol_succubus_mastery_level_script_value
+				divide = 10
+				floor = yes
+				max = 20
+			}
+		}
+		hidden_effect = {
+			while = {
+				custom = dynast_stack_count_max_20
+				count = scope:succubus_mastery_stacks_count
+				dynasty = { add_dynasty_prestige = 50 }
+			}		
+			custom_tooltip = dynast_stack_count_max_20
+		}
+		custom_tooltip = cdol_dynasty_renown_gain_effect_desc
+		play_music_cue = "mx_cue_epic_sacral_moment"
+	}
+
+	option = {
+		name = cdol_transformation.0006.a
+		if = {
+			limit = {
+				NOR = {
+					has_realm_law = female_preference_law
+					has_realm_law = female_only_law
+					AND = {
+						is_independent_ruler = no
+						government_has_flag = government_is_administrative
+					}
+				}				
+			}
+			add_realm_law_skip_effects = female_preference_law
+
+		}
+		ai_chance = { base = 100 }
+	}
+
+	after = {
+		hidden_effect = {
+			dynasty = {
+				every_dynasty_member = {
+					every_vassal_or_below = {
+						limit = {
+							NOT = { this = root }
+							is_female = yes
+							dynasty = root.dynasty
+							NOR = {
+								has_realm_law = female_preference_law
+								has_realm_law = female_only_law
+							}
+						}
+						send_interface_toast = {
+							title = cdol_transformation.0006.b.toast
+							left_icon = root
+							add_realm_law_skip_effects = female_preference_law
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# 0.13 ADDITION END
+
+# 0.17
+cdol_transformation.0007 = {
+	hidden = yes
+
+	trigger = {
+		has_trait = cdol_succubus # Track publics only
+		exists = dynasty
+		is_ruler = yes
+		has_trait_xp = { # Don't fire if you have over 100, obviously.
+			trait = cdol_succubus
+			track = cdol_matriarch
+			value < 100
+		}
+	}
+
+	immediate = {
+        send_interface_message = {
+            type = cdol_succubus_event_good
+            title = cdol_transformation_0007_title
+            left_icon = this
+			add_trait_xp = {
+				trait = cdol_succubus
+				track = cdol_matriarch
+				value = 0.4
+			}
+        }
+	}
+}
+
+cdol_transformation.0008 = {
+	hidden = yes
+
+	trigger = {
+		has_trait = cdol_succubus # Track publics only
+		exists = dynasty
+		is_ruler = yes
+		has_trait_xp = { # Don't fire if you have over 100, obviously.
+			trait = cdol_succubus
+			track = cdol_matriarch
+			value < 100
+		}
+	}
+
+	immediate = {
+		set_variable = {
+			name = eligible_children_count
+			value = 0
+		}
+		every_child = {
+			limit = {
+				is_female = yes
+				dynasty = root.dynasty
+				is_alive = yes
+			}
+			root = {
+				change_variable = {
+					name = eligible_children_count
+					add = 1
+				}
+			}
+		}
+		add_trait_xp = {
+			trait = cdol_succubus
+			track = cdol_matriarch
+			value = {
+				value = 0.1
+				multiply = var:eligible_children_count
+				max = 1
+			}
+		}
+		remove_variable = eligible_children_count
+	}
+}
+
+cdol_transformation.0009 = {
+	hidden = yes
+
+	trigger = {
+		has_trait = cdol_succubus # Track publics only
+		exists = dynasty
+		is_ruler = yes
+		has_trait_xp = { # Don't fire if you have over 100, obviously.
+			trait = cdol_succubus
+			track = cdol_temptress
+			value < 100
+		}
+	}
+
+	immediate = {
+        send_interface_message = {
+            type = cdol_succubus_event_good
+            title = cdol_transformation_0009_title
+            left_icon = this
+			add_trait_xp = { 
+				trait = cdol_succubus
+				track = cdol_temptress
+				value =	{
+					value = 0
+					add = { fixed_range = { min = 1 max = 2 } }
+					multiply = 100
+					round = yes
+					divide = 100
+				}
+			}
+        }
+	}
+}
+# 0.17 END
+
+# Futa succ chance to corrupt human woman
+cdol_transformation.0010 = {
+	hidden = yes
+
+	trigger = {
+		cdol_has_succubus_powers_trigger = yes
+		carn_is_futa_trigger = yes
+		cdol_has_succubus_mastery_trigger = {
+			VALUE = cdol_alter_self_succubus_mastery_level
+		}
+        cdol_has_sexual_power_trigger = { # Value for the scheme
+            VALUE = 100
+        }
+		scope:carn_sex_partner = { 
+			cdol_has_succubus_powers_trigger = no 
+			cdol_is_succubus_trigger = no
+			is_female = yes
+		}
+	}
+
+	immediate = {
+		save_scope_as = succubus
+		scope:carn_sex_partner = {
+			if = {
+				limit = { NOT = { exists = var:futa_succubus_sex_count } }
+    			set_variable = { # Keep track of number of times human woman had sex with futa succubus
+  					name = futa_succubus_sex_count
+  					value = 1
+				}
+			}
+			else = {
+    			set_variable = { # Keep track of number of times human woman had sex with futa succubus
+  					name = futa_succubus_sex_count
+  					value = {
+    					value = var:futa_succubus_sex_count
+    					add = 1
+  					}
+				}
+			}
+		}
+		# Random chance of corrupting human women as a futa succubus
+		#hidden_effect = {
+		random_list = {
+			15 = {
+				trigger = {
+					scope:carn_sex_partner.var:futa_succubus_sex_count >= 5
+					scope:carn_sex_partner = {
+						cdol_is_succubus_trigger = no
+					}
+					NOT = { has_character_flag = dol_permanently_rejected_futa_corruption }
+					NOT = { 
+						is_target_in_variable_list = { 
+							name = refused_futa_corruption_targets 
+							target = scope:carn_sex_partner 
+						} 
+					}
+				}
+				trigger_event = cdol_transformation.0012
+			}
+			45 = {}
+		}
+		#}
+	}
+
+	#after = {
+
+	#}
+}
+
+cdol_transformation.0011 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_transformation.0011.t
+	theme = seduction
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+	right_portrait = {
+		character = scope:carn_sex_partner
+		animation = personality_zealous
+	}
+
+
+	desc = {
+		desc = cdol_transformation.0011.intro
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					cdol_faith_has_negative_attitude_towards_succubi_trigger = yes
+				}
+				desc = cdol_transformation.0011.negative
+			}
+			desc = cdol_transformation.0011.positive
+		}
+	}
+
+	# trigger = {
+		# scope:carn_sex_partner.var:futa_succubus_sex_count >= 3
+	# }
+
+	immediate = {
+		scope:carn_sex_partner = {
+			trigger_event = cdol_transformation.0001
+			trigger_event = { # Just to initialise the numbers so that the AI can start stacking mastery too.
+				id = cdol_start_scenario.9999
+			}
+			random_secret = {
+				limit = { secret_type = cdol_secret_succubus }
+				reveal_to = root
+			}
+			remove_variable = futa_succubus_sex_count
+		}
+		if = { # Cheevos
+			limit = {
+				is_ai = no
+			}
+			set_global_variable = cdol_achievements_10
+		}
+	}
+
+	option = {
+		name = cdol_transformation.0011.a
+	}
+
+	option = {
+		name = cdol_transformation.0011.b
+		random_secret = {
+			limit = { secret_type = cdol_secret_succubus }
+			reveal_to = scope:carn_sex_partner
+		}
+		#hidden_effect = {
+			scope:carn_sex_partner = {
+				random_secret = {
+					limit = { secret_type = cdol_secret_succubus }
+					reveal_to = root
+				}
+			}
+		#}
+		reverse_add_opinion = {
+			target = scope:carn_sex_partner
+			modifier = grateful_opinion
+			opinion = 20
+		}
+	}
+}
+
+cdol_transformation.0012 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_transformation.0012.t
+	theme = cdol_succubus
+
+	desc = cdol_transformation.0012.desc
+	left_portrait = {
+		character = root
+		animation = flirtation
+	}
+	right_portrait = {
+		character = scope:carn_sex_partner
+		animation = flirtation
+	}
+	immediate = {
+
+	}
+
+	# Yes
+	option = {
+		name = cdol_transformation.0012.a
+		custom_tooltip = cdol_transformation.0012.a.tt
+		add_internal_flag = special
+		cdol_lose_sexual_power_effect = {
+			VALUE = 100
+		}
+		trigger_event = {
+			id = cdol_transformation.0011
+			days = 7
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	# No
+	option = {
+		name = cdol_transformation.0012.b
+		ai_chance = {
+			base = 5
+		}
+	}
+
+	# Never - for this specific person
+	option = {
+		name = cdol_transformation.0012.c.soft
+		custom_tooltip = cdol_transformation.0012.c.soft.tt
+		add_internal_flag = dangerous
+		add_to_variable_list = {
+			name = refused_futa_corruption_targets
+			target = scope:carn_sex_partner
+		}
+		ai_chance = {
+			base = 2
+		}
+	}
+
+	# Never
+	option = {
+		name = cdol_transformation.0012.c
+		custom_tooltip = cdol_transformation.0012.c.tt
+		add_internal_flag = dangerous
+		add_character_flag = dol_permanently_rejected_futa_corruption
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+# 0020-0029 - Playing God
+cdol_transformation.0020 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_transformation.0020.t
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+
+	desc = cdol_transformation.0020.desc
+	
+	immediate = {
+		save_scope_as = deified_lilith
+		play_music_cue = "mx_cue_faith_conversion"
+		cdol_reveal_root_succubus_portrait_for_this_event_effect = yes
+		if = {
+			limit = { is_ai = no }
+			carn_undress_character_effect = yes
+			set_global_variable = cdol_achievements_12 # Cheevo tracking
+		}
+	}
+
+	option = {
+		name = cdol_transformation.0020.a
+		give_nickname = nick_cdol_the_living_highgod
+		add_prestige = 500
+		# Actually no can't do that it fucks with the loc may just be a nickname
+		#change_first_name = "[Localize('cdol_highgod_name_key')]" # It's a loc key that has just what i need may as well recycle
+	}
+
+	option = {
+		name = cdol_transformation.0020.b
+		give_nickname = nick_cdol_the_prophetess
+		add_prestige = 500
+	}
+
+	option = { # Only a god could lead this faith to greatness
+		name = cdol_transformation.0020.c
+		add_piety = -2000
+		give_nickname = nick_cdol_the_thearch
+		custom_tooltip = {
+			text = uses_custom_cdol_thearch_title_tt
+			set_variable = uses_custom_cdol_thearch_title
+		}
+		#faith.religious_head_title = {
+		#	set_landless_title = yes
+		#}		
+		faith = {
+			if = {
+				limit = { NOT = { has_doctrine = doctrine_theocracy_lay_clergy } }
+				hidden_effect = {
+					 remove_doctrine = doctrine_theocracy_temporal
+				}
+				add_doctrine = doctrine_theocracy_lay_clergy
+			}		
+			if = {
+				limit = { NOT = { has_doctrine = doctrine_temporal_head } }
+				hidden_effect = {
+					 remove_doctrine = doctrine_no_head
+					 remove_doctrine = doctrine_spiritual_head
+				}
+				add_doctrine = doctrine_temporal_head
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					is_landed = yes
+					is_landless_administrative = yes # It works for landless administrative for some fucking reason I don't get it.
+				}
+			}
+			create_title_and_vassal_change = {
+				type = usurped
+				save_scope_as = change
+				add_claim_on_loss = yes
+			}
+			faith.religious_head_title = {
+				change_title_holder = {
+					holder = root
+					change = scope:change
+				}
+			}
+			resolve_title_and_vassal_change = scope:change	
+		}	
+	}
+
+	option = {
+		name = cdol_transformation.0020.d
+		add_prestige = 1000
+	}
+
+	after = {
+		carn_dress_character_effect = yes
+		cdol_stop_reveal_root_succubus_portrait_effect = yes
+		every_living_character = {
+			limit = {
+				cdol_is_succubus_trigger = yes
+				faith = scope:deified_lilith.faith
+				NOT = { this = scope:deified_lilith }
+			}	
+			trigger_event = {
+				id = cdol_transformation.0021
+				days = 1
+			}
+		}		
+		every_ruler = {
+			limit = {
+				in_diplomatic_range = scope:deified_lilith
+				cdol_is_succubus_trigger = no
+				NOT = { faith = scope:deified_lilith.faith }
+			}
+			trigger_event = {
+				id = cdol_transformation.0022
+				days = 1
+			}
+		}
+	}
+}
+
+cdol_transformation.0021 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_transformation.0021.t
+	theme = cdol_succubus
+	left_portrait = {
+		character = scope:deified_lilith
+		animation = personality_zealous
+	}
+	right_portrait = {
+		character = root
+		animation = personality_rational
+	}
+
+
+	desc = cdol_transformation.0021.desc
+	
+	immediate = {
+
+	}
+
+	option = { # Recognise deification
+		name = cdol_transformation.0021.a
+		add_piety = -500
+		reverse_add_opinion = {
+			target = scope:deified_lilith
+			modifier = respect_opinion
+			#years = 20
+			opinion = 100
+		}
+		ai_chance = {
+			base = 100
+			opinion_modifier = {
+				opinion_target = scope:deified_lilith
+				multiplier = 3
+			}
+		}		
+	}
+
+	option = {	# Reject deification (and burn bridges)
+		name = cdol_transformation.0021.b
+		add_piety = 500
+		reverse_add_opinion = {
+			target = scope:deified_lilith
+			modifier = disrespect_opinion
+			#years = 20
+			opinion = -30
+		}		
+		ai_chance = {
+			base = 100
+			opinion_modifier = {
+				opinion_target = scope:deified_lilith
+				multiplier = 3
+			}
+		}		
+	}
+
+	option = {	# It is what it is 
+		name = cdol_transformation.0021.c
+		add_prestige = 10
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	after = {		
+	}
+}
+
+cdol_transformation.0022 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_transformation.0022.t
+	theme = cdol_succubus
+	left_portrait = {
+		character = scope:deified_lilith
+		animation = personality_zealous
+	}
+	right_portrait = {
+		character = root
+		animation = personality_rational
+	}
+
+
+	desc = cdol_transformation.0022.desc
+	
+	immediate = {
+
+	}
+
+	option = { # Recognise deification
+		name = cdol_transformation.0022.a
+		add_piety = -200
+		trigger = {
+			faith = {
+				OR = {
+					has_doctrine_parameter = witchcraft_accepted
+					trait_is_virtue = cdol_succubus
+				}
+			}
+		}
+		reverse_add_opinion = {
+			target = scope:deified_lilith
+			modifier = respect_opinion
+			#ears = 20
+			opinion = 30
+		}
+		ai_chance = {
+			base = 100
+			opinion_modifier = {
+				opinion_target = scope:deified_lilith
+				multiplier = 3
+			}
+		}		
+	}
+
+	option = {	# Reject deification (and burn bridges)
+		name = cdol_transformation.0022.b
+		add_piety = 200
+		trigger = {
+			faith = {
+				NOR = {
+					has_doctrine_parameter = witchcraft_accepted
+					trait_is_virtue = cdol_succubus
+				}
+			}
+		}
+		reverse_add_opinion = {
+			target = scope:deified_lilith
+			modifier = disrespect_opinion
+			#years = 20
+			opinion = -100
+		}	
+		ai_chance = {
+			base = 100
+			opinion_modifier = {
+				opinion_target = scope:deified_lilith
+				multiplier = 3
+			}
+		}
+	}
+
+	option = {	# It is what it is 
+		name = cdol_transformation.0022.c
+		ai_chance = {
+			base = 10
+		}		
+	}
+
+	after = {		
+	}
+}
+
+# Mirror stuff
+cdol_transformation.0100 = {
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { NOT = { has_character_flag = cdol_horns_equipped } }
+			add_character_flag = cdol_horns_equipped
+		}
+		else = {
+			remove_character_flag = cdol_horns_equipped
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					NOR = {
+						has_character_flag = cdol_horns_equipped_9
+						has_character_flag = cdol_horns_equipped_1
+						has_character_flag = cdol_horns_equipped_2
+						has_character_flag = cdol_horns_equipped_3
+						has_character_flag = cdol_horns_equipped_4
+						has_character_flag = cdol_horns_equipped_5
+						has_character_flag = cdol_horns_equipped_6
+						has_character_flag = cdol_horns_equipped_7
+						has_character_flag = cdol_horns_equipped_8
+						has_character_flag = cdol_horns_equipped_9i
+						has_character_flag = cdol_horns_equipped_1i
+						has_character_flag = cdol_horns_equipped_2i
+						has_character_flag = cdol_horns_equipped_3i
+						has_character_flag = cdol_horns_equipped_4i
+						has_character_flag = cdol_horns_equipped_5i
+						has_character_flag = cdol_horns_equipped_6i
+						has_character_flag = cdol_horns_equipped_7i
+						has_character_flag = cdol_horns_equipped_8i
+					}
+				}
+				random_list = {
+					2 = {
+						add_character_flag = cdol_horns_equipped_1
+					}
+					2 = {
+						add_character_flag = cdol_horns_equipped_2
+					}
+					2 = {
+						add_character_flag = cdol_horns_equipped_3
+					}
+					2 = {
+						add_character_flag = cdol_horns_equipped_4
+					}	
+					2 = {
+						add_character_flag = cdol_horns_equipped_5
+					}
+					2 = {
+						add_character_flag = cdol_horns_equipped_6
+					}	
+					2 = {
+						add_character_flag = cdol_horns_equipped_7
+					}
+					2 = {
+						add_character_flag = cdol_horns_equipped_8
+					}	
+					2 = {
+						add_character_flag = cdol_horns_equipped_9
+					}	
+					2 = {
+						add_character_flag = cdol_horns_equipped_1i
+					}
+					2 = {
+						add_character_flag = cdol_horns_equipped_2i
+					}
+					2 = {
+						add_character_flag = cdol_horns_equipped_3i
+					}
+					2 = {
+						add_character_flag = cdol_horns_equipped_4i
+					}	
+					2 = {
+						add_character_flag = cdol_horns_equipped_5i
+					}
+					2 = {
+						add_character_flag = cdol_horns_equipped_6i
+					}	
+					2 = {
+						add_character_flag = cdol_horns_equipped_7i
+					}
+					2 = {
+						add_character_flag = cdol_horns_equipped_8i
+					}	
+					2 = {
+						add_character_flag = cdol_horns_equipped_9i
+					}				
+				}
+			}
+		}
+		debug_log = "horns changed"
+	}
+}
+
+cdol_transformation.0101 = {
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { NOT = { has_character_flag = cdol_skin_equipped } }
+			add_character_flag = cdol_skin_equipped
+		}
+		else = {
+			remove_character_flag = cdol_skin_equipped
+		}
+		debug_log = "skin changed"
+	}
+}
+
+cdol_transformation.0102 = {
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { NOT = { has_character_flag = cdol_cambion_command_unequipped } }
+			add_character_flag = cdol_cambion_command_unequipped
+		}
+		else = {
+			remove_character_flag = cdol_cambion_command_unequipped
+		}
+		debug_log = "seal changed"
+	}
+}
+
+cdol_transformation.0103 = {
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { NOT = { has_character_flag = cdol_skin_alt_equipped } }
+			add_character_flag = cdol_skin_alt_equipped
+		}
+		else = {
+			remove_character_flag = cdol_skin_alt_equipped
+		}
+		debug_log = "skin alt changed"
+	}
+}
+
+cdol_transformation.0104 = {
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { NOT = { has_character_flag = cdol_skin_alt2_equipped } }
+			add_character_flag = cdol_skin_alt2_equipped
+		}
+		else = {
+			remove_character_flag = cdol_skin_alt2_equipped
+		}
+		debug_log = "skin alt2 changed"
+	}
+}
+
+cdol_transformation.0105 = {
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { NOT = { has_character_flag = cdol_hide_succubus_revealed_portrait } }
+			add_character_flag = cdol_hide_succubus_revealed_portrait
+		}
+		else = {
+			remove_character_flag = cdol_hide_succubus_revealed_portrait
+		}
+		debug_log = "makeup changed"
+	}
+}
+
+cdol_transformation.0106 = {
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { NOT = { has_character_flag = cdol_wings_equipped } }
+			add_character_flag = cdol_wings_equipped
+		}
+		else = {
+			remove_character_flag = cdol_wings_equipped
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					NOR = {
+						has_character_flag = cdol_wings_equipped_angel_wings
+						has_character_flag = cdol_wings_equipped_demon_wings
+						has_character_flag = cdol_wings_equipped_dragon_wings
+						has_character_flag = cdol_wings_equipped_bee_wings
+						has_character_flag = cdol_wings_equipped_ant_wings
+						has_character_flag = cdol_wings_equipped_butterfly_wings
+						has_character_flag = cdol_wings_equipped_raven_wings
+						has_character_flag = cdol_wings_equipped_flandre_wings
+						has_character_flag = cdol_wings_equipped_bone_wings
+						has_character_flag = cdol_wings_equipped_angel_wings_fallen
+					}
+				}
+				random_list = {
+					2 = {
+						add_character_flag = cdol_wings_equipped_angel_wings
+					}
+					2 = {
+						add_character_flag = cdol_wings_equipped_demon_wings
+					}
+					2 = {
+						add_character_flag = cdol_wings_equipped_dragon_wings
+					}
+					#2 = {
+					#	add_character_flag = cdol_wings_equipped_bee_wings
+					#}	
+					#2 = {
+					#	add_character_flag = cdol_wings_equipped_ant_wings
+					#}
+					#2 = {
+					#	add_character_flag = cdol_wings_equipped_butterfly_wings
+					#}	
+					2 = {
+						add_character_flag = cdol_wings_equipped_raven_wings
+					}
+					2 = {
+						add_character_flag = cdol_wings_equipped_flandre_wings
+					}	
+					2 = {
+						add_character_flag = cdol_wings_equipped_bone_wings
+					}	
+					2 = {
+						add_character_flag = cdol_wings_equipped_angel_wings_fallen
+					}
+				}
+			}
+		}
+		debug_log = "horns changed"
+	}
+}
+
+# Passive transformation pulse events
+# Master event to spread out - We probably won't need to notify since this is AI only
+cdol_transformation.1000 = {
+	hidden = yes
+	trigger = {
+		is_female = yes
+		is_adult = yes
+		age <= 60
+		cdol_is_succubus_trigger = no
+		trigger_if = {
+			limit = { has_game_rule = dol_ntls_succubus_exclusivity_enabled }
+			dol_ntls_is_fox_spirit_trigger = no
+		}
+		NOT = { has_game_rule = cdol_passive_succubus_transformation_disabled }
+	}
+	immediate = {
+		random_list = {
+			1600 = {
+				modifier = {
+					add = -150
+					has_trait = seducer
+				}
+			} # Nothing happens
+			300 = { # Discover ancestry
+				trigger = { NOT = { has_character_flag = cdol_has_succubus_ancestry } }
+				modifier = {
+					add = 150
+					has_trait = seducer
+				}
+				add_character_flag = cdol_has_succubus_ancestry
+				debug_log = cdol_passive_ancestry.tt
+			}
+			300 = { # Embrace ancestry, after having discovered it
+				trigger = { has_character_flag = cdol_has_succubus_ancestry }
+				modifier = {
+					add = 150
+					has_trait = seducer
+				}
+				trigger_event = cdol_transformation.0001
+				trigger_event = { # Just to initialise the numbers so that the AI can start stacking mastery too.
+					id = cdol_start_scenario.9999
+				}
+				debug_log = cdol_passive_embrace.tt
+			}		
+			100 = { # Straight up transformation
+				trigger_event = cdol_transformation.0001
+				trigger_event = { # Just to initialise the numbers so that the AI can start stacking mastery too.
+					id = cdol_start_scenario.9999
+				}
+				debug_log = cdol_passive_transform.tt
+			}				
+		}
+		debug_log = "passive event fired"
+	}
+}
+
+# Succubus Conqueror - kickstart some AI female holders to make the devil's bargain so that they can kickstart a kingdom/empire of their own.
+cdol_transformation.2000 = {
+	type = character_event
+	title = cdol_transformation.2000.t
+	desc = cdol_transformation.2000.desc
+	window = big_event_window
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = sword_coup_degrace
+	}
+	
+	trigger = {
+		is_female = yes
+		is_landed = yes
+	}
+
+	on_trigger_fail = {
+		if = {
+			limit = {
+				has_character_flag = had_laamp_conq_decision
+			}
+			trigger_event = {
+				id = cdol_transformation.2000
+				months = 4
+			}
+		}
+	}
+
+	immediate = {
+		save_scope_as = root_scope
+		if = { # Starter package!
+			limit = {
+				is_ai = yes
+			}
+			add_gold = 200
+			add_prestige = 800
+			add_piety = 400
+		}
+		debug_log = "cdol aspirant spawned"
+	}
+
+	option = {
+		name = cdol_transformation.2000.a
+		flavor = succubus_conqueror_flavor
+		if = {
+			limit = {
+				has_game_rule = no_conquerors_bonuses
+			}
+		}
+		else = {
+			add_trait = cdol_succubus_aspirant
+			if = {
+				limit = {
+					has_game_rule = extreme_conquerors_bonuses
+					is_ai = yes
+				}
+				add_character_modifier = {
+					modifier = cdol_elevated_conqueror_modifier
+				}
+			}
+		}
+		create_story = story_succubus_aspirant
+		trigger_event = cdol_transformation.0001
+		if = {
+			limit = { is_ai = yes }
+			trigger_event = { # Just to initialise the numbers so that the AI can start stacking mastery too.
+				id = cdol_start_scenario.9999
+			}
+		}
+		ai_chance = {
+			base = 100 
+		}
+	}
+
+	option = { 
+		name = cdol_transformation.2000.b
+		add_prestige = minor_prestige_gain
+		
+		ai_chance = {
+			base = 10 
+		}
+	}
+}
+
+# Default ending event
+cdol_transformation.2001 = {
+	type = character_event
+	title = cdol_transformation.2001.t
+	desc = cdol_transformation.2001.desc
+	window = big_event_window
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = sword_yield_start
+	}
+	
+	trigger = {
+	}
+
+	immediate = {
+		save_scope_as = root_scope
+		every_owned_story = {
+			limit = {
+				story_type = story_succubus_aspirant
+			}
+			end_story = yes
+		}
+		add_character_flag = used_to_be_succubus_aspirant
+	}
+
+	option = {
+		name = cdol_transformation.2001.a
+		flavor = succubus_conqueror_end_flavor
+		remove_character_modifier = cdol_elevated_conqueror_modifier
+		remove_trait = cdol_succubus_aspirant
+		add_prestige_level = -2
+		ai_chance = {
+			base = 100 
+		}
+	}
+}
+
+# Good ending event - claimed a kingdom
+cdol_transformation.2002 = {
+	type = character_event
+	title = cdol_transformation.2002.t
+	desc = cdol_transformation.2002.desc
+	window = big_event_window
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = sword_yield_start
+	}
+	
+	trigger = {
+	}
+
+	immediate = {
+		save_scope_as = root_scope
+		every_owned_story = {
+			limit = {
+				story_type = story_succubus_aspirant
+			}
+			end_story = yes
+		}
+		add_character_flag = used_to_be_succubus_aspirant
+		change_variable = {
+			name = cdol_sexual_power
+			add = 50
+		}
+
+		change_variable = {
+			name = cdol_succubus_mastery_level
+			add = 10
+		}
+		hidden_effect = {
+			cdol_refresh_succubus_mastery_scaled_effect = yes
+			#add_character_modifier = cdol_succubus_mastery
+			#add_character_modifier = cdol_succubus_mastery
+			#add_character_modifier = cdol_succubus_mastery
+			#add_character_modifier = cdol_succubus_mastery
+			#add_character_modifier = cdol_succubus_mastery
+			#add_character_modifier = cdol_succubus_mastery
+			#add_character_modifier = cdol_succubus_mastery
+			#add_character_modifier = cdol_succubus_mastery
+			#add_character_modifier = cdol_succubus_mastery
+			#add_character_modifier = cdol_succubus_mastery
+		}
+	}
+
+	option = {
+		name = cdol_transformation.2002.a
+		flavor = succubus_conqueror_good_end_flavor
+		if = { 
+			limit = { has_character_modifier = cdol_elevated_conqueror_modifier }
+			remove_character_modifier = cdol_elevated_conqueror_modifier
+		}
+		ai_chance = {
+			base = 100 
+			modifier = { 
+				add = 50
+				has_trait = craven
+			}
+			modifier = { 
+				add = 50
+				has_trait = content
+			}
+		}
+	}
+
+	option = {
+		name = cdol_transformation.2002.b
+		flavor = succubus_conqueror_good_end_flavor
+		custom_tooltip = {
+			text = "cdol_reveal_true_colors_effect"
+			hidden_effect = { add_trait = cdol_succubus	}
+		}
+		custom_tooltip = cdol_irreversible_decision
+		ROOT = { 
+			save_scope_as = cdol_succubus_public 
+			add_character_flag = cdol_revealed_true_colors
+			add_character_flag = cdol_succubus_revelation_announced
+			# add_character_flag = is_major_revealed_succubus
+			cdol_random_nickname_effect = yes
+			cdol_resolve_revelation_effect = yes
+		}
+		#every_ruler = {
+			#limit = { 
+				# in_diplomatic_range = scope:cdol_succubus_public 
+				# highest_held_title_tier >= tier_county # Less clutter, please.
+			#	is_ai = no # yeah ig only humans really need to see this.
+			#	NOT = { has_character_flag = cdol_succubus_revelation_event_suppressed }
+			#}
+			#add_character_flag = {
+			#	flag = cdol_succubus_revelation_announced
+			#	days = 3
+			#}
+			# add_character_flag = {
+				# flag = cdol_succubus_fate_notification
+				# value = yes
+			# }
+			trigger_event = {
+				id = cdol_revelation.0003
+				days = 1
+			}
+		#}
+		if = { 
+			limit = { has_character_modifier = cdol_elevated_conqueror_modifier }
+			remove_character_modifier = cdol_elevated_conqueror_modifier
+		}
+		ai_chance = {
+			base = 10
+			modifier = { 
+				add = 50
+				has_trait = brave
+			}
+			modifier = {
+				add = 50
+				has_trait = ambitious
+			}
+			modifier = {
+				add = 30
+				OR = {
+					has_trait = witch
+					has_trait = lifestyle_herbalist
+					has_trait = lifestyle_mystic
+				}
+			}
+			modifier = {
+				add = 30
+				OR = {
+					has_trait = education_martial_3
+					has_trait = education_martial_4
+					has_trait = education_martial_5
+				}
+			}			
+			ai_value_modifier = {
+				ai_honor = 0.5
+				ai_boldness = 0.5
+			}
+		}
+	}
+}
+
+# 3000 - Travel through Ilion - Prompted to explore links to Helen
+cdol_transformation.3000 = {
+	type = character_event
+	title = cdol_transformation.3000.t
+	desc = cdol_transformation.3000.desc
+	theme = cdol_succubus
+	content_source = dlc_CDOL
+	cooldown = { years = 200 }
+	override_background = { reference = ep2_holy_site_mena } 
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+
+	trigger = {
+		is_female = yes
+		is_adult = yes
+		has_game_rule = cdol_game_setting_vanilla
+		not = { has_character_flag = delved_into_helen }
+		# 0.15 - Cultural limitations - You can only get this as an Italian or Greek
+		culture = {
+			OR = {
+				has_cultural_pillar = heritage_latin
+				has_cultural_pillar = language_italian
+				has_cultural_pillar = heritage_byzantine
+				has_cultural_pillar = language_greek
+			}
+		}
+		# End.
+		location = province:3750 #Ilion/Troy
+		current_travel_plan.travel_plan_owner = root
+		is_playable_character = yes
+		is_location_valid_for_travel_event_on_land = yes
+		NOR = {
+			location = current_travel_plan.final_destination_province
+			location = current_travel_plan.departure_location
+		}
+		trigger_if = {
+			limit = {
+				exists = involved_activity
+			}
+			NOT = { location = involved_activity.activity_location }
+		}
+	}
+
+	immediate = {
+		play_music_cue = mx_cue_travel_arrival
+		location = {
+			save_scope_as = helen_province
+		}
+	}
+
+
+	option = {
+		name = cdol_transformation.3000.a
+		custom_tooltip = cdol_helen_heritage_deeper.tt
+		add_character_flag = delved_into_helen
+		add_internal_flag = special
+		if = {
+			limit = { 
+				has_dlc_feature = legends
+				# NOT = { has_game_rule = historical_legends_only }
+			}
+			send_interface_toast = {
+				title = cdol_helen_legend_toast
+				left_icon = root
+				create_legend_seed = {
+					type = legitimizing
+					quality = famed
+					chronicle = cdol_helen_of_troy
+					properties = {
+						title = root.primary_title
+					}
+				}
+			}
+			debug_log = "legend created"
+		}
+		else = {
+			# 0.15 - shorten time range for non-Legends of the Dead players
+			trigger_event = {
+				id = cdol_transformation.3001
+				days = { 2500 3000 }
+			}
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+
+	option = { # General Opt Out
+		name = cdol_transformation.3000.b
+
+		add_prestige = 50
+
+		#This one just opts out
+		#No travel time loss
+
+		stress_impact = { #Minor stress loss for focusing on the project underway
+			lifestyle_traveler = minor_stress_impact_loss
+		}
+		
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+# 3001 - While promoting the Helen legend, someone inform you that Helen may have been a succubus
+cdol_transformation.3001 = {
+	type = character_event
+	title = cdol_transformation.3001.t
+	desc = {
+		desc = cdol_transformation.3001.intro
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					cdol_faith_has_negative_attitude_towards_succubi_trigger = yes
+				}
+				desc = cdol_transformation.3001.negative
+			}
+			desc = cdol_transformation.3001.positive
+		}
+	}
+	
+	theme = cdol_succubus
+	content_source = dlc_CDOL
+	override_background = { reference = ep2_holy_site_mena } 
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	cooldown = { years = 200 }
+	trigger = {
+		is_female = yes
+		is_adult = yes
+		has_game_rule = cdol_game_setting_vanilla
+		has_character_flag = delved_into_helen
+		is_playable_character = yes
+		trigger_if = { # 0.15 - Check if you actually have the DLC before checking whether you have the legend promoted
+			limit = { 
+				has_dlc_feature = legends
+				# NOT = { has_game_rule = historical_legends_only }
+			}
+			promoted_legend ?= {
+				has_legend_chronicle = cdol_helen_of_troy
+				legend_protagonist = root
+			}
+		}
+	}
+
+
+	option = { 
+		name = {
+			trigger = { cdol_has_negative_attitude_towards_succubi_trigger = yes }
+			text = cdol_transformation.3001.a
+		}
+		name = {
+			trigger = { cdol_has_negative_attitude_towards_succubi_trigger = no }
+			text = cdol_transformation.3001.b
+		}
+		# 0.15 - Gives you a bloodline trait that allows you to awaken succubus ancestry instead
+		#add_character_flag = cdol_has_succubus_ancestry
+		#remove_character_flag = cdol_deny_succubus_ancestry
+		add_internal_flag = special
+		custom_tooltip = {
+			text = cdol_transformation.3001.bloodline
+			hidden_effect = { character_bloodline_effect_helen_of_troy = yes }
+		}
+		# 0.15 end
+		custom_tooltip = cdol_start_scenario.0100.a.t
+		if = {
+			limit = {
+				cdol_has_negative_attitude_towards_succubi_trigger = yes
+			}
+			stress_impact = {
+				base = minor_stress_impact_gain
+				zealous = minor_stress_impact_gain
+			}
+		}
+
+		ai_chance = {
+			base = 250
+		}
+	}
+
+	option = { # General Opt Out
+		name = cdol_transformation.3001.c
+		custom_tooltip = cdol_start_scenario.0100.c.t
+		add_character_flag = cdol_deny_succubus_ancestry
+		add_prestige = 300
+
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+# 3010 - Queen of Sheba - branching event (since there are multiple applicable locations)
+cdol_transformation.3010 = {
+	hidden = yes
+
+	trigger = {
+		is_female = yes
+		is_adult = yes
+		has_game_rule = cdol_game_setting_vanilla
+		not = { has_character_flag = delved_into_sheba }
+		culture = {
+			OR = {
+				has_cultural_pillar = language_arabic
+				has_cultural_pillar = heritage_arabic
+				has_cultural_pillar = heritage_east_african
+				has_cultural_pillar = language_ethiopic
+			}
+		}
+		OR = { # Sana'a, Ta'izz and that one inland duchy in Yemen
+			location = province:6276
+			location = province:6272
+			location = province:6273
+			location = province:6274
+			location = province:6275
+			location = province:6240
+			location = province:6241
+			location = province:6270
+			location = province:6271
+			location = province:6243
+			location = province:6242
+			location = province:6280
+			location = province:6278
+			location = province:6279
+			location = province:6281
+		}
+		current_travel_plan.travel_plan_owner = root
+		is_playable_character = yes
+		is_location_valid_for_travel_event_on_land = yes
+		NOR = {
+			location = current_travel_plan.final_destination_province
+			location = current_travel_plan.departure_location
+		}
+		trigger_if = {
+			limit = {
+				exists = involved_activity
+			}
+			NOT = { location = involved_activity.activity_location }
+		}
+	}
+
+	immediate = {
+		random_list = {
+			36 = {}
+			4 = {
+				root = {
+					trigger_event = {
+						id = cdol_transformation.3011
+						days = 1
+					}
+				}
+			}
+		}
+	}
+}
+
+cdol_transformation.3011 = {
+	type = character_event
+	title = cdol_transformation.3011.t
+	desc = cdol_transformation.3011.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	cooldown = { years = 200 }
+	override_background = { reference = ep2_holy_site_mena } 
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+
+	trigger = {
+		is_female = yes
+		is_adult = yes
+		has_game_rule = cdol_game_setting_vanilla
+		not = { has_character_flag = delved_into_sheba }
+		culture = {
+			OR = {
+				has_cultural_pillar = language_arabic
+				has_cultural_pillar = heritage_arabic
+				has_cultural_pillar = heritage_east_african
+				has_cultural_pillar = language_ethiopic
+			}
+		}
+		OR = { # Sana'a, Ta'izz and that one inland duchy in Yemen
+			location = province:6276
+			location = province:6272
+			location = province:6273
+			location = province:6274
+			location = province:6275
+			location = province:6240
+			location = province:6241
+			location = province:6270
+			location = province:6271
+			location = province:6243
+			location = province:6242
+			location = province:6280
+			location = province:6278
+			location = province:6279
+			location = province:6281
+		}
+		current_travel_plan.travel_plan_owner = root
+		is_playable_character = yes
+		is_location_valid_for_travel_event_on_land = yes
+		NOR = {
+			location = current_travel_plan.final_destination_province
+			location = current_travel_plan.departure_location
+		}
+		trigger_if = {
+			limit = {
+				exists = involved_activity
+			}
+			NOT = { location = involved_activity.activity_location }
+		}
+	}
+
+	immediate = {
+		play_music_cue = mx_cue_travel_arrival
+		location = {
+			save_scope_as = sheba
+		}
+	}
+
+
+	option = {
+		name = cdol_transformation.3011.a
+		custom_tooltip = cdol_sheba_heritage_deeper.tt
+		add_character_flag = delved_into_sheba
+		add_internal_flag = special
+		if = {
+			limit = { 
+				has_dlc_feature = legends
+				# NOT = { has_game_rule = historical_legends_only }
+			}
+			send_interface_toast = {
+				title = cdol_sheba_legend_toast
+				left_icon = root
+				create_legend_seed = {
+					type = legitimizing
+					quality = famed
+					chronicle = cdol_sheba_heir_legend
+					properties = {
+						title = root.primary_title
+					}
+				}
+			}
+			debug_log = "legend created"
+		}
+		else = {
+			trigger_event = {
+				id = cdol_transformation.3012
+				days = { 2500 3000 }
+			}
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+
+	option = { # General Opt Out
+		name = cdol_transformation.3011.b
+
+		add_prestige = 50
+
+		#This one just opts out
+		#No travel time loss
+
+		stress_impact = { #Minor stress loss for focusing on the project underway
+			lifestyle_traveler = minor_stress_impact_loss
+		}
+		
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+# 3012 - While promoting the Sheba legend, someone inform you that the Queen of Sheba may have been a succubus
+cdol_transformation.3012 = {
+	type = character_event
+	title = cdol_transformation.3012.t
+	desc = {
+		desc = cdol_transformation.3012.intro
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					cdol_faith_has_negative_attitude_towards_succubi_trigger = yes
+				}
+				desc = cdol_transformation.3012.negative
+			}
+			desc = cdol_transformation.3012.positive
+		}
+	}
+	
+	theme = cdol_succubus
+	content_source = dlc_CDOL
+	override_background = { reference = ep2_holy_site_mena } 
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	cooldown = { years = 200 }
+	trigger = {
+		is_female = yes
+		is_adult = yes
+		has_game_rule = cdol_game_setting_vanilla
+		has_character_flag = delved_into_sheba
+		is_playable_character = yes
+		trigger_if = { # 0.15 - Check if you actually have the DLC before checking whether you have the legend promoted
+			limit = { 
+				has_dlc_feature = legends
+				# NOT = { has_game_rule = historical_legends_only }
+			}
+			promoted_legend ?= {
+				has_legend_chronicle = cdol_sheba_heir_legend
+				legend_protagonist = root
+			}
+		}
+	}
+
+
+	option = { 
+		name = {
+			trigger = { cdol_has_negative_attitude_towards_succubi_trigger = yes }
+			text = cdol_transformation.3012.a
+		}
+		name = {
+			trigger = { cdol_has_negative_attitude_towards_succubi_trigger = no }
+			text = cdol_transformation.3012.b
+		}
+		# 0.15 - Gives you a bloodline trait that allows you to awaken succubus ancestry instead
+		#add_character_flag = cdol_has_succubus_ancestry
+		#remove_character_flag = cdol_deny_succubus_ancestry
+		add_internal_flag = special
+		custom_tooltip = {
+			text = cdol_transformation.3012.bloodline
+			hidden_effect = { character_bloodline_effect_sheba = yes }
+		}
+		# 0.15 end
+		custom_tooltip = cdol_start_scenario.0100.a.t
+		if = {
+			limit = {
+				cdol_has_negative_attitude_towards_succubi_trigger = yes
+			}
+			stress_impact = {
+				base = minor_stress_impact_gain
+				zealous = minor_stress_impact_gain
+			}
+		}
+
+		ai_chance = {
+			base = 250
+		}
+	}
+
+	option = { # General Opt Out
+		name = cdol_transformation.3012.c
+		custom_tooltip = cdol_start_scenario.0100.c.t
+		add_character_flag = cdol_deny_succubus_ancestry
+		add_prestige = 300
+
+		ai_chance = {
+			base = 25
+		}
+	}
+}

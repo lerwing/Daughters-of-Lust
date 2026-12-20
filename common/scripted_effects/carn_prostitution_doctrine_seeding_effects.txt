@@ -1,0 +1,51 @@
+﻿# carn_seed_prostitution_doctrines_effect
+# if game rule is off, removes prostitution doctrines from all faiths
+# otherwise, seeds a faith's religious doctrines for prostitution
+carn_seed_prostitution_doctrines_effect = {
+	if = {
+		limit = { has_game_rule = carn_prostitution_content_disabled }
+		if = {
+			limit = { rite_has_doctrine = carn_doctrine_prostitution_crime }
+			remove_rite_doctrine = carn_doctrine_prostitution_crime
+		}
+		if = {
+			limit = { rite_has_doctrine = carn_doctrine_prostitution_shunned }
+			remove_rite_doctrine = carn_doctrine_prostitution_shunned
+		}
+		if = {
+			limit = { rite_has_doctrine = carn_doctrine_prostitution_accepted }
+			remove_rite_doctrine = carn_doctrine_prostitution_accepted
+		}
+		if = { # Added for Dei Detenetized 
+			limit = { rite_has_doctrine = carn_doctrine_prostitution_sacred }
+			remove_rite_doctrine = carn_doctrine_prostitution_sacred
+		}		
+	}
+	else = {
+		if = { # However, I am very lazy.
+			limit = {
+				NOR = {
+					rite_has_doctrine = carn_doctrine_prostitution_crime
+					rite_has_doctrine = carn_doctrine_prostitution_shunned
+					rite_has_doctrine = carn_doctrine_prostitution_accepted
+					rite_has_doctrine = carn_doctrine_prostitution_sacred
+				}
+			}
+			if = {
+				limit = {
+					has_game_rule = carn_prostitution_default_religious_doctrine_shunned
+				}
+				add_rite_doctrine = carn_doctrine_prostitution_shunned
+			}
+			else_if = {
+				limit = {
+					has_game_rule = carn_prostitution_default_religious_doctrine_accepted
+				}
+				add_rite_doctrine = carn_doctrine_prostitution_accepted
+			}
+			else = {
+				add_rite_doctrine = carn_doctrine_prostitution_crime
+			}
+		}
+	}
+}

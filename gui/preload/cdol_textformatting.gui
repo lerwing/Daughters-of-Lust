@@ -1,0 +1,205 @@
+﻿textformatting = {
+	# Pantheons
+	format = {
+		name = prittanian
+		format = "color:{0.4,0.2,0.2}"
+	}
+	
+	# Pretani
+	format = {
+		name = treverian
+		format = "color:{0.5,0.25,0.25}"
+	}
+
+	format = {
+		name = celtiberian
+		format = "color:{0.35,0.30,0.25}"
+	}
+
+	format = {
+		name = brythonic
+		format = "color:{0.45,0.25,0.15}"
+	}
+
+	format = {
+		name = hellenic
+		format = "color:{0.24,0.28,0.38}"
+	}
+
+	format = {
+		name = roman
+		format = "color:{0.4,0.06,0.24}"
+	}
+
+	format = {
+		name = norse
+		format = "color:{0.4,0.4,0.4}"
+	}
+
+	format = {
+		name = slavic
+		format = "color:{0.28,0.32,0.36}"
+	}
+
+	format = {
+		name = west_slavic
+		format = "color:{0.5,0.11,0.06}"
+	}
+
+	format = {
+		name = east_slavic
+		format = "color:{0.08,0.32,0.08}"
+	}
+
+	format = {
+		name = baltic
+		format = "color:{0.1,0.4,0.1}"
+	}
+
+	format = {
+		name = tengri
+		format = "color:{0.5,0.5,0.5}"
+	}
+
+	format = {
+		name = finnic
+		format = "color:{0.3,0.1,0.1}"
+	}
+
+	format = {
+		name = catholic
+		format = "color:{0.8,0.6,0.6}"
+	}
+
+	format = {
+		name = judaism
+		format = "color:{0.1,0.7,1.0}"
+	}
+
+	format = {
+		name = zoroastrian
+		format = "color:{0.8,0.5,0.0}"
+	}
+
+	format = {
+		name = jain
+		format = "color:{0.85,0.7,0.2}"
+	}
+
+	format = {
+		name = hindu
+		format = "color:{0.47,0.72,0.3}"
+	}
+
+	format = {
+		name = theravada
+		format = "color:{ 0.8, 0.4, 0.0 }"
+	}
+
+	format = {
+		name = mahayana
+		format = "color:{ 0.8, 0.3, 0.2 }"
+	}
+
+	format = {
+		name = vajrayana
+		format = "color:{ 0.9, 0.3, 0.0 }"
+	}
+
+	format = {
+		name = kushite
+		format = "color:{ 0.66, 0.58, 0.55 }"
+	}
+
+	format = {
+		name = yoruba
+		format = "color:{ 0.63, 0.28, 0.33 }"
+	}
+
+	format = {
+		name = egypt
+		format = "color:{ 0.90 , 0.80 , 0.50 }"
+	}
+
+	format = {
+		name = chinese
+		format = "color:{ 0.95 , 0.08 , 0.08 }"
+	}
+
+	format = {
+		name = sakurairo
+		format = "color:{ 0.95 , 0.5 , 0.95 }"
+	}
+
+	format = {
+		name = arabicpagan
+		format = "color:{ 0.44 , 0.68 , 0.66 }"
+	}
+
+	format = {
+		name = samhanic
+		format = "color:{0.35,0.4,0.7}"
+	}
+
+	format = {
+		name = lustborne
+		format = "color:{ 0.6 , 0.05 , 0.25 }"
+	}
+
+	format = {
+		name = ninetails
+		format = "color:{ 0.1 , 0.72 , 0.91 }"
+	}
+	# Other stuff
+
+	format = {
+		name = dol_diplomacy
+		format = "color:{0.07,0.46,0.77}"
+	}
+
+	format = {
+		name = dol_martial
+		format = "color:{0.59,0.18,0.19}"
+	}
+
+	format = {
+		name = dol_stewardship
+		format = "color:{0.13,0.53,0.09}"
+	}
+
+	format = {
+		name = dol_intrigue
+		format = "color:{0.42,0.23,0.48}"
+	}
+
+	format = {
+		name = dol_learning
+		format = "color:{0.71,0.71,0.71}"
+	}
+
+	format = {
+		name = dol_prowess
+		format = "color:{0.84,0.39,0.17}"
+	}
+
+	format = {
+		name = dol_generic
+		format = "color:{0.92,0.78,0.18}"
+	}
+
+	# Lilywhite ~~COYS~~
+	format = {
+		name = dol_lily
+		format = "color:{0.82,0.88,0.90}"
+	}
+
+	format = {
+		name = dol_navyblue
+		format = "color:{0.075,0.133,0.341}"
+	}
+
+	format = {
+		name = dol_aug_teal
+		format = "color:{0.012,0.749,0.651}"
+	}
+}

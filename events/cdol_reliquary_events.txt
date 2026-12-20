@@ -1,0 +1,1928 @@
+﻿namespace = cdol_reliquary
+
+# Informs that reliquaries are a thing
+cdol_reliquary.0001 = {
+    type = character_event
+	title = cdol_reliquary.0001.t
+	desc = cdol_reliquary.0001.desc	
+	theme = inspiration_complete
+	content_source = dlc_CDOL
+
+	trigger = {
+		# Informative event for players - AI do not need to see this.
+		is_ai = no 
+	}
+
+	immediate = {
+		dol_reliquary_addremove_boxes_effect = { VALUE = 1 }
+	}
+
+	option = {
+		name = cdol_reliquary.0001.a
+		flavor = cdol_reliquary.0001.tt
+	}
+}
+
+
+cdol_reliquary.0002 = {
+    hidden = yes
+
+	trigger = {
+		trigger_if = {
+			limit = { is_ai = yes }
+			#is_female = yes
+			highest_held_title_tier >= tier_duchy
+			#cdol_is_succubus_trigger = yes
+		}
+		employs_court_position = antiquarian_court_position
+	}
+
+	immediate = {
+		random_court_position_holder ?= {
+			type = antiquarian_court_position
+			limit = {
+				is_physically_able_ai_adult = yes
+			}
+			save_scope_as = antiquarian
+		}	
+		random = {
+			chance = 30 
+			modifier = {
+				add = 10
+				scope:antiquarian ?= {
+					aptitude:antiquarian_court_position >= 1
+				}
+			}				
+			modifier = {
+				add = 10
+				scope:antiquarian ?= {
+					aptitude:antiquarian_court_position >= 2
+				}
+			}				
+			modifier = {
+				add = 10
+				scope:antiquarian ?= {
+					aptitude:antiquarian_court_position >= 3
+				}
+			}
+			modifier = {
+				add = 10
+				scope:antiquarian ?= {
+					aptitude:antiquarian_court_position >= 4
+				}
+			}							
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = cdol_reliquary.0002.t
+				left_icon = root
+				right_icon = scope:antiquarian
+				dol_reliquary_addremove_boxes_effect = { VALUE = 1 }
+			}			
+		}
+	}
+}
+
+# 0100 - cont.: "Expeditions"
+cdol_reliquary.0100 = {
+	hidden = yes
+	cooldown = { years = 5 }
+	trigger = {
+		trigger_if = {
+			limit = { is_ai = yes }
+			#cdol_is_succubus_trigger = yes
+			OR = {
+				AND = {
+					highest_held_title_tier >= tier_duchy
+					root = root.culture.culture_head
+				}
+				highest_held_title_tier >= tier_kingdom
+			}
+			age <= 50
+		}
+		NOT = { has_game_rule = cdol_expedition_site_cap_none }
+		global_var:expedition_site_count < dol_expedition_site_cap
+	}
+
+	immediate = {
+		save_scope_as = ruins_finder
+		dol_expedition_setup_effect = yes	# Handle the location + all other necessary setup. In a scripted effect so it doesn't take up millon spaces here.
+		if = {
+			limit = { 
+				exists = scope:dol_expedition_sites_location 
+				NOT = { has_character_flag = suppress_expedition_loc_notif } # For running effects
+			}
+			every_player = {
+				limit = { NOT = { has_character_flag = suppress_expedition_loc_notif } } # For running effects 
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = cdol_reliquary.0100.t
+					custom_tooltip = cdol_reliquary.0100.desc
+					left_icon = root
+					right_icon = scope:dol_expedition_sites_location.barony
+				}
+			}
+		}
+	}
+}
+
+cdol_reliquary.0101 = {
+    type = character_event
+    # 0.15 - new widescreen character event for these lads.
+    window = dol_character_event
+	title = cdol_reliquary.0101.title
+	desc = {
+		first_valid = {
+			triggered_desc = { # This whole block is for when this fires for the first time, before any turns are expended.
+				trigger = { NOT = { exists = var:last_reward } }
+				desc = {
+					desc = cdol_reliquary.0001.desc.begin
+					# ~~Holding type~~ Control
+					first_valid = { # Place desc based on holding - shouldn't be showing outside of first time.
+						triggered_desc = {
+							trigger = { 
+								scope:current_location = { has_holding = no }
+							}
+							desc = {
+								desc = cdol_reliquary.0001.desc.location.no_holding_new
+							}
+						}	
+						triggered_desc = {
+							trigger = { scope:current_location = { has_holding = yes } }
+							desc = {
+								first_valid = {				
+									triggered_desc = {
+										trigger = { 
+											scope:current_location = { has_holding = yes }
+											scope:current_location.barony.county.county_control >= 80
+										}
+										desc = {
+											desc = cdol_reliquary.0001.desc.location.control.reined
+										}
+									}	
+									triggered_desc = {
+										trigger = { 
+											scope:current_location = { has_holding = yes }
+											scope:current_location.barony.county.county_control >= 50
+											scope:current_location.barony.county.county_control < 80
+										}
+										desc = {
+											desc = cdol_reliquary.0001.desc.location.control.governable
+										}
+									}
+									triggered_desc = {
+										trigger = { 
+											scope:current_location = { has_holding = yes }
+											scope:current_location.barony.county.county_control >= 25
+											scope:current_location.barony.county.county_control < 50
+										}
+										desc = {
+											desc = cdol_reliquary.0001.desc.location.control.unruly
+										}
+									}
+									triggered_desc = {
+										trigger = { 
+											scope:current_location = { has_holding = yes }
+											scope:current_location.barony.county.county_control < 25
+										}
+										desc = {
+											desc = cdol_reliquary.0001.desc.location.control.anarchic
+										}
+									}
+								}				
+								desc = cdol_reliquary.0001.desc.and
+								first_valid = {				
+									triggered_desc = {
+										trigger = { 
+											scope:current_location = { has_holding = yes }
+											scope:current_location.barony.title_province.province_size_level >= 6
+										}
+										desc = {
+											desc = cdol_reliquary.0001.desc.location.development.prosperous
+										}
+									}	
+									triggered_desc = {
+										trigger = { 
+											scope:current_location = { has_holding = yes }
+											scope:current_location.barony.title_province.province_size_level >= 3
+											scope:current_location.barony.title_province.province_size_level < 6
+										}
+										desc = {
+											desc = cdol_reliquary.0001.desc.location.development.developed
+										}
+									}
+									triggered_desc = {
+										trigger = { 
+											scope:current_location = { has_holding = yes }
+											scope:current_location.barony.title_province.province_size_level >= 1
+											scope:current_location.barony.title_province.province_size_level < 3
+										}
+										desc = {
+											desc = cdol_reliquary.0001.desc.location.development.developing
+										}
+									}
+									triggered_desc = {
+										trigger = { 
+											scope:current_location = { has_holding = yes }
+											scope:current_location.barony.title_province.province_size_level < 1
+										}
+										desc = {
+											desc = cdol_reliquary.0001.desc.location.development.underdeveloped
+										}
+									}																							
+								}	
+								desc = cdol_reliquary.0001.desc.begin2		
+							}					
+						}
+					}	
+					# Terrain
+					first_valid = {
+						triggered_desc = {
+							trigger = { scope:current_location = { terrain = plains } }
+							desc = cdol_reliquary.0001.desc.plains
+						}
+						triggered_desc = {
+							trigger = { scope:current_location = { terrain = oasis } }
+							desc = cdol_reliquary.0001.desc.oasis
+						}
+						triggered_desc = {
+							trigger = { scope:current_location = { terrain = farmlands } }
+							desc = cdol_reliquary.0001.desc.farmlands
+						}
+						triggered_desc = {
+							trigger = { scope:current_location = { terrain = drylands } }
+							desc = cdol_reliquary.0001.desc.drylands
+						}
+						triggered_desc = {
+							trigger = { scope:current_location = { terrain = floodplains } }
+							desc = cdol_reliquary.0001.desc.floodplains
+						}
+						triggered_desc = {
+							trigger = { scope:current_location = { terrain = forest } }
+							desc = cdol_reliquary.0001.desc.forest
+						}
+						triggered_desc = {
+							trigger = { scope:current_location = { terrain = taiga } }
+							desc = cdol_reliquary.0001.desc.taiga
+						}
+						triggered_desc = {
+							trigger = { scope:current_location = { terrain = steppe } }
+							desc = cdol_reliquary.0001.desc.steppe
+						}
+						triggered_desc = {
+							trigger = { scope:current_location = { terrain = wetlands } }
+							desc = cdol_reliquary.0001.desc.wetlands
+						}
+						triggered_desc = {
+							trigger = { scope:current_location = { terrain = hills } }
+							desc = cdol_reliquary.0001.desc.hills
+						}
+						triggered_desc = {
+							trigger = { scope:current_location = { terrain = jungle } }
+							desc = cdol_reliquary.0001.desc.jungle
+						}
+						triggered_desc = {
+							trigger = { scope:current_location = { terrain = desert } }
+							desc = cdol_reliquary.0001.desc.desert
+						}
+						triggered_desc = {
+							trigger = { scope:current_location = { terrain = desert_mountains } }
+							desc = cdol_reliquary.0001.desc.desert_mountains
+						}
+						triggered_desc = {
+							trigger = { scope:current_location = { terrain = mountains } }
+							desc = cdol_reliquary.0001.desc.mountains
+						}
+						triggered_desc = {
+							trigger = { scope:current_location = { terrain = terraced_hills } }
+							desc = cdol_reliquary.0001.desc.terraced_hills
+						}
+						desc = cdol_reliquary.0001.desc.terrain_fallback
+					}
+					# Winter - and other manners of weather, apparently.
+					first_valid = {
+						triggered_desc = {
+							trigger = {
+								ROOT = {
+									any_character_situation = {
+										any_situation_sub_region = {
+											sub_region_current_phase = situation_steppe_havsarsan_zud_season
+											situation_sub_region_has_county = root.location.county
+										}
+									}								
+								}
+							}
+							desc = cdol_reliquary.0001.desc.havsarsan_zud
+						}
+						triggered_desc = {
+							trigger = { root = { has_zud_season_in_county_trigger = { COUNTY = root.location.county } } }
+							desc = cdol_reliquary.0001.desc.zud
+						}					
+						triggered_desc = {
+							trigger = { 
+								scope:current_location = { has_province_modifier = winter_mild_modifier } 
+							}
+							desc = cdol_reliquary.0001.desc.winter_mild
+						}
+						triggered_desc = {
+							trigger = { 
+								scope:current_location = { has_province_modifier = winter_normal_modifier } 
+							}
+							desc = cdol_reliquary.0001.desc.winter_normal
+						}
+						triggered_desc = {
+							trigger = { 
+								scope:current_location = { has_province_modifier = winter_harsh_modifier } 
+							}
+							desc = cdol_reliquary.0001.desc.winter_harsh
+						}
+						#desc = cdol_reliquary.0001.desc.winter_none
+					}
+					triggered_desc = {
+						trigger = { 
+							root.location = {
+								has_province_modifier = world_africa_sahara_provisions_usage_multiplier_modifier
+							}
+							root.culture ?= {
+								NOT = { has_cultural_tradition = tradition_saharan_nomads }
+							}
+						}
+						desc = cdol_reliquary.0001.desc.saharan_corridors
+					}
+					triggered_desc = {
+						trigger = { 
+							root.location.county = {
+								has_county_modifier = mpo_siberian_permafrost_modifier
+							}
+							root.culture ?= {
+								NOT = { has_cultural_tradition = tradition_mpo_northern_tribes }
+							}
+						}
+						desc = cdol_reliquary.0001.desc.siberian_permafrost
+					}	
+					# Other steppe
+					first_valid = {
+						triggered_desc = {
+							trigger = { 
+								root.location.county = {
+									any_county_situation_sub_region = {
+										sub_region_current_phase = situation_steppe_severe_drought_season
+										situation_sub_region_has_county = root.location.county
+									}
+								}
+							}
+							desc = cdol_reliquary.0001.desc.steppe_drought
+						}					
+						triggered_desc = {
+							trigger = { 
+								root.location.county = {
+									any_county_situation_sub_region = {
+										OR = {
+											sub_region_current_phase = situation_steppe_abundant_grazing_season
+											sub_region_current_phase = situation_steppe_warm_nights_season
+											sub_region_current_phase = situation_steppe_sky_blessing_season
+										}
+										situation_sub_region_has_county = root.location.county
+									}
+								}
+							}
+							desc = cdol_reliquary.0001.desc.steppe_good
+						}											
+					}		
+					desc = board_games.0001.desc.no_counters
+					first_valid = {
+						desc = {
+							first_valid = {				
+								triggered_desc = {
+									trigger = { scope:current_location.var:dol_ruins_type ?= flag:court }
+									desc = cdol_reliquary.0001.desc.type.court
+								}
+								triggered_desc = {
+									trigger = { scope:current_location.var:dol_ruins_type ?= flag:armory }
+									desc = cdol_reliquary.0001.desc.type.armory
+								}
+								triggered_desc = {
+									trigger = { scope:current_location.var:dol_ruins_type ?= flag:urban }
+									desc = cdol_reliquary.0001.desc.type.urban
+								}
+								triggered_desc = {
+									trigger = { scope:current_location.var:dol_ruins_type ?= flag:prison }
+									desc = cdol_reliquary.0001.desc.type.prison
+								}
+								triggered_desc = {
+									trigger = { scope:current_location.var:dol_ruins_type ?= flag:archive }
+									desc = cdol_reliquary.0001.desc.type.archive
+								}
+								triggered_desc = {
+									trigger = { scope:current_location.var:dol_ruins_type ?= flag:outpost }
+									desc = cdol_reliquary.0001.desc.type.outpost
+								}
+								triggered_desc = {
+									trigger = { scope:current_location.var:dol_ruins_type ?= flag:generic }
+									desc = cdol_reliquary.0001.desc.type.generic
+								}
+							}				
+						}					
+					}
+				}
+			}
+			triggered_desc = {
+				trigger = { var:last_reward ?= flag:rest }
+				desc = cdol_reliquary.0001.desc.rest
+			}	
+			triggered_desc = {
+				trigger = { var:last_reward ?= flag:rare_artifact }
+				desc = cdol_reliquary.0001.desc.great_artifact
+			}			
+			triggered_desc = {
+				trigger = { var:last_reward ?= flag:reliquary }
+				desc = cdol_reliquary.0001.desc.reliquary
+			}
+			triggered_desc = {
+				trigger = { var:last_reward ?= flag:augment }
+				desc = cdol_reliquary.0001.desc.augment
+			}
+			triggered_desc = {
+				trigger = { var:last_reward ?= flag:nothing }
+				desc = cdol_reliquary.0001.desc.nothing
+			}
+			triggered_desc = {
+				trigger = { var:last_reward ?= flag:gold }
+				desc = cdol_reliquary.0001.desc.gold
+			}
+			triggered_desc = {
+				trigger = { var:last_reward ?= flag:gold_big }
+				desc = cdol_reliquary.0001.desc.gold_big
+			}
+			triggered_desc = {
+				trigger = { var:last_reward ?= flag:prestige }
+				desc = cdol_reliquary.0001.desc.prestige
+			}
+			triggered_desc = {
+				trigger = { var:last_reward ?= flag:piety }
+				desc = cdol_reliquary.0001.desc.piety
+			}
+			triggered_desc = {
+				trigger = { var:last_reward ?= flag:renown }
+				desc = cdol_reliquary.0001.desc.renown
+			}
+			triggered_desc = {
+				trigger = { var:last_reward ?= flag:grace }
+				desc = cdol_reliquary.0001.desc.grace
+			}
+			triggered_desc = {
+				trigger = { var:last_reward ?= flag:artifact }
+				desc = cdol_reliquary.0001.desc.artifact
+			}
+		}
+		desc = board_games.0001.desc.no_counters
+		first_valid = { # Risk outcome
+			triggered_desc = {
+				trigger = { 
+					var:expedition_risk_outcome ?= flag:injured
+				}
+				desc = {
+					desc = cdol_reliquary.0001.desc.riskoutcome.injured
+					desc = board_games.0001.desc.no_counters
+				}
+			}
+			triggered_desc = {
+				trigger = { 
+					var:expedition_risk_outcome ?= flag:ill
+				}
+				desc = {
+					desc = cdol_reliquary.0001.desc.riskoutcome.ill
+					desc = board_games.0001.desc.no_counters
+				}
+			}
+			triggered_desc = {
+				trigger = { 
+					var:expedition_risk_outcome ?= flag:dustplagued
+				}
+				desc = {
+					desc = cdol_reliquary.0001.desc.riskoutcome.dustplagued
+					desc = board_games.0001.desc.no_counters
+				}
+			}			
+			triggered_desc = {
+				trigger = { 
+					var:expedition_risk_outcome ?= flag:loss
+				}
+				desc = {
+					desc = cdol_reliquary.0001.desc.riskoutcome.loss
+					desc = board_games.0001.desc.no_counters
+				}
+			}
+			triggered_desc = {
+				trigger = { 
+					var:expedition_risk_outcome ?= flag:wound_recover
+				}
+				desc = {
+					desc = cdol_reliquary.0001.desc.riskoutcome.wound_recover
+					desc = board_games.0001.desc.no_counters
+				}
+			}
+			triggered_desc = {
+				trigger = { 
+					var:expedition_risk_outcome ?= flag:ill_recover
+				}
+				desc = {
+					desc = cdol_reliquary.0001.desc.riskoutcome.ill_recover
+					desc = board_games.0001.desc.no_counters
+				}
+			}			
+		}					
+		desc = cdol_reliquary.0101.desc
+	}
+	theme = inspiration_complete
+	content_source = dlc_CDOL
+
+	override_background = { reference = terrain } 
+
+	right_portrait = {
+		character = root
+		animation = thinking
+	}
+
+	artifact = {
+		target = scope:newly_created_artifact
+		position = lower_center_portrait
+		trigger = { 
+			exists = scope:newly_created_artifact
+			OR = {
+				root.var:last_reward ?= flag:rare_artifact 
+				root.var:last_reward ?= flag:artifact
+				root.var:last_reward ?= flag:augment
+			}
+		}
+	}
+	trigger = {
+		# Test event - AI *absolutely* doesn't have to see this
+		# is_ai = no 
+	}
+	widget = { 
+		gui = "event_window_widget_dol_expedition" 
+		container = "custom_widgets_container"
+	}
+	immediate = {
+		location = { save_scope_as = current_location }
+		if = {
+			limit = { NOT = { exists = var:dol_expedition_statcheck } }
+			switch = {
+				trigger = scope:current_location.var:dol_ruins_type
+				flag:court = { 
+					set_variable = { 
+						name = dol_expedition_statcheck 
+						value = diplomacy 
+					} 
+				}
+				flag:armory = { 
+					set_variable = { 
+						name = dol_expedition_statcheck 
+						value = martial 
+					} 
+				}
+				flag:urban = { 
+					set_variable = { 
+						name = dol_expedition_statcheck 
+						value = stewardship 
+					} 
+				}
+				flag:prison = { 
+					set_variable = { 
+						name = dol_expedition_statcheck 
+						value = intrigue 
+					} 
+				}
+				flag:archive = { 
+					set_variable = { 
+						name = dol_expedition_statcheck 
+						value = learning 
+					} 
+				}
+				flag:outpost = { 
+					set_variable = { 
+						name = dol_expedition_statcheck 
+						value = prowess 
+					} 
+				}
+				flag:generic = { 
+					set_variable = { 
+						name = dol_expedition_statcheck 
+						value = {
+							value = diplomacy
+							add = martial
+							add = stewardship
+							add = intrigue
+							add = learning
+							divide = 5
+							round = yes
+						}
+					} 
+				}
+			}
+			save_scope_value_as = { name = dol_expedition_statcheck_scope value = var:dol_expedition_statcheck }
+		}
+		if = {
+			limit = { NOT = { exists = var:dol_expedition_risk } }
+			set_variable = {
+				name = dol_expedition_risk
+				value = 0
+			}	
+			# Set the effect in here so that it doesn't re-run the effect on repeated occasions
+			dol_expedition_terrain_risk_set_effect = yes	
+		}			
+		if = {
+			limit = { NOT = { exists = var:dol_expedition_risk_prev } }
+			set_variable = {
+				name = dol_expedition_risk_prev
+				value = 0
+			}
+		}		
+		if = {
+			limit = { NOT = { exists = var:dol_terrain_risk } }
+			set_variable = {
+				name = dol_terrain_risk
+				value = 0
+			}
+		}
+		if = {
+			limit = { NOT = { exists = var:dol_winter_risk } }
+			set_variable = {
+				name = dol_winter_risk
+				value = 0
+			}
+		}				
+		# Incrementing values for crediting rewards at the end of each Expedition
+		if = {
+			limit = { NOT = { exists = var:dol_expedition_reliquaries } }
+			set_variable = {
+				name = dol_expedition_reliquaries
+				value = 0
+			}
+		}
+		if = {
+			limit = { NOT = { exists = var:dol_expedition_augments } }
+			set_variable = {
+				name = dol_expedition_augments
+				value = 0
+			}
+		}
+		if = {
+			limit = { NOT = { exists = var:dol_expedition_artifacts } }
+			set_variable = {
+				name = dol_expedition_artifacts
+				value = 0
+			}
+		}
+		if = {
+			limit = { NOT = { exists = var:expedition_gold_tally } } 
+			set_variable = {
+				name = expedition_gold_tally
+				value = 0
+			}
+		}
+		if = {
+			limit = { NOT = { exists = var:expedition_prestige_tally } } 
+			set_variable = {
+				name = expedition_prestige_tally
+				value = 0
+			}
+		}
+		if = {
+			limit = { NOT = { exists = var:expedition_piety_tally } } 
+			set_variable = {
+				name = expedition_piety_tally
+				value = 0
+			}
+		}
+		if = {
+			limit = { NOT = { exists = var:expedition_renown_tally } } 
+			set_variable = {
+				name = expedition_renown_tally
+				value = 0
+			}
+		}
+		if = {
+			limit = { NOT = { exists = var:expedition_grace_tally } } 
+			set_variable = {
+				name = expedition_grace_tally
+				value = 0
+			}
+		}
+		# For tooltips and datatype mathing for difference
+		if = {
+			limit = { NOT = { exists = var:expedition_gold_tally_prev } } 
+			set_variable = {
+				name = expedition_gold_tally_prev
+				value = 0
+			}
+		}
+		if = {
+			limit = { NOT = { exists = var:expedition_prestige_tally_prev } } 
+			set_variable = {
+				name = expedition_prestige_tally_prev
+				value = 0
+			}
+		}
+		if = {
+			limit = { NOT = { exists = var:expedition_piety_tally_prev } } 
+			set_variable = {
+				name = expedition_piety_tally_prev
+				value = 0
+			}
+		}
+		if = {
+			limit = { NOT = { exists = var:expedition_renown_tally_prev } } 
+			set_variable = {
+				name = expedition_renown_tally_prev
+				value = 0
+			}
+		}
+		if = {
+			limit = { NOT = { exists = var:expedition_grace_tally_prev } } 
+			set_variable = {
+				name = expedition_grace_tally_prev
+				value = 0
+			}
+		}
+		if = {
+			limit = {
+				NOT = { exists = var:expedition_culture_leyline_count }
+			}
+			set_variable = {
+				name = expedition_culture_leyline_count
+				value = 0
+			}			
+		}
+		if = { 
+			limit = { root.culture = { has_innovation = innovation_cdol_early_medieval_upgrade } } 
+			change_variable = { name = expedition_culture_leyline_count add = 1 }
+		}
+		if = { 
+			limit = { root.culture = { has_innovation = innovation_cdol_high_medieval_upgrade } } 
+			change_variable = { name = expedition_culture_leyline_count add = 1 }
+		}
+		if = { 
+			limit = { root.culture = { has_innovation = innovation_cdol_late_medieval_upgrade } } 
+			change_variable = { name = expedition_culture_leyline_count add = 1 }
+		}		
+		if = {
+			limit = {
+				exists = var:cdol_succubus_mastery_level
+				var:cdol_succubus_mastery_level >= 100
+			}
+			set_variable = {
+				name = expedition_succubus_mastery_count
+				value = cdol_succubus_mastery_seasoned_level_script_value
+			}	
+			if = {
+				limit = { var:expedition_succubus_mastery_count > 5 }
+				set_variable = {
+					name = expedition_succubus_mastery_count
+					value = 5
+				}
+			}			
+		}	
+	}
+
+	option = {
+		name = cdol_reliquary.0101.a
+		flavor = cdol_reliquary.0101.tt
+		remove_variable = expedition_risk_outcome
+		current_travel_plan ?= { delay_travel_plan = { days = 1 } }
+		dol_expedition_change_moves_effect = { VALUE = -1 }		
+		if = {
+			limit = {
+				AND = {
+					exists = var:dol_expedition_risk
+					var:dol_expedition_risk >= 50
+				}
+			}
+			hidden_effect = {
+				#text = cdol_reliquary_0101_injury_risk
+				random = {
+					chance = {
+						value = var:dol_expedition_risk
+						subtract = 30
+						subtract = {
+							value =	var:dol_expedition_statcheck
+							subtract = 10
+							max = 25
+						}
+					}
+					random_list = {
+						10 = { 
+							# 0.17 - you cannot die from injury from expeditions anymore (assuming you have enough health to tank Brutally Mauled)
+							trigger = { NOT = { has_trait = wounded_3 } }
+							increase_wounds_effect = { REASON = attacked } 
+							set_variable = {
+								name = expedition_risk_outcome
+								value = flag:injured
+							}							
+						}
+						10 = { 
+							trigger = { cdol_is_succubus_trigger = no } # Succubus shouldn't be ill
+							add_trait = ill
+							set_variable = {
+								name = expedition_risk_outcome
+								value = flag:ill
+							}							
+						}
+						10 = { 
+							trigger = { cdol_is_succubus_trigger = no } # Succubus shouldn't be ill
+							add_trait = cdol_dust_affliction
+							set_variable = {
+								name = expedition_risk_outcome
+								value = flag:dustplagued
+							}							
+						}						
+						10 = {
+							trigger = {
+								OR = { # You gotta have *something* to lose to lose 10% of it
+									AND = {
+										exists = var:expedition_gold_tally_prev
+										var:expedition_gold_tally_prev > 0
+									}
+									AND = {
+										exists = var:expedition_prestige_tally_prev
+										var:expedition_prestige_tally_prev > 0
+									}
+									AND = {
+										exists = var:expedition_piety_tally_prev
+										var:expedition_piety_tally_prev > 0
+									}
+									AND = {
+										exists = var:expedition_renown_tally_prev
+										var:expedition_renown_tally_prev > 0
+									}
+									AND = {
+										exists = var:expedition_grace_tally_prev				
+										var:expedition_grace_tally_prev > 0
+									}
+								}							
+							}
+							set_variable = {
+								name = expedition_gold_tally_prev
+								value = var:expedition_gold_tally
+							}
+							change_variable = {
+								name = expedition_gold_tally
+								multiply = 0.9
+							}
+							set_variable = {
+								name = expedition_prestige_tally_prev
+								value = var:expedition_prestige_tally
+							}
+							change_variable = {
+								name = expedition_prestige_tally
+								multiply = 0.9
+							}
+							set_variable = {
+								name = expedition_piety_tally_prev
+								value = var:expedition_piety_tally
+							}
+							change_variable = {
+								name = expedition_piety_tally
+								multiply = 0.9
+							}
+							set_variable = {
+								name = expedition_renown_tally_prev
+								value = var:expedition_renown_tally
+							}
+							change_variable = {
+								name = expedition_renown_tally
+								multiply = 0.9
+							}
+							set_variable = {
+								name = expedition_grace_tally_prev
+								value = var:expedition_grace_tally
+							}
+							change_variable = {
+								name = expedition_grace_tally
+								multiply = 0.9
+							}
+							set_variable = {
+								name = expedition_risk_outcome
+								value = flag:loss
+							}
+						}
+						10 = {
+							trigger = {
+								OR = { # You gotta have *something* to lose to lose 10% of it
+									AND = {
+										exists = var:expedition_gold_tally_prev
+										var:expedition_gold_tally_prev > 0
+									}
+									AND = {
+										exists = var:expedition_prestige_tally_prev
+										var:expedition_prestige_tally_prev > 0
+									}
+									AND = {
+										exists = var:expedition_piety_tally_prev
+										var:expedition_piety_tally_prev > 0
+									}
+									AND = {
+										exists = var:expedition_renown_tally_prev
+										var:expedition_renown_tally_prev > 0
+									}
+									AND = {
+										exists = var:expedition_grace_tally_prev				
+										var:expedition_grace_tally_prev > 0
+									}
+								}							
+							}
+							set_variable = {
+								name = expedition_gold_tally_prev
+								value = var:expedition_gold_tally
+							}
+							change_variable = {
+								name = expedition_gold_tally
+								multiply = 0.8
+							}
+							set_variable = {
+								name = expedition_prestige_tally_prev
+								value = var:expedition_prestige_tally
+							}
+							change_variable = {
+								name = expedition_prestige_tally
+								multiply = 0.8
+							}
+							set_variable = {
+								name = expedition_piety_tally_prev
+								value = var:expedition_piety_tally
+							}
+							change_variable = {
+								name = expedition_piety_tally
+								multiply = 0.8
+							}
+							set_variable = {
+								name = expedition_renown_tally_prev
+								value = var:expedition_renown_tally
+							}
+							change_variable = {
+								name = expedition_renown_tally
+								multiply = 0.8
+							}
+							set_variable = {
+								name = expedition_grace_tally_prev
+								value = var:expedition_grace_tally
+							}
+							change_variable = {
+								name = expedition_grace_tally
+								multiply = 0.8
+							}
+							set_variable = {
+								name = expedition_risk_outcome
+								value = flag:loss
+							}
+						}
+						10 = {
+							trigger = {
+								OR = { # You gotta have *something* to lose to lose 10% of it
+									AND = {
+										exists = var:expedition_gold_tally_prev
+										var:expedition_gold_tally_prev > 0
+									}
+									AND = {
+										exists = var:expedition_prestige_tally_prev
+										var:expedition_prestige_tally_prev > 0
+									}
+									AND = {
+										exists = var:expedition_piety_tally_prev
+										var:expedition_piety_tally_prev > 0
+									}
+									AND = {
+										exists = var:expedition_renown_tally_prev
+										var:expedition_renown_tally_prev > 0
+									}
+									AND = {
+										exists = var:expedition_grace_tally_prev				
+										var:expedition_grace_tally_prev > 0
+									}
+								}							
+							}
+							set_variable = {
+								name = expedition_gold_tally_prev
+								value = var:expedition_gold_tally
+							}
+							change_variable = {
+								name = expedition_gold_tally
+								multiply = 0.7
+							}
+							set_variable = {
+								name = expedition_prestige_tally_prev
+								value = var:expedition_prestige_tally
+							}
+							change_variable = {
+								name = expedition_prestige_tally
+								multiply = 0.7
+							}
+							set_variable = {
+								name = expedition_piety_tally_prev
+								value = var:expedition_piety_tally
+							}
+							change_variable = {
+								name = expedition_piety_tally
+								multiply = 0.7
+							}
+							set_variable = {
+								name = expedition_renown_tally_prev
+								value = var:expedition_renown_tally
+							}
+							change_variable = {
+								name = expedition_renown_tally
+								multiply = 0.7
+							}
+							set_variable = {
+								name = expedition_grace_tally_prev
+								value = var:expedition_grace_tally
+							}
+							change_variable = {
+								name = expedition_grace_tally
+								multiply = 0.7
+							}
+							set_variable = {
+								name = expedition_risk_outcome
+								value = flag:loss
+							}
+						}	
+					}	
+				}					
+			}			
+		}
+		# 0.17 - move the risk change block *after* the risk roll, so that it will not trigger if you go from like, 35 -> 51 or something.		
+		dol_expedition_change_risk_range_effect = {
+			VALUE = 9
+		}
+		if = {
+			limit = { 
+				OR = {
+					AND = {
+						exists = var:dol_expedition_risk
+						var:dol_expedition_risk >= 100
+					}
+					AND = {
+						exists = var:dol_expedition_moves
+						var:dol_expedition_moves <= 0
+					}					
+				}
+			}
+			trigger_event = cdol_reliquary.0102
+		}
+		else = {
+			custom_tooltip = {
+				text = cdol_reliquary.0101.possible_outcome
+				dol_expedition_action_reward_effect = yes
+			}		
+			trigger_event = cdol_reliquary.0101
+		}			
+	}
+
+	option = {
+		name = cdol_reliquary.0101.b
+		flavor = cdol_reliquary.0101.ttb
+		remove_variable = expedition_risk_outcome
+		current_travel_plan ?= { delay_travel_plan = { days = 2 } }
+		trigger = {
+			custom_tooltip = {
+				text = cdol_reliquary.0101.b.req
+				AND = {
+					exists = var:dol_expedition_risk
+					var:dol_expedition_risk > var:dol_expedition_risk_base
+				}		
+			}
+		}
+		show_as_unavailable = { always = yes } 
+		dol_expedition_change_risk_range_effect = {
+			VALUE = -9
+		}
+		dol_expedition_change_moves_effect = { VALUE = -1 }	
+		set_variable = {
+			name = last_reward
+			value = flag:rest
+		}
+		if = {
+			limit = {
+				AND = {
+					exists = var:dol_expedition_risk
+					var:dol_expedition_risk <= 90
+				}
+			}
+			custom_tooltip = {
+				text = cdol_reliquary_0101_cure_chance
+				random = {
+					chance = {
+						value = 100
+						subtract = var:dol_expedition_risk
+						max = 70
+						min = 10
+					}
+					random_list = {
+						10 = { 
+							trigger = { has_trait = wounded }
+							change_trait_rank = {
+								trait = wounded
+								rank = -1
+								max = 1
+							}	
+							set_variable = {
+								name = expedition_risk_outcome
+								value = flag:wound_recover
+							}		
+						}
+						10 = { 
+							trigger = { has_trait = ill }
+							set_variable = {
+								name = expedition_risk_outcome
+								value = flag:ill_recover
+							}	
+							remove_trait = ill
+						}
+					}	
+				}					
+			}			
+		}
+		if = {
+			limit = { 
+				OR = {
+					AND = {
+						exists = var:dol_expedition_risk
+						var:dol_expedition_risk >= 100
+					}
+					AND = {
+						exists = var:dol_expedition_moves
+						var:dol_expedition_moves <= 0
+					}					
+				}
+			}
+			trigger_event = cdol_reliquary.0102
+		}
+		else = {
+			trigger_event = cdol_reliquary.0101
+		}				
+	}
+
+	option = {
+		name = cdol_reliquary.0101.c
+		flavor = cdol_reliquary.0101.ttc
+		remove_variable = expedition_risk_outcome
+		set_variable = {
+			name = dol_reliquary_0101_forfeit
+			value = yes
+		}
+		trigger_event = cdol_reliquary.0102
+	}	
+
+	after = {
+	}
+}
+
+cdol_reliquary.0102 = {
+    type = character_event
+    # 0.15 - new widescreen character event for these lads.
+    window = dol_character_event
+	title = cdol_reliquary.0102.title
+	desc = {
+		first_valid = {
+			triggered_desc = {	
+				trigger = {
+					exists = var:dol_expedition_risk
+					var:dol_expedition_risk >= 100
+				}
+				desc = cdol_reliquary.0102.desc.risk
+			}
+			triggered_desc = {	
+				trigger = {
+					exists = var:dol_expedition_moves
+					var:dol_expedition_moves <= 0				
+				}
+				desc = cdol_reliquary.0102.desc.turns
+			}		
+			triggered_desc = {	
+				trigger = {
+					exists = var:dol_reliquary_0101_forfeit			
+				}
+				desc = cdol_reliquary.0102.desc.forfeit
+			}					
+			desc = cdol_reliquary.0102.desc.generic
+		}
+		desc = board_games.0001.desc.no_counters	
+		first_valid = {
+			triggered_desc = {	
+				trigger = {
+					NOT = { exists = scope:epic }
+					OR = {
+						AND = {
+							exists = var:dol_expedition_artifacts
+							var:dol_expedition_artifacts > 0
+						}					
+						AND = {
+							exists = var:dol_expedition_augments
+							var:dol_expedition_augments > 0
+						}				
+						AND = {
+							exists = var:dol_expedition_reliquaries
+							var:dol_expedition_reliquaries > 0
+						}
+						AND = {
+							exists = var:expedition_gold_tally
+							var:expedition_gold_tally > 0
+						}
+						AND = {
+							exists = var:expedition_prestige_tally
+							var:expedition_prestige_tally > 0
+						}
+						AND = {
+							exists = var:expedition_piety_tally
+							var:expedition_piety_tally > 0
+						}
+						AND = {
+							exists = var:expedition_renown_tally
+							var:expedition_renown_tally > 0
+						}
+						AND = {
+							exists = var:expedition_grace_tally	
+							var:expedition_grace_tally > 0
+						}
+					}		
+				}
+				desc = cdol_reliquary.0102.desc.gains
+			}	
+			triggered_desc = {	
+				trigger = {
+					exists = scope:epic
+					NOR = {
+						AND = {
+							exists = var:dol_expedition_reliquaries
+							var:dol_expedition_reliquaries > 0
+						}
+						AND = {
+							exists = var:dol_expedition_augments
+							var:dol_expedition_augments > 0
+						}		
+						AND = {
+							exists = var:expedition_gold_tally
+							var:expedition_gold_tally > 0
+						}
+						AND = {
+							exists = var:expedition_prestige_tally
+							var:expedition_prestige_tally > 0
+						}
+						AND = {
+							exists = var:expedition_piety_tally
+							var:expedition_piety_tally > 0
+						}
+						AND = {
+							exists = var:expedition_renown_tally
+							var:expedition_renown_tally > 0
+						}
+						AND = {
+							exists = var:expedition_grace_tally	
+							var:expedition_grace_tally > 0
+						}
+					}		
+				}
+				desc = cdol_reliquary.0102.desc.rare
+			}
+			triggered_desc = {	
+				trigger = {
+					exists = scope:epic
+					OR = {
+						AND = {
+							exists = var:dol_expedition_reliquaries
+							var:dol_expedition_reliquaries > 0
+						}
+						AND = {
+							exists = var:dol_expedition_augments
+							var:dol_expedition_augments > 0
+						}		
+						AND = {
+							exists = var:expedition_gold_tally
+							var:expedition_gold_tally > 0
+						}
+						AND = {
+							exists = var:expedition_prestige_tally
+							var:expedition_prestige_tally > 0
+						}
+						AND = {
+							exists = var:expedition_piety_tally
+							var:expedition_piety_tally > 0
+						}
+						AND = {
+							exists = var:expedition_renown_tally
+							var:expedition_renown_tally > 0
+						}
+						AND = {
+							exists = var:expedition_grace_tally	
+							var:expedition_grace_tally > 0
+						}
+					}		
+				}
+				desc = cdol_reliquary.0102.desc.raregains
+			}
+			triggered_desc = {	
+				trigger = {
+					AND = {
+						NOT = { exists = scope:epic }
+						exists = var:dol_expedition_reliquaries
+						var:dol_expedition_reliquaries <= 0
+						exists = var:dol_expedition_augments
+						var:dol_expedition_augments > 0
+						exists = var:expedition_gold_tally
+						var:expedition_gold_tally <= 0
+						exists = var:expedition_prestige_tally
+						var:expedition_prestige_tally <= 0
+						exists = var:expedition_piety_tally
+						var:expedition_piety_tally <= 0
+						exists = var:expedition_renown_tally
+						var:expedition_renown_tally <= 0
+						exists = var:expedition_grace_tally	
+						var:expedition_grace_tally <= 0
+					}
+				}
+				desc = cdol_reliquary.0102.desc.empty
+			}
+		}		
+		desc = board_games.0001.desc.no_counters
+		desc = cdol_reliquary.0102.desc
+	}
+	theme = inspiration_complete
+	content_source = dlc_CDOL
+
+	right_portrait = {
+		character = root
+		animation = thinking
+	}	
+	artifact = {
+		target = scope:epic
+		position = lower_center_portrait
+		trigger = { 
+			exists = scope:epic
+		}
+	}
+	override_background = { reference = terrain } 
+
+	widget = { 
+		gui = "event_window_widget_dol_expedition" 
+		container = "custom_widgets_container"
+	}
+	immediate = {
+		# 0.19 - logs number of expeditions a character has completed too
+		if = {
+			limit = { exists = var:dol_personal_expeditions_count }
+			change_variable = {
+				name = dol_personal_expeditions_count
+				add = 1
+			}
+		}
+		else = {
+			set_variable = {
+				name = dol_personal_expeditions_count
+				value = 1
+			}
+		}
+		# 
+		scope:current_location = {
+			if = {
+				limit = { exists = var:dol_expedition_amount }
+				change_variable = {
+					name = dol_expedition_amount
+					add = 1
+				}
+			}
+			else = {
+				set_variable = {
+					name = dol_expedition_amount
+					value = 1
+				}
+			}
+			# 0.17 - now use a dynamic value depending on gamerule, ranging from none to 60 months/5 years. Default will still be 30 months.
+			add_province_modifier = {
+				modifier = dol_expedition_cooldown
+				months = dol_expedition_cooldown_months
+			}
+		}
+		# Credit out rewards - limit effects to run if you have more than 0 only so that it won't crowd the tooltip.
+		if = {
+			limit = { 
+				exists = var:dol_expedition_reliquaries
+				var:dol_expedition_reliquaries > 0
+			}
+			show_as_tooltip = {
+				dol_reliquary_addremove_boxes_effect = { VALUE = var:dol_expedition_reliquaries }
+			}
+		}
+		if = {
+			limit = {
+				exists = var:expedition_gold_tally 
+				var:expedition_gold_tally > 0 
+			}
+			add_gold = var:expedition_gold_tally
+		}
+		if = {
+			limit = {
+				exists = var:expedition_prestige_tally 
+				var:expedition_prestige_tally > 0 
+			}
+			add_prestige = var:expedition_prestige_tally
+		}
+		if = {
+			limit = {
+				exists = var:expedition_piety_tally 
+				var:expedition_piety_tally > 0 
+			}
+			add_piety = var:expedition_piety_tally
+		}
+		if = {
+			limit = {
+				exists = var:expedition_renown_tally 
+				var:expedition_renown_tally > 0 
+			}
+			dynasty = { add_dynasty_prestige = prev.var:expedition_renown_tally }
+		}
+		if = {
+			limit = {
+				exists = var:expedition_grace_tally 
+				var:expedition_grace_tally > 0 
+			}
+			outerworld_increase_grace_effect = { VALUE = var:expedition_grace_tally }
+		}
+		if = {
+			limit = {
+				has_variable = discovered_great_artifact
+			}
+			scope:current_location = {
+				add_province_modifier = dol_permanent_relic_site
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_game_rule = cdol_expedition_site_expedition_count_uncapped }
+				exists = scope:current_location.var:dol_expedition_amount	
+				scope:current_location.var:dol_expedition_amount >= dol_expedition_attempts_cap
+				scope:current_location = { NOT = { has_province_modifier = dol_permanent_relic_site } }
+			}
+			random = {
+				chance = 40
+				trigger_event = {
+					id = cdol_reliquary.0103
+					days = { 2 5 }
+				}
+			}
+		}
+		# 0.19 - Precursors!
+		# if = {
+			# limit = {
+				# # only for those without one
+				# NOT = { has_character_flag = dol_precursor_story_started }
+				# # and only if you haven't already inherited one from your parent
+				# NOT = { any_owned_story = { type = dol_precursor_story } }
+			# }
+			# random = {
+				# chance = {
+					# value = 100
+					# add = {
+						# value = 10
+						# multiply = var:dol_personal_expeditions_count
+					# }
+					# # Make it less likely for AI
+					# if = {
+						# limit = { is_ai = yes }
+						# subtract = 25
+					# }
+				# }
+				# trigger_event = {
+					# id = cdol_reliquary.1000
+					# days = { 2 7 }
+				# }
+			# }
+		# }
+		# 0.20 - Nuke lore
+		if = {
+			limit = {
+				# only for those without one
+				NOT = { has_character_flag = dol_nuke_lore_started }
+				AND = {
+					has_variable = dol_personal_expeditions_count
+					var:dol_personal_expeditions_count >= 10
+				}
+				OR = {
+					cdol_has_succubus_mastery_trigger = { VALUE = dol_nuke_sexmastery_req }
+					dol_ntls_has_tails_level_trigger = { VALUE = 2 }
+				}
+			}
+			random = {
+				chance = {
+					value = var:dol_personal_expeditions_count
+					multiply = 2.5
+					subtract = 5
+				}
+				trigger_event = {
+					id = cdol_reliquary.2000
+					days = { 1 3 }
+				}
+				scope:current_location = { set_variable = dol_nuke_lore_county }
+				set_global_variable = {
+					name = dol_nuke_lore_county
+					value = scope:current_location
+				}
+				add_character_flag = dol_nuke_lore_started
+			}
+		}
+	}
+
+	option = {
+		name = cdol_reliquary.0102.a
+		# Spring cleaning
+		remove_variable = dol_expedition_risk
+		remove_variable = dol_winter_risk
+		remove_variable = dol_terrain_risk		
+		remove_variable = dol_expedition_moves
+		remove_variable = dol_expedition_moves_max
+		remove_variable = dol_expedition_reliquaries
+		remove_variable = dol_expedition_augments
+		remove_variable = expedition_gold_tally
+		remove_variable = expedition_gold_tally_prev
+		remove_variable = expedition_prestige_tally
+		remove_variable = expedition_prestige_tally_prev
+		remove_variable = expedition_piety_tally
+		remove_variable = expedition_piety_tally_prev
+		remove_variable = expedition_renown_tally
+		remove_variable = expedition_renown_tally_prev
+		remove_variable = expedition_grace_tally
+		remove_variable = expedition_grace_tally_prev
+		remove_variable = last_reward
+		remove_variable = dol_reliquary_0101_forfeit
+		remove_variable = discovered_great_artifact
+		remove_variable = expedition_risk_outcome
+		remove_variable = dol_expedition_risk_base
+		remove_variable = expedition_culture_leyline_count
+		remove_variable = expedition_succubus_mastery_count	
+		remove_variable = dol_winter_moves
+		remove_variable = dol_seasonal_risk
+		remove_variable = dol_seasonal_moves
+		remove_variable = dol_sahara_risk
+		remove_variable = dol_sahara_moves		
+		remove_variable = dol_holding_risk
+		remove_variable = dol_holding_moves
+		remove_variable = dol_expedition_risk_prev
+		remove_variable = dol_expedition_artifacts		
+		remove_variable = dol_expedition_statcheck
+	}	
+}
+
+# Location invalidated
+cdol_reliquary.0103 = {
+    type = character_event
+    # 0.15 - new widescreen character event for these lads.
+    window = dol_character_event
+	title = cdol_reliquary.0103.title		
+	desc = cdol_reliquary.0103.desc	
+	theme = inspiration_complete
+	content_source = dlc_CDOL
+
+	override_background = { reference = terrain } 
+
+	right_portrait = {
+		character = root
+		animation = thinking
+	}	
+
+	immediate = {
+		dol_clear_expedition_site_effect = { PROVINCE = scope:current_location }
+	}
+
+	option = {
+		name = cdol_reliquary.0103.a
+	}
+} 
+
+######
+# 1000 - 1999 - set up precursors.
+#####
+
+## 1000 - may start a precursor chain after finishing a ruins
+# cdol_reliquary.1000 = {
+	# scope = character
+	# hidden = yes
+# 
+	# trigger = {
+		# # only for those without one
+		# NOT = { has_character_flag = dol_precursor_story_started }
+		# # and only if you haven't already inherited one from your parent
+		# NOT = { any_owned_story = { type = dol_precursor_story } }
+	# }
+# 
+	# immediate = {
+		# root = { save_scope_as = expeditor }
+		# # Sort appropriate site location
+		# if = {
+			# limit = { is_landed = yes }
+			# capital_province = { save_scope_as = province }
+		# }
+		# else_if = {
+			# limit = { exists = domicile }
+			# domicile.domicile_location = { save_scope_as = province }
+		# }
+		# else = {
+			# location = { save_scope_as = province }
+		# }
+# 
+		# # Create story (so that this can't fire again)
+		# if = {
+			# limit = { NOT = { any_owned_story = { type = dol_precursor_story } } }
+			# create_story = {
+				# type = dol_precursor_story
+				# save_scope_as = story
+			# }
+		# }
+		# add_character_flag = dol_precursor_story_started
+# 
+		# # Grab said location and use it to determine
+		# scope:province = {
+			# switch = {
+				# trigger = geographical_region
+				# autervelt_terra_dominica = { 
+					# scope:story = { 
+						# set_variable = { 
+							# name = autervelt_precursor 
+							# value = flag:autervelt_terra_dominica 
+						# } 
+						# debug_log = "autervelt_terra_dominica precursor story started for [ROOT.GetShortUIName]"
+					# } 
+					# root = {
+						# set_variable = {
+							# name = autervelt_precursor
+							# value = flag:autervelt_terra_dominica 
+						# }
+					# }
+				# }
+				# autervelt_edinnu = { 
+					# scope:story = { 
+						# set_variable = { 
+							# name = autervelt_precursor 
+							# value = flag:autervelt_edinnu 
+						# } 
+						# debug_log = "autervelt_edinnu precursor story started for [ROOT.GetShortUIName]"
+					# } 
+					# root = {
+						# set_variable = {
+							# name = autervelt_precursor
+							# value = flag:autervelt_edinnu 
+						# }
+					# }
+				# }
+				# autervelt_aryavij = { 
+					# scope:story = { 
+						# set_variable = { 
+							# name = autervelt_precursor 
+							# value = flag:autervelt_aryavij 
+						# } 
+						# debug_log = "autervelt_aryavij precursor story started for [ROOT.GetShortUIName]"
+					# } 
+					# root = {
+						# set_variable = {
+							# name = autervelt_precursor
+							# value = flag:autervelt_aryavij 
+						# }
+					# }
+				# }
+				# autervelt_archelys = { 
+					# scope:story = { 
+						# set_variable = { 
+							# name = autervelt_precursor 
+							# value = flag:autervelt_archelys 
+						# } 
+						# debug_log = "autervelt_archelys precursor story started for [ROOT.GetShortUIName]"
+					# } 
+					# root = {
+						# set_variable = {
+							# name = autervelt_precursor
+							# value = flag:autervelt_archelys 
+						# }
+					# }
+				# }
+				# autervelt_snjolilje = { 
+					# scope:story = { 
+						# set_variable = { 
+							# name = autervelt_precursor 
+							# value = flag:autervelt_snjolilje 
+						# } 
+						# debug_log = "autervelt_snjolilje precursor story started for [ROOT.GetShortUIName]"
+					# } 
+					# root = {
+						# set_variable = {
+							# name = autervelt_precursor
+							# value = flag:autervelt_snjolilje 
+						# }
+					# }
+				# }
+				# autervelt_rimalid = { 
+					# scope:story = { 
+						# set_variable = { 
+							# name = autervelt_precursor 
+							# value = flag:autervelt_rimalid 
+						# } 
+						# debug_log = "autervelt_rimalid precursor story started for [ROOT.GetShortUIName]"
+					# } 
+					# root = {
+						# set_variable = {
+							# name = autervelt_precursor
+							# value = flag:autervelt_rimalid 
+						# }
+					# }
+				# }
+				# autervelt_zoryushka = { 
+					# scope:story = { 
+						# set_variable = { 
+							# name = autervelt_precursor 
+							# value = flag:autervelt_zoryushka 
+						# } 
+						# debug_log = "autervelt_zoryushka precursor story started for [ROOT.GetShortUIName]"
+					# } 
+					# root = {
+						# set_variable = {
+							# name = autervelt_precursor
+							# value = flag:autervelt_zoryushka 
+						# }
+					# }
+				# }
+				# autervelt_sarikiz = { 
+					# scope:story = { 
+						# set_variable = { 
+							# name = autervelt_precursor 
+							# value = flag:autervelt_sarikiz 
+						# } 
+						# debug_log = "autervelt_sarikiz precursor story started for [ROOT.GetShortUIName]"
+					# } 
+					# root = {
+						# set_variable = {
+							# name = autervelt_precursor
+							# value = flag:autervelt_sarikiz 
+						# }
+					# }
+				# }
+				# autervelt_sibir = { 
+					# scope:story = { 
+						# set_variable = { 
+							# name = autervelt_precursor 
+							# value = flag:autervelt_sibir 
+						# } 
+						# debug_log = "autervelt_sibir precursor story started for [ROOT.GetShortUIName]"
+					# } 
+					# root = {
+						# set_variable = {
+							# name = autervelt_precursor
+							# value = flag:autervelt_sibir 
+						# }
+					# }
+				# }
+				# autervelt_baihezu = { 
+					# scope:story = { 
+						# set_variable = { 
+							# name = autervelt_precursor 
+							# value = flag:autervelt_baihezu 
+						# } 
+						# debug_log = "autervelt_baihezu precursor story started for [ROOT.GetShortUIName]"
+					# } 
+					# root = {
+						# set_variable = {
+							# name = autervelt_precursor
+							# value = flag:autervelt_baihezu 
+						# }
+					# }
+				# }
+				# autervelt_amanoyuri = { 
+					# scope:story = { 
+						# set_variable = { 
+							# name = autervelt_precursor 
+							# value = flag:autervelt_amanoyuri 
+						# } 
+						# debug_log = "autervelt_amanoyuri precursor story started for [ROOT.GetShortUIName]"
+					# } 
+					# root = {
+						# set_variable = {
+							# name = autervelt_precursor
+							# value = flag:autervelt_amanoyuri 
+						# }
+					# }
+				# }
+				# autervelt_chryse = { 
+					# scope:story = { 
+						# set_variable = { 
+							# name = autervelt_precursor 
+							# value = flag:autervelt_chryse 
+						# } 
+						# debug_log = "autervelt_chryse precursor story started for [ROOT.GetShortUIName]"
+					# } 
+					# root = {
+						# set_variable = {
+							# name = autervelt_precursor
+							# value = flag:autervelt_chryse 
+						# }
+					# }
+				# }
+			# }
+		# }
+# 
+		# scope:story.var:autervelt_precursor = { save_scope_as = autervelt_precursor_scope }
+		# # triggers front-facing event for character
+		# trigger_event = cdol_reliquary.1001
+	# }
+# }
+# 
+# # Precursors primer event
+# cdol_reliquary.1001 = {
+    # type = character_event
+	# title = cdol_reliquary.1001.t
+	# desc = {
+		# desc = cdol_reliquary.1001.desc	
+		# first_valid = {
+			# triggered_desc = {
+				# trigger = { scope:autervelt_precursor_scope ?= flag:autervelt_terra_dominica }
+				# desc = cdol_reliquary.1001.desc.terra_dominica
+			# }	
+			# triggered_desc = {
+				# trigger = { scope:autervelt_precursor_scope ?= flag:autervelt_edinnu }
+				# desc = cdol_reliquary.1001.desc.edinnu
+			# }			
+			# triggered_desc = {
+				# trigger = { scope:autervelt_precursor_scope ?= flag:autervelt_aryavij }
+				# desc = cdol_reliquary.1001.desc.aryavij
+			# }
+			# triggered_desc = {
+				# trigger = { scope:autervelt_precursor_scope ?= flag:autervelt_archelys }
+				# desc = cdol_reliquary.1001.desc.archelys
+			# }
+			# triggered_desc = {
+				# trigger = { scope:autervelt_precursor_scope ?= flag:autervelt_snjolilje }
+				# desc = cdol_reliquary.1001.desc.snjolilje
+			# }
+			# triggered_desc = {
+				# trigger = { scope:autervelt_precursor_scope ?= flag:autervelt_rimalid }
+				# desc = cdol_reliquary.1001.desc.rimalid
+			# }
+			# triggered_desc = {
+				# trigger = { scope:autervelt_precursor_scope ?= flag:autervelt_zoryushka }
+				# desc = cdol_reliquary.1001.desc.zoryushka
+			# }
+			# triggered_desc = {
+				# trigger = { scope:autervelt_precursor_scope ?= flag:autervelt_sarikiz }
+				# desc = cdol_reliquary.1001.desc.sarikiz
+			# }
+			# triggered_desc = {
+				# trigger = { scope:autervelt_precursor_scope ?= flag:autervelt_sibir }
+				# desc = cdol_reliquary.1001.desc.sibir
+			# }
+			# triggered_desc = {
+				# trigger = { scope:autervelt_precursor_scope ?= flag:autervelt_baihezu }
+				# desc = cdol_reliquary.1001.desc.baihezu
+			# }
+			# triggered_desc = {
+				# trigger = { scope:autervelt_precursor_scope ?= flag:autervelt_amanoyuri }
+				# desc = cdol_reliquary.1001.desc.amanoyuri
+			# }
+			# triggered_desc = {
+				# trigger = { scope:autervelt_precursor_scope ?= flag:autervelt_chryse }
+				# desc = cdol_reliquary.1001.desc.chryse
+			# }
+		# }
+		# desc = cdol_reliquary.1001.desc.end
+	# }
+	# theme = inspiration_complete
+	# content_source = dlc_CDOL
+# 
+	# trigger = {
+		# # fired directly from cdol_reliquary.1000 so we don't need this
+	# }
+# 
+	# immediate = {
+# 		
+	# }
+# 
+	# option = {
+		# name = cdol_reliquary.1001.a
+		# flavor = cdol_reliquary.1001.tt
+	# }
+# }
+
+cdol_reliquary.2000 = {
+    type = character_event
+	title = cdol_reliquary.2000.t
+	desc = cdol_reliquary.2000.desc	
+	theme = inspiration_complete
+	content_source = dlc_CDOL
+
+	trigger = {
+		# fired directly from cdol_reliquary.1000 so we don't need this
+	}
+
+	immediate = {
+		
+	}
+
+	option = {
+		name = cdol_reliquary.2000.a
+		flavor = cdol_reliquary.2000.tt
+	}
+}

@@ -1,0 +1,162 @@
+﻿# These are just effects to run custom descs to make the tooltip look prettier.
+
+cdol_renown_award_effect = {
+	custom_description = {
+		text = CDOL_$AWARD_REASON$
+		value = $VALUE$
+		add_dynasty_prestige = $VALUE$		
+	}	
+}
+
+# cdol_controlled_celtic_culture_provinces_brittania_effect = {
+	# custom_description = {
+		# text = CDOL_CONTROLLED_CELTIC_CULTURE_PROVINCES_BRITANNIA
+		# value = $VALUE$
+		# add_dynasty_prestige = $VALUE$		
+	# }	
+# }
+# 
+# cdol_controlled_celtic_culture_provinces_francia_effect = {
+	# custom_description = {
+		# text = CDOL_CONTROLLED_CELTIC_CULTURE_PROVINCES_FRANCIA
+		# value = $VALUE$
+		# add_dynasty_prestige = $VALUE$		
+	# }	
+# }
+# 
+# cdol_completely_converted_region_effect = {
+	# custom_description = {
+		# text = CDOL_CONTROLLED_CELTIC_RELIGION_PROVINCES_$REGION$
+		# value = $VALUE$
+		# add_dynasty_prestige = $VALUE$		
+	# }	
+# }
+# 
+# cdol_successfully_regalled_rulers_effect = {
+	# custom_description = {
+		# text = CDOL_SUCCESSFULLY_REGALLED_$TIER$
+		# value = $VALUE$
+		# add_dynasty_prestige = $VALUE$		
+	# }		
+# }
+
+# cdol_completely_controls_region_effect = {
+	# custom_description = {
+		# text = CDOL_COMPLETELY_CONTROLS_$REGION$
+		# value = $VALUE$
+		# add_dynasty_prestige = $VALUE$		
+	# }		
+# }
+
+# cdol_byzantine_emperor_lover_effect = {
+	# custom_description = {
+		# text = CDOL_BYZANTINE_EMPEROR_LOVER
+		# value = $VALUE$
+		# add_dynasty_prestige = $VALUE$		
+	# }		
+# }
+
+# cdol_renown_for_controlling_county_effect = {
+	# custom_description = {
+		# text = CDOL_PERSONALLY_HOLDS_$TITLE$_REASON
+		# value = $VALUE$
+		# add_dynasty_prestige = $VALUE$		
+	# }		
+# }
+
+cdol_piety_for_being_faith_effect = {
+	custom_description = {
+		text = CDOL_FAITH_IS_$FAITH$_REASON
+		value = $VALUE$
+		add_piety = $VALUE$
+	}			
+}
+
+cdol_prestige_award_effect = {
+	custom_description = {
+		text = CDOL_$AWARD_REASON$
+		value = $VALUE$
+		add_prestige = $VALUE$		
+	}	
+}
+
+# It's here because I don't fucking know what to tack there
+## 0.18.5 - no longer double-proccing because DOL still uses the old carn_on_sex on_action
+dol_merit_from_sex_from_house_aspiration_effect = {
+	if = {
+		limit = {
+			exists = house
+			OR = {
+				house ?= { has_house_aspiration_parameter = influence_on_make_love_bonus_1 }
+				house ?= { has_house_aspiration_parameter = influence_on_make_love_bonus_2 }
+				house ?= { has_house_aspiration_parameter = influence_on_make_love_bonus_3 }
+				house ?= { has_house_aspiration_parameter = influence_on_make_love_bonus_4 }
+			}
+			government_has_flag = government_has_influence
+		}
+		change_influence = dol_merit_from_sex_from_house_aspiration_value
+		save_scope_value_as = {
+			name = root_influence_gain
+			value = yes
+		}
+	}
+	# scope:carn_sex_partner = {
+		# if = {
+			# limit = {
+				# exists = house
+				# OR = {
+					# house ?= { has_house_aspiration_parameter = influence_on_make_love_bonus_1 }
+					# house ?= { has_house_aspiration_parameter = influence_on_make_love_bonus_2 }
+					# house ?= { has_house_aspiration_parameter = influence_on_make_love_bonus_3 }
+					# house ?= { has_house_aspiration_parameter = influence_on_make_love_bonus_4 }
+				# }
+				# government_has_flag = government_has_influence
+			# }
+			# change_influence = dol_merit_from_sex_from_house_aspiration_value
+			# save_scope_value_as = {
+				# name = partner_influence_gain
+				# value = yes
+			# }
+		# }
+	# }
+	if = {
+		limit = { exists = scope:root_influence_gain }
+		send_interface_toast = {
+			type = sway_good_message
+			title = dol_merit_from_sex_from_house_aspiration_effect_tt
+			left_icon = root
+			right_icon = scope:carn_sex_partner
+			show_as_tooltip = {
+				change_influence = dol_merit_from_sex_from_house_aspiration_value
+				if = {
+					limit = {
+						exists = scope:partner_influence_gain
+					}
+					scope:carn_sex_partner = { change_influence = dol_merit_from_sex_from_house_aspiration_value }
+				}
+			}
+		}
+	}
+	# if = {
+		# limit = { exists = scope:partner_influence_gain }
+		# scope:carn_sex_partner = {
+			# send_interface_toast = {
+				# type = sway_good_message
+				# title = dol_merit_from_sex_from_house_aspiration_effect_tt
+				# left_icon = root
+				# right_icon = scope:carn_sex_partner
+				# show_as_tooltip = {
+					# this = { change_influence = dol_merit_from_sex_from_house_aspiration_value }
+					# if = {
+						# limit = {
+							# exists = scope:root_influence_gain
+						# }
+						# root = { change_influence = dol_merit_from_sex_from_house_aspiration_value }
+					# }
+				# }
+			# }
+		# }
+	# }
+	clear_saved_scope = root_influence_gain
+	# clear_saved_scope = partner_influence_gain
+}

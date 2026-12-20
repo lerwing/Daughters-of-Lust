@@ -1,0 +1,378 @@
+﻿dol_ntls_fox_spirit = {
+	
+	minimum_age = 16
+
+	intrigue = 2
+	attraction_opinion = 10
+	fertility = -0.05
+	owned_personal_scheme_success_chance_add = 10
+	# seduce_scheme_power_add = 10 # Depreciated after 1.13
+	seduce_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value
+	category = fame
+	#no_prowess_loss_from_age = yes
+	#add_commander_trait = yes
+
+	flag = is_immortal
+	flag = immortal_visuals
+	#flag = immortal_fertility
+	flag = immortal_incapability
+	flag = carn_cannot_be_enslaved
+	flag = dol_ntls_has_fox_spirit_ancestry
+	ai_rationality = 50
+	ai_honor = 10
+
+	ruler_designer_cost = 100
+
+	triggered_opinion = {
+		parameter = witchcraft_illegal
+		opinion_modifier = cdol_succubus_crime
+		ignore_opinion_value_if_same_trait = yes
+	}
+	triggered_opinion = {
+		parameter = witchcraft_shunned
+		opinion_modifier = cdol_succubus_intolerant
+		ignore_opinion_value_if_same_trait = yes
+	}
+
+	# 0.14.3 - Triggered opinion only works with doctrine params.
+	culture_modifier = {
+		parameter = cdol_succubus_acceptance_tradition_parameter
+		general_opinion = 10
+	}
+
+	# 0.18 - Carnalitas Mundi integration
+	culture_modifier = {
+		parameter = carnm_lewd_trait_bonuses
+		same_culture_opinion = 10
+		monthly_prestige = 0.5
+	}
+
+	icon = {
+		desc = dol_tont_fox_spirit.dds
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = dol_ntls_fox_spirit_desc
+			}
+			desc = dol_ntls_fox_spirit_character_desc
+		}
+		triggered_desc = {
+			trigger = { debug_only = yes }
+			desc = dol_ntls_fox_spirit_trait_xp_DEBUG
+		}
+	}
+
+	name = {
+		# Put actual scripted triggers later.
+		first_valid = {
+			triggered_desc = { # Default name "Fox spirit"
+				trigger = { NOT = { exists = this } }
+				desc = dol_ntls_fox_spirit_cap
+			}
+			triggered_desc = { 
+				trigger = {
+					dol_ntls_custom_loc_kitsune_trigger = yes
+					has_trait_xp = {
+						trait = dol_ntls_fox_spirit
+						value >= 100
+					}
+				}
+				desc = dol_ntls_kyubi_cap
+			}
+			triggered_desc = { 
+				trigger = {
+					dol_ntls_custom_loc_yeowoo_trigger = yes
+					has_trait_xp = {
+						trait = dol_ntls_fox_spirit
+						value >= 100
+					}
+				}
+				desc = dol_ntls_gumiho_cap
+			}
+			triggered_desc = { 
+				trigger = {
+					dol_ntls_custom_loc_hulijing_trigger = yes
+					has_trait_xp = {
+						trait = dol_ntls_fox_spirit
+						value >= 100
+					}
+				}
+				desc = dol_ntls_jiuweihu_cap
+			}
+			triggered_desc = { 
+				trigger = {
+					dol_ntls_custom_loc_ho_ly_tinh_trigger = yes
+					has_trait_xp = {
+						trait = dol_ntls_fox_spirit
+						value >= 100
+					}
+				}
+				desc = dol_ntls_cuu_vi_ho_cap
+			}
+			triggered_desc = { 
+				trigger = {
+					dol_ntls_custom_loc_kitsune_trigger = yes
+				}
+				desc = dol_ntls_kitsune_cap
+			}
+			triggered_desc = { 
+				trigger = {
+					dol_ntls_custom_loc_yeowoo_trigger = yes
+				}
+				desc = dol_ntls_yeowoo_cap
+			}
+			triggered_desc = { 
+				trigger = {
+					dol_ntls_custom_loc_hulijing_trigger = yes
+				}
+				desc = dol_ntls_hulijing_cap
+			}
+			triggered_desc = { 
+				trigger = {
+					dol_ntls_custom_loc_ho_ly_tinh_trigger = yes
+				}
+				desc = dol_ntls_ho_ly_tinh_cap
+			}
+			desc = dol_ntls_fox_spirit_cap #
+		}
+	}
+
+	track = { # Tails
+		0 = {}
+		12.5 = {
+			intrigue = 1
+			learning = 1
+			prowess = 1
+			attraction_opinion = 5
+			fertility = -0.05
+			health = 0.5
+
+			life_expectancy = 10
+			years_of_fertility = 5
+		}
+		25 = {
+			diplomacy = 1
+			stewardship = 1
+			intrigue = 1
+			learning = 1
+			fertility = -0.05
+			health = 0.5
+
+			life_expectancy = 10
+			years_of_fertility = 10
+		}
+		37.5 = {
+			intrigue = 1
+			learning = 1
+			prowess = 1
+			attraction_opinion = 5
+			fertility = -0.05
+			health = 0.5
+
+			life_expectancy = 10
+			years_of_fertility = 10
+			monthly_lifestyle_xp_gain_mult = 0.05
+		}
+		50 = {
+			diplomacy = 1
+			stewardship = 1
+			martial = 1
+			intrigue = 1
+			prowess = 1
+			fertility = -0.05
+			health = 0.5
+
+			life_expectancy = 15
+			years_of_fertility = 10
+			monthly_lifestyle_xp_gain_mult = 0.05
+		}
+		62.5 = {
+			intrigue = 1
+			learning = 1
+			prowess = 1
+			attraction_opinion = 5
+			fertility = -0.05
+			health = 0.5
+
+			life_expectancy = 15
+			years_of_fertility = 10
+			monthly_lifestyle_xp_gain_mult = 0.05
+		}
+		75 = {
+			martial = 1
+			intrigue = 1
+			learning = 1
+			prowess = 1
+			fertility = -0.05
+			health = 0.5
+
+			life_expectancy = 20
+			years_of_fertility = 15
+			monthly_lifestyle_xp_gain_mult = 0.05
+		}
+		87.5 = {
+			intrigue = 1
+			learning = 1
+			prowess = 2
+			attraction_opinion = 5
+			fertility = -0.05
+			health = 0.5
+
+			life_expectancy = 20
+			years_of_fertility = 25
+			monthly_lifestyle_xp_gain_mult = 0.05
+		}
+		100 = { 
+			diplomacy = 1
+			stewardship = 1
+			intrigue = 1
+			learning = 1
+			prowess = 3
+			fertility = -0.1
+			health = 0.5
+
+			life_expectancy = 50
+			years_of_fertility = 75
+			monthly_lifestyle_xp_gain_mult = 0.05
+		}
+	}
+
+	rite_modifier = {
+		parameter = cdol_succubus_accepted_in_faith
+		intrigue = 2
+		attraction_opinion = 10
+	}	
+
+	culture_modifier = {
+		parameter = cdol_succubus_prowess_buff
+		prowess = 3
+	}
+
+	culture_modifier = {
+		parameter = cdol_succubus_intrigue_buff
+		intrigue = 3
+		seduce_scheme_phase_duration_add = minor_scheme_phase_duration_bonus_value
+	}
+}
+
+dol_ntls_celestial_fox = {
+	shown_in_ruler_designer = no
+	minimum_age = 16
+
+	intrigue = 3
+	attraction_opinion = 20
+	fertility = -0.1
+	seduce_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value
+	category = fame
+	no_prowess_loss_from_age = yes
+	#add_commander_trait = yes
+
+	immortal = yes
+	flag = is_immortal
+	flag = immortal_visuals
+	flag = immortal_fertility
+	flag = immortal_incapability
+	flag = carn_cannot_be_enslaved
+	flag = dol_ntls_has_fox_spirit_ancestry
+
+	triggered_opinion = {
+		parameter = witchcraft_illegal
+		opinion_modifier = cdol_succubus_crime
+		ignore_opinion_value_if_same_trait = yes
+	}
+	triggered_opinion = {
+		parameter = witchcraft_shunned
+		opinion_modifier = cdol_succubus_intolerant
+		ignore_opinion_value_if_same_trait = yes
+	}
+
+	# 0.14.3 - Triggered opinion only works with doctrine params.
+	culture_modifier = {
+		parameter = cdol_succubus_acceptance_tradition_parameter
+		general_opinion = 10
+	}
+
+	icon = {
+		desc = dol_ntls_tenko.dds
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = dol_ntls_celestial_fox_desc
+			}
+			desc = dol_ntls_celestial_fox_character_desc
+		}
+	}
+
+	name = {
+		# Put actual scripted triggers later.
+		first_valid = {
+			triggered_desc = { # Default name "Fox spirit"
+				trigger = { NOT = { exists = this } }
+				desc = dol_ntls_celestial_fox_cap
+			}
+			triggered_desc = { 
+				trigger = {
+					dol_ntls_custom_loc_kitsune_trigger = yes
+				}
+				desc = dol_ntls_tenko_cap
+			}
+			triggered_desc = { 
+				trigger = {
+					dol_ntls_custom_loc_yeowoo_trigger = yes
+				}
+				desc = dol_ntls_cheonho_cap
+			}
+			triggered_desc = { 
+				trigger = {
+					dol_ntls_custom_loc_hulijing_trigger = yes
+				}
+				desc = dol_ntls_tianhu_cap
+			}
+			desc = dol_ntls_celestial_fox_cap #
+		}
+	}
+}
+
+dol_ntls_celestial_fox_dummy = {
+	shown_in_ruler_designer = no
+	icon = {
+		desc = dol_ntls_tenko.dds
+	}
+	category = fame
+
+	immortal = yes
+	flag = dol_ntls_celestial_ascension_dummy
+}
+dol_ntls_essence_dummy = {
+	shown_in_ruler_designer = no
+	icon = {
+		desc = dol_tont_fox_spirit.dds
+	}
+	flag = dol_ntls_essence_dummy
+}
+
+dol_ntls_left_4_3_dummy = {
+	shown_in_ruler_designer = no
+	icon = {
+		desc = dol_tont_fox_spirit.dds
+	}
+	flag = dol_ntls_left_4_3_dummy
+}
+
+dol_ntls_right_4_3_dummy = {
+	shown_in_ruler_designer = no
+	icon = {
+		desc = dol_tont_fox_spirit.dds
+	}
+	flag = dol_ntls_right_4_3_dummy
+}

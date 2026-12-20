@@ -1,0 +1,1017 @@
+﻿cdol_alter_personality_interaction = {
+    category = interaction_category_hostile
+	interface_priority = 10
+    
+    desc = cdol_alter_personality_interaction_desc
+    use_diplomatic_range = yes
+
+    is_shown = {
+        scope:actor = {
+		    cdol_has_succubus_powers_trigger = yes
+            cdol_has_succubus_mastery_trigger = {
+                VALUE = cdol_alter_personality_succubus_mastery_level
+            }
+            NOT = { has_character_flag = concealing_succubus_identity }
+        }
+        scope:recipient = {
+		    cdol_has_succubus_powers_trigger = no
+        }
+    }
+
+	# is_highlighted = {
+        # cdol_recent_succubus_sex_partner_is_recipient_trigger = yes
+        # scope:actor = {
+            # cdol_has_sexual_power_trigger = {
+                # VALUE = cdol_alter_personality_sexual_power_cost
+            # }
+        # }
+        # #scope:recipient = {
+        # #    NOT = {
+        # #        has_character_modifier = cdol_life_drained_modifier
+        # #    }
+        # #}
+	# }
+
+    is_valid_showing_failures_only = {
+        cdol_recent_succubus_sex_partner_is_recipient_trigger = yes
+        scope:actor = {
+            cdol_has_sexual_power_trigger = {
+                VALUE = cdol_alter_personality_sexual_power_cost
+            }
+        }
+        #scope:recipient = {
+        #    NOT = {
+        #        has_character_modifier = cdol_life_drained_modifier
+        #    }
+        #}
+    }
+    cooldown = { years = 5 }
+    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = arrogant } }
+        flag = alter_personality_arrogant
+        localization = trait_arrogant
+        # current_description = alter_personality_arrogant_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = humble } }
+        flag = alter_personality_humble
+        localization = trait_humble
+        # current_description = alter_personality_humble_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = lustful } }
+        flag = alter_personality_lustful
+        localization = trait_lustful
+        # current_description = alter_personality_lustful_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = chaste } }
+        flag = alter_personality_chaste
+        localization = trait_chaste
+        # current_description = alter_personality_chaste_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = gregarious } }
+        flag = alter_personality_gregarious
+        localization = trait_gregarious
+        # current_description = alter_personality_gregarious_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = shy } }
+        flag = alter_personality_shy
+        localization = trait_shy
+        # current_description = alter_personality_shy_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = generous } }
+        flag = alter_personality_generous
+        localization = trait_generous
+        # current_description = alter_personality_generous_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = greedy } }
+        flag = alter_personality_greedy
+        localization = trait_greedy
+        # current_description = alter_personality_greedy_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = ambitious } }
+        flag = alter_personality_ambitious
+        localization = trait_ambitious
+        # current_description = alter_personality_ambitious_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = content } }
+        flag = alter_personality_content
+        localization = trait_content
+        # current_description = alter_personality_content_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = impatient } }
+        flag = alter_personality_impatient
+        localization = trait_impatient
+        # current_description = alter_personality_impatient_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = patient } }
+        flag = alter_personality_patient
+        localization = trait_patient
+        # current_description = alter_personality_patient_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = temperate } }
+        flag = alter_personality_temperate
+        localization = trait_temperate
+        # current_description = alter_personality_temperate_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = gluttonous } }
+        flag = alter_personality_gluttonous
+        localization = trait_gluttonous
+        # current_description = alter_personality_gluttonous_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = diligent } }
+        flag = alter_personality_diligent
+        localization = trait_diligent
+        # current_description = alter_personality_diligent_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = lazy } }
+        flag = alter_personality_lazy
+        localization = trait_lazy
+        # current_description = alter_personality_lazy_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = calm } }
+        flag = alter_personality_calm
+        localization = trait_calm
+        # current_description = alter_personality_calm_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = wrathful } }
+        flag = alter_personality_wrathful
+        localization = trait_wrathful
+        # current_description = alter_personality_wrathful_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = deceitful } }
+        flag = alter_personality_deceitful
+        localization = trait_deceitful
+        # current_description = alter_personality_deceitful_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = honest } }
+        flag = alter_personality_honest
+        localization = trait_honest
+        # current_description = alter_personality_honest_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = craven } }
+        flag = alter_personality_craven
+        localization = trait_craven
+        # current_description = alter_personality_craven_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = brave} }
+        flag = alter_personality_brave
+        localization = trait_brave
+        # current_description = alter_personality_brave_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = arbitrary } }
+        flag = alter_personality_arbitrary
+        localization = trait_arbitrary
+        # current_description = alter_personality_arbitrary_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = just } }
+        flag = alter_personality_just
+        localization = trait_just
+        # current_description = alter_personality_just_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = cynical } }
+        flag = alter_personality_cynical
+        localization = trait_cynical
+        # current_description = alter_personality_cynical_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = zealous } }
+        flag = alter_personality_zealous
+        localization = trait_zealous
+        # current_description = alter_personality_zealous_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = paranoid } }
+        flag = alter_personality_paranoid
+        localization = trait_paranoid
+        # current_description = alter_personality_paranoid_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = trusting } }
+        flag = alter_personality_trusting
+        localization = trait_trusting
+        # current_description = alter_personality_trusting_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = compassionate } }
+        flag = alter_personality_compassionate
+        localization = trait_compassionate
+        # current_description = alter_personality_compassionate_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = callous } }
+        flag = alter_personality_callous
+        localization = trait_callous
+        # current_description = alter_personality_callous_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = sadistic } }
+        flag = alter_personality_sadistic
+        localization = trait_sadistic
+        # current_description = alter_personality_sadistic_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = forgiving } }
+        flag = alter_personality_forgiving
+        localization = trait_forgiving
+        # current_description = alter_personality_forgiving_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = vengeful } }
+        flag = alter_personality_vengeful
+        localization = trait_vengeful
+        # current_description = alter_personality_vengeful_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = stubborn } }
+        flag = alter_personality_stubborn
+        localization = trait_stubborn
+        # current_description = alter_personality_stubborn_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = fickle } }
+        flag = alter_personality_fickle
+        localization = trait_fickle
+        # current_description = alter_personality_fickle_desc
+    }    
+
+    send_option = {
+        is_shown = { scope:recipient = { has_trait = eccentric } }
+        flag = alter_personality_eccentric
+        localization = trait_eccentric
+        # current_description = alter_personality_eccentric_desc
+    }    
+
+    on_accept = {
+            
+        if = {
+            limit = { always = scope:alter_personality_arrogant } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:arrogant
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_humble } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:humble
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_lustful } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:lustful
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_chaste } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:chaste
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_gregarious } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:gregarious
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_shy } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:shy
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_generous } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:generous
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_greedy } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:greedy
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_ambitious } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:ambitious
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_content } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:content
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_temperate } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:temperate
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_impatient } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:impatient
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_patient } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:patient
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_gluttonous } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:gluttonous
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_diligent } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:diligent
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_lazy } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:lazy
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_calm } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:calm
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_wrathful } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:wrathful
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_deceitful } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:deceitful
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_honest } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:honest
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_craven } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:craven
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_brave } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:brave
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_arbitrary } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:arbitrary
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_just } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:just
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_cynical } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:cynical
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_zealous } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:zealous
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_paranoid } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:paranoid
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_trusting } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:trusting
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_compassionate } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:compassionate
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_callous } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:callous
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_sadistic } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:sadistic
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_forgiving } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:forgiving
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_vengeful } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:vengeful
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_stubborn } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:stubborn
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_fickle } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:fickle
+            }
+        }            
+        if = {
+            limit = { always = scope:alter_personality_eccentric } # Flag for the trait, from option.
+            save_scope_value_as = {
+                name = carn_replaced_trait
+                value = flag:eccentric
+            }
+        }
+
+        hidden_effect = {
+            random_list = {
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:arrogant }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:arrogant
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:humble }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:humble
+                    }
+                }
+                10 = { # As a succ you'd prefer them to be lustful still, so slightly higher weight for lustful. Otherwise still random.
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:lustful }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:lustful
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:chaste }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:chaste
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:shy }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:shy
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:generous }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:generous
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:greedy }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:greedy
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:ambitious }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:ambitious
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:content }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:content
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:impatient }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:impatient
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:patient }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:patient
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:temperate }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:temperate
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:gluttonous }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:gluttonous
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:diligent }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:diligent
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:lazy }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:lazy
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:wrathful }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:wrathful
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:calm }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:calm
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:deceitful }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:deceitful
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:honest }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:honest
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:brave }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:brave
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:craven }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:craven
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:deceitful }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:deceitful
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:honest }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:honest
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:brave }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:brave
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:craven }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:craven
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:eccentric }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:eccentric
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:fickle }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:fickle
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:stubborn }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:stubborn
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:vengeful }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:vengeful
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:forgiving }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:forgiving
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:sadistic }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:sadistic
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:callous }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:callous
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:compassionate }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:compassionate
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:trusting }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:trusting
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:paranoid }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:paranoid
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:zealous }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:zealous
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:cynical }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:cynical
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:just }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:just
+                    }
+                }
+                2 = {
+                    trigger = {
+                        NOT = { scope:carn_replaced_trait = flag:arbitrary }
+                    }
+                    save_scope_value_as = {
+                        name = carn_new_trait
+                        value = flag:arbitrary
+                    }
+                } 
+            }     
+        }      
+
+        scope:actor = {
+            cdol_lose_sexual_power_effect = {
+                VALUE = cdol_alter_personality_sexual_power_cost
+            }
+            cdol_suspicion_counter_effect = {
+                VALUE = cdol_alter_personality_succubus_suspicion
+            }              
+            cdol_on_ability_milk_production_effect = yes
+            if = {
+                limit = { is_ai = no }
+                set_global_variable = cdol_achievements_08
+            }
+        }
+        scope:recipient = {
+            carn_resolve_personality_replacement_effect = yes
+        }
+    }
+    
+    auto_accept = yes
+
+    is_available = {
+        cdol_has_succubus_powers_trigger = yes
+        # cdol_has_succubus_mastery_trigger = {
+            # VALUE = cdol_alter_personality_succubus_mastery_level
+        # }
+    }
+
+    ai_will_do = {
+        # They shouldn't always do this.
+        base = -50
+
+        # Obvious factor.
+        opinion_modifier = {
+            opinion_target = scope:recipient
+            multiplier = -1
+        }
+        ai_value_modifier = { ai_honor = -1 }
+        # Traits.
+        ## Disloyal.
+        modifier = {
+            add = 100
+            has_trait = disloyal
+        }
+        ## Ambitious.
+        modifier = {
+            add = 75
+            has_trait = ambitious
+        }
+        ## Arrogant.
+        modifier = {
+            add = 25
+            has_trait = arrogant
+        }
+        ## Fickle.
+        modifier = {
+            add = 25
+            has_trait = fickle
+        }
+        ## Callous.
+        modifier = {
+            add = 25
+            has_trait = callous
+        }
+        ## Compassionate.
+        modifier = {
+            add = -50
+            has_trait = compassionate
+        }
+        ## Humble.
+        modifier = {
+            add = -50
+            has_trait = humble
+        }
+        ## Content.
+        modifier = {
+            add = -100
+            has_trait = content
+        }
+        ## Loyal.
+        modifier = {
+            add = -300
+            has_trait = loyal
+        }
+    }
+
+    ai_targets = {
+        ai_recipients = liege
+        chance = 1
+    }
+    ai_targets = {
+        ai_recipients = vassals
+        ai_recipients = peer_vassals
+        chance = 1
+    }
+    ai_targets = {
+        ai_recipients = courtiers
+        ai_recipients = guests
+        # Friends, wards, etc.
+        ai_recipients = scripted_relations
+        chance = 0.8
+    }
+
+    ai_frequency = 5
+}

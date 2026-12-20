@@ -1,0 +1,163 @@
+﻿story_cycle_dol_colonization_for_wasteland = {
+	visible = yes
+	on_setup = {
+	}
+
+	on_end = {
+	}
+
+	on_owner_death = {
+
+	}
+
+	effect_group = { # Colonization progress
+		days = 30
+
+		# trigger = { always = yes }
+
+		first_valid = {
+		triggered_effect = {
+			trigger = { story_owner = { is_landed = no } }
+			effect = { end_story = yes }
+		}
+		}
+	}
+	
+	effect_group = { # Random ongoing events
+		days = { 300 450 }
+
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				debug_log = "wasteland overseas colonization_pinged"
+				root.story_owner = {
+					every_neighboring_and_across_water_realm_owner = {
+						add_to_list = filtered_list
+					}
+					every_neighboring_realm_owner = {
+						add_to_list = filtered_list_2
+					}
+				}
+				every_in_list = {
+					list = filtered_list
+					limit = { 
+						OR = {
+							NOT = {
+								is_character_interaction_valid = {
+									recipient = root.story_owner
+									interaction = dol_colonize_wasteland_interaction
+								}
+							}
+							is_in_list = filtered_list_2 
+							has_variable = recently_iterated_colonization
+							highest_held_title_tier < tier_duchy
+						}
+					}
+					remove_from_list = filtered_list
+				}
+				random_in_list = {
+					list = filtered_list
+					save_scope_as = colonizing
+				}
+				scope:colonizing = {
+					every_sub_realm_county = {
+						every_title_to_title_neighboring_and_across_water_county = {
+							limit = { 
+								has_county_modifier = dol_wasteland_county_modifier 
+								holder.top_liege = {
+									OR = {
+										government_has_flag = government_is_wasteland
+										has_trait = dol_wasteland
+									}										
+								}
+							}
+							add_to_list = potential_colony_sites
+						}
+					}
+				}
+				if = {
+					limit = {
+						any_in_list = {
+							list = potential_colony_sites
+							kingdom = scope:colonizing.capital_county.kingdom
+						}
+					}
+					ordered_in_list = {
+						list = potential_colony_sites
+						limit = { kingdom = scope:colonizing.capital_county.kingdom }
+						order_by = {
+							value = 1
+							divide = "scope:colonizing.capital_province.squared_distance(this.title_province)"
+							# multiply = -1
+						}
+						save_scope_as = target
+					}
+				}
+				else = {
+					ordered_in_list = {
+						list = potential_colony_sites
+						# limit = { kingdom = scope:colonizing.capital_county.kingdom }
+						order_by = {
+							value = 1
+							divide = "scope:colonizing.capital_province.squared_distance(this.title_province)"
+							# multiply = -1
+						}
+						save_scope_as = target
+					}
+				}
+				scope:target ?= {
+					add_county_modifier = dol_wasteland_colony_in_progress_modifier
+					hidden_effect = {
+						set_county_faith = scope:colonizing.faith
+						set_county_culture = scope:colonizing.culture
+					}
+					scope:colonizing = {
+						if = {
+							limit = { is_landless_adventurer = yes }
+							set_variable = {
+								name = provisions_conversion
+								value = scope:colonizing.domicile.provisions
+							}
+							hidden_effect = { laamp_clear_domicile_buildings_liquidator_effect = yes }
+							custom_tooltip = dol_landless_will_settle_down_in_colony
+						}
+						custom_tooltip = dol_start_colonization
+						hidden_effect = {
+							send_interface_toast = {
+								title = dol_colonize_wasteland_title
+								left_icon = scope:target
+								custom_tooltip = dol_colonize_wasteland_tt
+								hidden_effect = { 
+									# get_title = scope:target 
+									create_title_and_vassal_change = {
+										type = granted
+										save_scope_as = change
+										add_claim_on_loss = yes
+									}						
+									scope:target = {
+										change_title_holder = {
+											holder = scope:colonizing
+											change = scope:change
+										}
+									}						
+									resolve_title_and_vassal_change = scope:change
+								}
+								set_variable = {
+									name = colonization_target
+									value = scope:target
+								}
+								create_story = story_cycle_dol_colonization
+							}
+						}
+					}
+					debug_log = "colonization of [target.GetNameNoTierNoTooltip] started by [colonizing.GetShortUINameNoTooltip]"
+				}
+				scope:colonizing = { 
+					remove_from_list = filtered_list 
+					remove_variable = colonizing_province
+					set_variable = { name = recently_iterated_colonization years = 5 }
+				}
+			}
+		}
+	}
+}

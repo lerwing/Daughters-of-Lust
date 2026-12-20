@@ -1,0 +1,578 @@
+﻿yeet_all_traits_effect = {	
+	remove_trait = arrogant
+	remove_trait = humble
+	remove_trait = lustful
+	remove_trait = chaste
+	remove_trait = gregarious
+	remove_trait = shy
+	remove_trait = generous
+	remove_trait = greedy
+	remove_trait = ambitious
+	remove_trait = content
+	remove_trait = impatient
+	remove_trait = patient
+	remove_trait = temperate
+	remove_trait = gluttonous
+	remove_trait = diligent
+	remove_trait = lazy
+	remove_trait = wrathful
+	remove_trait = calm
+	remove_trait = deceitful
+	remove_trait = honest
+	remove_trait = craven
+	remove_trait = brave
+	remove_trait = arbitrary
+	remove_trait = just
+	remove_trait = cynical
+	remove_trait = zealous
+	remove_trait = paranoid
+	remove_trait = trusting
+	remove_trait = compassionate
+	remove_trait = callous
+	remove_trait = sadistic
+	remove_trait = forgiving
+	remove_trait = vengeful
+	remove_trait = stubborn
+	remove_trait = fickle
+	remove_trait = eccentric
+}
+
+cdol_add_random_trait_effect = {
+	random_list = {
+		2 = {
+			trigger = {
+				NOT = { has_trait = arrogant }
+			} 
+			add_trait = arrogant 
+		}
+		2 = {
+			trigger = {
+				NOT = { has_trait = humble }
+			} 
+			add_trait = humble 
+		}
+		10 = { # higher odds - succubus reasons
+			trigger = {
+				NOT = { has_trait = lustful }
+			} 
+			add_trait = lustful 
+		}
+		1 = {
+			trigger = {
+				NOT = { has_trait = chaste }
+			} 
+			add_trait = chaste 
+		}
+		2 = {
+			trigger = {
+				NOT = { has_trait = gregarious }
+			} 
+			add_trait = gregarious 
+		}
+		4 = {
+			trigger = {
+				NOT = { has_trait = shy }
+			} 
+			add_trait = shy 
+		}
+		2 = {
+			trigger = {
+				NOT = { has_trait = generous }
+			} 
+			add_trait = generous 
+		}
+		2 = {
+			trigger = {
+				NOT = { has_trait = greedy }
+			} 
+			add_trait = greedy 
+		}
+		2 = {
+			trigger = {
+				NOT = { has_trait = ambitious }
+			} 
+			add_trait = ambitious 
+		}
+		4 = {
+			trigger = {
+				NOT = { has_trait = content }
+			} 
+			add_trait = content 
+		}
+		4 = {
+			trigger = {
+				NOT = { has_trait = impatient }
+			} 
+			add_trait = impatient 
+		}
+		2 = {
+			trigger = {
+				NOT = { has_trait = patient }
+			} 
+			add_trait = patient 
+		}
+		2 = {
+			trigger = {
+				NOT = { has_trait = temperate }
+			} 
+			add_trait = temperate 
+		}
+		4 = {
+			trigger = {
+				NOT = { has_trait = gluttonous }
+			} 
+			add_trait = gluttonous 
+		}
+		2 = {
+			trigger = {
+				NOT = { has_trait = diligent }
+			} 
+			add_trait = diligent 
+		}
+		4 = {
+			trigger = {
+				NOT = { has_trait = lazy }
+			} 
+			add_trait = lazy 
+		}
+		2 = {
+			trigger = {
+				NOT = { has_trait = wrathful }
+			} 
+			add_trait = wrathful 
+		}
+		2 = {
+			trigger = {
+				NOT = { has_trait = calm }
+			} 
+			add_trait = calm 
+		}
+		2 = {
+			trigger = {
+				NOT = { has_trait = deceitful }
+			} 
+			add_trait = deceitful 
+		}
+		4 = {
+			trigger = {
+				NOT = { has_trait = honest }
+			} 
+			add_trait = honest 
+		}
+		4 = {
+			trigger = {
+				NOT = { has_trait = craven }
+			} 
+			add_trait = craven 
+		}
+		2 = {
+			trigger = {
+				NOT = { has_trait = brave }
+			} 
+			add_trait = brave 
+		}
+		2 = {
+			trigger = {
+				NOT = { has_trait = arbitrary }
+			} 
+			add_trait = arbitrary 
+		}
+		2 = {
+			trigger = {
+				NOT = { has_trait = just }
+			} 
+			add_trait = just 
+		}
+		2 = {
+			trigger = {
+				NOT = { has_trait = cynical }
+			} 
+			add_trait = cynical 
+		}
+		2 = {
+			trigger = {
+				NOT = { has_trait = zealous }
+			} 
+			add_trait = zealous 
+		}
+		4 = {
+			trigger = {
+				NOT = { has_trait = paranoid }
+			} 
+			add_trait = paranoid 
+		}
+		4 = {
+			trigger = {
+				NOT = { has_trait = trusting }
+			} 
+			add_trait = trusting 
+		}
+		4 = {
+			trigger = {
+				NOT = { has_trait = compassionate }
+			} 
+			add_trait = compassionate 
+		}
+		2 = {
+			trigger = {
+				NOT = { has_trait = callous }
+			} 
+			add_trait = callous 
+		}
+		2 = {
+			trigger = {
+				NOT = { has_trait = sadistic }
+			} 
+			add_trait = sadistic 
+		}
+		4 = {
+			trigger = {
+				NOT = { has_trait = forgiving }
+			} 
+			add_trait = forgiving 
+		}
+		2 = {
+			trigger = {
+				NOT = { has_trait = vengeful }
+			} 
+			add_trait = vengeful 
+		}
+		2 = {
+			trigger = {
+				NOT = { has_trait = stubborn }
+			} 
+			add_trait = stubborn 
+		}
+		2 = {
+			trigger = {
+				NOT = { has_trait = fickle }
+			} 
+			add_trait = fickle 
+		}
+		2 = {
+			trigger = {
+				NOT = { has_trait = eccentric }
+			} 
+			add_trait = eccentric 
+		}
+	}  
+}
+
+cdol_get_opposite_trait_effect = { # Yes, very low-tech, I am aware. Also does not apply for Eccentric 
+	if = {
+		limit = { has_trait = arrogant }
+		remove_trait = arrogant
+		add_trait = humble
+	}
+	if = {
+		limit = { has_trait = humble }
+		remove_trait = humble
+		add_trait = arrogant
+	}
+	if = {
+		limit = { has_trait = lustful }
+		remove_trait = lustful
+		add_trait = chaste
+	}
+	if = {
+		limit = { has_trait = chaste }
+		remove_trait = chaste
+		add_trait = lustful
+	}
+	if = {
+		limit = { has_trait = gluttonous }
+		remove_trait = gluttonous
+		add_trait = temperate
+	}
+	if = {
+		limit = { has_trait = temperate }
+		remove_trait = temperate
+		add_trait = gluttonous
+	}
+	if = {
+		limit = { has_trait = greedy }
+		remove_trait = greedy
+		add_trait = generous
+	}
+	if = {
+		limit = { has_trait = generous }
+		remove_trait = generous
+		add_trait = greedy
+	}
+	if = {
+		limit = { has_trait = diligent }
+		remove_trait = diligent
+		add_trait = lazy
+	}
+	if = {
+		limit = { has_trait = lazy }
+		remove_trait = lazy
+		add_trait = diligent
+	}
+	if = {
+		limit = { has_trait = wrathful }
+		remove_trait = wrathful
+		add_trait = calm
+	}
+	if = {
+		limit = { has_trait = calm }
+		remove_trait = calm
+		add_trait = wrathful
+	}
+	if = {
+		limit = { has_trait = patient }
+		remove_trait = patient
+		add_trait = impatient
+	}
+	if = {
+		limit = { has_trait = deceitful }
+		remove_trait = deceitful
+		add_trait = honest
+	}
+	if = {
+		limit = { has_trait = honest }
+		remove_trait = honest
+		add_trait = deceitful
+	}
+	if = {
+		limit = { has_trait = craven }
+		remove_trait = craven
+		add_trait = brave
+	}
+	if = {
+		limit = { has_trait = brave }
+		remove_trait = brave
+		add_trait = craven
+	}
+	if = {
+		limit = { has_trait = shy }
+		remove_trait = shy
+		add_trait = gregarious
+	}
+	if = {
+		limit = { has_trait = gregarious }
+		remove_trait = gregarious
+		add_trait = shy
+	}
+	if = {
+		limit = { has_trait = ambitious }
+		remove_trait = ambitious
+		add_trait = content
+	}
+	if = {
+		limit = { has_trait = content }
+		remove_trait = content
+		add_trait = ambitious
+	}
+	if = {
+		limit = { has_trait = arbitrary }
+		remove_trait = arbitrary
+		add_trait = just
+	}
+	if = {
+		limit = { has_trait = just }
+		remove_trait = just
+		add_trait = arbitrary
+	}
+	if = {
+		limit = { has_trait = cynical }
+		remove_trait = cynical
+		add_trait = zealous
+	}
+	if = {
+		limit = { has_trait = zealous }
+		remove_trait = zealous
+		add_trait = cynical
+	}
+	if = {
+		limit = { has_trait = paranoid }
+		remove_trait = paranoid
+		add_trait = trusting
+	}
+	if = {
+		limit = { has_trait = trusting }
+		remove_trait = trusting
+		add_trait = paranoid
+	}
+	# Why in god is this a three-way
+	if = {
+		limit = { has_trait = sadistic }
+		remove_trait = sadistic
+		random_list = {
+			2 = { add_trait = compassionate }
+			2 = { add_trait = callous }
+		}
+	}
+	if = {
+		limit = { has_trait = callous }
+		remove_trait = callous
+		random_list = {
+			2 = { add_trait = compassionate }
+			2 = { add_trait = sadistic }
+		}
+	}
+	if = {
+		limit = { has_trait = compassionate }
+		remove_trait = compassionate
+		random_list = {
+			2 = { add_trait = sadistic }
+			2 = { add_trait = callous }
+		}
+	}
+	if = {
+		limit = { has_trait = fickle }
+		remove_trait = fickle
+		add_trait = stubborn
+	}
+	if = {
+		limit = { has_trait = stubborn }
+		remove_trait = stubborn
+		add_trait = fickle
+	}
+	if = {
+		limit = { has_trait = vengeful }
+		remove_trait = vengeful
+		add_trait = forgiving
+	}
+	if = {
+		limit = { has_trait = forgiving }
+		remove_trait = forgiving
+		add_trait = vengeful
+	}	
+}
+
+cdol_mindbreak_side_effect_effect = {
+	random_list = {
+		# Literally nothing happens. Good job.
+		90 = {} 
+		# (Negative) Coping mechanism (taken directly from vanilla)
+		2 = { 
+			random_list = {
+				# Drunkard.
+				100 = { 
+					trigger = {
+						NOT = { has_trait = drunkard } 
+					}
+					add_trait = drunkard 
+				}
+				# Hashishiyah.
+				100 = { 
+					trigger = {
+						NOT = { has_trait = hashishiyah } 
+						can_be_hashishiyah = yes
+					}
+					add_trait = hashishiyah 
+				}
+				# Rakish.
+				100 = { 
+					trigger = {
+						NOT = { has_trait = rakish } 
+					}
+					add_trait = rakish 
+				}
+				# Reclusive.
+				100 = { 
+					trigger = {
+						NOT = { has_trait = reclusive } 
+					}
+					add_trait = reclusive 
+				}
+				# Irritable.
+				100 = { 
+					trigger = {
+						NOT = { has_trait = irritable } 
+					}
+					add_trait = irritable 
+				}
+				# Flagellant.
+				100 = { 
+					trigger = {
+						NOT = { has_trait = flagellant } 
+					}
+					add_trait = flagellant 
+				}
+				# Profligate.
+				100 = { 
+					trigger = {
+						NOT = { has_trait = profligate } 
+					}
+					add_trait = profligate 
+				}
+				# Improvident.
+				100 = { 
+					trigger = {
+						NOT = { has_trait = improvident } 
+					}
+					add_trait = improvident 
+				}
+				# Contrite.
+				100 = { 
+					trigger = {
+						NOT = { has_trait = contrite } 
+					}
+					add_trait = contrite 
+				}
+				# Comfort Eater.
+				100 = { 
+					trigger = {
+						NOT = { has_trait = comfort_eater } 
+					}
+					add_trait = comfort_eater 
+				}
+				# Inappetetic.
+				100 = { 
+					trigger = {
+						NOT = { has_trait = inappetetic } 
+					}
+					add_trait = inappetetic 
+				}
+			}
+		}
+		# Depression
+		2 = {
+			trigger = {
+				NOR = { 
+					has_trait = depressed_genetic 
+					has_trait = depressed_1		
+				} 
+			} 
+			random_list = {
+				100 = { add_trait = depressed_genetic }
+				100 = { add_trait = depressed_1 }
+			}
+		}
+		# Schizophrenia.
+		2 = {
+			trigger = {
+				NOR = { 
+					has_trait = lunatic_genetic 
+					has_trait = lunatic_1		
+				} 
+			}
+			random_list = {
+				100 = { add_trait = lunatic_genetic }
+				100 = { add_trait = lunatic_1 }
+			}
+		}
+		# Epilepsy.
+		2 = {
+			trigger = {
+				NOR = { 
+					has_trait = possessed_genetic 
+					has_trait = possessed_1		
+				} 
+			}
+			random_list = {
+				100 = { add_trait = possessed_genetic }
+				100 = { add_trait = possessed_1 }
+			}
+		}
+		# Deviant
+		2 = {
+			trigger = {
+				NOT = { has_trait = deviant } 
+			}
+			add_trait = deviant
+		}
+	}
+}

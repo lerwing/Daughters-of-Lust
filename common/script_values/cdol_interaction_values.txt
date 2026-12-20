@@ -1,0 +1,82 @@
+﻿number_of_prostitute_not_accepting_vassals = {
+	value = 0
+	every_vassal = {
+		limit = {
+			faith = { NOT = { has_doctrine = carn_doctrine_prostitution_accepted } }
+		}
+		add = 1
+	}
+}
+
+number_of_celtic_culture_provinces_brittania = {
+	value = 0
+	every_county_in_region = {
+		region = world_europe_west_britannia
+		limit = {
+			OR = {
+				culture = { has_cultural_pillar = heritage_goidelic }
+				culture = { has_cultural_pillar = heritage_brythonic }
+			}
+		}
+		add = 1
+	}
+}
+
+number_of_celtic_culture_provinces_francia = {
+	value = 0
+	every_county_in_region = {
+		region = world_europe_west_francia
+		limit = {
+			OR = {
+				culture = { has_cultural_pillar = heritage_goidelic }
+				culture = { has_cultural_pillar = heritage_brythonic }
+			}
+		}
+		add = 1
+	}
+}
+
+number_of_hermaphrodite_provinces = {
+	value = 0
+	every_county = {
+		limit = {
+			faith = faith:cdol_hermaphrodite
+		}
+		add = 1
+	}
+}
+
+number_of_hermaphrodite_provinces_reward = {
+	value = number_of_hermaphrodite_provinces
+	multiply = 2
+}
+
+number_of_hermaphrodite_rulers = {
+	value = 0
+	every_ruler = {
+		limit = {
+			highest_held_title_tier >= tier_duchy
+			NOT = { has_character_modifier = cdol_aspiration_restore_hermaphroditus }
+			faith = faith:cdol_hermaphrodite
+		}
+		add = 1
+	}
+}
+
+cdol_celtic_culture_provinces_brittania_renown_reward = {
+	value = 30
+	multiply = number_of_celtic_culture_provinces_brittania
+}
+
+cdol_celtic_culture_provinces_francia_renown_reward = {
+	value = 50
+	multiply = number_of_celtic_culture_provinces_francia
+}
+
+dol_selection_type_svalue = {
+	value = 0
+	if = {
+		limit = { exists = global_var:cdol_finder_sort_by }
+		add = global_var:cdol_finder_sort_by
+	}
+}

@@ -1,0 +1,107 @@
+﻿dol_ntls_fox_stats_decision = {
+	ai_check_interval = 0
+	decision_group_type = dol_ntls
+	picture = { 
+		# different picture later 
+		reference = "gfx/interface/illustrations/decisions/decision_dol_ntls_gumiho.dds" 
+	}
+	sort_order = 200
+
+	desc = {
+		desc = dol_ntls_fox_stats_decision_desc
+	}
+
+	selection_tooltip = dol_ntls_fox_stats_decision_tooltip
+
+	is_shown = {
+		dol_ntls_is_fox_spirit_trigger = yes
+	}
+	
+	effect = {
+		custom_description_no_bullet = {
+			text = cdol_unlocked_abilities_text
+		}
+		# cdol_unlocked_abilities_tooltip_effect = yes
+		if = {
+			limit = { has_perk = kitsune_left_3_perk }
+			custom_tooltip = dol_ntls_charm_interaction_list
+		}
+		if = {
+			limit = { has_perk = kitsune_left_4_perk }
+			custom_tooltip = dol_ntls_shapeshift_interaction_list
+		}
+		if = {
+			limit = { has_perk = kitsune_left_7_perk }
+			custom_tooltip = dol_ntls_splitting_image_interaction_list
+		}
+		if = {
+			limit = { has_perk = kitsune_right_4_perk }
+			custom_tooltip = dol_ntls_fox_fire_interaction_list
+		}
+		if = {
+			limit = { has_perk = kitsune_right_5_perk }
+			custom_tooltip = dol_ntls_possession_interaction_list
+		}
+		if = {
+			limit = { has_perk = kitsune_right_6_perk }
+			custom_tooltip = dol_ntls_plague_interaction_list
+		}
+		if = {
+			limit = { has_perk = kitsune_centre_right_2_perk }
+			custom_tooltip = dol_ntls_devour_prisoner_interaction_list
+			custom_tooltip = dol_ntls_devour_lover_interaction_list
+		}
+		if = {
+			limit = { has_perk = kitsune_right_7_perk }
+			custom_tooltip = dol_ntls_imbibitor_animae_interaction_list
+		}
+	}
+	
+	ai_potential = {
+		always = no
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}
+
+dol_ntls_fox_transform_debug_decision = {
+	ai_check_interval = 0
+	decision_group_type = debug
+	picture = { 
+		# different picture later 
+		reference = "gfx/interface/illustrations/decisions/decision_dol_ntls_gumiho.dds" 
+	}
+	sort_order = 200
+
+	desc = {
+		desc = dol_ntls_fox_transform_debug_decision_desc
+	}
+
+	selection_tooltip = dol_ntls_fox_transform_debug_decision_tooltip
+
+	is_shown = {
+		debug_only = yes
+		dol_ntls_is_fox_spirit_trigger = no
+	}
+	
+	effect = {
+		dol_ntls_become_floof_effect = yes # add_trait = dol_ntls_fox_spirit
+		dol_ntls_add_xp_with_guardrails_effect = { VALUE = 1 }
+		dol_ntls_change_essence_effect = { VALUE = 100 }
+		add_character_flag = cdol_toggle_drain_manual
+		if = {
+			limit = { NOT = { any_owned_story = { type = dol_ntls_story } } }
+			create_story = dol_ntls_story
+		}
+	}
+	
+	ai_potential = {
+		always = no
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}

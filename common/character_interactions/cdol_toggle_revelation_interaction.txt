@@ -1,0 +1,43 @@
+﻿cdol_toggle_revelation_interaction = {
+    category = interaction_category_diplomacy
+	interface_priority = 0
+    
+    name = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    scope:actor = {
+                        has_character_flag = cdol_succubus_revelation_event_suppressed
+                    }
+                }
+                desc = cdol_toggle_revelation_interaction_enabled
+            }
+            desc = cdol_toggle_revelation_interaction_disabled
+        }
+    }
+
+    desc = cdol_toggle_revelation_interaction_desc
+    ignores_pending_interaction_block = yes
+
+    is_shown = {
+        scope:recipient = scope:actor
+    }
+
+    on_accept = {
+        scope:actor = {
+            if = {
+                limit = { 
+                    has_character_flag = cdol_succubus_revelation_event_suppressed
+                }
+                remove_character_flag = cdol_succubus_revelation_event_suppressed
+                debug_log = "cdol_succubus_revelation_event_suppressed removed"
+            }
+            else = {
+                add_character_flag = cdol_succubus_revelation_event_suppressed
+                debug_log = "cdol_succubus_revelation_event_suppressed added"
+            }
+        }
+    }
+
+    auto_accept = yes
+}

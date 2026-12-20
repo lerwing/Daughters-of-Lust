@@ -1,0 +1,42 @@
+﻿cdol_succubus_power_debug_decision = {
+	ai_check_interval = 0
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_become_succubus.dds"
+	}
+
+	desc = cdol_succubus_power_debug_decision_desc
+
+	selection_tooltip = cdol_succubus_power_debug_decision_tooltip
+
+	is_shown = {
+		debug_only = yes
+		is_ai = no
+		is_adult = yes
+		cdol_has_succubus_powers_trigger = yes
+	}
+	
+	effect = {
+		set_variable = {
+			name = cdol_succubus_mastery_level
+			value = 1000
+		}
+		set_variable = {
+			name = cdol_sexual_power
+			value = cdol_sexual_power_maximum
+		}
+		cdol_refresh_succubus_mastery_scaled_effect = yes
+		# set_variable = {
+			# name = cdol_succubus_mastery_seasoned_level
+			# value = 5
+		# }
+	}
+	
+	ai_potential = {
+		always = no
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}

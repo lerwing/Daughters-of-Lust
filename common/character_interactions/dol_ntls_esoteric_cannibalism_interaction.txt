@@ -1,0 +1,455 @@
+﻿dol_ntls_esoteric_cannibalism_interaction = {
+	interface_priority = 500
+	category = interaction_category_prison
+	desc = dol_ntls_esoteric_cannibalism_interaction_desc
+	icon = dol_ntls_esoteric_cannibalism_interaction
+	common_interaction = yes
+
+	cooldown = { months = 12 } # prevent excessive farming
+
+	is_shown = {
+		scope:actor = {
+			is_landless_ruler = no
+			dol_ntls_is_fox_spirit_trigger = yes
+			has_perk = kitsune_centre_right_2_perk
+			NOT = { has_trait = ill }
+		}
+		scope:recipient = {
+			is_imprisoned_by = scope:actor
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:recipient = {
+			custom_description = {
+				text = "currently_being_tortured"
+				NOT = { has_character_flag = is_being_tortured }
+			}
+		}
+		custom_tooltip = {
+			text = struggle_parameter_struggle_cannot_execute_involved_prisoners
+			NOT = {
+				scope:actor = {
+					any_character_struggle = {
+						involvement = involved
+						has_struggle_phase_parameter = struggle_cannot_execute_involved_prisoners
+						is_secondary_character_involvement_involved_trigger = {
+							CHAR = scope:recipient
+						}
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			text = is_currently_being_purged_tt
+			scope:recipient = {
+				NOT = {
+					has_character_flag = is_currently_being_purged
+				}
+			}
+		}
+	}
+
+	on_accept = {
+		if = {
+			limit = { scope:recipient = { is_imprisoned_by = scope:actor } }
+			# Are you HumSac'ing the HoF of a faith that doesn't practice HumSac?
+			hidden_effect = {
+				scope:actor = {
+					humsacd_a_hof_effect = {
+						SACRIFICER = scope:actor
+						SACRIFICED_HOF = scope:recipient
+					}
+				}
+			}
+			# Gallowsbait.
+			scope:actor = {
+				if = {
+					limit = {
+						has_government = landless_adventurer_government
+						scope:recipient = {
+							is_landless_adventurer = no
+							is_ruler = yes
+						}
+					}
+					if = {
+						limit = { scope:recipient.highest_held_title_tier >= tier_empire }
+						laamp_rewards_apply_criminal_xp_effect = {
+							TRACK = marauder
+							XP_MAX = gallowsbait_xp_massive_gain
+							XP_MIN = gallowsbait_xp_massive_gain
+						}
+					}
+					else_if = {
+						limit = { scope:recipient.highest_held_title_tier >= tier_kingdom }
+						laamp_rewards_apply_criminal_xp_effect = {
+							TRACK = marauder
+							XP_MAX = gallowsbait_xp_major_gain
+							XP_MIN = gallowsbait_xp_major_gain
+						}
+					}
+					else_if = {
+						limit = { scope:recipient.highest_held_title_tier >= tier_duchy }
+						laamp_rewards_apply_criminal_xp_effect = {
+							TRACK = marauder
+							XP_MAX = gallowsbait_xp_medium_gain
+							XP_MIN = gallowsbait_xp_medium_gain
+						}
+					}
+					else_if = {
+						limit = { scope:recipient.highest_held_title_tier >= tier_barony }
+						laamp_rewards_apply_criminal_xp_effect = {
+							TRACK = marauder
+							XP_MAX = gallowsbait_xp_minor_gain
+							XP_MIN = gallowsbait_xp_minor_gain
+						}
+					}
+					else = {
+						laamp_rewards_apply_criminal_xp_effect = {
+							TRACK = marauder
+							XP_MAX = 2
+							XP_MIN = 2
+						}
+					}
+				}
+			}
+
+			# FP3
+			# Struggle Catalysts
+			scope:actor = {
+				if = { # Execute important
+					limit = {
+						scope:recipient = { is_important_or_vip_struggle_character = yes }
+						any_character_struggle = {
+							involvement = involved
+							activate_struggle_catalyst_secondary_character_involvement_involved_trigger = {
+								CATALYST = catalyst_execute_important
+								CHAR = scope:recipient
+							}
+						}
+					}
+					every_character_struggle = {
+						involvement = involved
+						limit = {
+							activate_struggle_catalyst_secondary_character_involvement_involved_trigger = {
+								CATALYST = catalyst_execute_important
+								CHAR = scope:recipient
+							}
+						}
+						activate_struggle_catalyst = {
+							catalyst = catalyst_execute_important
+							character = scope:actor
+						}
+					}
+				}
+				if = { # Execute Supporter/Detractor
+					limit = {
+						fp3_struggle_involves_one_supporter_and_one_detractor = {
+							FIRST = scope:actor
+							SECOND = scope:recipient
+						}
+					}
+					if = {
+						limit = {
+							scope:recipient = { has_trait = fp3_struggle_detractor }
+							any_character_struggle = {
+								involvement = involved
+								activate_struggle_catalyst_secondary_character_involvement_involved_trigger = {
+									CATALYST = catalyst_execute_detractor
+									CHAR = scope:recipient
+								}
+							}
+						}
+						every_character_struggle = {
+							involvement = involved
+							limit = {
+								activate_struggle_catalyst_secondary_character_involvement_involved_trigger = {
+									CATALYST = catalyst_execute_detractor
+									CHAR = scope:recipient
+								}
+							}
+							activate_struggle_catalyst = {
+								catalyst = catalyst_execute_detractor
+								character = scope:actor
+							}
+							log_debug_variable_for_persian_struggle_effect = { VAR = stabil_catalyst_execute_detractor }
+						}
+					}
+					else_if = {
+						limit = {
+							scope:recipient = { has_trait = fp3_struggle_supporter }
+							any_character_struggle = {
+								involvement = involved
+								activate_struggle_catalyst_secondary_character_involvement_involved_trigger = {
+									CATALYST = catalyst_execute_supporter
+									CHAR = scope:recipient
+								}
+							}
+						}
+						every_character_struggle = {
+							involvement = involved
+							limit = {
+								activate_struggle_catalyst_secondary_character_involvement_involved_trigger = {
+									CATALYST = catalyst_execute_supporter
+									CHAR = scope:recipient
+								}
+							}
+							activate_struggle_catalyst = {
+								catalyst = catalyst_execute_supporter
+								character = scope:actor
+							}
+							log_debug_variable_for_persian_struggle_effect = { VAR = unrest_catalyst_execute_supporter }
+						}
+					}
+				}
+				# Free House Member CB target executed during war
+				if = {
+					limit = {
+						exists = scope:recipient.house
+						any_character_war = {
+							using_cb = fp3_free_house_member_cb
+							is_defender = scope:actor
+							primary_attacker.house = scope:recipient.house
+						}
+					}
+					random_character_war = {
+						limit = {
+							using_cb = fp3_free_house_member_cb
+							is_defender = scope:actor
+							primary_attacker.house = scope:recipient.house
+						}
+						primary_attacker = {
+							add_opinion = {
+								target = scope:actor
+								modifier = executed_close_relation_opinion
+							}
+						}
+					}
+					add_prestige = {
+						value = medium_piety_loss
+						multiply = {
+							value = ai_honor
+							add = 1
+						}
+					}
+					every_vassal = {
+						limit = {
+							OR = {
+								has_vassal_stance = courtly
+								has_vassal_stance = glory_hound
+								ai_honor > 0.48
+							}
+						}
+						add_opinion = {
+							target = scope:actor
+							modifier = executed_valuable_prisoner_modifier
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					scope:actor.faith = {
+						has_tenet = tenet_extinction_of_dharma
+					}
+					scope:recipient.faith = {
+						religion = scope:actor.faith.religion
+						NOT = {
+							has_tenet = tenet_extinction_of_dharma
+						}
+					}
+				}
+				if = {
+					limit = {
+						scope:recipient = {
+							is_ruler = yes
+							highest_held_title_tier = tier_county
+						}
+					}
+					scope:actor = {
+						add_piety = minor_piety_value
+					}
+				}
+				else_if = {
+					limit = {
+						scope:recipient = {
+							highest_held_title_tier = tier_duchy
+						}
+					}
+					scope:actor = {
+						add_piety = medium_piety_value
+					}
+				}
+				else_if = {
+					limit = {
+						scope:recipient = {
+							highest_held_title_tier = tier_kingdom
+						}
+					}
+					scope:actor = {
+						add_piety = major_piety_value
+					}
+				}
+				else_if = {
+					limit = {
+						scope:recipient = {
+							highest_held_title_tier = tier_empire
+						}
+					}
+					scope:actor = {
+						add_piety = massive_piety_value
+					}
+				}
+				else_if = {
+					limit = {
+						scope:recipient = {
+							highest_held_title_tier = tier_hegemony
+						}
+					}
+					scope:actor = {
+						add_piety = monumental_piety_value
+					}
+				}
+				else = {
+					scope:actor = {
+						add_piety = miniscule_piety_value
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:actor = {
+						faith = {
+							has_tenet = tenet_cranial_trophies
+						}
+					}
+					scope:recipient = {
+						is_adult = yes
+						is_faith_dominant_gender = yes
+					}
+				}
+				tgp_cranial_trophies_beheading_effect = {
+					KILLER = scope:actor
+					DEAD = scope:recipient
+				}
+			}
+
+			# Kill the target
+			if = {
+				limit = {
+					scope:recipient = { is_ai = no }
+					scope:actor = { is_ai = yes }
+				}
+				scope:recipient = { trigger_event = char_interaction.0170 } # Give players a chance to see what's about to happen
+				show_as_tooltip = {
+					dol_esoteric_cannibalism_effect = {
+						VICTIM = scope:recipient
+						EXECUTIONER = scope:actor
+					}
+				}
+			}
+			else = {
+				scope:recipient = { trigger_event = char_interaction.0171 }
+				dol_esoteric_cannibalism_effect = {
+					VICTIM = scope:recipient
+					EXECUTIONER = scope:actor
+				}
+			}
+
+			scope:actor = {
+				stress_impact = {
+					base = medium_stress_impact_loss
+					compassionate = miniscule_stress_impact_gain
+					forgiving = miniscule_stress_impact_gain
+				}
+				random = {
+					chance = 20
+					show_as_tooltip = { add_trait = ill }
+					hidden_effect = {
+						trigger_event = {
+							id = health.1001
+							days = { 3 10 }
+						}
+					}
+				}
+				hidden_effect = {
+					save_scope_value_as = {
+						name = dol_ntls_on_seduce_xp
+						value = {
+							add = dol_ntls_on_seduce_xp
+							add = dol_ntls_on_seduce_xp
+							add = dol_ntls_on_seduce_xp
+						}
+					}
+					save_scope_value_as = {
+						name = dol_ntls_on_seduce_lifestyle_xp_mult
+						value = {
+							add = dol_ntls_on_seduce_lifestyle_xp_mult
+							add = dol_ntls_on_seduce_lifestyle_xp_mult
+							add = dol_ntls_on_seduce_lifestyle_xp_mult
+						}
+					}
+					send_interface_message = {
+						type = dol_ntls_event_good
+						title = dol_msg_devoured_prisoner
+						right_icon = scope:recipient
+						custom_tooltip = msg_execute_prisoner_desc
+						dol_ntls_change_essence_effect = { VALUE = 40 } # dynamic later
+						dol_ntls_add_xp_with_guardrails_effect = { VALUE = scope:dol_ntls_on_seduce_xp } # dynamic later
+						add_dol_ntls_lifestyle_xp = scope:dol_ntls_on_seduce_lifestyle_xp_mult
+					}
+				}
+			}
+		}
+	}
+
+	auto_accept = yes
+
+	# AI
+	ai_targets = {
+		ai_recipients = prisoners
+	}
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 60
+		duchy = 24
+		kingdom = 24
+		empire = 24
+		hegemony = 24
+	}
+
+	cost = {
+		# Usually, this action is free, but during certain diarchies, we want it to cost.
+		prestige = liege_diarchy_surcharge_interaction_execute_prisoner_interaction_value
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 0
+
+		modifier = {
+			add = 100
+			scope:actor.ai_compassion < medium_positive_ai_value
+			scope:actor = {
+				opinion = {
+					target = scope:recipient
+					value <= high_negative_opinion
+				}
+			}
+		}
+		modifier = { # Family Feud
+			add = 25
+			trigger = {
+				scope:actor = {
+					house_has_feud_relation_with_trigger = { TARGET = scope:recipient }
+
+				}
+			}
+			desc = INTERACTION_FAMILY_FEUD_REASON
+		}
+	}
+}

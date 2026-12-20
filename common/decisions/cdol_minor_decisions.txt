@@ -1,0 +1,111 @@
+﻿cdol_hit_up_brothel_decision = { 
+	ai_check_interval = 120
+	sort_order = 0
+	cooldown = { days = 1095 }
+	picture = { 
+		reference = "gfx/interface/icons/culture_pillars/carnm_ethos_erotic.dds" 
+	}	
+	is_shown = {
+		OR = {
+			any_realm_province = { has_building_or_higher = cdol_grand_brothel }
+			domicile ?= { has_domicile_building_or_higher = japanese_pleasure_house_01 }
+		}
+		is_adult = yes
+		is_incapable = no
+	}
+
+	is_valid_showing_failures_only = {
+		is_alive = yes
+		not = { exists = involved_activity }
+		# You can't go to the brothel while imprisoned can you
+		is_imprisoned = no
+		# Please don't spread your spores
+		has_contagious_deadly_disease_trigger = no
+		not = { has_trait = lovers_pox }
+	}
+
+	cost = {
+		#gold = {
+		#	value = minor_gold_value
+		#}
+		prestige = {
+			value = minor_prestige_value
+		}
+		piety = {
+			value = minor_piety_value
+			if = {
+				limit = { faith = { has_doctrine_parameter = carn_prostitution_accepted } }
+				multiply = 0
+			}
+		}
+	}
+
+	effect = {
+		custom_tooltip = stress_threshold.1011.rakish.tt
+		trigger_event = cdol_building.0001
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 100
+	}	
+}
+
+cdol_recruit_courtesans_for_brothel_decision = { 
+	ai_check_interval = 120
+	sort_order = 0
+	cooldown = { years = 3 }
+	picture = { 
+		reference = "gfx/interface/icons/culture_pillars/carnm_ethos_erotic.dds" 
+	}	
+	is_shown = {
+		OR = {
+			any_realm_province = { has_building_or_higher = cdol_grand_brothel }
+			domicile ?= { has_domicile_building_or_higher = japanese_pleasure_house_01 }
+		}
+		is_adult = yes
+		is_incapable = no
+	}
+
+	is_valid_showing_failures_only = {
+		is_alive = yes
+		not = { exists = involved_activity }
+		# You can't go to the brothel while imprisoned can you
+		is_imprisoned = no
+		# Please don't spread your spores
+		has_contagious_deadly_disease_trigger = no
+		not = { has_trait = lovers_pox }
+	}
+
+	cost = {
+		gold = {
+			value = medium_gold_value
+		}
+		prestige = {
+			value = medium_prestige_value
+		}
+		piety = {
+			value = minor_piety_value
+			if = {
+				limit = { faith = { has_doctrine_parameter = carn_prostitution_accepted } }
+				multiply = 0
+			}
+		}
+	}
+
+	effect = {
+		custom_tooltip = cdol_recruit_courtesans_for_brothel_decision_effect_tt
+		trigger_event = cdol_building.0010
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 100
+	}	
+}

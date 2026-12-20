@@ -1,0 +1,168 @@
+﻿unkillable_demon_monarch = {
+
+	properties = {
+		title = landed_title
+		winner = character
+		loser = character
+	}
+
+	portrait_animation = war_over_win
+
+	chapters = {
+		opening = legend_chapter_opening_unkillable_demon_monarch
+		motivation = legend_chapter_motivation_unkillable_demon_monarch
+		battle = legend_chapter_battle_unkillable_demon_monarch
+		extra_deed = legend_chapter_extra_deed_generic
+		conclusion = legend_chapter_conclusion_unkillable_demon_monarch
+	}
+
+	impact = {
+		owner_modifier = {
+			prowess = 2
+			martial = 2
+		}
+	}
+}
+
+cdol_helen_of_troy = {
+
+	portrait_animation = page_flipping
+
+	properties = {
+		title = landed_title
+	}
+
+	chapters = {
+		opening = legend_chapter_opening_cdol_helen_of_troy
+		motivation = legend_chapter_motivation_generic
+		famous_deed = legend_chapter_famous_deed_generic
+		extra_deed = legend_chapter_extra_deed_generic
+		conclusion = legend_chapter_conclusion_cdol_helen_of_troy
+	}
+
+	impact = {
+		on_complete = {
+			root = {
+				trigger_event = cdol_transformation.3001
+			}
+		}
+	}
+}
+
+cdol_new_title = {
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:title = title:e_cdol_eden
+				}
+				desc = legend_of_eden_name
+			}
+			triggered_desc = {
+				trigger = {
+					scope:title = title:e_cdol_shambhala
+				}
+				desc = legend_of_shambhala_name
+			}
+			desc = new_title_name
+		}
+	}
+	description = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:title = title:e_cdol_eden
+				}
+				desc = legend_of_eden_desc
+			}
+			triggered_desc = {
+				trigger = {
+					scope:title = title:e_cdol_shambhala
+				}
+				desc = legend_of_shambhala_desc
+			}
+			desc = new_title_desc
+		}
+	}
+
+	portrait_animation = throne_room_writer
+
+	properties = {
+		title = landed_title
+		founder = character
+	}
+
+	chapters = {
+		opening = legend_chapter_opening_great_deed
+		motivation = legend_chapter_motivation_new_title
+		famous_deed = legend_chapter_famous_deed_new_title
+		extra_deed = legend_chapter_extra_deed_generic
+		conclusion = legend_chapter_conclusion_new_title
+	}
+
+	impact = {
+		on_complete = {
+			if = {
+				limit = { exists = promoted_legend }
+				if = { 
+					limit = {
+						is_ai = no
+						promoted_legend = { legend_quality = mythical }
+						primary_title = title:e_cdol_eden
+					}
+					trigger_event = cdol_major_decisions.0004
+					debug_log = "mythical eden legend"
+				}
+				if = { 
+					limit = {
+						# is_ai = no # This one doesn't horrifically gore the map like the Eden one, AI can take it.
+						promoted_legend = { legend_quality = mythical }
+						primary_title = title:e_cdol_shambhala
+					}
+					trigger_event = cdol_major_decisions.0014
+					debug_log = "mythical shambhala legend"
+				}
+				if = { 
+					limit = {
+						# is_ai = no # This one doesn't horrifically gore the map like the Eden one, AI can take it.
+						# 0.15 - check if this is famed *or* mythical
+						promoted_legend = { 
+							OR = {
+								legend_quality = famed 
+								legend_quality = mythical
+							}
+						}
+						primary_title = title:k_cdol_shadow_isles
+					}
+					trigger_event = cdol_major_decisions.0024
+					debug_log = "mythical dunscaith legend"
+				}
+			}
+		}
+	}
+}
+
+cdol_sheba_heir_legend = {
+
+	portrait_animation = page_flipping
+
+	properties = {
+		title = landed_title
+	}
+
+	chapters = {
+		opening = legend_chapter_opening_cdol_sheba
+		motivation = legend_chapter_motivation_generic
+		famous_deed = legend_chapter_famous_deed_generic
+		extra_deed = legend_chapter_extra_deed_generic
+		conclusion = legend_chapter_conclusion_cdol_sheba
+	}
+
+	impact = {
+		on_complete = {
+			root = {
+				trigger_event = cdol_transformation.3012
+			}
+		}
+	}
+}

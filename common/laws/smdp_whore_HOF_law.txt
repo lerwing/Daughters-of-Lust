@@ -1,0 +1,23 @@
+﻿# title_succession_laws = {
+	bishop_whore_theocratic_succession_law = {
+		law_group_type = title_succession_laws
+		index = 102
+		can_keep = {
+			can_have_whore_bishop_theocratic_succession_law_trigger = yes # same as can_have
+		}
+		can_have = {
+			can_have_whore_bishop_theocratic_succession_law_trigger = yes
+		}
+		should_start_with = {
+			always = yes
+		}
+		succession = {
+			order_of_succession = theocratic
+			faith = same_faith
+			pool_character_config = pool_whore_theocratic_succession
+		}
+		potential = {
+			can_have_whore_bishop_theocratic_succession_law_trigger = yes
+		}
+	}
+# }

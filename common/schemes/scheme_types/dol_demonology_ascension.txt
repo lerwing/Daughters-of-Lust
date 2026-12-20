@@ -1,0 +1,422 @@
+﻿# upgrade demon levels
+demonology_ascension = {
+	# Basic Setup
+	skill = learning
+	desc = scheme_interaction_cdol_demonology_ascension_desc
+	illustration = "gfx/interface/illustrations/event_scenes/corridor.dds"
+	icon = icon_scheme_succubus_conversion
+	target_type = character
+	cooldown = { months = 120 }
+	is_secret = no
+	uses_resistance = no
+	is_basic = yes
+	# maximum_breaches = 5
+
+	# Parameters
+	speed_per_skill_point = -1.2
+	speed_per_target_skill_point = 0.8
+	spymaster_speed_per_skill_point = 0	
+	base_progress_goal = 300
+	# maximum_secrecy = 95
+	base_maximum_success = 85
+	minimum_success = 0
+
+
+	allow = {
+		is_adult = yes
+		is_imprisoned = no
+		is_female = yes
+		
+		scope:target = {
+			is_adult = yes
+			cdol_demonology_is_demon_trigger = yes
+		}
+	}
+
+	
+	valid = {
+		is_incapable = no
+		
+		scope:target = {
+			is_imprisoned = no
+			cdol_demonology_is_demon_trigger = yes
+			trigger_if = {
+				limit = { has_trait = cdol_ars_goetia }			
+				has_trait_xp = {
+					trait = cdol_ars_goetia
+					value < 100
+				}
+			}
+			trigger_else_if = {
+				limit = { has_trait = cdol_djinn }			
+				has_trait_xp = {
+					trait = cdol_djinn
+					value < 100
+				}
+			}
+			trigger_else_if = {
+				limit = { has_trait = cdol_yakshi }			
+				has_trait_xp = {
+					trait = cdol_yakshi
+					value < 100
+				}
+			}
+			trigger_else_if = {
+				limit = { has_trait = cdol_demon_generic }			
+				has_trait_xp = {
+					trait = cdol_demon_generic
+					value < 100
+				}
+			}
+			trigger_else = {
+				always = no
+			}
+		}
+		scope:target = {
+			exists = location
+		}
+	}
+	# use_secrecy = {
+		# use_convert_to_witchcraft_secrecy_trigger = { OWNER = scope:owner }
+	# }
+
+	odds_prediction = {
+		add = base_odds_prediction_target_is_char_value
+		add = odds_skill_contribution_learning_value
+		add = odds_sway_scheme_misc_value
+		if = {
+			limit = {
+				scope:owner = {
+					exists = house
+					house = { has_house_modifier = witch_coven }
+				}
+			}
+			add = 20
+		}
+		if = {
+			limit = {
+				scope:target.ai_zeal < 0
+			}
+			add = scope:target.ai_zeal
+			multiply = -1
+			max = 50
+		}
+		if = {
+			limit = {
+				scope:target = { has_trait = lustful }
+			}
+			add = 10
+		}
+		if = {
+			limit = {
+				scope:target = { has_trait = eccentric }
+			}
+			add = 20
+		}
+		if = {
+			limit = {
+				scope:target = { has_trait = lunatic }
+			}
+			add = 20
+		}
+		min = 0
+	}
+	# Base Chances
+	base_success_chance = {
+		base = 0
+		scheme_type_skill_success_chance_modifier = { SKILL = LEARNING }
+
+		#Coven leader
+		modifier = {
+			scope:owner = {
+				exists = house
+				house = { has_house_modifier = witch_coven }
+			}
+			desc = SCHEME_WITCH_COVEN
+			add = 20
+		}
+
+		#Their zeal
+		ai_value_modifier = {
+			who = scope:target
+			ai_zeal = -1
+			max = 50
+		}
+
+		#Opinion
+		opinion_modifier = {
+			who = scope:target
+			opinion_target = scope:owner
+			min = -50
+			max = 50
+			multiplier = 1.5
+			step = 5
+		}
+
+		# Countermeasures.
+		apply_opportunistic_scheme_success_chance_adjustments_modifier = yes
+
+		#Attraction
+		modifier = {
+			add = 10
+			scope:owner = {
+				attraction >= 10
+				attraction < 20
+			}
+			scope:target = { is_attracted_to_gender_of = scope:owner  }
+			desc = SCHEME_ATTRACTION
+		}
+		modifier = {
+			add = 20
+			scope:owner = {
+				attraction >= 20
+				attraction < 30
+			}
+			scope:target = { is_attracted_to_gender_of = scope:owner  }
+			desc = SCHEME_ATTRACTION
+		}
+		modifier = {
+			add = 30
+			scope:owner = { attraction >= 30 }
+			scope:target = { is_attracted_to_gender_of = scope:owner  }
+			desc = SCHEME_ATTRACTION
+		}
+
+		#Target traits
+		modifier = {
+			scope:target = { has_trait = craven }
+			desc = "SCHEME_TRAIT_CRAVEN"
+			add = -10
+		}
+		modifier = {
+			scope:target = { has_trait = paranoid }
+			desc = "SCHEME_TRAIT_PARANOID"
+			add = -20
+		}
+		modifier = {
+			scope:target = { has_trait = lifestyle_mystic }
+			desc = "SCHEME_TRAIT_MYSTIC"
+			add = 25
+		}
+		modifier = {
+			scope:target = { has_trait = lifestyle_herbalist }
+			desc = "SCHEME_TRAIT_HERBALIST"
+			add = 25
+		}
+		modifier = {
+			scope:target = { has_trait = lustful }
+			desc = "SCHEME_LUSTFUL_TRAIT"
+			add = 25
+		}
+		modifier = {
+			scope:target = { has_trait = lunatic }
+			desc = "SCHEME_LUNATIC_TRAIT"
+			add = 25
+		}
+		modifier = {
+			scope:target = { has_trait = deceitful }
+			desc = "SCHEME_TRAIT_DECEITFUL"
+			add = 10
+		}
+		modifier = {
+			scope:target = { has_trait = ambitious }
+			desc = "SCHEME_TRAIT_AMBITIOUS"
+			add = 10
+		}
+		modifier = {
+			desc = "DEMONOLOGY_CURRENT_DEMON_XP"
+			scope:target = { has_trait = cdol_ars_goetia }
+			add = {
+				add = "scope:target.has_trait_xp(cdol_ars_goetia)"
+				add = -50
+				multiply = -0.5
+			}
+		}
+		modifier = {
+			desc = "DEMONOLOGY_CURRENT_DEMON_XP"
+			scope:target = { has_trait = cdol_djinn }
+			add = {
+				add = "scope:target.has_trait_xp(cdol_djinn)"
+				add = -50
+				multiply = -0.5
+			}
+		}
+		modifier = {
+			desc = "DEMONOLOGY_CURRENT_DEMON_XP"
+			scope:target = { has_trait = cdol_yakshi }
+			add = {
+				add = "scope:target.has_trait_xp(cdol_yakshi)"
+				add = -50
+				multiply = -0.5
+			}
+		}
+		modifier = {
+			desc = "DEMONOLOGY_CURRENT_DEMON_XP"
+			scope:target = { has_trait = cdol_demon_generic }
+			add = {
+				add = "scope:target.has_trait_xp(cdol_demon_generic)"
+				add = -50
+				multiply = -0.5
+			}
+		}
+		modifier = {
+			scope:target = {
+				has_trait = cynical
+				NOT = {
+					faith = { trait_is_virtue = witch }
+				}
+			}
+			desc = "SCHEME_TRAIT_CYNICAL"
+			add = 10
+		}
+
+		# House Personal Scheme Success Chance on Cultural Parameter
+		modifier = {
+			add = cultural_house_personal_scheme_success_chance
+			desc = KIN_PARAMETER_DESC
+			exists = scope:owner.house
+			exists = scope:target.house
+			scope:owner.culture = {
+				has_cultural_parameter = cultural_house_personal_scheme_success_chance
+			}
+			scope:target.house = scope:owner.house
+		}
+
+		# Modifiers
+		# house_head_request_interaction
+		modifier = {
+			add = personal_scheme_variable_list_value
+			scope:owner = {
+				has_variable_list = supporting_personal_schemes
+			}
+			desc = HOUSE_HEAD_SCHEME_SUPPORT_DESC
+		}
+		modifier = {
+			add = -10
+			scope:owner = { has_character_modifier = personal_schemes_distracted_modifier }
+			desc = personal_schemes_distracted_modifier
+		}
+		# Estate
+		modifier = {
+			scope:owner.domicile ?= {
+				has_domicile_parameter = increased_success_personal_schemes_1
+			}
+			add = estate_increased_personal_scheme_success_1_value
+		}
+		modifier = {
+			scope:owner.domicile ?= {
+				has_domicile_parameter = increased_success_personal_schemes_2
+			}
+			add = estate_increased_personal_scheme_success_2_value
+		}
+		modifier = {
+			scope:owner.domicile ?= {
+				has_domicile_parameter = increased_success_personal_schemes_3
+			}
+			add = estate_increased_personal_scheme_success_3_value
+		}
+	}
+	# base_secrecy = {
+		# add = secrecy_base_value
+		# add = countermeasure_apply_secrecy_maluses_value
+	# }
+
+	on_start = {
+		set_variable = {
+			name = apply_countermeasures
+			value = flag:opportunistic
+		}
+		save_scope_as = scheme
+		scheme_owner = { save_scope_as = owner }
+		scheme_target_character = { save_scope_as = target }
+	}
+
+	on_phase_completed = {
+		# Grab our scopes.
+		save_scope_as = scheme
+		scheme_target_character = { save_scope_as = target }
+		scheme_owner = { save_scope_as = owner }
+		save_scope_as = scheme
+		scheme_target_character = { save_scope_as = target }
+		scheme_owner = { save_scope_as = owner }
+		#Outcome system by Mathilda Bjarnehed
+		scope:scheme.scheme_owner = {
+			trigger_event = ars_goetia_outcome.1010 #Hidden event rolling success/failure, discover/no discovery and sending on_actions or player choice event
+		}
+	}
+
+	on_monthly = {
+		save_scope_as = scheme
+		scheme_owner = { save_scope_as = owner }
+		scheme_target_character = { save_scope_as = target }
+		scope:owner = { # Drain an amount of power every month to make players have sex more to maintain their power levels for scheme.
+			if = {
+				limit = {
+            		var:cdol_sexual_power >= 2
+				}
+				cdol_lose_sexual_power_effect = {
+                	VALUE = cdol_conversion_maintenance_drain
+            	}
+			}
+			if = { # or lose scheme progress if you can't afford the maintenance cost. 
+				limit = {
+					var:cdol_sexual_power < 2
+				}
+				scope:scheme = {
+					add_scheme_progress = scheme_progress_loss
+				}				
+			}
+		}
+		hostile_scheme_monthly_discovery_chance_effect = yes
+	}
+
+	on_invalidated = {
+		scheme_target_character = {
+			save_scope_as = target
+		}
+		scheme_owner = {
+			save_scope_as = owner
+		}
+		if = {
+			limit = {
+				scope:target = { is_alive = no }
+			}
+			scope:owner = {
+				send_interface_toast = {
+					title = demonology_ascension_invalidated_title
+					left_icon = scope:target
+					custom_description_no_bullet = {
+						object = scope:target
+						text = scheme_target_died
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				scope:target = { is_imprisoned = yes }
+			}
+			scope:target.imprisoner = {
+				save_scope_as = other_imprisoner
+			}
+			scope:owner = {
+				send_interface_toast = {
+					title = demonology_ascension_invalidated_title
+					left_icon = scope:target
+					right_icon = scope:other_imprisoner
+					custom_description_no_bullet = {
+						subject = scope:other_imprisoner
+						object = scope:target
+						text = scheme_target_imprisoned_by_other
+					}
+				}
+			}
+		}
+	}
+
+	success_desc = "You increased a demon's rank!"
+	discovery_desc = "The scheme is discovered!"
+
+	#freeze_scheme_when_traveling = yes
+	#freeze_scheme_when_traveling_target = yes
+}

@@ -1,0 +1,370 @@
+﻿cdol_dust_affliction_xp_degradation_mult = {
+	decimals = 2
+	percent = yes
+	color = bad
+}
+
+cdol_dust_affliction_xp_gain_mult = {
+	decimals = 2
+	percent = yes
+}
+
+cdol_dust_affliction_xp_loss_mult = {
+	decimals = 2
+	percent = yes
+	color = bad
+}
+
+trait_track_cdol_matriarch_xp_degradation_mult = {
+	decimals = 0
+	percent = yes
+	color = bad
+}
+
+trait_track_cdol_matriarch_xp_gain_mult = {
+	decimals = 0
+	percent = yes
+}
+
+trait_track_cdol_matriarch_xp_loss_mult = {
+	decimals = 0
+	percent = yes
+	color = bad
+}
+
+trait_track_cdol_vanquisher_xp_degradation_mult = {
+	decimals = 0
+	percent = yes
+	color = bad
+}
+
+trait_track_cdol_vanquisher_xp_gain_mult = {
+	decimals = 0
+	percent = yes
+}
+
+trait_track_cdol_vanquisher_xp_loss_mult = {
+	decimals = 0
+	percent = yes
+	color = bad
+}
+
+trait_track_cdol_fautress_xp_degradation_mult = {
+	decimals = 0
+	percent = yes
+	color = bad
+}
+
+trait_track_cdol_fautress_xp_gain_mult = {
+	decimals = 0
+	percent = yes
+}
+
+trait_track_cdol_fautress_xp_loss_mult = {
+	decimals = 0
+	percent = yes
+	color = bad
+}
+
+trait_track_cdol_temptress_xp_degradation_mult = {
+	decimals = 0
+	percent = yes
+	color = bad
+}
+
+trait_track_cdol_temptress_xp_gain_mult = {
+	decimals = 0
+	percent = yes
+}
+
+trait_track_cdol_temptress_xp_loss_mult = {
+	decimals = 0
+	percent = yes
+	color = bad
+}
+
+trait_track_cdol_sorceress_xp_degradation_mult = {
+	decimals = 0
+	percent = yes
+	color = bad
+}
+
+trait_track_cdol_sorceress_xp_gain_mult = {
+	decimals = 0
+	percent = yes
+}
+
+trait_track_cdol_sorceress_xp_loss_mult = {
+	decimals = 0
+	percent = yes
+	color = bad
+}
+
+max_succubus_conversion_schemes_add = {
+	decimals = 0
+}	
+
+succubus_conversion_scheme_phase_duration_add = {
+	suffix = MOD_DAYS_PER_SCHEME_PHASE_SUFFIX_POSITIVE
+	negative_suffix = MOD_DAYS_PER_SCHEME_PHASE_SUFFIX_NEGATIVE
+	no_difference_sign = yes
+	color = bad
+	decimals = 0
+}
+
+succubus_conversion_enemy_scheme_phase_duration_add = {
+	suffix = MOD_DAYS_PER_SCHEME_PHASE_SUFFIX_POSITIVE
+	negative_suffix = MOD_DAYS_PER_SCHEME_PHASE_SUFFIX_NEGATIVE
+	no_difference_sign = yes
+	decimals = 0
+}
+
+# 0.15
+carnd_lilith_religion_opinion = {
+	decimals = 0
+}
+
+# carnd_lilith_pagan_religion_opinion = {
+	# decimals = 0
+# }
+
+trojan_opinion = {
+	decimals = 0
+}
+
+macedonian_opinion = {
+	decimals = 0
+}
+
+# 0.16
+lifestyle_prostitute_xp_gain_mult = {
+	decimals = 0
+	percent = yes
+}
+
+# 0.18
+monthly_dol_ntls_lifestyle_xp_gain_add = {
+	decimals = 0
+}
+
+monthly_dol_ntls_lifestyle_xp_gain_mult = {
+	decimals = 0
+	percent = yes
+}
+
+turkmen_opinion = {
+	decimals = 0
+}
+
+# carnd_lilith_sinitic_religion_opinion = {
+	# decimals = 0
+# }
+# 
+# dol_lilith_dharmic_religion_opinion = {
+	# decimals = 0
+# }
+
+# 0.18.6
+trait_track_auterveltin_marauder_xp_gain_mult = {
+	decimals = 0
+	percent = yes
+}
+
+trait_track_auterveltin_marauder_xp_loss_mult = {
+	decimals = 0
+	percent = yes
+	color = bad
+}
+
+trait_track_auterveltin_marauder_xp_degradation_mult = {
+	decimals = 0
+	percent = yes
+	color = bad
+}
+
+trait_track_auterveltin_commander_xp_gain_mult = {
+	decimals = 0
+	percent = yes
+}
+
+trait_track_auterveltin_commander_xp_loss_mult = {
+	decimals = 0
+	percent = yes
+	color = bad
+}
+
+trait_track_auterveltin_commander_xp_degradation_mult = {
+	decimals = 0
+	percent = yes
+	color = bad
+}
+
+trait_track_seduction_xp_gain_mult = {
+	decimals = 0
+	percent = yes
+}
+
+trait_track_seduction_xp_loss_mult = {
+	decimals = 0
+	percent = yes
+	color = bad
+}
+
+trait_track_seduction_xp_degradation_mult = {
+	decimals = 0
+	percent = yes
+	color = bad
+}
+
+trait_track_carnality_xp_gain_mult = {
+	decimals = 0
+	percent = yes
+}
+
+trait_track_carnality_xp_loss_mult = {
+	decimals = 0
+	percent = yes
+	color = bad
+}
+
+trait_track_carnality_xp_degradation_mult = {
+	decimals = 0
+	percent = yes
+	color = bad
+}
+
+trait_track_romance_xp_gain_mult = {
+	decimals = 0
+	percent = yes
+}
+
+trait_track_romance_xp_loss_mult = {
+	decimals = 0
+	percent = yes
+	color = bad
+}
+
+trait_track_romance_xp_degradation_mult = {
+	decimals = 0
+	percent = yes
+	color = bad
+}
+
+# Dummies
+trait_track_augment_tabulation_xp_gain_mult = {
+	decimals = 0
+}
+
+trait_track_augment_tabulation_xp_loss_mult = {
+	decimals = 0
+	color = bad
+}
+
+trait_track_augment_tabulation_xp_degradation_mult = {
+	decimals = 0
+	color = bad
+}
+
+trait_track_enhancement_tabulation_xp_gain_mult = {
+	decimals = 0
+}
+
+trait_track_enhancement_tabulation_xp_loss_mult = {
+	decimals = 0
+	color = bad
+}
+
+trait_track_enhancement_tabulation_xp_degradation_mult = {
+	decimals = 0
+	color = bad
+}
+
+# SP
+trait_track_sexual_power_cap_mult_xp_gain_mult = {
+	decimals = 0
+	prefix = dol_sp_prefix
+	percent = yes
+}
+
+trait_track_sexual_power_gain_mult_xp_gain_mult = {
+	decimals = 0
+	prefix = dol_sp_prefix
+	percent = yes
+}
+
+trait_track_sexual_power_cap_xp_gain_mult = {
+	decimals = 0
+	prefix = dol_sp_prefix
+}
+
+trait_track_sexual_power_gain_xp_gain_mult = {
+	decimals = 0
+	prefix = dol_sp_prefix
+}
+
+# Essence
+# Ignore the name we are reusing generated modifiers
+trait_track_sexual_power_cap_mult_xp_loss_mult = {
+	decimals = 0
+	prefix = dol_ntls_essence_prefix
+	percent = yes
+}
+
+trait_track_sexual_power_gain_mult_xp_loss_mult = {
+	decimals = 0
+	prefix = dol_ntls_essence_prefix
+	percent = yes
+}
+
+trait_track_sexual_power_cap_xp_loss_mult = {
+	decimals = 1
+	prefix = dol_ntls_essence_prefix
+}
+
+trait_track_sexual_power_gain_xp_loss_mult = {
+	decimals = 1
+	prefix = dol_ntls_essence_prefix
+}
+
+## Technically unused 
+
+trait_track_sexual_power_cap_xp_degradation_mult = {
+	decimals = 0
+	# prefix = trait_track_dummy_tooltip_req
+	color = bad
+}
+
+trait_track_sexual_power_gain_xp_degradation_mult = {
+	decimals = 0
+	# prefix = trait_track_dummy_tooltip_req
+	color = bad
+}
+
+trait_track_sexual_power_cap_mult_xp_degradation_mult = {
+	decimals = 0
+	# prefix = trait_track_dummy_tooltip_req
+	percent = yes
+	color = bad
+}
+
+## Technically unused
+trait_track_sexual_power_gain_mult_xp_degradation_mult = {
+	decimals = 0
+	# prefix = trait_track_dummy_tooltip_req
+	percent = yes
+	color = bad
+}
+
+trait_track_dol_colonization_progress_xp_gain_mult = {
+	decimals = 2
+}
+
+trait_track_dol_colonization_progress_xp_loss_mult = {
+	decimals = 2
+	color = bad
+}
+
+trait_track_dol_colonization_progress_xp_degradation_mult = {
+	decimals = 0
+	color = bad
+}

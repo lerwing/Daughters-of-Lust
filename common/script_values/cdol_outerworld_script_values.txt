@@ -1,0 +1,1215 @@
+﻿outerworld_max_phase_progress = {
+	value = 10000
+	if = {
+		limit = { has_game_rule = cdol_outerworld_phase_limit_half }
+		add = 5000		
+	}
+	if = {
+		limit = { has_game_rule = cdol_outerworld_phase_limit_more }
+		subtract = 5000
+	}
+}
+
+outerworld_epicurean_phase_progress = {
+	value = 0
+	add = global_var:outerworld_epicurean_phase_progress
+	max = outerworld_max_phase_progress
+}
+
+outerworld_stable_phase_progress = {
+	value = 0
+	add = global_var:outerworld_stable_phase_progress
+	max = outerworld_max_phase_progress
+}
+
+outerworld_discord_phase_progress = {
+	value = 0
+	add = global_var:outerworld_discord_phase_progress
+	max = outerworld_max_phase_progress
+}
+
+outerworld_strife_phase_progress = {
+	value = 0
+	add = global_var:outerworld_strife_phase_progress
+	max = outerworld_max_phase_progress
+}
+
+outerworld_eclipse_phase_progress = {
+	value = 0
+	add = global_var:outerworld_eclipse_phase_progress
+	max = outerworld_max_phase_progress
+}
+
+outerworld_dusk_phase_progress = {
+	value = 0
+	add = global_var:outerworld_dusk_phase_progress
+	max = outerworld_max_phase_progress
+}
+
+outerworld_dawn_phase_progress = {
+	value = 0
+	add = global_var:outerworld_dawn_phase_progress
+	max = outerworld_max_phase_progress
+}
+
+outerworld_strife_struggle_ticker = {
+	value = 0
+	add = global_var:outerworld_strife_struggle_ticker
+	max = 50
+	min = -50
+}
+
+outerworld_current_grace = {
+	value = 0
+	add = var:outerworld_grace_amount
+}
+
+outerworld_phase_progress_very_low = {
+	value = 18
+	add = {
+		integer_range = {
+			min = 1
+			max = 5
+		}
+	}
+	multiply = outerworld_phase_progress_multiplier
+	add = {
+		value = major_succubus_count
+		max = 6
+	}
+}
+
+outerworld_phase_progress_low = {
+	value = 24
+	add = {
+		integer_range = {
+			min = 1
+			max = 5
+		}
+	}
+	multiply = outerworld_phase_progress_multiplier
+	add = {
+		value = major_succubus_count
+		max = 9
+	}
+}
+
+outerworld_phase_progress_average = {
+	value = 30
+	add = {
+		integer_range = {
+			min = 3
+			max = 7
+		}
+	}
+	multiply = outerworld_phase_progress_multiplier
+	add = {
+		value = major_succubus_count
+		max = 12
+	}
+}
+
+outerworld_phase_progress_high = {
+	value = 36
+	add = {
+		integer_range = {
+			min = 3
+			max = 7
+		}
+	}
+	multiply = outerworld_phase_progress_multiplier
+	add = {
+		value = major_succubus_count
+		max = 15
+	}
+}
+
+outerworld_phase_progress_very_high = {
+	value = 42
+	add = {
+		integer_range = {
+			min = 3
+			max = 9
+		}
+	}
+	multiply = outerworld_phase_progress_multiplier
+	add = {
+		value = major_succubus_count
+		max = 18
+	}
+}
+
+outerworld_phase_progress_multiplier = {
+	value = 1
+	if = {	
+		limit = { has_game_rule = cdol_outerworld_phase_progress_half }
+		subtract = 0.5
+	}
+	if = {	
+		limit = { has_game_rule = cdol_outerworld_phase_progress_more }
+		add = 0.5
+	}
+	if = {	
+		limit = { has_game_rule = cdol_outerworld_phase_progress_doubled }
+		add = 1
+	}	
+}
+
+outerworld_passive_grace_value = {
+	value = 0
+	if = {
+		limit = { 
+			has_character_modifier = outerworld_tributary_price 
+			NOT = { has_character_flag = outerworld_recently_failed_revoke_tributary }
+		}
+		add = {
+			value = 2
+			desc = outerworld_grace_gain_outerworld_tributary_price
+		}
+	}
+	if = {
+		limit = { 
+			has_character_modifier = outerworld_carnal_subject 
+		}
+		add = {
+			value = 3
+			desc = outerworld_grace_gain_outerworld_carnal_subject
+		}
+	}
+	if = {
+		limit = { 
+			has_character_modifier = outerworld_carnal_subject_2 
+		}
+		add = {
+			value = 6
+			desc = outerworld_grace_gain_outerworld_carnal_subject_2
+		}
+	}	
+	if = {
+		limit = { 
+			has_character_modifier = outerworld_respects_paid 
+		}
+		add = {
+			value = 1
+			desc = outerworld_grace_gain_outerworld_respects_paid
+		}
+	}
+	if = {
+		limit = { 
+			has_character_modifier = outerworld_respects_paid_3 
+		}
+		add = {
+			value = 3
+			desc = outerworld_grace_gain_outerworld_respects_paid_3
+		}
+	}	
+	if = {
+		limit = { 
+			has_character_modifier = outerworld_respects_paid_5 
+		}
+		add = {
+			value = 5
+			desc = outerworld_grace_gain_outerworld_respects_paid_5
+		}
+	}
+	if = {
+		limit = { 
+			has_character_modifier = outerworld_leylines_gimped 
+		}
+		add = {
+			value = 4
+			desc = outerworld_grace_gain_outerworld_leylines_gimped
+		}
+	}
+	if = {
+		limit = { 
+			has_character_modifier = outerworld_leylines_gimped_3 
+		}
+		add = {
+			value = 6
+			desc = outerworld_grace_gain_outerworld_leylines_gimped_3
+		}
+	}	
+	if = {
+		limit = { 
+			has_character_modifier = outerworld_leylines_gimped_5 
+		}
+		add = {
+			value = 8
+			desc = outerworld_grace_gain_outerworld_leylines_gimped_5
+		}
+	}	
+	if = {
+		limit = {
+			has_character_modifier = outerworld_victorious_auterveltin
+		}
+		add = {
+			value = 2
+			desc = outerworld_grace_gain_victorious_auterveltin
+		}
+	}		
+	if = {
+		limit = {
+			dynasty ?= { has_dynasty_modifier = cdol_succubus_dynasty }
+		}
+		add = {
+			value = 2
+			desc = outerworld_grace_gain_succubus_dynasty
+		}
+	}		
+	if = {
+		limit = {
+			any_character_artifact ?= {
+				has_variable = cdol_auterveltin_heart
+			}
+		}
+		add = {
+			value = 2
+			desc = outerworld_grace_gain_auterveltin_heart
+		}
+	}	
+	if = {
+		limit = {
+			employs_court_position = autervelt_emissary_court_position
+		}
+		add = {
+			value = 0
+			court_position:autervelt_emissary_court_position = {
+				if = {
+					limit = {
+						aptitude = { court_position = autervelt_emissary_court_position value = 4 }
+					}
+					add = 3
+				}
+				else_if = {
+					limit = {
+						aptitude = { court_position = autervelt_emissary_court_position value >= 2 }
+					}
+					add = 2
+				}		
+				else = { add = 1 }
+			}
+			desc = autervelt_emissary_terrible_tooltip_desc
+		}
+	}
+	if = {
+		limit = {
+			has_realm_law = ius_carnalis
+		}
+		add = {
+			value = 2
+			desc = outerworld_ius_carnalis_desc
+		}
+	}
+	add = {
+		value = outerworld_grace_outerworld_heir_monthly
+		desc = outerworld_grace_gain_auterveltin_heir
+	}
+}
+
+outerworld_grace_outerworld_heir_monthly = {
+	value = 0
+	every_child = {
+		limit = { has_character_flag = auterveltin_heir_requested }
+		add = 1
+	}
+}
+
+outerworld_grace_value_gain = {
+	value = 0
+	if = {
+		limit = { scope:target ?= { rarity = famed } }
+		add = 500
+	}
+	if = {
+		limit = { scope:target ?= { rarity = illustrious } }
+		add = 1000
+	}	
+	if = {
+		limit = { scope:target ?= { is_unique = yes } }
+		multiply = 2
+	}
+	if = {
+		limit = { scope:target ?= { has_variable = num_augments } }
+		multiply = {
+			value = scope:target.dol_infinite_series_addition_for_total_fails
+			divide = 4
+			add = 100
+			divide = 100
+		}
+	}
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:DUSK }
+		multiply = 1.2
+	}
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:DAWN }
+		multiply = 1.2
+	}
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:ECLIPSE }
+		multiply = 1.4
+	}		
+	round = yes
+}
+
+outerworld_grace_value_gold = {
+	value = 300
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:DUSK }
+		multiply = 1.2
+	}
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:DAWN }
+		multiply = 1.2
+	}
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:ECLIPSE }
+		multiply = 1.4
+	}		
+	round = yes
+}
+
+outerworld_action_cooldown = { # Years
+	value = 20
+}
+
+outerworld_gold_duration_value = { # in months
+	value = 48
+}
+
+outerworld_gold_value_gift = {
+	value = outerworld_gold_duration_value
+	multiply = monthly_character_income
+}
+
+outerworld_gold_value_gift_baseline = {
+	value = 500
+}
+
+outerworld_grace_for_debutante = {
+	value = 0
+	if = {
+		limit = { exists = scope:secondary_actor }
+		add = 100
+	}
+	# Education
+	if = {
+		limit = { scope:secondary_actor ?= { has_education_rank_trigger = { RANK = 3 OPERATOR = equals } } }
+		add = 25
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_education_rank_trigger = { RANK = 4 OPERATOR = equals } } }
+		add = 50
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { has_education_rank_trigger = { RANK = 5 OPERATOR = equals } } }
+		add = 100
+	}
+	# Beauty
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = beauty_good_1 } }
+		add = 20
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = beauty_good_2 } }
+		add = 40
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = beauty_good_3 } }
+		add = 80
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = beauty_bad } }
+		add = -200
+	}		
+	# Intellect
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = intellect_good_1 } }
+		add = 10
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = intellect_good_2 } }
+		add = 20
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = intellect_good_3 } }
+		add = 40
+	}	
+	# Physical prowess
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = strong } }
+		add = 40
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = shrewd } }
+		add = 40
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = fecund } }
+		add = 40
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = lunatic } }
+		add = -50
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = possessed } }
+		add = -50
+	}		
+	# Personality
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = compassionate } }
+		add = 20
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = gregarious } }
+		add = 20
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = forgiving } }
+		add = 20
+	}		
+	# Stats
+	if = {
+		limit = { scope:secondary_actor ?= { diplomacy >= 8 } }
+		add = 20
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { diplomacy >= 12 } }
+		add = 20
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { diplomacy >= 16 } }
+		add = 35
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { diplomacy >= 20 } }
+		add = 25
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { diplomacy >= 24 } }
+		add = 25
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { martial >= 8 } }
+		add = 20
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { martial >= 12 } }
+		add = 20
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { martial >= 16 } }
+		add = 35
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { martial >= 20 } }
+		add = 25
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { martial >= 24 } }
+		add = 25
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { stewardship >= 8 } }
+		add = 20
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { stewardship >= 12 } }
+		add = 20
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { stewardship >= 16 } }
+		add = 35
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { stewardship >= 20 } }
+		add = 25
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { stewardship >= 24 } }
+		add = 25
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { intrigue >= 8 } }
+		add = 20
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { intrigue >= 12 } }
+		add = 20
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { intrigue >= 16 } }
+		add = 35
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { intrigue >= 20 } }
+		add = 25
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { intrigue >= 24 } }
+		add = 25
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { learning >= 8 } }
+		add = 20
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { learning >= 12 } }
+		add = 20
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { learning >= 16 } }
+		add = 35
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { learning >= 20 } }
+		add = 25
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { learning >= 24 } }
+		add = 25
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { prowess >= 8 } }
+		add = 20
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { prowess >= 12 } }
+		add = 20
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { prowess >= 16 } }
+		add = 35
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { prowess >= 20 } }
+		add = 25
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { prowess >= 24 } }
+		add = 25
+	}	
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:DUSK }
+		multiply = 1.2
+	}
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:DAWN }
+		multiply = 1.2
+	}
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:ECLIPSE }
+		multiply = 1.4
+	}		
+	round = yes					
+}
+
+outerworld_grace_for_strategist = {
+	value = 0
+	if = {
+		limit = { exists = scope:secondary_actor }
+		add = 100
+	}
+	# Education
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = education_martial_3 } }
+		add = 25
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = education_martial_4 } }
+		add = 50
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = education_martial_5 } }
+		add = 100
+	}
+	# Intellect
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = intellect_good_1 } }
+		add = 10
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = intellect_good_2 } }
+		add = 20
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = intellect_good_3 } }
+		add = 40
+	}	
+	# Physical prowess
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = strong } }
+		add = 40
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = shrewd } }
+		add = 40
+	}	
+	# Other war trait
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = berserker } }
+		add = 100
+	}			
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = varangian } }
+		add = 50
+	}		
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = shieldmaiden } }
+		add = 50
+	}		
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = viking } }
+		add = 50
+	}		
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = warlike_court } }
+		add = 30
+	}	
+	# Personality
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = brave } }
+		add = 20
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = diligent } }
+		add = 20
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = patient } }
+		add = 20
+	}		
+	# Lifestyle trait 
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = strategist } }
+		add = 40
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = lifestyle_hunter } }
+		add = 20
+	}
+	# Stats	
+	if = {
+		limit = { scope:secondary_actor ?= { martial >= 8 } }
+		add = 20
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { martial >= 12 } }
+		add = 20
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { martial >= 16 } }
+		add = 35
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { martial >= 20 } }
+		add = 25
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { martial >= 24 } }
+		add = 40
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { prowess >= 8 } }
+		add = 20
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { prowess >= 12 } }
+		add = 20
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { prowess >= 16 } }
+		add = 35
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { prowess >= 20 } }
+		add = 25
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { prowess >= 24 } }
+		add = 40
+	}			
+	# Commander traits
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = logistician } }
+		add = 40
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = military_engineer } }
+		add = 40
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = aggressive_attacker } }
+		add = 40
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = unyielding_defender } }
+		add = 40
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = forder } }
+		add = 40
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = flexible_leader } }
+		add = 40
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = desert_warrior } }
+		add = 40
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = jungle_stalker } }
+		add = 40
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = reaver } }
+		add = 40
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = reckless } }
+		add = 40
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = holy_warrior } }
+		add = 40
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = open_terrain_expert } }
+		add = 40
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = rough_terrain_expert } }
+		add = 40
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = forest_fighter } }
+		add = 40
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = cautious_leader } }
+		add = 40
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = organizer } }
+		add = 40
+	}
+	if = {
+		limit = {
+			scope:secondary_actor ?= {
+				OR = {
+					has_character_modifier = cdol_succubus_legacy_warmaiden
+					has_character_modifier = cdol_succubus_legacy_motivator
+					has_character_modifier = cdol_succubus_legacy_procurer
+					has_character_modifier = cdol_succubus_legacy_heartbreaker
+					has_character_modifier = cdol_succubus_legacy_sanctifier
+				}
+			}
+		}
+		add = 80
+	}
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:DUSK }
+		multiply = 1.2
+	}
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:DAWN }
+		multiply = 1.2
+	}
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:ECLIPSE }
+		multiply = 1.4
+	}		
+	round = yes
+}
+
+outerworld_grace_for_doctor = {
+	value = 0
+	if = {
+		limit = { exists = scope:secondary_actor }
+		add = 100
+	}
+	# Education
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = education_learning_3 } }
+		add = 25
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = education_learning_4 } }
+		add = 50
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = education_learning_5 } }
+		add = 100
+	}
+	# Intellect
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = intellect_good_1 } }
+		add = 20
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = intellect_good_2 } }
+		add = 40
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = intellect_good_3 } }
+		add = 80
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = lifestyle_herbalist } }
+		add = 40
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = shrewd } }
+		add = 40
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = lifestyle_physician } }
+		add = 40
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = erudite } }
+		add = 40
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = lifestyle_mystic } }
+		add = 40
+	}			
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = scholarly_court } }
+		add = 40
+	}		
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = lifestyle_scholar } }
+		add = 40
+	}		
+	# Personality
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = diligent } }
+		add = 20
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = patient } }
+		add = 20
+	}		
+	# Stats	
+	if = {
+		limit = { scope:secondary_actor ?= { learning >= 8 } }
+		add = 20
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { learning >= 12 } }
+		add = 20
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { learning >= 16 } }
+		add = 35
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { learning >= 20 } }
+		add = 25
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { learning >= 24 } }
+		add = 40
+	}	
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:DUSK }
+		multiply = 1.2
+	}
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:DAWN }
+		multiply = 1.2
+	}
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:ECLIPSE }
+		multiply = 1.4
+	}		
+	round = yes
+}
+
+outerworld_grace_value_relief = {
+	value = 600
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:DUSK }
+		multiply = 1.2
+	}
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:DAWN }
+		multiply = 1.2
+	}
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:ECLIPSE }
+		multiply = 1.4
+	}		
+	round = yes	
+}
+
+outerworld_grace_value_new_aspirant_backer = {
+	value = 2500
+}
+
+# Spend Grace
+outerworld_request_strategist_cost_base = {
+	value = 750
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:DISCORD }
+		multiply = 1.1
+	}
+}
+
+outerworld_request_strategist_cost = {
+	value = outerworld_request_strategist_cost_base
+	multiply = -1
+}
+
+outerworld_request_apothecary_cost_base = {
+	value = 300
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:DISCORD }
+		multiply = 1.1
+	}
+}
+
+outerworld_request_apothecary_cost = {
+	value = outerworld_request_apothecary_cost_base
+	multiply = -1
+}
+
+outerworld_request_leyline_boon_cost_base = {
+	value = 1200
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:DISCORD }
+		multiply = 1.1
+	}
+}
+
+outerworld_request_leyline_boon_cost = {
+	value = outerworld_request_leyline_boon_cost_base
+	multiply = -1
+}
+
+outerworld_request_marriage_cost_base = {
+	value = 2000
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:DISCORD }
+		multiply = 1.1
+	}
+}
+
+outerworld_request_marriage_cost = {
+	value = outerworld_request_marriage_cost_base
+	multiply = -1
+}
+
+outerworld_request_reinforcements_cost_base = {
+	value = 350
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:DISCORD }
+		multiply = 1.1
+	}
+	if = {
+		limit = { highest_held_title_tier = tier_kingdom }
+		multiply = 1.5
+	}
+	if = {
+		limit = { highest_held_title_tier = tier_empire }
+		multiply = 2
+	}	
+}
+
+outerworld_request_reinforcements_cost = {
+	value = outerworld_request_reinforcements_cost_base
+	multiply = -1
+}
+
+# stack count
+outerworld_request_reinforcements_troop_count = {
+	value = 1
+	if = {
+		limit = { highest_held_title_tier = tier_kingdom }
+		multiply = 1.5
+	}
+	if = {
+		limit = { highest_held_title_tier = tier_empire }
+		multiply = 2
+	}	
+	if = {
+		limit = { has_character_modifier = outerworld_victorious_auterveltin }
+		multiply = 1.5
+	}
+}
+
+outerworld_regiment_tributary_troop_count = {
+	value = 1
+	if = {
+		limit = { has_character_modifier = outerworld_tributary_price }
+		multiply = 2
+	}
+	if = {
+		limit = { has_character_modifier = outerworld_wedding }
+		multiply = 1.5
+		floor = yes
+	}	
+	max = 4
+}
+
+outerworld_request_carnal_relations_cost_base = {
+	value = 2000
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:DISCORD }
+		multiply = 1.1
+	}
+}
+
+outerworld_request_carnal_relations_cost = {
+	value = outerworld_request_carnal_relations_cost_base
+	multiply = -1
+}
+
+outerworld_request_invasion_cost_base = {
+	value = 12000
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:DISCORD }
+		multiply = 1.1
+	}
+}
+
+outerworld_request_invasion_cost = {
+	value = outerworld_request_invasion_cost_base
+	multiply = -1
+}
+
+outerworld_request_outerworld_artifact_cost_base = {
+	value = 500
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:DISCORD }
+		multiply = 1.1
+	}
+}
+
+outerworld_request_outerworld_artifact_cost = {
+	value = outerworld_request_outerworld_artifact_cost_base
+	multiply = -1
+}
+
+outerworld_request_outerworld_heir_cost_base = {
+	value = 4000
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:DISCORD }
+		multiply = 1.1
+	}
+}
+
+outerworld_request_outerworld_heir_cost = {
+	value = outerworld_request_outerworld_heir_cost_base
+	multiply = -1
+}
+
+outerworld_request_augment_cost_base = {
+	value = 250
+	if = {
+		limit = { global_var:cdol_outerworld_phase ?= flag:DISCORD }
+		multiply = 1.1
+	}
+}
+
+outerworld_request_augment_cost = {
+	value = outerworld_request_augment_cost_base
+	multiply = -1
+}
+
+
+dol_lustborn_divinity_5_grace_gain_effect_value = {
+	value = 5
+	multiply = highest_held_title_tier
+	# Education
+	if = {
+		limit = { scope:secondary_actor ?= { has_education_rank_trigger = { RANK = 3 OPERATOR = equals } } }
+		add = 3
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_education_rank_trigger = { RANK = 4 OPERATOR = equals } } }
+		add = 5
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { has_education_rank_trigger = { RANK = 5 OPERATOR = equals } } }
+		add = 7
+	}
+	# Beauty
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = beauty_good_1 } }
+		add = 3
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = beauty_good_2 } }
+		add = 5
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = beauty_good_3 } }
+		add = 7
+	}	
+	# Intellect
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = intellect_good_1 } }
+		add = 3
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = intellect_good_2 } }
+		add = 5
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = intellect_good_3 } }
+		add = 7
+	}	
+	# Physique
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = physique_good_1 } }
+		add = 3
+	}
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = physique_good_2 } }
+		add = 5
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = physique_good_3 } }
+		add = 7
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = beauty_bad } }
+		multiply = 0.5
+	}		
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = intellect_bad } }
+		multiply = 0.5
+	}	
+	if = {
+		limit = { scope:secondary_actor ?= { has_trait = physique_bad } }
+		multiply = 0.5
+	}	
+	round = yes
+}
+
+outerworld_learn_auterveltin_arts_grace_value = {
+	value = 15
+	add = {
+		value = scope:recipient.highest_held_title_tier
+		multiply = 5
+	}
+	add = {
+		value = "scope:recipient.has_trait_xp(outerworld_auterveltin_arts|auterveltin_marauder)"
+		divide = 4
+	}
+	add = {
+		value = "scope:recipient.has_trait_xp(outerworld_auterveltin_arts|auterveltin_commander)"
+		divide = 4
+	}
+	round = yes
+}
+
+outerworld_learn_auterveltin_arts_grace_cost = {
+	value = outerworld_learn_auterveltin_arts_grace_value
+	multiply = -1
+}

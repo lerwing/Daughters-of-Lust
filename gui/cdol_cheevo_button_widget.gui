@@ -1,0 +1,177 @@
+﻿# 0.18.6 refactoring - this is the whole thing now.
+
+widget = {
+	name = "cdol_cheevo_button_widget"
+	parentanchor = left|vcenter
+	widgetanchor = left|vcenter
+	position = { -5 -330 }
+	size = { 60 300 }
+	visible = "[And(And(And( Not( IsPauseMenuShown ), And(And(IsDefaultGUIMode, Character.IsValid), Not(GetVariableSystem.Exists( 'hide_bottom_left_HUD')))), Not( GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('hide_ui_bottom_left_bar').GetValue, '(CFixedPoint)0' ) )), GetPlayer.IsValid)]"
+	layer = bottom
+
+	using = Animation_ShowHide_Standard
+
+	flowcontainer = {
+		parentanchor = bottom
+		ignoreinvisible = yes
+		direction = vertical
+		button_hud_character_bar = {
+			name = "cdol_cheevo_button"
+			tooltip = "cdol_cheevo_button_tt"
+			parentanchor = vcenter|left	
+			size = { 50 50 }
+			visible = "[And( And( And( Not( IsPauseMenuShown ), IsDefaultGUIMode ), GetPlayer.IsValid), GetScriptedGui('cdol_uses_sexual_power_trigger').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End))]"
+			using = tooltip_es
+			tooltip_offset = { 20 0 }
+			highlight_icon = {
+				parentanchor = center
+				position = { 0 1 }
+				size = { 40 40 }
+				texture = "gfx/interface/icons/cdol_icon_achievements_enabled.dds"
+				scale = 0.8
+				glow = {
+					color = { 0 0 0 0.8 }
+					glow_radius = 3
+					using = Glow_Standard
+				}
+			}	
+			shortcut = "_alt_q"
+			onclick = "[GetVariableSystem.Toggle('cdol_achievement')]"
+		}
+		button_hud_character_bar = {
+			name = "cdol_outerworld_offmap_button"
+			tooltip = "cdol_outerworld_offmap_button_tt"
+			parentanchor = vcenter|left	
+			size = { 50 50 }
+			visible = "[Or(IsObserver,And( GetPlayer.IsValid, And( GetScriptedGui('outerworld_enabled_check').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ),And( And( Not( IsPauseMenuShown ), IsDefaultGUIMode ), GetScriptedGui('cdol_uses_sexual_power_trigger').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )))))]"
+			using = tooltip_es
+			tooltip_offset = { 20 0 }
+			highlight_icon = {
+				parentanchor = center
+				position = { 0 1 }
+				size = { 40 40 }
+				texture = "gfx/interface/icons/autervelt.dds"
+				scale = 0.8
+				glow = {
+					color = { 0 0 0 0.8 }
+					glow_radius = 3
+					using = Glow_Standard
+				}
+			}	
+			shortcut = "_alt_w"
+			onclick = "[GetVariableSystem.Toggle('cdol_outerworld_panel')]"
+		}
+		button_hud_character_bar = {
+			name = "cdol_pantheon_button"
+			tooltip = "cdol_pantheon_button_tt"
+			parentanchor = vcenter|left	
+			size = { 50 50 }
+			visible = "[And( And( And( Not( IsPauseMenuShown ), IsDefaultGUIMode ), GetPlayer.IsValid), GetScriptedGui('cdol_eligible_for_pantheon_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ))]"
+			using = tooltip_es
+			tooltip_offset = { 20 0 }
+			highlight_icon = {
+				parentanchor = center
+				position = { 0 1 }
+				size = { 40 40 }
+				texture = "gfx/interface/icons/dol_pantheon_icon.dds"
+				scale = 1
+				glow = {
+					color = { 0 0 0 0.8 }
+					glow_radius = 3
+					using = Glow_Standard
+				}
+			}	
+			shortcut = "_alt_e"
+			onclick = "[GetVariableSystem.Toggle('cdol_pantheon_panel')]"
+			#down = "[And( GetScriptedGui('cdol_mapmode').IsShown(GuiScope.End), IsMapMode('cdol_mapmode') )]"
+			#enabled = "[GetScriptedGui('cdol_mapmode').IsValid(GuiScope.End)]"
+		}
+		button_hud_character_bar = {
+			name = "cdol_expeditions_open_map_button"
+			tooltip = "CDOL_OPEN_EXPEDITION_MAP_TOOLTIP"
+			parentanchor = center
+			size = { 50 50 }
+			visible = "[And( And( And( Not( IsPauseMenuShown ), IsDefaultGUIMode ), GetPlayer.IsValid), Not(IsMapMode('cdol_expeditions_mapmode')))]"
+			highlight_icon = {
+				parentanchor = center
+				position = { 0 0 }
+				size = { 50 50 }
+				texture = "gfx/interface/icons/artifact/artifact_chest_unique.dds"
+				scale = 0.7
+				glow = {
+					color = { 0 0 0 0.8 }
+					glow_radius = 3
+					using = Glow_Standard
+				}
+			}
+			using = tooltip_es
+			tooltip_offset = { 20 0 }
+			onclick = "[SetMapMode('cdol_expeditions_mapmode')]"
+			button_ignore = none
+			onrightclick = "[GetScriptedGui('dol_expedition_site_notif_toggle').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			onclick = "[GetScriptedGui('cdol_expeditions_mapmode').Execute(GuiScope.End)]"
+			down = "[And( GetScriptedGui('cdol_expeditions_mapmode').IsShown(GuiScope.End), IsMapMode('cdol_expeditions_mapmode') )]"
+			enabled = "[Not(IsMapMode('cdol_expeditions_mapmode'))]"
+			shortcut = "_alt_r"
+		}
+		button_hud_character_bar = {
+			name = "cdol_expeditions_test_map_button"
+			tooltip = "CDOL_OPEN_EXPEDITION_MAP_TOOLTIP"
+			parentanchor = center
+			size = { 50 50 }
+			visible = "[And(And( And( Not( IsPauseMenuShown ), IsDefaultGUIMode ), GetPlayer.IsValid),Or(IsMapMode('cdol_expeditions_mapmode'),IsMapMode('cdol_expeditions_ruintype_mapmode')))]"
+			highlight_icon = {
+				parentanchor = center
+				position = { 0 0 }
+				size = { 50 50 }
+				texture = "gfx/interface/icons/artifact/artifact_chest_unique.dds"
+				scale = 0.7
+				glow = {
+					color = { 0.8 0.2 0.7 1 }
+					glow_radius = 2
+					using = Glow_Standard
+				}
+			}
+			using = tooltip_es
+			tooltip_offset = { 20 0 }
+			onclick = "[SetMapMode('realms')]"
+			shortcut = "_alt_r"
+			button_ignore = none
+			onrightclick = "[GetScriptedGui('dol_expedition_site_notif_toggle').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			down = "[IsMapMode('realms')]"
+			enabled = "[Or(IsMapMode('cdol_expeditions_mapmode'),IsMapMode('cdol_expeditions_ruintype_mapmode'))]"
+		}	
+		button_hud_character_bar = {
+			name = "cdol_augment_button"
+			tooltip = "CDOL_AUGMENT_BUTTON_TOOLTIP"
+			visible = "[And( And( Not( IsPauseMenuShown ), IsDefaultGUIMode ), GetPlayer.IsValid)]"
+			parentanchor = center
+			size = { 50 50 }
+			highlight_icon = {
+				parentanchor = center
+				position = { 0 0 }
+				size = { 50 50 }
+				texture = "gfx/interface/icons/dol_artificer_ring.dds"
+				scale = 0.8
+				glow = {
+					color = { 0 0 0 0.8 }
+					glow_radius = 3
+					using = Glow_Standard
+				}
+			}
+			using = tooltip_es
+			tooltip_offset = { 20 0 }
+			button_ignore = none
+			click_modifiers = {
+				ondefault = "[GetScriptedGui('dol_augment_artifact_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				onshift = "[GetScriptedGui('dol_refactor_artifact_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			}
+			rightclick_modifiers = {
+				ondefault = "[GetScriptedGui('dol_choose_augment_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				onshift = "[GetScriptedGui('dol_choose_augment_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			}
+			enabled = "[Or(Or(GetScriptedGui('dol_augment_artifact_sgui').IsValid(GuiScope.SetRoot( GetPlayer.MakeScope ).End),GetScriptedGui('dol_refactor_artifact_sgui').IsValid(GuiScope.SetRoot( GetPlayer.MakeScope ).End)),GetScriptedGui('dol_choose_augment_sgui').IsValid(GuiScope.SetRoot( GetPlayer.MakeScope ).End))]"
+			shortcut = "_alt_t"
+		}
+	}
+}

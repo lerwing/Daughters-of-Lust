@@ -1,0 +1,107 @@
+﻿# Required controller: decision_option_list_controller
+
+vbox = {
+	name = "decision_view_widget_cdol_achievements_view_decision"
+	layoutpolicy_horizontal = expanding
+	layoutpolicy_vertical = expanding
+	ignoreinvisible = yes
+
+	margin_top = 10
+	spacing = 10
+
+	text_label_center = {
+		text = "cdol_achievements_view_decision_type_gui"
+	}
+
+	hbox = {
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = expanding		
+
+		scrollbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+
+			blockoverride "scrollbox_content" {
+				vbox = {
+					datamodel = "[DecisionViewWidgetOptionList.GetEntries]"
+					spacing = 6
+
+					item = {
+						cdol_achievements_view_decision = {}
+					}
+				}
+			}
+
+			blockoverride "scrollbox_background_fade" {}
+		}
+	}
+}
+
+types cdol_achievements_view_decision
+{
+
+	type cdol_achievements_view_decision = widget {
+		size = { 500 70 } # widgets don't need sizes but for whatever reason it keeps drifting middle if I don't specify one.
+		margin = { 10 10 }
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = expanding
+		#tintcolor = { 0.73 0.95 0.94 0.8 } # Ice blue
+		#tintcolor = "[TooltipInfo.GetTintColor]"
+		parentanchor = left
+		onclick = "[DecisionViewWidgetOptionList.OnSelect(Entry.Self)]"
+		enabled = "[Entry.IsEnabled]"
+		tooltip = "[Entry.GetTooltip]"
+		down = "[Entry.IsSelected]"
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			spacing = 0
+			margin_left = 10
+
+			icon = {
+				name = "cdol_icon"
+				size = { 50 50 } # size = { 30 30 }
+				texture = "[Entry.GetIcon]"
+			}
+
+			vbox = {
+				name = "cdol_achievements_view_decision_info"
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				margin_left = 10
+				margin_bottom = 5
+
+				text_single = { # Achievement name
+					layoutpolicy_horizontal = expanding
+					name = "cdol_achievements_view_decision_type"
+					text = "[Entry.GetName]"
+					default_format = "#high"
+					max_width = 450
+					align = nobaseline
+					autoresize = yes
+				}
+				hbox = { # Achievement desc
+					layoutpolicy_horizontal = expanding
+					text_multi = {
+						text = "[Entry.GetDescription]"
+						align = nobaseline
+						autoresize = yes
+						max_width = 450
+						block "achievement_description" {}
+					}
+					expand = {}
+				}
+				expand = {}
+			}
+			expand = {}
+		}
+		divider_light = {
+			parentanchor = bottom|hcenter
+			size = { 100% 3 }
+			position = { 0 -2 }
+			alpha = 0.5
+		}	
+	}
+}
+

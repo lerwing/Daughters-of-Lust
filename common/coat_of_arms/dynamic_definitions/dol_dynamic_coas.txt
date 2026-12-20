@@ -1,0 +1,8 @@
+﻿e_cdol_eden = {
+	item = {
+		trigger = {
+			holder = { cdol_is_succubus_trigger = yes }
+		}
+		coat_of_arms = e_cdol_eden_succ
+	}
+}

@@ -1,0 +1,313 @@
+﻿cdol_shambhala_hegemony_bellicose_sgui = {
+	scope = character
+	saved_scopes = {
+		option
+	}
+	confirm_title = "cdol_shambhala_hegemony_bellicose_sgui_title"
+	confirm_text = "cdol_shambhala_hegemony_bellicose_sgui_text"
+
+	is_shown = {}
+
+	is_valid = {	
+		switch = {
+			trigger = scope:option
+			flag:tripartite_division = {
+				OR = {
+					NOT = { exists = var:shambhala_division_choice }
+					AND = {
+						exists = var:shambhala_division_choice
+						var:shambhala_division_choice != flag:three
+					}
+				}
+			}
+			flag:quadripartite_division = {
+				OR = {
+					NOT = { exists = var:shambhala_division_choice }
+					AND = {
+						exists = var:shambhala_division_choice
+						var:shambhala_division_choice != flag:four
+					}
+				}
+			}
+			flag:claim_against_heathens = {
+				NOT = { has_character_flag = sbl_recently_claim_heathens }
+				gold >= 300
+			}
+			flag:proclaim_holy_war = {
+				NOT = { has_character_flag = sbl_recently_proclaimed_holy_war }
+				piety >= 1000
+			}
+			flag:project_might = {
+				NOT = { has_character_flag = sbl_recently_project_might }
+				prestige >= 1000
+			}
+			flag:solicit_support = {
+				NOT = { has_character_flag = sbl_recently_solicit_support }
+			}
+		}
+	}
+
+	effect = {	
+		switch = {
+			trigger = scope:option
+			flag:tripartite_division = {
+				set_variable = {
+					name = shambhala_division_choice
+					value = flag:three
+				}
+			}
+			flag:quadripartite_division = {
+				set_variable = {
+					name = shambhala_division_choice 
+					value = flag:four
+				}
+			}
+			flag:claim_against_heathens = {
+				random_county ?= {
+					limit = {
+						holder ?= { character_is_land_realm_neighbor = root }
+						is_noble_family_title = no
+					}
+					save_scope_as = heathen_county
+				}
+				scope:heathen_county.duchy ?= { save_scope_as = heathen_duchy }
+				send_interface_message = {
+					type = event_generic_good
+					title = dol_shambhala_claim_against_heathens
+					desc = dol_shambhala_claim_against_heathens
+					left_icon = this
+					right_icon = scope:heathen_duchy
+					remove_short_term_gold = 300
+					add_unpressed_claim = scope:heathen_county
+					add_unpressed_claim = scope:heathen_duchy
+				}
+				add_character_flag = {
+					flag = sbl_recently_claim_heathens
+					years = 5
+				}
+			}
+			flag:proclaim_holy_war = {
+				change_variable = {
+					name = dol_shambhala_hegemony_war_progress
+					add = 100
+				}
+				random_vassal ?= {
+					limit = { highest_held_title_tier >= tier_county }
+					add_opinion = {
+						target = root
+						modifier = dol_heavy_handedness
+					}
+					save_scope_as = first_mad_vassal
+				}
+				random_vassal ?= {
+					limit = { 
+						highest_held_title_tier >= tier_county 
+						this != scope:first_mad_vassal
+					}
+					add_opinion = {
+						target = root
+						modifier = dol_heavy_handedness
+					}
+				}
+				add_piety = -1000
+				add_character_flag = {
+					flag = sbl_recently_proclaimed_holy_war
+					years = 5
+				}
+			}
+			flag:project_might = {
+				add_character_flag = {
+					flag = sbl_recently_project_might
+					years = 5
+				}
+				add_prestige = -1000
+			}
+			flag:solicit_support = {
+				change_variable = {
+					name = dol_shambhala_hegemony_war_progress
+					add = -150
+				}
+				random_vassal = {
+					limit = { highest_held_title_tier >= tier_county }
+					save_scope_as = vassal
+					add_opinion = {
+						target = root
+						modifier = dol_solicited_help
+					}
+				}
+				send_interface_message = {
+					type = event_generic_good
+					title = dol_shambhala_solicited_support
+					desc = dol_shambhala_solicited_support
+					left_icon = this
+					right_icon = scope:vassal
+					add_gold = {
+						value = {
+							add = monthly_character_income
+							multiply = { 
+								integer_range = {
+									min = 12
+									max = 48
+								}
+							}
+						}
+					}
+				}
+
+				add_character_flag = {
+					flag = sbl_recently_solicit_support
+					years = 5
+				}
+			}
+		}
+	}
+}
+
+cdol_shambhala_hegemony_inward_sgui = {
+	scope = character
+	saved_scopes = {
+		option
+	}
+	confirm_title = "cdol_shambhala_hegemony_bellicose_sgui_title"
+	confirm_text = "cdol_shambhala_hegemony_bellicose_sgui_text"
+
+	is_shown = {}
+
+	is_valid = {	
+		switch = {
+			trigger = scope:option
+			flag:tripartite_division = {
+				OR = {
+					NOT = { exists = var:shambhala_division_choice }
+					AND = {
+						exists = var:shambhala_division_choice
+						var:shambhala_division_choice != flag:three
+					}
+				}
+			}
+			flag:quadripartite_division = {
+				OR = {
+					NOT = { exists = var:shambhala_division_choice }
+					AND = {
+						exists = var:shambhala_division_choice
+						var:shambhala_division_choice != flag:four
+					}
+				}
+			}
+			flag:proclaim_development = {
+				NOT = { has_character_flag = shambhala_proclaim_development }
+				gold >= 300
+			}
+			flag:religious_unity = {
+				NOT = { has_character_flag = shambhala_religious_unity }
+				piety >= 500
+			}
+		}
+	}
+
+	effect = {	
+		switch = {
+			trigger = scope:option
+			flag:tripartite_division = {
+				set_variable = {
+					name = shambhala_division_choice
+					value = flag:three
+				}
+			}
+			flag:quadripartite_division = {
+				set_variable = {
+					name = shambhala_division_choice 
+					value = flag:four
+				}
+			}
+			flag:proclaim_development = {
+				random_duchy ?= {
+					limit = {
+						root = { completely_controls = prev }
+						empire = root.primary_title
+					}
+					save_scope_as = duchy
+				}
+				send_interface_message = {
+					type = event_generic_good
+					title = dol_shambhala_solicited_support
+					desc = dol_shambhala_solicited_support
+					left_icon = this
+					right_icon = scope:duchy
+					remove_short_term_gold = 300
+
+					every_county = {
+						limit = { duchy = scope:duchy }
+						add_county_modifier = {
+							modifier = dol_shambhala_hegemony_encouragement
+							years = 5
+						}
+					}
+				}
+				random_duchy ?= {
+					limit = {
+						root = { completely_controls = prev }
+						empire = root.primary_title
+						this != scope:duchy
+					}
+					save_scope_as = second_duchy
+				}
+				send_interface_message = {
+					type = event_generic_good
+					title = dol_shambhala_proclaim_development
+					desc = dol_shambhala_proclaim_development
+					left_icon = this
+					right_icon = scope:second_duchy
+					remove_short_term_gold = 300
+
+					every_county = {
+						limit = { duchy = scope:second_duchy }
+						add_county_modifier = {
+							modifier = dol_shambhala_hegemony_encouragement
+							years = 5
+						}
+					}
+				}
+				add_character_flag = {
+					flag = shambhala_proclaim_development
+					years = 5
+				}
+			}
+			flag:religious_unity = {
+				send_interface_message = {
+					type = event_generic_good
+					title = dol_shambhala_religious_unity
+					desc = dol_shambhala_religious_unity
+					left_icon = this
+					right_icon = scope:first_county
+					add_piety = -500
+
+					random_sub_realm_county ?= { 
+						limit = { faith != root.faith }
+						set_county_faith = root.faith
+						save_scope_as = first_county
+					}
+					random = {
+						chance = 35
+						random_sub_realm_county ?= { 
+							limit = { 
+								faith != root.faith 
+								this != scope:first_county
+							}
+							set_county_faith = root.faith
+						}
+						change_variable = {
+							name = dol_shambhala_hegemony_inward_progress
+							add = -50
+						}
+					}
+				}
+				add_character_flag = {
+					flag = shambhala_religious_unity
+					years = 5
+				}
+			}
+		}
+	}
+}
+

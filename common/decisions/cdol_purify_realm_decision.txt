@@ -1,0 +1,53 @@
+﻿cdol_purify_realm_decision = {
+	ai_check_interval = 0
+	decision_group_type = cdol
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_plague.dds"   # placeholder art
+	}
+	desc = cdol_purify_realm_decision_desc
+
+	selection_tooltip = cdol_purify_realm_decision_tooltip
+
+	is_shown = {
+		is_adult = yes
+		is_independent_ruler = yes                 # "your top realm" - only a realm's head can purify the whole realm
+		cdol_has_succubus_powers_trigger = yes
+		cdol_has_succubus_mastery_trigger = {
+			VALUE = cdol_purify_realm_succubus_mastery_level
+		}
+		NOT = { has_character_flag = concealing_succubus_identity }
+	}
+
+	is_valid_showing_failures_only = {
+		cdol_has_sexual_power_trigger = {
+			VALUE = cdol_purify_realm_sexual_power_cost
+		}
+		# The 5-year ward (cdol_realm_purified) doubles as this decision's cooldown - one source of truth.
+		# Must be custom_tooltip (not custom_description): in a validity block custom_description does
+		# not render its text as a loc line, so the key shows as "has no localization" even though it
+		# loads fine. custom_tooltip is the working pattern (cf. cdol_irrigate_land_decision).
+		custom_tooltip = {
+			text = cdol_purify_realm_on_cooldown_tt
+			NOT = { has_character_flag = cdol_realm_purified }
+		}
+	}
+
+	effect = {
+		cdol_lose_sexual_power_effect = {
+			VALUE = cdol_purify_realm_sexual_power_cost
+		}
+		send_interface_toast = {
+			title = cdol_purify_realm_decision_notification
+			left_icon = root
+			cdol_purify_realm_effect = yes
+		}
+	}
+
+	ai_potential = {
+		always = no
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}

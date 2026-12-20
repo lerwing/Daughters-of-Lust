@@ -1,0 +1,627 @@
+﻿depose_succubus_war = {
+	icon = dissolution_war
+	group = conquest
+	allowed_for_character = {
+		scope:attacker = {
+			cdol_is_succubus_trigger = no
+			cdol_faith_has_negative_attitude_towards_succubi_trigger = yes
+		}
+	}
+
+	allowed_against_character = { # You should only be targeted if you are publicly known as a succubus (or the person doing the war suspects that you are one))
+		OR = {
+			scope:defender = {
+				has_trait = cdol_succubus 
+			}		
+			scope:defender = {	# This doesn't work but removing it breaks the whole CB for some reason so it stays here I guess
+				any_secret = {
+					secret_type = cdol_secret_succubus
+					is_known_by = scope:attacker
+				}
+			}
+		}
+	}
+
+	target_de_jure_regions_above = yes
+
+	white_peace_possible = no
+
+	valid_to_start = {
+		scope:attacker = {
+			NOT = { has_variable = cdol_depose_succubus_recent_defeat }
+		}
+	}
+
+	cost = {
+		piety = {
+			value = 1500
+			if = {
+				limit = {
+					scope:defender.faith = scope:attacker.faith
+				}
+				add = {
+					value = 25
+					desc = CB_SAME_FAITH_COST
+				}
+				add = {
+					value = 5
+					multiply = scope:attacker.realm_size
+					desc = CB_REALM_SIZE_COST
+					max = 75
+				}
+			}
+			multiply = common_cb_piety_cost_multiplier
+		}
+		prestige = {
+			value = 1500
+			if = {
+				limit = {
+					NOT = { scope:defender.faith = scope:attacker.faith }
+				}
+				add = {
+					value = 50
+					desc = CB_COST_DIFFERENT_FAITH
+				}
+				add = {
+					value = 5
+					multiply = scope:attacker.realm_size
+					desc = CB_REALM_SIZE_COST
+					max = 100
+				}
+			}
+			multiply = common_cb_prestige_cost_multiplier
+		}
+	}
+
+	on_declaration = {
+		on_declared_war = yes
+		if = {
+			limit = { NOT = { exists = scope:attacker.var:initial_target } }
+			scope:attacker = {
+				set_variable = {
+					name = initial_target
+					value = scope:defender
+				}
+
+				set_variable = {
+					name = target_tier
+					value = scope:defender.primary_title.tier
+				}
+			}
+		}
+		scope:attacker = {
+			cdol_spawn_human_army_cb_effect = yes
+			add_character_flag = declared_depose_succubus_war
+		}
+		every_ruler = {
+			limit = { 
+				in_diplomatic_range = scope:defender 
+				cdol_is_succubus_trigger = yes
+			}
+			trigger_event = {
+				id = cdol_revelation.0100
+				days = 7
+			}
+		}
+	}
+
+	should_invalidate = { #obviously you shouldn't be allowed to "depose succ" as a succ. and obviously you can't declare war to depose a succ if your target isn't one.
+		OR = {
+			scope:attacker = { cdol_is_succubus_trigger = yes }
+			scope:defender = { cdol_is_succubus_trigger = no }
+		}
+	}
+
+	on_invalidated_desc = msg_invalidate_war_title
+
+	on_victory_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:defender = { is_local_player = yes }
+					OR = {
+						NOT = { exists = scope:attacker.var:initial_target }
+						scope:defender = scope:attacker.var:initial_target
+						scope:defender.primary_title.tier <= scope:attacker.var:target_tier
+					}
+				}
+				desc = depose_succubus_war_victory_desc_defender
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						NOT = { exists = scope:attacker.var:initial_target }
+						scope:defender = scope:attacker.var:initial_target
+						scope:defender.primary_title.tier <= scope:attacker.var:target_tier
+					}
+				}
+				desc = depose_succubus_war_victory_desc
+			}
+		}
+	}
+
+	on_victory = {
+		scope:attacker = { show_pow_release_message_effect = yes }
+
+		# Legitimacy
+		add_legitimacy_attacker_victory_effect = yes
+
+		hidden_effect = {
+			scope:attacker = {
+				add_truce_both_ways = {
+					character = scope:defender
+					days = 1825
+					war = root.war
+					result = victory
+				}
+			}
+		}
+
+		#EP2 Accolade glory gain from winning against higher ranked enemy
+		scope:attacker = { accolade_attacker_war_end_glory_gain_med_effect = yes }
+
+		scope:defender = {
+
+			# Remove offending HumSac modifiers.
+			hidden_effect = { fp1_remove_humsac_offended_counties_effect = yes }
+			# Then our liege is deposed (but the imprisonment loss remains true for their heir).
+			# Then our liege is deposed (but the imprisonment loss remains true for their heir).
+			if = {
+				limit = { NOT = { exists = scope:attacker.var:initial_target } }
+				depose = yes
+			}
+			else = {
+				if = {
+					limit = { this = scope:attacker.var:initial_target }
+					depose = yes
+				}
+				else_if = {
+					limit = { primary_title.tier <= scope:attacker.var:target_tier}
+					depose = yes
+				}
+
+				# remove variables
+				scope:attacker = {
+					remove_variable = initial_target
+					remove_variable = target_tier
+				}
+			}
+		}
+
+		scope:attacker = {
+			if = {
+				limit = {
+					scope:defender = { is_imprisoned = no }
+				}
+				imprison = {
+					target = scope:defender
+					type = dungeon
+				}
+			}
+			trigger_event = cdol_revelation.0200
+		}
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker
+			FAME_BASE = minor_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+
+		# Truce
+		add_truce_attacker_victory_effect = yes
+
+		# FP1: note the victory for future memorialisation via stele (if applicable).
+		scope:attacker = { fp1_remember_recent_conquest_victory_effect = yes }
+
+		# remove_global_variable = succubus_at_large
+	}
+
+	# on_white_peace_desc = {
+		# first_valid = {
+			# triggered_desc = {
+				# trigger = { scope:defender = { is_local_player = yes } }
+				# desc = depose_succubus_war_white_peace_desc_defender
+			# }
+			# desc = depose_succubus_war_white_peace_desc
+		# }
+
+	# }
+
+	# on_white_peace = {
+		# scope:attacker = {
+			# show_pow_release_message_effect = yes
+			# stress_impact = {
+ 				# ambitious = medium_stress_impact_gain
+ 				# arrogant = medium_stress_impact_gain
+ 			# }
+		# }
+		# scope:defender = {
+			# stress_impact = {
+ 				# arrogant = medium_stress_impact_gain
+ 			# }
+		# }
+		# on_white_peace_faction_revolt_war = yes
+	# }
+
+	on_defeat_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = depose_succubus_war_defeat_desc_defender
+			}
+			desc = depose_succubus_war_defeat_desc
+		}
+
+	}
+
+	on_defeat = {
+		scope:attacker = { show_pow_release_message_effect = yes }
+
+		# Legitimacy
+		add_legitimacy_attacker_defeat_effect = yes
+
+		# Prestige loss for the attacker
+		scope:attacker = {
+			pay_short_term_gold_reparations_effect = {
+				GOLD_VALUE = 2
+			}
+			add_prestige = {
+				value = massive_prestige_value
+				multiply = -1.0
+			}
+			add_legitimacy = {
+				value = major_legitimacy_gain
+				multiply = -1.0
+			}
+			add_prestige_experience = {
+				value = massive_prestige_value
+				multiply = -1.0				
+			}
+			hidden_effect = {
+				set_variable = {
+					name = cdol_depose_succubus_recent_defeat
+					value = yes
+					days = 3650
+				}
+			}
+		}
+
+		# Prestige for Defender
+		scope:defender = {
+			add_prestige_war_defender_effect = {
+				PRESTIGE_VALUE = medium_prestige_value
+			}
+		}
+
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:defender
+			FAME_BASE = minor_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+
+		add_truce_attacker_defeat_effect = yes
+
+		scope:attacker = {
+			save_temporary_scope_as = loser
+		}
+		on_lost_aggression_war_discontent_loss = yes
+
+		scope:defender = {
+			add_dread = medium_dread_gain
+		}
+	}
+
+	# on_invalidated_desc = msg_invalidate_war_title
+
+	check_attacker_inheritance_validity = yes
+	check_defender_inheritance_validity = yes
+
+	on_primary_attacker_death = inherit_faction
+	on_primary_defender_death = inherit
+
+	transfer_behavior = transfer
+
+	attacker_allies_inherit = no
+	defender_allies_inherit = yes
+
+	war_name = "DEPOSE_SUCCUBUS_WAR_NAME"
+
+	interface_priority = 80
+
+	use_de_jure_wargoal_only = yes
+
+	attacker_wargoal_percentage = 0.8
+
+	defender_ticking_warscore = 0.125
+	attacker_ticking_warscore = 0.0
+	defender_ticking_warscore_delay = { months = 12 }
+
+	attacker_score_from_occupation_scale = 50
+	defender_score_from_occupation_scale = 50
+	max_attacker_score_from_battles = 100
+	max_defender_score_from_battles = 150
+	
+	max_defender_score_from_occupation = 150
+	max_attacker_score_from_occupation = 150
+
+	max_ai_diplo_distance_to_title = 500
+}
+
+dol_nation_fracturing_faction_war = {
+	icon = dissolution_war
+	group = civil_war
+	allow_hostages = no
+
+	target_top_liege_if_outside_realm = no # In case of Adventurers starting this war
+	white_peace_possible = no
+	allowed_for_character = {
+	}
+
+	# 
+	valid_to_start = {
+		always = no
+	}
+
+	allowed_against_character = {
+		scope:attacker = {
+			liege = scope:defender
+		}
+	}
+
+	on_declaration = {
+		on_declared_war = yes
+		# Remove offending HumSac modifiers.
+		scope:attacker = {
+			hidden_effect = { fp1_remove_humsac_offended_counties_effect = yes }
+			custom_tooltip = {
+				text = "cdol_human_army_spawned"
+				hidden_effect = {
+					random_list = {
+						20 = { cdol_spawn_human_army_small_effect = yes }
+						30 = { cdol_spawn_human_army_effect = yes }
+						40 = { cdol_spawn_human_army_big_effect = yes }
+					}
+				}
+			}
+			every_player = {
+				limit = { this = scope:defender }
+				send_interface_message = {
+					title = cdol_spawn_human_army_cb_effect.notification
+					type = cdol_human_army
+					desc = cdol_spawn_human_army_cb_effect.desc
+					left_icon = prev
+					right_icon = scope:defender
+				}
+			}
+		}
+		every_ruler = {
+			limit = { 
+				in_diplomatic_range = scope:defender 
+				cdol_is_succubus_trigger = yes
+				NOT = { this = scope:defender }
+			}
+			trigger_event = {
+				id = cdol_revelation.0100
+				days = 7
+			}
+		}		
+	}
+
+	on_victory_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { # Desc for only one player attacker
+					scope:attacker = {
+						is_local_player = yes
+					}
+				}
+				desc = nation_fracturing_faction_war_victory_desc_local_player_attacker_alone
+			}
+			triggered_desc = { # Desc for only one attacker, player defender
+				trigger = {
+					scope:defender = {
+						is_local_player = yes
+					}
+				}
+				desc = player_nation_fracturing_faction_war_victory_desc_local_player_defender_attacker_alone
+			}
+			desc = nation_fracturing_faction_war_victory_desc_local_player_attacker_alone # Desc for a third party involved
+		}
+	}
+
+	on_victory = {
+
+		scope:attacker = { show_pow_release_message_effect = yes }
+
+		#EP2 Accolade glory gain from winning against higher ranked enemy
+		scope:attacker = { accolade_attacker_war_end_glory_gain_med_effect = yes }
+		scope:attacker = { imprison = { target = scope:defender type = dungeon } }	
+		every_player = { # Fire this before the actual effect so that it still takes as tooltip
+			trigger_event = cdol_major_decisions.0055
+		}
+		# Re-drift titles drifted into the Dominion title back to their previous de jure liege
+		every_in_global_list = {
+			variable = drifted_title_list
+			set_de_jure_liege_title = var:former_liege
+			# Spring Cleaning
+			remove_variable = former_liege
+		}
+		clear_global_variable_list = drifted_title_list
+		war = {
+			every_war_attacker = {
+				limit = {
+					exists = liege
+					any_liege_or_above = { this = scope:defender }
+				}
+				create_title_and_vassal_change = {
+					type = independency
+					save_scope_as = change
+				}
+				becomes_independent = { change = scope:change }
+				resolve_title_and_vassal_change = scope:change
+			}
+		}	
+		scope:attacker = {
+			add_prestige = medium_prestige_value
+			set_relation_nemesis = {
+				target = scope:defender
+				reason = nemesis_downgrade_from_rival
+			}			
+		}
+		scope:defender = {			
+			add_prestige = {
+				value = medium_prestige_value
+				multiply = -5
+			}
+			if = {
+				limit = { 
+					scope:defender = { 
+						any_held_title = { 
+							this = global_var:dominion_of_lust_country
+						}
+					}
+				}
+				set_global_variable = {
+					name = dol_dominion_war_lost
+					value = yes
+				}
+			}
+			every_vassal = {
+				limit = { is_ai = no }
+				send_interface_toast = {
+					type = msg_gained_independence
+					title = liege_primary_title_dissolution
+					desc = liege_primary_title_dissolution_desc
+					left_icon = scope:defender
+				}
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
+
+		scope:defender = {		
+			every_held_title = {
+				limit = {
+					OR = {
+						tier = prev.primary_title.tier
+						tier >= tier_kingdom
+					}
+				}
+				add_to_temporary_list = titles_to_destroy
+			}		
+			set_relation_nemesis = {
+				target = scope:attacker
+				reason = nemesis_downgrade_from_rival
+			}
+		}
+
+		every_in_list = {
+			list = titles_to_destroy
+			scope:attacker = {
+				destroy_title = prev
+			}
+		}
+
+		scope:defender = {
+			if = {
+				limit = { 
+					exists = scope:defender.primary_heir 
+					primary_heir.dynasty = scope:defender.dynasty
+				}
+				depose = yes
+				create_landless_adventurer_title_effect = {
+					REASON = flag:exile
+					FLAVOR_CHAR = scope:defender
+				}		
+				scope:defender.primary_heir = {
+					trigger_event = {
+						id = cdol_major_decisions.0057
+						days = 1
+					}
+				}						
+			}
+		}
+		# LEGITIMACY FROM LOSING FACTION WAR
+		faction_war_end_defeat_legitimacy_effect = yes
+	}
+
+	on_defeat_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = nation_fracturing_faction_war_defeat_defender_desc
+			}
+			triggered_desc = {
+				trigger = {
+					scope:attacker = {
+						is_local_player = yes
+					}
+				}
+				desc = player_nation_fracturing_defeat_attacker_desc
+			}
+			desc = player_nation_fracturing_faction_war_defeat_desc
+		}
+	}
+
+	on_defeat = {
+		scope:attacker = { show_pow_release_message_effect = yes }
+		every_player = { # Fire this before the actual effect so that it still takes as tooltip
+			trigger_event = cdol_major_decisions.0056
+		}
+		# Spring cleaning on defeat - de jure change now permanent
+		every_in_global_list = {
+			variable = drifted_title_list
+			# Spring Cleaning
+			remove_variable = former_liege
+		}
+		clear_global_variable_list = drifted_title_list		
+
+		scope:defender = {
+			add_character_flag = {
+				flag = recent_nation_fracturing_faction_war
+				years = faction_nation_fracturing_war_defeat_cooldown
+			}
+			add_dread = medium_dread_gain
+			# Prestige for Defender
+			add_prestige_war_defender_effect = {
+				PRESTIGE_VALUE = medium_prestige_value
+			}
+			add_achievement_flag_effect = { FLAG = achievement_know_your_place_flag }
+
+			# LEGITIMACY FROM WINNING FACTION WAR
+			faction_war_end_victory_legitimacy_effect = yes
+		}
+
+		on_lost_faction_revolt_war = yes
+	}
+
+	on_invalidated_desc = msg_invalidate_war_title
+
+	check_defender_inheritance_validity = no
+
+	on_primary_attacker_death = inherit
+	on_primary_defender_death = invalidate
+
+	attacker_allies_inherit = yes
+	defender_allies_inherit = yes
+
+	transfer_behavior = transfer
+
+	war_name = "DOL_NATION_FRACTURING_WAR_NAME"
+
+	interface_priority = 120
+
+	attacker_wargoal_percentage = 0.8
+
+	max_attacker_score_from_battles = 100
+	max_defender_score_from_battles = 50
+	
+	max_defender_score_from_occupation = 150
+	max_attacker_score_from_occupation = 150
+
+	max_ai_diplo_distance_to_title = 500
+}

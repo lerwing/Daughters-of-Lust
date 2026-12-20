@@ -1,0 +1,303 @@
+﻿cdol_tengri_umayism = { # Tengri, but instead of Tengri being the all important one it's Umay, the earth goddess
+	name = cdol_tengri_umayism
+	desc = cdol_tengri_umayism_desc
+	color = { 0.2 0.25 0.85 }
+	icon = cdol_tengri_umayism
+	faith = cdol_tengri_umayism
+	tenets = {
+		tenet_esotericism
+		tenet_warmonger
+		tenet_ancestor_worship
+	}
+	doctrines = {
+		doctrine_gender_female_dominated
+		unreformed_faith_doctrine
+		doctrine_pluralism_pluralistic
+		doctrine_theocracy_temporal
+	#Crimes
+		doctrine_homosexuality_shunned
+		doctrine_adultery_men_shunned
+		doctrine_adultery_women_shunned
+		doctrine_deviancy_crime
+		doctrine_witchcraft_crime		
+	#Clerical Functions
+		doctrine_clerical_function_recruitment
+		doctrine_clerical_gender_either
+		doctrine_clerical_marriage_allowed
+		doctrine_clerical_succession_temporal_appointment		
+	#Allow pilgrimages
+		doctrine_pilgrimage_encouraged		
+	#Funeral tradition
+		doctrine_funeral_sky_burial
+	#Carnalitas Mundi
+		carnd_doctrine_lust_accepted
+	# Special tolerance doctrine
+		# special_doctrine_cdol_steppe_tolerance # Special doctrine for things w/ Tengri
+
+		doctrine_concubines
+		doctrine_divorce_allowed
+		doctrine_bastardry_none
+		doctrine_kinslaying_close_kin_crime
+		doctrine_consanguinity_unrestricted
+		doctrine_spiritual_head
+		doctrine_no_anointment
+		doctrine_polytheist
+		carn_doctrine_same_slavery_accepted
+		carn_doctrine_other_slavery_accepted
+		carn_doctrine_prostitution_accepted
+		carnd_doctrine_futa_accepted
+		carnd_doctrine_endowments_neutral
+	}
+	# Mostly from Tengri
+}
+
+cdol_leananic = {	# alien space bats Celtic pagan faith with emphasis on leanan sidhe as muse of poets
+	name = cdol_leananic
+	desc = cdol_leananic_desc
+	color = { 76 187 23 }
+	faith = cdol_leananic
+	icon = cdol_leananic
+
+	# Todo: Venerate Celtic God decision
+	# aquileia
+	tenets = {
+		tenet_sanctity_of_nature
+		# I took these two from TFE's Irish Druidism :shrug:
+		tenet_warmonger
+		tenet_ritual_hospitality
+	}
+
+	doctrines = {
+		doctrine_gender_equal
+		doctrine_no_head
+		doctrine_pluralism_pluralistic
+	
+		unreformed_faith_doctrine
+	
+		#Funeral
+		doctrine_funeral_bewailment # Keening
+	
+	
+		doctrine_bastardry_legitimization
+		doctrine_consanguinity_cousins
+	
+		#Crimes
+		doctrine_adultery_men_crime
+		doctrine_adultery_women_crime
+		doctrine_kinslaying_close_kin_crime
+		doctrine_deviancy_crime
+	
+		doctrine_clerical_function_recruitment
+		doctrine_clerical_gender_either
+	
+		# Dei
+		carnd_doctrine_lust_accepted
+		cdol_succubus_opinion_leanan_sidhe
+	
+		# Medieval Matriarchs
+		mz_doctrine_lesbian_marriage
+
+		doctrine_concubines
+		doctrine_divorce_allowed
+		doctrine_homosexuality_accepted
+		doctrine_witchcraft_accepted
+		doctrine_theocracy_temporal
+		doctrine_clerical_marriage_allowed
+		doctrine_clerical_succession_temporal_appointment
+		doctrine_pilgrimage_local_rites
+		doctrine_no_anointment
+		doctrine_polytheist
+		carn_doctrine_same_slavery_accepted
+		carn_doctrine_other_slavery_accepted
+		carn_doctrine_prostitution_accepted
+		carnd_doctrine_futa_accepted
+		carnd_doctrine_endowments_neutral
+	}
+
+}
+
+cdol_hermaphrodite = {
+	name = cdol_hermaphrodite
+	desc = cdol_hermaphrodite_desc
+	color = { 46 63 93 }
+	icon = cdol_hermaphroditus
+	faith = cdol_hermaphrodite
+	tenets = {
+		tenet_pentarchy
+		tenet_sacred_childbirth
+		tenet_esotericism
+	}
+
+	doctrines = {
+		doctrine_gender_female_dominated
+		doctrine_monogamy
+		doctrine_adultery_men_crime
+		# Dei
+		carnd_doctrine_lust_exalted
+		## 0.14.3 - Disabled due to same type doctrine below (cdol_succubus_opinion_hermaphrodite)
+		#cdol_succubus_opinion_doctrine_good
+		carnd_doctrine_futa_exalted
+		# Phaze's Futa Mod
+		futa_doctrine_futanari_equality_venerated
+		# Just in case you play with neither
+		cdol_succubus_opinion_hermaphrodite
+	
+		# Medieval Matriarchs
+		mz_doctrine_lesbian_divinity
+
+		# Grandfathered
+		doctrine_divorce_allowed
+		doctrine_bastardry_none
+		doctrine_homosexuality_accepted
+		doctrine_deviancy_accepted
+		doctrine_adultery_women_accepted
+		doctrine_kinslaying_close_kin_crime
+		doctrine_witchcraft_accepted
+		doctrine_gender_female_dominated
+		doctrine_consanguinity_unrestricted
+		doctrine_pluralism_righteous
+		doctrine_theocracy_temporal
+		doctrine_spiritual_head
+		doctrine_clerical_function_taxation
+		doctrine_clerical_gender_female_only
+		doctrine_clerical_marriage_allowed
+		doctrine_clerical_succession_temporal_appointment
+		doctrine_pilgrimage_local_rites
+		doctrine_funeral_stoic
+		doctrine_no_anointment
+		doctrine_polytheist
+		carn_doctrine_same_slavery_accepted
+		carn_doctrine_other_slavery_accepted
+		carn_doctrine_prostitution_accepted
+		carnd_doctrine_endowments_neutral
+	}
+}	
+
+# Hime-do - syncretic Shinto(?) sect that worships female kami (and the supposed sacred relationships between them)
+## Generally Shugendo, but with influences from (Lilityadharma) Vajrayana and (Xuansu) Daoism
+## Insert Amaterasu/Ame-no-Uzume yuri here
+dol_himedo = {
+	name = dol_himedo
+	desc = dol_himedo_desc
+	color = { 110 35 50 }
+	icon = dol_himedo
+	faith = dol_himedo
+	tenets = {
+		tenet_no_mind
+		tenet_ritual_celebrations
+		tenet_mountain_worship
+	}
+	#Clerical Functions
+	# doctrine_clerical_function_taxation
+	doctrines = {
+		doctrine_gender_female_dominated
+		doctrine_clerical_function_prostitution
+		doctrine_clerical_marriage_disallowed
+		doctrine_clerical_succession_spiritual_fixed_appointment
+	
+		# Doctrines
+		## Placeholder
+	
+		special_doctrine_immaterial_harmony
+	
+		# Medieval Matriarchs
+		mz_doctrine_sapphic_exaltation
+
+		doctrine_concubines
+		doctrine_divorce_allowed
+		doctrine_bastardry_none
+		doctrine_homosexuality_accepted
+		doctrine_deviancy_accepted
+		doctrine_adultery_men_accepted
+		doctrine_adultery_women_accepted
+		doctrine_kinslaying_close_kin_crime
+		doctrine_witchcraft_accepted
+		doctrine_consanguinity_unrestricted
+		doctrine_pluralism_righteous
+		doctrine_theocracy_temporal
+		doctrine_spiritual_head
+		doctrine_clerical_gender_female_only
+		doctrine_pilgrimage_local_rites
+		doctrine_funeral_stoic
+		doctrine_no_anointment
+		doctrine_polytheist
+		carn_doctrine_same_slavery_accepted
+		carn_doctrine_other_slavery_accepted
+		carn_doctrine_prostitution_accepted
+		carnd_doctrine_lust_exalted
+		carnd_doctrine_futa_accepted
+		carnd_doctrine_endowments_neutral
+	}
+}
+
+# Freyu-kjorinn
+## Norse variant. Freyja is a goddess, but her name also just means "lady" so arguably it could also be a title
+## and with the introduction of Christianity some more radical sects take to that this "lady" is in fact Lilith
+## meaning either Freyja and Lilith is one, or distinct but somehow related divine figures, the former subordinate
+## to the latter. If you have been reading this, I hope you enjoyed my batshit Abrahamic fanfiction - Lyskorie.
+## P.S. in DOL lore the huldrer are children of Lilith. I didn't make up that lore, early modern Norwegians did.
+dol_valfreya = {
+	name = dol_valfreya
+	desc = dol_valfreya_desc
+	# Color of Vanadinite, a vanadium ore, the element named after Vanadis, another name of Freyja.
+	color = { 0.6 0.12 0.05 }
+	icon = dol_valfreya
+	faith = dol_valfreya
+
+
+	tenets = { tenet_warmonger }
+	# Sacred Murder, else Struggle & Submission
+	tenet_selection_pair = {
+		requires_dlc_flag = legacy_of_persia
+		tenet = tenet_fp3_fedayeen
+		fallback_tenet = tenet_struggle_submission
+	}
+
+	# Bhakti, else Ancestor Worship.
+	tenet_selection_pair = {
+		requires_dlc_flag = the_northern_lords
+		tenet = tenet_bhakti
+		fallback_tenet = tenet_ancestor_worship
+	}
+	doctrines = {
+		unreformed_faith_doctrine
+		# special_doctrine_cdol_norse_tolerance
+		doctrine_pluralism_pluralistic
+		doctrine_bastardry_legitimization
+		doctrine_consanguinity_cousins
+		doctrine_clerical_function_recruitment
+		doctrine_clerical_gender_either
+		doctrine_pilgrimage_encouraged
+		doctrine_funeral_cremation
+		doctrine_no_anointment
+		doctrine_gender_female_dominated
+		cdol_succubus_opinion_doctrine_good
+		# Medieval Matriarchs
+		mz_doctrine_lesbian_marriage
+
+		# Grandfathered
+		doctrine_concubines
+		doctrine_divorce_allowed
+		doctrine_homosexuality_accepted
+		doctrine_deviancy_accepted
+		doctrine_adultery_men_accepted
+		doctrine_adultery_women_accepted
+		doctrine_kinslaying_close_kin_crime
+		doctrine_witchcraft_accepted
+		doctrine_theocracy_temporal
+		doctrine_temporal_head
+		doctrine_clerical_marriage_allowed
+		doctrine_clerical_succession_temporal_appointment
+		carn_doctrine_same_slavery_accepted
+		carn_doctrine_other_slavery_accepted
+		carn_doctrine_prostitution_accepted
+		carnd_doctrine_lust_exalted
+		carnd_doctrine_futa_accepted
+		carnd_doctrine_endowments_neutral
+	}
+
+	traits = {
+		virtues = { brave vengeful lifestyle_poet violet_poet one_eyed witch }
+		sins = { craven deceitful }
+	}
+}

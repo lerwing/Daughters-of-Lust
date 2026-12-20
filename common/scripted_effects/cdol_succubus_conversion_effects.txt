@@ -1,0 +1,640 @@
+﻿#succubus_conversion_outcome_roll_setup_effect = {
+	##Discovery Roll setup
+	#save_scope_value_as = {
+		#name = discovery_chance
+		#value = {
+			#value = 100
+			#subtract = scope:scheme.scheme_secrecy
+		#}
+	#}
+#}
+#
+#succubus_conversion_outcome_roll_effect = {
+	##SUCCESS ROLL
+	#random = {
+		#chance = scope:scheme.scheme_success_chance
+		#custom_tooltip = succubus_conversion_successful_roll_tt
+		#save_scope_value_as = {
+			#name = scheme_successful
+			#value = yes
+		#}
+	#}
+	#custom_description_no_bullet = {
+		#text = in_addition_effect_tooltip
+	#}
+	#### End Success roll
+	##DISCOVERY ROLL
+	#custom_description_no_bullet = {
+		#text = in_addition_effect_tooltip
+	#}
+	#custom_label = succubus_conversion_success_discovery_tt
+	#random = {
+		#chance = scope:discovery_chance
+		#custom_tooltip = succubus_conversion_become_discovered_roll_tt
+		#save_scope_value_as = {
+			#name = scheme_discovered
+			#value = yes
+		#}
+	#}
+	#### End Discovery roll
+#
+	#hidden_effect = {
+		##FIRE CORRECT ON ACTIONS
+		#if = {
+			#limit = {
+				#exists = scope:scheme_successful
+			#}
+			#trigger_event = {
+				#on_action = succubus_conversion_succeeded
+				#days = 2
+			#}
+		#}
+		#else = {
+			#limit = {
+				#exists = scope:scheme
+			#}
+			#trigger_event = {
+				#on_action = succubus_conversion_failed				
+				#days = 2
+			#}
+		#}
+	#}
+#}
+#
+#
+##Used in the immediate of the Scheme Owner's success event
+#succubus_conversion_success_effect = {
+#
+	#scope:target = {
+		#add_character_flag = {
+			#flag = was_succubus_converted_block_notification_event
+			#days = 2
+		#}
+		##trigger_event = succubus_conversion_outcome.2001
+		#add_secret = {
+			#type = cdol_secret_succubus
+		#}
+	#}
+#
+#}
+#
+#
+#succubus_conversion_failure_effect = {
+	##Add Watchful Modifier to the target
+	#scope:target = {
+		#show_as_tooltip = {
+			#add_character_modifier = {
+				#modifier = watchful_modifier
+				#days = watchful_modifier_duration
+			#}
+		#}
+	#}
+#
+	##scope:target = {
+	##	trigger_event = succubus_conversion_outcome.4001
+	##}
+#}
+#
+#successful_succubus_conversion_outcome_event_option_effect = {
+	#if = {
+		#limit = {
+			#faith = {
+				#has_doctrine_parameter = piety_gain_from_successful_intrigue_schemes
+			#}	
+		#}
+		#add_piety = minor_piety_gain
+	#}
+#
+	#scope:scheme = {
+		#end_scheme = yes
+	#}
+#}
+
+give_succubus_secret_or_trait_effect = {
+	save_temporary_scope_as = succubus_character
+	if = {
+		limit = { #Not already a witch
+			NOR = {
+				has_trait = cdol_succubus
+				any_secret = { secret_type = cdol_secret_succubus }
+			}
+		}
+		if = {
+			limit = {
+				trait_is_shunned_or_criminal_in_my_or_lieges_rite_trigger = { TRAIT = trait:cdol_succubus GENDER_CHARACTER = scope:succubus_character }
+			}
+			add_secret = {
+				type = cdol_secret_succubus
+			}
+			random_secret = {
+				limit = { secret_type = cdol_secret_succubus }
+				save_scope_as = succubus_secret
+			}
+		}
+		else = {
+			add_trait = cdol_succubus
+		}
+	}
+}
+
+remove_succubus_secret_or_trait_effect = {
+	save_temporary_scope_as = succubus_character
+	if = {
+		limit = { #Is already a witch
+			OR = {
+				has_trait = cdol_succubus
+				any_secret = { secret_type = cdol_secret_succubus }
+			}	
+		}
+		if = {
+			limit = {
+				has_trait = cdol_succubus
+			}
+			remove_trait = cdol_succubus
+		}
+		else = {
+			random_secret = {
+				limit = { secret_type = cdol_secret_succubus }
+				remove_secret = yes
+			}
+		}
+	}	
+}
+
+ai_chance_to_become_succubus_conqueror_effect = { # Event to turn into a succubus and kickstart conquest
+	if = {
+		limit = {
+			# NOT = { has_game_rule = no_conquerors_frequency }
+			ai_has_cautious_personality = no
+			# is_independent_ruler = yes
+			is_female = yes
+			is_landed = yes
+			is_adult = yes
+			age <= 65
+			NOT = { is_incapable = yes }
+			ai_boldness >= 0
+			#ai_greed >= 0
+			is_at_war = no
+			highest_held_title_tier <= tier_duchy
+			# domain_size >= 3
+			NOT = {
+				has_title = title:e_mongol_empire
+				has_character_flag = used_to_be_succubus_aspirant
+			}
+			faith = { NOT = { has_doctrine = doctrine_gender_female_dominated } }
+			OR = {
+				AND = {
+					is_ai = no
+					NOT = { has_game_rule = no_conquerors_bonuses }
+				}
+				AND = {
+					exists = global_var:active_anointed_succubi 
+					global_var:active_anointed_succubi < 8
+				}
+			}
+		}
+		random = {
+			chance = {
+				value = 1
+				add = {
+					value = primary_title.tier
+				}
+				if = {
+					limit = {
+						martial >= 10
+					}
+					add = {
+						value = martial
+						divide = 2
+					}
+				}
+				if = {
+					limit = {
+						intrigue >= 10
+					}
+					add = {
+						value = intrigue
+						divide = 2
+					}
+				}
+				if = {
+					limit = {
+						diplomacy >= 10
+					}
+					add = {
+						value = diplomacy
+						divide = 10
+					}
+				}
+				if = {
+					limit = {
+						has_trait = brave
+					}
+					add = 0.5
+				}
+				if = {
+					limit = {
+						has_trait = ambitious
+					}
+					add = 1
+				}
+				if = {
+					limit = {
+						has_trait = eccentric
+					}
+					add = 0.5
+				}
+				if = {
+					limit = {
+						has_trait = cynical
+					}
+					add = 0.25
+				}
+				if = {
+					limit = {
+						has_trait = compassionate
+					}
+					add = -0.25
+				}
+				if = {
+					limit = {
+						has_trait = shy
+					}
+					add = -0.25
+				}
+				if = {
+					limit = {
+						has_trait = lazy
+					}
+					add = -0.25
+				}
+				if = {
+					limit = {
+						has_trait = content
+					}
+					add = -1
+				}
+				if = {
+					limit = {
+						has_trait = craven
+					}
+					add = -1
+				}
+				if = {
+					limit = {
+						has_trait = seducer
+					}
+					add = 0.5
+				}
+				if = {
+					limit = {
+						has_trait = lifestyle_herbalist
+					}
+					add = 0.5
+				}
+				if = {
+					limit = {
+						has_trait = witch
+					}
+					add = 0.5
+				}
+				if = {
+					limit = {
+						ai_has_warlike_personality = yes
+					}
+					add = 0.25
+				}
+				if = {
+					limit = {
+						OR = {
+							government_has_flag = government_is_tribal
+							government_has_flag = government_is_clan
+							government_has_flag = government_is_nomadic
+						}
+					}
+					add = 2
+				}
+				if = {
+					limit = {
+						gold >= massive_gold_value
+					}
+					add = 0.5
+				}
+				if = {
+					limit = {
+						culture = { has_cultural_pillar = ethos_bellicose }
+					}
+					add = 0.25
+				}
+				if = {
+					limit = {
+						prestige_level >= 2
+					}
+					add = 0.25
+				}
+				if = {
+					limit = {
+						OR = {
+							faith = { has_doctrine_parameter = witchcraft_accepted }						
+							faith = { has_doctrine_parameter = witchcraft_virtuous }	
+						}
+					}
+					add = 0.5
+				}
+				if = {
+					limit = {
+						faith = { has_tenet = tenet_warmonger }
+					}
+					add = 0.75
+				}
+				if = {
+					limit = {
+						culture = { has_cultural_parameter = reduced_cost_for_conversion_to_pacifist_faith }
+					}
+					add = -0.25
+				}
+				if = {
+					limit = {
+						faith = { has_doctrine_parameter = pacifist_opinion_active }
+					}
+					add = -0.25
+				}
+				if = {
+					limit = {
+						ai_has_economical_boom_personality = yes
+					}
+					add = -0.5
+				}
+				if = {
+					limit = {
+						can_use_conquest_cbs_trigger = yes
+					}
+					add = 2
+				}
+				if = {
+					limit = {
+						can_use_conquest_cbs_trigger = no
+					}
+					add = -0.5
+				}
+				if = {
+					limit = {
+						primary_title = { has_title_law = princely_elective_succession_law }
+					}
+					add = -0.25
+				}
+				if = {
+					limit = {
+						has_trait = education_martial_2
+					}
+					add = 0.15
+				}
+				if = {
+					limit = {
+						has_trait = education_martial_3
+					}
+					add = 0.3
+				}
+				if = {
+					limit = {
+						has_trait = education_martial_4
+					}
+					add = 0.5
+				}
+				if = {
+					limit = {
+						has_trait = education_martial_5
+					}
+					add = 1
+				}
+				if = {
+					limit = {
+						is_ai = yes
+						OR = {
+							has_character_modifier = bp2_destined_modifier
+							has_character_modifier = bp2_tool_of_fate_modifier
+						}
+					}
+					add = 2
+				}
+				if = {
+					limit = {
+						is_ai = yes
+						OR = {
+							has_character_modifier = a_cultures_great_defender_modifier
+							has_character_modifier = inspired_defenders_modifier
+							has_character_modifier = uniter_and_conqueror_modifier
+						}
+					}
+					add = 2
+				}
+				if = {
+					limit = {
+						is_ai = no
+					}
+					add = -2.5
+				}
+				if = {
+					limit = {
+						is_ai = yes
+						AND = {
+							exists = global_var:active_conquerors 
+							global_var:active_conquerors >= 3
+						}
+					}
+					add = -1
+				}
+				if = {
+					limit = {
+						is_ai = yes
+						AND = {
+							exists = global_var:active_anointed_succubi 
+							global_var:active_anointed_succubi >= 3
+						}
+					}
+					add = -3.5
+				}
+				if = {
+					limit = {
+						is_ai = yes
+						AND = {
+							exists = global_var:active_anointed_succubi 
+							global_var:active_anointed_succubi >= 5
+						}
+					}
+					add = -2
+				}
+				if = {
+					limit = {
+						is_ai = yes
+						AND = {
+							exists = global_var:active_anointed_succubi 
+							global_var:active_anointed_succubi >= 7
+						}
+					}
+					add = -2
+				}
+				if = {
+					limit = {
+						is_ai = no
+						OR = {
+							has_character_modifier = bp2_destined_modifier
+							has_character_modifier = bp2_tool_of_fate_modifier
+						}
+					}
+					multiply = 5
+				}
+				if = {
+					limit = {
+						is_ai = no
+						OR = {
+							has_character_modifier = a_cultures_great_defender_modifier
+							has_character_modifier = inspired_defenders_modifier
+							has_character_modifier = uniter_and_conqueror_modifier
+						}
+					}
+					multiply = 5
+				}
+				if = {
+					limit = {
+						OR = {
+							has_game_rule = few_conquerors_frequency
+							has_game_rule = strong_few_conquerors_frequency
+						}
+					}
+					multiply = 0.5
+				}
+				if = {
+					limit = {
+						OR = {
+							has_game_rule = very_few_conquerors_frequency
+							has_game_rule = strong_very_few_conquerors_frequency
+						}
+					}
+					multiply = 0.1
+				}
+				if = {
+					limit = {
+						is_ai = yes
+						has_game_rule = strong_many_conquerors_frequency
+					}
+					add = 0.5
+				}
+				if = {
+					limit = {
+						is_ai = yes
+						OR = {
+							has_game_rule = many_conquerors_frequency
+							has_game_rule = strong_many_conquerors_frequency
+						}
+					}
+					add = 0.5
+					multiply = 2
+				}
+			}
+			if = {
+				limit = {
+					is_ai = no
+				}
+				trigger_event = {
+					id = cdol_transformation.2000
+					days = 10
+				}
+			}
+			else = {
+				trigger_event = cdol_transformation.2000
+			}
+		}
+	}
+}
+
+### 0.16 - Forcefem 
+# forcefem_scheme_prep_effect = {
+	# save_scope_as = scheme
+	# save_scope_value_as = {
+		# name = follow_up_event
+		# value = event_id:succubus_conversion.3001
+	# }
+	# if = {
+		# limit = {
+			# NOT = { exists = scope:suppress_next_event }
+		# }
+		# scheme_owner = { 
+			# save_scope_as = left_portrait
+			# scope:target = { save_scope_as = right_portrait }
+			# # if using the DOL-rewired critical moments panel, save a scope value under this exact name to stipulate a sexual power cost
+			# ## otherwise will assume no sexual power is used/required
+			# save_scope_value_as = {
+				# name = succubus_scheme_execute_req
+				# value = cdol_forcefem_sexual_power_cost
+			# }
+			# # Basically the scheme critical moments panel, but rewired into DOL to support requirements of sexual power
+			# trigger_event = succubus_conversion.3006 
+		# }
+	# }
+# }
+
+# Talski ver.
+forcefem_scheme_prep_effect = {
+	save_scope_as = scheme
+	save_scope_value_as = {
+		name = follow_up_event
+		value = event_id:dtr_transition.0001
+	}
+	if = {
+		limit = {
+			NOT = { exists = scope:suppress_next_event }
+		}
+		scheme_owner = { 
+			save_scope_as = left_portrait
+			scope:target = { save_scope_as = right_portrait }
+			# if using the DOL-rewired critical moments panel, save a scope value under this exact name to stipulate a sexual power cost
+			## otherwise will assume no sexual power is used/required
+			save_scope_value_as = {
+				name = succubus_scheme_execute_req
+				value = cdol_forcefem_sexual_power_cost
+			}
+			# Basically the scheme critical moments panel, but rewired into DOL to support requirements of sexual power
+			trigger_event = succubus_conversion.3006 
+		}
+	}
+}
+
+
+forcefem_scheme_success_effect = {
+	
+}
+
+cdol_grab_important_relations_effect = {
+	every_relation = {
+		type = soulmate
+		add_to_temporary_list = important_relations
+	}
+	every_relation = {
+		type = lover
+		add_to_temporary_list = important_relations
+	}
+	every_relation = {
+		type = friend
+		add_to_temporary_list = important_relations
+	}
+	every_relation = {
+		type = rival
+		add_to_temporary_list = important_relations
+	}
+	every_relation = {
+		type = nemesis
+		add_to_temporary_list = important_relations
+	}
+	every_relation = {
+		type = best_friend
+		add_to_temporary_list = important_relations
+	}
+	every_relation = {
+		type = blood_brother
+		add_to_temporary_list = important_relations
+	}
+	every_spouse = {
+		add_to_temporary_list = important_relations
+	}
+}

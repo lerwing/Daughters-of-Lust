@@ -1,0 +1,84 @@
+﻿cdol_awaken_succubus_ancestry_decision = {
+	ai_check_interval = 36
+	decision_group_type = cdol
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_become_succubus.dds" 
+	}
+	desc = cdol_awaken_succubus_ancestry_decision_desc
+
+	selection_tooltip = cdol_awaken_succubus_ancestry_decision_tooltip
+
+	is_shown = {
+		is_female = yes
+		cdol_is_succubus_trigger = no
+		cdol_has_succubus_ancestry_trigger = yes
+		trigger_if = {
+			limit = { has_game_rule = dol_ntls_succubus_exclusivity_enabled }
+			dol_ntls_is_fox_spirit_trigger = no
+		}
+	}
+
+	is_valid = {
+		is_female = yes
+		is_adult = yes
+		OR = {
+			has_trait = erudite
+			has_trait = lifestyle_mystic
+			has_trait = lifestyle_herbalist
+			custom_description = {
+				text = cdol_is_witch_trigger
+				OR = {
+					has_trait = witch
+					any_secret = { secret_type = secret_witch }
+				}
+			}
+			# 0.15 - have any bloodline trait
+			custom_description = {
+				text = cdol_has_bloodline_trait_trigger
+				OR = {
+					has_trait = cdol_lilith_bloodline
+					has_trait = cdol_lust_sovereign_bloodline
+					has_trait = cdol_helen_bloodline
+					has_trait = cdol_sheba_bloodline
+				}
+			}
+			has_trait = cdol_succubus_child
+		}
+	}
+	
+	effect = {
+		show_as_tooltip = {
+			cdol_become_succubus_tooltip_effect = yes
+		}
+		trigger_event = {
+			id = cdol_transformation.0001
+		}
+	}
+
+	cost = {
+		gold = { 
+			value = cdol_become_succubus_gold_cost 
+			if = {
+				limit = { has_trait = lifestyle_mystic }
+				multiply = 0.8
+			}
+			if = {
+				limit = {
+					OR = {
+						has_trait = witch
+						any_secret = { secret_type = secret_witch }
+					}
+				}
+				multiply = 0.8
+			}
+		}
+	}
+	
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 1000
+	}
+}

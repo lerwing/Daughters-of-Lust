@@ -1,0 +1,717 @@
+﻿cdol_succubus_manifest_sgui = {
+	scope = character
+	effect = {
+		cdol_get_succubus_list_effect = yes
+	}
+}
+
+cdol_expedition_manifest_sgui = {
+	scope = character
+	effect = {
+		cdol_get_expedition_list_effect = yes
+	}
+}
+
+## 0.17 - Skinwalking
+#skinwalker_gui_assume_identity = {
+	#scope = character
+	#saved_scopes = {
+		#temp_identity
+	#}
+	#confirm_title = "skinwalker_assume_identity_title"
+	#confirm_text = "skinwalker_assume_identity_text"	
+	#effect = {
+		#if = {
+			#limit = { NOT = { exists = var:OG_appearance } }
+            #create_character = {
+                #age = 20 # Just in case the succubus is too old
+                #dynasty = none
+                #random_traits = no
+                #gender = male # CK3 still practices very traditional pregnancy so this is our way to get around it.
+                #intrigue = 0
+                #martial = 0
+                #diplomacy = 0
+                #stewardship = 0
+                #learning = 0
+                #culture = root.culture
+                #faith = root.faith
+                #location = root.location
+                #save_scope_as = dummy_succubus
+            #}        
+            #scope:dummy_succubus = {
+                #copy_inheritable_appearance_from = root
+            #}
+            #set_variable = {
+            	#name = OG_appearance
+            	#value = scope:dummy_succubus
+            #}
+            #scope:dummy_succubus = { silent_disappearance_effect = yes }
+		#}
+		#copy_inheritable_appearance_from = scope:temp_identity
+	#}
+#}
+
+cdol_finder_sort = {
+    scope = character
+
+    saved_scopes = {
+        ctrl_value  
+    }
+    effect = {
+        # if = {
+            # limit = { global_var:cdol_finder_sort_by = scope:ctrl_value }
+            # cdol_finder_change_sort_order = yes
+        # }
+        # else = {
+            # set_global_variable = {  name = cdol_finder_sort_by value = scope:ctrl_value }
+            # remove_global_variable = cdol_finder_sort_by_ascending
+        # }
+        # cdol_finder_create_succ_list = yes
+    	if = {
+        	limit = { has_global_variable = cdol_finder_sort_by_ascending }
+        	remove_global_variable = cdol_finder_sort_by_ascending
+    	}
+    	else = {
+        	set_global_variable = cdol_finder_sort_by_ascending
+    	}
+
+    	if = {
+    		limit = { 
+    			has_global_variable = cdol_finder_sort_by 
+    			global_var:cdol_finder_sort_by != scope:ctrl_value
+    		}
+    		remove_global_variable = cdol_finder_sort_by_ascending
+    	}
+        set_global_variable = {
+        	name = cdol_finder_sort_by
+        	value = scope:ctrl_value
+        }
+        clear_variable_list = all_alive_succs
+        switch = {
+        	trigger = scope:ctrl_value
+        	1 = {}
+        	2 = {
+				every_living_character = {
+					limit = {
+						OR = { 
+							has_trait = cdol_succubus
+							cdol_is_succubus_trigger = yes
+						}
+					}	
+					root = {
+						add_to_variable_list = {
+							name = all_alive_succs_sort
+							target = prev
+						}
+					}
+				}
+				if = {
+					limit = { NOT = { has_global_variable = cdol_finder_sort_by_ascending } }
+					ordered_in_list = {
+						variable = all_alive_succs_sort
+						order_by = "opinion(root)"
+						max = 19999
+						root = {
+							add_to_variable_list = {
+								name = all_alive_succs
+								target = prev
+							}
+						}
+					}
+				}
+				else = {
+					ordered_in_list = {
+						variable = all_alive_succs_sort
+						order_by = {
+							value = "opinion(root)"
+							multiply = -1
+						}
+						max = 19999
+						root = {
+							add_to_variable_list = {
+								name = all_alive_succs
+								target = prev
+							}
+						}
+					}
+				}
+        	}
+        	3 = {
+				every_living_character = {
+					limit = {
+						OR = { 
+							has_trait = cdol_succubus
+							cdol_is_succubus_trigger = yes
+						}
+					}	
+					root = {
+						add_to_variable_list = {
+							name = all_alive_succs_sort
+							target = prev
+						}
+					}
+				}
+				if = {
+					limit = { NOT = { has_global_variable = cdol_finder_sort_by_ascending } }
+					ordered_in_list = {
+						variable = all_alive_succs_sort
+						order_by = highest_held_title_tier
+						max = 19999
+						root = {
+							add_to_variable_list = {
+								name = all_alive_succs
+								target = prev
+							}
+						}
+					}
+				}
+				else = {
+					ordered_in_list = {
+						variable = all_alive_succs_sort
+						order_by = {
+							value = highest_held_title_tier
+							multiply = -1
+						}
+						max = 19999
+						root = {
+							add_to_variable_list = {
+								name = all_alive_succs
+								target = prev
+							}
+						}
+					}
+				}
+        	}
+        	4 = {
+				every_living_character = {
+					limit = {
+						OR = { 
+							has_trait = cdol_succubus
+							cdol_is_succubus_trigger = yes
+						}
+					}	
+					root = {
+						add_to_variable_list = {
+							name = all_alive_succs_sort
+							target = prev
+						}
+					}
+				}
+				if = {
+					limit = { NOT = { has_global_variable = cdol_finder_sort_by_ascending } }
+					ordered_in_list = {
+						variable = all_alive_succs_sort
+						order_by = diplomacy
+						max = 19999
+						root = {
+							add_to_variable_list = {
+								name = all_alive_succs
+								target = prev
+							}
+						}
+					}
+				}
+				else = {
+					ordered_in_list = {
+						variable = all_alive_succs_sort
+						order_by = {
+							value = diplomacy
+							multiply = -1
+						}
+						max = 19999
+						root = {
+							add_to_variable_list = {
+								name = all_alive_succs
+								target = prev
+							}
+						}
+					}
+				}
+        	}
+        	5 = {
+        		add_gold = 1
+				every_living_character = {
+					limit = {
+						OR = { 
+							has_trait = cdol_succubus
+							cdol_is_succubus_trigger = yes
+						}
+					}	
+					root = {
+						add_to_variable_list = {
+							name = all_alive_succs_sort
+							target = prev
+						}
+					}
+				}
+				if = {
+					limit = { NOT = { has_global_variable = cdol_finder_sort_by_ascending } }
+					ordered_in_list = {
+						variable = all_alive_succs_sort
+						order_by = martial
+						max = 19999
+						root = {
+							add_to_variable_list = {
+								name = all_alive_succs
+								target = prev
+							}
+						}
+					}
+				}
+				else = {
+					ordered_in_list = {
+						variable = all_alive_succs_sort
+						order_by = {
+							value = martial
+							multiply = -1
+						}
+						max = 19999
+						root = {
+							add_to_variable_list = {
+								name = all_alive_succs
+								target = prev
+							}
+						}
+					}
+				}
+        	}
+        	6 = {
+				every_living_character = {
+					limit = {
+						OR = { 
+							has_trait = cdol_succubus
+							cdol_is_succubus_trigger = yes
+						}
+					}	
+					root = {
+						add_to_variable_list = {
+							name = all_alive_succs_sort
+							target = prev
+						}
+					}
+				}
+				if = {
+					limit = { NOT = { has_global_variable = cdol_finder_sort_by_ascending } }
+					ordered_in_list = {
+						variable = all_alive_succs_sort
+						order_by = stewardship
+						max = 19999
+						root = {
+							add_to_variable_list = {
+								name = all_alive_succs
+								target = prev
+							}
+						}
+					}
+				}
+				else = {
+					ordered_in_list = {
+						variable = all_alive_succs_sort
+						order_by = {
+							value = stewardship
+							multiply = -1
+						}
+						max = 19999
+						root = {
+							add_to_variable_list = {
+								name = all_alive_succs
+								target = prev
+							}
+						}
+					}
+				}
+        	}
+        	7 = {
+				every_living_character = {
+					limit = {
+						OR = { 
+							has_trait = cdol_succubus
+							cdol_is_succubus_trigger = yes
+						}
+					}	
+					root = {
+						add_to_variable_list = {
+							name = all_alive_succs_sort
+							target = prev
+						}
+					}
+				}
+				if = {
+					limit = { NOT = { has_global_variable = cdol_finder_sort_by_ascending } }
+					ordered_in_list = {
+						variable = all_alive_succs_sort
+						order_by = intrigue
+						max = 19999
+						root = {
+							add_to_variable_list = {
+								name = all_alive_succs
+								target = prev
+							}
+						}
+					}
+				}
+				else = {
+					ordered_in_list = {
+						variable = all_alive_succs_sort
+						order_by = {
+							value = intrigue
+							multiply = -1
+						}
+						max = 19999
+						root = {
+							add_to_variable_list = {
+								name = all_alive_succs
+								target = prev
+							}
+						}
+					}
+				}
+        	}
+        	8 = {
+				every_living_character = {
+					limit = {
+						OR = { 
+							has_trait = cdol_succubus
+							cdol_is_succubus_trigger = yes
+						}
+					}	
+					root = {
+						add_to_variable_list = {
+							name = all_alive_succs_sort
+							target = prev
+						}
+					}
+				}
+				if = {
+					limit = { NOT = { has_global_variable = cdol_finder_sort_by_ascending } }
+					ordered_in_list = {
+						variable = all_alive_succs_sort
+						order_by = learning
+						max = 19999
+						root = {
+							add_to_variable_list = {
+								name = all_alive_succs
+								target = prev
+							}
+						}
+					}
+				}
+				else = {
+					ordered_in_list = {
+						variable = all_alive_succs_sort
+						order_by = {
+							value = learning
+							multiply = -1
+						}
+						max = 19999
+						root = {
+							add_to_variable_list = {
+								name = all_alive_succs
+								target = prev
+							}
+						}
+					}
+				}
+        	}
+        	9 = {
+				every_living_character = {
+					limit = {
+						OR = { 
+							has_trait = cdol_succubus
+							cdol_is_succubus_trigger = yes
+						}
+					}	
+					root = {
+						add_to_variable_list = {
+							name = all_alive_succs_sort
+							target = prev
+						}
+					}
+				}
+				if = {
+					limit = { NOT = { has_global_variable = cdol_finder_sort_by_ascending } }
+					ordered_in_list = {
+						variable = all_alive_succs_sort
+						order_by = prowess
+						max = 19999
+						root = {
+							add_to_variable_list = {
+								name = all_alive_succs
+								target = prev
+							}
+						}
+					}
+				}
+				else = {
+					ordered_in_list = {
+						variable = all_alive_succs_sort
+						order_by = {
+							value = prowess
+							multiply = -1
+						}
+						max = 19999
+						root = {
+							add_to_variable_list = {
+								name = all_alive_succs
+								target = prev
+							}
+						}
+					}
+				}
+        	}
+        	10 = {
+				every_living_character = {
+					limit = {
+						OR = { 
+							has_trait = cdol_succubus
+							cdol_is_succubus_trigger = yes
+						}
+					}	
+					root = {
+						add_to_variable_list = {
+							name = all_alive_succs_sort
+							target = prev
+						}
+					}
+				}
+				if = {
+					limit = { NOT = { has_global_variable = cdol_finder_sort_by_ascending } }
+					ordered_in_list = {
+						variable = all_alive_succs_sort
+						order_by = {
+							value = diplomacy
+							add = martial
+							add = stewardship
+							add = intrigue
+							add = learning
+							add = prowess
+						}
+						max = 19999
+						root = {
+							add_to_variable_list = {
+								name = all_alive_succs
+								target = prev
+							}
+						}
+					}
+				}
+				else = {
+					ordered_in_list = {
+						variable = all_alive_succs_sort
+						order_by = {
+							value = diplomacy
+							add = martial
+							add = stewardship
+							add = intrigue
+							add = learning
+							add = prowess
+							multiply = -1
+						}
+						max = 19999
+						root = {
+							add_to_variable_list = {
+								name = all_alive_succs
+								target = prev
+							}
+						}
+					}
+				}
+        	}
+        	11 = {
+				every_living_character = {
+					limit = {
+						OR = { 
+							has_trait = cdol_succubus
+							cdol_is_succubus_trigger = yes
+						}
+					}	
+					root = {
+						add_to_variable_list = {
+							name = all_alive_succs_sort
+							target = prev
+						}
+					}
+				}
+				if = {
+					limit = { NOT = { has_global_variable = cdol_finder_sort_by_ascending } }
+					ordered_in_list = {
+						variable = all_alive_succs_sort
+						order_by = cdol_gui_sexual_mastery
+						max = 19999
+						root = {
+							add_to_variable_list = {
+								name = all_alive_succs
+								target = prev
+							}
+						}
+					}
+				}
+				else = {
+					ordered_in_list = {
+						variable = all_alive_succs_sort
+						order_by = {
+							value = cdol_gui_sexual_mastery
+							multiply = -1
+						}
+						max = 19999
+						root = {
+							add_to_variable_list = {
+								name = all_alive_succs
+								target = prev
+							}
+						}
+					}
+				}
+        	}
+        	12 = {
+				every_living_character = {
+					limit = {
+						OR = { 
+							has_trait = cdol_succubus
+							cdol_is_succubus_trigger = yes
+						}
+					}	
+					root = {
+						add_to_variable_list = {
+							name = all_alive_succs_sort
+							target = prev
+						}
+					}
+				}
+				if = {
+					limit = { NOT = { has_global_variable = cdol_finder_sort_by_ascending } }
+					ordered_in_list = {
+						variable = all_alive_succs_sort
+						order_by = monthly_character_income
+						max = 19999
+						root = {
+							add_to_variable_list = {
+								name = all_alive_succs
+								target = prev
+							}
+						}
+					}
+				}
+				else = {
+					ordered_in_list = {
+						variable = all_alive_succs_sort
+						order_by = {
+							value = monthly_character_income
+							multiply = -1
+						}
+						max = 19999
+						root = {
+							add_to_variable_list = {
+								name = all_alive_succs
+								target = prev
+							}
+						}
+					}
+				}
+        	}
+        	13 = {
+				every_living_character = {
+					limit = {
+						OR = { 
+							has_trait = cdol_succubus
+							cdol_is_succubus_trigger = yes
+						}
+					}	
+					root = {
+						add_to_variable_list = {
+							name = all_alive_succs_sort
+							target = prev
+						}
+					}
+				}
+				if = {
+					limit = { NOT = { has_global_variable = cdol_finder_sort_by_ascending } }
+					ordered_in_list = {
+						variable = all_alive_succs_sort
+						order_by = prestige
+						max = 19999
+						root = {
+							add_to_variable_list = {
+								name = all_alive_succs
+								target = prev
+							}
+						}
+					}
+				}
+				else = {
+					ordered_in_list = {
+						variable = all_alive_succs_sort
+						order_by = {
+							value = prestige
+							multiply = -1
+						}
+						max = 19999
+						root = {
+							add_to_variable_list = {
+								name = all_alive_succs
+								target = prev
+							}
+						}
+					}
+				}
+        	}
+        	14 = {
+				every_living_character = {
+					limit = {
+						OR = { 
+							has_trait = cdol_succubus
+							cdol_is_succubus_trigger = yes
+						}
+					}	
+					root = {
+						add_to_variable_list = {
+							name = all_alive_succs_sort
+							target = prev
+						}
+					}
+				}
+				if = {
+					limit = { NOT = { has_global_variable = cdol_finder_sort_by_ascending } }
+					ordered_in_list = {
+						variable = all_alive_succs_sort
+						order_by = piety
+						max = 19999
+						root = {
+							add_to_variable_list = {
+								name = all_alive_succs
+								target = prev
+							}
+						}
+					}
+				}
+				else = {
+					ordered_in_list = {
+						variable = all_alive_succs_sort
+						order_by = {
+							value = piety
+							multiply = -1
+						}
+						max = 19999
+						root = {
+							add_to_variable_list = {
+								name = all_alive_succs
+								target = prev
+							}
+						}
+					}
+				}
+        	}
+        }
+		clear_variable_list = all_alive_succs_sort
+    }
+}
+
+
+cdol_finder_change_sort_order = {
+    scope = character
+ 
+    effect = {
+        cdol_finder_change_sort_order = yes
+        #cdol_finder_create_succ_list = yes
+    }
+}

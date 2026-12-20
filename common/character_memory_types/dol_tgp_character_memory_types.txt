@@ -1,0 +1,38 @@
+﻿picked_lust_aspect_memory = {
+	categories = { positive mandala aspect }
+	icon = "aspect_of_lust_small.dds"
+
+	description = { desc = picked_lust_aspect_memory }
+
+	second_perspective_description = { desc = picked_lust_aspect_memory_desc }
+
+	third_perspective_description = { desc = picked_lust_aspect_memory_desc_second_perspective }
+
+	duration = { years = memory_default_duration }
+}
+
+upgraded_lust_aspect_memory = {
+	categories = { positive mandala aspect }
+	icon = "aspect_of_lust_small.dds"
+
+	description = { desc = upgraded_lust_aspect_memory_desc }
+
+	second_perspective_description = { desc = upgraded_lust_aspect_memory_desc_second_perspective }
+
+	third_perspective_description = { desc = upgraded_lust_aspect_memory_desc_third_perspective }
+
+	duration = { years = memory_default_duration }
+}
+
+completed_lust_aspect_memory = {
+	categories = { positive mandala aspect }
+	icon = "aspect_of_lust_small.dds"
+
+	description = { desc = completed_lust_aspect_memory_desc }
+
+	second_perspective_description = { desc = completed_lust_aspect_memory_desc_second_perspective }
+
+	third_perspective_description = { desc = completed_lust_aspect_memory_desc_third_perspective }
+
+	duration = { years = memory_default_duration }
+}

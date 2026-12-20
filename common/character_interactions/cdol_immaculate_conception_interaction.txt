@@ -1,0 +1,282 @@
+﻿cdol_immaculate_conception_usable_interaction = {
+    category = interaction_category_friendly
+    common_interaction = yes
+	interface_priority = 50
+    desc = cdol_immaculate_conception_interaction_desc
+    use_diplomatic_range = yes
+
+    is_shown = {
+        scope:actor = {
+		    cdol_has_succubus_powers_trigger = yes
+            NOT = { has_character_flag = concealing_succubus_identity }
+            dynasty = { has_dynasty_perk = cdol_lustborn_progeny_4 }
+            NOT = { has_game_rule = cdol_ic_disabled }
+        }
+        scope:recipient = {
+		    # cdol_has_succubus_powers_trigger = no
+            is_female = yes
+            is_adult = yes # it's debug but i can't believe i forgot this.
+            # NOT = { this = scope:actor }
+            fertility > 0
+            NOT = { has_trait = cdol_succubus_pregnancy }
+        }
+    }
+
+	# is_highlighted = {
+        # #cdol_recent_succubus_sex_partner_is_recipient_trigger = yes
+        # scope:actor = {
+            # cdol_has_sexual_power_trigger = {
+                # VALUE = 100
+            # }
+        # }
+	# }
+
+    is_valid_showing_failures_only = {
+        #cdol_recent_succubus_sex_partner_is_recipient_trigger = yes
+        scope:actor = {
+            # trigger_if = { # 0.12 LEGACIES CHANGE
+                # limit = {
+                    # exists = dynasty 
+                    # dynasty = { has_dynasty_perk = cdol_lustborn_progeny_4 }
+                # }
+                # cdol_has_sexual_power_trigger = {
+                    # VALUE = 80
+                # }               
+            # }
+            # trigger_else = {
+                cdol_has_sexual_power_trigger = {
+                    VALUE = dol_miracle_birth_sexual_power_cost
+                }
+            # }
+        }
+        scope:recipient = {
+            is_pregnant = no
+            # NOT = { has_trait = futa_impregnated } # For stuff with Phaze's mods
+            # 0.17.1.1 - check for associated story cycle instead to test compatibility and reduce error
+            # NOT = { any_owned_story = { type = futa_pregnancy_story } }
+            NOT = { has_character_flag = futa_impregnated_flag }
+            custom_tooltip = {
+                text = cdol_immaculate_conception_interaction_selfpreg_tt
+                NOT = { has_variable = recently_impregnated_self }
+            }
+            trigger_if = {
+                limit = { NOT = { has_game_rule = cdol_ic_target_allow_self } }
+                this != scope:actor
+            }
+        }
+    }
+
+    on_accept = {
+        scope:actor = { save_scope_as = succubus_giver }
+        scope:recipient = { save_scope_as = succubus_receiver }
+        custom_tooltip = {
+            text = succubus_immaculate_conception_interaction_tooltip
+            create_character = {
+                age = 20 # Just in case the succubus is too old
+                dynasty = none
+                random_traits = no
+                gender = male # CK3 still practices very traditional pregnancy so this is our way to get around it.
+                intrigue = 0
+                martial = 0
+                diplomacy = 0
+                stewardship = 0
+                learning = 0
+                culture = scope:succubus_giver.culture
+                faith = scope:succubus_giver.faith
+                location = scope:succubus_giver.location
+                save_scope_as = dummy_succubus
+            }        
+            scope:dummy_succubus = {
+                copy_inheritable_appearance_from = scope:succubus_giver
+                copy_traits = scope:succubus_giver
+                set_variable = { # Some nonsense so that you can't recruit them
+                    name = escaped_imprisonment_from
+                    value = scope:succubus_giver
+                    years = 20
+                }
+            }
+            create_character = {
+                age = 20
+                dynasty = none
+                random_traits = no
+                gender = female
+                intrigue = 0
+                martial = 0
+                diplomacy = 0
+                stewardship = 0
+                learning = 0
+                health = 6
+                culture = scope:succubus_receiver.culture
+                faith = scope:succubus_receiver.faith
+                location = scope:succubus_receiver.location
+                save_scope_as = dummy_wife
+            }        
+            scope:dummy_wife = {
+                copy_inheritable_appearance_from = scope:succubus_receiver
+                copy_traits = scope:succubus_receiver
+                set_variable = { # Some nonsense so that you can't recruit them
+                    name = escaped_imprisonment_from
+                    value = scope:succubus_giver
+                    years = 20
+                }
+                add_character_flag = blocked_from_leaving                
+                add_character_flag = immaculate_conception_mother
+                add_character_flag = is_immortal
+            }
+            scope:dummy_wife = {
+                marry = scope:dummy_succubus
+                make_pregnant_no_checks = {
+                     father = scope:dummy_succubus
+                }
+            }   
+            scope:dummy_succubus = { silent_disappearance_effect = yes }   
+            scope:succubus_receiver = { add_courtier = scope:dummy_wife }
+        }
+        # hidden_effect = {
+            # carn_enslave_effect = { # Please stop fucking leaving/dying/whatever.
+                # SLAVE = scope:dummy_wife
+                # OWNER = scope:succubus_receiver
+                # DRAMA = no
+            # }
+        # }
+        scope:actor = {
+            # if = { # 0.12 LEGACIES CHANGE
+                # limit = {
+                    # exists = dynasty 
+                    # dynasty = { has_dynasty_perk = cdol_lustborn_progeny_4 }
+                # }
+                # cdol_lose_sexual_power_effect = {
+                    # VALUE = 80
+                # }               
+            # }
+            # else = {
+                cdol_lose_sexual_power_effect = {
+                    VALUE = dol_miracle_birth_sexual_power_cost
+                }
+            # }
+            cdol_on_ability_milk_production_effect = yes
+            hidden_effect = {
+                cdol_suspicion_counter_effect = {
+                    VALUE = cdol_drain_life_succubus_suspicion
+                }
+            }
+            if = {
+                limit = { scope:actor != scope:recipient }
+                show_as_tooltip = {
+                    carn_had_sex_with_effect_v2 = {
+                        PARTNER = scope:recipient
+                    }
+                }
+                carn_sex_scene_effect_v2 = {
+                    PARTNER = scope:recipient
+                }
+            }
+            else = {
+                set_variable = {
+                    name = recently_impregnated_self
+                    value = yes
+                    months = 30
+                }
+                save_scope_as = carn_sex_partner
+            }
+            trigger_event = {
+                id = cdol_pregnancy.0001 #Pregnancy
+                days = { 2 5 }
+            }
+        }
+    }
+    auto_accept = yes
+
+
+    is_available = {
+        cdol_has_succubus_powers_trigger = yes
+        cdol_has_succubus_mastery_trigger = {
+            VALUE = cdol_fascinate_succubus_mastery_level
+        }
+        trigger_if = {
+            limit = { is_ai = yes }
+            NOT = { has_trait = sadistic }
+        }
+    }
+    
+
+    ai_will_do = {
+        base = 100
+        
+        modifier = { # Basic Filtering
+            factor = 0
+            scope:recipient = {
+                NOR = {
+                    AND = {
+                        OR = {
+                            scope:actor = {
+                                any_liege_or_above = {
+                                    this = scope:recipient
+                                }
+                            }
+                            has_secret_relation_lover = scope:actor
+                            has_relation_lover = scope:actor
+                            has_relation_soulmate = scope:actor
+                            has_relation_friend = scope:actor
+                            has_relation_best_friend = scope:actor
+                        }
+                    }
+                    AND = { # Powerful vassals should be considered
+                        is_powerful_vassal_of = scope:actor
+                        opinion = {
+                            target = scope:actor
+                            value < 0
+                        }
+                        NOT ={
+                            has_opinion_modifier = {
+                                target = scope:actor
+                                modifier = gift_opinion
+                            }
+                        }
+                    }
+                    AND = { # Factioneering vassals should be considered
+                        is_vassal_of = scope:actor
+                        is_a_faction_member = yes
+                    }
+                    AND = { # Realm Priests should be considered
+                        scope:actor = {
+                            rite = { rite_has_doctrine = doctrine_theocracy_temporal }
+                            exists = cp:councillor_court_chaplain
+                            cp:councillor_court_chaplain = scope:recipient
+                        }
+                        opinion = {
+                            target = scope:actor
+                            value <= 25
+                        }
+                    }
+                }
+            }
+        }
+    
+
+        modifier = {
+            factor = 0
+            scope:recipient = {
+                has_relation_rival = scope:actor
+            }
+        }
+    }
+
+    ai_targets = {
+        ai_recipients = liege
+    }
+    ai_targets = {
+        ai_recipients = vassals
+        ai_recipients = peer_vassals
+        chance = 1
+    }
+    ai_targets = {
+        ai_recipients = courtiers
+        ai_recipients = guests
+        # Friends, wards, etc.
+        ai_recipients = scripted_relations
+        chance = 1
+    }
+
+    ai_frequency = 20
+}

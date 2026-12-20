@@ -1,0 +1,56 @@
+﻿# Dominatio
+dag_cdo_sexually_liberal_character_template = {
+	age = { 18 30 }
+	gender_female_chance = 50
+	culture = root.culture
+	faith = root.faith
+	dynasty = none
+	random_traits_list = {						#Sexually Liberal trait 1 + not chaste or celibate
+		count = 1
+		lustful = { weight = { base = 50 } }			
+		seducer = { weight = { base = 5 } }			
+		deviant = { weight = { base = 10 } }	#Afaict, you need the Trait to count as sexually_liberal, the secret will not do it	
+	}
+	random_traits_list = {
+		count = 1
+		beauty_good_1 = { weight = { base = 70 } }
+		beauty_good_2 = { weight = { base = 20 } }
+		beauty_good_3 = { weight = { base = 10 } }
+	}
+	random_traits_list = {
+		count = { 0 1 }
+		fecund = { }
+		lifestyle_prostitute = {}
+		rakish = { }
+		lifestyle_reveler = { }		
+	}
+	#Education
+	random_traits_list = {
+		count = 1
+		education_intrigue_2  = {}
+		education_intrigue_3  = {}
+		education_intrigue_4  = {}
+		education_learning_2  = {}
+		education_learning_3  = {}
+		education_learning_4  = {}
+		education_diplomacy_3  = {}
+		education_diplomacy_4  = {}
+	}	
+	intrigue = {
+		min_template_decent_skill
+		max_template_decent_skill
+	}
+	random_traits = yes						#~This can sometimes have unpredictable effects (Well done, you have worked out what random means)
+	after_creation = {
+		if = {
+			limit = { has_trait = chaste }
+			remove_trait = chaste
+			add_trait = lustful				#~so we have 3 traits
+		}
+		if = {
+			limit = { has_trait = shy }
+			remove_trait = shy
+			add_trait = gregarious			#~so we have 3 traits
+		}
+	}
+}

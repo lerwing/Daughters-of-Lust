@@ -1,0 +1,728 @@
+﻿carnd_lilith_redrose = {
+	# Its core tenets and Rite-specific doctrines are defined on the Rite; faith-intrinsic doctrines remain inline.
+	main_rite = carnd_lilith_redrose
+	historical = yes
+	faith_details = {
+		religion = carnd_lilith_religion
+		color = { 153 25 25 }
+		icon = carnd_lilith_1
+		religious_head = d_carnd_lilith_redrose			
+	}
+
+	holy_order_names = {
+		{ name = "carnd_holy_order_order_of_desire" }
+	}
+
+	eminent_holy_sites = {
+		gomorrah
+		ugarit
+		cdol_babylonia # _redrose
+	}
+
+	holy_sites = {
+		lesbos
+		paris
+		carnd_babylon
+	}
+
+	tenets = {
+		tenet_divine_marriage
+		tenet_hedonistic
+		tenet_pursuit_of_power
+	}
+
+	doctrines = {
+		special_doctrine_cdol_is_lilithism_faith
+		# abrahamic_hostility_doctrine
+		doctrine_concubines
+		doctrine_divorce_allowed
+		doctrine_bastardry_none
+		doctrine_homosexuality_accepted
+		doctrine_deviancy_accepted
+		doctrine_adultery_men_accepted
+		doctrine_adultery_women_accepted
+		doctrine_kinslaying_close_kin_crime
+		doctrine_witchcraft_accepted
+		doctrine_gender_female_dominated
+		doctrine_consanguinity_unrestricted
+		doctrine_pluralism_righteous
+		doctrine_theocracy_temporal
+		doctrine_spiritual_head
+		doctrine_clerical_function_taxation
+		doctrine_clerical_gender_female_only
+		doctrine_clerical_marriage_allowed
+		doctrine_clerical_succession_temporal_appointment
+		doctrine_pilgrimage_encouraged
+		doctrine_funeral_stoic
+		doctrine_imperial_anointment
+		doctrine_polytheist
+		carn_doctrine_same_slavery_accepted
+		carn_doctrine_other_slavery_accepted
+		carn_doctrine_prostitution_accepted
+		carnd_doctrine_lust_exalted
+		carnd_doctrine_futa_shunned
+		carnd_doctrine_endowments_neutral
+		cdol_succubus_opinion_doctrine_good
+		mz_doctrine_lesbian_marriage
+	}
+}
+
+carnd_lilith_ebonrose = {
+	# Its core tenets and Rite-specific doctrines are defined on the Rite; faith-intrinsic doctrines remain inline.
+	main_rite = carnd_lilith_ebonrose
+	historical = yes
+	faith_details = {
+		religion = carnd_lilith_religion
+		color = { 54 5 25 }
+		icon = carnd_lilith_2
+		religious_head = d_carnd_lilith_ebonrose			
+	}
+
+	eminent_holy_sites = {
+		gomorrah
+		ugarit
+		cdol_babylonia # _ebonrose
+	}
+
+	holy_sites = {
+		lesbos
+		paris
+		carnd_babylon
+	}
+
+	tenets = {
+		tenet_divine_marriage
+		tenet_pursuit_of_power
+		tenet_sacred_shadows
+	}
+	doctrines = {
+		special_doctrine_cdol_is_lilithism_faith
+		# abrahamic_hostility_doctrine
+		doctrine_concubines
+		doctrine_divorce_allowed
+		doctrine_bastardry_none
+		doctrine_homosexuality_accepted
+		doctrine_deviancy_accepted
+		doctrine_adultery_men_accepted
+		doctrine_adultery_women_accepted
+		doctrine_kinslaying_accepted
+		doctrine_witchcraft_accepted
+		doctrine_gender_female_dominated
+		doctrine_consanguinity_unrestricted
+		doctrine_pluralism_righteous
+		doctrine_theocracy_temporal
+		doctrine_spiritual_head
+		doctrine_clerical_function_taxation
+		doctrine_clerical_gender_female_only
+		doctrine_clerical_marriage_allowed
+		doctrine_clerical_succession_temporal_appointment
+		doctrine_pilgrimage_encouraged
+		doctrine_funeral_stoic
+		doctrine_imperial_anointment
+		doctrine_polytheist
+		carn_doctrine_same_slavery_accepted
+		carn_doctrine_other_slavery_accepted
+		carn_doctrine_prostitution_accepted
+		carnd_doctrine_lust_exalted
+		carnd_doctrine_futa_shunned
+		carnd_doctrine_endowments_neutral
+		cdol_succubus_opinion_doctrine_good
+		mz_doctrine_lesbian_marriage
+	}
+
+	holy_order_names = {
+		{ name = "carnd_holy_order_liliths_chosen" }
+	}
+}
+
+cdol_eosphoros = {
+	historical = yes
+	faith_details = {
+		religion = carnd_lilith_religion
+		color = { 165 125 25 }
+		icon = cdol_eosphoros
+		religious_head = d_eosphoros_cult
+	}
+
+	eminent_holy_sites = {
+		lesbos
+		cdol_jebel_aqra
+		cdol_babylonia # _eosphoros
+	}
+
+	holy_sites = {
+		jerusalem
+		athens
+		smyrna
+		alexandria
+	}
+	holy_order_names = {
+		{ name = "carnd_holy_order_liliths_chosen" }
+		{ name = "cdol_holy_order_order_of_dawnbringer" }
+	}
+	# doctrine_temporal_head
+	tenets = {
+		tenet_christian_syncretism
+		tenet_pursuit_of_power
+		tenet_sacred_shadows
+	}
+	doctrines = {
+		special_doctrine_cdol_is_lilithism_faith
+		doctrine_concubines
+		doctrine_divorce_allowed
+		doctrine_bastardry_none
+		doctrine_homosexuality_accepted
+		doctrine_deviancy_accepted
+		doctrine_adultery_men_accepted
+		doctrine_adultery_women_accepted
+		doctrine_kinslaying_close_kin_crime
+		doctrine_witchcraft_accepted
+		doctrine_gender_female_dominated
+		doctrine_consanguinity_unrestricted
+		doctrine_pluralism_fundamentalist
+		doctrine_theocracy_temporal
+		doctrine_spiritual_head
+		doctrine_clerical_function_taxation
+		doctrine_clerical_gender_female_only
+		doctrine_clerical_marriage_allowed
+		doctrine_clerical_succession_temporal_appointment
+		doctrine_pilgrimage_local_rites
+		doctrine_funeral_stoic
+		doctrine_imperial_anointment
+		doctrine_polytheist
+		carn_doctrine_same_slavery_accepted
+		carn_doctrine_other_slavery_accepted
+		carn_doctrine_prostitution_accepted
+		carnd_doctrine_lust_exalted
+		carnd_doctrine_futa_shunned
+		carnd_doctrine_endowments_neutral
+		cdol_succubus_opinion_doctrine_good
+		mz_doctrine_lesbian_marriage
+	}
+	localization = {
+		ReligiousHeadName = cdol_eosphoros_religious_head_title
+		ReligiousSymbol = eosphoros_religious_symbol
+		GHWName = ghw_great_holy_war
+		GHWNamePlural = ghw_great_holy_wars					
+	}
+}		
+cdol_serpentine = {
+	historical = yes
+	faith_details = {
+		religion = carnd_lilith_religion
+		color = { 102 2 60 }
+		icon = cdol_serpentine
+		religious_head = d_serpentine_order
+	}
+	eminent_holy_sites = {
+		lesbos
+		syracusa
+		cdol_babylonia # _serpentine			
+	}
+	holy_sites = {
+		dilmun
+		jerusalem
+		basra
+		athens
+	}
+	holy_order_names = {
+		{ name = "cdol_holy_order_order_of_the_serpent" }
+		{ name = "cdol_holy_order_edens_lost" }
+		{ name = "carnd_holy_order_liliths_chosen" }
+	}
+	tenets = {	
+		tenet_ritual_celebrations
+		tenet_alexandrian_catechism
+		tenet_esotericism
+	}
+	doctrines = {
+		special_doctrine_cdol_is_lilithism_faith
+		# abrahamic_hostility_doctrine
+		doctrine_monogamy
+		doctrine_divorce_allowed
+		doctrine_bastardry_none
+		doctrine_homosexuality_accepted
+		doctrine_deviancy_accepted
+		doctrine_adultery_men_crime
+		doctrine_adultery_women_accepted
+		doctrine_kinslaying_close_kin_crime
+		doctrine_witchcraft_accepted
+		doctrine_gender_female_dominated
+		doctrine_consanguinity_unrestricted
+		doctrine_pluralism_righteous
+		doctrine_theocracy_temporal
+		doctrine_spiritual_head
+		doctrine_clerical_function_taxation
+		doctrine_clerical_gender_female_only
+		doctrine_clerical_marriage_allowed
+		doctrine_clerical_succession_temporal_appointment
+		doctrine_pilgrimage_local_rites
+		doctrine_funeral_stoic
+		doctrine_imperial_anointment
+		doctrine_polytheist
+		carn_doctrine_same_slavery_accepted
+		carn_doctrine_other_slavery_accepted
+		carn_doctrine_prostitution_accepted
+		carnd_doctrine_lust_exalted
+		carnd_doctrine_futa_shunned
+		carnd_doctrine_endowments_neutral
+		cdol_succubus_opinion_doctrine_good
+		mz_doctrine_lesbian_divinity
+	}
+	localization = {
+		# ReligiousHeadName = carnd_lilith_ebonrose_religious_head_title
+		ReligiousSymbol = serpentine_religious_symbol
+		ReligiousSymbol2 = serpentine_religious_symbol
+		GHWName = ghw_great_holy_war
+		GHWNamePlural = ghw_great_holy_wars					
+	}
+}	
+
+# al-Khadimiyya - a Shia(ish?) sect of Islam believing that Prophet Muhammad's daughter Fatima was chosen as the Handmaiden of Lilit (hench Khadim - maid) and that succession of the caliphate should go through Fatima and her descendants.
+cdol_khadimiyya = { 
+	historical = yes
+	faith_details = {
+		religion = islam_religion
+		color = { 0.2 0.6 0.2 }
+		icon = cdol_khadimiyya
+		religious_head = d_shiite
+	}
+	eminent_holy_sites = {
+		mecca
+		medina
+		jerusalem
+	}
+	holy_sites = {
+		nadjaf
+		damascus
+		qom # important site in Twelver Shia; and also here to make up DOL's mandated at-least-6-holy-sites-per-faith policy
+		cdol_babylonia # _khadimiyya
+	}
+	tenets = {
+		tenet_struggle_submission
+		tenet_esotericism
+		tenet_unrelenting_faith
+	}
+	doctrines = {
+		special_doctrine_cdol_is_lilithism_faith
+		doctrine_concubines
+		doctrine_divorce_allowed
+		doctrine_bastardry_none
+		doctrine_homosexuality_accepted
+		doctrine_deviancy_accepted
+		doctrine_adultery_men_accepted
+		doctrine_adultery_women_accepted
+		doctrine_kinslaying_close_kin_crime
+		doctrine_witchcraft_accepted
+		doctrine_gender_female_dominated
+		doctrine_consanguinity_unrestricted
+		doctrine_pluralism_righteous
+		doctrine_theocracy_lay_clergy
+		doctrine_temporal_head
+		doctrine_clerical_function_taxation
+		doctrine_clerical_gender_female_only
+		doctrine_clerical_marriage_allowed
+		doctrine_clerical_succession_temporal_appointment
+		doctrine_pilgrimage_mandatory_hajj
+		doctrine_funeral_stoic
+		doctrine_no_anointment
+		doctrine_polytheist
+		muhammad_succession_shia_doctrine
+		special_doctrine_is_islamic_faith
+		special_doctrine_jizya
+		carn_doctrine_same_slavery_accepted
+		carn_doctrine_other_slavery_accepted
+		carn_doctrine_prostitution_accepted
+		carnd_doctrine_lust_exalted
+		carnd_doctrine_futa_shunned
+		carnd_doctrine_endowments_neutral
+		special_doctrine_cdol_khadimist_tolerance
+		cdol_succubus_opinion_doctrine_good
+	}
+	holy_order_names = {
+		{ name = "holy_order_mujahideen_of_place" }
+		{ name = "holy_order_warriors_of_the_hadith" }
+		{ name = "holy_order_ghazis_of_place" }
+		{ name = "holy_order_warriors_of_the_wahy" }
+		{ name = "holy_order_sahabi_of_place" }
+		{ name = "holy_order_companions_of_hira" }
+	}
+	localization = {		
+		PriestMale = islam_shia_priest
+		PriestMalePlural = islam_shia_priest_plural
+		PriestFemale = islam_shia_priest
+		PriestFemalePlural = islam_shia_priest_plural
+		PriestNeuter = islam_shia_priest
+		PriestNeuterPlural = islam_shia_priest_plural
+		ReligiousHeadName = islam_shia_religious_head_title
+		ReligiousHeadTitleName = islam_shia_religious_head_title_name
+		GoodGodNames = {
+			islam_high_god_name
+			islam_good_god_rahim
+			islam_good_god_the_most_gracious
+			islam_good_god_the_giver_of_peace
+			islam_good_god_the_one
+			islam_good_god_the_prophet
+			islam_good_god_muhammad
+			cdol_carnd_lilith_religion_high_god_name
+			carnd_lilith_religion_high_god_name_alternate
+			carnd_lilith_religion_knowledge_god_name
+			carnd_lilith_religion_war_god_name
+			cdol_khadimiyya_the_handmaiden # new
+			cdol_khadimiyya_fatima_al_zahra # new
+		}
+		HouseOfWorship = islam_house_of_worship
+		HouseOfWorship2 = islam_house_of_worship_2
+		HouseOfWorship3 = islam_house_of_worship_3
+		HouseOfWorshipPlural = islam_house_of_worship_plural
+		ReligiousSymbol2 = islam_religious_symbol_2
+		ReligiousSymbol3 = islam_religious_symbol_3
+		ReligiousText2 = islam_religious_text_2
+		ReligiousText3 = islam_religious_text_3
+		DevoteeMale = islam_devotee
+		DevoteeMalePlural = islam_devotee_plural
+		DevoteeFemale = islam_devotee
+		DevoteeFemalePlural = islam_devotee_plural
+		DevoteeNeuter = islam_devotee
+		DevoteeNeuterPlural = islam_devotee_plural
+		AltPriestTermPlural = islam_priest_alternate_plural
+		BishopMale = islam_bishop
+		BishopMalePlural = islam_bishop_plural
+		BishopFemale = islam_bishop
+		BishopFemalePlural = islam_bishop_plural
+		BishopNeuter = islam_bishop
+		BishopNeuterPlural = islam_bishop_plural
+		DivineRealm2 = islam_positive_afterlife_2
+		DivineRealm3 = islam_positive_afterlife_3
+		PositiveAfterLife2 = islam_positive_afterlife_2
+		PositiveAfterLife3 = islam_positive_afterlife_3
+		NegativeAfterLife2 = islam_negative_afterlife_2
+		NegativeAfterLife3 = islam_negative_afterlife_3
+		DeathDeityName = islam_death_deity_name
+		DeathDeityNamePossessive = islam_death_deity_name_possessive
+		DeathDeitySheHe = CHARACTER_SHEHE_HE
+		DeathDeityHerHis = CHARACTER_HERHIS_HIS
+		DeathDeityHerHim = CHARACTER_HERHIM_HIM				
+		GHWName = ghw_jihad
+		GHWNamePlural = ghw_jihads
+	}
+}
+# 0.19
+cdol_siddiqa = { 
+	historical = yes
+	faith_details = {
+		religion = islam_religion
+		color = { 0.2 0.65 0.2 }
+		icon = cdol_siddiqa
+		religious_head = d_sunni
+	}
+	eminent_holy_sites = {
+		mecca
+		medina
+		jerusalem
+	}
+	holy_sites = {
+		fes
+		alexandria # vanilla, maybe replace with modded later?
+		cdol_kairouan 
+		cdol_babylonia # _siddiqa
+	}
+	tenets = {
+		tenet_struggle_submission
+		tenet_esotericism
+		tenet_literalism
+	}
+	doctrines = {
+		special_doctrine_cdol_is_lilithism_faith
+		doctrine_concubines
+		doctrine_divorce_allowed
+		doctrine_bastardry_none
+		doctrine_homosexuality_accepted
+		doctrine_deviancy_accepted
+		doctrine_adultery_men_accepted
+		doctrine_adultery_women_accepted
+		doctrine_kinslaying_close_kin_crime
+		doctrine_witchcraft_accepted
+		doctrine_gender_female_dominated
+		doctrine_consanguinity_unrestricted
+		doctrine_pluralism_fundamentalist
+		doctrine_theocracy_lay_clergy
+		doctrine_temporal_head
+		doctrine_clerical_function_taxation
+		doctrine_clerical_gender_female_only
+		doctrine_clerical_marriage_allowed
+		doctrine_clerical_succession_temporal_appointment
+		doctrine_pilgrimage_mandatory_hajj
+		doctrine_funeral_stoic
+		doctrine_no_anointment
+		doctrine_polytheist
+		muhammad_succession_sunni_doctrine
+		special_doctrine_is_islamic_faith
+		special_doctrine_jizya
+		carn_doctrine_same_slavery_accepted
+		carn_doctrine_other_slavery_accepted
+		carn_doctrine_prostitution_accepted
+		carnd_doctrine_lust_exalted
+		carnd_doctrine_futa_shunned
+		carnd_doctrine_endowments_neutral
+		special_doctrine_cdol_khadimist_tolerance
+		cdol_succubus_opinion_doctrine_good
+	}
+	holy_order_names = {
+		{ name = "holy_order_mujahideen_of_place" }
+		{ name = "holy_order_warriors_of_the_hadith" }
+		{ name = "holy_order_ghazis_of_place" }
+		{ name = "holy_order_warriors_of_the_wahy" }
+		{ name = "holy_order_sahabi_of_place" }
+		{ name = "holy_order_companions_of_hira" }
+	}
+	localization = {		
+		PriestMale = islam_priest
+		PriestMalePlural = islam_priest_plural
+		PriestFemale = islam_priest
+		PriestFemalePlural = islam_priest_plural
+		PriestNeuter = islam_priest
+		PriestNeuterPlural = islam_priest_plural
+		ReligiousHeadName = islam_religious_head_title
+		ReligiousHeadTitleName = islam_religious_head_title_name
+		GoodGodNames = {
+			islam_high_god_name
+			islam_good_god_rahim
+			islam_good_god_the_most_gracious
+			islam_good_god_the_giver_of_peace
+			islam_good_god_the_one
+			islam_good_god_the_prophet
+			islam_good_god_muhammad
+			cdol_carnd_lilith_religion_high_god_name
+			carnd_lilith_religion_high_god_name_alternate
+			carnd_lilith_religion_knowledge_god_name
+			carnd_lilith_religion_war_god_name
+			# cdol_khadimiyya_the_handmaiden # new
+			cdol_siddiqa_the_truthful_woman
+			# cdol_khadimiyya_fatima_al_zahra # new
+		}
+		HouseOfWorship = islam_house_of_worship
+		HouseOfWorship2 = islam_house_of_worship_2
+		HouseOfWorship3 = islam_house_of_worship_3
+		HouseOfWorshipPlural = islam_house_of_worship_plural
+		ReligiousSymbol2 = islam_religious_symbol_2
+		ReligiousSymbol3 = islam_religious_symbol_3
+		ReligiousText2 = islam_religious_text_2
+		ReligiousText3 = islam_religious_text_3
+		DevoteeMale = islam_devotee
+		DevoteeMalePlural = islam_devotee_plural
+		DevoteeFemale = islam_devotee
+		DevoteeFemalePlural = islam_devotee_plural
+		DevoteeNeuter = islam_devotee
+		DevoteeNeuterPlural = islam_devotee_plural
+		AltPriestTermPlural = islam_priest_alternate_plural
+		BishopMale = islam_bishop
+		BishopMalePlural = islam_bishop_plural
+		BishopFemale = islam_bishop
+		BishopFemalePlural = islam_bishop_plural
+		BishopNeuter = islam_bishop
+		BishopNeuterPlural = islam_bishop_plural
+		DivineRealm2 = islam_positive_afterlife_2
+		DivineRealm3 = islam_positive_afterlife_3
+		PositiveAfterLife2 = islam_positive_afterlife_2
+		PositiveAfterLife3 = islam_positive_afterlife_3
+		NegativeAfterLife2 = islam_negative_afterlife_2
+		NegativeAfterLife3 = islam_negative_afterlife_3
+		DeathDeityName = islam_death_deity_name
+		DeathDeityNamePossessive = islam_death_deity_name_possessive
+		DeathDeitySheHe = CHARACTER_SHEHE_HE
+		DeathDeityHerHis = CHARACTER_HERHIS_HIS
+		DeathDeityHerHim = CHARACTER_HERHIM_HIM				
+		GHWName = ghw_jihad
+		GHWNamePlural = ghw_jihads
+	}
+}
+carnd_madeleinist = {
+	historical = yes
+	faith_details = {
+		religion = christianity_religion
+		color = { 245 111 73 }
+		icon = carnd_madeleinist_1
+	}
+	eminent_holy_sites = {
+		jerusalem
+		magdala
+		vezelay
+	}		
+	holy_sites = {
+		marseille
+		ephesos
+		rome
+		constantinople
+		cdol_babylonia # _madeleinist
+	}
+	#Tenets
+	tenets = {
+		tenet_communal_identity
+		tenet_gnosticism
+		tenet_esotericism
+	}
+	doctrines = {
+		special_doctrine_cdol_is_lilithism_faith
+		doctrine_concubines
+		doctrine_divorce_allowed
+		doctrine_bastardry_none
+		doctrine_homosexuality_accepted
+		doctrine_deviancy_accepted
+		doctrine_adultery_men_accepted
+		doctrine_adultery_women_accepted
+		doctrine_kinslaying_close_kin_crime
+		doctrine_witchcraft_accepted
+		doctrine_gender_equal
+		doctrine_consanguinity_unrestricted
+		doctrine_pluralism_righteous
+		doctrine_theocracy_temporal
+		doctrine_no_head
+		doctrine_clerical_gender_female_only
+		doctrine_clerical_marriage_allowed
+		doctrine_clerical_succession_temporal_appointment
+		doctrine_pilgrimage_encouraged
+		doctrine_funeral_stoic
+		doctrine_imperial_anointment
+		doctrine_polytheist
+		# special_doctrine_is_christian_faith
+		carn_doctrine_same_slavery_accepted
+		carn_doctrine_other_slavery_accepted
+		carn_doctrine_prostitution_accepted
+		carnd_doctrine_lust_exalted
+		carnd_doctrine_futa_shunned
+		carnd_doctrine_endowments_neutral
+		cdol_succubus_opinion_doctrine_good
+		doctrine_clerical_function_prostitution
+	}
+	holy_order_names = {
+		{ name = "carnd_holy_order_order_of_preachers" }
+	}
+	localization = {
+		FertilityGodName = carnd_mary_magdalene
+		FertilityGodNamePossessive = carnd_mary_magdalene_possessive
+		FertilityGodSheHe = CHARACTER_SHEHE_SHE
+		FertilityGodHerHis = CHARACTER_HERHIS_HER
+		FertilityGodHerHim = CHARACTER_HERHIM_HER
+		#WealthGod
+		WealthGodName = west_christian_wealth_god_name
+		WealthGodNamePossessive = west_christian_wealth_god_name_possessive
+		WealthGodSheHe = CHARACTER_SHEHE_HE
+		WealthGodHerHis = CHARACTER_HERHIS_HIS
+		WealthGodHerHim = CHARACTER_HERHIM_HIM
+		#HouseholdGod
+		HouseholdGodName = west_christian_household_god_name
+		HouseholdGodNamePossessive = west_christian_household_god_name_possessive
+		HouseholdGodSheHe = CHARACTER_SHEHE_HE
+		HouseholdGodHerHis = CHARACTER_HERHIS_HIS
+		HouseholdGodHerHim = CHARACTER_HERHIM_HIM
+		#KnowledgeGod
+		KnowledgeGodName = carnd_mary_magdalene
+		KnowledgeGodNamePossessive = carnd_mary_magdalene_possessive
+		KnowledgeGodSheHe = CHARACTER_SHEHE_SHE
+		KnowledgeGodHerHis = CHARACTER_HERHIS_HER
+		KnowledgeGodHerHim = CHARACTER_HERHIM_HER
+		#WarGod
+		WarGodName = west_christian_war_god_name
+		WarGodNamePossessive = west_christian_war_god_name_possessive
+		WarGodSheHe = CHARACTER_SHEHE_HE
+		WarGodHerHis = CHARACTER_HERHIS_HIS
+		WarGodHerHim = CHARACTER_HERHIM_HIM
+		#WaterGod
+		WaterGodName = west_christian_water_god_name
+		WaterGodNamePossessive = west_christian_water_god_name_possessive
+		WaterGodSheHe = CHARACTER_SHEHE_HE
+		WaterGodHerHis = CHARACTER_HERHIS_HIS
+		WaterGodHerHim = CHARACTER_HERHIM_HIM
+		GoodGodNames = {
+			christianity_high_god_name
+			christianity_high_god_name_alternate
+			chistianity_good_god_jesus
+			chistianity_good_god_christ
+			carnd_mary_magdalene
+		}
+		EvilGodNames = {
+			christianity_devil_name
+			carnd_ialdabaoth
+			carnd_authades
+			carnd_sabaoth
+		}
+		WitchGodName = carnd_ialdabaoth
+	}	
+}
+# Plotskoslavnyj - a weirdass strand of Bogomilism spreading upwards through the Kyivan Rus', taking on a more feminine lean with beliefs such as Mary Magdelene being Jesus' worldly lover (actual belief from Messalian/
+# Bogomil-derived sects, most notably the Cathars. Infusion of ideas from other esoteric sources also associate her with being a succubus (not helped by medieval Christianity portraying her as a repentant whore, for some
+# fucking reason)
+## Translates to something like "Sarkikodox" - or Carnal Orthodoxy if you don't want to tolerate my pretending to know Greek.
+## Alternatively "Maromil" - in the same vein as Bogomils
+dol_maromil = {
+	historical = yes
+	faith_details = {
+		religion = christianity_religion
+		color = { 153 55 55 }
+		icon = dol_maromil
+	}
+	eminent_holy_sites = {
+		kiev
+		# Ohrid, to denote its roots from the Bogomils - it's actually scandalous how Bogomils don't have a Bulgarian holy site.
+		cdol_veles
+		# Mary Magdelene's birthplace
+		magdala 
+	}
+	holy_sites = {
+		jerusalem
+		constantinople
+		alexandria
+		cdol_babylonia # _maromil
+	}
+	#Special Tolerance
+	doctrines = {
+		special_doctrine_cdol_is_lilithism_faith
+		# abrahamic_hostility_doctrine
+		doctrine_concubines
+		doctrine_divorce_allowed
+		doctrine_bastardry_none
+		doctrine_homosexuality_accepted
+		doctrine_deviancy_accepted
+		doctrine_adultery_men_accepted
+		doctrine_adultery_women_accepted
+		doctrine_kinslaying_close_kin_crime
+		doctrine_witchcraft_accepted
+		doctrine_gender_equal
+		doctrine_consanguinity_unrestricted
+		doctrine_pluralism_righteous
+		doctrine_theocracy_lay_clergy
+		doctrine_no_head
+		doctrine_clerical_gender_female_only
+		doctrine_clerical_marriage_allowed
+		doctrine_clerical_succession_temporal_appointment
+		doctrine_pilgrimage_encouraged
+		doctrine_funeral_stoic
+		doctrine_imperial_anointment
+		doctrine_polytheist
+		# special_doctrine_is_christian_faith
+		carn_doctrine_same_slavery_accepted
+		carn_doctrine_other_slavery_accepted
+		carn_doctrine_prostitution_accepted
+		carnd_doctrine_lust_exalted
+		carnd_doctrine_futa_shunned
+		carnd_doctrine_endowments_neutral
+		cdol_succubus_opinion_doctrine_good
+		doctrine_clerical_function_prostitution
+	}
+	#Tenets
+	tenets = {
+		tenet_mendicant_preachers
+		tenet_esotericism
+		tenet_pastoral_isolation
+	}
+	holy_order_names = {
+		{ name = "holy_order_sisterhood_of_the_holy_sepulchre" }
+		{ name = "holy_order_knights_of_the_first_matrirchate" }
+		{ name = "holy_order_order_of_the_magdelene" }
+	}
+	localization = { 
+		ReligiousHeadName = dol_maromil_matriarch
+		ReligiousHeadTitleName = dol_maromil_matriarch_title
+	}			
+}

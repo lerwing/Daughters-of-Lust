@@ -1,0 +1,781 @@
+﻿# DOL's succubus_conversion.3002 success logic, split in two, with DTR's fixes.
+# Both need scope:owner, scope:target and scope:forcefem_result; scope:scheme is optional.
+
+# Discovery fallout and sorceress XP.
+dtr_transition_consequences_effect = {
+	debug_log = "forcefem succeeded"
+	if = {
+		limit = { exists = scope:scheme_discovered }
+		scope:owner = {
+			every_secret = {
+				limit = { secret_type = cdol_secret_succubus }
+				reveal_to = scope:forcefem_result
+			}
+		}
+		scope:target = { cdol_grab_important_relations_effect = yes }
+		every_in_list = {
+			list = important_relations
+			add_opinion = {
+				target = scope:owner
+				modifier = transition_important_person
+			}
+		}
+		scope:forcefem_result = {
+			add_opinion = {
+				target = scope:owner
+				modifier = transition_me
+			}
+		}
+	}
+	else = {
+		scope:forcefem_result = {
+			add_opinion = {
+				target = scope:owner
+				modifier = mystical_attraction
+			}
+		}			
+	}
+	# 0.17 - now actually make this scheme give sorceress track XP
+	scope:owner = {
+		hidden_effect = { # Add xp for sorceress track
+			if = {
+				limit = { has_trait = cdol_succubus }
+				random_list = {
+					5 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 6
+						} 
+					}
+					65 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 4
+						}
+					}
+					30 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 2
+						} 
+					}
+				}
+			}
+			if = { 
+				limit = { any_secret = { secret_type = cdol_secret_succubus } }
+				change_variable = { # Count, to increment track xp when trait is finally revealed
+					name = cdol_sorceress_count
+					add = 1
+				}
+			}
+		}
+	}
+}
+
+# The clone-and-replace transfer (Classic path only).
+dtr_transition_classic_effect = {
+	scope:owner = {
+		custom_tooltip = cdol_forcefem_success_effects.personal
+		# Use custom tooltip to condense these - it gets *really* lengthy.
+		hidden_effect = {
+			scope:target.father ?= { save_scope_as = real_father } # DTR: lowborns have no parents
+			scope:target.mother ?= { save_scope_as = real_mother }	
+			scope:target = {
+				if = { # Makes the transitioned character the "mother" of her children if not married, or has a patrilineal marriage to keep succession as normal as possible
+					limit = {
+						OR = {
+							AND = {
+								is_married = yes
+								patrilinear_marriage = yes
+							}
+							is_married = no
+						}
+					}
+					every_child = {
+						even_if_dead = yes
+						limit = { NOT = { has_character_flag = dtr_child_keeps_mother } } # DTR: per-child rule
+						set_mother = scope:forcefem_result
+						# This makes it look ugly. Would be actionable if it actually hides, which it doesn't
+						#set_father = dummy_male
+					}
+				}
+				# DTR: he stays in his own house (DOL moved him to dummy_male's house here)	
+				# Get all previous relations (that mattered)
+				every_relation = {
+					type = soulmate
+					add_to_temporary_list = former_soulmate
+				}
+				every_relation = {
+					type = lover
+					add_to_temporary_list = former_lovers
+				}
+				every_relation = {
+					type = friend
+					add_to_temporary_list = former_friends
+				}
+				every_relation = {
+					type = rival
+					add_to_temporary_list = former_rivals
+				}
+				every_relation = {
+					type = nemesis
+					add_to_temporary_list = former_nemeses
+				}
+				every_relation = {
+					type = best_friend
+					add_to_temporary_list = former_besties
+				}
+				every_relation = {
+					type = blood_brother
+					add_to_temporary_list = former_blood_brother
+				}
+				every_relation = {
+					type = slave
+					add_to_temporary_list = former_slaves
+				}
+				every_relation = {
+					type = slave_owner
+					add_to_temporary_list = former_slave_owner
+				}
+				every_relation = {
+					type = ward
+					add_to_temporary_list = former_wards
+				}
+				every_relation = {
+					type = mentor
+					add_to_temporary_list = former_mentor
+				}
+				every_relation = {
+					type = student
+					add_to_temporary_list = former_students
+				}
+				every_relation = {
+					type = elder
+					add_to_temporary_list = former_elder
+				}
+				every_relation = {
+					type = disciple
+					add_to_temporary_list = former_disciples
+				}
+				every_spouse = {
+					add_to_temporary_list = spouses
+				}
+			}	
+			scope:forcefem_result = {
+				# Makes target's parents become parent of result and transfer previous relations
+				if = { limit = { exists = scope:real_mother } set_mother = scope:real_mother }
+				if = { limit = { exists = scope:real_father } set_father = scope:real_father }
+				every_in_list = {
+					list = former_soulmate
+					set_relation_soulmate = {
+						target = prev
+						reason = pre_forcefem_soulmate
+					}
+				}
+				every_in_list = {
+					list = former_lovers
+					set_relation_lover = {
+						target = prev
+						reason = pre_forcefem_lover
+					}
+				}
+				every_in_list = {
+					list = former_friends
+					set_relation_friend = {
+						target = prev
+						reason = pre_forcefem_friend
+					}
+				}
+				every_in_list = {
+					list = former_rivals
+					set_relation_rival = {
+						target = prev
+						reason = pre_forcefem_rival
+					}
+				}
+				every_in_list = {
+					list = former_nemeses
+					set_relation_nemesis = {
+						target = prev
+						reason = pre_forcefem_nemesis
+					}
+				}
+				every_in_list = {
+					list = former_besties
+					set_relation_best_friend = {
+						target = prev
+						reason = pre_forcefem_best_friend
+					}
+				}
+				every_in_list = {
+					list = former_mentor
+					set_relation_mentor = {
+						target = prev
+					}
+				}
+				every_in_list = {
+					list = former_students
+					set_relation_student = {
+						target = prev
+					}
+				}
+				every_in_list = {
+					list = former_elder
+					set_relation_elder = {
+						target = prev
+					}
+				}
+				every_in_list = {
+					list = former_disciples
+					set_relation_disciple = {
+						target = prev
+					}
+				}
+				every_in_list = {
+					list = former_wards
+					remove_guardian_effect = {
+						GUARDIAN = scope:target
+						WARD = this
+						RETURN_WARD = no
+						HIDE_OPINION = no
+					}
+					set_relation_guardian = prev
+				}
+				every_in_list = {
+					list = former_blood_brother
+					set_relation_blood_brother = {
+						target = prev
+						reason = pre_forcefem_blood_brother
+					}
+				}
+				every_in_list = {
+					list = former_slaves
+					carn_enslave_effect = {
+						SLAVE = this
+						OWNER = prev
+						DRAMA = no
+					}
+				}
+				every_in_list = {
+					list = former_slave_owner
+					carn_enslave_effect = {
+						SLAVE = prev
+						OWNER = this
+						DRAMA = no
+					}
+				}
+				every_in_list = {
+					list = spouses
+					# DTR: DOL married them while they were still married to him, which the game refuses
+					divorce = scope:target
+					marry = prev
+					if = { # if their faith won't marry them, they stay together as lovers
+						limit = { NOT = { is_spouse_of = prev } }
+						set_relation_lover = {
+							target = prev
+							reason = pre_forcefem_spouse
+						}
+					}
+				}	
+				# Re-add trait xp (this has to be done manually, trait by trait)
+				## Vanilla
+				### Not included: Scarred, Charioteer traits, Old Age traits
+				if = {
+					limit = { scope:target = { has_trait = lifestyle_reveler } }
+					add_trait_xp = { trait = lifestyle_reveler value = "scope:target.has_trait_xp(lifestyle_reveler)" }
+				}
+				if = {
+					limit = { scope:target = { has_trait = lifestyle_blademaster } }
+					add_trait_xp = { trait = lifestyle_blademaster value = "scope:target.has_trait_xp(lifestyle_blademaster)" }
+				}
+				if = {
+					limit = { scope:target = { has_trait = lifestyle_hunter } }
+					add_trait_xp = { trait = lifestyle_hunter track = hunter value = "scope:target.has_trait_xp(lifestyle_hunter|hunter)" }
+					add_trait_xp = { trait = lifestyle_hunter track = falconer value = "scope:target.has_trait_xp(lifestyle_hunter|falconer)" }
+				}
+				if = {
+					limit = { scope:target = { has_trait = lifestyle_mystic } }
+					add_trait_xp = { trait = lifestyle_mystic value = "scope:target.has_trait_xp(lifestyle_mystic)" }
+				}
+				if = {
+					limit = { scope:target = { has_trait = lifestyle_physician } }
+					add_trait_xp = { trait = lifestyle_physician value = "scope:target.has_trait_xp(lifestyle_physician)" }
+				}
+				if = {
+					limit = { scope:target = { has_trait = pilgrim } }
+					add_trait_xp = { trait = pilgrim value = "scope:target.has_trait_xp(pilgrim)" }
+				}
+				if = {
+					limit = { scope:target = { has_trait = gallowsbait } }
+					add_trait_xp = { trait = gallowsbait track = bandit value = "scope:target.has_trait_xp(gallowsbait|bandit)" }
+					add_trait_xp = { trait = gallowsbait track = trickster value = "scope:target.has_trait_xp(gallowsbait|trickster)" }
+					add_trait_xp = { trait = gallowsbait track = thief value = "scope:target.has_trait_xp(gallowsbait|thief)" }
+					add_trait_xp = { trait = gallowsbait track = poacher value = "scope:target.has_trait_xp(gallowsbait|poacher)" }
+					add_trait_xp = { trait = gallowsbait track = marauder value = "scope:target.has_trait_xp(gallowsbait|marauder)" }
+				}
+				if = {
+					limit = { scope:target = { has_trait = logistician } }
+					add_trait_xp = { trait = logistician value = "scope:target.has_trait_xp(logistician)" }
+				}
+				if = {
+					limit = { scope:target = { has_trait = military_engineer } }
+					add_trait_xp = { trait = military_engineer value = "scope:target.has_trait_xp(military_engineer)" }
+				}
+				if = {
+					limit = { scope:target = { has_trait = aggressive_attacker } }
+					add_trait_xp = { trait = aggressive_attacker value = "scope:target.has_trait_xp(aggressive_attacker)" }
+				}
+				if = {
+					limit = { scope:target = { has_trait = unyielding_defender } }
+					add_trait_xp = { trait = unyielding_defender value = "scope:target.has_trait_xp(unyielding_defender)" }
+				}
+				if = {
+					limit = { scope:target = { has_trait = forder } }
+					add_trait_xp = { trait = forder value = "scope:target.has_trait_xp(forder)" }
+				}
+				if = {
+					limit = { scope:target = { has_trait = flexible_leader } }
+					add_trait_xp = { trait = flexible_leader value = "scope:target.has_trait_xp(flexible_leader)" }
+				}
+				if = {
+					limit = { scope:target = { has_trait = desert_warrior } }
+					add_trait_xp = { trait = desert_warrior value = "scope:target.has_trait_xp(desert_warrior)" }
+				}
+				if = {
+					limit = { scope:target = { has_trait = jungle_stalker } }
+					add_trait_xp = { trait = jungle_stalker value = "scope:target.has_trait_xp(jungle_stalker)" }
+				}
+				if = {
+					limit = { scope:target = { has_trait = reaver } }
+					add_trait_xp = { trait = reaver value = "scope:target.has_trait_xp(reaver)" }
+				}
+				if = {
+					limit = { scope:target = { has_trait = reckless } }
+					add_trait_xp = { trait = reckless value = "scope:target.has_trait_xp(reckless)" }
+				}
+				if = {
+					limit = { scope:target = { has_trait = holy_warrior } }
+					add_trait_xp = { trait = holy_warrior value = "scope:target.has_trait_xp(holy_warrior)" }
+				}
+				if = {
+					limit = { scope:target = { has_trait = open_terrain_expert } }
+					add_trait_xp = { trait = open_terrain_expert value = "scope:target.has_trait_xp(open_terrain_expert)" }
+				}
+				if = {
+					limit = { scope:target = { has_trait = rough_terrain_expert } }
+					add_trait_xp = { trait = rough_terrain_expert value = "scope:target.has_trait_xp(rough_terrain_expert)" }
+				}
+				if = {
+					limit = { scope:target = { has_trait = forest_fighter } }
+					add_trait_xp = { trait = forest_fighter value = "scope:target.has_trait_xp(forest_fighter)" }
+				}
+				if = {
+					limit = { scope:target = { has_trait = cautious_leader } }
+					add_trait_xp = { trait = cautious_leader value = "scope:target.has_trait_xp(cautious_leader)" }
+				}
+				if = {
+					limit = { scope:target = { has_trait = organizer } }
+					add_trait_xp = { trait = organizer value = "scope:target.has_trait_xp(organizer)" }
+				}
+				if = {
+					limit = { scope:target = { has_trait = winter_soldier } }
+					add_trait_xp = { trait = winter_soldier value = "scope:target.has_trait_xp(winter_soldier)" }
+				}
+				if = {
+					limit = { scope:target = { has_trait = tourney_participant } }
+					add_trait_xp = { trait = tourney_participant track = foot value = "scope:target.has_trait_xp(tourney_participant|foot)" }
+					add_trait_xp = { trait = tourney_participant track = bow value = "scope:target.has_trait_xp(tourney_participant|bow)" }
+					add_trait_xp = { trait = tourney_participant track = horse value = "scope:target.has_trait_xp(tourney_participant|horse)" }
+					add_trait_xp = { trait = tourney_participant track = wit value = "scope:target.has_trait_xp(tourney_participant|wit)" }
+				}
+				if = {
+					limit = { scope:target = { has_trait = lifestyle_traveler } }
+					add_trait_xp = { trait = lifestyle_traveler track = travel value = "scope:target.has_trait_xp(lifestyle_traveler|travel)" }
+					add_trait_xp = { trait = lifestyle_traveler track = danger value = "scope:target.has_trait_xp(lifestyle_traveler|danger)" }
+				}
+				if = {
+					limit = { scope:target = { has_trait = governor } }
+					add_trait_xp = { trait = governor value = "scope:target.has_trait_xp(governor)" }
+				}
+				if = { # Wallada
+					limit = { scope:target = { has_trait = violet_poet } }
+					add_trait_xp = { trait = violet_poet value = "scope:target.has_trait_xp(violet_poet)" }
+				}
+				if = {
+					limit = { scope:target = { has_trait = knight_errant } }
+					add_trait_xp = { trait = knight_errant value = "scope:target.has_trait_xp(knight_errant)" }
+				}
+				if = { # Hereweard the Wake
+					limit = { scope:target = { has_trait = the_wake } }
+					add_trait_xp = { trait = the_wake value = "scope:target.has_trait_xp(the_wake)" }
+				}
+				if = { # Hereweard the Wake
+					limit = { scope:target = { has_trait = lifestyle_poet } }
+					add_trait_xp = { trait = lifestyle_poet value = "scope:target.has_trait_xp(lifestyle_poet)" }
+				}
+				# Modded
+				## DOL
+				### None ATM	
+				## RICE
+					if = {
+						limit = { exists = global_var:is_RICE_loaded_global_variable }
+						if = { 
+							limit = { scope:target = { has_trait = RICE_volga_dnieper_merchant } }
+							add_trait_xp = { trait = RICE_volga_dnieper_merchant value = "scope:target.has_trait_xp(RICE_volga_dnieper_merchant)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = RICE_hafsa } }
+							add_trait_xp = { trait = RICE_hafsa value = "scope:target.has_trait_xp(RICE_hafsa)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = RICE_the_nabataean } }
+							add_trait_xp = { trait = RICE_the_nabataean value = "scope:target.has_trait_xp(RICE_the_nabataean)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = RICE_disciple_of_lin_deng } }
+							add_trait_xp = { trait = RICE_disciple_of_lin_deng value = "scope:target.has_trait_xp(RICE_disciple_of_lin_deng)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = RICE_mahavihara_trait } }
+							add_trait_xp = { trait = RICE_mahavihara_trait value = "scope:target.has_trait_xp(RICE_mahavihara_trait)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = RICE_abhayagiri_trait } }
+							add_trait_xp = { trait = RICE_abhayagiri_trait value = "scope:target.has_trait_xp(RICE_abhayagiri_trait)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = RICE_jetavana_trait } }
+							add_trait_xp = { trait = RICE_jetavana_trait value = "scope:target.has_trait_xp(RICE_jetavana_trait)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = RICE_silk_road_merchant } }
+							add_trait_xp = { trait = RICE_silk_road_merchant value = "scope:target.has_trait_xp(RICE_silk_road_merchant)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = RICE_terton } }
+							add_trait_xp = { trait = RICE_terton value = "scope:target.has_trait_xp(RICE_terton)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = RICE_trans_saharan_merchant } }
+							add_trait_xp = { trait = RICE_trans_saharan_merchant value = "scope:target.has_trait_xp(RICE_trans_saharan_merchant)" }
+						}
+						if = {
+							limit = { scope:target = { has_trait = RICE_sicilian_ruler } }
+							add_trait_xp = { trait = RICE_sicilian_ruler track = RICE_sicilian_ruler_latin value = "scope:target.has_trait_xp(RICE_sicilian_ruler|RICE_sicilian_ruler_latin)" }
+							add_trait_xp = { trait = RICE_sicilian_ruler track = RICE_sicilian_ruler_greek value = "scope:target.has_trait_xp(RICE_sicilian_ruler|RICE_sicilian_ruler_greek)" }
+							add_trait_xp = { trait = RICE_sicilian_ruler track = RICE_sicilian_ruler_arabic value = "scope:target.has_trait_xp(RICE_sicilian_ruler|RICE_sicilian_ruler_arabic)" }
+						}
+						if = {
+							limit = { scope:target = { has_trait = RICE_explorer } }
+							add_trait_xp = { trait = RICE_explorer track = RICE_explorer_discoverer value = "scope:target.has_trait_xp(RICE_explorer|RICE_explorer_discoverer)" }
+							add_trait_xp = { trait = RICE_explorer track = RICE_explorer_envoy value = "scope:target.has_trait_xp(RICE_explorer|RICE_explorer_envoy)" }
+						}
+					} 	
+					# Social Relations Expanded
+					if = {
+						limit = { exists = global_var:esr_is_loaded }
+						if = {
+							limit = { scope:target = { has_trait = RICE_sicilian_ruler } }
+							add_trait_xp = { trait = esr_social_standing track = esr_well_connected value = "scope:target.has_trait_xp(esr_social_standing|esr_well_connected)" }
+							add_trait_xp = { trait = esr_social_standing track = esr_popular_among_peers value = "scope:target.has_trait_xp(esr_social_standing|esr_popular_among_peers)" }
+							add_trait_xp = { trait = esr_social_standing track = esr_friends_in_high_places value = "scope:target.has_trait_xp(esr_social_standing|esr_friends_in_high_places)" }
+							add_trait_xp = { trait = esr_social_standing track = esr_social_pariah value = "scope:target.has_trait_xp(esr_social_standing|esr_social_pariah)" }
+						}
+					} 	
+					# AGOT
+					if = {
+						limit = { exists = global_var:AGOT_is_loaded }
+						if = {
+							limit = { scope:target = { has_trait = dragonrider } }
+							add_trait_xp = { trait = dragonrider track = dragon_training value = "scope:target.has_trait_xp(dragonrider|dragon_training)" }
+							add_trait_xp = { trait = dragonrider track = dragon_bond value = "scope:target.has_trait_xp(dragonrider|dragon_bond)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = squire } }
+							add_trait_xp = { trait = squire value = "scope:target.has_trait_xp(squire|knight)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = maester } }
+							add_trait_xp = { trait = maester value = "scope:target.has_trait_xp(maester)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = nightswatch } }
+							add_trait_xp = { trait = nightswatch value = "scope:target.has_trait_xp(nightswatch)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = lifestyle_nw_builder } }
+							add_trait_xp = { trait = lifestyle_nw_builder value = "scope:target.has_trait_xp(lifestyle_nw_builder)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = lifestyle_nw_ranger } }
+							add_trait_xp = { trait = lifestyle_nw_ranger value = "scope:target.has_trait_xp(lifestyle_nw_ranger)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = lifestyle_nw_steward } }
+							add_trait_xp = { trait = lifestyle_nw_steward value = "scope:target.has_trait_xp(lifestyle_nw_steward)" }
+						}
+						# Burned ignored here.
+					} 	
+					# POD
+					if = {
+						limit = { exists = character:790179 }
+						if = { 
+							limit = { scope:target = { has_trait = werewolf } }
+							add_trait_xp = { trait = werewolf value = "scope:target.has_trait_xp(werewolf)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = ajaba } }
+							add_trait_xp = { trait = ajaba value = "scope:target.has_trait_xp(ajaba)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = bastet } }
+							add_trait_xp = { trait = bastet value = "scope:target.has_trait_xp(bastet)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = corax } }
+							add_trait_xp = { trait = corax value = "scope:target.has_trait_xp(corax)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = gurahl } }
+							add_trait_xp = { trait = gurahl value = "scope:target.has_trait_xp(gurahl)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = kitsune } }
+							add_trait_xp = { trait = kitsune value = "scope:target.has_trait_xp(kitsune)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = mokole } }
+							add_trait_xp = { trait = mokole value = "scope:target.has_trait_xp(mokole)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = nagah } }
+							add_trait_xp = { trait = nagah value = "scope:target.has_trait_xp(nagah)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = nuwisha } }
+							add_trait_xp = { trait = nuwisha value = "scope:target.has_trait_xp(nuwisha)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = ratkin } }
+							add_trait_xp = { trait = ratkin value = "scope:target.has_trait_xp(ratkin)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = rokea } }
+							add_trait_xp = { trait = rokea value = "scope:target.has_trait_xp(rokea)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = apis } }
+							add_trait_xp = { trait = apis value = "scope:target.has_trait_xp(apis)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = camazotz } }
+							add_trait_xp = { trait = camazotz value = "scope:target.has_trait_xp(camazotz)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = grondr } }
+							add_trait_xp = { trait = grondr value = "scope:target.has_trait_xp(grondr)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = entomos } }
+							add_trait_xp = { trait = entomos value = "scope:target.has_trait_xp(entomos)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = wraith } }
+							add_trait_xp = { trait = wraith value = "scope:target.has_trait_xp(wraith)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = dharma9 } }
+							add_trait_xp = { trait = dharma9 value = "scope:target.has_trait_xp(dharma9)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = dharma8 } }
+							add_trait_xp = { trait = dharma8 value = "scope:target.has_trait_xp(dharma8)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = dharma7 } }
+							add_trait_xp = { trait = dharma7 value = "scope:target.has_trait_xp(dharma7)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = dharma6 } }
+							add_trait_xp = { trait = dharma6 value = "scope:target.has_trait_xp(dharma6)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = dharma5 } }
+							add_trait_xp = { trait = dharma5 value = "scope:target.has_trait_xp(dharma5)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = dharma4 } }
+							add_trait_xp = { trait = dharma4 value = "scope:target.has_trait_xp(dharma4)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = dharma3 } }
+							add_trait_xp = { trait = dharma3 value = "scope:target.has_trait_xp(dharma3)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = dharma2 } }
+							add_trait_xp = { trait = dharma2 value = "scope:target.has_trait_xp(dharma2)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = dharma1 } }
+							add_trait_xp = { trait = dharma1 value = "scope:target.has_trait_xp(dharma1)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = spectre } }
+							add_trait_xp = { trait = spectre value = "scope:target.has_trait_xp(spectre)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = beatific } }
+							add_trait_xp = { trait = beatific value = "scope:target.has_trait_xp(beatific)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = psychic } }
+							add_trait_xp = { trait = psychic value = "scope:target.has_trait_xp(psychic)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = scourge } }
+							add_trait_xp = { trait = scourge value = "scope:target.has_trait_xp(scourge)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = golconda_seeker } }
+							add_trait_xp = { trait = golconda_seeker value = "scope:target.has_trait_xp(golconda_seeker)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = azhi_dahaka_scholar } }
+							add_trait_xp = { trait = azhi_dahaka_scholar value = "scope:target.has_trait_xp(azhi_dahaka_scholar)" }
+						}
+						if = {
+							limit = { scope:target = { has_trait = wraith } }
+							add_trait_xp = { trait = wraith track = fetter value = "scope:target.has_trait_xp(wraith|fetter)" }
+							add_trait_xp = { trait = wraith track = fetter_resolved	value = "scope:target.has_trait_xp(wraith|fetter_resolved)" }
+						}
+						if = {
+							limit = { scope:target = { has_trait = demonology } }
+							add_trait_xp = { trait = demonology track = demonologist value = "scope:target.has_trait_xp(demonology|demonologist)" }
+							add_trait_xp = { trait = demonology track = diabolist	value = "scope:target.has_trait_xp(demonology|diabolist)" }
+							add_trait_xp = { trait = demonology track = thrall	value = "scope:target.has_trait_xp(demonology|thrall)" }
+						}
+						if = {
+							limit = { scope:target = { has_trait = pod_crafter } }
+							add_trait_xp = { trait = pod_crafter track = forging value = "scope:target.has_trait_xp(pod_crafter|forging)" }
+							add_trait_xp = { trait = pod_crafter track = brewing	value = "scope:target.has_trait_xp(pod_crafter|brewing)" }
+							add_trait_xp = { trait = pod_crafter track = enhancing	value = "scope:target.has_trait_xp(pod_crafter|enhancing)" }
+						}
+						if = {
+							limit = { scope:target = { has_trait = ashen_adventurer } }
+							add_trait_xp = { trait = ashen_adventurer track = ashen_ambassador value = "scope:target.has_trait_xp(ashen_adventurer|ashen_ambassador)" }
+							add_trait_xp = { trait = ashen_adventurer track = ashen_grandmaster	value = "scope:target.has_trait_xp(ashen_adventurer|ashen_grandmaster)" }
+							add_trait_xp = { trait = ashen_adventurer track = ashen_cult	value = "scope:target.has_trait_xp(ashen_adventurer|ashen_cult)" }
+							add_trait_xp = { trait = ashen_adventurer track = ashen_caravan	value = "scope:target.has_trait_xp(ashen_adventurer|ashen_caravan)" }
+						}					
+					} 	
+					# LOTR
+					if = {
+						limit = { exists = global_var:sauron_destroyed }
+						if = { 
+							limit = { scope:target = { has_trait = cavern_commander } }
+							add_trait_xp = { trait = cavern_commander value = "scope:target.has_trait_xp(cavern_commander)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = cavalry_leader } }
+							add_trait_xp = { trait = cavalry_leader value = "scope:target.has_trait_xp(cavalry_leader)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = lifestyle_mariner } }
+							add_trait_xp = { trait = lifestyle_mariner value = "scope:target.has_trait_xp(lifestyle_mariner)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = lifestyle_archivist } }
+							add_trait_xp = { trait = lifestyle_archivist value = "scope:target.has_trait_xp(lifestyle_archivist)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = lifestyle_miner } }
+							add_trait_xp = { trait = lifestyle_miner value = "scope:target.has_trait_xp(lifestyle_miner)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = lifestyle_artifact_crafting } }
+							add_trait_xp = { trait = lifestyle_artifact_crafting value = "scope:target.has_trait_xp(lifestyle_artifact_crafting)" }
+						}
+						if = { 
+							limit = { scope:target = { has_trait = lifestyle_trans_haradric_merchant } }
+							add_trait_xp = { trait = lifestyle_trans_haradric_merchant value = "scope:target.has_trait_xp(lifestyle_trans_haradric_merchant)" }
+						}
+						if = {
+							limit = { scope:target = { has_trait = bountig_story_trait } }
+							add_trait_xp = { trait = bountig_story_trait track = gondor_cities value = "scope:target.has_trait_xp(bountig_story_trait|gondor_cities)" }
+							add_trait_xp = { trait = bountig_story_trait track = haruzan_cities value = "scope:target.has_trait_xp(bountig_story_trait|haruzan_cities)" }
+							add_trait_xp = { trait = bountig_story_trait track = umbar_cities value = "scope:target.has_trait_xp(bountig_story_trait|umbar_cities)" }
+						}
+					}	
+				set_variable = {
+					name = previous_life
+					value = scope:target
+				}	
+				add_trait = magically_transitioned
+			}
+		}
+		custom_tooltip = cdol_forcefem_success_effects.titular
+		# Transfers all titles - will be a bit dodgy vassal-wise with Administrative titles but we should get the vast majority of it.
+		hidden_effect = {
+			create_title_and_vassal_change = {
+				# There's no create title and vassal change type "inherited" - "granted" is the closest for our purposes
+				type = granted
+				save_scope_as = change
+				add_claim_on_loss = no
+			}	
+			scope:target = {
+				every_held_title = {
+					limit = {
+						is_capital_barony = no # DTR: those go with their county
+						NOT = { # DTR: a war leader keeps his main title until death, so she inherits it - and his wars
+							AND = { exists = scope:dtr_inherit_route this = scope:dtr_his_primary_title }
+						}
+					}
+					change_title_holder = {
+						holder = scope:forcefem_result
+						change = scope:change
+					}
+				}
+				every_vassal = {
+					# DTR: when she inherits his main title his vassals come with it; moving them earlier, while she
+					# is a lower tier than they are, made the game hand her a vassal's county instead
+					limit = { NOT = { exists = scope:dtr_inherit_route } }
+					change_liege = {
+						liege = scope:forcefem_result
+						change = scope:change
+					}
+				}
+			}
+		}			
+		resolve_title_and_vassal_change = scope:change
+		# Switch to this new character if is player
+		random_player = {
+			limit = { this = scope:target }
+			set_player_character = scope:forcefem_result
+		}
+		# DTR: jobs, resources, skills and the opinion cushion
+		dtr_classic_before_death_effect = yes
+		# DTR: mark the transition done so the scheme's on_invalidated stays quiet
+		scope:scheme ?= { set_variable = dtr_transition_done }
+		scope:target = { 
+			add_character_flag = dtr_transition_done 
+			# 1.20 - Cleanse parents - we don't want a dead body hanging around in the siblings post.
+			if = {
+				limit = { exists = father }
+				clear_father = yes
+			}
+			if = {
+				limit = { exists = mother }
+				clear_mother = yes
+			}
+			set_to_lowborn = yes
+		}
+
+		# Dispose of the original vessel
+		scope:target = {
+			death = { death_reason = death_magically_transitioned } 
+		}
+	}
+}

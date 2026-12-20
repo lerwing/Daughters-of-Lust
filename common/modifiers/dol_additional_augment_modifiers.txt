@@ -1,0 +1,739 @@
+﻿dol_augment_vassal_herd_contribution_add_modifier = { vassal_herd_contribution_add = 0.025 } #
+dol_augment_happy_powerful_vassal_herd_contribution_add_modifier = { happy_powerful_vassal_herd_contribution_add = 0.025 } #
+dol_augment_cowed_vassal_herd_contribution_add_modifier = { cowed_vassal_herd_contribution_add = 0.025 } #
+dol_augment_intimidated_vassal_herd_contribution_add_modifier = { intimidated_vassal_herd_contribution_add = 0.025 } #
+dol_augment_happy_powerful_vassal_herd_contribution_mult_modifier = { happy_powerful_vassal_herd_contribution_mult = 0.01 } #
+dol_augment_cowed_vassal_herd_contribution_mult_modifier = { cowed_vassal_herd_contribution_mult = 0.01 } #
+dol_augment_intimidated_vassal_herd_contribution_mult_modifier = { intimidated_vassal_herd_contribution_mult = 0.01 } #
+dol_augment_domain_limit_modifier = { domain_limit = 1 } # Make extremely rare # 
+
+dol_augment_maa_screen_mult_modifier = { maa_screen_mult = 0.01 } # 
+dol_augment_maa_toughness_mult_modifier = { maa_toughness_mult = 0.01 } # 
+dol_augment_maa_siege_value_mult_modifier = { maa_siege_value_mult = 0.01 } # 
+dol_augment_maa_damage_mult_modifier = { maa_damage_mult = 0.01 } # 
+dol_augment_maa_pursuit_mult_modifier = { maa_pursuit_mult = 0.01 } # 
+dol_augment_army_pursuit_mult_modifier = { army_pursuit_mult = 0.01 } # 
+dol_augment_heavy_infantry_pursuit_mult_modifier = { heavy_infantry_pursuit_mult = 0.01 } # 
+dol_augment_pikemen_pursuit_mult_modifier = { pikemen_pursuit_mult = 0.01 } # 
+dol_augment_archers_pursuit_mult_modifier = { archers_pursuit_mult = 0.01 } # 
+dol_augment_light_cavalry_pursuit_mult_modifier = { light_cavalry_pursuit_mult = 0.01 } # 
+dol_augment_heavy_cavalry_pursuit_mult_modifier = { heavy_cavalry_pursuit_mult = 0.01 } # 
+dol_augment_archer_cavalry_pursuit_mult_modifier = { archer_cavalry_pursuit_mult = 0.01 } # 
+dol_augment_camel_cavalry_pursuit_mult_modifier = { camel_cavalry_pursuit_mult = 0.01 } # 
+dol_augment_elephant_cavalry_pursuit_mult_modifier = { elephant_cavalry_pursuit_mult = 0.01 } # 
+dol_augment_skirmishers_pursuit_mult_modifier = { skirmishers_pursuit_mult = 0.01 } # 
+dol_augment_gunpowder_pursuit_mult_modifier = { gunpowder_pursuit_mult = 0.01 } # 
+dol_augment_heavy_infantry_damage_mult_modifier = { heavy_infantry_damage_mult = 0.01 } #
+dol_augment_heavy_infantry_screen_mult_modifier = { heavy_infantry_screen_mult = 0.01 } #
+dol_augment_heavy_infantry_toughness_mult_modifier = { heavy_infantry_toughness_mult = 0.01 } #
+dol_augment_pikemen_damage_mult_modifier = { pikemen_damage_mult = 0.01 } #
+dol_augment_pikemen_screen_mult_modifier = { pikemen_screen_mult = 0.01 } #
+dol_augment_pikemen_toughness_mult_modifier = { pikemen_toughness_mult = 0.01 } #
+dol_augment_archers_damage_mult_modifier = { archers_damage_mult = 0.01 } #
+dol_augment_archers_screen_mult_modifier = { archers_screen_mult = 0.01 } #
+dol_augment_archers_toughness_mult_modifier = { archers_toughness_mult = 0.01 } #
+dol_augment_light_cavalry_damage_mult_modifier = { light_cavalry_damage_mult = 0.01 } #
+dol_augment_light_cavalry_screen_mult_modifier = { light_cavalry_screen_mult = 0.01 } #
+dol_augment_light_cavalry_toughness_mult_modifier = { light_cavalry_toughness_mult = 0.01 } #
+dol_augment_heavy_cavalry_damage_mult_modifier = { heavy_cavalry_damage_mult = 0.01 } #
+dol_augment_heavy_cavalry_screen_mult_modifier = { heavy_cavalry_screen_mult = 0.01 } #
+dol_augment_heavy_cavalry_toughness_mult_modifier = { heavy_cavalry_toughness_mult = 0.01 } #
+dol_augment_archer_cavalry_damage_mult_modifier = { archer_cavalry_damage_mult = 0.01 } #
+dol_augment_archer_cavalry_screen_mult_modifier = { archer_cavalry_screen_mult = 0.01 } #
+dol_augment_archer_cavalry_toughness_mult_modifier = { archer_cavalry_toughness_mult = 0.01 } #
+dol_augment_camel_cavalry_damage_mult_modifier = { camel_cavalry_damage_mult = 0.01 } #
+dol_augment_camel_cavalry_screen_mult_modifier = { camel_cavalry_screen_mult = 0.01 } #
+dol_augment_camel_cavalry_toughness_mult_modifier = { camel_cavalry_toughness_mult = 0.01 } # 
+dol_augment_elephant_cavalry_damage_mult_modifier = { elephant_cavalry_damage_mult = 0.01 } # 
+dol_augment_elephant_cavalry_screen_mult_modifier = { elephant_cavalry_screen_mult = 0.01 } # 
+dol_augment_elephant_cavalry_toughness_mult_modifier = { elephant_cavalry_toughness_mult = 0.01 } # 
+dol_augment_skirmishers_damage_mult_modifier = { skirmishers_damage_mult = 0.01 } # 
+dol_augment_skirmishers_screen_mult_modifier = { skirmishers_screen_mult = 0.01 } # 
+dol_augment_skirmishers_toughness_mult_modifier = { skirmishers_toughness_mult = 0.01 } # 
+dol_augment_gunpowder_damage_mult_modifier = { gunpowder_damage_mult = 0.01 } # 
+dol_augment_gunpowder_screen_mult_modifier = { gunpowder_screen_mult = 0.01 } # 
+dol_augment_gunpowder_toughness_mult_modifier = { gunpowder_toughness_mult = 0.01 } # 
+
+dol_augment_nomad_holding_build_speed_modifier = { nomad_holding_build_speed = -0.025 } # 
+dol_augment_herder_holding_build_speed_modifier = { herder_holding_build_speed = -0.025 } # 
+dol_augment_temple_citadel_holding_build_speed_modifier = { temple_citadel_holding_build_speed = -0.025 } # 
+
+dol_augment_courtly_different_faith_opinion_modifier = { courtly_different_faith_opinion = 2 } # 
+dol_augment_courtly_same_faith_opinion_modifier = { courtly_same_faith_opinion = 2 } # 
+dol_augment_courtly_different_culture_opinion_modifier = { courtly_different_culture_opinion = 2 } # 
+dol_augment_courtly_tax_contribution_add_modifier = { courtly_tax_contribution_add = 0.02 } # 
+dol_augment_courtly_levy_contribution_add_modifier = { courtly_levy_contribution_add = 0.025 } # 
+dol_augment_courtly_same_culture_opinion_modifier = { courtly_same_culture_opinion = 2 } # 
+dol_augment_glory_hound_different_faith_opinion_modifier = { glory_hound_different_faith_opinion = 2 } # 
+dol_augment_glory_hound_same_faith_opinion_modifier = { glory_hound_same_faith_opinion = 2 } # 
+dol_augment_glory_hound_different_culture_opinion_modifier = { glory_hound_different_culture_opinion = 2 } # 
+dol_augment_glory_hound_tax_contribution_add_modifier = { glory_hound_tax_contribution_add = 0.02 } # 
+dol_augment_glory_hound_levy_contribution_add_modifier = { glory_hound_levy_contribution_add = 0.025 } # 
+dol_augment_glory_hound_same_culture_opinion_modifier = { glory_hound_same_culture_opinion = 2 } # 
+dol_augment_parochial_different_faith_opinion_modifier = { parochial_different_faith_opinion = 2 } # 
+dol_augment_parochial_same_faith_opinion_modifier = { parochial_same_faith_opinion = 2 } # 
+dol_augment_parochial_different_culture_opinion_modifier = { parochial_different_culture_opinion = 2 } # 
+dol_augment_parochial_tax_contribution_add_modifier = { parochial_tax_contribution_add = 0.02 } # 
+dol_augment_parochial_levy_contribution_add_modifier = { parochial_levy_contribution_add = 0.025 } # 
+dol_augment_parochial_same_culture_opinion_modifier = { parochial_same_culture_opinion = 2 } # 
+dol_augment_zealot_different_faith_opinion_modifier = { zealot_different_faith_opinion = 2 } # 
+dol_augment_zealot_same_faith_opinion_modifier = { zealot_same_faith_opinion = 2 } # 
+dol_augment_zealot_different_culture_opinion_modifier = { zealot_different_culture_opinion = 2 } # 
+dol_augment_zealot_tax_contribution_add_modifier = { zealot_tax_contribution_add = 0.02 } # 
+dol_augment_zealot_levy_contribution_add_modifier = { zealot_levy_contribution_add = 0.025 } # 
+dol_augment_zealot_same_culture_opinion_modifier = { zealot_same_culture_opinion = 2 } # 
+dol_augment_minority_different_faith_opinion_modifier = { minority_different_faith_opinion = 2 } # 
+dol_augment_minority_same_faith_opinion_modifier = { minority_same_faith_opinion = 2 } # 
+dol_augment_minority_different_culture_opinion_modifier = { minority_different_culture_opinion = 2 } # 
+dol_augment_minority_tax_contribution_add_modifier = { minority_tax_contribution_add = 0.02 } # 
+dol_augment_minority_levy_contribution_add_modifier = { minority_levy_contribution_add = 0.025 } # 
+dol_augment_minority_same_culture_opinion_modifier = { minority_same_culture_opinion = 2 } # 
+dol_augment_barons_and_minor_landholders_different_faith_opinion_modifier = { barons_and_minor_landholders_different_faith_opinion = 2 } # 
+dol_augment_barons_and_minor_landholders_same_faith_opinion_modifier = { barons_and_minor_landholders_same_faith_opinion = 2 } # 
+dol_augment_barons_and_minor_landholders_different_culture_opinion_modifier = { barons_and_minor_landholders_different_culture_opinion = 2 } # 
+dol_augment_barons_and_minor_landholders_tax_contribution_add_modifier = { barons_and_minor_landholders_tax_contribution_add = 0.02 } # 
+dol_augment_barons_and_minor_landholders_levy_contribution_add_modifier = { barons_and_minor_landholders_levy_contribution_add = 0.025 } # 
+dol_augment_barons_and_minor_landholders_same_culture_opinion_modifier = { barons_and_minor_landholders_same_culture_opinion = 2 } # 
+dol_augment_belligerent_different_faith_opinion_modifier = { belligerent_different_faith_opinion = 2 } # 
+dol_augment_belligerent_same_faith_opinion_modifier = { belligerent_same_faith_opinion = 2 } # 
+dol_augment_belligerent_different_culture_opinion_modifier = { belligerent_different_culture_opinion = 2 } # 
+dol_augment_belligerent_tax_contribution_add_modifier = { belligerent_tax_contribution_add = 0.02 } # 
+dol_augment_belligerent_levy_contribution_add_modifier = { belligerent_levy_contribution_add = 0.025 } # 
+dol_augment_belligerent_same_culture_opinion_modifier = { belligerent_same_culture_opinion = 2 } # 
+# dol_augment_courtly_prestige_contribution_add_modifier = { courtly_prestige_contribution_add = 0.02 }
+# dol_augment_courtly_prestige_contribution_mult_modifier = { courtly_prestige_contribution_mult = 0.025 }
+# dol_augment_glory_hound_prestige_contribution_add_modifier = { glory_hound_prestige_contribution_add = 0.02 }
+# dol_augment_glory_hound_prestige_contribution_mult_modifier = { glory_hound_prestige_contribution_mult = 0.025 }
+# dol_augment_parochial_prestige_contribution_add_modifier = { parochial_prestige_contribution_add = 0.02 }
+# dol_augment_parochial_prestige_contribution_mult_modifier = { parochial_prestige_contribution_mult = 0.025 }
+# dol_augment_zealot_prestige_contribution_add_modifier = { zealot_prestige_contribution_add = 0.02 }
+# dol_augment_zealot_prestige_contribution_mult_modifier = { zealot_prestige_contribution_mult = 0.025 }
+# dol_augment_minority_prestige_contribution_add_modifier = { minority_prestige_contribution_add = 0.02 }
+# dol_augment_minority_prestige_contribution_mult_modifier = { minority_prestige_contribution_mult = 0.025 }
+# dol_augment_barons_and_minor_landholders_prestige_contribution_add_modifier = { barons_and_minor_landholders_prestige_contribution_add = 0.02 }
+# dol_augment_barons_and_minor_landholders_prestige_contribution_mult_modifier = { barons_and_minor_landholders_prestige_contribution_mult = 0.025 }
+# dol_augment_belligerent_prestige_contribution_add_modifier = { belligerent_prestige_contribution_add = 0.02 }
+# dol_augment_belligerent_prestige_contribution_mult_modifier = { belligerent_prestige_contribution_mult = 0.025 }
+
+# dol_augment_heavy_infantry_siege_value_add_modifier = { heavy_infantry_siege_value_add = 0.1 }
+# dol_augment_heavy_infantry_siege_value_mult_modifier = { heavy_infantry_siege_value_mult = 0.02 }
+# dol_augment_pikemen_siege_value_add_modifier = { pikemen_siege_value_add = 0.1 }
+# dol_augment_pikemen_siege_value_mult_modifier = { pikemen_siege_value_mult = 0.02 }
+# dol_augment_archers_siege_value_add_modifier = { archers_siege_value_add = 0.1 }
+# dol_augment_archers_siege_value_mult_modifier = { archers_siege_value_mult = 0.02 }
+# dol_augment_light_cavalry_siege_value_add_modifier = { light_cavalry_siege_value_add = 0.1 }
+# dol_augment_light_cavalry_siege_value_mult_modifier = { light_cavalry_siege_value_mult = 0.02 }
+# dol_augment_heavy_cavalry_siege_value_add_modifier = { heavy_cavalry_siege_value_add = 0.1 }
+# dol_augment_heavy_cavalry_siege_value_mult_modifier = { heavy_cavalry_siege_value_mult = 0.02 }
+# dol_augment_archer_cavalry_siege_value_add_modifier = { archer_cavalry_siege_value_add = 0.1 }
+# dol_augment_archer_cavalry_siege_value_mult_modifier = { archer_cavalry_siege_value_mult = 0.02 }
+# dol_augment_camel_cavalry_siege_value_add_modifier = { camel_cavalry_siege_value_add = 0.1 }
+# dol_augment_camel_cavalry_siege_value_mult_modifier = { camel_cavalry_siege_value_mult = 0.02 }
+# dol_augment_elephant_cavalry_siege_value_add_modifier = { elephant_cavalry_siege_value_add = 0.1 }
+# dol_augment_elephant_cavalry_siege_value_mult_modifier = { elephant_cavalry_siege_value_mult = 0.02 }
+# dol_augment_skirmishers_siege_value_add_modifier = { skirmishers_siege_value_add = 0.1 }
+# dol_augment_skirmishers_siege_value_mult_modifier = { skirmishers_siege_value_mult = 0.02 }
+# dol_augment_gunpowder_siege_value_add_modifier = { gunpowder_siege_value_add = 0.1 }
+# dol_augment_gunpowder_siege_value_mult_modifier = { gunpowder_siege_value_mult = 0.02 }
+# dol_augment_siege_weapon_maintenance_mult_modifier = { siege_weapon_maintenance_mult = -0.025 }
+# dol_augment_men_at_arms_recruitment_cost_modifier = { men_at_arms_recruitment_cost = -0.025 }
+
+# dol_augment_liege_opinion_modifier = { liege_opinion = 2 }
+# dol_augment_vassal_prestige_contribution_mult_modifier = { vassal_prestige_contribution_mult = 0.02 }
+ # dol_augment_character_travel_speed_mult_modifier = { character_travel_speed_mult = 0.025 }
+ # dol_augment_same_heritage_county_advantage_add_modifier = { same_heritage_county_advantage_add = 1 }
+ # dol_augment_courting_enemy_scheme_phase_duration_add_modifier = { courting_enemy_scheme_phase_duration_add = 5 }
+ # dol_augment_befriend_enemy_scheme_phase_duration_add_modifier = { befriend_enemy_scheme_phase_duration_add = 5 }
+ # dol_augment_seduce_enemy_scheme_phase_duration_add_modifier = { seduce_enemy_scheme_phase_duration_add = 5 }
+# dol_augment_enemy_personal_scheme_phase_duration_add_modifier = { enemy_personal_scheme_phase_duration_add = 5 } #
+
+dol_augment_plains_attrition_mult_modifier = { plains_attrition_mult = -0.01 } #
+dol_augment_plains_construction_prestige_cost_modifier = { plains_construction_prestige_cost = -0.01 } # 
+dol_augment_plains_holding_construction_gold_cost_modifier = { plains_holding_construction_gold_cost = -0.01 } # 
+dol_augment_plains_max_combat_roll_modifier = { plains_max_combat_roll = 1 } #
+dol_augment_plains_supply_limit_mult_modifier = { plains_supply_limit_mult = 0.02 } #
+# dol_augment_plains_construction_piety_cost_modifier = { plains_construction_piety_cost = -0.01 }
+dol_augment_plains_supply_limit_modifier = { plains_supply_limit = 200 } #
+# dol_augment_plains_holding_construction_piety_cost_modifier = { plains_holding_construction_piety_cost = -0.01 }
+dol_augment_plains_construction_gold_cost_modifier = { plains_construction_gold_cost = -0.01 } # 
+dol_augment_plains_prosperity_growth_factor_modifier = { plains_prosperity_growth_factor = 0.04 } # 
+dol_augment_plains_provisions_use_mult_modifier = { plains_provisions_use_mult = -0.02 } # 
+dol_augment_plains_holding_construction_prestige_cost_modifier = { plains_holding_construction_prestige_cost = -0.01 } # 
+# dol_augment_plains_prosperity_growth_modifier = { plains_prosperity_growth = 0.01 } # 
+dol_augment_plains_travel_danger_modifier = { plains_travel_danger = -4 } #
+dol_augment_plains_tax_mult_modifier = { plains_tax_mult = 0.02 } # 
+dol_augment_plains_levy_size_modifier = { plains_levy_size = 0.02 } #
+dol_augment_plains_min_combat_roll_modifier = { plains_min_combat_roll = 1 } #
+
+# dol_augment_coastal_sea_attrition_mult_modifier = { coastal_sea_attrition_mult = -0.01 } #
+# dol_augment_coastal_sea_construction_prestige_cost_modifier = { coastal_sea_construction_prestige_cost = -0.01 } # 
+# dol_augment_coastal_sea_holding_construction_gold_cost_modifier = { coastal_sea_holding_construction_gold_cost = -0.01 } # 
+# dol_augment_coastal_sea_max_combat_roll_modifier = { coastal_sea_max_combat_roll = 1 } #
+# dol_augment_coastal_sea_supply_limit_mult_modifier = { coastal_sea_supply_limit_mult = 0.02 } #
+# dol_augment_coastal_sea_construction_piety_cost_modifier = { coastal_sea_construction_piety_cost = -0.01 }
+# dol_augment_coastal_sea_supply_limit_modifier = { coastal_sea_supply_limit = 200 } #
+# dol_augment_coastal_sea_holding_construction_piety_cost_modifier = { coastal_sea_holding_construction_piety_cost = -0.01 }
+# dol_augment_coastal_sea_construction_gold_cost_modifier = { coastal_sea_construction_gold_cost = -0.01 } # 
+# dol_augment_coastal_sea_prosperity_growth_factor_modifier = { coastal_sea_prosperity_growth_factor = 0.04 } # 
+# dol_augment_coastal_sea_provisions_use_mult_modifier = { coastal_sea_provisions_use_mult = -0.02 } # 
+# dol_augment_coastal_sea_holding_construction_prestige_cost_modifier = { coastal_sea_holding_construction_prestige_cost = -0.01 } # 
+# dol_augment_coastal_sea_prosperity_growth_modifier = { coastal_sea_prosperity_growth = 0.01 } # 
+# dol_augment_coastal_sea_travel_danger_modifier = { coastal_sea_travel_danger = -4 } #
+# dol_augment_coastal_sea_tax_mult_modifier = { coastal_sea_tax_mult = 0.02 } # 
+# dol_augment_coastal_sea_levy_size_modifier = { coastal_sea_levy_size = 0.02 } #
+# dol_augment_coastal_sea_min_combat_roll_modifier = { coastal_sea_min_combat_roll = 1 } #
+
+dol_augment_farmlands_attrition_mult_modifier = { farmlands_attrition_mult = -0.01 } #
+dol_augment_farmlands_construction_prestige_cost_modifier = { farmlands_construction_prestige_cost = -0.01 } # 
+dol_augment_farmlands_holding_construction_gold_cost_modifier = { farmlands_holding_construction_gold_cost = -0.01 } # 
+dol_augment_farmlands_max_combat_roll_modifier = { farmlands_max_combat_roll = 1 } #
+dol_augment_farmlands_supply_limit_mult_modifier = { farmlands_supply_limit_mult = 0.02 } #
+# dol_augment_farmlands_construction_piety_cost_modifier = { farmlands_construction_piety_cost = -0.01 }
+dol_augment_farmlands_supply_limit_modifier = { farmlands_supply_limit = 200 } #
+# dol_augment_farmlands_holding_construction_piety_cost_modifier = { farmlands_holding_construction_piety_cost = -0.01 }
+dol_augment_farmlands_construction_gold_cost_modifier = { farmlands_construction_gold_cost = -0.01 } # 
+dol_augment_farmlands_prosperity_growth_factor_modifier = { farmlands_prosperity_growth_factor = 0.04 } # 
+dol_augment_farmlands_provisions_use_mult_modifier = { farmlands_provisions_use_mult = -0.02 } # 
+dol_augment_farmlands_holding_construction_prestige_cost_modifier = { farmlands_holding_construction_prestige_cost = -0.01 } # 
+# dol_augment_farmlands_prosperity_growth_modifier = { farmlands_prosperity_growth = 0.01 } # 
+dol_augment_farmlands_travel_danger_modifier = { farmlands_travel_danger = -4 } #
+dol_augment_farmlands_tax_mult_modifier = { farmlands_tax_mult = 0.02 } # 
+dol_augment_farmlands_levy_size_modifier = { farmlands_levy_size = 0.02 } #
+dol_augment_farmlands_min_combat_roll_modifier = { farmlands_min_combat_roll = 1 } #
+
+dol_augment_hills_attrition_mult_modifier = { hills_attrition_mult = -0.01 } #
+dol_augment_hills_construction_prestige_cost_modifier = { hills_construction_prestige_cost = -0.01 } # 
+dol_augment_hills_holding_construction_gold_cost_modifier = { hills_holding_construction_gold_cost = -0.01 } # 
+dol_augment_hills_max_combat_roll_modifier = { hills_max_combat_roll = 1 } #
+dol_augment_hills_supply_limit_mult_modifier = { hills_supply_limit_mult = 0.02 } #
+# dol_augment_hills_construction_piety_cost_modifier = { hills_construction_piety_cost = -0.01 }
+dol_augment_hills_supply_limit_modifier = { hills_supply_limit = 200 } #
+# dol_augment_hills_holding_construction_piety_cost_modifier = { hills_holding_construction_piety_cost = -0.01 }
+dol_augment_hills_construction_gold_cost_modifier = { hills_construction_gold_cost = -0.01 } # 
+dol_augment_hills_prosperity_growth_factor_modifier = { hills_prosperity_growth_factor = 0.04 } # 
+dol_augment_hills_provisions_use_mult_modifier = { hills_provisions_use_mult = -0.02 } # 
+dol_augment_hills_holding_construction_prestige_cost_modifier = { hills_holding_construction_prestige_cost = -0.01 } # 
+# dol_augment_hills_prosperity_growth_modifier = { hills_prosperity_growth = 0.01 } # 
+dol_augment_hills_travel_danger_modifier = { hills_travel_danger = -4 } #
+dol_augment_hills_tax_mult_modifier = { hills_tax_mult = 0.02 } # 
+dol_augment_hills_levy_size_modifier = { hills_levy_size = 0.02 } #
+dol_augment_hills_min_combat_roll_modifier = { hills_min_combat_roll = 1 } #
+
+dol_augment_mountains_attrition_mult_modifier = { mountains_attrition_mult = -0.01 } #
+dol_augment_mountains_construction_prestige_cost_modifier = { mountains_construction_prestige_cost = -0.01 } # 
+dol_augment_mountains_holding_construction_gold_cost_modifier = { mountains_holding_construction_gold_cost = -0.01 } # 
+dol_augment_mountains_max_combat_roll_modifier = { mountains_max_combat_roll = 1 } #
+dol_augment_mountains_supply_limit_mult_modifier = { mountains_supply_limit_mult = 0.02 } #
+# dol_augment_mountains_construction_piety_cost_modifier = { mountains_construction_piety_cost = -0.01 }
+dol_augment_mountains_supply_limit_modifier = { mountains_supply_limit = 200 } #
+# dol_augment_mountains_holding_construction_piety_cost_modifier = { mountains_holding_construction_piety_cost = -0.01 }
+dol_augment_mountains_construction_gold_cost_modifier = { mountains_construction_gold_cost = -0.01 } # 
+dol_augment_mountains_prosperity_growth_factor_modifier = { mountains_prosperity_growth_factor = 0.04 } # 
+dol_augment_mountains_provisions_use_mult_modifier = { mountains_provisions_use_mult = -0.02 } # 
+dol_augment_mountains_holding_construction_prestige_cost_modifier = { mountains_holding_construction_prestige_cost = -0.01 } # 
+# dol_augment_mountains_prosperity_growth_modifier = { mountains_prosperity_growth = 0.01 } # 
+dol_augment_mountains_travel_danger_modifier = { mountains_travel_danger = -4 } #
+dol_augment_mountains_tax_mult_modifier = { mountains_tax_mult = 0.02 } # 
+dol_augment_mountains_levy_size_modifier = { mountains_levy_size = 0.02 } #
+dol_augment_mountains_min_combat_roll_modifier = { mountains_min_combat_roll = 1 } #
+
+dol_augment_desert_attrition_mult_modifier = { desert_attrition_mult = -0.01 } #
+dol_augment_desert_construction_prestige_cost_modifier = { desert_construction_prestige_cost = -0.01 } # 
+dol_augment_desert_holding_construction_gold_cost_modifier = { desert_holding_construction_gold_cost = -0.01 } # 
+dol_augment_desert_max_combat_roll_modifier = { desert_max_combat_roll = 1 } #
+dol_augment_desert_supply_limit_mult_modifier = { desert_supply_limit_mult = 0.02 } #
+# dol_augment_desert_construction_piety_cost_modifier = { desert_construction_piety_cost = -0.01 }
+dol_augment_desert_supply_limit_modifier = { desert_supply_limit = 200 } #
+# dol_augment_desert_holding_construction_piety_cost_modifier = { desert_holding_construction_piety_cost = -0.01 }
+dol_augment_desert_construction_gold_cost_modifier = { desert_construction_gold_cost = -0.01 } # 
+dol_augment_desert_prosperity_growth_factor_modifier = { desert_prosperity_growth_factor = 0.04 } # 
+dol_augment_desert_provisions_use_mult_modifier = { desert_provisions_use_mult = -0.02 } # 
+dol_augment_desert_holding_construction_prestige_cost_modifier = { desert_holding_construction_prestige_cost = -0.01 } # 
+# dol_augment_desert_prosperity_growth_modifier = { desert_prosperity_growth = 0.01 } # 
+dol_augment_desert_travel_danger_modifier = { desert_travel_danger = -4 } #
+dol_augment_desert_tax_mult_modifier = { desert_tax_mult = 0.02 } # 
+dol_augment_desert_levy_size_modifier = { desert_levy_size = 0.02 } #
+dol_augment_desert_min_combat_roll_modifier = { desert_min_combat_roll = 1 } #
+
+dol_augment_desert_mountains_attrition_mult_modifier = { desert_mountains_attrition_mult = -0.01 } #
+dol_augment_desert_mountains_construction_prestige_cost_modifier = { desert_mountains_construction_prestige_cost = -0.01 } # 
+dol_augment_desert_mountains_holding_construction_gold_cost_modifier = { desert_mountains_holding_construction_gold_cost = -0.01 } # 
+dol_augment_desert_mountains_max_combat_roll_modifier = { desert_mountains_max_combat_roll = 1 } #
+dol_augment_desert_mountains_supply_limit_mult_modifier = { desert_mountains_supply_limit_mult = 0.02 } #
+# dol_augment_desert_mountains_construction_piety_cost_modifier = { desert_mountains_construction_piety_cost = -0.01 }
+dol_augment_desert_mountains_supply_limit_modifier = { desert_mountains_supply_limit = 200 } #
+# dol_augment_desert_mountains_holding_construction_piety_cost_modifier = { desert_mountains_holding_construction_piety_cost = -0.01 }
+dol_augment_desert_mountains_construction_gold_cost_modifier = { desert_mountains_construction_gold_cost = -0.01 } # 
+dol_augment_desert_mountains_prosperity_growth_factor_modifier = { desert_mountains_prosperity_growth_factor = 0.04 } # 
+dol_augment_desert_mountains_provisions_use_mult_modifier = { desert_mountains_provisions_use_mult = -0.02 } # 
+dol_augment_desert_mountains_holding_construction_prestige_cost_modifier = { desert_mountains_holding_construction_prestige_cost = -0.01 } # 
+# dol_augment_desert_mountains_prosperity_growth_modifier = { desert_mountains_prosperity_growth = 0.01 } # 
+dol_augment_desert_mountains_travel_danger_modifier = { desert_mountains_travel_danger = -4 } #
+dol_augment_desert_mountains_tax_mult_modifier = { desert_mountains_tax_mult = 0.02 } # 
+dol_augment_desert_mountains_levy_size_modifier = { desert_mountains_levy_size = 0.02 } #
+dol_augment_desert_mountains_min_combat_roll_modifier = { desert_mountains_min_combat_roll = 1 } #
+
+dol_augment_oasis_attrition_mult_modifier = { oasis_attrition_mult = -0.01 } #
+dol_augment_oasis_construction_prestige_cost_modifier = { oasis_construction_prestige_cost = -0.01 } # 
+dol_augment_oasis_holding_construction_gold_cost_modifier = { oasis_holding_construction_gold_cost = -0.01 } # 
+dol_augment_oasis_max_combat_roll_modifier = { oasis_max_combat_roll = 1 } #
+dol_augment_oasis_supply_limit_mult_modifier = { oasis_supply_limit_mult = 0.02 } #
+# dol_augment_oasis_construction_piety_cost_modifier = { oasis_construction_piety_cost = -0.01 }
+dol_augment_oasis_supply_limit_modifier = { oasis_supply_limit = 200 } #
+# dol_augment_oasis_holding_construction_piety_cost_modifier = { oasis_holding_construction_piety_cost = -0.01 }
+dol_augment_oasis_construction_gold_cost_modifier = { oasis_construction_gold_cost = -0.01 } # 
+dol_augment_oasis_prosperity_growth_factor_modifier = { oasis_prosperity_growth_factor = 0.04 } # 
+dol_augment_oasis_provisions_use_mult_modifier = { oasis_provisions_use_mult = -0.02 } # 
+dol_augment_oasis_holding_construction_prestige_cost_modifier = { oasis_holding_construction_prestige_cost = -0.01 } # 
+# dol_augment_oasis_prosperity_growth_modifier = { oasis_prosperity_growth = 0.01 } # 
+dol_augment_oasis_travel_danger_modifier = { oasis_travel_danger = -4 } #
+dol_augment_oasis_tax_mult_modifier = { oasis_tax_mult = 0.02 } # 
+dol_augment_oasis_levy_size_modifier = { oasis_levy_size = 0.02 } #
+dol_augment_oasis_min_combat_roll_modifier = { oasis_min_combat_roll = 1 } #
+
+dol_augment_jungle_attrition_mult_modifier = { jungle_attrition_mult = -0.01 } #
+dol_augment_jungle_construction_prestige_cost_modifier = { jungle_construction_prestige_cost = -0.01 } # 
+dol_augment_jungle_holding_construction_gold_cost_modifier = { jungle_holding_construction_gold_cost = -0.01 } # 
+dol_augment_jungle_max_combat_roll_modifier = { jungle_max_combat_roll = 1 } #
+dol_augment_jungle_supply_limit_mult_modifier = { jungle_supply_limit_mult = 0.02 } #
+# dol_augment_jungle_construction_piety_cost_modifier = { jungle_construction_piety_cost = -0.01 }
+dol_augment_jungle_supply_limit_modifier = { jungle_supply_limit = 200 } #
+# dol_augment_jungle_holding_construction_piety_cost_modifier = { jungle_holding_construction_piety_cost = -0.01 }
+dol_augment_jungle_construction_gold_cost_modifier = { jungle_construction_gold_cost = -0.01 } # 
+dol_augment_jungle_prosperity_growth_factor_modifier = { jungle_prosperity_growth_factor = 0.04 } # 
+dol_augment_jungle_provisions_use_mult_modifier = { jungle_provisions_use_mult = -0.02 } # 
+dol_augment_jungle_holding_construction_prestige_cost_modifier = { jungle_holding_construction_prestige_cost = -0.01 } # 
+# dol_augment_jungle_prosperity_growth_modifier = { jungle_prosperity_growth = 0.01 } # 
+dol_augment_jungle_travel_danger_modifier = { jungle_travel_danger = -4 } #
+dol_augment_jungle_tax_mult_modifier = { jungle_tax_mult = 0.02 } # 
+dol_augment_jungle_levy_size_modifier = { jungle_levy_size = 0.02 } #
+dol_augment_jungle_min_combat_roll_modifier = { jungle_min_combat_roll = 1 } #
+
+dol_augment_forest_attrition_mult_modifier = { forest_attrition_mult = -0.01 } #
+dol_augment_forest_construction_prestige_cost_modifier = { forest_construction_prestige_cost = -0.01 } # 
+dol_augment_forest_holding_construction_gold_cost_modifier = { forest_holding_construction_gold_cost = -0.01 } # 
+dol_augment_forest_max_combat_roll_modifier = { forest_max_combat_roll = 1 } #
+dol_augment_forest_supply_limit_mult_modifier = { forest_supply_limit_mult = 0.02 } #
+# dol_augment_forest_construction_piety_cost_modifier = { forest_construction_piety_cost = -0.01 }
+dol_augment_forest_supply_limit_modifier = { forest_supply_limit = 200 } #
+# dol_augment_forest_holding_construction_piety_cost_modifier = { forest_holding_construction_piety_cost = -0.01 }
+dol_augment_forest_construction_gold_cost_modifier = { forest_construction_gold_cost = -0.01 } # 
+dol_augment_forest_prosperity_growth_factor_modifier = { forest_prosperity_growth_factor = 0.04 } # 
+dol_augment_forest_provisions_use_mult_modifier = { forest_provisions_use_mult = -0.02 } # 
+dol_augment_forest_holding_construction_prestige_cost_modifier = { forest_holding_construction_prestige_cost = -0.01 } # 
+# dol_augment_forest_prosperity_growth_modifier = { forest_prosperity_growth = 0.01 } # 
+dol_augment_forest_travel_danger_modifier = { forest_travel_danger = -4 } #
+dol_augment_forest_tax_mult_modifier = { forest_tax_mult = 0.02 } # 
+dol_augment_forest_levy_size_modifier = { forest_levy_size = 0.02 } #
+dol_augment_forest_min_combat_roll_modifier = { forest_min_combat_roll = 1 } #
+
+dol_augment_taiga_attrition_mult_modifier = { taiga_attrition_mult = -0.01 } #
+dol_augment_taiga_construction_prestige_cost_modifier = { taiga_construction_prestige_cost = -0.01 } # 
+dol_augment_taiga_holding_construction_gold_cost_modifier = { taiga_holding_construction_gold_cost = -0.01 } # 
+dol_augment_taiga_max_combat_roll_modifier = { taiga_max_combat_roll = 1 } #
+dol_augment_taiga_supply_limit_mult_modifier = { taiga_supply_limit_mult = 0.02 } #
+# dol_augment_taiga_construction_piety_cost_modifier = { taiga_construction_piety_cost = -0.01 }
+dol_augment_taiga_supply_limit_modifier = { taiga_supply_limit = 200 } #
+# dol_augment_taiga_holding_construction_piety_cost_modifier = { taiga_holding_construction_piety_cost = -0.01 }
+dol_augment_taiga_construction_gold_cost_modifier = { taiga_construction_gold_cost = -0.01 } # 
+dol_augment_taiga_prosperity_growth_factor_modifier = { taiga_prosperity_growth_factor = 0.04 } # 
+dol_augment_taiga_provisions_use_mult_modifier = { taiga_provisions_use_mult = -0.02 } # 
+dol_augment_taiga_holding_construction_prestige_cost_modifier = { taiga_holding_construction_prestige_cost = -0.01 } # 
+# dol_augment_taiga_prosperity_growth_modifier = { taiga_prosperity_growth = 0.01 } # 
+dol_augment_taiga_travel_danger_modifier = { taiga_travel_danger = -4 } #
+dol_augment_taiga_tax_mult_modifier = { taiga_tax_mult = 0.02 } # 
+dol_augment_taiga_levy_size_modifier = { taiga_levy_size = 0.02 } #
+dol_augment_taiga_min_combat_roll_modifier = { taiga_min_combat_roll = 1 } #
+
+dol_augment_wetlands_attrition_mult_modifier = { wetlands_attrition_mult = -0.01 } #
+dol_augment_wetlands_construction_prestige_cost_modifier = { wetlands_construction_prestige_cost = -0.01 } # 
+dol_augment_wetlands_holding_construction_gold_cost_modifier = { wetlands_holding_construction_gold_cost = -0.01 } # 
+dol_augment_wetlands_max_combat_roll_modifier = { wetlands_max_combat_roll = 1 } #
+dol_augment_wetlands_supply_limit_mult_modifier = { wetlands_supply_limit_mult = 0.02 } #
+# dol_augment_wetlands_construction_piety_cost_modifier = { wetlands_construction_piety_cost = -0.01 }
+dol_augment_wetlands_supply_limit_modifier = { wetlands_supply_limit = 200 } #
+# dol_augment_wetlands_holding_construction_piety_cost_modifier = { wetlands_holding_construction_piety_cost = -0.01 }
+dol_augment_wetlands_construction_gold_cost_modifier = { wetlands_construction_gold_cost = -0.01 } # 
+dol_augment_wetlands_prosperity_growth_factor_modifier = { wetlands_prosperity_growth_factor = 0.04 } # 
+dol_augment_wetlands_provisions_use_mult_modifier = { wetlands_provisions_use_mult = -0.02 } # 
+dol_augment_wetlands_holding_construction_prestige_cost_modifier = { wetlands_holding_construction_prestige_cost = -0.01 } # 
+# dol_augment_wetlands_prosperity_growth_modifier = { wetlands_prosperity_growth = 0.01 } # 
+dol_augment_wetlands_travel_danger_modifier = { wetlands_travel_danger = -4 } #
+dol_augment_wetlands_tax_mult_modifier = { wetlands_tax_mult = 0.02 } # 
+dol_augment_wetlands_levy_size_modifier = { wetlands_levy_size = 0.02 } #
+dol_augment_wetlands_min_combat_roll_modifier = { wetlands_min_combat_roll = 1 } #
+
+dol_augment_steppe_attrition_mult_modifier = { steppe_attrition_mult = -0.01 } #
+dol_augment_steppe_construction_prestige_cost_modifier = { steppe_construction_prestige_cost = -0.01 } # 
+dol_augment_steppe_holding_construction_gold_cost_modifier = { steppe_holding_construction_gold_cost = -0.01 } # 
+dol_augment_steppe_max_combat_roll_modifier = { steppe_max_combat_roll = 1 } #
+dol_augment_steppe_supply_limit_mult_modifier = { steppe_supply_limit_mult = 0.02 } #
+# dol_augment_steppe_construction_piety_cost_modifier = { steppe_construction_piety_cost = -0.01 }
+dol_augment_steppe_supply_limit_modifier = { steppe_supply_limit = 200 } #
+# dol_augment_steppe_holding_construction_piety_cost_modifier = { steppe_holding_construction_piety_cost = -0.01 }
+dol_augment_steppe_construction_gold_cost_modifier = { steppe_construction_gold_cost = -0.01 } # 
+dol_augment_steppe_prosperity_growth_factor_modifier = { steppe_prosperity_growth_factor = 0.04 } # 
+dol_augment_steppe_provisions_use_mult_modifier = { steppe_provisions_use_mult = -0.02 } # 
+dol_augment_steppe_holding_construction_prestige_cost_modifier = { steppe_holding_construction_prestige_cost = -0.01 } # 
+# dol_augment_steppe_prosperity_growth_modifier = { steppe_prosperity_growth = 0.01 } # 
+dol_augment_steppe_travel_danger_modifier = { steppe_travel_danger = -4 } #
+dol_augment_steppe_tax_mult_modifier = { steppe_tax_mult = 0.02 } # 
+dol_augment_steppe_levy_size_modifier = { steppe_levy_size = 0.02 } #
+dol_augment_steppe_min_combat_roll_modifier = { steppe_min_combat_roll = 1 } #
+
+dol_augment_floodplains_attrition_mult_modifier = { floodplains_attrition_mult = -0.01 } #
+dol_augment_floodplains_construction_prestige_cost_modifier = { floodplains_construction_prestige_cost = -0.01 } # 
+dol_augment_floodplains_holding_construction_gold_cost_modifier = { floodplains_holding_construction_gold_cost = -0.01 } # 
+dol_augment_floodplains_max_combat_roll_modifier = { floodplains_max_combat_roll = 1 } #
+dol_augment_floodplains_supply_limit_mult_modifier = { floodplains_supply_limit_mult = 0.02 } #
+# dol_augment_floodplains_construction_piety_cost_modifier = { floodplains_construction_piety_cost = -0.01 }
+dol_augment_floodplains_supply_limit_modifier = { floodplains_supply_limit = 200 } #
+# dol_augment_floodplains_holding_construction_piety_cost_modifier = { floodplains_holding_construction_piety_cost = -0.01 }
+dol_augment_floodplains_construction_gold_cost_modifier = { floodplains_construction_gold_cost = -0.01 } # 
+dol_augment_floodplains_prosperity_growth_factor_modifier = { floodplains_prosperity_growth_factor = 0.04 } # 
+dol_augment_floodplains_provisions_use_mult_modifier = { floodplains_provisions_use_mult = -0.02 } # 
+dol_augment_floodplains_holding_construction_prestige_cost_modifier = { floodplains_holding_construction_prestige_cost = -0.01 } # 
+# dol_augment_floodplains_prosperity_growth_modifier = { floodplains_prosperity_growth = 0.01 } # 
+dol_augment_floodplains_travel_danger_modifier = { floodplains_travel_danger = -4 } #
+dol_augment_floodplains_tax_mult_modifier = { floodplains_tax_mult = 0.02 } # 
+dol_augment_floodplains_levy_size_modifier = { floodplains_levy_size = 0.02 } #
+dol_augment_floodplains_min_combat_roll_modifier = { floodplains_min_combat_roll = 1 } #
+
+dol_augment_drylands_attrition_mult_modifier = { drylands_attrition_mult = -0.01 } #
+dol_augment_drylands_construction_prestige_cost_modifier = { drylands_construction_prestige_cost = -0.01 } # 
+dol_augment_drylands_holding_construction_gold_cost_modifier = { drylands_holding_construction_gold_cost = -0.01 } # 
+dol_augment_drylands_max_combat_roll_modifier = { drylands_max_combat_roll = 1 } #
+dol_augment_drylands_supply_limit_mult_modifier = { drylands_supply_limit_mult = 0.02 } #
+# dol_augment_drylands_construction_piety_cost_modifier = { drylands_construction_piety_cost = -0.01 }
+dol_augment_drylands_supply_limit_modifier = { drylands_supply_limit = 200 } #
+# dol_augment_drylands_holding_construction_piety_cost_modifier = { drylands_holding_construction_piety_cost = -0.01 }
+dol_augment_drylands_construction_gold_cost_modifier = { drylands_construction_gold_cost = -0.01 } # 
+dol_augment_drylands_prosperity_growth_factor_modifier = { drylands_prosperity_growth_factor = 0.04 } # 
+dol_augment_drylands_provisions_use_mult_modifier = { drylands_provisions_use_mult = -0.02 } # 
+dol_augment_drylands_holding_construction_prestige_cost_modifier = { drylands_holding_construction_prestige_cost = -0.01 } # 
+# dol_augment_drylands_prosperity_growth_modifier = { drylands_prosperity_growth = 0.01 } # 
+dol_augment_drylands_travel_danger_modifier = { drylands_travel_danger = -4 } #
+dol_augment_drylands_tax_mult_modifier = { drylands_tax_mult = 0.02 } # 
+dol_augment_drylands_levy_size_modifier = { drylands_levy_size = 0.02 } #
+dol_augment_drylands_min_combat_roll_modifier = { drylands_min_combat_roll = 1 } #
+
+dol_augment_terraced_hills_attrition_mult_modifier = { terraced_hills_attrition_mult = -0.01 } #
+dol_augment_terraced_hills_construction_prestige_cost_modifier = { terraced_hills_construction_prestige_cost = -0.01 } # 
+dol_augment_terraced_hills_holding_construction_gold_cost_modifier = { terraced_hills_holding_construction_gold_cost = -0.01 } # 
+dol_augment_terraced_hills_max_combat_roll_modifier = { terraced_hills_max_combat_roll = 1 } #
+dol_augment_terraced_hills_supply_limit_mult_modifier = { terraced_hills_supply_limit_mult = 0.02 } #
+# dol_augment_terraced_hills_construction_piety_cost_modifier = { terraced_hills_construction_piety_cost = -0.01 }
+dol_augment_terraced_hills_supply_limit_modifier = { terraced_hills_supply_limit = 200 } #
+# dol_augment_terraced_hills_holding_construction_piety_cost_modifier = { terraced_hills_holding_construction_piety_cost = -0.01 }
+dol_augment_terraced_hills_construction_gold_cost_modifier = { terraced_hills_construction_gold_cost = -0.01 } # 
+dol_augment_terraced_hills_prosperity_growth_factor_modifier = { terraced_hills_prosperity_growth_factor = 0.04 } # 
+dol_augment_terraced_hills_provisions_use_mult_modifier = { terraced_hills_provisions_use_mult = -0.02 } # 
+dol_augment_terraced_hills_holding_construction_prestige_cost_modifier = { terraced_hills_holding_construction_prestige_cost = -0.01 } # 
+# dol_augment_terraced_hills_prosperity_growth_modifier = { terraced_hills_prosperity_growth = 0.01 } # 
+dol_augment_terraced_hills_travel_danger_modifier = { terraced_hills_travel_danger = -4 } #
+dol_augment_terraced_hills_tax_mult_modifier = { terraced_hills_tax_mult = 0.02 } # 
+dol_augment_terraced_hills_levy_size_modifier = { terraced_hills_levy_size = 0.02 } #
+dol_augment_terraced_hills_min_combat_roll_modifier = { terraced_hills_min_combat_roll = 1 } #
+
+# dol_augment_cowed_vassal_prestige_contribution_add_modifier = { cowed_vassal_prestige_contribution_add = 0.02 }
+# dol_augment_cowed_vassal_barter_goods_contribution_mult_modifier = { cowed_vassal_barter_goods_contribution_mult = 0.02 }
+# dol_augment_cowed_vassal_tax_contribution_mult_modifier = { cowed_vassal_tax_contribution_mult = 0.02 }
+# dol_augment_cowed_vassal_piety_contribution_mult_modifier = { cowed_vassal_piety_contribution_mult = 0.02 }
+# dol_augment_cowed_vassal_herd_contribution_add_modifier = { cowed_vassal_herd_contribution_add = 0.04 }
+# dol_augment_cowed_vassal_prestige_contribution_mult_modifier = { cowed_vassal_prestige_contribution_mult = 0.02 }
+# dol_augment_cowed_vassal_levy_contribution_add_modifier = { cowed_vassal_levy_contribution_add = 0.025 }
+# dol_augment_cowed_vassal_piety_contribution_add_modifier = { cowed_vassal_piety_contribution_add = 0.02 }
+# dol_augment_cowed_vassal_tax_contribution_add_modifier = { cowed_vassal_tax_contribution_add = 0.02 }
+# dol_augment_cowed_vassal_barter_goods_contribution_add_modifier = { cowed_vassal_barter_goods_contribution_add = 0.5 }
+# dol_augment_cowed_vassal_levy_contribution_mult_modifier = { cowed_vassal_levy_contribution_mult = 0.02 }
+# dol_augment_intimidated_vassal_prestige_contribution_add_modifier = { intimidated_vassal_prestige_contribution_add = 0.02 }
+# dol_augment_intimidated_vassal_piety_contribution_add_modifier = { intimidated_vassal_piety_contribution_add = 0.02 }
+# dol_augment_intimidated_vassal_piety_contribution_mult_modifier = { intimidated_vassal_piety_contribution_mult = 0.02 }
+# dol_augment_intimidated_vassal_levy_contribution_add_modifier = { intimidated_vassal_levy_contribution_add = 0.025 }
+# dol_augment_intimidated_vassal_tax_contribution_add_modifier = { intimidated_vassal_tax_contribution_add = 0.02 }
+# dol_augment_intimidated_vassal_prestige_contribution_mult_modifier = { intimidated_vassal_prestige_contribution_mult = 0.02 }
+# dol_augment_intimidated_vassal_barter_goods_contribution_add_modifier = { intimidated_vassal_barter_goods_contribution_add = 0.5 }
+# dol_augment_intimidated_vassal_herd_contribution_add_modifier = { intimidated_vassal_herd_contribution_add = 0.04 }
+# dol_augment_intimidated_vassal_tax_contribution_mult_modifier = { intimidated_vassal_tax_contribution_mult = 0.02 }
+# dol_augment_intimidated_vassal_barter_goods_contribution_mult_modifier = { intimidated_vassal_barter_goods_contribution_mult = 0.02 }
+# dol_augment_intimidated_vassal_levy_contribution_mult_modifier = { intimidated_vassal_levy_contribution_mult = 0.02 }
+# dol_augment_monthly_piety_gain_per_happy_powerful_vassal_mult_modifier = { monthly_piety_gain_per_happy_powerful_vassal_mult = 0.02 }
+# dol_augment_happy_powerful_vassal_prestige_contribution_mult_modifier = { happy_powerful_vassal_prestige_contribution_mult = 0.02 }
+# dol_augment_happy_powerful_vassal_herd_contribution_add_modifier = { happy_powerful_vassal_herd_contribution_add = 0.04 }
+# dol_augment_happy_powerful_vassal_barter_goods_contribution_mult_modifier = { happy_powerful_vassal_barter_goods_contribution_mult = 0.02 }
+# dol_augment_happy_powerful_vassal_piety_contribution_add_modifier = { happy_powerful_vassal_piety_contribution_add = 0.02 }
+# dol_augment_happy_powerful_vassal_tax_contribution_add_modifier = { happy_powerful_vassal_tax_contribution_add = 0.02 }
+# dol_augment_happy_powerful_vassal_prestige_contribution_add_modifier = { happy_powerful_vassal_prestige_contribution_add = 0.02 }
+# dol_augment_monthly_prestige_gain_per_happy_powerful_vassal_mult_modifier = { monthly_prestige_gain_per_happy_powerful_vassal_mult = 0.02 }
+# dol_augment_happy_powerful_vassal_piety_contribution_mult_modifier = { happy_powerful_vassal_piety_contribution_mult = 0.02 }
+# dol_augment_happy_powerful_vassal_levy_contribution_mult_modifier = { happy_powerful_vassal_levy_contribution_mult = 0.02 }
+# dol_augment_happy_powerful_vassal_levy_contribution_add_modifier = { happy_powerful_vassal_levy_contribution_add = 0.025 }
+# dol_augment_happy_powerful_vassal_barter_goods_contribution_add_modifier = { happy_powerful_vassal_barter_goods_contribution_add = 0.5 }
+
+dol_augment_enemy_personal_scheme_phase_duration_add_modifier = { enemy_personal_scheme_phase_duration_add = 5 } #
+dol_augment_enemy_political_scheme_phase_duration_add_modifier = { enemy_political_scheme_phase_duration_add = 5 } #
+dol_augment_enemy_contract_scheme_phase_duration_add_modifier = { enemy_contract_scheme_phase_duration_add = 5 } #
+
+# dol_augment_different_faith_county_opinion_mult_even_if_baron_modifier = { different_faith_county_opinion_mult_even_if_baron = -0.1 }
+# dol_augment_different_faith_county_opinion_mult_modifier = { different_faith_county_opinion_mult = -0.1 }
+# dol_augment_strife_opinion_gain_mult_modifier = { strife_opinion_gain_mult = -0.02 }
+dol_augment_dynasty_house_opinion_modifier = { dynasty_house_opinion = 2 } # 
+dol_augment_direct_vassal_opinion_modifier = { direct_vassal_opinion = 2 } # 
+dol_augment_fellow_tributary_opinion_modifier = { fellow_tributary_opinion = 2 } # 
+dol_augment_opinion_of_same_culture_modifier = { opinion_of_same_culture = 2 } # 
+dol_augment_prisoner_opinion_modifier = { prisoner_opinion = 2 } # 
+dol_augment_opinion_of_different_faith_liege_modifier = { opinion_of_different_faith_liege = 2 } # 
+dol_augment_religious_head_opinion_modifier = { religious_head_opinion = 2 } # 
+dol_augment_popular_opinion_add_modifier = { popular_opinion_add = 2 } # 
+# dol_augment_ignore_negative_opinion_of_culture_modifier = { ignore_negative_opinion_of_culture = 2 } # 
+dol_augment_twin_opinion_modifier = { twin_opinion = 2 } # 
+dol_augment_character_opinion_from_low_prowess_add_modifier = { character_opinion_from_low_prowess_add = 1 } # 
+dol_augment_suzerain_opinion_modifier = { suzerain_opinion = 2 } # 
+dol_augment_councillor_opinion_modifier = { councillor_opinion = 2 } # 
+dol_augment_guest_opinion_modifier = { guest_opinion = 2 } # 
+dol_augment_travel_companion_opinion_modifier = { travel_companion_opinion = 2 } # 
+dol_augment_religious_vassal_opinion_modifier = { religious_vassal_opinion = 2 } # 
+dol_augment_opinion_of_tributary_modifier = { opinion_of_tributary = 2 } # 
+dol_augment_courtier_opinion_modifier = { courtier_opinion = 2 } # 
+dol_augment_realm_priest_opinion_modifier = { realm_priest_opinion = 2 } # 
+dol_augment_opinion_of_vassal_modifier = { opinion_of_vassal = 2 } # 
+dol_augment_child_except_player_heir_opinion_modifier = { child_except_player_heir_opinion = 2 } # 
+dol_augment_opinion_of_male_rulers_modifier = { opinion_of_male_rulers = 2 } # 
+dol_augment_fellow_confederation_member_opinion_modifier = { fellow_confederation_member_opinion = 2 } # 
+dol_augment_fellow_vassal_opinion_modifier = { fellow_vassal_opinion = 2 } # 
+dol_augment_opinion_of_female_rulers_modifier = { opinion_of_female_rulers = 2 } # 
+dol_augment_opinion_of_same_faith_modifier = { opinion_of_same_faith = 2 } # 
+dol_augment_close_relative_opinion_modifier = { close_relative_opinion = 2 } # 
+dol_augment_different_faith_liege_opinion_modifier = { different_faith_liege_opinion = 2 } # 
+dol_augment_player_heir_opinion_modifier = { player_heir_opinion = 2 } # 
+dol_augment_different_faith_suzerain_opinion_modifier = { different_faith_suzerain_opinion = 2 } # 
+dol_augment_opinion_of_suzerain_modifier = { opinion_of_suzerain = 2 } # 
+dol_augment_opinion_of_different_faith_modifier = { opinion_of_different_faith = 2 } # 
+dol_augment_opinion_of_different_faith_suzerain_modifier = { opinion_of_different_faith_suzerain = 2 } # 
+dol_augment_eligible_child_except_player_heir_opinion_modifier = { eligible_child_except_player_heir_opinion = 2 } # 
+dol_augment_popular_opinion_add_even_if_baron_modifier = { popular_opinion_add_even_if_baron = 2 } # 
+dol_augment_eligible_child_opinion_modifier = { eligible_child_opinion = 2 } # 
+dol_augment_opinion_of_liege_modifier = { opinion_of_liege = 2 } # 
+# dol_augment_ignore_negative_culture_opinion_modifier = { ignore_negative_culture_opinion = 2 } # 
+dol_augment_character_opinion_from_high_prowess_add_modifier = { character_opinion_from_high_prowess_add = 1 } # 
+dol_augment_same_culture_opinion_modifier = { same_culture_opinion = 2 } # 
+# dol_augment_ignore_opinion_of_different_faith_modifier = { ignore_opinion_of_different_faith = 2 } # 
+dol_augment_tributary_opinion_modifier = { tributary_opinion = 2 } # 
+dol_augment_liege_opinion_modifier = { liege_opinion = 2 } # 
+# dol_augment_strife_opinion_loss_mult_modifier = { strife_opinion_loss_mult = 0.02 }
+
+dol_augment_diplomacy_scheme_resistance_modifier = { diplomacy_scheme_resistance = 2 } ###
+dol_augment_martial_scheme_resistance_modifier = { martial_scheme_resistance = 2 } ###
+dol_augment_stewardship_scheme_resistance_modifier = { stewardship_scheme_resistance = 2 } ###
+dol_augment_intrigue_scheme_resistance_modifier = { intrigue_scheme_resistance = 2 } ###
+dol_augment_learning_scheme_resistance_modifier = { learning_scheme_resistance = 2 } ###
+dol_augment_prowess_scheme_resistance_modifier = { prowess_scheme_resistance = 2 } ###
+
+dol_augment_diplomacy_scheme_phase_duration_modifier = { diplomacy_scheme_phase_duration = -4 } #
+dol_augment_martial_scheme_phase_duration_modifier = { martial_scheme_phase_duration = -4 } #
+dol_augment_stewardship_scheme_phase_duration_modifier = { stewardship_scheme_phase_duration = -4 } #
+dol_augment_intrigue_scheme_phase_duration_modifier = { intrigue_scheme_phase_duration = -4 } #
+dol_augment_learning_scheme_phase_duration_modifier = { learning_scheme_phase_duration = -4 } #
+dol_augment_prowess_scheme_phase_duration_modifier = { prowess_scheme_phase_duration = -4 } #
+dol_augment_political_scheme_phase_duration_add_modifier = { political_scheme_phase_duration_add = -4 } #
+dol_augment_contract_scheme_phase_duration_add_modifier = { contract_scheme_phase_duration_add = -4 } #
+
+dol_augment_independent_primary_defender_advantage_add_modifier = { independent_primary_defender_advantage_add = 2 } # 
+dol_augment_advantage_modifier = { advantage = 2 } # 
+dol_augment_defender_advantage_modifier = { defender_advantage = 2 } # 
+dol_augment_coastal_advantage_modifier = { coastal_advantage = 2 } # 
+dol_augment_advantage_against_coreligionists_modifier = { advantage_against_coreligionists = 2 } # 
+dol_augment_attacker_advantage_modifier = { attacker_advantage = 2 } # 
+# dol_augment_enemy_terrain_advantage_modifier = { enemy_terrain_advantage = -0.1 }
+dol_augment_independent_primary_attacker_advantage_add_modifier = { independent_primary_attacker_advantage_add = 2 } # 
+dol_augment_defender_holding_advantage_modifier = { defender_holding_advantage = 2 } # 
+dol_augment_uncontrolled_province_advantage_modifier = { uncontrolled_province_advantage = 2 } # 
+dol_augment_same_heritage_county_advantage_add_modifier = { same_heritage_county_advantage_add = 2 } # 
+dol_augment_max_combat_roll_modifier = { max_combat_roll = 1 } #
+dol_augment_min_combat_roll_modifier = { min_combat_roll = 1 } #
+
+# dol_augment_levy_screen_modifier = { levy_screen = 1 }
+# dol_augment_levy_attack_modifier = { levy_attack = 1 }
+# dol_augment_levy_reinforcement_rate_different_faith_even_if_baron_modifier = { levy_reinforcement_rate_different_faith_even_if_baron = 0.02 }
+# dol_augment_levy_reinforcement_rate_even_if_baron_modifier = { levy_reinforcement_rate_even_if_baron = 0.02 }
+dol_augment_levy_size_modifier = { levy_size = 0.02 } #
+# dol_augment_levy_pursuit_modifier = { levy_pursuit = 1 }
+# dol_augment_levy_reinforcement_rate_different_faith_modifier = { levy_reinforcement_rate_different_faith = 0.02 }
+# dol_augment_levy_maintenance_modifier = { levy_maintenance = -0.02 }
+# dol_augment_vassal_levy_contribution_mult_modifier = { vassal_levy_contribution_mult = 0.02 }
+# dol_augment_levy_siege_modifier = { levy_siege = 0.01 }
+# dol_augment_levy_reinforcement_rate_same_faith_even_if_baron_modifier = { levy_reinforcement_rate_same_faith_even_if_baron = 0.02 }
+# dol_augment_levy_toughness_modifier = { levy_toughness = 1 }
+# dol_augment_vassal_levy_contribution_add_modifier = { vassal_levy_contribution_add = 0.02 }
+# dol_augment_levy_reinforcement_rate_friendly_territory_modifier = { levy_reinforcement_rate_friendly_territory = 0.02 }
+
+dol_augment_knight_effectiveness_per_diplomacy_modifier = { knight_effectiveness_per_diplomacy = 0.02 } # 
+dol_augment_knight_effectiveness_per_martial_modifier = { knight_effectiveness_per_martial = 0.02 } # 
+dol_augment_knight_effectiveness_per_stewardship_modifier = { knight_effectiveness_per_stewardship = 0.02 } # 
+dol_augment_knight_effectiveness_per_intrigue_modifier = { knight_effectiveness_per_intrigue = 0.02 } # 
+dol_augment_knight_effectiveness_per_learning_modifier = { knight_effectiveness_per_learning = 0.02 } # 
+dol_augment_knight_effectiveness_per_prowess_modifier = { knight_effectiveness_per_prowess = 0.02 } # 
+
+dol_augment_domicile_travel_speed_modifier = { domicile_travel_speed = 0.025 } # 
+dol_augment_domicile_monthly_gold_add_modifier = { domicile_monthly_gold_add = 0.5 } # 
+dol_augment_domicile_monthly_gold_mult_modifier = { domicile_monthly_gold_mult = 0.025 } # 
+dol_augment_domicile_monthly_herd_mult_modifier = { domicile_monthly_herd_mult = 0.025 } # 
+dol_augment_domicile_build_speed_modifier = { domicile_build_speed = -0.025 } # 
+dol_augment_domicile_monthly_prestige_mult_modifier = { domicile_monthly_prestige_mult = 0.025 } # 
+dol_augment_domicile_monthly_herd_add_modifier = { domicile_monthly_herd_add = 5 } # 
+dol_augment_domicile_monthly_piety_mult_modifier = { domicile_monthly_piety_mult = 0.025 } # 
+dol_augment_domicile_external_slots_capacity_add_modifier = { domicile_external_slots_capacity_add = 1 } # 
+dol_augment_domicile_monthly_prestige_add_modifier = { domicile_monthly_prestige_add = 0.5 } # 
+dol_augment_domicile_monthly_influence_mult_modifier = { domicile_monthly_influence_mult = 0.025 } # 
+dol_augment_domicile_build_gold_cost_modifier = { domicile_build_gold_cost = -0.025 } # 
+dol_augment_domicile_monthly_influence_add_modifier = { domicile_monthly_influence_add = 0.5 } # 
+dol_augment_domicile_monthly_piety_add_modifier = { domicile_monthly_piety_add = 0.5 } # 
+
+dol_augment_character_travel_safety_mult_modifier = { character_travel_safety_mult = 0.025 } # 
+dol_augment_travel_danger_modifier = { travel_danger = -2 } #  #
+dol_augment_epidemic_travel_danger_modifier = { epidemic_travel_danger = -3 } #  #
+dol_augment_character_travel_speed_mult_modifier = { character_travel_speed_mult = 0.025 } # 
+
+dol_augment_years_of_fertility_modifier = { years_of_fertility = 2 } # 
+
+dol_augment_owned_political_scheme_success_chance_growth_add_modifier = { owned_political_scheme_success_chance_growth_add = 1 } #
+dol_augment_enemy_contract_scheme_success_chance_max_add_modifier = { enemy_contract_scheme_success_chance_max_add = -2 } #
+dol_augment_owned_hostile_scheme_success_chance_max_add_modifier = { owned_hostile_scheme_success_chance_max_add = 2 } # 
+dol_augment_capital_additional_fort_level_modifier = { capital_additional_fort_level = 1 } # 
+dol_augment_supply_limit_modifier = { supply_limit = 0.025 } #  #
+dol_augment_siege_phase_time_modifier = { siege_phase_time = -0.025 } #
+# dol_augment_tax_mult_modifier = { all_tax_mult = 0.01 } # 
+dol_augment_enemy_political_scheme_success_chance_max_add_modifier = { enemy_political_scheme_success_chance_max_add = -2 } #
+dol_augment_owned_hostile_scheme_success_chance_growth_add_modifier = { owned_hostile_scheme_success_chance_growth_add = 1 } # 
+dol_augment_max_loot_mult_modifier = { max_loot_mult = 0.05 } # 
+# dol_augment_scheme_discovery_chance_mult_modifier = { scheme_discovery_chance_mult = -0.025 }
+dol_augment_owned_contract_scheme_success_chance_max_add_modifier = { owned_contract_scheme_success_chance_max_add = 2 } #
+# dol_augment_men_at_arms_limit_modifier = { men_at_arms_limit = 1 }
+# dol_augment_no_disembark_penalty_modifier = { no_disembark_penalty = yes }
+# dol_augment_provisions_gain_mult_modifier = { provisions_gain_mult = 0.025 }
+dol_augment_owned_personal_scheme_success_chance_max_add_modifier = { owned_personal_scheme_success_chance_max_add = 2 } #
+dol_augment_owned_personal_scheme_success_chance_growth_add_modifier = { owned_personal_scheme_success_chance_growth_add = 1 } #
+dol_augment_provisions_use_mult_modifier = { provisions_use_mult = -0.025 } # 
+dol_augment_owned_contract_scheme_success_chance_add_modifier = { owned_contract_scheme_success_chance_add = 1 } #
+# dol_augment_monthly_lifestyle_xp_gain_add_modifier = { monthly_lifestyle_xp_gain_add = 5 }
+# dol_augment_capital_fort_level_modifier = { capital_fort_level = 1 }
+dol_augment_enemy_political_scheme_success_chance_add_modifier = { enemy_political_scheme_success_chance_add = -1 } #
+dol_augment_enemy_political_scheme_success_chance_growth_add_modifier = { enemy_political_scheme_success_chance_growth_add = -1 } #
+dol_augment_enemy_hostile_scheme_success_chance_max_add_modifier = { enemy_hostile_scheme_success_chance_max_add = -2 } # 
+dol_augment_enemy_contract_scheme_success_chance_add_modifier = { enemy_contract_scheme_success_chance_add = -1 } #
+dol_augment_max_hostile_schemes_add_modifier = { max_hostile_schemes_add = 1 } #
+dol_augment_enemy_hostile_scheme_success_chance_growth_add_modifier = { enemy_hostile_scheme_success_chance_growth_add = -1 } # 
+dol_augment_max_personal_schemes_add_modifier = { max_personal_schemes_add = 1 } #
+dol_augment_enemy_contract_scheme_success_chance_growth_add_modifier = { enemy_contract_scheme_success_chance_growth_add = -1 } #
+dol_augment_enemy_hostile_scheme_success_chance_add_modifier = { enemy_hostile_scheme_success_chance_add = -1 } # 
+dol_augment_owned_political_scheme_success_chance_add_modifier = { owned_political_scheme_success_chance_add = 1 } #
+dol_augment_max_political_schemes_add_modifier = { max_political_schemes_add = 1 } #
+dol_augment_enemy_personal_scheme_success_chance_max_add_modifier = { enemy_personal_scheme_success_chance_max_add = -2 } #
+dol_augment_max_contract_schemes_add_modifier = { max_contract_schemes_add = 1 } # 
+# dol_augment_enemy_scheme_secrecy_add_modifier = { enemy_scheme_secrecy_add = -2 }
+dol_augment_enemy_personal_scheme_success_chance_growth_add_modifier = { enemy_personal_scheme_success_chance_growth_add = -1 } #
+dol_augment_owned_contract_scheme_success_chance_growth_add_modifier = { owned_contract_scheme_success_chance_growth_add = 1 } #
+dol_augment_owned_political_scheme_success_chance_max_add_modifier = { owned_political_scheme_success_chance_max_add = 2 } #
+dol_augment_enemy_personal_scheme_success_chance_add_modifier = { enemy_personal_scheme_success_chance_add = -1 } #
+
+# 00_dol_augment_tabulation_count = { trait_track_augment_tabulation_xp_gain_mult = 1 }
+# 00_dol_enhancement_tabulation_count = { trait_track_enhancement_tabulation_xp_gain_mult = 1 }
+
+# SP
+dol_sexual_power_sexual_power_cap_mult_xp = { trait_track_sexual_power_cap_mult_xp_gain_mult = 0.05 } # SP cap % # sp_cap_percent
+dol_sexual_power_sexual_power_cap_mult_xp_x2 = { trait_track_sexual_power_cap_mult_xp_gain_mult = 0.10 } # SP cap % # sp_cap_percent
+dol_sexual_power_sexual_power_cap_mult_xp_x5 = { trait_track_sexual_power_cap_mult_xp_gain_mult = 0.25 } # SP cap % # sp_cap_percent
+dol_sexual_power_sexual_power_gain_mult_xp = { trait_track_sexual_power_gain_mult_xp_gain_mult = 0.05 } # SP gain % # sp_gain_percent
+dol_sexual_power_sexual_power_gain_mult_xp_x2 = { trait_track_sexual_power_gain_mult_xp_gain_mult = 0.10 } # SP gain % # sp_gain_percent
+dol_sexual_power_sexual_power_gain_mult_xp_x5 = { trait_track_sexual_power_gain_mult_xp_gain_mult = 0.25 } # SP gain % # sp_gain_percent
+dol_sexual_power_sexual_power_cap_xp = { trait_track_sexual_power_cap_xp_gain_mult = 5 } # SP cap flat # sp_cap_flat
+dol_sexual_power_sexual_power_cap_xp_x2 = { trait_track_sexual_power_cap_xp_gain_mult = 10 } # SP cap flat # sp_cap_flat
+dol_sexual_power_sexual_power_cap_xp_x5 = { trait_track_sexual_power_cap_xp_gain_mult = 25 } # SP cap flat # sp_cap_flat
+dol_sexual_power_sexual_power_gain_xp = { trait_track_sexual_power_gain_xp_gain_mult = 1 } # SP gain flat # sp_gain_flat
+dol_sexual_power_sexual_power_gain_xp_x2 = { trait_track_sexual_power_gain_xp_gain_mult = 2 } # SP gain flat # sp_gain_flat
+dol_sexual_power_sexual_power_gain_xp_x5 = { trait_track_sexual_power_gain_xp_gain_mult = 5 } # SP gain flat # sp_gain_flat
+# Essence
+dol_sexual_power_sexual_power_cap_2_mult_xp = { trait_track_sexual_power_cap_mult_xp_loss_mult = 0.05 } # Essence cap % # essence_cap_percent
+dol_sexual_power_sexual_power_cap_2_mult_xp_x2 = { trait_track_sexual_power_cap_mult_xp_loss_mult = 0.10 } # Essence cap % # essence_cap_percent
+dol_sexual_power_sexual_power_cap_2_mult_xp_x5 = { trait_track_sexual_power_cap_mult_xp_loss_mult = 0.25 } # Essence cap % # essence_cap_percent
+dol_sexual_power_sexual_power_gain_2_mult_xp = { trait_track_sexual_power_gain_mult_xp_loss_mult = 0.05 } # Essence gain % # essence_gain_percent
+dol_sexual_power_sexual_power_gain_2_mult_xp_x2 = { trait_track_sexual_power_gain_mult_xp_loss_mult = 0.10 } # Essence gain % # essence_gain_percent
+dol_sexual_power_sexual_power_gain_2_mult_xp_x5 = { trait_track_sexual_power_gain_mult_xp_loss_mult = 0.25 } # Essence gain % # essence_gain_percent
+dol_sexual_power_sexual_power_cap_2_xp = { trait_track_sexual_power_cap_xp_loss_mult = 2 } # Essence cap flat # essence_cap_flat
+dol_sexual_power_sexual_power_cap_2_xp_x2 = { trait_track_sexual_power_cap_xp_loss_mult = 4 } # Essence cap flat # essence_cap_flat
+dol_sexual_power_sexual_power_cap_2_xp_x5 = { trait_track_sexual_power_cap_xp_loss_mult = 10 } # Essence cap flat # essence_cap_flat
+dol_sexual_power_sexual_power_gain_2_xp = { trait_track_sexual_power_gain_xp_loss_mult = 0.5 } # Essence gain flat # essence_gain_flat
+dol_sexual_power_sexual_power_gain_2_xp_x2 = { trait_track_sexual_power_gain_xp_loss_mult = 1 } # Essence gain flat # essence_gain_flat
+dol_sexual_power_sexual_power_gain_2_xp_x5 = { trait_track_sexual_power_gain_xp_loss_mult = 2 } # Essence gain flat # essence_gain_flat
+
+dol_sexual_power_sexual_power_cap_mult_xp_scaled = {
+	trait_track_sexual_power_cap_mult_xp_gain_mult = 0.05
+	scale = {
+		value = var:sp_cap_percent
+		desc = sp_cap_percent_modifier_desc
+		display_mode = scaled
+	}
+}
+
+dol_sexual_power_sexual_power_gain_mult_xp_scaled = {
+	trait_track_sexual_power_gain_mult_xp_gain_mult = 0.05
+	scale = {
+		value = var:sp_gain_percent
+		desc = sp_gain_percent_modifier_desc
+		display_mode = scaled
+	}
+}
+
+dol_sexual_power_sexual_power_cap_xp_scaled = {
+	trait_track_sexual_power_cap_xp_gain_mult = 5 
+	scale = {
+		value = var:sp_cap_flat
+		desc = sp_cap_flat_modifier_desc
+		display_mode = scaled
+	}
+}
+
+dol_sexual_power_sexual_power_gain_xp_scaled = {
+	trait_track_sexual_power_gain_xp_gain_mult = 1 
+	scale = {
+		value = var:sp_gain_flat
+		desc = sp_gain_flat_modifier_desc
+		display_mode = scaled
+	}
+}
+
+dol_sexual_power_sexual_power_cap_2_mult_xp_scaled = {
+	trait_track_sexual_power_cap_mult_xp_loss_mult = 0.05
+	scale = {
+		value = var:essence_cap_percent
+		desc = essence_cap_percent_modifier_desc
+		display_mode = scaled
+	}
+}
+
+dol_sexual_power_sexual_power_gain_2_mult_xp_scaled = {
+	trait_track_sexual_power_gain_mult_xp_loss_mult = 0.05
+	scale = {
+		value = var:essence_gain_percent
+		desc = essence_gain_percent_modifier_desc
+		display_mode = scaled
+	}
+}
+
+dol_sexual_power_sexual_power_cap_2_xp_scaled = {
+	trait_track_sexual_power_cap_xp_loss_mult = 2 
+	scale = {
+		value = var:essence_cap_flat
+		desc = essence_cap_flat_modifier_desc
+		display_mode = scaled
+	}
+}
+
+dol_sexual_power_sexual_power_gain_2_xp_scaled = {
+	trait_track_sexual_power_gain_xp_loss_mult = 0.5
+	scale = {
+		value = var:essence_gain_flat
+		desc = essence_gain_flat_modifier_desc
+		display_mode = scaled
+	}
+}

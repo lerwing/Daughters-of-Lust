@@ -1,0 +1,148 @@
+﻿# carn_work_as_prostitute_decision = {
+	# picture = {
+		# reference = "gfx/interface/illustrations/decisions/decision_carn_prostitution.dds"
+	# }
+# 
+	# desc = carn_work_as_prostitute_decision_desc
+# 
+	# selection_tooltip = carn_work_as_prostitute_decision_tooltip
+# 
+	# is_shown = {
+		# carn_can_be_prostitute_trigger = yes
+		# carn_is_working_as_prostitute_trigger = no
+	# }
+# 
+	# is_valid_showing_failures_only = {
+		# carn_can_have_sex_trigger = yes
+	# }
+# 
+	# is_valid = {
+		# trigger_if = {
+			# limit = { 
+				# AND = {
+					# cdol_is_succubus_trigger = no 
+					# dol_ntls_is_fox_spirit_trigger = no
+				# }
+			# }
+			# custom_description = {
+				# text = "carn_effective_age_under_value_cutoff"
+				# value = carn_prostitution_age_cutoff
+				# effective_age < carn_prostitution_age_cutoff
+			# }
+		# }
+		# # Relaxed conditions if you're a succ
+		# trigger_else = {
+			# always = yes
+		# }
+	# }
+# 
+	# effect = {
+# 
+		# if = {
+			# limit = {
+				# carn_is_prostitute_trigger = no
+				# carn_accepts_prostitution_trigger = no
+			# }
+			# add_piety_level = -1
+		# }
+		# send_interface_toast = {
+			# type = event_toast_effect_neutral
+			# title = msg_carn_started_working_as_prostitute
+			# left_icon = root
+			# carn_start_working_as_prostitute_effect = yes
+		# }
+# 
+		# if = {
+			# limit = {
+				# carn_accepts_prostitution_trigger = no
+			# }
+			# stress_impact = {
+				# zealous = major_stress_impact_gain
+				# arrogant = medium_stress_impact_gain
+				# chaste = major_stress_impact_gain
+			# }
+		# }
+		# else = {
+			# stress_impact = {
+				# arrogant = medium_stress_impact_gain
+				# chaste = major_stress_impact_gain
+			# }
+		# }
+	# }
+# 
+	# ai_check_interval = 60
+# 	
+	# ai_potential = {
+		# faith = { has_doctrine = carn_doctrine_prostitution_accepted }
+		# OR = {
+			# has_trait = greedy
+			# has_trait = lustful
+		# }
+		# NOR = {
+			# has_trait = arrogant
+			# has_trait = chaste
+		# }
+	# }
+# 
+	# ai_will_do = {
+		# base = 0
+		# ai_value_modifier = {
+			# ai_greed = 5
+		# }
+		# modifier = {
+			# add = 50
+			# faith = { trait_is_virtue = lustful }
+		# }
+		# modifier = {
+			# add = 50
+			# faith = { trait_is_virtue = lifestyle_prostitute }
+		# }
+	# }
+# }
+# 
+# carn_stop_work_as_prostitute_decision = {
+	# ai_check_interval = 0
+# 
+	# picture = {
+		# reference = "gfx/interface/illustrations/decisions/decision_carn_prostitution.dds"
+	# }
+# 
+	# desc = carn_stop_work_as_prostitute_decision_desc
+# 
+	# selection_tooltip = carn_stop_work_as_prostitute_decision_tooltip
+# 
+	# is_shown = {
+		# carn_is_working_as_prostitute_trigger = yes
+		# NOR = {
+			# has_character_flag = carn_cannot_stop_work_as_prostitute
+			# has_trait_with_flag = carn_cannot_stop_work_as_prostitute
+		# }
+	# }
+# 
+	# is_valid_showing_failures_only = {
+		# is_available_adult = yes
+	# }
+# 
+	# effect = {
+# 
+		# send_interface_toast = {
+			# type = event_toast_effect_neutral
+			# title = msg_carn_stopped_working_as_prostitute
+			# left_icon = root
+			# carn_stop_working_as_prostitute_effect = yes
+		# }
+# 
+		# stress_impact = {
+			# arrogant = medium_stress_impact_loss
+			# chaste = major_stress_impact_loss
+		# }
+	# }
+# 	
+	# ai_potential = {
+		# always = no
+	# }
+# 
+	# ai_will_do = {
+		# base = 0
+	# }
+# }

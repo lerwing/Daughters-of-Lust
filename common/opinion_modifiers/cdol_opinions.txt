@@ -1,0 +1,141 @@
+﻿cdol_succubus_crime = {
+	opinion = -50
+	imprisonment_reason = yes
+	execute_reason = yes
+}
+
+cdol_succubus_intolerant = {
+	opinion = -50
+}
+
+cdol_fascinated_opinion = {
+	opinion = 30
+	monthly_change = 1
+	decaying = yes
+	stacking = yes
+}
+
+cdol_restorer_of_eden_opinion = {
+	opinion = 50
+	decaying = yes
+	years = 20
+}
+
+cdol_vanquisher_of_darkness_opinion = {
+	opinion = 50
+	decaying = yes
+	years = 20
+}
+
+cdol_inheritor_of_dunscaith = {
+	opinion = 50
+	decaying = yes
+	years = 20
+}
+
+cdol_daughter_of_evening = {
+	opinion = 50
+	decaying = yes
+	years = 20
+}
+
+cdol_white_tsaritsa = {
+	opinion = 50
+	decaying = yes
+	years = 20
+}
+
+cdol_ruler_of_lust = {
+	opinion = 50
+	decaying = yes
+	years = 20
+}
+
+prostitution_unaccepted_brothel_opinion = {
+	opinion = -20
+	years = 10
+	decaying = yes
+	stacking = yes
+}
+
+cdol_succubus_culturally_tolerated = {
+	opinion = 10
+}
+
+cdol_succubus_marriage_heretical = {
+	opinion = -50
+	years = 10
+	decaying = yes	
+}
+
+accused_of_harlotry_opinion = {
+	opinion = -40
+	years = 10
+}	
+
+succubus_rapport_opinion = {
+	opinion = 20
+	years = 10
+}
+
+attempted_transition_important_person = {
+	opinion = -50
+	years = 20
+	decaying = yes
+	stacking = yes
+}
+
+attempted_transition_me = {
+	opinion = -50
+	years = 20
+	decaying = yes
+	stacking = yes
+}
+
+transition_important_person = {
+	opinion = -100
+	years = 20
+	decaying = yes
+	stacking = yes
+}
+
+transition_me = {
+	opinion = -100
+	years = 20
+	decaying = yes
+	stacking = yes
+}
+
+mystical_attraction = {
+	opinion = 30
+	years = 20
+	decaying = yes
+	stacking = yes
+}
+
+dol_heavy_handedness = {
+	opinion = -50
+	years = 20
+	decaying = yes
+	stacking = yes
+}
+
+dol_solicited_help = {
+	opinion = 20
+	years = 20
+	decaying = yes
+	stacking = yes
+}
+
+united_valfreyan_theology = {
+	opinion = 50
+	years = 20
+	decaying = yes
+}
+
+dol_auterveltin_tutelage = {
+	opinion = 20
+	years = 10
+	decaying = yes
+	stacking = yes
+}

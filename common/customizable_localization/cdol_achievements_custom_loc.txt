@@ -1,0 +1,168 @@
+﻿CDOL_custom_achievements_01 = {
+	type = character
+	text = {
+		trigger = {
+			# is_tutorial_lesson_completed = CDOL_custom_achievements_01
+			# NOT = { has_global_variable = cdol_achievements_01 }
+			has_global_variable = cdol_achievements_01
+		}
+		localization_key = cdol_achievements_01
+	}
+	text = { localization_key = NONE }
+}
+
+CDOL_custom_achievements_08 = {
+	type = character
+	text = {
+		trigger = {
+			# is_tutorial_lesson_completed = CDOL_custom_achievements_08
+			# NOT = { has_global_variable = cdol_achievements_08 }
+			has_global_variable = cdol_achievements_08
+		}
+		localization_key = cdol_achievements_08
+	}
+	text = { localization_key = NONE }
+}
+
+CDOL_custom_achievements_02 = {
+	type = character
+	text = {
+		trigger = {
+			# is_tutorial_lesson_completed = CDOL_custom_achievements_02
+			# NOT = { has_global_variable = cdol_achievements_02 }
+			has_global_variable = cdol_achievements_02
+		}
+		localization_key = cdol_achievements_02
+	}
+	text = { localization_key = NONE }
+}
+
+CDOL_custom_achievements_06 = {
+	type = character
+	text = {
+		trigger = {
+			# is_tutorial_lesson_completed = CDOL_custom_achievements_06
+			# NOT = { has_global_variable = cdol_achievements_06 }
+			has_global_variable = cdol_achievements_06
+		}
+		localization_key = cdol_achievements_06
+	}
+	text = { localization_key = NONE }
+}
+
+CDOL_custom_achievements_09 = {
+	type = character
+	text = {
+		trigger = {
+			# is_tutorial_lesson_completed = CDOL_custom_achievements_09
+			# NOT = { has_global_variable = cdol_achievements_09 }
+			has_global_variable = cdol_achievements_09
+		}
+		localization_key = cdol_achievements_09
+	}
+	text = { localization_key = NONE }
+}
+
+CDOL_custom_achievements_03 = {
+	type = character
+	text = {
+		trigger = {
+			# is_tutorial_lesson_completed = CDOL_custom_achievements_03
+			# NOT = { has_global_variable = cdol_achievements_03 }
+			has_global_variable = cdol_achievements_03
+		}
+		localization_key = cdol_achievements_03
+	}
+	text = { localization_key = NONE }
+}
+
+CDOL_custom_achievements_05 = {
+	type = character
+	text = {
+		trigger = {
+			# is_tutorial_lesson_completed = CDOL_custom_achievements_05
+			# NOT = { has_global_variable = cdol_achievements_05 }
+			has_global_variable = cdol_achievements_05
+		}
+		localization_key = cdol_achievements_05
+	}
+	text = { localization_key = NONE }
+}
+
+CDOL_custom_achievements_10 = {
+	type = character
+	text = {
+		trigger = {
+			# is_tutorial_lesson_completed = CDOL_custom_achievements_10
+			# NOT = { has_global_variable = cdol_achievements_10 }
+			has_global_variable = cdol_achievements_10
+		}
+		localization_key = cdol_achievements_10
+	}
+	text = { localization_key = NONE }
+}
+
+CDOL_custom_achievements_07 = {
+	type = character
+	text = {
+		trigger = {
+			# is_tutorial_lesson_completed = CDOL_custom_achievements_07
+			# NOT = { has_global_variable = cdol_achievements_07 }
+			has_global_variable = cdol_achievements_07
+		}
+		localization_key = cdol_achievements_07
+	}
+	text = { localization_key = NONE }
+}
+
+CDOL_custom_achievements_04 = {
+	type = character
+	text = {
+		trigger = {
+			# is_tutorial_lesson_completed = CDOL_custom_achievements_04
+			# NOT = { has_global_variable = cdol_achievements_04 }
+			has_global_variable = cdol_achievements_04
+		}
+		localization_key = cdol_achievements_04
+	}
+	text = { localization_key = NONE }
+}
+
+CDOL_custom_achievements_11 = {
+	type = character
+	text = {
+		trigger = {
+			# is_tutorial_lesson_completed = CDOL_custom_achievements_11
+			# NOT = { has_global_variable = cdol_achievements_11 }
+			has_global_variable = cdol_achievements_11
+		}
+		localization_key = cdol_achievements_11
+	}
+	text = { localization_key = NONE }
+}
+
+CDOL_custom_achievements_12 = {
+	type = character
+	text = {
+		trigger = {
+			# is_tutorial_lesson_completed = CDOL_custom_achievements_12
+			# NOT = { has_global_variable = cdol_achievements_12 }
+			has_global_variable = cdol_achievements_12
+		}
+		localization_key = cdol_achievements_12
+	}
+	text = { localization_key = NONE }
+}
+
+CDOL_custom_achievements_13 = {
+	type = character
+	text = {
+		trigger = {
+			# is_tutorial_lesson_completed = CDOL_custom_achievements_13
+			# NOT = { has_global_variable = cdol_achievements_13 }
+			has_global_variable = cdol_achievements_13
+		}
+		localization_key = cdol_achievements_13
+	}
+	text = { localization_key = NONE }
+}

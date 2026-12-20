@@ -1,0 +1,84 @@
+﻿# Standard Values
+@pos_compat_high = 30
+@pos_compat_medium = 15
+@pos_compat_low = 5
+
+@neg_compat_high = -30
+@neg_compat_medium = -15
+@neg_compat_low = -5
+
+carnm_decadent_court_1 = {
+	intrigue = 1
+    
+	ai_sociability = medium_positive_ai_value
+	ai_amenity_target_baseline = 0.1
+	
+	category = court_type
+	group = carnm_decadent_court
+	level = 1
+
+	# 0.18 - Carnalitas Mundi integration
+	culture_modifier = {
+		parameter = carnm_lewd_trait_bonuses
+		same_culture_opinion = 10
+		monthly_prestige = 0.5
+	}
+	
+	shown_in_ruler_designer = no
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_carnm_decadent_court_1_desc
+			}
+			desc = trait_carnm_decadent_court_1_character_desc
+		}
+	}
+
+	compatibility = {
+		carnm_decadent_court_2 = @pos_compat_medium
+	}
+}
+
+carnm_decadent_court_2 = {
+	diplomacy = 1
+	intrigue = 2
+	attraction_opinion = 10
+	# seduce_scheme_power_add = 10 # Outdated since 1.13
+	seduce_scheme_phase_duration_add = minor_scheme_phase_duration_bonus_value
+
+	ai_sociability = medium_positive_ai_value
+	ai_amenity_target_baseline = 0.2
+	
+	category = court_type
+	group = carnm_decadent_court
+	level = 2
+
+	# 0.18 - Carnalitas Mundi integration
+	culture_modifier = {
+		parameter = carnm_lewd_trait_bonuses
+		same_culture_opinion = 10
+		monthly_prestige = 0.5
+	}
+
+	shown_in_ruler_designer = no
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_carnm_decadent_court_2_desc
+			}
+			desc = trait_carnm_decadent_court_2_character_desc
+		}
+	}
+
+	compatibility = {
+		carnm_decadent_court_1 = @pos_compat_medium
+	}
+}

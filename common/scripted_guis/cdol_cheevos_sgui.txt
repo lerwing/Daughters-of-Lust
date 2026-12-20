@@ -1,0 +1,108 @@
+﻿
+# EASY
+## 01 - CONFIRMED ANCESTRY - Become a succubus
+
+cheevo_cdol_achievements_01_gui = {
+	scope = character
+	is_shown = { has_global_variable = cdol_achievements_01 }
+	effect   = { set_global_variable = cdol_achievements_01 }
+}
+
+## 08 - AT YOUR FINGERTIPS - Use a Sexual Ability
+
+cheevo_cdol_achievements_08_gui = {
+	scope = character
+	is_shown = { has_global_variable = cdol_achievements_08 }
+	effect   = { set_global_variable = cdol_achievements_08 }
+}
+
+# MEDIUM
+## 02 - MOTHER OF DEMONS - Sire a cambion
+
+cheevo_cdol_achievements_02_gui = {
+	scope = character
+	is_shown = { has_global_variable = cdol_achievements_02 }
+	effect   = { set_global_variable = cdol_achievements_02 }
+}
+
+## 06 - OH, THE MISERY - Betray a succubus under threat
+
+cheevo_cdol_achievements_06_gui = {
+	scope = character
+	is_shown = { has_global_variable = cdol_achievements_06 }
+	effect   = { set_global_variable = cdol_achievements_06 }
+}
+
+## 09 - IMMACULATE CONCEPTION - Produce a Miracle Birth
+
+cheevo_cdol_achievements_09_gui = {
+	scope = character
+	is_shown = { has_global_variable = cdol_achievements_09 }
+	effect   = { set_global_variable = cdol_achievements_09 }
+}
+
+# HARD
+## 03 - AS LILITH REBORN - Reach 100 Sexual Mastery levels
+
+cheevo_cdol_achievements_03_gui = {
+	scope = character
+	is_shown = { has_global_variable = cdol_achievements_03 }
+	effect   = { set_global_variable = cdol_achievements_03 }
+}
+
+## 05 - THE SERPENT'S COIL - Sponsor three succubus adventurers
+
+cheevo_cdol_achievements_05_gui = {
+	scope = character
+	is_shown = { has_global_variable = cdol_achievements_05 }
+	effect   = { set_global_variable = cdol_achievements_05 }
+}
+
+## 10 - SEEDS OF CORRUPTION - Succubus conversion through futa sex
+
+cheevo_cdol_achievements_10_gui = {
+	scope = character
+	is_shown = { has_global_variable = cdol_achievements_10 }
+	effect   = { set_global_variable = cdol_achievements_10 }
+}
+
+## 07 - THICKER THAN WATER - Convert someone to succubus - with scheme
+
+cheevo_cdol_achievements_07_gui = {
+	scope = character
+	is_shown = { has_global_variable = cdol_achievements_07 }
+	effect   = { set_global_variable = cdol_achievements_07 }
+}
+
+# VERY HARD
+## 04 - GEHENNA BOUND - Reveal (or be revealed)
+
+cheevo_cdol_achievements_04_gui = {
+	scope = character
+	is_shown = { has_global_variable = cdol_achievements_04 }
+	effect   = { set_global_variable = cdol_achievements_04 }
+}
+
+## 11 - DEMONSBANE - Build a throne of succubus horns
+
+cheevo_cdol_achievements_11_gui = {
+	scope = character
+	is_shown = { has_global_variable = cdol_achievements_11 }
+	effect   = { set_global_variable = cdol_achievements_11 }
+}
+
+## 12 - GOD-ISH - Proclaim yourself equal to Lilith
+
+cheevo_cdol_achievements_12_gui = {
+	scope = character
+	is_shown = { has_global_variable = cdol_achievements_12 }
+	effect   = { set_global_variable = cdol_achievements_12 }
+}
+
+## 13 - MOST DEVOUT - Fill up your pantheon
+
+cheevo_cdol_achievements_13_gui = {
+	scope = character
+	is_shown = { has_global_variable = cdol_achievements_13 }
+	effect   = { set_global_variable = cdol_achievements_13 }
+}

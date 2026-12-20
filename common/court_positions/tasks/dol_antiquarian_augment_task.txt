@@ -1,0 +1,214 @@
+﻿
+antiquarian_court_position_task_discover_augments = {
+	court_position_types = { antiquarian_court_position }
+
+	is_shown = { }
+	is_valid_showing_failures_only = {
+		scope:liege = {
+			# custom_tooltip = {
+				# text = "must_have_upgradeable_artifact_tt"
+				# any_equipped_character_artifact = {
+					# trigger_if = {
+						# limit = {
+							# exists = var:artifact_improvements
+						# }
+						# trigger_if = {
+							# limit = {
+								# rarity = common
+							# }
+							# var:artifact_improvements < 1
+						# }
+						# trigger_else_if = {
+							# limit = {
+								# rarity = masterwork
+							# }
+							# var:artifact_improvements < 2
+						# }
+						# trigger_else_if = {
+							# limit = {
+								# rarity = famed
+							# }
+							# var:artifact_improvements < 3
+						# }
+						# trigger_else_if = {
+							# limit = {
+								# rarity = illustrious
+							# }
+							# var:artifact_improvements < 4
+						# }
+						# trigger_else = {
+							# always = yes
+						# }
+					# }
+				# }
+			# }
+		}
+	}
+
+	cost = {
+		round = no
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = no
+					}
+				}
+				add = {
+					value = monthly_court_position_task_cost
+					# Augments are very strong if they know what they're doing.
+					multiply = 2.5
+					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+				}
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = yes
+					}
+				}
+				add = {
+					value = monthly_court_position_task_cost
+					# Augments are very strong if they know what they're doing.
+					multiply = 2.5
+					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+				}
+			}
+		}
+	}
+
+	employee_modifier = {
+		learning = 1
+	}
+	
+	on_yearly = {
+		scope:liege = {
+		}
+		# if = {
+			# limit = {
+				# exists = scope:artifact_target
+			# }
+		# }
+		random = {
+			chance = {
+				value = 80
+				if = {
+					limit = {
+						aptitude = {
+							court_position = antiquarian_court_position
+							value >= 1
+						}
+					}
+					add = 2
+				}
+				if = {
+					limit = {
+						aptitude = {
+							court_position = antiquarian_court_position
+							value >= 2
+						}
+					}
+					add = 3
+				}
+				if = {
+					limit = {
+						aptitude = {
+							court_position = antiquarian_court_position
+							value >= 3
+						}
+					}
+					add = 5
+				}
+				if = {
+					limit = {
+						aptitude = {
+							court_position = antiquarian_court_position
+							value >= 4
+						}
+					}
+					add = 5
+				}
+			}
+			save_scope_as = antiquarian_from_task
+			scope:liege = {
+				dol_create_random_augment_effect = yes
+				scope:newly_created_artifact = { save_scope_as = artifact_1 }
+			}
+		}
+		if = {
+			limit = {
+				aptitude = {
+					court_position = antiquarian_court_position
+					value >= 3
+				}
+			}
+			random = {
+				chance = {
+					value = 15
+					if = {
+						limit = {
+							aptitude = {
+								court_position = antiquarian_court_position
+								value >= 3
+							}
+						}
+						add = 5
+					}
+					if = {
+						limit = {
+							aptitude = {
+								court_position = antiquarian_court_position
+								value >= 4
+							}
+						}
+						add = 5
+					}
+				}
+				save_scope_as = antiquarian_from_task
+				scope:liege = {
+					dol_create_random_augment_effect = yes
+					scope:newly_created_artifact = { save_scope_as = artifact_2 }
+				}
+			}
+		}
+		scope:liege = {
+			send_interface_message = {
+				type = cdol_artificing
+				title = dol_antiquarian_found_augments_tt
+				left_icon = scope:artifact_1
+				right_icon = scope:artifact_2
+			}
+		}
+	}
+	on_start = {
+		custom_tooltip = antiquarian_court_position_discover_augments_tt
+	}
+	on_end = { }
+
+	ai_will_do = {
+		value = {
+			add = ai_greed
+			multiply = -1
+		}
+		if = {
+			limit = {
+				has_treasury = no
+				monthly_character_income < monthly_court_position_task_cost_double
+			}
+			add = -1000
+		}
+		else_if = {
+			limit = {
+				has_treasury = yes
+				monthly_character_treasury_income < monthly_court_position_task_cost_double
+			}
+			add = -1000
+		}
+	}
+}

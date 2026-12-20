@@ -1,0 +1,605 @@
+﻿####################################################################################################
+
+dag_cdo_orgy_consequences_effect = {
+	if = {
+		limit = { 
+			NOT = { has_character_flag = carn_no_consequences_for_extramarital_sex_with_others }
+			# any_spouse = { in_activity_with = this }	#~You are only off the hook if your spouse is also at the orgy
+			any_spouse = { is_participant_in_activity = scope:activity }
+			this = { is_participant_in_activity = scope:activity }
+		}
+		add_character_flag = {
+			flag = no_consequences_at_orgy
+			days = 150
+		}
+		add_character_flag = {
+			flag = carn_no_consequences_for_extramarital_sex_with_others
+			days = 150 #~So character won't stay consequences free forever when something goes wrong
+		}
+	}
+}
+
+dag_cdo_orgy_consequences_refresh_effect = {
+	if = {
+		limit = { has_character_flag = is_naked_at_orgy }
+		add_character_flag = {
+			flag = carn_no_consequences_for_extramarital_sex_with_others
+			days = 150 #~So character won't stay consequences free forever when something goes wrong
+		}
+	}
+}
+
+dag_cdo_orgy_consequences_remove_effect = {
+	if = {
+		limit = { has_character_flag = no_consequences_at_orgy }
+		remove_character_flag = carn_no_consequences_for_extramarital_sex_with_others
+		remove_character_flag = no_consequences_at_orgy
+	}
+}
+
+#############
+#~Finds a potential ai partner and saves them as scope:sex_partner
+#~Requires ACTIVITY
+#############
+
+dag_cdo_find_orgy_partner_effect = {
+	$ACTIVITY$ = {
+		random_attending_character = {
+			#~This appears to be failing way less than we would anticipate.
+			limit = {
+				dag_cdo_orgy_default_participant_trigger = yes			#~This stops a lot of weirdness
+				save_temporary_scope_as = sex_partner_check
+				root = { dag_cdo_wishes_to_lay_with_TARGET_trigger = { TARGET = scope:sex_partner_check } }
+				OR = {
+					dag_cdo_wishes_to_lay_with_TARGET_trigger = { TARGET = root }
+					has_trait = lifestyle_prostitute
+					has_trait = slave
+				}
+			}
+			alternative_limit = {
+				root = { is_ai = yes }
+				dag_cdo_orgy_default_participant_trigger = yes			#~This stops a lot of weirdness
+				save_temporary_scope_as = sex_partner_check
+				root = { is_attracted_to_gender_of = scope:sex_partner_check }
+				OR = {
+					is_attracted_to_gender_of = root
+					has_trait = lifestyle_prostitute
+					has_trait = slave
+				}
+			}
+			weight = {
+				base = 10
+				modifier = {
+					has_relation_potential_lover = root
+					add = 15
+				}
+				modifier = {
+					has_trait = seducer
+					add = 10
+				}
+				modifier = {
+					has_trait = lustful
+					add = 10
+				}
+				modifier = {
+					has_trait = beauty_good
+					add = 10
+				}
+				incest_acceptance_modifier = {
+					TARGET = scope:sex_partner_check
+					SEDUCER = root
+				}
+				modifier = {		#~try and get someone new
+					has_variable = had_recent_sex_with
+					var:had_recent_sex_with = root			#~this does not seem to work
+					add = -50
+				}
+				modifier = {
+					has_relation_lover = root
+					is_consort_of = root
+					has_relation_soulmate = root
+					add = -25
+				}
+			}			
+			save_scope_as = sex_partner
+		}
+	}
+	if = {
+		limit = { NOT = { exists = scope:sex_partner } }
+		dag_cdo_create_orgy_guest_effect = { WHO = root }
+		scope:created_character = {
+			trigger_event = { on_action = dag_cdo_orgy_character_initialization_pulse }
+			save_scope_as = sex_partner 
+		}
+	}
+}
+
+#requires PARTNER
+dag_cdo_orgy_add_opinion_after_sex_effect = {
+	show_as_tooltip = {
+		reverse_add_opinion = {
+			target = $PARTNER$
+			modifier = romance_opinion		#~Probably should change this to something more carnal and rewrite the progress_towards_lover_effect
+			opinion = 15
+		}
+		#~custom_tooltip = dag_cdo_orgy_add_opinion_after_sex_effect_tt	#~not picking up PARTNER
+	}
+	hidden_effect = {
+		random_list = {
+			15 = {
+				progress_towards_lover_effect = {
+					CHARACTER = $PARTNER$
+					OPINION = 15
+					REASON = lover_wedding_seductive_exchange
+				}
+			}
+			85 = {
+				reverse_add_opinion = {
+					target = $PARTNER$
+					modifier = romance_opinion
+					opinion = 15
+				}
+			}
+		}
+	}
+}
+
+dag_cdo_new_threesome_effect = {
+	show_as_tooltip = {
+		carn_sex_scene_effect_v2 = {
+            PARTNER = $TARGET_ONE$
+        }
+	}
+
+	show_as_tooltip = {
+		carn_sex_scene_effect_v2 = {
+            PARTNER = $TARGET_TWO$
+        }
+	}
+
+	#~we do not ask for a sex scene as none exist (yet)
+
+	#~Hiding the actual effects in case someone comes along with a system that generates sex_scenes
+
+	hidden_effect = {
+		carn_sex_scene_effect_v2 = {
+            PARTNER = $TARGET_ONE$
+        }
+		carn_sex_scene_effect_v2 = {
+            PARTNER = $TARGET_TWO$
+        }
+		##Stuff janked from game core follows
+		if = {	#Determine if the primary & secondary seducees also slept together, or if they just slept with you.
+			limit = {
+				matching_gender_and_sexuality_trigger = {
+					CHARACTER_1 = $TARGET_ONE$
+					CHARACTER_2 = $TARGET_TWO$
+				}
+			}
+			$TARGET_ONE$ = {
+				progress_towards_lover_effect = {	#Partners bond over the experience.
+					CHARACTER = $TARGET_TWO$
+					OPINION = 20
+					REASON = lover_wedding_seductive_exchange
+				}
+			}
+			$TARGET_ONE$ = {
+				carn_sex_scene_effect_v2 = {
+            		PARTNER = $TARGET_TWO$
+        		}			
+			}
+		}
+	}
+}
+
+#~Creates a -sexually_liberal- guest for the orgy event and saves it as created_character
+#~WHO is character who will interact with the guest
+
+dag_cdo_create_orgy_guest_effect = {
+	$WHO$ = { save_scope_as = who }
+	scope:who = {
+		involved_activity ?= {
+			if = {
+				limit = { has_activity_option = { category = grand_debauch_option_guest_gender option = grand_debauch_option_guest_gender_only_men } }
+				save_scope_value_as = { name = dag_cdo_create_orgy_guest_effect_female_chance value = 0 }
+			}
+			else_if = {
+				limit = { has_activity_option = { category = grand_debauch_option_guest_gender option = grand_debauch_option_guest_gender_only_women } }
+				save_scope_value_as = { name = dag_cdo_create_orgy_guest_effect_female_chance value = 100 }
+			}
+			else = {
+				save_scope_value_as = { name = dag_cdo_create_orgy_guest_effect_female_chance value = dag_cdo_who_attraction_based_female_chance }
+			}
+		}
+	}
+	create_character = {
+		save_temporary_scope_as = created_character
+		location = $WHO$.location
+		culture = $WHO$.culture
+		faith = $WHO$.faith
+		gender_female_chance = scope:dag_cdo_create_orgy_guest_effect_female_chance
+		template = dag_cdo_sexually_liberal_character_template
+	}
+	scope:created_character = {
+		if = {
+			limit = {
+				scope:who = { is_attracted_to_gender_of = root }
+				NOT = { root = { is_attracted_to_gender_of = scope:who } }
+			}
+			hidden_effect = { root = { set_sexuality = bisexual } }
+			#~Here for monitoring: This seems to crop up a lot for some reason: Might just be a sticky RNG
+			set_variable = {
+				name = dag_test_set_sexuality
+				value = 3
+			}
+		}
+		trigger_event = { on_action = carn_character_initialization_pulse }
+	}
+}
+
+#######################################################################################################
+#~The above is the clean version:
+#~If you want an idea of just why this was such a pain in the arse to get working;
+#~see dag_cdo_create_character_orgy_effects.OLD
+
+
+dag_cdo_had_sex_with_unknown_partner = {						#~Warning, this has a 5% of providing a STD
+	$CHARACTER$ = { save_scope_as = sex_character }
+	random_list = {
+		50 = {
+			trigger = {
+				scope:sex_character = { is_attracted_to_men = yes }
+			}
+			scope:sex_character = {			
+				had_sex_with_unknown_effect = {					#Placeholder as there is no Carn version of this	
+					GENDER = male
+				}
+			}
+		}
+		50 = {
+			trigger = {
+				scope:sex_character = { is_attracted_to_women = yes }
+			}
+			scope:sex_character = {
+				had_sex_with_unknown_effect = {
+					GENDER = female
+				}
+			}
+		}
+	}
+}
+
+dag_cdo_cuckold_targets_spouse_effect = {
+	save_scope_as = cuckolder
+	if = {
+		limit = {
+			$TARGET$ = {
+				is_married = yes
+				carn_should_have_no_consequences_for_extramarital_sex_trigger = no	
+				#~If target has this, their spouses and lovers do not care if anyone lays with them.
+			}
+			#~Trying to refer to traits that do not exist will cause trait missing errors.
+			#~What would be nice would be to check for 'gene = special_headgear_face_mask' but not clear if that is possible.
+			#~Above issue has been partially resolved by adding 'carn_no_consequences_for_extramarital_sex_with_me' to the ie_masked trait.
+		}
+		$TARGET$ = {
+			primary_spouse = { save_scope_as = target_spouse }			#~Any other spouses are used to it
+		}
+		save_scope_value_as = {
+			name = rival_scale
+			value = {
+				value = 0
+				if = {
+					limit = {
+						scope:target_spouse = { highest_held_title_tier = tier_empire }
+					}
+					add = 50
+				}
+				if = {
+					limit = {
+						scope:target_spouse = { highest_held_title_tier = tier_kingdom }
+					}
+					add = 25
+				}
+				if = {
+					limit = {
+						scope:target_spouse = { highest_held_title_tier = tier_duchy }
+					}
+					add = 10
+				}
+				if = {
+					limit = {
+						scope:target_spouse = { highest_held_title_tier = tier_county }
+					}
+					add = 5
+				}
+				if = {
+					limit = {
+						scope:target_spouse = {
+							is_ruler = no
+							any_claim = { tier = tier_empire }
+						}
+					}
+					add = 5
+				}
+				if = {
+					limit = {
+						scope:target_spouse = {
+							is_ruler = no
+							any_claim = { tier = tier_kingdom }
+						}
+					}
+					add = 5
+				}
+				if = {
+					limit = {
+						scope:target_spouse = {
+							is_ruler = no
+							any_claim = { tier = tier_duchy }
+						}
+					}
+					add = 2
+				}
+				if = {
+					limit = {
+						scope:target_spouse = {
+							is_ruler = no
+							any_claim = { tier = tier_county }
+						}
+					}
+					add = 2
+				}
+				if = {
+					limit = {
+						scope:target_spouse = { intrigue >= extremely_high_skill_rating }
+					}
+					add = 5
+				}
+				if = {
+					limit = {
+						scope:target_spouse = { intrigue >= high_skill_rating }
+					}
+					add = 5
+				}
+				if = {
+					limit = {
+						scope:target_spouse = { prowess >= extremely_high_skill_rating }
+					}
+					add = 5
+				}
+				if = {
+					limit = {
+						scope:target_spouse = { prowess >= high_skill_rating }
+					}
+					add = 5
+				}
+				if = {
+					limit = {
+						scope:target_spouse = { diplomacy >= extremely_high_skill_rating }
+					}
+					add = 2
+				}
+				if = {
+					limit = {
+						scope:target_spouse = { diplomacy >= high_skill_rating }
+					}
+					add = 2
+				}
+			}
+		}
+		if = {
+			limit = { 
+				scope:target_spouse = {
+					dislikes_partner_cheating_trigger = { PARTNER = $TARGET$ }
+					NOT = { has_relation_rival = scope:cuckolder } 
+				}
+			}
+			set_relation_rival = scope:target_spouse
+		}
+		
+		if = {
+			limit = { scope:rival_scale <= 9 }
+			add_prestige = miniscule_prestige_gain
+		}
+		if = {
+			limit = {
+				scope:rival_scale >= 10
+				scope:rival_scale <= 24
+			}
+			add_prestige = minor_prestige_gain
+			add_character_modifier = {
+				modifier = saucy_reputation_01_modifier
+				days = 1825
+			}
+		}
+		if = {
+			limit = {
+				scope:rival_scale >= 25
+				scope:rival_scale <= 49
+			}
+			add_prestige = medium_prestige_gain
+			add_character_modifier = {
+				modifier = saucy_reputation_02_modifier
+				days = 1825
+			}
+		}
+		if = {
+			limit = { scope:rival_scale >= 50 }
+			add_prestige = major_prestige_gain
+			add_character_modifier = {
+				modifier = saucy_reputation_03_modifier
+				days = 1825
+			}
+		}
+	}
+}
+
+# Not actually part of Dominatio but it's here because I'm lazy to split new file
+disburse_cdol_grand_debauch_host_rewards_effect = {
+	scope:activity = {
+		add_activity_log_entry = {
+			key = host_grand_debauch_completed
+			tags = { completed }
+			# this line below adds the entry to the Effects section of the conclusion UI
+			show_in_conclusion = yes
+			character = scope:host
+			
+			scope:host = {
+				if = {
+					limit = {
+						scope:activity = {
+							has_activity_option = {
+								category = grand_debauch_option_goods
+								option = grand_debauch_goods_scant
+							}
+						}
+					}
+					stress_impact = {
+						base = minor_stress_loss
+						lustful = major_stress_loss
+						sadistic = medium_stress_loss
+					}
+					save_scope_value_as = {
+						name = orgy_reward_mult
+						value = 0.6
+					}
+					save_scope_value_as = {
+						name = orgy_participant_opinion_gain
+						value = 5
+					}
+				}
+				else_if = {
+					limit = {
+						scope:activity = {
+							has_activity_option = {
+								category = grand_debauch_option_goods
+								option = grand_debauch_goods_adequate
+							}
+						}
+					}
+					stress_impact = {
+						base = medium_stress_loss
+						lustful = major_stress_loss
+						lifestyle_reveler = medium_stress_loss
+						lifestyle_prostitute = medium_stress_loss
+						sadistic = medium_stress_loss
+					}
+					save_scope_value_as = {
+						name = orgy_reward_mult
+						value = 1
+					}
+					save_scope_value_as = {
+						name = orgy_participant_opinion_gain
+						value = 10
+					}
+				}
+				else_if = {
+					limit = {
+						scope:activity = {
+							has_activity_option = {
+								category = grand_debauch_option_goods
+								option = grand_debauch_goods_extravagant
+							}
+						}
+					}
+					stress_impact = {
+						base = major_stress_loss
+						lustful = major_stress_loss
+						lifestyle_reveler = major_stress_loss
+						lifestyle_prostitute = major_stress_loss
+						sadistic = medium_stress_loss
+					}
+					save_scope_value_as = {
+						name = orgy_reward_mult
+						value = 1.5
+					}
+					save_scope_value_as = {
+						name = orgy_participant_opinion_gain
+						value = 15
+					}
+				}
+
+				involved_activity = {
+					every_attending_character = {
+						# limit = {
+							# is_vassal_of = root
+							# has_vassal_stance = belligerent
+							# NOT = { is_in_guest_subset = { name = detractor } }
+						# }
+						limit = { NOT = { this = scope:host } }
+						custom = hunt_every_hunter_tt # Reuse
+						add_opinion = {
+							target = root
+							modifier = impressed_opinion
+							opinion = scope:orgy_participant_opinion_gain
+						}
+					}
+				}
+			
+				if = {
+					limit = {
+						faith = { trait_is_sin = lustful }
+					}
+					save_scope_value_as = {
+						name = faith_mult
+						value = -0.6
+					}
+				}
+				else_if = {
+					limit = {
+						faith = { trait_is_virtue = lustful }
+					}
+					save_scope_value_as = {
+						name = faith_mult
+						value = 2
+					}
+				}
+				else = {
+					save_scope_value_as = {
+						name = faith_mult
+						value = 1
+					}
+				}
+			
+				add_prestige = {
+					value = {
+						integer_range = {
+							min = 100
+							max = 250
+						}
+					}
+					multiply = scope:orgy_reward_mult
+					multiply = scope:faith_mult
+					# min = 100
+				}
+			}
+
+			root = {
+				add_legitimacy = {
+					value = {
+						integer_range = {
+							min = 5
+							max = 30
+						}
+					}
+					multiply = scope:orgy_reward_mult
+					multiply = scope:faith_mult
+				}
+			
+				if = {
+					limit = { has_royal_court = yes }
+					change_current_court_grandeur = { 
+						value = {
+							integer_range = {
+								min = minor_court_grandeur_value
+								max = medium_court_grandeur_value
+							}
+						} 
+						multiply = scope:orgy_reward_mult
+						multiply = scope:faith_mult
+					}
+				}
+			}
+		}
+	}
+}

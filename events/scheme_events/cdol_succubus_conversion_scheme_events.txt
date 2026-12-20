@@ -1,0 +1,2877 @@
+﻿################
+# WITCH EVENTS #
+################
+# Actually just retooled witch convert events. 
+namespace = succubus_conversion
+
+
+##############################################
+######COVERT TO WITCHCRAFT SCHEME EVENTS######
+##############################################
+
+#Do I want to go ahead with this?
+succubus_conversion.2001 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = succubus_conversion.2001.t
+	desc = {
+		desc = succubus_conversion.2001.start.desc
+		desc = succubus_conversion.2001.middle.desc
+		desc = succubus_conversion.2001.end.desc
+	}
+	theme = cdol_succubus
+	override_background = {
+		reference = sitting_room
+	}
+	left_portrait = scope:target
+	
+	#Yes
+	option = {
+		name = succubus_conversion.2001.a
+		custom_tooltip = succubus_conversion.2001.a.tt
+
+		if = {
+			limit = { scope:target = { is_ai = no } }
+			scope:target = {
+				trigger_event = {
+					id = succubus_conversion.2002
+					days = 3
+				}
+			}
+		}
+		else_if = {
+			limit = { exists = scope:scheme_successful }
+			trigger_event = {
+				id = succubus_conversion.2003
+				days = 3
+			}
+		}
+		else = {
+			trigger_event = {
+				on_action = convert_to_witchcraft_failure_outcome
+				days = 3
+			}
+		}
+
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	#No
+	option = {
+		name = {
+			text = succubus_conversion.2001.b
+		}
+		scope:scheme = {
+			end_scheme = yes
+		}
+
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+#Someone is trying to convert me to become a witch (player only)
+succubus_conversion.2002 = { #by Mathilda Bjarnehed
+	type = character_event
+	content_source = dlc_CDOL
+	title = succubus_conversion.2002.t
+	desc = {
+		desc = succubus_conversion.2002.start.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:scheme_discovered }
+				desc = succubus_conversion.2002.discovery.desc
+			}
+			desc = succubus_conversion.2002.no_discovery.desc
+		}
+		desc = succubus_conversion.2002.end.desc
+	}
+	theme = cdol_succubus
+	override_background = {
+		reference = sitting_room
+	}
+	left_portrait = {
+		character = scope:left_portrait
+		triggered_animation = {
+			trigger = { scope:left_portrait = root }
+			animation = disbelief
+		}
+		animation = personality_dishonorable
+	}
+	
+	immediate = {
+		if = {
+			limit = { exists = scope:scheme_discovered }
+			scope:owner = {
+				save_scope_as = left_portrait
+				show_as_tooltip = {
+					random_secret ?= {
+						limit = {
+							secret_type = cdol_secret_succubus
+							NOT = { is_known_by = root }
+						}
+						reveal_to = root
+					}
+				}
+			}
+		}
+		else = {
+			save_scope_as = left_portrait
+		}
+	}
+
+	#Yes I want to be a witch
+	option = {
+		name = succubus_conversion.2002.a
+
+		show_as_tooltip = {
+			give_succubus_secret_or_trait_effect = yes
+		}
+
+		if = {
+			limit = {
+				cdol_faith_has_negative_attitude_towards_succubi_trigger = no
+			}
+			add_piety = medium_piety_loss
+		}
+		
+		scope:owner = {
+			trigger_event = succubus_conversion.2003
+		}
+
+		stress_impact = {
+			zealous = massive_stress_impact_gain
+			craven = medium_stress_impact_gain
+		}
+	}
+
+	#No I don't want to be a witch
+	option = {
+		name = succubus_conversion.2002.b
+
+		add_piety = medium_piety_gain
+
+		scope:owner = {
+			trigger_event = succubus_conversion.2004
+		}
+
+		if = {
+			limit = { exists = scope:scheme_discovered }
+			reverse_add_opinion = {
+				target = scope:owner
+				modifier = disappointed_opinion
+				opinion = -15
+			}
+		}
+
+		stress_impact = {
+			ambitious = minor_stress_impact_gain
+		}
+	}
+	
+	#Reveal them to the world!
+	option = {
+		trigger = { exists = scope:scheme_discovered }
+		name = succubus_conversion.2002.c
+
+		add_piety = medium_piety_gain
+
+		reverse_add_opinion = {
+			target = scope:owner
+			modifier = hate_opinion
+			opinion = -30
+		}
+
+		scope:owner = {
+			trigger_event = succubus_conversion.2005
+		}
+
+		stress_impact = {
+			craven = medium_stress_impact_gain
+			compassionate = minor_stress_impact_gain
+			trusting = minor_stress_impact_gain
+		}
+	}
+}	
+
+#SUCCESS EVENTS
+scripted_trigger succubus_conversion_2003_can_learn_owner_secret = {
+	save_temporary_scope_as = secret_learner
+	scope:owner = {
+		any_secret = {
+			secret_type = cdol_secret_succubus
+			NOT = { is_known_by = scope:secret_learner }
+		}
+	}
+}
+
+scripted_trigger succubus_conversion_2003_unlock_reveal_trigger = {
+	NOT = { exists = scope:scheme_discovered }
+	scope:target = { succubus_conversion_2003_can_learn_owner_secret = yes }
+}
+
+
+succubus_conversion.2003 = { #by Mathilda Bjarnehed
+	type = character_event
+	content_source = dlc_CDOL
+	title = succubus_conversion.2003.t
+	desc = succubus_conversion.2003.desc
+	theme = cdol_succubus
+	override_background = {
+		reference = sitting_room
+	}
+	left_portrait = {
+		character = scope:target
+		animation = personality_rational
+	}
+	immediate = {
+		scope:target = {
+			# cdol_become_succubus_effect = yes
+			trigger_event = cdol_transformation.0001
+			if = {
+				limit = { is_ai = yes }
+				trigger_event = { # Just to initialise the numbers so that the AI can start stacking mastery too.
+					id = cdol_start_scenario.9999
+				}
+			}
+			# random_secret ?= {
+				# limit = { secret_type = cdol_secret_succubus }
+				# reveal_to = root
+			# }
+		}
+		if = {
+			limit = { exists = scope:scheme_discovered }
+			random_secret ?= {
+				limit = {
+					secret_type = cdol_secret_succubus
+					NOT = { is_known_by = scope:target }
+				}
+				reveal_to = scope:target
+			}
+
+			reverse_add_opinion = {
+				target = scope:target
+				modifier = grateful_opinion
+				opinion = 20
+			}
+		}
+		if = { # Cheevos
+			limit = {
+				is_ai = no
+			}
+			set_global_variable = cdol_achievements_07
+		}
+		hidden_effect = { # Add xp for sorceress track
+			if = {
+				limit = { has_trait = cdol_succubus }
+				random_list = {
+					5 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 4
+						} 
+					}
+					65 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 2
+						} 
+					}
+					30 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 1
+						} 
+					}
+				}
+			}
+			if = { # Buffed just in case you disable demonology
+				limit = {
+					has_trait = cdol_succubus
+					has_game_rule = cdol_demonology_disabled
+				}
+				random_list = {
+					5 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 8
+						} 
+					}
+					65 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 5
+						} 
+					}
+					30 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 2
+						} 
+					}
+				}
+			}
+			if = { 
+				limit = { any_secret = { secret_type = cdol_secret_succubus } }
+				change_variable = { # Count, to increment track xp when trait is finally revealed
+					name = cdol_sorceress_count
+					add = 1
+				}
+			}
+		}
+	}
+
+	#Great!
+	option = {
+		trigger = { succubus_conversion_2003_unlock_reveal_trigger = no }
+		name = succubus_conversion.2003.a
+
+		scope:scheme = {
+			end_scheme = yes
+		}
+	}
+	
+	#Let them know who I am
+	option = {
+		trigger = { succubus_conversion_2003_unlock_reveal_trigger = yes }
+		name = succubus_conversion.2003.b
+		custom_tooltip = succubus_conversion.2003.b.tt
+		scope:target = {
+			send_interface_message = {
+				type = event_generic_good
+				title = succubus_conversion.2003.message
+				left_icon = scope:owner
+				scope:owner = {
+					random_secret ?= {
+						limit = {
+							secret_type = cdol_secret_succubus
+							NOT = { is_known_by = scope:target }
+						}
+						reveal_to = scope:target
+					}
+				}
+			}
+		}
+
+		reverse_add_opinion = {
+			target = scope:target
+			modifier = grateful_opinion
+			opinion = 20
+		}
+
+		scope:scheme = {
+			end_scheme = yes
+		}
+
+		ai_chance = {
+			base = 100
+
+			modifier = {
+				has_trait = honest
+				add = 50
+			}
+			modifier = {
+				has_trait = trusting
+				add = 100
+			}
+		}
+	}
+
+	#Keep my secret
+	option = {
+		trigger = { succubus_conversion_2003_unlock_reveal_trigger = yes }
+		name = succubus_conversion.2003.c
+
+		scope:scheme = {
+			end_scheme = yes
+		}
+
+		ai_chance = {
+			base = 50
+			modifier = {
+				has_trait = paranoid
+				add = 100
+			}
+			modifier = {
+				has_trait = craven
+				add = 50
+			}
+			modifier = {
+				has_trait = deceitful
+				add = 50
+			}
+		}
+	}
+
+	after = {
+		#Handle discover
+		if = {
+			limit = {
+				exists = scope:scheme_discovered
+				scope:target = {
+					is_ai = yes
+					OR = {
+						AND = {
+							is_ruler = no
+							exists = liege
+							liege = {
+								succubus_conversion_2003_can_learn_owner_secret = yes
+								NOT = { this = scope:owner }
+							}
+						}
+						any_relation = { type = lover succubus_conversion_2003_can_learn_owner_secret = yes }
+						any_consort = { succubus_conversion_2003_can_learn_owner_secret = yes }
+						any_child = {
+							age >= 7
+							succubus_conversion_2003_can_learn_owner_secret = yes
+						}
+					}
+				}
+			}
+			#Trigger the Overheard-event for the Scheme Owner
+			trigger_event = succubus_conversion.2010
+		}
+		scope:target = {
+			random_secret ?= {
+				limit = { secret_type = cdol_secret_succubus }
+				reveal_to = root
+			}
+		}
+	}
+}
+
+#Success, but discovered
+succubus_conversion.2010 = { #by Mathilda Bjarnehed
+	type = character_event
+	content_source = dlc_CDOL
+	title = succubus_conversion.2010.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					any_secret = {
+						secret_type = cdol_secret_succubus
+						is_known_by = scope:target
+					}
+				}
+				desc = succubus_conversion.talk.2010
+			}
+			desc = succubus_conversion.leave.2010
+		}
+		desc = succubus_conversion.end.2010
+	}
+	theme = cdol_succubus
+	override_background = {
+		reference = sitting_room
+	}
+	left_portrait = {
+		character = scope:target
+		animation = personality_rational
+	}
+	
+	immediate = {
+		hidden_effect = {
+			scope:target = {
+				random_list = {
+					3 = {
+						trigger = {
+							is_ruler = no
+							exists = liege
+							liege = {
+								succubus_conversion_2003_can_learn_owner_secret = yes
+								NOT = { this = scope:owner }
+							}
+						}
+						liege = { save_scope_as = listener }
+					}
+					5 = {
+						trigger = {
+							any_relation = { 
+								type = lover 
+								succubus_conversion_2003_can_learn_owner_secret = yes 
+							}
+						}
+						random_relation = {
+							type = lover
+							limit = { succubus_conversion_2003_can_learn_owner_secret = yes }
+							save_scope_as = listener
+						}
+					}
+					5 = {
+						trigger = {
+							any_consort = { succubus_conversion_2003_can_learn_owner_secret = yes }
+						}
+						random_consort = {
+							limit = { succubus_conversion_2003_can_learn_owner_secret = yes }
+							save_scope_as = listener
+						}
+					}
+					1 = {
+						trigger = {
+							any_child = {
+								age >= 7
+								succubus_conversion_2003_can_learn_owner_secret = yes
+							}
+						}
+						random_child = {
+							limit = {
+								age >= 7
+								succubus_conversion_2003_can_learn_owner_secret = yes
+							}
+							save_scope_as = listener
+						}
+					}
+				}
+			}
+			#Let's notify the Listener that they learned the secret
+			scope:listener = {
+				send_interface_message = {
+					type = event_generic_neutral
+					title = succubus_conversion.2010.message
+					left_icon = scope:owner
+					scope:owner = {
+						random_secret ?= {
+							limit = { secret_type = cdol_secret_succubus }
+							reveal_to = scope:listener
+						}
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = succubus_conversion.2010.a
+		custom_tooltip = succubus_conversion.2010.a.tt
+	}
+}
+
+
+#FAILURE EVENTS
+
+#They refuse
+succubus_conversion.2004 = { #by Mathilda Bjarnehed
+	type = character_event
+	content_source = dlc_CDOL
+	title = succubus_conversion.2004.t
+	desc = {
+		desc = succubus_conversion.2004.start.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:scheme_discovered }
+				desc = succubus_conversion.2004.discovered.desc
+			}
+			desc = succubus_conversion.2004.not_discovered.desc
+		}
+	}
+	theme = cdol_succubus
+	override_background = {
+		reference = sitting_room
+	}
+	left_portrait = {
+		character = scope:target
+		animation = anger
+	}
+
+	immediate = {
+		if = {
+			limit = { exists = scope:scheme_discovered }
+			random_secret ?= {
+				limit = {
+					secret_type = cdol_secret_succubus
+					NOT = { is_known_by = scope:target }
+				}
+				reveal_to = scope:target
+			}
+			reverse_add_opinion = {
+				target = scope:target
+				modifier = impious_opinion
+				opinion = -20
+			}
+		}
+		#scope:target = {
+		#	add_character_flag = {	
+		#		flag = block_convert_to_witchcraft
+		#		days = 7300
+		#	}
+		#}
+	}
+	
+	option = {
+		name = succubus_conversion.2004.a
+
+		scope:scheme = {
+			end_scheme = yes
+		}
+	}
+}
+
+#They tell their liege
+succubus_conversion.2005 = { #by Mathilda Bjarnehed
+	type = character_event
+	content_source = dlc_CDOL
+	title = succubus_conversion.2004.t
+	desc = {
+		desc = succubus_conversion.2004.start.desc
+		desc = succubus_conversion.2005.end.desc
+	}
+	theme = cdol_succubus
+	override_background = {
+		reference = sitting_room
+	}
+	left_portrait = {
+		character = scope:target
+		animation = anger
+	}
+	trigger = {
+		scope:target = {
+			exists = liege
+			is_ruler = no
+			liege = { NOT = { this = scope:owner } }
+		}
+		exists = scope:scheme_discovered
+	}
+
+	weight_multiplier = {
+		base = 1
+
+		ai_value_modifier = {
+			who = scope:target
+			ai_zeal = 0.05
+			max = 2
+			min = -0.5
+		}
+		opinion_modifier = {
+			who = scope:target
+			opinion_target = root
+			multiplier = -0.05
+			max = 2
+			min = -0.5
+		}
+	}
+
+
+	immediate = {
+		random_secret ?= {
+			limit = {
+				secret_type = cdol_secret_succubus
+			}
+			if = {
+				limit = { NOT = { is_known_by = scope:target } }
+				reveal_to = scope:target
+			}
+			if = {
+				limit = { NOT = { is_known_by = scope:target.liege } }
+				reveal_to = scope:target.liege
+			}
+		}
+		#scope:target = {
+		#	add_character_flag = {	
+		#		flag = block_convert_to_witchcraft
+		#		days = 7300
+		#	}
+		#}
+		reverse_add_opinion = {
+			target = scope:target
+			modifier = impious_opinion
+			opinion = -20
+		}
+	}
+	
+	option = {
+		name = succubus_conversion.2005.a
+		flavor = succubus_conversion.2005.a.tt
+
+		scope:scheme = {
+			end_scheme = yes
+		}
+	}
+}
+
+
+#Target was already a witch! Expose your secrets to each other - for owner
+succubus_conversion.2006 = { 
+	type = character_event
+	content_source = dlc_CDOL
+	title = succubus_conversion.2006.t
+	desc = succubus_conversion.2006.desc
+	theme = cdol_succubus
+	override_background = {
+		reference = sitting_room
+	}
+	left_portrait = {
+		character = scope:target
+		animation = shock
+	}
+
+	trigger = { #Make sure the secrets are still unknown and that target is alive and kicking
+		any_scheme = {
+			scheme_type = convert_to_witchcraft
+			scheme_target_character = scope:target
+		}
+		scope:target = {
+			is_alive = yes
+			any_secret = {
+				secret_type = cdol_secret_succubus
+				NOT = {  any_secret_knower = { this = root } }
+			}
+		}
+	}
+
+	immediate = {
+		scope:target = {
+			random_secret ?= {
+				limit = { secret_type = cdol_secret_succubus }
+				reveal_to = root
+			}
+			trigger_event = succubus_conversion.2007
+		}
+		random_secret ?= {
+			limit = { secret_type = cdol_secret_succubus }
+			reveal_to = scope:target
+		}
+		reverse_add_opinion = {
+			target = scope:target
+			modifier = respect_opinion
+			opinion = 20
+		}
+	}
+
+	#Great!
+	option = {
+		name = succubus_conversion.2006.a
+	}
+
+	after = {
+		scope:scheme = {
+			end_scheme = yes
+		}
+	}
+}
+
+
+#Target was already a witch! Expose your secrets to each other - for target
+succubus_conversion.2007 = { 
+	type = character_event
+	content_source = dlc_CDOL
+	title = succubus_conversion.2007.t
+	desc = succubus_conversion.2007.desc
+	theme = cdol_succubus
+	override_background = {
+		reference = sitting_room
+	}
+	left_portrait = {
+		character = scope:owner
+		animation = shock
+	}
+
+	trigger = { #Make sure the secrets are still unknown and that target is alive and kicking
+		scope:owner = {
+			is_alive = yes
+			is_witch_trigger = yes
+		}
+	}
+
+	immediate = {
+		show_as_tooltip = {
+			scope:owner = {
+				random_secret ?= {
+					limit = { secret_type = cdol_secret_succubus }
+					reveal_to = root
+				}
+			}
+			random_secret ?= {
+				limit = { secret_type = cdol_secret_succubus }
+				reveal_to = scope:owner
+			}
+		}
+		reverse_add_opinion = {
+			target = scope:owner
+			modifier = respect_opinion
+			opinion = 20
+		}
+	}
+
+	#Great!
+	option = {
+		name = succubus_conversion.2007.a
+	}
+}
+
+succubus_conversion.2100 = {
+	type = character_event
+
+	hidden = yes
+
+	immediate = {
+		#SUCCESS ROLL
+		random = {
+			chance = scope:scheme.scheme_success_chance
+			#Friendship or potential friendship?
+			save_scope_value_as = { #Save scheme success as friends
+				name = scheme_successful
+				value = flag:awakening
+			}
+			mandala_trickster_increment_successful_schemes_effect = yes
+		}
+		#Set Failure flag.
+		if = {
+			limit = {
+				NOT = { exists = scope:scheme_successful }
+			}
+			save_scope_value_as = {  #Regular failure
+				name = scheme_failed
+				value = flag:regular
+			}
+		}
+
+		#FOR AI TARGETS, SEND ON_ACTIONS
+		if = {
+			limit = { scope:target = { is_ai = yes } }
+			if = {
+				limit = {
+					exists = scope:scheme_successful
+					scope:scheme_successful = flag:awakening
+				}
+				trigger_event = {
+					id = succubus_conversion.2101
+				}
+			}
+			else = {
+				if = {
+					limit = {
+						exists = scope:scheme_failed
+						scope:scheme_failed = flag:regular
+					}
+					trigger_event = {
+						id = succubus_conversion.2102
+					}
+				}
+			}
+		}
+		#FOR PLAYER CHARACTER, SEND CHOICE EVENT
+		else = {
+			scope:target = {
+				trigger_event = succubus_conversion.2103
+			}
+		}
+	}
+}
+
+## 2101 - Succubus Awakening success
+succubus_conversion.2101 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = succubus_conversion.2101.t
+	desc = succubus_conversion.2101.desc
+	theme = cdol_succubus
+	override_background = {
+		reference = sitting_room
+	}
+	left_portrait = {
+		character = scope:target
+		animation = admiration
+	}
+	right_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+	immediate = {
+		scope:target = {
+			# cdol_become_succubus_effect = yes
+			trigger_event = cdol_transformation.0001
+			if = {
+				limit = { is_ai = yes }
+				trigger_event = { # Just to initialise the numbers so that the AI can start stacking mastery too.
+					id = cdol_start_scenario.9999
+				}
+			}
+			random_secret ?= {
+				limit = { secret_type = cdol_secret_succubus }
+				reveal_to = root
+			}
+		}
+		# if = {
+			# limit = { exists = scope:scheme_discovered }
+			# random_secret ?= {
+				# limit = {
+					# secret_type = cdol_secret_succubus
+					# NOT = { is_known_by = scope:target }
+				# }
+				# reveal_to = scope:target
+			# }
+
+			# reverse_add_opinion = {
+				# target = scope:target
+				# modifier = grateful_opinion
+				# opinion = 20
+			# }
+		# }
+		if = { # Cheevos
+			limit = {
+				is_ai = no
+			}
+			set_global_variable = cdol_achievements_07
+		}
+		hidden_effect = { # Add xp for sorceress track
+			if = {
+				limit = { has_trait = cdol_succubus }
+				random_list = {
+					5 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 4
+						} 
+					}
+					65 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 2
+						} 
+					}
+					30 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 1
+						} 
+					}
+				}
+			}
+			if = { # Buffed just in case you disable demonology
+				limit = {
+					has_trait = cdol_succubus
+					has_game_rule = cdol_demonology_disabled
+				}
+				random_list = {
+					5 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 8
+						} 
+					}
+					65 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 5
+						} 
+					}
+					30 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 2
+						} 
+					}
+				}
+			}
+			if = { 
+				limit = { any_secret = { secret_type = cdol_secret_succubus } }
+				change_variable = { # Count, to increment track xp when trait is finally revealed
+					name = cdol_sorceress_count
+					add = 1
+				}
+			}
+		}
+	}
+
+	#Great!
+	option = {
+		trigger = { succubus_conversion_2003_unlock_reveal_trigger = no }
+		name = succubus_conversion.2101.a
+
+		scope:scheme = {
+			end_scheme = yes
+		}
+	}
+	
+	#Let them know who I am
+	option = {
+		trigger = { succubus_conversion_2003_unlock_reveal_trigger = yes }
+		name = succubus_conversion.2101.b
+		custom_tooltip = succubus_conversion.2101.b.tt
+		scope:target = {
+			send_interface_message = {
+				type = event_generic_good
+				title = succubus_conversion.2101.message
+				left_icon = scope:owner
+				scope:owner = {
+					random_secret ?= {
+						limit = {
+							secret_type = cdol_secret_succubus
+							NOT = { is_known_by = scope:target }
+						}
+						reveal_to = scope:target
+					}
+				}
+			}
+		}
+
+		reverse_add_opinion = {
+			target = scope:target
+			modifier = grateful_opinion
+			opinion = 20
+		}
+
+		scope:scheme = {
+			end_scheme = yes
+		}
+
+		ai_chance = {
+			base = 100
+
+			modifier = {
+				has_trait = honest
+				add = 50
+			}
+			modifier = {
+				has_trait = trusting
+				add = 100
+			}
+		}
+	}
+
+	#Keep my secret
+	option = {
+		trigger = { succubus_conversion_2003_unlock_reveal_trigger = yes }
+		name = succubus_conversion.2101.c
+
+		scope:scheme = {
+			end_scheme = yes
+		}
+
+		ai_chance = {
+			base = 50
+			modifier = {
+				has_trait = paranoid
+				add = 100
+			}
+			modifier = {
+				has_trait = craven
+				add = 50
+			}
+			modifier = {
+				has_trait = deceitful
+				add = 50
+			}
+		}
+	}
+
+	after = {
+	}
+}
+
+#They refuse
+succubus_conversion.2102 = { 
+	type = character_event
+	content_source = dlc_CDOL
+	title = succubus_conversion.2102.t
+	desc = succubus_conversion.2102.desc
+	theme = cdol_succubus
+	override_background = {
+		reference = sitting_room
+	}
+	left_portrait = {
+		character = scope:target
+		animation = sadness
+	}
+
+	immediate = {
+		if = {
+			limit = { exists = scope:scheme_discovered }
+			random_secret ?= {
+				limit = {
+					secret_type = cdol_secret_succubus
+					NOT = { is_known_by = scope:target }
+				}
+				reveal_to = scope:target
+			}
+			reverse_add_opinion = {
+				target = scope:target
+				modifier = impious_opinion
+				opinion = -20
+			}
+		}
+		#scope:target = {
+		#	add_character_flag = {	
+		#		flag = block_convert_to_witchcraft
+		#		days = 7300
+		#	}
+		#}
+	}
+	
+	option = {
+		name = succubus_conversion.2102.a
+
+		scope:scheme = {
+			end_scheme = yes
+		}
+	}
+
+	option = {
+		name = succubus_conversion.2102.b
+		show_as_tooltip = {
+			start_scheme = {
+				type = succubus_awakening
+				target_character = scope:target
+			}
+		}
+		hidden_effect = {
+			scope:scheme = {
+				# Track how many times we've restarted, so we can reset progress.
+				increment_variable_effect = {
+					VAR = scheme_reset_to_zero_value
+					VAL = scheme_success_chance
+				}
+				# Reset our scheme.
+				reset_failed_scheme_effect = yes
+			}
+		}
+	}
+}
+
+# Selection event (for player)
+succubus_conversion.2103 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = succubus_conversion.2103.t
+	desc = succubus_conversion.2103.desc
+	theme = cdol_succubus
+	override_background = {
+		reference = sitting_room
+	}
+	left_portrait = {
+		character = scope:left_portrait
+		triggered_animation = {
+			trigger = { scope:left_portrait = root }
+			animation = disbelief
+		}
+		animation = personality_dishonorable
+	}
+	
+	immediate = {
+		if = {
+			limit = { exists = scope:scheme_discovered }
+			scope:owner = {
+				save_scope_as = left_portrait
+				show_as_tooltip = {
+					random_secret ?= {
+						limit = {
+							secret_type = cdol_secret_succubus
+							NOT = { is_known_by = root }
+						}
+						reveal_to = root
+					}
+				}
+			}
+		}
+		else = {
+			save_scope_as = left_portrait
+		}
+	}
+
+	#Yes I want to be a succubus
+	option = {
+		name = succubus_conversion.2103.a
+
+		show_as_tooltip = {
+			give_succubus_secret_or_trait_effect = yes
+		}
+
+		if = {
+			limit = {
+				cdol_faith_has_negative_attitude_towards_succubi_trigger = no
+			}
+			add_piety = medium_piety_loss
+		}
+		
+		scope:owner = {
+			trigger_event = succubus_conversion.2101
+		}
+
+		stress_impact = {
+			zealous = massive_stress_impact_gain
+			craven = medium_stress_impact_gain
+			lustful = minor_stress_impact_loss
+		}
+	}
+
+	#No I don't want to be a succubus
+	option = {
+		name = succubus_conversion.2103.b
+
+		add_piety = medium_piety_gain
+
+		scope:owner = {
+			trigger_event = succubus_conversion.2102
+		}
+
+		if = {
+			limit = { exists = scope:scheme_discovered }
+			reverse_add_opinion = {
+				target = scope:owner
+				modifier = disappointed_opinion
+				opinion = -15
+			}
+		}
+
+		stress_impact = {
+			ambitious = minor_stress_impact_gain
+			lustful = minor_stress_impact_gain
+		}
+	}
+}	
+
+###############################
+# REVEAL AS WITCH INTERACTION #
+###############################
+
+succubus_conversion.2900 = {
+	type = letter_event
+	opening = succubus_conversion.2900.t
+	desc = succubus_conversion.2900.desc
+	sender = scope:actor
+	orphan = yes # TODO [CD] - Figure out why
+
+	immediate = {
+		scope:witch_secret = { reveal_to = root }
+		hidden_effect = {
+			if = {
+				limit = { can_set_relation_potential_friend_trigger = { CHARACTER = scope:actor } }
+				set_relation_potential_friend = scope:actor
+			}
+		}
+	}
+
+	option = {
+		name = succubus_conversion.2900.a
+		scope:actor = {
+			trigger_event = {
+				id = succubus_conversion.2901
+				days = 3
+			}
+		}
+	}
+}
+
+succubus_conversion.2901 = {
+	type = letter_event
+	opening = succubus_conversion.2901.t
+	desc = succubus_conversion.2901.desc
+	sender = scope:recipient
+
+	option = {
+		name = succubus_conversion.2901.a
+	}
+}
+
+### 0.16 - Forcefem scheme
+# No longer in use, see rewrites in events/dtr_transition_events.txt by Talski
+# succubus_conversion.3001 = {
+	# hidden = yes
+# 
+	# immediate = {
+		# debug_log = "forcefem processed"
+		# scope:scheme = {
+			# create_character = {
+				# template = cdol_forcefem_template
+				# location = scope:target.capital_province
+				# save_scope_as = forcefem_result
+			# }
+			# generic_scheme_process_ending_effect = {
+				# RESULTS_TOOLTIP = forcefem_successful_roll_tt
+				# SUCCESS_EVENT_TYPE = id
+				# SUCCESS_EVENT_ID = succubus_conversion.3004
+				# FAILURE_EVENT_TYPE = id
+				# FAILURE_EVENT_ID = succubus_conversion.3005
+			# }
+		# }
+	# }
+# }
+# 
+# # 3002 - forcefem complete
+# succubus_conversion.3002 = { 
+	# type = character_event
+	# content_source = dlc_CDOL
+	# window = scheme_successful_event
+	# title = succubus_conversion.3002.t
+	# desc = {
+		# desc = succubus_conversion.3002.desc
+		# desc = board_games.0001.desc.no_counters
+		# first_valid = {
+			# triggered_desc = {
+				# trigger = { exists = scope:scheme_discovered }
+				# desc = succubus_conversion.3002.desc.discovered
+			# }
+			# desc = succubus_conversion.3002.desc.undiscovered
+		# }
+	# }
+	# theme = cdol_succubus
+	# override_background = {
+		# reference = sitting_room
+	# }
+	# left_portrait = {
+		# character = scope:owner
+		# animation = schadenfreude
+	# }
+	# right_portrait = {
+		# character = scope:target
+		# animation = shock
+	# }	
+# 
+	# trigger = { 
+	# }
+# 
+	# immediate = {
+		# debug_log = "forcefem succeeded"
+		# if = {
+			# limit = { exists = scope:scheme_discovered }
+			# scope:owner = {
+				# every_secret = {
+					# limit = { secret_type = cdol_secret_succubus }
+					# reveal_to = scope:forcefem_result
+				# }
+			# }
+			# scope:target = { cdol_grab_important_relations_effect = yes }
+			# every_in_list = {
+				# list = important_relations
+				# add_opinion = {
+					# target = scope:owner
+					# modifier = transition_important_person
+				# }
+			# }
+			# scope:forcefem_result = {
+				# add_opinion = {
+					# target = scope:owner
+					# modifier = transition_me
+				# }
+			# }
+		# }
+		# else = {
+			# scope:forcefem_result = {
+				# add_opinion = {
+					# target = scope:owner
+					# modifier = mystical_attraction
+				# }
+			# }			
+		# }
+		# # 0.17 - now actually make this scheme give sorceress track XP
+		# scope:owner = {
+			# hidden_effect = { # Add xp for sorceress track
+				# if = {
+					# limit = { has_trait = cdol_succubus }
+					# random_list = {
+						# 5 = { 
+							# add_trait_xp = { 
+								# trait = cdol_succubus 
+								# track = cdol_sorceress 
+								# value = 6
+							# } 
+						# }
+						# 65 = { 
+							# add_trait_xp = { 
+								# trait = cdol_succubus 
+								# track = cdol_sorceress 
+								# value = 4
+							# }
+						# }
+						# 30 = { 
+							# add_trait_xp = { 
+								# trait = cdol_succubus 
+								# track = cdol_sorceress 
+								# value = 2
+							# } 
+						# }
+					# }
+				# }
+				# if = { 
+					# limit = { any_secret = { secret_type = cdol_secret_succubus } }
+					# change_variable = { # Count, to increment track xp when trait is finally revealed
+						# name = cdol_sorceress_count
+						# add = 1
+					# }
+				# }
+			# }
+		# }
+		# scope:scheme = {
+			# #create_character = {
+				# #template = cdol_forcefem_template
+				# #location = scope:target.capital_province
+				# #save_scope_as = forcefem_result
+			# #}
+# 
+			# custom_tooltip = cdol_forcefem_success_effects.personal
+			# # Use custom tooltip to condense these - it gets *really* lengthy.
+			# hidden_effect = {
+				# scope:target.father = { save_scope_as = real_father }
+				# scope:target.mother = { save_scope_as = real_mother }
+# 	
+				# scope:target = {
+					# if = { # Makes the transitioned character the "mother" of her children if not married, or has a patrilineal marriage to keep succession as normal as possible
+						# limit = {
+							# OR = {
+								# AND = {
+									# is_married = yes
+									# patrilinear_marriage = yes
+								# }
+								# is_married = no
+							# }
+						# }
+						# every_child = {
+							# even_if_dead = yes
+							# set_mother = scope:forcefem_result
+							# # This makes it look ugly. Would be actionable if it actually hides, which it doesn't
+							# #set_father = dummy_male
+						# }
+					# }
+					# # Unhouse the dead one (idk if this works tbh)
+					# set_house = dummy_male.house
+# 	
+					# # Get all previous relations (that mattered)
+					# every_relation = {
+						# type = soulmate
+						# add_to_temporary_list = former_soulmate
+					# }
+					# every_relation = {
+						# type = lover
+						# add_to_temporary_list = former_lovers
+					# }
+					# every_relation = {
+						# type = friend
+						# add_to_temporary_list = former_friends
+					# }
+					# every_relation = {
+						# type = rival
+						# add_to_temporary_list = former_rivals
+					# }
+					# every_relation = {
+						# type = nemesis
+						# add_to_temporary_list = former_nemeses
+					# }
+					# every_relation = {
+						# type = best_friend
+						# add_to_temporary_list = former_besties
+					# }
+					# every_relation = {
+						# type = blood_brother
+						# add_to_temporary_list = former_blood_brother
+					# }
+					# every_spouse = {
+						# add_to_temporary_list = spouses
+					# }
+				# }
+# 	
+				# scope:forcefem_result = {
+					# # Makes target's parents become parent of result and transfer previous relations
+					# set_mother = scope:real_mother
+					# set_father = scope:real_father
+					# every_in_list = {
+						# list = former_soulmate
+						# set_relation_soulmate = {
+							# target = prev
+							# reason = pre_forcefem_soulmate
+						# }
+					# }
+					# every_in_list = {
+						# list = former_lovers
+						# set_relation_lover = {
+							# target = prev
+							# reason = pre_forcefem_lover
+						# }
+					# }
+					# every_in_list = {
+						# list = former_friends
+						# set_relation_friend = {
+							# target = prev
+							# reason = pre_forcefem_friend
+						# }
+					# }
+					# every_in_list = {
+						# list = former_rivals
+						# set_relation_rival = {
+							# target = prev
+							# reason = pre_forcefem_rival
+						# }
+					# }
+					# every_in_list = {
+						# list = former_nemeses
+						# set_relation_nemesis = {
+							# target = prev
+							# reason = pre_forcefem_nemesis
+						# }
+					# }
+					# every_in_list = {
+						# list = former_besties
+						# set_relation_best_friend = {
+							# target = prev
+							# reason = pre_forcefem_best_friend
+						# }
+					# }
+					# every_in_list = {
+						# list = former_blood_brother
+						# set_relation_blood_brother = {
+							# target = prev
+							# reason = pre_forcefem_blood_brother
+						# }
+					# }
+					# every_in_list = {
+						# list = spouses
+						# marry = prev
+						# set_relation_lover = {
+							# target = prev
+							# reason = pre_forcefem_spouse
+						# }
+					# }
+# 	
+					# # Re-add trait xp (this has to be done manually, trait by trait)
+					# ## Vanilla
+					# ### Not included: Scarred, Charioteer traits, Old Age traits
+					# if = {
+						# limit = { scope:target = { has_trait = lifestyle_reveler } }
+						# add_trait_xp = { trait = lifestyle_reveler value = "scope:target.has_trait_xp(lifestyle_reveler)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = lifestyle_blademaster } }
+						# add_trait_xp = { trait = lifestyle_blademaster value = "scope:target.has_trait_xp(lifestyle_blademaster)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = lifestyle_hunter } }
+						# add_trait_xp = { trait = lifestyle_hunter track = hunter value = "scope:target.has_trait_xp(lifestyle_hunter|hunter)" }
+						# add_trait_xp = { trait = lifestyle_hunter track = falconer value = "scope:target.has_trait_xp(lifestyle_hunter|falconer)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = lifestyle_mystic } }
+						# add_trait_xp = { trait = lifestyle_mystic value = "scope:target.has_trait_xp(lifestyle_mystic)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = lifestyle_physician } }
+						# add_trait_xp = { trait = lifestyle_physician value = "scope:target.has_trait_xp(lifestyle_physician)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = lifestyle_blademaster } }
+						# add_trait_xp = { trait = lifestyle_blademaster value = "scope:target.has_trait_xp(lifestyle_blademaster)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = pilgrim } }
+						# add_trait_xp = { trait = pilgrim value = "scope:target.has_trait_xp(pilgrim)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = lifestyle_blademaster } }
+						# add_trait_xp = { trait = lifestyle_blademaster value = "scope:target.has_trait_xp(lifestyle_blademaster)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = gallowsbait } }
+						# add_trait_xp = { trait = gallowsbait track = bandit value = "scope:target.has_trait_xp(gallowsbait|bandit)" }
+						# add_trait_xp = { trait = gallowsbait track = trickster value = "scope:target.has_trait_xp(gallowsbait|trickster)" }
+						# add_trait_xp = { trait = gallowsbait track = thief value = "scope:target.has_trait_xp(gallowsbait|thief)" }
+						# add_trait_xp = { trait = gallowsbait track = poacher value = "scope:target.has_trait_xp(gallowsbait|poacher)" }
+						# add_trait_xp = { trait = gallowsbait track = marauder value = "scope:target.has_trait_xp(gallowsbait|marauder)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = logistician } }
+						# add_trait_xp = { trait = logistician value = "scope:target.has_trait_xp(logistician)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = military_engineer } }
+						# add_trait_xp = { trait = military_engineer value = "scope:target.has_trait_xp(military_engineer)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = aggressive_attacker } }
+						# add_trait_xp = { trait = aggressive_attacker value = "scope:target.has_trait_xp(aggressive_attacker)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = unyielding_defender } }
+						# add_trait_xp = { trait = unyielding_defender value = "scope:target.has_trait_xp(unyielding_defender)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = forder } }
+						# add_trait_xp = { trait = forder value = "scope:target.has_trait_xp(forder)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = flexible_leader } }
+						# add_trait_xp = { trait = flexible_leader value = "scope:target.has_trait_xp(flexible_leader)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = desert_warrior } }
+						# add_trait_xp = { trait = desert_warrior value = "scope:target.has_trait_xp(desert_warrior)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = jungle_stalker } }
+						# add_trait_xp = { trait = jungle_stalker value = "scope:target.has_trait_xp(jungle_stalker)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = reaver } }
+						# add_trait_xp = { trait = reaver value = "scope:target.has_trait_xp(reaver)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = reckless } }
+						# add_trait_xp = { trait = reckless value = "scope:target.has_trait_xp(reckless)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = holy_warrior } }
+						# add_trait_xp = { trait = holy_warrior value = "scope:target.has_trait_xp(holy_warrior)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = open_terrain_expert } }
+						# add_trait_xp = { trait = open_terrain_expert value = "scope:target.has_trait_xp(open_terrain_expert)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = rough_terrain_expert } }
+						# add_trait_xp = { trait = rough_terrain_expert value = "scope:target.has_trait_xp(rough_terrain_expert)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = forest_fighter } }
+						# add_trait_xp = { trait = forest_fighter value = "scope:target.has_trait_xp(forest_fighter)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = cautious_leader } }
+						# add_trait_xp = { trait = cautious_leader value = "scope:target.has_trait_xp(cautious_leader)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = organizer } }
+						# add_trait_xp = { trait = organizer value = "scope:target.has_trait_xp(organizer)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = winter_soldier } }
+						# add_trait_xp = { trait = winter_soldier value = "scope:target.has_trait_xp(winter_soldier)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = tourney_participant } }
+						# add_trait_xp = { trait = tourney_participant track = foot value = "scope:target.has_trait_xp(tourney_participant|foot)" }
+						# add_trait_xp = { trait = tourney_participant track = bow value = "scope:target.has_trait_xp(tourney_participant|bow)" }
+						# add_trait_xp = { trait = tourney_participant track = horse value = "scope:target.has_trait_xp(tourney_participant|horse)" }
+						# add_trait_xp = { trait = tourney_participant track = wit value = "scope:target.has_trait_xp(tourney_participant|wit)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = lifestyle_traveler } }
+						# add_trait_xp = { trait = lifestyle_traveler track = travel value = "scope:target.has_trait_xp(lifestyle_traveler|travel)" }
+						# add_trait_xp = { trait = lifestyle_traveler track = danger value = "scope:target.has_trait_xp(lifestyle_traveler|danger)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = governor } }
+						# add_trait_xp = { trait = governor value = "scope:target.has_trait_xp(governor)" }
+					# }
+					# if = { # Wallada
+						# limit = { scope:target = { has_trait = violet_poet } }
+						# add_trait_xp = { trait = violet_poet value = "scope:target.has_trait_xp(violet_poet)" }
+					# }
+					# if = {
+						# limit = { scope:target = { has_trait = knight_errant } }
+						# add_trait_xp = { trait = knight_errant value = "scope:target.has_trait_xp(knight_errant)" }
+					# }
+					# if = { # Hereweard the Wake
+						# limit = { scope:target = { has_trait = the_wake } }
+						# add_trait_xp = { trait = the_wake value = "scope:target.has_trait_xp(the_wake)" }
+					# }
+					# if = { # Hereweard the Wake
+						# limit = { scope:target = { has_trait = lifestyle_poet } }
+						# add_trait_xp = { trait = lifestyle_poet value = "scope:target.has_trait_xp(lifestyle_poet)" }
+					# }
+					# # Modded
+					# ## DOL
+					# ### None ATM
+# 	
+					# ## RICE
+					 # if = {
+						 # limit = { exists = global_var:is_RICE_loaded_global_variable }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = RICE_volga_dnieper_merchant } }
+							 # add_trait_xp = { trait = RICE_volga_dnieper_merchant value = "scope:target.has_trait_xp(RICE_volga_dnieper_merchant)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = RICE_hafsa } }
+							 # add_trait_xp = { trait = RICE_hafsa value = "scope:target.has_trait_xp(RICE_hafsa)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = RICE_the_nabataean } }
+							 # add_trait_xp = { trait = RICE_the_nabataean value = "scope:target.has_trait_xp(RICE_the_nabataean)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = RICE_disciple_of_lin_deng } }
+							 # add_trait_xp = { trait = RICE_disciple_of_lin_deng value = "scope:target.has_trait_xp(RICE_disciple_of_lin_deng)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = RICE_mahavihara_trait } }
+							 # add_trait_xp = { trait = RICE_mahavihara_trait value = "scope:target.has_trait_xp(RICE_mahavihara_trait)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = RICE_abhayagiri_trait } }
+							 # add_trait_xp = { trait = RICE_abhayagiri_trait value = "scope:target.has_trait_xp(RICE_abhayagiri_trait)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = RICE_jetavana_trait } }
+							 # add_trait_xp = { trait = RICE_jetavana_trait value = "scope:target.has_trait_xp(RICE_jetavana_trait)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = RICE_silk_road_merchant } }
+							 # add_trait_xp = { trait = RICE_silk_road_merchant value = "scope:target.has_trait_xp(RICE_silk_road_merchant)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = RICE_terton } }
+							 # add_trait_xp = { trait = RICE_terton value = "scope:target.has_trait_xp(RICE_terton)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = RICE_trans_saharan_merchant } }
+							 # add_trait_xp = { trait = RICE_trans_saharan_merchant value = "scope:target.has_trait_xp(RICE_trans_saharan_merchant)" }
+						 # }
+						 # if = {
+							 # limit = { scope:target = { has_trait = RICE_sicilian_ruler } }
+							 # add_trait_xp = { trait = RICE_sicilian_ruler track = RICE_sicilian_ruler_latin value = "scope:target.has_trait_xp(RICE_sicilian_ruler|RICE_sicilian_ruler_latin)" }
+							 # add_trait_xp = { trait = RICE_sicilian_ruler track = RICE_sicilian_ruler_greek value = "scope:target.has_trait_xp(RICE_sicilian_ruler|RICE_sicilian_ruler_greek)" }
+							 # add_trait_xp = { trait = RICE_sicilian_ruler track = RICE_sicilian_ruler_arabic value = "scope:target.has_trait_xp(RICE_sicilian_ruler|RICE_sicilian_ruler_arabic)" }
+						 # }
+						 # if = {
+							 # limit = { scope:target = { has_trait = RICE_explorer } }
+							 # add_trait_xp = { trait = RICE_explorer track = RICE_explorer_discoverer value = "scope:target.has_trait_xp(RICE_explorer|RICE_explorer_discoverer)" }
+							 # add_trait_xp = { trait = RICE_explorer track = RICE_explorer_envoy value = "scope:target.has_trait_xp(RICE_explorer|RICE_explorer_envoy)" }
+						 # }
+					 # }
+#  	
+					 # # Social Relations Expanded
+					 # if = {
+						 # limit = { exists = global_var:esr_is_loaded }
+						 # if = {
+							 # limit = { scope:target = { has_trait = RICE_sicilian_ruler } }
+							 # add_trait_xp = { trait = esr_social_standing track = esr_well_connected value = "scope:target.has_trait_xp(esr_social_standing|esr_well_connected)" }
+							 # add_trait_xp = { trait = esr_social_standing track = esr_popular_among_peers value = "scope:target.has_trait_xp(esr_social_standing|esr_popular_among_peers)" }
+							 # add_trait_xp = { trait = esr_social_standing track = esr_friends_in_high_places value = "scope:target.has_trait_xp(esr_social_standing|esr_friends_in_high_places)" }
+							 # add_trait_xp = { trait = esr_social_standing track = esr_social_pariah value = "scope:target.has_trait_xp(esr_social_standing|esr_social_pariah)" }
+						 # }
+					 # }
+#  	
+					 # # AGOT
+					 # if = {
+						 # limit = { exists = global_var:AGOT_is_loaded }
+						 # if = {
+							 # limit = { scope:target = { has_trait = dragonrider } }
+							 # add_trait_xp = { trait = dragonrider track = dragon_training value = "scope:target.has_trait_xp(dragonrider|dragon_training)" }
+							 # add_trait_xp = { trait = dragonrider track = dragon_bond value = "scope:target.has_trait_xp(dragonrider|dragon_bond)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = squire } }
+							 # add_trait_xp = { trait = squire value = "scope:target.has_trait_xp(squire|knight)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = maester } }
+							 # add_trait_xp = { trait = maester value = "scope:target.has_trait_xp(maester)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = nightswatch } }
+							 # add_trait_xp = { trait = nightswatch value = "scope:target.has_trait_xp(nightswatch)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = lifestyle_nw_builder } }
+							 # add_trait_xp = { trait = lifestyle_nw_builder value = "scope:target.has_trait_xp(lifestyle_nw_builder)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = lifestyle_nw_ranger } }
+							 # add_trait_xp = { trait = lifestyle_nw_ranger value = "scope:target.has_trait_xp(lifestyle_nw_ranger)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = lifestyle_nw_steward } }
+							 # add_trait_xp = { trait = lifestyle_nw_steward value = "scope:target.has_trait_xp(lifestyle_nw_steward)" }
+						 # }
+						 # # Burned ignored here.
+					 # }
+#  	
+					 # # POD
+					 # if = {
+						 # limit = { exists = character:790179 }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = werewolf } }
+							 # add_trait_xp = { trait = werewolf value = "scope:target.has_trait_xp(werewolf)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = ajaba } }
+							 # add_trait_xp = { trait = ajaba value = "scope:target.has_trait_xp(ajaba)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = bastet } }
+							 # add_trait_xp = { trait = bastet value = "scope:target.has_trait_xp(bastet)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = corax } }
+							 # add_trait_xp = { trait = corax value = "scope:target.has_trait_xp(corax)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = gurahl } }
+							 # add_trait_xp = { trait = gurahl value = "scope:target.has_trait_xp(gurahl)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = kitsune } }
+							 # add_trait_xp = { trait = kitsune value = "scope:target.has_trait_xp(kitsune)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = mokole } }
+							 # add_trait_xp = { trait = mokole value = "scope:target.has_trait_xp(mokole)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = nagah } }
+							 # add_trait_xp = { trait = nagah value = "scope:target.has_trait_xp(nagah)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = nuwisha } }
+							 # add_trait_xp = { trait = nuwisha value = "scope:target.has_trait_xp(nuwisha)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = ratkin } }
+							 # add_trait_xp = { trait = ratkin value = "scope:target.has_trait_xp(ratkin)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = rokea } }
+							 # add_trait_xp = { trait = rokea value = "scope:target.has_trait_xp(rokea)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = apis } }
+							 # add_trait_xp = { trait = apis value = "scope:target.has_trait_xp(apis)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = camazotz } }
+							 # add_trait_xp = { trait = camazotz value = "scope:target.has_trait_xp(camazotz)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = grondr } }
+							 # add_trait_xp = { trait = grondr value = "scope:target.has_trait_xp(grondr)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = entomos } }
+							 # add_trait_xp = { trait = entomos value = "scope:target.has_trait_xp(entomos)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = wraith } }
+							 # add_trait_xp = { trait = wraith value = "scope:target.has_trait_xp(wraith)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = dharma9 } }
+							 # add_trait_xp = { trait = dharma9 value = "scope:target.has_trait_xp(dharma9)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = dharma8 } }
+							 # add_trait_xp = { trait = dharma8 value = "scope:target.has_trait_xp(dharma8)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = dharma7 } }
+							 # add_trait_xp = { trait = dharma7 value = "scope:target.has_trait_xp(dharma7)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = dharma6 } }
+							 # add_trait_xp = { trait = dharma6 value = "scope:target.has_trait_xp(dharma6)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = dharma5 } }
+							 # add_trait_xp = { trait = dharma5 value = "scope:target.has_trait_xp(dharma5)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = dharma4 } }
+							 # add_trait_xp = { trait = dharma4 value = "scope:target.has_trait_xp(dharma4)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = dharma3 } }
+							 # add_trait_xp = { trait = dharma3 value = "scope:target.has_trait_xp(dharma3)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = dharma2 } }
+							 # add_trait_xp = { trait = dharma2 value = "scope:target.has_trait_xp(dharma2)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = dharma1 } }
+							 # add_trait_xp = { trait = dharma1 value = "scope:target.has_trait_xp(dharma1)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = spectre } }
+							 # add_trait_xp = { trait = spectre value = "scope:target.has_trait_xp(spectre)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = beatific } }
+							 # add_trait_xp = { trait = beatific value = "scope:target.has_trait_xp(beatific)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = psychic } }
+							 # add_trait_xp = { trait = psychic value = "scope:target.has_trait_xp(psychic)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = scourge } }
+							 # add_trait_xp = { trait = scourge value = "scope:target.has_trait_xp(scourge)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = golconda_seeker } }
+							 # add_trait_xp = { trait = golconda_seeker value = "scope:target.has_trait_xp(golconda_seeker)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = azhi_dahaka_scholar } }
+							 # add_trait_xp = { trait = azhi_dahaka_scholar value = "scope:target.has_trait_xp(azhi_dahaka_scholar)" }
+						 # }
+						 # if = {
+							 # limit = { scope:target = { has_trait = wraith } }
+							 # add_trait_xp = { trait = wraith track = fetter value = "scope:cloned_character.has_trait_xp(wraith|fetter)" }
+							 # add_trait_xp = { trait = wraith track = fetter_resolved	value = "scope:cloned_character.has_trait_xp(wraith|fetter_resolved)" }
+						 # }
+						 # if = {
+							 # limit = { scope:target = { has_trait = demonology } }
+							 # add_trait_xp = { trait = demonology track = demonologist value = "scope:cloned_character.has_trait_xp(demonology|demonologist)" }
+							 # add_trait_xp = { trait = demonology track = diabolist	value = "scope:cloned_character.has_trait_xp(demonology|diabolist)" }
+							 # add_trait_xp = { trait = demonology track = thrall	value = "scope:cloned_character.has_trait_xp(demonology|thrall)" }
+						 # }
+						 # if = {
+							 # limit = { scope:target = { has_trait = pod_crafter } }
+							 # add_trait_xp = { trait = pod_crafter track = forging value = "scope:cloned_character.has_trait_xp(pod_crafter|forging)" }
+							 # add_trait_xp = { trait = pod_crafter track = brewing	value = "scope:cloned_character.has_trait_xp(pod_crafter|brewing)" }
+							 # add_trait_xp = { trait = pod_crafter track = enhancing	value = "scope:cloned_character.has_trait_xp(pod_crafter|enhancing)" }
+						 # }
+						 # if = {
+							 # limit = { scope:target = { has_trait = ashen_adventurer } }
+							 # add_trait_xp = { trait = ashen_adventurer track = ashen_ambassador value = "scope:cloned_character.has_trait_xp(ashen_adventurer|ashen_ambassador)" }
+							 # add_trait_xp = { trait = ashen_adventurer track = ashen_grandmaster	value = "scope:cloned_character.has_trait_xp(ashen_adventurer|ashen_grandmaster)" }
+							 # add_trait_xp = { trait = ashen_adventurer track = ashen_cult	value = "scope:cloned_character.has_trait_xp(ashen_adventurer|ashen_cult)" }
+							 # add_trait_xp = { trait = ashen_adventurer track = ashen_caravan	value = "scope:cloned_character.has_trait_xp(ashen_adventurer|ashen_caravan)" }
+						 # }					
+					 # }
+#  	
+					 # # LOTR
+					 # if = {
+						 # limit = { exists = global_var:sauron_destroyed }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = cavern_commander } }
+							 # add_trait_xp = { trait = cavern_commander value = "scope:target.has_trait_xp(cavern_commander)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = cavalry_leader } }
+							 # add_trait_xp = { trait = cavalry_leader value = "scope:target.has_trait_xp(cavalry_leader)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = lifestyle_mariner } }
+							 # add_trait_xp = { trait = lifestyle_mariner value = "scope:target.has_trait_xp(lifestyle_mariner)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = lifestyle_archivist } }
+							 # add_trait_xp = { trait = lifestyle_archivist value = "scope:target.has_trait_xp(lifestyle_archivist)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = lifestyle_miner } }
+							 # add_trait_xp = { trait = lifestyle_miner value = "scope:target.has_trait_xp(lifestyle_miner)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = lifestyle_artifact_crafting } }
+							 # add_trait_xp = { trait = lifestyle_artifact_crafting value = "scope:target.has_trait_xp(lifestyle_artifact_crafting)" }
+						 # }
+						 # if = { 
+							 # limit = { scope:target = { has_trait = lifestyle_trans_haradric_merchant } }
+							 # add_trait_xp = { trait = lifestyle_trans_haradric_merchant value = "scope:target.has_trait_xp(lifestyle_trans_haradric_merchant)" }
+						 # }
+						 # if = {
+							 # limit = { scope:target = { has_trait = bountig_story_trait } }
+							 # add_trait_xp = { trait = bountig_story_trait track = gondor_cities value = "scope:target.has_trait_xp(bountig_story_trait|gondor_cities)" }
+							 # add_trait_xp = { trait = bountig_story_trait track = haruzan_cities value = "scope:target.has_trait_xp(bountig_story_trait|haruzan_cities)" }
+							 # add_trait_xp = { trait = bountig_story_trait track = umbar_cities value = "scope:target.has_trait_xp(bountig_story_trait|umbar_cities)" }
+						 # }
+					 # }
+# 	
+					# set_variable = {
+						# name = previous_life
+						# value = scope:target
+					# }
+# 	
+					# add_trait = magically_transitioned
+				# }
+			# }
+# 
+			# custom_tooltip = cdol_forcefem_success_effects.titular
+			# # Transfers all titles - will be a bit dodgy vassal-wise with Administrative titles but we should get the vast majority of it.
+			# hidden_effect = {
+				# create_title_and_vassal_change = {
+					# # There's no create title and vassal change type "inherited" - "granted" is the closest for our purposes
+					# type = granted
+					# save_scope_as = change
+					# add_claim_on_loss = no
+				# }
+# 	
+				# scope:target = {
+					# every_held_title = {
+						# change_title_holder = {
+							# holder = scope:forcefem_result
+							# change = scope:change
+						# }
+					# }
+					# every_vassal = {
+						# change_liege = {
+							# liege = scope:forcefem_result
+							# change = scope:change
+						# }
+					# }
+				# }
+			# }
+# 			
+			# resolve_title_and_vassal_change = scope:change
+# 
+			# # Switch to this new character if is player
+			# random_player = {
+				# limit = { this = scope:target }
+				# set_player_character = scope:forcefem_result
+			# }
+# 
+			# # Dispose of the original vessel
+			# scope:target = {
+				# death = { death_reason = death_magically_transitioned } 
+			# }
+		# }
+	# }
+# 
+	# #Great!
+	# option = {
+		# name = {
+			# text = {
+				# first_valid = {
+					# triggered_desc = {
+						# trigger = { exists = scope:scheme_discovered }
+						# desc = succubus_conversion.3002.a.discovered
+					# }
+					# desc = succubus_conversion.3002.a
+				# }
+			# }
+		# }
+		# scope:scheme = { end_scheme = yes }
+	# }
+# }
+# 
+# # 3003 - forcefem failed!
+# succubus_conversion.3003 = { 
+	# type = character_event
+	# content_source = dlc_CDOL
+	# window = scheme_failed_event
+	# title = succubus_conversion.3003.t
+	# desc = {
+		# desc = succubus_conversion.3003.desc
+		# desc = board_games.0001.desc.no_counters
+		# first_valid = {
+			# triggered_desc = {
+				# trigger = { exists = scope:scheme_discovered }
+				# desc = succubus_conversion.3003.desc.discovered
+			# }
+			# desc = succubus_conversion.3003.desc.undiscovered
+		# }
+	# }
+	# theme = cdol_succubus
+	# override_background = {
+		# reference = sitting_room
+	# }
+	# left_portrait = {
+		# character = scope:owner
+		# animation = shock
+	# }
+# 
+	# right_portrait = {
+		# character = scope:target
+		# animation = shock
+	# }
+# 
+	# trigger = { #Make sure the secrets are still unknown and that target is alive and kicking
+	# }
+# 
+	# immediate = {
+		# debug_log = "forcefem failed"
+		# hidden_effect = { 
+			# scope:forcefem_result = { death = { death_reason = death_disappearance } }
+		# }
+		# if = {
+			# limit = { exists = scope:scheme_discovered }
+			# scope:owner = {
+				# every_secret = {
+					# limit = { secret_type = cdol_secret_succubus }
+					# reveal_to = scope:target
+				# }
+			# }
+			# scope:target = { cdol_grab_important_relations_effect = yes }
+			# every_in_list = {
+				# list = important_relations
+				# add_opinion = {
+					# target = scope:owner
+					# modifier = attempted_transition_important_person
+				# }
+			# }
+			# scope:target = {
+				# add_opinion = {
+					# target = scope:owner
+					# modifier = attempted_transition_me
+				# }
+			# }
+		# }
+	# }
+# 
+# 	
+	# option = {
+		# name = {
+			# text = {
+				# first_valid = {
+					# triggered_desc = {
+						# trigger = { exists = scope:scheme_discovered }
+						# desc = succubus_conversion.3003.a.discovered
+					# }
+					# desc = succubus_conversion.3003.a
+				# }
+			# }
+		# }
+		# scope:scheme = { end_scheme = yes }
+	# }
+# 
+	# option = {
+		# name = succubus_conversion.3003.b
+		# trigger = { NOT = { exists = scope:scheme_discovered } }
+		# show_as_tooltip = {
+			# start_scheme = {
+				# type = cdol_forcefem
+				# target_character = scope:target
+			# }
+		# }
+		# hidden_effect = {
+			# scope:scheme = {
+				# # Track how many times we've restarted, so we can reset progress.
+				# increment_variable_effect = {
+					# VAR = scheme_reset_to_zero_value
+					# VAL = scheme_success_chance
+				# }
+				# # Reset our scheme.
+				# reset_failed_scheme_effect = yes
+			# }
+		# }
+	# }
+# }
+# 
+# succubus_conversion.3004 = {
+	# hidden = yes
+	# scope = scheme
+	# immediate = {
+		# scheme_owner = {
+			# trigger_event = { id = succubus_conversion.3002 }
+		# }
+	# }
+# }
+# 
+# succubus_conversion.3005 = {
+	# hidden = yes
+	# scope = scheme
+	# immediate = {
+		# scheme_owner = {
+			# trigger_event = { id = succubus_conversion.3003 }
+		# }
+	# }
+# }
+
+scripted_effect scheme_critical_moments_0001_configure_portraits_effect = {
+	# Let's configure some portraits!
+	## But only for the player, the AI doesn't care.
+	if = {
+		limit = { is_ai = no }
+		# If there's no target character, root goes in the centre.
+		if = {
+			limit = {
+				NOT = { exists = scope:scheme.scheme_target_character}
+			}
+			save_scope_as = centre_portrait
+		}
+		# Else, root goes on the left & scope:target on the right.
+		else = {
+			save_scope_as = left_portrait
+			if = {
+				limit = {
+					scope:target = {
+						this != root
+					}
+				}
+				scope:target = { save_scope_as = right_portrait }
+			}
+		}
+	}
+	# Do we need to show murder interception tooltips?
+	## Save this as a scope so that we don't have to faff with multiple scopes getting read into a script value.
+	if = {
+		limit = {
+			# No need to process the stuff below for robots.
+			is_ai = no
+			# Are we actually a murder?
+			scope:scheme = { is_savable_murder_scheme_trigger = yes }
+		}
+		scope:scheme = {
+			set_variable = {
+				name = target_intercept_repeatable_chance
+				value = scope:target.scheme_intercept_repeatable_chance_total_value
+			}
+		}
+	}
+}
+
+scripted_effect scheme_critical_moments_0001_execute_scheme_default_flow_effect = {
+	# If this is a murder scheme, warn about intercepts.
+	if = {
+		limit = {
+			scope:scheme = { has_variable = target_intercept_repeatable_chance }
+		}
+		# Show the repeatable intercepter if relevant.
+		if = {
+			limit = { scope:scheme.var:target_intercept_repeatable_chance >= 1 }
+			# Aaaaand throw out our warning.
+			custom_tooltip = scheme_critical_moments.0001.a.tt.murders_may_be_intercepted.repeatable
+			custom_tooltip = scheme_critical_moments.0001.a.tt.murders_may_be_intercepted.repeatable_and_unique
+		}
+		# Otherwise just show the unique intercepter.
+		else = { custom_tooltip = scheme_critical_moments.0001.a.tt.murders_may_be_intercepted.unique }
+	}
+	scope:scheme = {
+		change_opportunities = {
+			value = $COST$
+			multiply = -1
+		}
+	}
+	trigger_event = { saved_event_id = scope:follow_up_event }
+}
+
+succubus_conversion.3006 = {
+	type = character_event
+	window = scheme_preparations_event
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:scheme = { is_scheme_category = contract }
+				}
+				desc = scheme_critical_moments.0001.t.task_contract
+			}
+			desc = scheme_critical_moments.0001.t.scheme
+		}
+	}
+	desc = scheme_critical_moments.0002.desc
+	theme = intrigue
+	left_portrait = {
+		character = scope:left_portrait
+		scripted_animation = scheme_prep_pick_best_stance
+	}
+	center_portrait = {
+		character = scope:centre_portrait
+		scripted_animation = scheme_prep_pick_best_stance
+	}
+	right_portrait = {
+		character = scope:right_portrait
+		scripted_animation = scheme_prep_pick_best_stance
+	}
+	# Background overrides.
+	## Tabbed one degree further for easy folding.
+		## Raid Estate Scheme.
+		override_background = {
+			trigger = {
+				scope:scheme = { scheme_type = raid_estate }
+			}
+			reference = ep3_mediterranean_estate
+		}
+		## Romantic schemes.
+		override_background = {
+			trigger = {
+				scope:scheme = { should_use_amorous_scheme_animation_trigger = yes }
+			}
+			reference = bedchamber
+		}
+		## Diplo schemes.
+		override_background = {
+			trigger = {
+				scope:scheme = { scheme_skill = diplomacy }
+			}
+			reference = council_chamber
+		}
+		## Martial or prowess schemes.
+		override_background = {
+			trigger = {
+				scope:scheme = {
+					scheme_skill = martial
+					scheme_skill = prowess
+				}
+			}
+			reference = armory
+		}
+		## Stewardship schemes.
+		override_background = {
+			trigger = {
+				scope:scheme = { scheme_skill = stewardship }
+			}
+			reference = study
+		}
+		## Intrigue schemes.
+		override_background = {
+			trigger = {
+				scope:scheme = { scheme_skill = intrigue }
+			}
+			reference = corridor_night
+		}
+		## Learning schemes.
+		override_background = {
+			trigger = {
+				scope:scheme = { scheme_skill = learning }
+			}
+			reference = physicians_study
+		}
+	# Icon overrides.
+	## Tabbed one degree further for easy folding.
+		## Diplo schemes.
+		override_icon = {
+			trigger = {
+				scope:scheme = { scheme_skill = diplomacy }
+			}
+			reference = "gfx/interface/icons/event_types/type_diplomacy.dds"
+		}
+		## Martial or prowess schemes.
+		override_icon = {
+			trigger = {
+				scope:scheme = {
+					scheme_skill = martial
+					scheme_skill = prowess
+				}
+			}
+			reference = "gfx/interface/icons/event_types/type_martial.dds"
+		}
+		## Stewardship schemes.
+		override_icon = {
+			trigger = {
+				scope:scheme = { scheme_skill = stewardship }
+			}
+			reference = "gfx/interface/icons/event_types/type_stewardship.dds"
+		}
+		## Intrigue schemes.
+		override_icon = {
+			trigger = {
+				scope:scheme = { scheme_skill = intrigue }
+			}
+			reference = "gfx/interface/icons/event_types/type_intrigue.dds"
+		}
+		## Learning schemes.
+		override_icon = {
+			trigger = {
+				scope:scheme = { scheme_skill = learning }
+			}
+			reference = "gfx/interface/icons/event_types/type_learning.dds"
+		}
+
+	# Scheme Preparations status bar
+	widget = {
+		gui = "event_window_widget_scheme_preparations"
+		container = "custom_widgets_container"
+	}
+
+	trigger = {
+		NOR = {
+			has_character_flag = currently_in_scheme_preparations
+			has_character_flag = currently_in_scheme_reminder
+		}
+	}
+
+	immediate = {
+		# Flag that we're in the event, so no doubles pls.
+		add_character_flag = currently_in_scheme_preparations
+		# Sort some aesthetic stuff for the player.
+		scheme_critical_moments_0001_configure_portraits_effect = yes
+	}
+
+	# Standard completion: no buffs.
+	option = {
+		name = scheme_critical_moments.0002.a
+		show_as_unavailable = { always = yes }
+		trigger = {
+			custom_tooltip = {
+				text = scheme_critical_moments.0002.a.tt.stymied.insufficient_opportunities
+				scope:scheme = { scheme_agent_charges >= multi_ending_scheme_charge_to_advance_threshold_t1_value }
+			}
+			# Tell the AI not to bother unless their chance are at least 50:50.
+			trigger_if = {
+				limit = {
+					is_ai = yes
+					# Make sure the AI can get out of long schemes eventually.
+					scope:scheme.scheme_duration_days < 3650
+				}
+				scope:scheme = {
+					# Must have a good shot.
+					scheme_success_chance >= 50
+					# Only consider the best possible option.
+					scheme_agent_charges < multi_ending_scheme_charge_to_advance_threshold_t2_value
+				}
+			}
+            trigger_if = {
+            	limit = { exists = scope:succubus_scheme_execute_req }
+            	cdol_has_sexual_power_trigger = {
+                	VALUE = scope:succubus_scheme_execute_req
+            	}
+            }
+		}
+
+		# Scheme gon' try to conclude.
+		custom_tooltip = scheme_critical_moments.0001.a.tt.progress
+		scheme_critical_moments_0001_execute_scheme_default_flow_effect = { COST = multi_ending_scheme_charge_to_advance_threshold_t1_value }
+		if = {
+			limit = { exists = scope:succubus_scheme_execute_req }
+			cdol_lose_sexual_power_effect = {
+    			VALUE = scope:succubus_scheme_execute_req
+			}
+		}
+
+		ai_chance = { scheme_prep_ai_should_execute_scheme_modifier = yes }
+	}
+
+	# Pricier completion: minor success chance gains.
+	option = {
+		name = scheme_critical_moments.0002.b
+		show_as_unavailable = { always = yes }
+		trigger = {
+			custom_tooltip = {
+				text = scheme_critical_moments.0002.b.tt.stymied.insufficient_opportunities
+				scope:scheme = { scheme_agent_charges >= multi_ending_scheme_charge_to_advance_threshold_t2_value }
+			}
+			# Tell the AI not to bother unless their chance are at least 50:50.
+			trigger_if = {
+				limit = {
+					is_ai = yes
+					# Make sure the AI can get out of long schemes eventually.
+					scope:scheme.scheme_duration_days < 3650
+				}
+				scope:scheme = {
+					# Must have a good shot.
+					scheme_success_chance >= 50
+					# Only consider the best possible option.
+					scheme_agent_charges < multi_ending_scheme_charge_to_advance_threshold_t3_value
+				}
+			}
+            trigger_if = {
+            	limit = { exists = scope:succubus_scheme_execute_req }
+            	cdol_has_sexual_power_trigger = {
+                	VALUE = scope:succubus_scheme_execute_req
+            	}
+            }
+		}
+
+		# Scheme gon' try to conclude.
+		custom_tooltip = scheme_critical_moments.0002.b.tt.progress
+		scope:scheme = {
+			custom_tooltip = {
+				text = scheme_critical_moments.0002.b.tt.clarify_buff
+				add_scheme_modifier = { type = scheme_end_buff_t2_modifier }
+			}
+		}
+		scheme_critical_moments_0001_execute_scheme_default_flow_effect = { COST = multi_ending_scheme_charge_to_advance_threshold_t2_value }
+		if = {
+			limit = { exists = scope:succubus_scheme_execute_req }
+			cdol_lose_sexual_power_effect = {
+    			VALUE = scope:succubus_scheme_execute_req
+			}
+		}
+
+		ai_chance = { scheme_prep_ai_should_execute_scheme_modifier = yes }
+	}
+
+	# Very pricey completion: moderate success chance gains.
+	option = {
+		name = scheme_critical_moments.0002.c
+		show_as_unavailable = { always = yes }
+		trigger = {
+			custom_tooltip = {
+				text = scheme_critical_moments.0002.c.tt.stymied.insufficient_opportunities
+				scope:scheme = { scheme_agent_charges >= multi_ending_scheme_charge_to_advance_threshold_t3_value }
+			}
+			# Tell the AI not to bother unless their chance are at least 50:50.
+			trigger_if = {
+				limit = {
+					is_ai = yes
+					# Make sure the AI can get out of long schemes eventually.
+					scope:scheme.scheme_duration_days < 3650
+				}
+				scope:scheme = {
+					# Must have a good shot.
+					scheme_success_chance >= 50
+					# Only consider the best possible option.
+					scheme_agent_charges < multi_ending_scheme_charge_to_advance_threshold_t4_value
+				}
+			}
+            trigger_if = {
+            	limit = { exists = scope:succubus_scheme_execute_req }
+            	cdol_has_sexual_power_trigger = {
+                	VALUE = scope:succubus_scheme_execute_req
+            	}
+            }
+		}
+
+		# Scheme gon' try to conclude.
+		custom_tooltip = scheme_critical_moments.0002.c.tt.progress
+		scope:scheme = {
+			custom_tooltip = {
+				text = scheme_critical_moments.0002.c.tt.clarify_buff
+				add_scheme_modifier = { type = scheme_end_buff_t3_modifier }
+			}
+		}
+		scheme_critical_moments_0001_execute_scheme_default_flow_effect = { COST = multi_ending_scheme_charge_to_advance_threshold_t3_value }
+		if = {
+			limit = { exists = scope:succubus_scheme_execute_req }
+			cdol_lose_sexual_power_effect = {
+    			VALUE = scope:succubus_scheme_execute_req
+			}
+		}
+
+		ai_chance = { scheme_prep_ai_should_execute_scheme_modifier = yes }
+	}
+
+	# Max pricey completion: excellent success chance gains.
+	option = {
+		name = scheme_critical_moments.0002.d
+		show_as_unavailable = { always = yes }
+		trigger = {
+			custom_tooltip = {
+				text = scheme_critical_moments.0002.d.tt.stymied.insufficient_opportunities
+				scope:scheme = { scheme_agent_charges >= multi_ending_scheme_charge_to_advance_threshold_t4_value }
+			}
+			# Tell the AI not to bother unless their chance are at least 50:50.
+			trigger_if = {
+				limit = {
+					is_ai = yes
+					# Make sure the AI can get out of long schemes eventually.
+					scope:scheme.scheme_duration_days < 3650
+				}
+				scope:scheme = {
+					OR = {
+						scheme_success_chance >= 50
+						AND = {
+							scheme_success_chance >= max_scheme_success_chance
+							scheme_agent_charges >= multi_ending_scheme_charge_to_advance_threshold_t4_value
+						}
+					}
+				}
+			}
+            trigger_if = {
+            	limit = { exists = scope:succubus_scheme_execute_req }
+            	cdol_has_sexual_power_trigger = {
+                	VALUE = scope:succubus_scheme_execute_req
+            	}
+            }
+		}
+
+		# Scheme gon' try to conclude.
+		custom_tooltip = scheme_critical_moments.0002.d.tt.progress
+		scope:scheme = {
+			custom_tooltip = {
+				text = scheme_critical_moments.0002.d.tt.clarify_buff
+				add_scheme_modifier = { type = scheme_end_buff_t4_modifier }
+			}
+		}
+		scheme_critical_moments_0001_execute_scheme_default_flow_effect = { COST = multi_ending_scheme_charge_to_advance_threshold_t4_value }
+		if = {
+			limit = { exists = scope:succubus_scheme_execute_req }
+			cdol_lose_sexual_power_effect = {
+    			VALUE = scope:succubus_scheme_execute_req
+			}
+		}
+
+		ai_chance = { scheme_prep_ai_should_execute_scheme_modifier = yes }
+	}
+
+	# Come back later.
+	option = {
+		name = scheme_critical_moments.0002.e
+
+		if = {
+			limit = {
+				scope:scheme = { scheme_agent_charges >= 1 }
+			}
+			custom_tooltip = scheme_critical_moments.0002.e.tt.some_opportunities
+		}
+		else = { custom_tooltip = scheme_critical_moments.0002.e.tt.zero_opportunities }
+
+		ai_chance = {
+			first_valid = {
+				modifier = {
+					add = -100
+					scope:scheme.scheme_success_chance >= scope:scheme.max_scheme_success_chance
+				}
+				modifier = {
+					add = 50
+					always = yes
+				}
+			}
+			# If this scheme has been going on for a long time, execute it regardless.
+			first_valid = {
+				modifier = {
+					factor = 0
+					scope:scheme = {
+						is_scheme_category = contract
+						scheme_duration_days >= 1825
+					}
+				}
+				modifier = {
+					factor = 0
+					has_trait = impatient
+					scope:scheme.scheme_duration_days >= 1825
+				}
+				modifier = {
+					factor = 0
+					has_trait = patient
+					scope:scheme.scheme_duration_days >= 5475
+				}
+				modifier = {
+					factor = 0
+					scope:scheme.scheme_duration_days >= 3650
+				}
+			}
+		}
+	}
+
+	after = {
+		remove_character_flag = currently_in_scheme_preparations
+		scope:scheme = { remove_variable = target_intercept_repeatable_chance }
+	}
+}
+
+# 3010 - --- - Phase end events for forcefem scheme
+## 3010 - Render your target less fertile to ease things
+succubus_conversion.3010 = {
+	type = character_event
+	title = succubus_conversion.3010.t
+	desc = succubus_conversion.3010.desc
+	theme = generic_intrigue_scheme
+	content_source = dlc_CDOL
+	widget = {
+		gui = "event_window_widget_scheme"
+		container = "custom_widgets_container"
+	}
+	left_portrait = {
+		character = root
+		animation = bribing
+	}
+
+	lower_right_portrait = scope:target
+
+	trigger = {
+		exists = scope:scheme
+		scope:scheme = {
+			any_scheme_agent_character = { count >= 0 }
+		#	any_scheme_agent_character = {
+		#		is_alive = yes
+		#		is_courtier_of = scope:target
+		#	}
+		}
+        cdol_has_sexual_power_trigger = {
+            VALUE = 10
+        }
+		NOT = { exists = scope:scheme.var:had_succubus_conversion_3010_event }
+	}
+
+	immediate = {
+		scope:scheme = {
+			set_variable = {
+				name = had_succubus_conversion_3010_event
+				value = yes
+				days = 3650
+			}
+		}
+		#Dummy check to avoid errors since the flag is only checked in portrait modifiers otherwise
+		#if = {
+		#	limit = {
+				#has_character_flag = use_stealth_clothes
+		#	}
+			#Didn't see you there!
+		#}
+	}
+
+	option = { #Pay the gold
+		name = succubus_conversion.3010.a
+		root = {
+			send_interface_toast = {
+				title = succubus_conversion.3010.a.success
+				left_icon = root
+				right_icon = scope:target
+				scope:scheme = {
+					add_scheme_modifier = {
+						type = scheme_target_infertile_modifier
+					}
+				}
+				scope:target = {
+					add_character_modifier = {
+						modifier = target_infertile_modifier
+						years = 10
+					}
+				}
+				cdol_lose_sexual_power_effect = {
+    				VALUE = 10
+				}
+			}
+		}
+		stress_impact = {
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = { #Save it
+		name = succubus_conversion.3010.b
+
+		stress_impact = {
+			impatient = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+## 3011 - convince a female courtier/close one at court to convince target to adopt more feminine mannerisms
+succubus_conversion.3011 = {
+	type = character_event
+	title = succubus_conversion.3011.t
+	desc = succubus_conversion.3011.desc
+	content_source = dlc_CDOL
+	theme = generic_intrigue_scheme
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	right_portrait = {
+		character = scope:agent_in_question
+		animation = toast
+	}
+	lower_right_portrait = scope:target
+	widget = {
+		gui = "event_window_widget_scheme"
+		container = "custom_widgets_container"
+	}
+
+	trigger = {
+		scope:scheme = {
+			any_scheme_agent_character = {
+				has_trait = gregarious
+			}
+		}
+		NOT = { exists = scope:scheme.var:had_talkative_agent_event }
+	}
+
+	immediate = {
+		scope:scheme = {
+			random_scheme_agent_character = {
+				limit = {
+					OR = {
+						has_trait = gregarious 
+						has_trait = lifestyle_reveler
+					}
+				}
+				save_scope_as = agent_in_question
+				add_character_flag = {
+					flag = use_stealth_clothes
+					days = 1
+				}
+			}
+
+			set_variable = {
+				name = had_talkative_agent_event
+				value = yes
+				days = 3650
+			}
+		}
+	}
+
+	# Let them blabber on
+	option = {
+		name = succubus_conversion.3011.a
+		scope:agent_in_question = {
+			duel = {
+				skill = diplomacy
+				value = 10
+				20 = {
+					desc = succubus_conversion.3011.a.success
+					compare_modifier = {
+						value = scope:duel_value
+						multiplier = 0.75
+						min = 0
+					}
+					root = {
+						send_interface_toast = {
+							title = succubus_conversion.3011.toast.success
+							left_icon = scope:agent_in_question
+							right_icon = scope:target
+							scope:scheme = {
+								add_scheme_modifier = {
+									type = scheme_target_feminine_mannerisms_modifier
+								}
+							}
+							scope:target = {
+								add_character_modifier = {
+									modifier = target_feminine_mannerisms_modifier
+									years = 5
+								}
+							}
+						}
+					}
+				}
+				10 = {
+					desc = succubus_conversion.3011.a.failure
+					compare_modifier = {
+						value = scope:duel_value
+						multiplier = -0.5
+						min = -14
+					}
+					root = {
+						send_interface_toast = {
+							title = succubus_conversion.3011.toast.failure
+							left_icon = scope:agent_in_question
+							if = {
+								limit = {
+									scope:scheme = {
+										is_scheme_exposed = no
+									}
+								}
+								scope:scheme = {
+									expose_scheme = yes
+								}
+							}
+							else = {
+								scope:scheme = {
+									expose_scheme_agent = scope:agent_in_question
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 50
+				scope:agent_in_question = {
+					intrigue >= medium_skill_rating
+				}
+			}
+			ai_value_modifier = {
+				ai_boldness = 0.5
+			}
+		}
+	}
+
+	# Make them stop
+	option = {
+		name = succubus_conversion.3011.b
+		scope:scheme = {
+			add_scheme_modifier = { type = gregarious_demand_complete_silence_modifier days = 365 }
+		}
+		stress_impact = {
+			gregarious = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_boldness = -0.25
+			}
+		}
+	}
+}

@@ -1,0 +1,988 @@
+﻿demon_huntress_character = {
+	gender = female
+	age = { 18 23 }
+	health = 6
+	random_traits_list = {
+		count = 1
+		education_martial_2 = {}
+		education_martial_3 = {}
+		education_martial_4 = {}
+		education_martial_5 = {}
+	}
+    random_traits_list = {
+    	count = 1
+		ambitious = {}
+		brave = {}
+		stubborn = {}
+	}
+    random_traits_list = {
+    	count = 2
+		wrathful = {}
+		zealous = {}
+		lustful = {}
+		vengeful = {}
+		callous = {}
+		cynical = {}
+		forgiving = {}
+		eccentric = {}
+		sadistic = {}
+	}
+    random_traits_list = {
+    	count = 1
+		athletic = {}
+		journaller = {}
+		strong = {}
+		confider = {}
+	}
+    random_traits_list = {
+    	count = 1
+		beauty_good_1 = {}
+		beauty_good_2 = {}
+		beauty_good_3 = {}
+	}
+	martial = {
+		min_template_decent_skill
+		max_template_decent_skill
+	}
+	prowess = {
+		min_template_decent_skill
+		max_template_decent_skill
+	}
+	after_creation = {
+		add_character_modifier = cdol_the_fair_hunter
+		add_character_modifier = ignores_gender_army_rules
+	}
+}
+
+incubus_receptacle = {
+	gender = male
+	age = { 18 45 }
+	health = 3
+	random_traits_list = {
+		count = 1
+		education_intrigue_2 = {}
+		education_intrigue_3 = {}
+		education_intrigue_4 = {}
+		education_intrigue_5 = {}
+	}
+	random_traits_list = {
+		count = 1
+		seducer = {}
+	}
+    random_traits_list = {
+    	count = 1
+		dick_big_good_1 = {}
+		dick_big_good_2 = {}
+		dick_big_good_3 = {}
+	}
+    random_traits_list = { # Some cambions are said to have deformities - add some chance through genetic lottery
+    	count = 1
+    	beauty_bad_2 = {}
+		beauty_bad_1 = {}
+		beauty_good_1 = {}
+	}
+    random_traits_list = { # Some cambions are said to have deformities - add some chance through genetic lottery
+    	count = 1
+    	beauty_bad_2 = {}
+		beauty_bad_1 = {}
+		beauty_good_1 = {}
+	}
+	random_traits_list = { # Random deformity with chance to pass on children.
+		count = 1 
+		clubfooted = {}
+		hunchbacked = {}
+		lisping = {}
+		stuttering = {}
+		weak = {}
+		dull = {}
+		spindly = {}
+		scaly = {}
+		albino = {}
+		wheezing = {}
+		bleeder = {}
+		infertile = {}
+	}
+}
+
+# 0.15 - Un-traited incubus receptacle
+incubus_receptacle_undeformed = {
+	gender = male
+	age = { 18 45 }
+	health = 3
+	random_traits_list = {
+		count = 1
+		education_intrigue_2 = {}
+		education_intrigue_3 = {}
+		education_intrigue_4 = {}
+		education_intrigue_5 = {}
+	}
+	random_traits_list = {
+		count = 1
+		seducer = {}
+	}
+    random_traits_list = {
+    	count = 1
+		dick_big_good_1 = {}
+		dick_big_good_2 = {}
+		dick_big_good_3 = {}
+	}
+}
+
+succubus_adventurer = {
+	gender = female
+	age = { 21 35 }
+	#health = 4
+	faith = scope:succubus_county.faith
+	culture = scope:succubus_county.culture
+	trait = cdol_succubus
+	trait = adventurer
+	random_traits_list = {
+		count = 1
+		education_martial_2 = {}
+		education_martial_3 = {}
+		education_martial_4 = {}
+		education_martial_5 = {}
+	}
+    random_traits_list = {
+    	count = 1
+		ambitious = {}
+		brave = {}
+		stubborn = {}
+	}
+    random_traits_list = {
+    	count = 2
+		wrathful = {}
+		zealous = {}
+		lustful = {}
+		vengeful = {}
+		callous = {}
+		cynical = {}
+		forgiving = {}
+		eccentric = {}
+		sadistic = {}
+	}
+    random_traits_list = {
+    	count = 1
+		beauty_good_1 = {}
+		beauty_good_2 = {}
+		beauty_good_3 = {}
+	}
+	martial = {
+		min_template_decent_skill
+		max_template_decent_skill
+	}
+	prowess = {
+		min_template_decent_skill
+		max_template_decent_skill
+	}
+	after_creation = {
+		add_character_modifier = ignores_gender_army_rules
+		carn_remove_all_negative_congenital_traits_effect = yes
+		
+		cdol_basic_become_succubus_effect = yes
+	}
+}
+
+succubus_adventurer_alt = {
+	gender = female
+	age = { 21 28 }
+	trait = cdol_succubus
+	trait = adventurer
+	random_traits_list = {
+		count = 1
+		education_martial_2 = {}
+		education_martial_3 = {}
+		education_martial_4 = {}
+		education_martial_5 = {}
+	}
+    random_traits_list = {
+    	count = 1
+		ambitious = {}
+		brave = {}
+		stubborn = {}
+	}
+    random_traits_list = {
+    	count = 2
+		wrathful = {}
+		zealous = {}
+		lustful = {}
+		vengeful = {}
+		callous = {}
+		cynical = {}
+		forgiving = {}
+		eccentric = {}
+		sadistic = {}
+	}
+    random_traits_list = {
+    	count = 1
+		beauty_good_1 = {}
+		beauty_good_2 = {}
+		beauty_good_3 = {}
+	}
+	martial = {
+		min_template_decent_skill
+		max_template_decent_skill
+	}
+	prowess = {
+		min_template_decent_skill
+		max_template_decent_skill
+	}
+	after_creation = {
+		add_character_modifier = ignores_gender_army_rules
+		carn_remove_all_negative_congenital_traits_effect = yes
+		
+		cdol_basic_become_succubus_effect = yes
+	}
+}
+
+
+cambion_witch_character = {
+	gender = female
+	age = { 21 27 }
+	health = 6
+	random_traits_list = {
+		count = 1
+		education_learning_3 = {}
+		education_learning_4 = {}
+		education_learning_5 = {}
+	}
+    random_traits_list = {
+    	count = 1
+		intellect_good_1 = {}
+		intellect_good_2 = {}
+		intellect_good_3 = {}
+	}
+	trait = beauty_good_1
+	trait = witch
+	trait = lifestyle_mystic
+	random_traits = yes
+	faith = scope:target.faith
+	culture = scope:target.culture
+	learning = max_template_high_skill
+	after_creation = {
+		add_random_tiered_trait_xp_effect = {
+			TRAIT = lifestyle_mystic
+			LEVEL_1 = yes
+			LEVEL_3 = yes
+		}
+		carn_remove_all_negative_congenital_traits_effect = yes
+		
+		cdol_basic_become_succubus_effect = yes
+	}
+}
+
+cambion_witch_character_clean = {
+	gender = female
+	age = { 21 27 }
+	health = 6
+	random_traits_list = {
+		count = 1
+		education_learning_3 = {}
+		education_learning_4 = {}
+		education_learning_5 = {}
+	}
+    random_traits_list = {
+    	count = 1
+		intellect_good_1 = {}
+		intellect_good_2 = {}
+		intellect_good_3 = {}
+	}
+	trait = beauty_good_1
+	trait = witch
+	trait = lifestyle_mystic
+	random_traits = yes
+	learning = max_template_high_skill
+	after_creation = {
+		add_random_tiered_trait_xp_effect = {
+			TRAIT = lifestyle_mystic
+			LEVEL_1 = yes
+			LEVEL_3 = yes
+		}
+		carn_remove_all_negative_congenital_traits_effect = yes
+		
+		cdol_basic_become_succubus_effect = yes
+	}
+}
+
+hornypeasantfemale = {
+	age = { 18 20 }
+	gender_female_chance = 100
+	culture = scope:target.culture
+	faith = scope:target.faith
+	dynasty = none
+	random_traits = no
+
+	#Personality trait 1 (main)
+	random_traits_list = {
+		count = 1
+		lustful = {}
+	}
+	#Personality trait 2
+	random_traits_list = {
+		count = 2
+		gluttonous = {}
+		generous = {}
+		diligent = {}
+		honest = {}
+		arbitrary = {}
+		paranoid = {}
+		trusting = {}
+		compassionate = {}
+		stubborn = {}
+		fickle = {}
+		forgiving = {}
+	}
+    after_creation = {
+        add_trait = beauty_good_1
+		set_sexuality = bisexual
+	}
+}
+
+hornypeasantfemale_2 = {
+	age = { 18 20 }
+	gender_female_chance = 100
+	dynasty = none
+	random_traits = no
+
+	#Personality trait 1 (main)
+	random_traits_list = {
+		count = 1
+		lustful = {}
+	}
+	#Personality trait 2
+	random_traits_list = {
+		count = 2
+		gluttonous = {}
+		generous = {}
+		diligent = {}
+		honest = {}
+		arbitrary = {}
+		paranoid = {}
+		trusting = {}
+		compassionate = {}
+		stubborn = {}
+		fickle = {}
+		forgiving = {}
+	}
+    after_creation = {
+        add_trait = beauty_good_1
+		set_sexuality = bisexual
+	}
+}
+
+scathach_phenotype = {
+	gender = female
+	age = { 21 28 }
+	health = 6
+	random_traits_list = {
+		count = 1
+		education_martial_4 = {}
+		education_martial_5 = {}
+	}
+    random_traits_list = {
+    	count = 1
+		brave = {}
+		stubborn = {}
+	}
+    random_traits_list = {
+    	count = 2
+		zealous = {}
+		lustful = {}
+		callous = {}
+		cynical = {}
+		eccentric = {}
+	}
+    random_traits_list = {
+    	count = 1
+		athletic = {}
+		journaller = {}
+		strong = {}
+		confider = {}
+	}
+    random_traits_list = {
+    	count = 1
+		physique_good_1 = {}
+		physique_good_2 = {}
+	}
+	martial = {
+		min_template_very_high_skill
+		max_template_very_high_skill
+	}
+	prowess = {
+		min_template_very_high_skill
+		max_template_very_high_skill
+	}
+	after_creation = {
+		add_martial_skill = 3
+		add_prowess_skill = 3
+		add_character_modifier = ignores_gender_army_rules
+	}
+}
+
+young_fianna = {
+	gender = female
+	age = { 18 23 }
+	health = 6
+	random_traits_list = {
+		count = 1
+		education_martial_2 = { weight = { base = 35 } }
+		education_martial_3 = { weight = { base = 25 } }
+		education_martial_4 = { weight = { base = 15 } }
+		education_martial_5 = { weight = { base = 5 } }		
+	}
+    random_traits_list = {
+    	count = 1
+		ambitious = {}
+		brave = {}
+		stubborn = {}
+	}
+    random_traits_list = {
+    	count = 2
+		wrathful = {}
+		zealous = {}
+		lustful = {}
+		vengeful = {}
+		callous = {}
+		cynical = {}
+		forgiving = {}
+		eccentric = {}
+		sadistic = {}
+	}
+    random_traits_list = {
+    	count = 1
+		athletic = {}
+		journaller = {}
+		strong = {}
+		confider = {}
+	}
+    random_traits_list = {
+    	count = 1
+		beauty_good_1 = {}
+		beauty_good_2 = {}
+		beauty_good_3 = {}
+	}
+	martial = {
+		min_template_decent_skill
+		max_template_decent_skill
+	}
+	prowess = {
+		min_template_decent_skill
+		max_template_decent_skill
+	}
+	after_creation = {
+		add_martial_skill = 1
+		add_prowess_skill = 1
+		add_character_modifier = ignores_gender_army_rules
+	}
+}
+
+cdol_aspasia_diplomat_character = {
+	age = { 25 40 }
+	gender_female_chance = 50
+	random_traits_list = {
+		count = 2
+		lustful = {}
+		chaste = {}
+		wrathful = {}
+		arrogant = {}
+		impatient = {}
+		humble = {}
+		calm = {}
+		patient = {}
+		gluttonous = {}
+	}
+
+	trait = just
+	trait = loyal
+
+	random_traits_list = {
+		count = 1
+		shrewd = {}
+		administrator = {}
+		overseer = {}
+		erudite = {}
+		theologian = {}
+		administrator = {}
+		architect = {}
+	}
+		
+	random_traits_list = {
+		count = 1
+		education_diplomacy_3 = {}
+		education_diplomacy_4 = {}
+		education_diplomacy_5 = {}
+	}
+
+	diplomacy = {
+		min_template_high_skill
+		max_template_high_skill
+	}
+}
+
+cdol_aspasia_learning = {
+	age = { 23 35 }
+	gender_female_chance = 100
+	random_traits = yes
+	culture = scope:target.culture
+	faith = scope:target.faith
+	learning = {
+		min_guest_template_skill max_guest_template_skill
+	}
+	random_traits_list = {
+		education_learning_1 = { weight = { base = 35 } }
+		education_learning_2 = { weight = { base = 35 } }
+		education_learning_3 = { weight = { base = 20 } }
+		education_learning_4 = { weight = { base = 10 } }
+	}
+	random_traits_list = {
+		count = { 0 1 }
+		erudite = {}
+		theologian = {}
+		whole_of_body = {}
+		lifestyle_physician = {}
+		lifestyle_mystic = {}
+		lifestyle_herbalist = {}
+		chaste = {}
+		diligent = {}
+		patient = {}
+		humble = {}
+		shy = {}
+		content = {}
+		cynical = {}
+		lazy = {}
+	}
+	dynasty = none
+	after_creation = {
+		if = {
+			limit = {
+				faith = {
+					has_tenet = tenet_monasticism
+				}
+			}
+			random_list = {
+				75 = {}
+				25 = {
+					add_trait = devoted
+				}
+			}
+		}
+		random = {
+			chance = 1
+			
+			add_trait = lifestyle_poet
+			
+			modifier = {
+				add = 10
+				culture = { has_cultural_parameter = poet_trait_more_common }
+			}
+			modifier = {
+				add = 5
+				OR = {
+					culture = { has_cultural_pillar = heritage_north_germanic }
+					religion = religion:germanic_religion
+				}
+			}
+		}
+		set_interesting_traits_and_modifiers_effect = yes
+		add_random_tiered_trait_xp_effect = {
+			TRAIT = lifestyle_physician
+			LEVEL_1 = yes
+			LEVEL_3 = yes
+		}
+		add_random_tiered_trait_xp_effect = {
+			TRAIT = lifestyle_mystic
+			LEVEL_1 = yes
+			LEVEL_3 = no
+		}
+	}
+}
+
+cdol_aspasia_intrigue = {
+	age = { 23 35 }
+	random_traits = yes
+	gender_female_chance = 100 
+	culture = scope:target.culture
+	faith = scope:target.faith
+	intrigue = {
+		min_guest_template_skill max_guest_template_skill
+	}
+	random_traits_list = {
+		education_intrigue_1 = { weight = { base = 35 } }
+		education_intrigue_2 = { weight = { base = 35 } }
+		education_intrigue_3 = { weight = { base = 20 } }
+		education_intrigue_4 = { weight = { base = 10 } }
+	}
+	random_traits_list = {
+		count = { 0 1 }
+		schemer = {}
+		seducer = {}
+		torturer = {}
+		deceitful = {}
+		calm = {}
+		arbitrary = {}
+		paranoid = {}
+		callous = {}
+		sadistic = {}
+		vengeful = {}
+		craven = {}
+	}
+	trait = lustful
+	trait = lifestyle_prostitute
+	dynasty = none
+	after_creation = {
+		set_interesting_traits_and_modifiers_effect = yes
+	}
+}
+
+outerworld_succubus_strategist_character = {
+	gender = female
+	age = { 25 35 }
+	health = 6
+	random_traits_list = {
+		count = 1
+		education_martial_3 = {}
+		education_martial_4 = {}
+		education_martial_5 = {}
+	}
+    random_traits_list = {
+    	count = 1
+		ambitious = {}
+		brave = {}
+		stubborn = {}
+		diligent = {}
+		patient = {}
+	}
+    random_traits_list = {
+    	count = 2
+		wrathful = {}
+		zealous = {}
+		lustful = {}
+		vengeful = {}
+		callous = {}
+		cynical = {}
+		eccentric = {}
+		sadistic = {}
+	}
+    random_traits_list = {
+    	count = 1
+		athletic = {}
+		strong = {}
+		shrewd = {}
+		lifestyle_hunter = {}
+	}
+    random_traits_list = {
+    	count = 1
+		physique_good_1 = {}
+		physique_good_2 = {}
+		physique_good_3 = {}
+	}
+	random_traits_list = {
+		count = 1
+		logistician = { weight = { base = 10 } }
+		organizer = { weight = { base = 10 } }
+		open_terrain_expert = { weight = { base = 10 } }
+		rough_terrain_expert = { weight = { base = 10 } }
+		unyielding_defender = { weight = { base = 10 } }
+		flexible_leader = { weight = { base = 10 } }
+		forder = { weight = { base = 10 } }
+		holy_warrior = { weight = { base = 10 } }
+	}	
+	martial = {
+		min_template_high_skill
+		max_template_high_skill
+	}
+	prowess = {
+		min_template_high_skill
+		max_template_high_skill
+	}
+	random_traits = no
+	after_creation = {
+		random_list = {
+			1 = { add_character_modifier = cdol_succubus_legacy_warmaiden }
+			1 = { add_character_modifier = cdol_succubus_legacy_motivator }
+			1 = { add_character_modifier = cdol_succubus_legacy_procurer }
+			1 = { add_character_modifier = cdol_succubus_legacy_heartbreaker }
+			1 = { add_character_modifier = cdol_succubus_legacy_sanctifier }
+		}
+		add_character_modifier = ignores_gender_army_rules
+		random = {
+			chance = 25
+			give_random_commander_trait_effect = yes
+		}	
+		random = {
+			chance = 25
+			add_trait = strategist
+		}
+		add_character_flag = outerworld_origin_courtier
+		add_trait = outerworld_auterveltin_arts		
+		carn_remove_all_negative_congenital_traits_effect = yes
+		
+		cdol_basic_become_succubus_effect = yes
+		#religion:carnd_lilith_religion = {
+		#	random_faith = {
+		#		save_scope_as = courtier_faith
+		#	}
+		#}
+		#set_character_faith = scope:courtier_faith			
+	}
+}
+
+outerworld_succubus_apothecary_character = {
+	age = { 25 40 }
+	gender = female
+	
+	trait = lifestyle_physician
+	random_traits_list = {
+		count = 1
+		education_learning_3 = {}
+		education_learning_4 = {}
+		education_learning_5 = {}
+	}
+	random_traits_list = {
+		count = 3
+		patient = {}
+		forgiving = {}
+		eccentric = {}
+		just = {}
+		diligent = {}
+		compassionate = {}
+		shy = {}
+		cynical = {}
+		temperate = {}
+		calm = {}
+	}	
+	learning = {
+		min_template_high_skill
+		max_template_high_skill
+	}
+	random_traits_list = {
+		count = 1
+		lifestyle_herbalist = {}
+		lifestyle_mystic = {}
+	}	
+	after_creation = {
+		add_random_tiered_trait_xp_effect = {
+			TRAIT = lifestyle_physician
+			LEVEL_1 = yes
+			LEVEL_3 = yes
+		}
+		random = {
+			chance = 25
+			add_trait = scholar
+		}
+		carn_remove_all_negative_congenital_traits_effect = yes
+		
+		cdol_basic_become_succubus_effect = yes
+	}
+}
+
+# I guess ideally you should be able to recruit males? but whatever
+outerworld_spouse_template = {
+	gender = female
+	age = { 16 26 }
+	random_traits = yes
+	random_traits_list = {
+		education_diplomacy_1 = { weight = { base = 35 } }
+		education_diplomacy_2 = { weight = { base = 35 } }
+		education_diplomacy_3 = { weight = { base = 20 } }
+		education_diplomacy_4 = { weight = { base = 10 } }
+		education_diplomacy_5 = { weight = { base = 1 } }
+		education_martial_1 = { weight = { base = 35 } }
+		education_martial_2 = { weight = { base = 35 } }
+		education_martial_3 = { weight = { base = 20 } }
+		education_martial_4 = { weight = { base = 10 } }
+		education_martial_5 = { weight = { base = 1 } }		
+		education_stewardship_1 = { weight = { base = 35 } }
+		education_stewardship_2 = { weight = { base = 35 } }
+		education_stewardship_3 = { weight = { base = 20 } }
+		education_stewardship_4 = { weight = { base = 10 } }
+		education_stewardship_5 = { weight = { base = 1 } }
+		education_intrigue_1 = { weight = { base = 35 } }
+		education_intrigue_2 = { weight = { base = 35 } }
+		education_intrigue_3 = { weight = { base = 20 } }
+		education_intrigue_4 = { weight = { base = 10 } }
+		education_intrigue_5 = { weight = { base = 1 } }
+		education_learning_1 = { weight = { base = 35 } }
+		education_learning_2 = { weight = { base = 35 } }
+		education_learning_3 = { weight = { base = 20 } }
+		education_learning_4 = { weight = { base = 10 } }
+		education_learning_5 = { weight = { base = 1 } }
+	}
+	random_traits_list = {
+		count = { 1 2 }
+		diplomat = {}
+		strategist = {}
+		architect = {}
+		schemer = {}
+		erudite = {}
+		whole_of_body = {}
+		administrator = {}
+		gallant = {}
+		seducer = {}
+		fecund = {}
+		intellect_good_1 = {}
+		physique_good_1 = {}
+	}
+	random_traits_list = {
+		count = 1
+		beauty_good_1 = {}
+		beauty_good_2 = {}
+		beauty_good_3 = {}
+	}
+	dynasty = none
+	after_creation = {
+		random = {
+			chance = 1
+			
+			add_trait = lifestyle_poet
+			
+			modifier = {
+				add = 10
+				culture = { has_cultural_parameter = poet_trait_more_common }
+			}
+			modifier = {
+				add = 5
+				OR = {
+					culture = { has_cultural_pillar = heritage_north_germanic }
+					religion = religion:germanic_religion
+				}
+			}
+		}
+		set_interesting_traits_and_modifiers_effect = yes
+		carn_remove_all_negative_congenital_traits_effect = yes
+		
+		cdol_basic_become_succubus_effect = yes
+	}
+}
+
+outerworld_succubus_invader = {
+	gender = female
+	age = { 21 28 }
+	health = 6
+	trait = cdol_succubus
+	trait = adventurer
+	random_traits_list = {
+		count = 1
+		education_martial_3 = {}
+		education_diplomacy_3 = {}
+		education_stewardship_3 = {}
+		education_intrigue_3 = {}
+		education_learning_3 = {}
+		education_martial_4 = {}
+		education_diplomacy_4 = {}
+		education_stewardship_4 = {}
+		education_intrigue_4 = {}
+		education_learning_4 = {}
+		education_martial_5 = {}
+		education_diplomacy_5 = {}
+		education_stewardship_5 = {}
+		education_intrigue_5 = {}
+		education_learning_5 = {}
+	}
+    random_traits_list = {
+    	count = 1
+		ambitious = {}
+		brave = {}
+		stubborn = {}
+	}
+    random_traits_list = {
+    	count = 2
+		wrathful = {}
+		zealous = {}
+		lustful = {}
+		vengeful = {}
+		callous = {}
+		cynical = {}
+		forgiving = {}
+		eccentric = {}
+		sadistic = {}
+	}
+    random_traits_list = {
+    	count = 1
+		beauty_good_1 = {}
+		beauty_good_2 = {}
+		beauty_good_3 = {}
+	}
+	martial = {
+		min_template_high_skill
+		max_template_high_skill
+	}
+	prowess = {
+		min_template_high_skill
+		max_template_high_skill
+	}
+	after_creation = {
+		add_character_modifier = ignores_gender_army_rules
+		add_character_flag = outerworld_warhost_flag
+		add_character_flag = outerworld_origin_courtier
+		add_trait = outerworld_auterveltin_arts			
+		carn_remove_all_negative_congenital_traits_effect = yes
+		
+		cdol_basic_become_succubus_effect = yes
+	}
+}
+
+# 0.16 - forcefemming
+
+## Specifically for end scheme context, hence "scope:target" here
+cdol_forcefem_template = {
+	#General
+	age = scope:target.age
+	faith = scope:target.faith
+	rite = scope:target.rite
+	culture = scope:target.culture # Ensure they have the same ethnicity as scope:target
+	dynasty = none
+	random_traits = no
+	#Misc
+	gender_female_chance = 100
+
+	after_creation = {
+		copy_inheritable_appearance_from = scope:target
+		set_culture = scope:target.culture # Make them a local
+		if = {
+			limit = {
+				scope:target = { has_sexuality = asexual }
+			}
+			set_sexuality = asexual
+		}
+		else_if = {
+			limit = {
+				scope:target = { has_sexuality = bisexual }
+			}
+			set_sexuality = bisexual
+		}
+		else_if = {
+			limit = {
+				scope:target = { has_sexuality = heterosexual }
+			}
+			set_sexuality = heterosexual
+		}
+		else_if = {
+			limit = {
+				scope:target = { has_sexuality = homosexual }
+			}
+			set_sexuality = homosexual
+		}
+		copy_traits = scope:target
+		if = {
+			limit = { exists = scope:target.house }
+			set_house = scope:target.house
+		}
+	}
+}
+
+
+dol_ruin_template = {
+	age = { 20 40 }
+	gender_female_chance = 0
+	dynasty_house = house:dol_wasteland
+	trait = dol_wasteland
+	faith = faith:dol_wasteland_faith
+	culture = culture:dol_wasteland
+	random_traits = no
+	martial = 0
+	stewardship = 0
+	diplomacy = 0
+	intrigue = 0
+	learning = 0
+}

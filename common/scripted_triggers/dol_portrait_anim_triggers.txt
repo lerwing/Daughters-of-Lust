@@ -1,0 +1,34 @@
+﻿should_use_pregnant_animation = {
+	OR = {
+		portrait_has_trait_trigger = { TRAIT = pregnant }
+		portrait_has_trait_trigger = { TRAIT = cdol_succubus_pregnancy }
+		portrait_has_trait_trigger = { TRAIT = futa_impregnated }
+	}
+	scope:current_weight <= 40
+	is_dwarf_height = no
+}
+
+should_use_fat_pregnant_animation = {
+	OR = {
+		portrait_has_trait_trigger = { TRAIT = pregnant }
+		portrait_has_trait_trigger = { TRAIT = cdol_succubus_pregnancy }
+		portrait_has_trait_trigger = { TRAIT = futa_impregnated }
+	}
+	OR = {
+		scope:current_weight >= 40
+		AND = {
+			is_dwarf_height = yes
+			scope:current_weight <= 40
+		}
+	}
+}
+
+should_use_fat_dwarf_pregnant_animation = {
+	OR = {
+		portrait_has_trait_trigger = { TRAIT = pregnant }
+		portrait_has_trait_trigger = { TRAIT = cdol_succubus_pregnancy }
+		portrait_has_trait_trigger = { TRAIT = futa_impregnated }
+	}
+	is_dwarf_height = yes
+	scope:current_weight >= 40
+}

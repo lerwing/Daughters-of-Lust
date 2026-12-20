@@ -1,0 +1,84 @@
+﻿cdol_get_succubus_list_effect = {
+	#clear_variable_list = all_alive_succs
+	remove_global_variable = cdol_finder_selected_count
+	remove_global_variable = cdol_finder_selected_secret_count
+	save_scope_as = list_scope
+ 	set_global_variable = {  
+ 	    name = cdol_finder_selected_count 
+ 	    value = 0
+  	} 
+ 	set_global_variable = {  
+ 	    name = cdol_finder_selected_secret_count 
+ 	    value = 0
+  	}   
+	every_living_character = {
+		limit = {
+			OR = { 
+				has_trait = cdol_succubus
+				cdol_is_succubus_trigger = yes
+			}
+		}	
+		root = {
+			add_to_variable_list = {
+				name = all_alive_succs
+				target = prev
+			}
+		}
+ 		change_global_variable = {  
+ 	    	name = cdol_finder_selected_count 
+ 	    	add = 1
+  		}  
+	}
+	every_living_character = {
+		limit = { 
+			any_secret = { secret_type = cdol_secret_succubus }
+		}
+ 		change_global_variable = {  
+ 	    	name = cdol_finder_selected_secret_count 
+ 	    	add = 1
+  		}  
+	}
+}
+
+cdol_get_expedition_list_effect = {
+	clear_global_variable_list = all_alive_sites
+	clear_global_variable_list = all_alive_sites_sorted
+	save_scope_as = list_scope
+	every_province = {
+		limit = {
+			has_province_modifier = dol_expedition_site_modifier
+		}	
+		add_to_global_variable_list = {
+			name = all_alive_sites
+			target = this
+		}
+	}
+    ordered_in_global_list = {
+        variable = all_alive_sites
+      	max = 999999
+        check_range_bounds = no
+		order_by = barony.title_province.province_size
+        add_to_global_variable_list = { name = all_alive_sites_sorted target = this }
+    }  	
+}
+
+clear_cdol_finder_list = {
+    if = {
+        limit = { has_global_variable_list = cdol_finder_list }
+        every_in_global_list = {
+            variable = cdol_finder_list
+           # clear_claim_data = yes
+        }
+        clear_global_variable_list = cdol_finder_list
+    }
+}
+
+cdol_finder_change_sort_order = {
+    if = {
+        limit = { has_global_variable = cdol_finder_sort_by_ascending }
+        remove_global_variable = cdol_finder_sort_by_ascending
+    }
+    else = {
+        set_global_variable = cdol_finder_sort_by_ascending
+    }
+}

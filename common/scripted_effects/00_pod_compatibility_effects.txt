@@ -1,0 +1,75 @@
+﻿pod_compatibility_scripted_effect = {
+	# hidden_effect = {
+		# set_character_faith = faith:viahumanitatis			
+		# set_local_variable = {
+			# name = saved_immortal_age
+			# value = POD_visual_age
+		# }			
+		# POD_remove_all_supernatural_atribute_effect = yes
+		# remove_character_flag = immune_to_disease
+		# remove_character_flag = had_POD_character_initialization
+		# save_scope_as = character_being_changed			
+		# if = {
+			# limit = { is_from_ruler_designer = yes }
+			# house = { save_scope_as = coa_target }
+		# }
+		# else = {
+			# POD_remove_child_relation_effect = yes
+			# create_character = {
+				# save_temporary_scope_as = created_vampirelord
+				# location = scope:character_being_changed.capital_province
+				# age = 1200
+				# culture = scope:character_being_changed.culture
+				# faith = scope:character_being_changed.faith
+				# dynasty = generate
+				# gender = male
+				# random_traits = yes
+			# }					
+			# set_house = scope:created_vampirelord.house 				
+			# scope:created_vampirelord = { 
+				# death = {
+					# death_reason = death_mysterious
+				# }
+			# }
+			# POD_remove_parent_relation_effect = yes
+		# }
+		# add_trait = vampire	
+		# hidden_effect = {
+			# if = {
+				# limit = { exists = local_var:saved_immortal_age }
+				# set_immortal_age = local_var:saved_immortal_age
+			# }
+		# }		
+		# trigger_event = { id = POD_chargen.3 }
+	# }				
+	# if = {
+		# limit = { is_from_ruler_designer = no }
+		# trigger_event = {
+			# id = podintroductions.6000
+			# days = 3
+		# }
+	# }	
+}
+
+POD_remove_all_supernatural_atribute_effect = {}
+POD_remove_child_relation_effect = {}
+POD_remove_parent_relation_effect = {}
+POD_character_initialization_for_nobles_effect = {}
+# 0.18
+# Strictly sholdn't be here, but I'm too lazy to create a new file
+## These don't exist in vanilla - hence they are blank scripted effects so that the Autervelt generation effect stops screaming because I used macros for it
+get_bow_decoration_effect = {
+	
+}
+
+get_longbow_decoration_effect = {
+	
+}
+
+get_composite_decoration_effect = {
+	
+}
+
+get_crossbow_decoration_effect = {
+	
+}

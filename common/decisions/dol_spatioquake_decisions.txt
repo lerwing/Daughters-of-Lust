@@ -1,0 +1,342 @@
+﻿dol_spatioquake_preparation_decision = {
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_spatioquake.dds"
+	}
+
+	decision_group_type = dol_spatioquake
+	sort_order = 500
+
+	ai_check_interval = 36
+
+	is_shown = {
+        has_global_variable = dol_spatioquake_days
+		OR = {
+			cdol_is_succubus_trigger = yes
+			dol_ntls_is_fox_spirit_trigger = yes
+		}
+	}
+
+	is_valid = {
+	}
+
+	desc = dol_spatioquake_preparation_decision_desc
+	selection_tooltip = dol_spatioquake_preparation_decision_tooltip
+
+   widget = {
+    	gui = "decision_view_widget_generic_multichoice_with_effects"
+		controller = decision_option_list_controller
+ 		decision_to_second_step_button = "CDOL_SELECT"
+		show_from_start = yes   	
+
+		item = {
+			is_shown = { always = yes }
+			is_valid = { 
+				trigger_if = {
+					limit = { cdol_is_succubus_trigger = yes }
+					cdol_has_sexual_power_trigger = { VALUE = dol_spatioquake_preparation_ward_counties_cost }
+				}
+				trigger_else = {
+					dol_ntls_has_essence_trigger = { VALUE = dol_ntls_spatioquake_ward_counties_cost_value }
+				}
+			}
+			value = ward_counties
+			current_description = dol_spatioquake_preparation_decision_ward_counties
+			localization = dol_spatioquake_preparation_decision_ward_counties
+			icon = "gfx/interface/icons/dol_spatioquake.dds"
+		}
+
+		item = {
+			is_shown = { always = yes }
+			is_valid = { 
+				trigger_if = {
+					limit = { cdol_is_succubus_trigger = yes }
+					cdol_has_sexual_power_trigger = { VALUE = dol_spatioquake_dampen_cost }
+				}
+				trigger_else = {
+					dol_ntls_has_essence_trigger = { VALUE = dol_ntls_spatioquake_dampen_cost_value }
+				}
+				custom_tooltip = {
+					text = dol_spatioquake_remove_affected_county_req
+					any_in_global_list = { 
+						variable = spatioquake_counties
+						NOT = { this = global_var:spatioquake_epicenter }
+					}
+				}
+			}
+			value = remove_affected_county
+			current_description = dol_spatioquake_preparation_decision_remove_affected_county
+			localization = dol_spatioquake_preparation_decision_remove_affected_county
+			icon = "gfx/interface/icons/dol_spatioquake.dds"
+		}
+
+		item = {
+			is_shown = { always = yes }
+			is_valid = { 
+				trigger_if = {
+					limit = { cdol_is_succubus_trigger = yes }
+					cdol_has_sexual_power_trigger = { VALUE = dol_nuke_opp_cost }
+				}
+				trigger_else = {
+					dol_ntls_has_essence_trigger = { VALUE = dol_ntls_nuke_opp_cost_value }
+				}
+				custom_tooltip = {
+					text = dol_spatioquake_nuke_opp_county_req
+					any_in_global_list = { 
+						count >= 4
+						variable = spatioquake_counties
+						NOT = { this = global_var:spatioquake_epicenter }
+					}
+				}
+				NOT = { has_character_flag = available_spatioquake_nuke }
+			}
+			value = strike_opponent
+			current_description = dol_spatioquake_preparation_decision_strike_opponent
+			localization = dol_spatioquake_preparation_decision_strike_opponent
+			icon = "gfx/interface/icons/dol_spatioquake.dds"
+		}
+   }
+
+	effect = {
+		custom_tooltip = dol_spatioquake_preparation_decision_decision_tooltip
+		switch = {
+			trigger = yes
+			scope:ward_counties = {
+				custom_tooltip = dol_spatioquake_preparation_ward_counties_tt
+				every_sub_realm_county = {
+					limit = { is_target_in_global_variable_list = { name = spatioquake_counties target = this }}
+					save_temporary_scope_as = next_county
+		    		remove_list_global_variable = {
+						name = spatioquake_counties
+						target = scope:next_county
+					}
+		    		remove_list_global_variable = {
+						name = spatioquake_counties_l1
+						target = scope:next_county
+					}
+		    		remove_list_global_variable = {
+						name = spatioquake_counties_l2
+						target = scope:next_county
+					}
+		    		remove_list_global_variable = {
+						name = spatioquake_counties_l3
+						target = scope:next_county
+					}
+		    		remove_list_global_variable = {
+						name = spatioquake_counties_l4
+						target = scope:next_county
+					}
+				}
+				if = {
+					limit = { cdol_is_succubus_trigger = yes }
+					cdol_lose_sexual_power_effect = { VALUE = dol_spatioquake_preparation_ward_counties_cost }
+				}
+				else = {
+					dol_ntls_change_essence_effect = { VALUE = dol_ntls_spatioquake_ward_counties_cost }
+				}
+			}
+
+			scope:remove_affected_county = {
+				random_in_global_list = { 
+					variable = spatioquake_counties
+					limit = { NOT = { this = global_var:spatioquake_epicenter } }
+					save_temporary_scope_as = saved_county
+				}
+		    	remove_list_global_variable = {
+					name = spatioquake_counties
+					target = scope:saved_county
+				}
+		    	remove_list_global_variable = {
+					name = spatioquake_counties_l1
+					target = scope:saved_county
+				}
+		    	remove_list_global_variable = {
+					name = spatioquake_counties_l2
+					target = scope:saved_county
+				}
+		    	remove_list_global_variable = {
+					name = spatioquake_counties_l3
+					target = scope:saved_county
+				}
+		    	remove_list_global_variable = {
+					name = spatioquake_counties_l4
+					target = scope:saved_county
+				}
+				if = {
+					limit = { cdol_is_succubus_trigger = yes }
+					cdol_lose_sexual_power_effect = { VALUE = dol_spatioquake_dampen_cost }
+				}
+				else = {
+					dol_ntls_change_essence_effect = { VALUE = dol_ntls_spatioquake_dampen_cost }
+				}
+
+				if = {
+					limit = { NOT = { has_global_variable = dampened_counties_num } }
+					set_global_variable = {
+						name = dampened_counties_num
+						value = 1
+					}
+				}
+				else = {
+					change_global_variable = {
+						name = dampened_counties_num
+						add = 1
+					}
+				}
+				custom_tooltip = remove_affected_county_effect_tt
+			}
+
+			scope:strike_opponent = {
+				if = {
+					limit = { cdol_is_succubus_trigger = yes }
+					cdol_lose_sexual_power_effect = { VALUE = dol_nuke_opp_cost }
+				}
+				else = {
+					dol_ntls_change_essence_effect = { VALUE = dol_ntls_nuke_opp_cost }
+				}
+				custom_tooltip = {
+					text = strike_opponent_cleanse_county_effect_tt
+					while = {
+						count = 4
+						random_in_global_list = { 
+							variable = spatioquake_counties
+							limit = { NOT = { this = global_var:spatioquake_epicenter } }
+							save_temporary_scope_as = saved_county
+						}
+		    			remove_list_global_variable = {
+							name = spatioquake_counties
+							target = scope:saved_county
+						}
+		    			remove_list_global_variable = {
+							name = spatioquake_counties_l1
+							target = scope:saved_county
+						}
+		    			remove_list_global_variable = {
+							name = spatioquake_counties_l2
+							target = scope:saved_county
+						}
+		    			remove_list_global_variable = {
+							name = spatioquake_counties_l3
+							target = scope:saved_county
+						}
+		    			remove_list_global_variable = {
+							name = spatioquake_counties_l4
+							target = scope:saved_county
+						}
+					}
+				}
+				if = {
+					limit = { NOT = { has_variable = dampened_counties_num } }
+					set_variable = {
+						name = dampened_counties_num
+						value = 1
+					}
+				}
+				else = {
+					change_variable = {
+						name = dampened_counties_num
+						add = 1
+					}
+				}
+				custom_tooltip = nuke_opp_effect_tt
+				add_character_flag = available_spatioquake_nuke
+			}
+		}
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 10
+	}
+}
+
+dol_spatioquake_study_decision = {
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_spatioquake.dds"
+	}
+
+	decision_group_type = dol_spatioquake
+	sort_order = 500
+
+	ai_check_interval = 36
+
+	is_shown = {
+        has_character_flag = dol_nuke_lore_started
+		OR = {
+			cdol_is_succubus_trigger = yes
+			dol_ntls_is_fox_spirit_trigger = yes
+		}
+		NOT = { has_global_variable = dol_spatioquakes_enabled }
+	}
+
+	is_valid = {
+		trigger_if = {
+			limit = {
+				cdol_is_succubus_trigger = yes
+			}
+			cdol_has_succubus_mastery_trigger = {
+				VALUE = dol_nuke_sexmastery_unlock_req
+			}
+		}
+		trigger_else_if = {
+			limit = {
+				dol_ntls_is_fox_spirit_trigger = yes
+			}
+			dol_ntls_has_tails_level_trigger = { VALUE = 7 }
+		}
+		trigger_else = { always = no }
+		learning >= 20
+		OR = {
+			has_trait = erudite
+			has_trait = lifestyle_mystic
+			has_trait = lifestyle_herbalist
+			custom_description = {
+				text = cdol_is_witch_trigger
+				OR = {
+					has_trait = witch
+					any_secret = { secret_type = secret_witch }
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_quick = {
+			adult = yes
+			at_war = no
+			in_army = no
+			travel = no
+			imprisoned = no
+			activity = no
+			incapable = no
+		}
+	}
+	desc = dol_spatioquake_study_decision_desc
+
+	effect = {
+		custom_tooltip = dol_spatioquake_study_decision_effect_tt
+		global_var:dol_nuke_lore_county ?= { save_scope_as = nuke_lore_county }
+		location = { save_scope_as = original_location }
+		if = {
+			limit = { root.location = global_var:dol_nuke_lore_county }
+			trigger_event = dol_spatioquake.0101
+		}
+		else = {
+			start_travel_plan = {
+				destination = scope:nuke_lore_county
+				on_arrival_event = dol_spatioquake.0101
+				on_arrival_destinations = all_but_last
+			} 
+		}
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 10
+	}
+}

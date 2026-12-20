@@ -1,0 +1,120 @@
+﻿# Borrowed from Phaze's Futanari Mod's Enclave Point counter
+
+widget = {
+	name = "decision_view_widget_reliquary"
+	size = { 450 80 }
+	reliquary_count = {
+		parentanchor = center|vcenter
+	}
+}
+
+types reliquary_count_types {
+	type reliquary_count = widget {
+		size = { 450 70 }
+		vbox = {
+			#spacing = 3
+			margin_top = 11
+			margin_bottom = 11
+			widget = {
+				size = { 450 25 }
+				reliquary_count_value = {
+					parentanchor = center|vcenter
+				}
+			}
+		}
+	}
+
+
+
+	type reliquary_count_value = widget {
+		size = { 330 70 }
+		parentanchor = center|vcenter
+		hbox = {
+			layoutpolicy_horizontal = expanding
+		
+			widget = {
+				size = { 1 70 }
+				layoutpolicy_horizontal = expanding
+				
+				background = {
+					size = { 100% 100% }
+					block "background_texture" {
+						texture = "gfx/interface/colors/gold_darker.dds"
+					}
+					modify_texture = {
+						texture = "gfx/interface/component_masks/mask_fade_horizontal.dds"
+						blend_mode = alphamultiply
+						alpha = 0.3
+					}
+			
+					modify_texture = {
+						texture = "gfx/interface/component_masks/mask_scratches.dds"
+						blend_mode = alphamultiply
+						spriteType = corneredtiled
+						alpha = 0.3
+						texture_density = 3
+					}
+				}
+				background = {
+					margin_left = 40
+					margin_right = 40
+					alpha = 0.5
+
+					texture = "gfx/interface/component_tiles/tile_title_bg_01.dds"
+					spriteType = Corneredtiled
+					spriteborder = { 40 8 }
+					texture_density = 1
+
+					modify_texture = {
+						name = "mask"
+						texture = "gfx/interface/component_masks/mask_fade_horizontal_middle_thick.dds"
+						spriteType = Corneredstretched
+						spriteborder = { 0 0 }
+						blend_mode = alphamultiply
+
+					}
+					
+				}
+				background = {
+					texture = "gfx/interface/buttons/button_standard.dds"
+			
+				
+					spriteType = Corneredtiled
+					spriteborder = { 4 4 }
+					framesize = { 252 45 }										
+				}
+
+
+				vbox = {
+					#allow_outside = yes
+					layoutpolicy_horizontal = expanding
+		
+					hbox = {
+						#margin_top = 20
+						#spacing = 5
+		
+						text_single = {
+							text = "current_reliquary_num"
+							default_format = "#high"
+							align = center
+						}
+					}	
+				}
+				icon = {
+					name = "petition_icon"
+					parentanchor = vcenter|left
+					size = { 30 30 }
+					texture = "gfx/interface/icons/artifact/artifact_chest_unique.dds"
+					position = { 5 0 }
+				}
+				icon = {
+					name = "petition_icon2"
+					parentanchor = vcenter|right
+					size = { 30 30 }
+					texture = "gfx/interface/icons/artifact/artifact_chest_unique.dds"
+					position = { -5 0 }
+				}
+			}
+		}
+	}
+}

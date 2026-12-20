@@ -1,0 +1,1004 @@
+﻿# Reserved: 6600-6699
+
+cdol_succubus = {
+	
+	minimum_age = 16
+
+	attraction_opinion = 10
+	owned_personal_scheme_success_chance_add = 10
+	# seduce_scheme_power_add = 10 # Depreciated after 1.13
+	seduce_scheme_phase_duration_add = minor_scheme_phase_duration_bonus_value
+	category = fame
+	no_prowess_loss_from_age = yes
+	add_commander_trait = yes
+
+	flag = is_immortal
+	flag = immortal_visuals
+	flag = immortal_fertility
+	flag = immortal_incapability
+	flag = carn_cannot_be_enslaved
+	flag = cdol_has_succubus_powers
+	
+	ruler_designer_cost = 100
+
+	triggered_opinion = {
+		parameter = witchcraft_illegal
+		opinion_modifier = cdol_succubus_crime
+		ignore_opinion_value_if_same_trait = yes
+	}
+	triggered_opinion = {
+		parameter = witchcraft_shunned
+		opinion_modifier = cdol_succubus_intolerant
+		ignore_opinion_value_if_same_trait = yes
+	}
+
+	# 0.14.3 - Triggered opinion only works with doctrine params.
+	culture_modifier = {
+		parameter = cdol_succubus_acceptance_tradition_parameter
+		general_opinion = 10
+	}
+
+	# 0.18 - Carnalitas Mundi integration
+	culture_modifier = {
+		parameter = carnm_lewd_trait_bonuses
+		same_culture_opinion = 10
+		monthly_prestige = 0.5
+	}
+
+	icon = {
+		first_valid = {
+			triggered_desc = { # If no character exists
+				trigger = { NOT = { exists = this } }
+				desc = cdol_succubus.dds
+			}
+			triggered_desc = {
+				trigger = {
+					AND = {
+						has_trait_xp = {
+							trait = cdol_succubus
+							track = cdol_matriarch
+							value >= 100
+						}
+						has_trait_xp = {
+							trait = cdol_succubus
+							track = cdol_vanquisher
+							value >= 100
+						}
+						has_trait_xp = {
+							trait = cdol_succubus
+							track = cdol_fautress
+							value >= 100
+						}
+						has_trait_xp = {
+							trait = cdol_succubus
+							track = cdol_temptress
+							value >= 100
+						}
+						has_trait_xp = {
+							trait = cdol_succubus
+							track = cdol_sorceress
+							value >= 100
+						}
+					}
+				}
+				desc = cdol_succubus_5.dds
+			}
+			triggered_desc = {
+				trigger = {
+					AND = {
+						has_trait_xp = {
+							trait = cdol_succubus
+							track = cdol_matriarch
+							value >= 80
+						}
+						has_trait_xp = {
+							trait = cdol_succubus
+							track = cdol_vanquisher
+							value >= 80
+						}
+						has_trait_xp = {
+							trait = cdol_succubus
+							track = cdol_fautress
+							value >= 80
+						}
+						has_trait_xp = {
+							trait = cdol_succubus
+							track = cdol_temptress
+							value >= 80
+						}
+						has_trait_xp = {
+							trait = cdol_succubus
+							track = cdol_sorceress
+							value >= 80
+						}
+					}
+				}
+				desc = cdol_succubus_4.dds
+			}
+			triggered_desc = {
+				trigger = {
+					AND = {
+						has_trait_xp = {
+							trait = cdol_succubus
+							track = cdol_matriarch
+							value >= 60
+						}
+						has_trait_xp = {
+							trait = cdol_succubus
+							track = cdol_vanquisher
+							value >= 60
+						}
+						has_trait_xp = {
+							trait = cdol_succubus
+							track = cdol_fautress
+							value >= 60
+						}
+						has_trait_xp = {
+							trait = cdol_succubus
+							track = cdol_temptress
+							value >= 60
+						}
+						has_trait_xp = {
+							trait = cdol_succubus
+							track = cdol_sorceress
+							value >= 60
+						}
+					}
+				}
+				desc = cdol_succubus_3.dds
+			}
+			triggered_desc = {
+				trigger = {
+					AND = {
+						has_trait_xp = {
+							trait = cdol_succubus
+							track = cdol_matriarch
+							value >= 40
+						}
+						has_trait_xp = {
+							trait = cdol_succubus
+							track = cdol_vanquisher
+							value >= 40
+						}
+						has_trait_xp = {
+							trait = cdol_succubus
+							track = cdol_fautress
+							value >= 40
+						}
+						has_trait_xp = {
+							trait = cdol_succubus
+							track = cdol_temptress
+							value >= 40
+						}
+						has_trait_xp = {
+							trait = cdol_succubus
+							track = cdol_sorceress
+							value >= 40
+						}
+					}
+				}
+				desc = cdol_succubus_2.dds
+			}
+			triggered_desc = {
+				trigger = {
+					AND = {
+						has_trait_xp = {
+							trait = cdol_succubus
+							track = cdol_matriarch
+							value >= 20
+						}
+						has_trait_xp = {
+							trait = cdol_succubus
+							track = cdol_vanquisher
+							value >= 20
+						}
+						has_trait_xp = {
+							trait = cdol_succubus
+							track = cdol_fautress
+							value >= 20
+						}
+						has_trait_xp = {
+							trait = cdol_succubus
+							track = cdol_temptress
+							value >= 20
+						}
+						has_trait_xp = {
+							trait = cdol_succubus
+							track = cdol_sorceress
+							value >= 20
+						}
+					}
+				}
+				desc = cdol_succubus_1.dds
+			}
+			desc = cdol_succubus.dds
+		}
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_cdol_succubus_desc
+			}
+			desc = trait_cdol_succubus_character_desc
+		}
+	}
+
+	name = {
+		first_valid = {
+			triggered_desc = { # Default name Succubus, to show in brackets
+				trigger = { NOT = { exists = this } }
+				desc = cdol_succubus_cap
+			}
+			triggered_desc = { # Yakshi
+				trigger = {
+					cdol_succubus_name_yakshi_trigger = yes
+				}
+				desc = cdol_yakshi_cap
+			}
+			triggered_desc = { # Lidérc # Used in the sense of "satanic lover", since "Lidérc" can refer to a few different things
+				trigger = {
+					cdol_succubus_name_liderc_trigger = yes
+				}
+				desc = cdol_liderc_cap
+			}			
+			triggered_desc = { # Qarinah
+				trigger = {
+					cdol_succubus_name_qarinah_trigger = yes
+				}
+				desc = cdol_qarinah_cap
+			}
+			triggered_desc = { # Baobhan Sith
+				trigger = {
+					cdol_succubus_name_baobhan_sith_trigger = yes
+				}
+				desc = cdol_baobhan_sith_cap
+			}			
+			triggered_desc = { # Leannán Sídhe
+				trigger = {
+					cdol_succubus_name_leannan_sidhe_trigger = yes
+				}
+				desc = cdol_leannan_sidhe_cap
+			}
+			triggered_desc = { # Huldra
+				trigger = {
+					cdol_succubus_name_huldra_trigger = yes
+				}
+				desc = cdol_huldra_cap
+			}
+			triggered_desc = { # Ulda
+				trigger = {
+					cdol_succubus_name_ulda_trigger = yes
+				}
+				desc = cdol_ulda_cap
+			}
+			triggered_desc = { # Succubus
+				trigger = {
+					cdol_succubus_name_succubus_trigger = yes
+				}
+				desc = cdol_succubus_cap
+			}
+			desc = cdol_demoness_cap # Demoness
+		}
+	}
+
+	tracks = {
+		cdol_matriarch = { # Give birth to more demon children and miracle births
+			20 = { 
+				diplomacy = 2
+				stress_gain_mult = -0.05
+				monthly_prestige_gain_mult = 0.05
+			}
+			40 = { 
+				diplomacy = 2
+				stress_gain_mult = -0.05
+				monthly_prestige_gain_mult = 0.05
+			}
+			60 = { 
+				diplomacy = 2
+				stress_gain_mult = -0.05
+				monthly_prestige_gain_mult = 0.05
+			}
+			80 = { 
+				diplomacy = 3
+				stress_gain_mult = -0.05
+				monthly_prestige_gain_mult = 0.05
+			}
+			100 = { 
+				diplomacy = 3
+				stress_gain_mult = -0.05
+				monthly_prestige_gain_mult = 0.05
+			}			
+		}
+		cdol_vanquisher = { # Beat up people. Simple as.
+			20 = { 
+				martial = 2
+				prowess = 1
+				dread_baseline_add = 5
+				knight_effectiveness_per_prowess = 0.01
+			}
+			40 = { 
+				martial = 2
+				prowess = 1
+				dread_baseline_add = 5
+				knight_effectiveness_per_prowess = 0.01
+			}
+			60 = { 
+				martial = 2
+				prowess = 2
+				dread_baseline_add = 5
+				knight_effectiveness_per_prowess = 0.01
+			}
+			80 = { 
+				martial = 3
+				prowess = 2
+				dread_baseline_add = 5
+				knight_effectiveness_per_prowess = 0.01
+			}
+			100 = { 
+				martial = 3
+				prowess = 2
+				dread_baseline_add = 5
+				knight_effectiveness_per_prowess = 0.01
+			}			
+		}
+		cdol_fautress = { # very weird obsolete word derived from latin for patron(ess)
+			20 = { 
+				stewardship = 2
+				monthly_influence_mult = 0.1
+				men_at_arms_maintenance = -0.1
+			}
+			40 = { 
+				stewardship = 2
+				monthly_influence_mult = 0.1
+				men_at_arms_maintenance = -0.1
+			}
+			60 = { 
+				stewardship = 2
+				monthly_influence_mult = 0.1
+				men_at_arms_maintenance = -0.1
+			}
+			80 = { 
+				stewardship = 3
+				monthly_influence_mult = 0.1
+				men_at_arms_maintenance = -0.1
+			}
+			100 = { 
+				stewardship = 3
+				monthly_influence_mult = 0.1
+				men_at_arms_maintenance = -0.1
+			}			
+		}
+		cdol_temptress = { # what else would you be a succubus for cmon
+			20 = { 
+				intrigue = 2
+				attraction_opinion = 5
+				owned_personal_scheme_success_chance_add = 3
+			}
+			40 = { 
+				intrigue = 2
+				attraction_opinion = 5
+				owned_personal_scheme_success_chance_add = 3
+			}
+			60 = { 
+				intrigue = 2
+				attraction_opinion = 5
+				owned_personal_scheme_success_chance_add = 3
+			}
+			80 = { 
+				intrigue = 3
+				attraction_opinion = 5
+				owned_personal_scheme_success_chance_add = 3
+			}
+			100 = { 
+				intrigue = 3
+				attraction_opinion = 5
+				owned_personal_scheme_success_chance_add = 3
+			}			
+		}
+		cdol_sorceress = { # Summon more demons buddy.
+			20 = { 
+				learning = 2
+				monthly_piety_gain_mult = 0.1
+				owned_hostile_scheme_success_chance_add = 10
+			}
+			40 = { 
+				learning = 2
+				monthly_piety_gain_mult = 0.1
+				owned_hostile_scheme_success_chance_add = 10
+			}
+			60 = { 
+				learning = 2
+				monthly_piety_gain_mult = 0.1
+				owned_hostile_scheme_success_chance_add = 10
+			}
+			80 = { 
+				learning = 3
+				monthly_piety_gain_mult = 0.1
+				owned_hostile_scheme_success_chance_add = 10
+			}
+			100 = { 
+				learning = 3
+				monthly_piety_gain_mult = 0.1
+				owned_hostile_scheme_success_chance_add = 10
+			}			
+		}
+	}
+
+	rite_modifier = {
+		parameter = cdol_succubus_accepted_in_faith
+		intrigue = 2
+		attraction_opinion = 10
+	}	
+
+	culture_modifier = {
+		parameter = cdol_succubus_prowess_buff
+		prowess = 3
+	}
+
+	culture_modifier = {
+		parameter = cdol_succubus_intrigue_buff
+		intrigue = 3
+		seduce_scheme_phase_duration_add = minor_scheme_phase_duration_bonus_value
+	}
+}
+
+cdol_cambion = { # Cambions or "changelings", children who are said to have been result of union with a demon.
+
+	attraction_opinion = -10
+	general_opinion = -10
+	diplomacy = -2
+	category = fame
+
+	ruler_designer_cost = 0
+
+	triggered_opinion = {
+		parameter = witchcraft_illegal
+		opinion_modifier = cdol_succubus_intolerant
+		ignore_opinion_value_if_same_trait = yes
+	}
+	triggered_opinion = {
+		parameter = witchcraft_shunned
+		opinion_modifier = cdol_succubus_intolerant
+		ignore_opinion_value_if_same_trait = yes
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_cdol_cambion_desc
+			}
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+					cdol_cambion_name_nephilim_trigger = yes 
+				}
+				desc = trait_cdol_nephilim_desc
+			}
+			triggered_desc = {
+				trigger = {
+					cdol_cambion_name_nephilim_trigger = yes 
+				}
+				desc = trait_cdol_nephilim_character_desc
+			}
+			desc = trait_cdol_cambion_character_desc
+		}
+	}
+
+	name = {
+		first_valid = {
+			triggered_desc = { # Default name Cambion, to show in brackets
+				trigger = { NOT = { exists = this } }
+				desc = cdol_cambion_cap
+			}
+			triggered_desc = { # Naphil / pl. Nephilim
+				trigger = { cdol_cambion_name_nephilim_trigger = yes }
+				desc = cdol_nephilim_cap
+			}
+			triggered_desc = { # Síofra - uses the same trigger since it's also Goidelic, Brythonic has its own but i'm lazy
+				trigger = { cdol_succubus_name_leannan_sidhe_trigger = yes }
+				desc = cdol_siofra_cap
+			}
+			triggered_desc = { # Wisselkind
+				trigger = { cdol_cambion_name_wisselkind_trigger = yes }
+				desc = cdol_wisselkind_cap
+			}
+			triggered_desc = { # Wechselkind
+				trigger = { cdol_cambion_name_wechselkind_trigger = yes }
+				desc = cdol_wechselkind_cap
+			}
+			triggered_desc = { # Dhampir
+				trigger = { cdol_cambion_name_dhampir_trigger = yes }
+				desc = cdol_dhampir_cap
+			}
+			triggered_desc = { # Xanín
+				trigger = { cdol_cambion_name_xanin_trigger = yes }
+				desc = cdol_xanin_cap
+			}
+			triggered_desc = {
+				trigger = { cdol_succubus_name_succubus_trigger = yes }
+				desc = cdol_cambion_cap
+			}
+			desc = cdol_demon_child_cap # Demon Child
+		}
+	}	
+	inherit_chance = 100 # once a demon child, always a demon child
+}
+
+# Pregnancy induced by a succubus
+cdol_succubus_pregnancy = {
+	icon = pregnant.dds
+	category = health
+	prowess = -2
+	minimum_age = 16
+	can_have_children = no	# Block having children
+	flag = no_message
+	
+	shown_in_ruler_designer = no
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_cdol_succubus_pregnancy_desc
+			}
+			desc = trait_cdol_succubus_pregnancy_character_desc
+		}
+	}
+
+	ai_energy = -30
+}
+
+# Miracle Birth - child between succubus and woman
+cdol_succubus_child = {
+	category = fame
+
+	shown_in_ruler_designer = no
+	diplomacy = 1
+	flag = cdol_has_succubus_ancestry
+	
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_cdol_succubus_child_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_variable = succubus_father 
+					has_variable = succubus_mother
+					var:succubus_father ?= var:succubus_mother
+				}
+				desc = trait_cdol_succubus_child_abiogenesis_desc
+			}
+			triggered_desc = {
+				trigger = { has_variable = succubus_father }
+				desc = trait_cdol_succubus_child_momdad_desc
+			}
+			desc = trait_cdol_succubus_child_character_desc
+		}
+	}
+
+	ai_energy = low_positive_ai_value
+	ai_boldness = low_positive_ai_value
+	ai_honor = low_negative_ai_value
+}
+
+cdol_succubus_aspirant = {
+	
+	minimum_age = 16
+
+	seduce_scheme_phase_duration_add = minor_scheme_phase_duration_bonus_value
+	category = fame
+	add_commander_trait = yes
+
+	flag = carn_cannot_be_enslaved
+
+	ai_war_chance = 200
+	ai_boldness = 200
+	ai_war_cooldown = -100
+	men_at_arms_maintenance = -0.5
+	monthly_income = 3
+	siege_phase_time = -0.2
+	clergy_opinion = -30
+
+	ruler_designer_cost = 1000
+
+	triggered_opinion = {
+		parameter = witchcraft_illegal
+		opinion_modifier = cdol_succubus_intolerant
+		ignore_opinion_value_if_same_trait = yes
+	}
+	triggered_opinion = {
+		parameter = witchcraft_shunned
+		opinion_modifier = cdol_succubus_intolerant
+		ignore_opinion_value_if_same_trait = yes
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_cdol_succubus_aspirant_desc
+			}
+			desc = trait_cdol_succubus_aspirant_character_desc
+		}
+	}
+
+}
+
+cdol_dust_affliction = {
+	diplomacy = -3
+	intrigue = -3
+	stewardship = -3
+	martial = -3
+	learning = -3
+	prowess = -5
+	health = -0.5
+	stress_gain_mult = 0.5
+	stress_loss_mult = -0.5
+	general_opinion = -10 
+	flag = illness
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_cdol_dust_affliction_desc
+			}
+			desc = trait_cdol_dust_affliction_character_desc
+		}
+	}
+
+	monthly_track_xp_degradation = { change = 0.8 }
+
+	track = {
+		10 = {
+			intrigue = 1
+			stewardship = 1
+			learning = 1
+			prowess = 1
+			health = 0.05
+			stress_gain_mult = -0.1
+			stress_loss_mult = 0.1
+		}
+		30 = {
+			diplomacy = 1
+			martial = 1
+			prowess = 1
+			health = 0.05
+			stress_gain_mult = -0.1
+			stress_loss_mult = 0.1
+			health = 0.05
+		}	
+		50 = {
+			diplomacy = 1
+			stewardship = 1
+			learning = 1
+			prowess = 1
+			health = 0.05
+			stress_gain_mult = -0.1
+			stress_loss_mult = 0.1
+		}	
+		70 = {
+			intrigue = 1
+			martial = 1
+			prowess = 1
+			health = 0.05
+			stress_gain_mult = -0.1
+			stress_loss_mult = 0.1
+		}	
+		90 = {
+			diplomacy = 1
+			intrigue = 1
+			stewardship = 1
+			martial = 1
+			learning = 1
+			prowess = 1
+			health = 0.05
+			stress_gain_mult = -0.1
+			stress_loss_mult = 0.1
+		}	
+	}
+}
+
+# For immortal-Helen and Cleopatra
+cdol_slumbering = {
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_cdol_slumbering_desc
+			}
+			desc = trait_cdol_slumbering_character_desc
+		}
+	}
+	enemy_hostile_scheme_phase_duration_add = 1000
+	enemy_hostile_scheme_success_chance_add = -1000
+	enemy_hostile_scheme_success_chance_growth_add = -100
+	enemy_hostile_scheme_success_chance_max_add = -1000
+	enemy_personal_scheme_success_chance_add = -1000
+	enemy_personal_scheme_success_chance_max_add = -1000
+	shown_in_ruler_designer = no
+	incapacitating = yes
+	flag = can_not_marry	
+	can_have_children = no
+
+	disables_combat_leadership = yes	
+	ai_energy = -100
+}
+
+# 0.13
+outerworld_auterveltin_arts = {
+	icon = cdol_warmaiden.dds # Reusing, mostly because I'm lazy
+
+	martial = 1
+	men_at_arms_maintenance = -0.1
+	siege_phase_time = -0.05
+	culture_modifier = {
+		parameter = winter_trait_bonuses
+		winter_advantage = 2
+	}
+	
+	culture_modifier = {
+		parameter = dry_trait_bonuses
+		drylands_max_combat_roll = 1
+		desert_max_combat_roll = 1
+	}
+
+	potential = {
+		is_female = yes
+		trigger_if = {
+			limit = { NOT = { has_character_flag = outerworld_origin_courtier } }
+			OR = {
+				cdol_is_succubus_trigger = yes
+				has_character_flag = auterveltin_arts_trained
+			}
+		}
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_outerworld_auterveltin_arts_desc
+			}
+			triggered_desc = {
+				trigger = {
+					exists = this
+					this = { has_character_flag = outerworld_origin_courtier }
+				}
+				desc = trait_outerworld_auterveltin_arts_character_native_desc
+			}
+			desc = trait_outerworld_auterveltin_arts_character_desc
+		}
+	}
+
+	tracks = {
+		auterveltin_marauder = { # Raids!
+			33 = {
+				raid_speed = 0.2
+				hostile_county_attrition = -0.2
+				culture_modifier = {
+					parameter = winter_trait_bonuses
+					winter_advantage = 2
+				}
+				culture_modifier = {
+					parameter = dry_trait_bonuses
+					drylands_max_combat_roll = 1
+					desert_max_combat_roll = 1
+				}
+			}
+			66 = {
+				advantage = 1
+				raid_speed = 0.2
+				hostile_county_attrition = -0.2
+				culture_modifier = {
+					parameter = winter_trait_bonuses
+					winter_advantage = 2
+				}
+				culture_modifier = {
+					parameter = dry_trait_bonuses
+					drylands_max_combat_roll = 1
+					desert_max_combat_roll = 1
+				}
+			}
+			100 = {
+				advantage = 2
+				martial = 1
+				raid_speed = 0.2
+				hostile_county_attrition = -0.2
+				culture_modifier = {
+					parameter = winter_trait_bonuses
+					winter_advantage = 2
+				}
+				culture_modifier = {
+					parameter = dry_trait_bonuses
+					drylands_max_combat_roll = 1
+					desert_max_combat_roll = 1
+				}
+			}
+		}
+
+		auterveltin_commander = { # Actual battles!
+			33 = {
+				advantage = 1
+				min_combat_roll = 2
+				max_combat_roll = 2
+				culture_modifier = {
+					parameter = forest_trait_bonuses
+					forest_max_combat_roll = 1
+					taiga_max_combat_roll = 1
+				}				
+			}
+			66 = {
+				advantage = 1
+				min_combat_roll = 2
+				max_combat_roll = 2
+				culture_modifier = {
+					parameter = forest_trait_bonuses
+					forest_max_combat_roll = 1
+					taiga_max_combat_roll = 1
+				}				
+			}
+			100 = {
+				advantage = 1
+				min_combat_roll = 2
+				max_combat_roll = 2
+				culture_modifier = {
+					parameter = forest_trait_bonuses
+					forest_max_combat_roll = 1
+					taiga_max_combat_roll = 1
+				}				
+			}
+		}
+	}
+	shown_in_ruler_designer = no
+	ai_energy = 100
+	ai_boldness = 100
+	ai_vengefulness = 100
+}
+
+auterveltin_blood = {
+
+	legitimacy_gain_mult = 0.1
+	attraction_opinion = 10
+	flag = initial_legitimacy_boost
+	# 0.16
+	flag = cdol_has_succubus_ancestry
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_cdol_auterveltin_blood_desc
+			}
+			desc = trait_cdol_auterveltin_blood_character_desc
+		}
+	}
+	inherit_chance = 100
+	shown_in_ruler_designer = no
+	ai_energy = 10
+	ai_boldness = 10
+}
+
+# 0.16
+
+magically_transitioned = {
+
+	stress_gain_mult = 0.05
+	general_opinion = -5
+	flag = cdol_has_succubus_ancestry
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_cdol_magically_transitioned_desc
+			}
+			triggered_desc = {
+				trigger = { has_variable = previous_life }
+				desc = trait_cdol_magically_transitioned_character_preserved_desc
+			}
+			desc = trait_cdol_magically_transitioned_character_desc
+		}
+	}
+
+	shown_in_ruler_designer = no
+	ai_energy = -10
+	ai_boldness = -10
+}
+
+# 0.18.6
+	## For repeated augmenters
+dol_artificer = {
+	learning = 1
+	monthly_lifestyle_xp_gain_mult = 0.05
+	flag = artificer_perks
+	flag = additional_augment_odds
+	flag = better_augment_outcomes
+
+	shown_in_ruler_designer = no
+	ai_energy = 5
+	ai_boldness = -5
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_dol_artificer_desc
+			}
+			desc = trait_dol_artificer_character_desc
+		}
+	}
+}
+
+# 0.19
+## experimental - may not be part of final patch
+### Technically it should be "fallen" or "corrupted", but I like the sound of "Abberant" and it's not a particularly common word.
+cdol_abberant_deity = {
+	
+	minimum_age = 16
+	shown_in_ruler_designer = no
+	attraction_opinion = 20
+	owned_personal_scheme_success_chance_add = 30
+	learning = 3
+	enemy_hostile_scheme_phase_duration_add = 1000
+	enemy_hostile_scheme_success_chance_add = -1000
+	enemy_hostile_scheme_success_chance_growth_add = -100
+	enemy_hostile_scheme_success_chance_max_add = -1000
+	enemy_personal_scheme_success_chance_add = -1000
+	enemy_personal_scheme_success_chance_max_add = -1000
+	category = fame
+	immortal = yes
+
+	flag = is_immortal
+	flag = immortal_visuals
+	flag = immortal_fertility
+	flag = immortal_incapability
+	flag = carn_cannot_be_enslaved
+	flag = cdol_has_succubus_powers
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_cdol_abberant_deity_desc
+			}
+			triggered_desc = {
+				trigger = {
+					exists = this
+					NOT = { exists = var:dol_abberant_patron }
+				}
+				desc = trait_cdol_abberant_deity_desc
+			}
+			desc = trait_cdol_abberant_deity_character_desc
+		}
+	}
+
+	ai_energy = 30
+}

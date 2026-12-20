@@ -1,0 +1,2029 @@
+﻿# Named jinni - for summoning 
+cdol_djinn = {
+	category = fame
+
+	diplomacy = 2
+	martial = 2
+	stewardship = 2
+	intrigue = 2
+	learning = 2
+	prowess = 2
+	same_opinion = 10
+	dread_baseline_add = 10
+	stress_gain_mult = 0.25
+	# You're basically summoning demons
+	triggered_opinion = {
+		parameter = witchcraft_illegal
+		opinion_modifier = cdol_succubus_crime
+		ignore_opinion_value_if_same_trait = yes
+	}
+	triggered_opinion = {
+		parameter = witchcraft_shunned
+		opinion_modifier = cdol_succubus_intolerant
+		ignore_opinion_value_if_same_trait = yes
+	}
+
+	shown_in_ruler_designer = no
+	icon = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = cdol_djinn.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_mahmas
+				}
+				desc = cdol_djinn_01_mahmas.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_munis
+				}
+				desc = cdol_djinn_02_munis.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_naqiq
+				}
+				desc = cdol_djinn_03_naqiq.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_majid
+				}
+				desc = cdol_djinn_04_majid.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_jadhbah
+				}
+				desc = cdol_djinn_05_jadhbah.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_aqel
+				}
+				desc = cdol_djinn_06_aqel.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_al-ghul
+				}
+				desc = cdol_djinn_07_al-ghul.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_sajiz
+				}
+				desc = cdol_djinn_08_sajiz.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_ar-rawah
+				}
+				desc = cdol_djinn_09_ar-rawah.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_amdyan
+				}
+				desc = cdol_djinn_10_amdyan.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_latush
+				}
+				desc = cdol_djinn_11_latush.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_ad-dulat
+				}
+				desc = cdol_djinn_12_ad-dulat.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_al-uq
+				}
+				desc = cdol_djinn_13_al-uq.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_danhash
+				}
+				desc = cdol_djinn_14_danhash.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_nazjush
+				}
+				desc = cdol_djinn_15_nazjush.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_ad-dabah
+				}
+				desc = cdol_djinn_16_ad-dabah.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_al-musrif
+				}
+				desc = cdol_djinn_17_al-musrif.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_zubaghah
+				}
+				desc = cdol_djinn_18_zubaghah.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_al-haja
+				}
+				desc = cdol_djinn_19_al-haja.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_al-auiah
+				}
+				desc = cdol_djinn_20_al-auiah.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_abqar_dhat
+				}
+				desc = cdol_djinn_21_abqar_dhat.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_az-zubdah
+				}
+				desc = cdol_djinn_22_az-zubdah.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_al-quah
+				}
+				desc = cdol_djinn_23_al-quah.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_as-sisan
+				}
+				desc = cdol_djinn_24_as-sisan.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_qelnematah
+				}
+				desc = cdol_djinn_25_qelnematah.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_fajyan
+				}
+				desc = cdol_djinn_26_fajyan.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_saih
+				}
+				desc = cdol_djinn_27_saih.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_ar-ruah
+				}
+				desc = cdol_djinn_28_ar-ruah.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_al-qarsa
+				}
+				desc = cdol_djinn_29_al-qarsa.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_ruimnah
+				}
+				desc = cdol_djinn_30_ruimnah.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_al-khnamen
+				}
+				desc = cdol_djinn_31_al-khnamen.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_habshahesh
+				}
+				desc = cdol_djinn_32_habshahesh.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_lahif
+				}
+				desc = cdol_djinn_33_lahif.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_smahel
+				}
+				desc = cdol_djinn_34_smahel.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_beqasmin
+				}
+				desc = cdol_djinn_35_beqasmin.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_al-junda
+				}
+				desc = cdol_djinn_36_al-junda.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_talyaba
+				}
+				desc = cdol_djinn_37_talyaba.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_sefir
+				}
+				desc = cdol_djinn_38_sefir.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_hamudi
+				}
+				desc = cdol_djinn_39_hamudi.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_an-nefis
+				}
+				desc = cdol_djinn_40_an-nefis.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_hurta
+				}
+				desc = cdol_djinn_41_hurta.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_ar-rahiah
+				}
+				desc = cdol_djinn_42_ar-rahiah.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_ad-darban
+				}
+				desc = cdol_djinn_43_ad-darban.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_al-khataf
+				}
+				desc = cdol_djinn_44_al-khataf.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_al-wiswas
+				}
+				desc = cdol_djinn_45_al-wiswas.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_yed_um_meldem
+				}
+				desc = cdol_djinn_46_yed_um_meldem.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_az-zuah
+				}
+				desc = cdol_djinn_47_az-zuah.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_an-nabah
+				}
+				desc = cdol_djinn_48_an-nabah.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_al-mula
+				}
+				desc = cdol_djinn_49_al-mula.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_al-wiswas_al-akbar
+				}
+				desc = cdol_djinn_50_al-wiswas_al-akbar.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_al-khanas
+				}
+				desc = cdol_djinn_51_al-khanas.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_al-hamqa
+				}
+				desc = cdol_djinn_52_al-hamqa.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_hasen
+				}
+				desc = cdol_djinn_53_hasen.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_al-masur
+				}
+				desc = cdol_djinn_54_al-masur.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_balem
+				}
+				desc = cdol_djinn_55_balem.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_shakhya
+				}
+				desc = cdol_djinn_56_shakhya.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_bardun
+				}
+				desc = cdol_djinn_57_bardun.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_bezid
+				}
+				desc = cdol_djinn_58_bezid.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_maruz
+				}
+				desc = cdol_djinn_59_maruz.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_al-mliah
+				}
+				desc = cdol_djinn_60_al-mliah.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_marweya
+				}
+				desc = cdol_djinn_61_marweya.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_al-falija
+				}
+				desc = cdol_djinn_62_al-falija.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_al-watheq
+				}
+				desc = cdol_djinn_63_al-watheq.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_al-asari
+				}
+				desc = cdol_djinn_64_al-asari.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_luq
+				}
+				desc = cdol_djinn_65_luq.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_al-marikh
+				}
+				desc = cdol_djinn_66_al-marikh.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_amer_abu
+				}
+				desc = cdol_djinn_67_amer_abu.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_al-hilyah
+				}
+				desc = cdol_djinn_68_al-hilyah.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_qodsa
+				}
+				desc = cdol_djinn_69_qodsa.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_shrahi
+				}
+				desc = cdol_djinn_70_shrahi.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_maghshaghas
+				}
+				desc = cdol_djinn_71_maghshaghas.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_ashara
+				}
+				desc = cdol_djinn_72_ashara.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_djinn_sakhr
+				}
+				desc = cdol_djinn_99_sakhr.dds
+			}
+			desc = cdol_djinn.dds
+		}
+	}
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_cdol_djinn
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_mahmas
+				}
+				desc = cdol_djinn_mahmas
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_munis
+				}
+				desc = cdol_djinn_munis
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_naqiq
+				}
+				desc = cdol_djinn_naqiq
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_majid
+				}
+				desc = cdol_djinn_majid
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_jadhbah
+				}
+				desc = cdol_djinn_jadhbah
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_aqel
+				}
+				desc = cdol_djinn_aqel
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-ghul
+				}
+				desc = cdol_djinn_al-ghul
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_sajiz
+				}
+				desc = cdol_djinn_sajiz
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_ar-rawah
+				}
+				desc = cdol_djinn_ar-rawah
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_amdyan
+				}
+				desc = cdol_djinn_amdyan
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_latush
+				}
+				desc = cdol_djinn_latush
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_ad-dulat
+				}
+				desc = cdol_djinn_ad-dulat
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-uq
+				}
+				desc = cdol_djinn_al-uq
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_danhash
+				}
+				desc = cdol_djinn_danhash
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_nazjush
+				}
+				desc = cdol_djinn_nazjush
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_ad-dabah
+				}
+				desc = cdol_djinn_ad-dabah
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-musrif
+				}
+				desc = cdol_djinn_al-musrif
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_zubaghah
+				}
+				desc = cdol_djinn_zubaghah
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-haja
+				}
+				desc = cdol_djinn_al-haja
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-auiah
+				}
+				desc = cdol_djinn_al-auiah
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_abqar_dhat
+				}
+				desc = cdol_djinn_abqar_dhat
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_az-zubdah
+				}
+				desc = cdol_djinn_az-zubdah
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-quah
+				}
+				desc = cdol_djinn_al-quah
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_as-sisan
+				}
+				desc = cdol_djinn_as-sisan
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_qelnematah
+				}
+				desc = cdol_djinn_qelnematah
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_fajyan
+				}
+				desc = cdol_djinn_fajyan
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_saih
+				}
+				desc = cdol_djinn_saih
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_ar-ruah
+				}
+				desc = cdol_djinn_ar-ruah
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-qarsa
+				}
+				desc = cdol_djinn_al-qarsa
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_ruimnah
+				}
+				desc = cdol_djinn_ruimnah
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-khnamen
+				}
+				desc = cdol_djinn_al-khnamen
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_habshahesh
+				}
+				desc = cdol_djinn_habshahesh
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_lahif
+				}
+				desc = cdol_djinn_lahif
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_smahel
+				}
+				desc = cdol_djinn_smahel
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_beqasmin
+				}
+				desc = cdol_djinn_beqasmin
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-junda
+				}
+				desc = cdol_djinn_al-junda
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_talyaba
+				}
+				desc = cdol_djinn_talyaba
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_sefir
+				}
+				desc = cdol_djinn_sefir
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_hamudi
+				}
+				desc = cdol_djinn_hamudi
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_an-nefis
+				}
+				desc = cdol_djinn_an-nefis
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_hurta
+				}
+				desc = cdol_djinn_hurta
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_ar-rahiah
+				}
+				desc = cdol_djinn_ar-rahiah
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_ad-darban
+				}
+				desc = cdol_djinn_ad-darban
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-khataf
+				}
+				desc = cdol_djinn_al-khataf
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-wiswas
+				}
+				desc = cdol_djinn_al-wiswas
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_yed_um_meldem
+				}
+				desc = cdol_djinn_yed_um_meldem
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_az-zuah
+				}
+				desc = cdol_djinn_az-zuah
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_an-nabah
+				}
+				desc = cdol_djinn_an-nabah
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-mula
+				}
+				desc = cdol_djinn_al-mula
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-wiswas_al-akbar
+				}
+				desc = cdol_djinn_al-wiswas_al-akbar
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-khanas
+				}
+				desc = cdol_djinn_al-khanas
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-hamqa
+				}
+				desc = cdol_djinn_al-hamqa
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_hasen
+				}
+				desc = cdol_djinn_hasen
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-masur
+				}
+				desc = cdol_djinn_al-masur
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_balem
+				}
+				desc = cdol_djinn_balem
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_shakhya
+				}
+				desc = cdol_djinn_shakhya
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_bardun
+				}
+				desc = cdol_djinn_bardun
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_bezid
+				}
+				desc = cdol_djinn_bezid
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_maruz
+				}
+				desc = cdol_djinn_maruz
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-mliah
+				}
+				desc = cdol_djinn_al-mliah
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_marweya
+				}
+				desc = cdol_djinn_marweya
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-falija
+				}
+				desc = cdol_djinn_al-falija
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-watheq
+				}
+				desc = cdol_djinn_al-watheq
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-asari
+				}
+				desc = cdol_djinn_al-asari
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_luq
+				}
+				desc = cdol_djinn_luq
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-marikh
+				}
+				desc = cdol_djinn_al-marikh
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_amer_abu
+				}
+				desc = cdol_djinn_amer_abu
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-hilyah
+				}
+				desc = cdol_djinn_al-hilyah
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_qodsa
+				}
+				desc = cdol_djinn_qodsa
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_shrahi
+				}
+				desc = cdol_djinn_shrahi
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_maghshaghas
+				}
+				desc = cdol_djinn_maghshaghas
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_ashara
+				}
+				desc = cdol_djinn_ashara
+			}
+			triggered_desc = { # Actually just Asmodeus lmao
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_sakhr
+				}
+				desc = cdol_djinn_sakhr
+			}
+			desc = trait_cdol_djinn
+		}
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_cdol_djinn_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_mahmas
+				}
+				desc = cdol_djinn_mahmas_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_munis
+				}
+				desc = cdol_djinn_munis_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_naqiq
+				}
+				desc = cdol_djinn_naqiq_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_majid
+				}
+				desc = cdol_djinn_majid_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_jadhbah
+				}
+				desc = cdol_djinn_jadhbah_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_aqel
+				}
+				desc = cdol_djinn_aqel_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_al-ghul
+				}
+				desc = cdol_djinn_al-ghul_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_sajiz
+				}
+				desc = cdol_djinn_sajiz_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_ar-rawah
+				}
+				desc = cdol_djinn_ar-rawah_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_amdyan
+				}
+				desc = cdol_djinn_amdyan_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_latush
+				}
+				desc = cdol_djinn_latush_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_ad-dulat
+				}
+				desc = cdol_djinn_ad-dulat_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_al-uq
+				}
+				desc = cdol_djinn_al-uq_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_danhash
+				}
+				desc = cdol_djinn_danhash_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_nazjush
+				}
+				desc = cdol_djinn_nazjush_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_ad-dabah
+				}
+				desc = cdol_djinn_ad-dabah_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_al-musrif
+				}
+				desc = cdol_djinn_al-musrif_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_zubaghah
+				}
+				desc = cdol_djinn_zubaghah_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_al-haja
+				}
+				desc = cdol_djinn_al-haja_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_al-auiah
+				}
+				desc = cdol_djinn_al-auiah_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_abqar_dhat
+				}
+				desc = cdol_djinn_abqar_dhat_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_az-zubdah
+				}
+				desc = cdol_djinn_az-zubdah_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_al-quah
+				}
+				desc = cdol_djinn_al-quah_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_as-sisan
+				}
+				desc = cdol_djinn_as-sisan_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_qelnematah
+				}
+				desc = cdol_djinn_qelnematah_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_fajyan
+				}
+				desc = cdol_djinn_fajyan_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_saih
+				}
+				desc = cdol_djinn_saih_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_ar-ruah
+				}
+				desc = cdol_djinn_ar-ruah_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_al-qarsa
+				}
+				desc = cdol_djinn_al-qarsa_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_ruimnah
+				}
+				desc = cdol_djinn_ruimnah_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_al-khnamen
+				}
+				desc = cdol_djinn_al-khnamen_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_habshahesh
+				}
+				desc = cdol_djinn_habshahesh_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_lahif
+				}
+				desc = cdol_djinn_lahif_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_smahel
+				}
+				desc = cdol_djinn_smahel_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_beqasmin
+				}
+				desc = cdol_djinn_beqasmin_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_al-junda
+				}
+				desc = cdol_djinn_al-junda_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_talyaba
+				}
+				desc = cdol_djinn_talyaba_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_sefir
+				}
+				desc = cdol_djinn_sefir_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_hamudi
+				}
+				desc = cdol_djinn_hamudi_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_an-nefis
+				}
+				desc = cdol_djinn_an-nefis_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_hurta
+				}
+				desc = cdol_djinn_hurta_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_ar-rahiah
+				}
+				desc = cdol_djinn_ar-rahiah_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_ad-darban
+				}
+				desc = cdol_djinn_ad-darban_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_al-khataf
+				}
+				desc = cdol_djinn_al-khataf_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_al-wiswas
+				}
+				desc = cdol_djinn_al-wiswas_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_yed_um_meldem
+				}
+				desc = cdol_djinn_yed_um_meldem_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_az-zuah
+				}
+				desc = cdol_djinn_az-zuah_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_an-nabah
+				}
+				desc = cdol_djinn_an-nabah_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_al-mula
+				}
+				desc = cdol_djinn_al-mula_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_al-wiswas_al-akbar
+				}
+				desc = cdol_djinn_al-wiswas_al-akbar_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_al-khanas
+				}
+				desc = cdol_djinn_al-khanas_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_al-hamqa
+				}
+				desc = cdol_djinn_al-hamqa_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_hasen
+				}
+				desc = cdol_djinn_hasen_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_al-masur
+				}
+				desc = cdol_djinn_al-masur_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_balem
+				}
+				desc = cdol_djinn_balem_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_shakhya
+				}
+				desc = cdol_djinn_shakhya_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_bardun
+				}
+				desc = cdol_djinn_bardun_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_bezid
+				}
+				desc = cdol_djinn_bezid_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_maruz
+				}
+				desc = cdol_djinn_maruz_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_al-mliah
+				}
+				desc = cdol_djinn_al-mliah_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_marweya
+				}
+				desc = cdol_djinn_marweya_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_al-falija
+				}
+				desc = cdol_djinn_al-falija_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_al-watheq
+				}
+				desc = cdol_djinn_al-watheq_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_al-asari
+				}
+				desc = cdol_djinn_al-asari_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_luq
+				}
+				desc = cdol_djinn_luq_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_al-marikh
+				}
+				desc = cdol_djinn_al-marikh_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_amer_abu
+				}
+				desc = cdol_djinn_amer_abu_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_al-hilyah
+				}
+				desc = cdol_djinn_al-hilyah_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_qodsa
+				}
+				desc = cdol_djinn_qodsa_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_shrahi
+				}
+				desc = cdol_djinn_shrahi_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_maghshaghas
+				}
+				desc = cdol_djinn_maghshaghas_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_ashara
+				}
+				desc = cdol_djinn_ashara_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_djinn_sakhr
+				}
+				desc = cdol_djinn_sakhr_char_desc
+			}
+			triggered_desc = {
+				trigger = { exists = this }
+				desc = trait_cdol_djinn_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_mahmas
+				}
+				desc = cdol_djinn_mahmas_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_munis
+				}
+				desc = cdol_djinn_munis_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_naqiq
+				}
+				desc = cdol_djinn_naqiq_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_majid
+				}
+				desc = cdol_djinn_majid_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_jadhbah
+				}
+				desc = cdol_djinn_jadhbah_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_aqel
+				}
+				desc = cdol_djinn_aqel_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-ghul
+				}
+				desc = cdol_djinn_al-ghul_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_sajiz
+				}
+				desc = cdol_djinn_sajiz_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_ar-rawah
+				}
+				desc = cdol_djinn_ar-rawah_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_amdyan
+				}
+				desc = cdol_djinn_amdyan_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_latush
+				}
+				desc = cdol_djinn_latush_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_ad-dulat
+				}
+				desc = cdol_djinn_ad-dulat_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-uq
+				}
+				desc = cdol_djinn_al-uq_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_danhash
+				}
+				desc = cdol_djinn_danhash_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_nazjush
+				}
+				desc = cdol_djinn_nazjush_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_ad-dabah
+				}
+				desc = cdol_djinn_ad-dabah_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-musrif
+				}
+				desc = cdol_djinn_al-musrif_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_zubaghah
+				}
+				desc = cdol_djinn_zubaghah_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-haja
+				}
+				desc = cdol_djinn_al-haja_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-auiah
+				}
+				desc = cdol_djinn_al-auiah_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_abqar_dhat
+				}
+				desc = cdol_djinn_abqar_dhat_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_az-zubdah
+				}
+				desc = cdol_djinn_az-zubdah_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-quah
+				}
+				desc = cdol_djinn_al-quah_desc
+			}
+			triggered_desc = {
+				trigger = {  
+					has_character_flag = cdol_possessed_djinn_as-sisan
+				}
+				desc = cdol_djinn_as-sisan_desc
+			}
+			triggered_desc = {
+				trigger = {  
+					has_character_flag = cdol_possessed_djinn_qelnematah
+				}
+				desc = cdol_djinn_qelnematah_desc
+			}
+			triggered_desc = {
+				trigger = {  
+					has_character_flag = cdol_possessed_djinn_fajyan
+				}
+				desc = cdol_djinn_fajyan_desc
+			}
+			triggered_desc = {
+				trigger = {  
+					has_character_flag = cdol_possessed_djinn_saih
+				}
+				desc = cdol_djinn_saih_desc
+			}
+			triggered_desc = {
+				trigger = {  
+					has_character_flag = cdol_possessed_djinn_ar-ruah
+				}
+				desc = cdol_djinn_ar-ruah_desc
+			}
+			triggered_desc = {
+				trigger = {  
+					has_character_flag = cdol_possessed_djinn_al-qarsa
+				}
+				desc = cdol_djinn_al-qarsa_desc
+			}
+			triggered_desc = {
+				trigger = {  
+					has_character_flag = cdol_possessed_djinn_ruimnah
+				}
+				desc = cdol_djinn_ruimnah_desc
+			}
+			triggered_desc = {
+				trigger = {  
+					has_character_flag = cdol_possessed_djinn_al-khnamen
+				}
+				desc = cdol_djinn_al-khnamen_desc
+			}
+			triggered_desc = {
+				trigger = {  
+					has_character_flag = cdol_possessed_djinn_habshahesh
+				}
+				desc = cdol_djinn_habshahesh_desc
+			}
+			triggered_desc = {
+				trigger = {  
+					has_character_flag = cdol_possessed_djinn_lahif
+				}
+				desc = cdol_djinn_lahif_desc
+			}
+			triggered_desc = {
+				trigger = {  
+					has_character_flag = cdol_possessed_djinn_smahel
+				}
+				desc = cdol_djinn_smahel_desc
+			}
+			triggered_desc = {
+				trigger = {  
+					has_character_flag = cdol_possessed_djinn_beqasmin
+				}
+				desc = cdol_djinn_beqasmin_desc
+			}
+			triggered_desc = {
+				trigger = {  
+					has_character_flag = cdol_possessed_djinn_al-junda
+				}
+				desc = cdol_djinn_al-junda_desc
+			}
+			triggered_desc = {
+				trigger = {  
+					has_character_flag = cdol_possessed_djinn_talyaba
+				}
+				desc = cdol_djinn_talyaba_desc
+			}
+			triggered_desc = {
+				trigger = {  
+					has_character_flag = cdol_possessed_djinn_sefir
+				}
+				desc = cdol_djinn_sefir_desc
+			}
+			triggered_desc = {
+				trigger = {  
+					has_character_flag = cdol_possessed_djinn_hamudi
+				}
+				desc = cdol_djinn_hamudi_desc
+			}
+			triggered_desc = {
+				trigger = {  
+					has_character_flag = cdol_possessed_djinn_an-nefis
+				}
+				desc = cdol_djinn_an-nefis_desc
+			}
+			triggered_desc = {
+				trigger = {  
+					has_character_flag = cdol_possessed_djinn_hurta
+				}
+				desc = cdol_djinn_hurta_desc
+			}
+			triggered_desc = {
+				trigger = {  
+					has_character_flag = cdol_possessed_djinn_ar-rahiah
+				}
+				desc = cdol_djinn_ar-rahiah_desc
+			}
+			triggered_desc = {
+				trigger = {  
+					has_character_flag = cdol_possessed_djinn_ad-darban
+				}
+				desc = cdol_djinn_ad-darban_desc
+			}
+			triggered_desc = {
+				trigger = {  
+					has_character_flag = cdol_possessed_djinn_al-khataf
+				}
+				desc = cdol_djinn_al-khataf_desc
+			}
+			triggered_desc = {
+				trigger = {  
+					has_character_flag = cdol_possessed_djinn_al-wiswas
+				}
+				desc = cdol_djinn_al-wiswas_desc
+			}
+			triggered_desc = {
+				trigger = {  
+					has_character_flag = cdol_possessed_djinn_yed_um_meldem
+				}
+				desc = cdol_djinn_yed_um_meldem_desc
+			}
+			triggered_desc = {
+				trigger = {  
+					has_character_flag = cdol_possessed_djinn_az-zuah
+				}
+				desc = cdol_djinn_az-zuah_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_an-nabah
+				}
+				desc = cdol_djinn_an-nabah_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-mula
+				}
+				desc = cdol_djinn_al-mula_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-wiswas_al-akbar
+				}
+				desc = cdol_djinn_al-wiswas_al-akbar_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-khanas
+				}
+				desc = cdol_djinn_al-khanas_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-hamqa
+				}
+				desc = cdol_djinn_al-hamqa_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_hasen
+				}
+				desc = cdol_djinn_hasen_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-masur
+				}
+				desc = cdol_djinn_al-masur_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_balem
+				}
+				desc = cdol_djinn_balem_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_shakhya
+				}
+				desc = cdol_djinn_shakhya_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_bardun
+				}
+				desc = cdol_djinn_bardun_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_bezid
+				}
+				desc = cdol_djinn_bezid_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_maruz
+				}
+				desc = cdol_djinn_maruz_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-mliah
+				}
+				desc = cdol_djinn_al-mliah_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_marweya
+				}
+				desc = cdol_djinn_marweya_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-falija
+				}
+				desc = cdol_djinn_al-falija_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-watheq
+				}
+				desc = cdol_djinn_al-watheq_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-asari
+				}
+				desc = cdol_djinn_al-asari_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_luq
+				}
+				desc = cdol_djinn_luq_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-marikh
+				}
+				desc = cdol_djinn_al-marikh_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_amer_abu
+				}
+				desc = cdol_djinn_amer_abu_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_al-hilyah
+				}
+				desc = cdol_djinn_al-hilyah_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_qodsa
+				}
+				desc = cdol_djinn_qodsa_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_shrahi
+				}
+				desc = cdol_djinn_shrahi_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_maghshaghas
+				}
+				desc = cdol_djinn_maghshaghas_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_ashara
+				}
+				desc = cdol_djinn_ashara_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_djinn_sakhr
+				}
+				desc = cdol_djinn_sakhr_desc
+			}
+			desc = trait_cdol_djinn_desc
+		}
+	}
+
+	track = { # These don't really do anything for jinni since they don't have an Ars Goetia-style hierarchy, I'll just random it.
+		20 = { 
+			diplomacy = 1
+			martial = 1
+			stewardship = 1
+			intrigue = 1
+			learning = 1
+			prowess = 1
+			dread_baseline_add = 10
+			dread_decay_mult = -0.1
+			stress_gain_mult = -0.05
+		}
+		40 = { 
+			diplomacy = 1
+			martial = 1
+			stewardship = 1
+			intrigue = 1
+			learning = 1
+			prowess = 1
+			dread_baseline_add = 10
+			dread_decay_mult = -0.1
+			stress_gain_mult = -0.05
+		}
+		60 = { 
+			diplomacy = 1
+			martial = 1
+			stewardship = 1
+			intrigue = 1
+			learning = 1
+			prowess = 1
+			hostile_county_attrition = -0.05
+			dread_baseline_add = 10
+			dread_decay_mult = -0.1
+			min_combat_roll = 1
+			max_combat_roll = 2
+			stress_gain_mult = -0.05
+		}
+		80 = { 
+			diplomacy = 1
+			martial = 1
+			stewardship = 1
+			intrigue = 1
+			learning = 1
+			prowess = 1
+			health = 0.25
+			hostile_county_attrition = -0.05
+			dread_baseline_add = 10
+			dread_decay_mult = -0.1
+			min_combat_roll = 2
+			max_combat_roll = 4
+			stress_gain_mult = -0.05
+		}
+		100 = { 
+			diplomacy = 2
+			martial = 2
+			stewardship = 2
+			intrigue = 2
+			learning = 2
+			prowess = 2
+			health = 0.25
+			hostile_county_attrition = -0.05
+			dread_baseline_add = 10
+			dread_decay_mult = -0.1
+			min_combat_roll = 4
+			max_combat_roll = 8
+			stress_gain_mult = -0.05
+		}
+	}
+
+	ai_zeal = 20
+}

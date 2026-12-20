@@ -1,0 +1,38 @@
+﻿widget = {
+	name = "cdol_outerworld_offmap_button_widget"
+	parentanchor = left|vcenter
+	widgetanchor = left|vcenter
+	position = { -5 -335 }
+	size = { 60 60 }
+	visible = "[And(Not(IsObserver),And(GetPlayer.IsValid, And(And( Not( IsPauseMenuShown ), And(And(IsDefaultGUIMode, Character.IsValid), Not(GetVariableSystem.Exists( 'hide_bottom_left_HUD')))), Not( GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('hide_ui_bottom_left_bar').GetValue, '(CFixedPoint)0' )))))]"
+	layer = bottom
+
+	using = Animation_ShowHide_Standard
+	# container = {
+		# visible = "[Or(IsObserver, GetPlayer.IsValid)]"
+		button_hud_character_bar = {
+			name = "cdol_outerworld_offmap_button"
+			tooltip = "cdol_outerworld_offmap_button_tt"
+			parentanchor = vcenter|left
+	
+			size = { 50 50 }
+			visible = "[Or(IsObserver,And( GetPlayer.IsValid, And( GetScriptedGui('outerworld_enabled_check').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ),And( And( Not( IsPauseMenuShown ), IsDefaultGUIMode ), GetScriptedGui('cdol_uses_sexual_power_trigger').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )))))]"
+			using = tooltip_es
+			tooltip_offset = { 20 0 }
+			highlight_icon = {
+				parentanchor = center
+				position = { 0 1 }
+				size = { 40 40 }
+				texture = "gfx/interface/icons/autervelt.dds"
+				scale = 0.8
+				glow = {
+					color = { 0 0 0 0.8 }
+					glow_radius = 3
+					using = Glow_Standard
+				}
+			}
+	
+			onclick = "[GetVariableSystem.Toggle('cdol_outerworld_panel')]"
+		}
+	# }
+}

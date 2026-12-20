@@ -1,0 +1,71 @@
+﻿carnm_consider_sexuality_decision = {
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
+
+	# major = yes
+
+	ai_check_interval = 0
+
+	is_shown = {
+		is_ai = no
+		NOT = { has_character_flag = carnm_considered_sexuality }
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = carnm_not_considering_sexuality
+			NOT = { has_character_flag = carnm_considering_sexuality }
+		}
+	}
+
+	desc = carnm_consider_sexuality_decision_desc
+	selection_tooltip = carnm_consider_sexuality_decision_tooltip
+
+	effect = {
+		custom_tooltip = carnm_consider_sexuality_decision_effect_tooltip
+		add_character_flag = carnm_considering_sexuality
+		trigger_event = carnm_misc_events.0001
+	}
+
+	ai_potential = {
+		always = no
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}
+
+carnm_invite_waifus_decision = {
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+	ai_check_interval = 0
+
+	cooldown = { days = 3650 }
+
+	is_shown = {
+		has_royal_court = yes
+		has_court_type = carnm_court_decadent
+		court_grandeur_current_level >= 7
+	}
+
+	desc = carnm_invite_waifus_decision_desc
+	selection_tooltip = carnm_invite_waifus_decision_tooltip
+
+	effect = {
+		custom_tooltip = carnm_invite_waifus_decision_effect_tooltip
+		trigger_event = carnm_court_type_events.0002
+	}
+
+	cost = { prestige = { value = medium_prestige_value } }	
+
+	ai_potential = {
+		always = no
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}

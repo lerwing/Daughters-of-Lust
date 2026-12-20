@@ -1,0 +1,915 @@
+﻿cdol_deirdre_proselytise_interaction = {
+    category = interaction_category_diplomacy
+	interface_priority = 50
+    common_interaction = yes
+    
+    desc = cdol_deirdre_proselytise_interaction_desc
+    ignores_pending_interaction_block = yes
+
+    cooldown = { months = 1 }
+
+    is_shown = {
+        # scope:actor = character:cdol_deirdre
+        scope:recipient = scope:actor
+
+        scope:actor = {
+            is_landed = no
+           # exists = var:deirdre_path
+            OR = {
+                scope:actor.var:deirdre_path ?= flag:proselytize
+                has_character_modifier = cdol_aspiration_proselytise_christianity
+            }
+            #has_character_flag = cdol_deirdre_proselytize
+            has_ep3_dlc_trigger = yes
+        }
+    }
+
+    is_valid = { # Reuse the Hasan Sabbah triggers, but ever "root" has to be changed to "scope:actor" for functionality
+        scope:actor.domicile.domicile_location.county ?= {
+            OR = {
+                save_temporary_scope_as = county
+                AND = {
+                    NOT = { rite = scope:actor.rite }
+                    #faith.religion = root.faith.religion # QA thinks its more fun without this!
+                    scope:county = {
+                        any_county_province = {
+                            barony = {
+                                NOT = { is_holy_site_of = scope:county.faith }
+                            }
+                        }
+                    }
+                    prosperity_level <= 25
+                    custom_tooltip = {
+                        text = has_tougher_to_convert_tt
+                        NOT = { has_county_modifier = tougher_to_convert }
+                    }
+                    custom_tooltip = {
+                        text = 0_or_below_popular_opinion_tt
+                        popular_opinion <= 0
+                    }
+                }
+                custom_tooltip = {
+                    text = or_a_neigbouring_county_tt
+                    save_temporary_scope_as = county_check
+                    any_neighboring_county = {
+                        save_temporary_scope_as = county
+                        AND = {
+                            NOT = { rite = scope:actor.rite }
+                            #faith.religion = root.faith.religion # QA thinks its more fun without this!
+                            scope:county = {
+                                any_county_province = {
+                                    barony = {
+                                        NOT = { is_holy_site_of = scope:county.faith }
+                                    }
+                                }
+                            }
+                            prosperity_level <= 25
+                            custom_tooltip = {
+                                text = has_tougher_to_convert_tt
+                                NOT = { has_county_modifier = tougher_to_convert }
+                            }
+                            custom_tooltip = {
+                                text = 0_or_below_popular_opinion_tt
+                                popular_opinion <= 0
+                            }
+                        }
+                        holder.top_liege = scope:county_check.holder.top_liege
+                    }
+                }
+            }
+        }
+    }
+
+    is_valid_showing_failures_only = {
+        scope:actor = {
+            is_alive = yes
+            is_available_adult = yes
+            has_contagious_deadly_disease_trigger = no
+            piety >= 200
+        }
+    }
+
+    on_accept = {
+        scope:actor.domicile.domicile_location.county ?= {
+            if = {
+                limit = { 
+                    save_temporary_scope_as = county
+                    AND = {
+                        NOT = { rite = scope:actor.rite }
+                        #faith.religion = root.faith.religion # QA thinks its more fun without this!
+                        scope:county = {
+                            any_county_province = {
+                                barony = {
+                                    NOT = { is_holy_site_of = scope:county.faith }
+                                }
+                            }
+                        }
+                        prosperity_level <= 25
+                        custom_tooltip = {
+                            text = has_tougher_to_convert_tt
+                            NOT = { has_county_modifier = tougher_to_convert }
+                        }
+                        custom_tooltip = {
+                            text = 0_or_below_popular_opinion_tt
+                            popular_opinion <= 0
+                        }
+                    }
+                }
+                save_scope_as = location
+            }
+            else = {
+                save_temporary_scope_as = county_check
+                random_neighboring_county = {
+                    limit = {
+                        save_temporary_scope_as = county
+                        AND = {
+                            NOT = { rite = scope:actor.rite }
+                            #faith.religion = root.faith.religion # QA thinks its more fun without this!
+                            scope:county = {
+                                any_county_province = {
+                                    barony = {
+                                        NOT = { is_holy_site_of = scope:county.faith }
+                                    }
+                                }
+                            }
+                            prosperity_level <= 25
+                            custom_tooltip = {
+                                text = has_tougher_to_convert_tt
+                                NOT = { has_county_modifier = tougher_to_convert }
+                            }
+                            custom_tooltip = {
+                                text = 0_or_below_popular_opinion_tt
+                                popular_opinion <= 0
+                            }
+                        }
+                        holder.top_liege = scope:county_check.holder.top_liege
+                    }
+                    save_scope_as = location
+                }
+            }
+        }
+        scope:actor = { trigger_event = cdol_start_scenario.1010 }
+    }
+
+    cost = { 
+        piety = { 
+            value = {
+                add = 200
+                if = {
+                    limit = { scope:actor = { is_ai = yes } }
+                    # Make the AI more likely to do it with lower cost
+                    multiply = 0.33                    
+                }
+            }
+        } 
+    }
+
+    ai_targets = {
+        ai_recipients = self
+    }
+
+    is_available = { always = yes }
+
+    ai_will_do = {
+        base = 200
+    }
+
+    ai_frequency = 200
+    
+    auto_accept = yes
+}
+
+cdol_deirdre_bardic_entertainment_interaction = {
+    category = interaction_category_diplomacy
+    interface_priority = 50
+    
+    desc = cdol_deirdre_bardic_entertainment_interaction_desc
+    ignores_pending_interaction_block = yes
+    use_diplomatic_range = yes
+
+    cooldown = { months = 2 }
+    cooldown_against_recipient = { years = 5 }
+    
+    is_shown = {
+        scope:actor = {
+            is_landed = no
+           # exists = var:deirdre_path
+            scope:actor.var:deirdre_path ?= flag:bard
+            #has_character_flag = cdol_deirdre_proselytize
+            # has_ep3_dlc_trigger = yes
+        }
+
+        scope:recipient = {
+            is_ruler = yes
+        }
+    }
+
+    is_valid_showing_failures_only = {
+        scope:actor = {
+            is_alive = yes
+            is_available_adult = yes
+            has_contagious_deadly_disease_trigger = no
+            prestige >= 300
+        }
+
+        scope:recipient = {
+            is_alive = yes
+            has_contagious_deadly_disease_trigger = no
+            highest_held_title_tier >= tier_duchy # At least petty kings by Irish standards - counts are too insignificant.
+        }
+    }
+
+    on_accept = {
+        scope:recipient = { save_scope_as = bardic_recipient }
+        scope:actor = { trigger_event = cdol_start_scenario.1011 }
+    }
+
+    cost = { prestige = 300 }
+
+    is_available = { this = character:cdol_deirdre }
+
+    ai_will_do = {
+        base = 200
+    }
+
+    ai_targets = {
+        ai_recipients = liege
+    }
+    ai_targets = {
+        ai_recipients = neighboring_rulers
+        ai_recipients = peer_vassals
+        ai_recipients = nearby_domicile_owners
+        max = 10
+    }
+    ai_targets = {
+        ai_recipients = vassals
+        max = 10
+    }
+
+    ai_frequency = 60
+    auto_accept = yes
+}
+
+# Strictly not exactly Deirdre, but in the same vein.
+cdol_attempt_conversion_of_local_ruler_interaction = {
+    category = interaction_category_laamp
+    icon = religious
+
+    ai_maybe = yes
+    ai_min_reply_days = 1
+    ai_max_reply_days = 3
+    popup_on_receive = yes
+    common_interaction = yes
+
+    desc = cdol_attempt_conversion_of_local_ruler_interaction_desc
+
+    is_shown = {
+        scope:actor = {
+            is_landless_adventurer = yes
+            has_perk = prophet_perk
+            has_character_modifier = cdol_aspiration_restore_hermaphroditus
+        }
+        scope:recipient = {
+            NOT = { rite = scope:actor.rite }
+            is_ai = yes
+            is_ruler = yes
+            is_landed = yes
+        }
+    }
+    
+    # is_highlighted = {
+        # scope:actor = {
+            # is_character_interaction_potentially_accepted = {
+                # recipient = scope:recipient
+                # interaction = attempt_conversion_of_local_ruler_interaction
+            # }
+        # }
+    # }
+
+    cooldown_against_recipient = { years = 15 }
+    
+    can_send = {
+        custom_tooltip = {
+            text = must_be_in_domain_tt
+            scope:recipient = {
+                OR = {
+                    capital_province ?= scope:actor.domicile.domicile_location
+                    any_held_title = {
+                        tier = tier_county
+                        any_county_province = {
+                            this = scope:actor.domicile.domicile_location
+                        }
+                    }
+                }
+            }
+        }
+    }
+    
+    # Use Stress
+    send_option = {
+        flag = piety
+        localization = USE_PIETY
+    }
+    send_option = {
+        flag = stress
+        localization = USE_STRESS
+    }
+    send_option = {
+        is_valid = {
+            scope:actor.learning >= scope:recipient.learning
+        }   
+        flag = learning
+        localization = USE_LEARNING
+    }
+    send_option = {
+        is_valid = {
+            scope:actor.diplomacy >= scope:recipient.diplomacy
+        }   
+        flag = diplomacy
+        localization = USE_DIPLOMACY
+    }
+    send_option = {
+        is_valid = {
+            scope:actor.intrigue >= scope:recipient.intrigue
+        }
+        flag = lie
+        localization = USE_INTRIGUE
+    }
+    send_option = {
+        is_valid = {
+            scope:actor.domicile ?= {
+                provisions >= {
+                    value = 300
+                    multiply = scope:recipient.highest_held_title_tier
+                }
+            }
+            NOR = {
+                scope:recipient = { has_trait = arbitrary }
+                scope:recipient = { has_trait = sadistic }
+                scope:recipient = { has_trait = callous }
+            }
+        }
+        flag = provisions
+        localization = USE_PROVISIONS
+    }
+    send_option = {
+        is_valid = {
+            scope:actor = {
+                gold >= scope:recipient.medium_gold_value
+            }
+            NOR = {
+                scope:recipient = { has_trait = generous }
+                scope:recipient = { has_trait = humble }
+            }
+        }
+        flag = gold
+        localization = USE_GOLD
+    }
+    send_option = {
+        is_valid = {
+            scope:actor = {
+                has_usable_hook = scope:recipient
+            }
+            NOT = {
+                scope:recipient = { is_imprisoned_by = scope:actor }
+            }
+        }
+        flag = hook
+        localization = SCHEME_HOOK
+    }
+    send_option = {
+        is_valid = {
+            scope:actor = {
+                is_attracted_to_gender_of = scope:recipient
+            }
+            scope:recipient = {
+                is_attracted_to_gender_of = scope:actor
+            }           
+            NOT = {
+                scope:recipient = { is_imprisoned_by = scope:actor }
+            }
+            NOT = {
+                scope:actor = { is_imprisoned_by = scope:recipient }
+            }           
+        }
+        flag = sex
+        localization = SCHEME_CONVINCE_SEX
+    }   
+    send_option = {
+        is_valid = {
+            scope:actor = {
+                cdol_has_sexual_power_trigger = {
+                    VALUE = 30
+                }
+            }
+            scope:recipient = {
+                is_adult = yes
+            }       
+        }
+        flag = sex_power
+        localization = SCHEME_SEXUAL_POWER_REQ
+    }       
+    send_options_exclusive = no
+    should_use_extra_icon = {
+        scope:actor = { has_usable_hook = scope:recipient }
+    }
+    extra_icon = "gfx/interface/icons/character_interactions/hook_icon.dds"
+
+    is_valid_showing_failures_only = {
+        scope:recipient = {
+            is_available = yes
+        }
+        valid_demand_conversion_conditions_trigger = yes
+    }
+
+    on_send = {
+    }
+
+    cost = {
+        piety = {
+            value = {
+                add = medium_piety_value
+                multiply = scope:recipient.highest_held_title_tier
+                if = {
+                    limit = {
+                        scope:piety = yes
+                    }
+                    multiply = 2
+                }
+            }
+        }
+    }
+
+    on_accept = {
+        scope:actor = {
+            trigger_event = religious_interaction.2002
+            show_as_tooltip = {
+                if = {
+                    limit = {
+                        is_landless_adventurer = yes
+                        scope:recipient.highest_held_title_tier >= tier_barony
+                    }
+                    faith = {
+                        change_fervor = {
+                            value = {
+                                add = 1
+                                multiply = scope:recipient.highest_held_title_tier
+                            }
+                            desc = imperial_capital_sacked_fervor_gain
+                        }
+                    }
+                    add_prestige = {
+                        value = 200
+                        multiply = scope:recipient.highest_held_title_tier
+                        if = {
+                            limit = {
+                                scope:recipient.highest_held_title_tier >= tier_kingdom
+                            }
+                            multiply = 2
+                        }
+                    }
+                }
+            }
+            if = {
+                limit = {
+                    scope:stress = yes
+                }
+                add_stress = medium_stress_impact_gain
+            }
+            if = {
+                limit = {
+                    scope:lie = yes
+                }
+                stress_impact = {
+                    honest = medium_stress_impact_gain
+                    forgiving = medium_stress_impact_gain
+                    compassionate = minor_stress_impact_gain
+                    just = minor_stress_impact_gain
+                }
+            }
+            if = {
+                limit = {
+                    scope:gold = yes
+                }
+                pay_short_term_gold = {
+                    target = scope:recipient
+                    gold = scope:recipient.medium_gold_value
+                }
+            }
+            if = {
+                limit = {
+                    scope:provisions = yes
+                }
+                domicile ?= {
+                    change_provisions = {
+                        value = 300
+                        multiply = scope:recipient.highest_held_title_tier
+                        multiply = -1
+                    }
+                }
+            }
+            if = {
+                limit = {
+                    scope:sex = yes
+                }
+                show_as_tooltip = {
+                    carn_had_sex_with_effect_v2 = {
+                        PARTNER = scope:recipient
+                    }
+                }
+                carn_sex_scene_effect_v2 = {
+                    PARTNER = scope:recipient
+                }
+                stress_impact = {
+                    chaste = medium_stress_impact_gain
+                    honest = medium_stress_impact_gain
+                    gregarious = minor_stress_impact_loss
+                    lustful = minor_stress_impact_loss
+                }               
+            }   
+            if = {
+                limit = {
+                    scope:sex_power = yes
+                }
+                scope:actor = {
+                    cdol_lose_sexual_power_effect = {
+                        VALUE = 30
+                    }               
+                }
+            }
+        }
+        demand_conversion_interaction_effect = yes
+        scope:recipient = {
+            if = {
+                limit = {
+                    scope:lie = yes
+                }
+                stress_impact = {
+                    base = minor_stress_impact_gain
+                    paranoid = medium_stress_impact_gain
+                    trusting = medium_stress_impact_gain
+                }
+            }
+            custom_tooltip = {
+                text = will_not_convert_away_tt
+                add_character_flag = ai_will_not_convert
+            }
+            add_opinion = {
+                modifier = showed_me_the_light_opinion
+                target = scope:actor
+                opinion = 40
+            }
+            if = {
+                limit = {
+                    is_independent_ruler = no
+                    liege ?= {
+                        NOT = { rite = scope:actor.rite }
+                    }
+                }
+                liege = {
+                    add_opinion = {
+                        modifier = annoyed_opinion
+                        target = scope:actor
+                        opinion = -20
+                    }
+                }
+            }
+        }
+
+        scope:actor = {
+            if = {
+                limit = {
+                    any_character_struggle = {
+                        involvement = involved
+                        has_struggle_phase_parameter = piety_from_converting_involved_rulers
+                        is_secondary_character_involvement_involved_trigger = {
+                            CHAR = scope:recipient
+                        }
+                    }
+                }
+                add_piety = medium_piety_gain
+            }
+        }
+    }
+
+    on_decline = {
+        scope:actor = {
+            trigger_event = {
+                id = religious_interaction.2003
+            }
+            if = {
+                limit = {
+                    scope:stress = yes
+                }
+                add_stress = medium_stress_impact_gain
+            }
+            if = {
+                limit = {
+                    scope:lie = yes
+                }
+                stress_impact = {
+                    honest = medium_stress_impact_gain
+                    forgiving = medium_stress_impact_gain
+                    compassionate = minor_stress_impact_gain
+                    just = minor_stress_impact_gain
+                }
+            }
+            if = {
+                limit = {
+                    scope:gold = yes
+                }
+                pay_short_term_gold = {
+                    target = scope:recipient
+                    gold = scope:recipient.medium_gold_value
+                }
+            }
+            if = {
+                limit = {
+                    scope:provisions = yes
+                }
+                domicile ?= {
+                    change_provisions = {
+                        value = 300
+                        multiply = scope:recipient.highest_held_title_tier
+                        multiply = -1
+                    }
+                }
+            }
+            if = {
+                limit = {
+                    scope:sex = yes
+                }
+                show_as_tooltip = {
+                    carn_had_sex_with_effect_v2 = {
+                        PARTNER = scope:recipient
+                    }
+                }
+                carn_sex_scene_effect_v2 = {
+                    PARTNER = scope:recipient
+                }
+                stress_impact = {
+                    chaste = medium_stress_impact_gain
+                    honest = medium_stress_impact_gain
+                    gregarious = minor_stress_impact_loss
+                    lustful = minor_stress_impact_loss
+                }               
+            }
+            if = {
+                limit = {
+                    scope:sex_power = yes
+                }
+                scope:actor = {
+                    cdol_lose_sexual_power_effect = {
+                        VALUE = 30
+                    }               
+                }
+            }
+        }
+        scope:recipient = {
+            if = {
+                limit = {
+                    scope:lie = yes
+                }
+                stress_impact = {
+                    base = minor_stress_impact_gain
+                    paranoid = medium_stress_impact_gain
+                    trusting = medium_stress_impact_gain
+                }
+            }
+            show_as_tooltip = {
+                #Negative opinions
+                add_opinion = {
+                    modifier = unwanted_religious_conversion_opinion
+                    target = scope:actor
+                }
+                if = {
+                    limit = {
+                        is_independent_ruler = no
+                        liege ?= {
+                            NOT = { rite = scope:actor.rite }
+                        }
+                    }
+                    liege = {
+                        add_opinion = {
+                            modifier = religious_rebel_opinion
+                            target = scope:actor
+                        }
+                    }
+                }
+            }
+        }
+    }
+    
+    ai_accept = {
+        base = 0
+        modifier = {
+            desc = SCHEME_WEAK_HOOK_USED
+            add = 20
+            scope:hook = yes
+        }
+        modifier = {
+            desc = ASK_FOR_CONVERSION_RECIPIENT_INTRIGUE
+            scope:lie = yes
+            add = {
+                value = scope:actor.intrigue
+                subtract = scope:recipient.intrigue
+                min = 1
+                max = 30
+            }
+        }
+        modifier = {
+            desc = ASK_FOR_CONVERSION_RECIPIENT_LEARNING
+            scope:learning = yes
+            add = {
+                value = scope:actor.learning
+                subtract = scope:recipient.learning
+                min = 1
+                max = 30
+            }
+        }
+        modifier = {
+            desc = ASK_FOR_CONVERSION_RECIPIENT_DIPLOMACY
+            scope:diplomacy = yes
+            add = {
+                value = scope:actor.diplomacy
+                subtract = scope:recipient.diplomacy
+                min = 1
+                max = 30
+            }
+        }
+        modifier = {
+            add = 30
+            scope:piety = yes
+            desc = USING_PIETY
+        }
+        modifier = {
+            add = 30
+            scope:stress = yes
+            desc = USING_STRESS
+        }
+        modifier = {
+            add = 30
+            scope:gold = yes
+            desc = USING_GOLD
+        }
+        modifier = {
+            add = 30
+            scope:provisions = yes
+            desc = USING_PROVISIONS
+        }
+        modifier = {
+            add = 30
+            scope:sex = yes
+            desc = USING_SEX
+        }   
+        modifier = {
+            add = 30
+            scope:sex_power = yes
+            desc = USING_SEX_POWER
+        }           
+        modifier = {
+            add = 50
+            scope:actor.rite = { 
+                OR = { 
+                    trait_is_virtue_rite = futa
+                    trait_is_virtue_rite = futa_genetic 
+                } 
+            }
+            scope:recipient = { 
+                OR = { 
+                    has_trait = futa
+                    has_trait = futa_genetic 
+                } 
+             }
+            desc = PROSPECTIVE_FAITH_VENERATES_FUTA
+        }           
+        modifier = {
+            scope:recipient = {
+                has_trait = trusting
+            }
+            add = 30
+            desc = DEMAND_SUBMISSION_RECIPIENT_IS_TRUSTING
+        }
+        modifier = {
+            scope:recipient = {
+                has_relation_lover = scope:actor
+            }
+            add = 50
+            desc = AI_YOUR_LOVER
+        }
+        modifier = {
+            scope:recipient = {
+                has_relation_friend = scope:actor
+            }
+            add = 50
+            desc = AI_YOUR_FRIEND
+        }
+        modifier = {
+            scope:recipient = {
+                is_child_of = scope:actor
+            }
+            add = 50
+            desc = AI_YOUR_CHILD
+        }
+        modifier = {
+            add = {
+                value = scope:actor.piety_level
+                multiply = 10
+            }
+            scope:actor = {
+                piety_level > 1
+            }
+            desc = ASK_FOR_CONVERSION_ACTOR_IS_PIOUS
+        }
+        modifier = {
+            add = {
+                value = scope:recipient.highest_held_title_tier
+                subtract = 2
+                multiply = -25
+                if = {
+                    limit = {
+                        scope:recipient.highest_held_title_tier >= tier_duchy
+                    }
+                    multiply = 2
+                }
+            }
+            scope:recipient.highest_held_title_tier >= tier_duchy
+            desc = ASK_FOR_CONVERSION_RECIPIENT_TIER
+        }
+        modifier = {
+            add = -25
+            scope:recipient = {
+                is_independent_ruler = no
+                faith = liege.faith
+                faith = {
+                    faith_hostility_level = {
+                        target = scope:actor.faith
+                        value >= faith_hostile_level
+                    }
+                }
+            }
+            desc = ASK_FOR_CONVERSION_RECIPIENT_CRIME
+        }
+        modifier = {
+            add = -50
+            scope:recipient = {
+                faith = {
+                    faith_hostility_level = {
+                        target = scope:actor.faith
+                        value >= faith_astray_level
+                    }
+                    faith_hostility_level = {
+                        target = scope:actor.faith
+                        value < faith_hostile_level
+                    }
+                }
+            }
+            desc = ASK_FOR_CONVERSION_RECIPIENT_ASTRAY
+        }
+        modifier = {
+            add = -75
+            scope:recipient = {
+                faith = {
+                    faith_hostility_level = {
+                        target = scope:actor.faith
+                        value >= faith_hostile_level
+                    }
+                    faith_hostility_level = {
+                        target = scope:actor.faith
+                        value < faith_evil_level
+                    }
+                }
+            }
+            desc = ASK_FOR_CONVERSION_RECIPIENT_HOSTILE
+        }
+        modifier = {
+            add = -100
+            scope:recipient = {
+                faith = {
+                    faith_hostility_level = {
+                        target = scope:actor.faith
+                        value >= faith_evil_level
+                    }
+                }
+            }
+            desc = ASK_FOR_CONVERSION_RECIPIENT_EVIL
+        }
+        religion_demand_conversion_default_modifier = yes
+    }
+
+    ai_frequency = 20
+
+    ai_targets = {
+        ai_recipients = liege
+    }
+    ai_targets = {
+        ai_recipients = neighboring_rulers
+        ai_recipients = peer_vassals
+        ai_recipients = nearby_domicile_owners
+        max = 10
+    }
+    ai_targets = {
+        ai_recipients = vassals
+        max = 10
+    }
+}

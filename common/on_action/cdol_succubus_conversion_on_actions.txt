@@ -1,0 +1,36 @@
+﻿
+####################################################################
+# WITCH RITUAL ON_ACTIONS
+####################################################################
+
+
+
+
+####################################################################
+# CONVERT TO WITCHCRAFT ON_ACTIONS
+####################################################################
+
+#Success is just one event
+
+convert_to_succubus_failure_outcome = {
+	trigger = {
+		exists = scope:scheme
+	}
+	
+	random_events = {
+		9 = succubus_conversion.2004
+		1 = succubus_conversion.2005
+	}
+}
+
+cdol_forcefem_phase_end = {
+	trigger = {
+		exists = scope:scheme
+	}
+
+	random_events = {
+		100 = 0
+		100 = succubus_conversion.3010
+		100 = succubus_conversion.3011
+	}
+}

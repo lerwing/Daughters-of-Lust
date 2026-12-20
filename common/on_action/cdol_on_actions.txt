@@ -1,0 +1,4582 @@
+﻿on_game_start_after_lobby = {
+	on_actions = {
+		cdol_on_game_start_after_lobby
+		cdol_no_fp3_setup # Give appropriate landless holders land to do shit, and courtier otherwise.
+		cdol_outerworld_setup
+		dol_reliquary_setup
+		dol_important_sites_setup
+	}
+}
+
+cdol_on_game_start_after_lobby = {
+	events = {
+		cdol_ruler_designer.0001 # initialize ruler designed succubi
+		cdol_start_scenario.0001 # fire start scenarios
+		dol_ntls.0001 # Floof!
+		cdol_start_scenario.0002 # Set up global variables
+		delay = { days = 1 }
+		cdol_outerworld.0001
+	}
+	effect = {
+		# Usuki
+		# province:10541 = { add_special_building = holy_site_japanese_temple_01 remove_building = holy_site_japanese_temple_01 }
+		# Vezelay
+		# province:2349 = { add_special_building = holy_site_cathedral_01 remove_building = holy_site_cathedral_01 }
+		# Marseille
+		# province:2018 = { add_special_building = holy_site_cathedral_01 remove_building = holy_site_cathedral_01 }
+		# Acre
+		# province:5959 = { add_special_building = holy_site_cathedral_01 remove_building = holy_site_cathedral_01 }
+		# Veles
+		# province:3645 = { add_special_building = holy_site_cathedral_01 remove_building = holy_site_cathedral_01 }
+		# Ephesos
+		# province:746 = { add_special_building = holy_site_other_grand_temple_01 remove_building = holy_site_other_grand_temple_01 }
+	}
+}
+
+#carn_on_sex = {
+#	events = {
+#		cdol_drain.0001 # succubus drain on sex
+#		cdol_start_scenario.9999
+#		cdol_mastery.0001
+#	}
+#}
+
+dol_reliquary_setup = {
+	effect = {
+		every_player = {
+			limit = { is_alive = yes }
+			trigger_event = {
+				id = cdol_reliquary.0001
+				days = { 30 60 }
+			}	
+		}
+		switch = {
+			trigger = has_game_rule
+			cdol_expedition_site_locs_setting_vanilla = {
+				# Set up about 20 or so scripted sites.
+				province:2 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Reykjavik
+				province:496 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Byzantion/Constantinople
+				province:487 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Mytiline, on Lesbos - hi Sappho!
+				province:2575 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Roma
+				province:3135 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Hallstatt
+				province:393 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Rounala/Tromsø
+				province:1692 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Skye/Dunscaith
+				province:1845 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Algericas/Gibraltar
+				province:4582 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Tunis/Carthage
+				province:6081 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Aswan
+				province:6053 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Alexandria
+				province:5965 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Jerusalem (I wanted Bethlehem but it's close enough)
+				province:3787 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Servia (Olympus)
+				province:108 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Riga || No real reason tbh
+				province:7539 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Burkhan Khaldun
+				province:3284 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Anuradhapura
+				province:1163 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Varanasi, City of Light
+				province:4826 ?= { dol_expedition_setup_permanent_lite_effect = yes } # al-Hila, aka Babylon
+				province:4811 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Ninawa/Nineveh
+				province:8289 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Aksum
+				province:1310 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Somewhere on Socotra
+				province:6536 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Daura
+				province:2157 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Brest || Ys
+				province:1561 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Stonehenge
+				province:2811 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Rugen
+				# province:1154 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Pataliputra / Patna, ancient capital of Magadha
+				province:1288 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Ujjayini
+				province:4335 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Balkh
+				province:547 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Kyiv ## I half considered Chornobyl as a joke but it is what it is 
+				province:6032 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Saint Catherine, in Sinai - monastery in the middle of the desert is great.
+		
+				# ### AUHmania baby
+				province:9551 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Mount Popa, Pagan, Myanmar
+				# province:10961 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Sukhothai
+				province:10835 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Baigaur/Prey Nokor/Saigon
+				province:10861 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Thang Long/Hanoi, also more or less where ancient Phong Chau and Co Loa are.
+				province:10816 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Angkor/Yasodharapura
+				province:1448 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Dunhuang # 7997 is the city in the same county
+				# province:8841 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Hangzhou
+				# province:8892 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Guangdong
+				# province:10430 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Chang'an / old Qin capital Xianyang is also more or less around this area.
+				# province:10216 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Chengdu ~~aka the modern lesbian capital of China~~
+				province:11836 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Mount Paektu
+				# province:10685 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Mount Fuji
+				# province:10603 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Heian-kyo, aka Kyoto
+				province:10757 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Ise-jingu
+				# province:10563 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Tsushima
+				# province:10643 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Ryukyu
+				province:10541 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Ama-no-Iwato shrine/cave, where Amaterasu hid, and where Uzume allegedly danced naked - "Usuki" - Takachiho, Miyazaki
+				provincE:10800 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Somewhere in Hokkaido
+				province:11063 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Madyas. Yes, it's kinda made up, but it's important. I also need a Filipino site
+				# province:11146 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Kutai
+				province:11397 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Temasek, aka Singapore - hi Cheri!
+				province:11308 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Krakatoa
+				province:11341 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Mataram, site of Borobodur
+				# province:11229 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Ternate, one of the Spice Islands. Tidore could've work too - doesn't really matter tbh.
+				province:12838 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Fak-Fak, West Papua. Yes, I am very mature, why do you ask?
+				province:4053 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Yazd
+				province:12792 ?= { dol_expedition_setup_permanent_lite_effect = yes } # The Sultan of Oman lives in Zanzibar now
+		
+				province:9421 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Lunmalong / Jiutian Xuannu popular worship site
+				province:10025 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Wulingyuan, the bunch of pointy rocks thing
+				# province:9939 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Gwangju, one of the areas of, and probably the closest barony to modern Seoul
+				province:12460 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Nurgan/Tyr, up in Nivkhia
+				province:8883 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Mount Tai
+				province:6729 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Niani, one of the purported capitals of the Mali Empire and a Mande holy site
+			}
+			cdol_expedition_site_locs_setting_ate = {
+				# ATE
+				province:3530 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Los Angeles-Hollywood
+				province:292 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Anaheim
+				province:1245 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Area 51, apparently
+				province:4469 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Sacramento
+				province:4871 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Seattle
+				province:1174 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Tlell - Haida Gwaii
+				province:8161 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Fairbanks
+				province:2387 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Gambell
+				province:8216 ?= { dol_expedition_setup_permanent_lite_effect = yes } # NOLA
+				province:5019 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Dallas
+				province:4957 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Albuquerque
+				province:1398 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Provo
+				province:8918 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Edmonton
+				province:1497 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Winnipeg
+				province:4682 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Springfield, IL
+				province:3831 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Green Bay (Packers)
+				province:571 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Detroit
+				province:5884 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Toronto
+				province:4376 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Montreal
+				province:642 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Nashville
+				province:1563 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Atlanta
+				province:7647 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Orlando
+				province:3517 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Bermuda
+				province:5485 ?= { dol_expedition_setup_permanent_lite_effect = yes } # DC
+				province:4381 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Manhattan
+				province:6535 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Boston
+				province:9516 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Pointe-Sud, Quebec
+				province:3522 ?= { dol_expedition_setup_permanent_lite_effect = yes } # St. Johns, NFL
+				province:3033 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Longyearbyen
+				province:8776 ?= { dol_expedition_setup_permanent_lite_effect = yes } # CDMX or Tenochtitlan
+				province:3049 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Zacatecas
+				province:6745 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Chichen Itza
+				province:1709 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Havana
+				province:1823 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Port of Spain
+				province:7078 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Panama
+				province:1733 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Bogota
+				province:303 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Caracas
+				province:5652 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Salvador, BR
+				province:4542 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Rio
+				province:9526 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Montevideo
+				province:5 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Rosario
+				province:2088 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Asuncion
+				province:7593 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Lima
+				province:7324 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Nazca
+				province:900 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Cusco
+				province:741 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Falklands
+				province:3003 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Punta Arenas
+				province:3444 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Cuiaba
+				province:2064 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Kill Devil Hills (near Roanoke Island)
+				province:4563 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Guatemala
+			}
+			cdol_expedition_site_locs_setting_agot = {
+				province:4439 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Storm's End
+				province:4935 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Morningside
+				province:4937 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Stonespear
+				province:5257 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Starfall
+				province:3493 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Hightower
+				province:3497 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Seven Shrines
+				province:4147 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Isle of Pigs
+				province:4148 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Mermaid's Palace
+				province:7351 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Zobri Bastion
+				province:7393 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Perfumed Garden
+				province:7389 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Temple of Trade
+				province:7559 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Myr
+				province:7481 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Ballaean
+				province:7687 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Aerenhor
+				province:7714 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Palace of Prosperity
+				province:8068 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Bright Towers
+				province:8148 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Ary Tyo
+				province:2295 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Wisdom Hall
+				province:2474 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Upcliff's Haven
+				province:2409 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Island Estrock
+				province:2619 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Secondstone
+				province:1934 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Harrenhal
+				province:7265 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Misty Isles
+				province:4151 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Red Keep, King's Landing
+				province:4102 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Oakenshield
+				province:3268 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Cider Hall
+				province:5378 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Bottleneck
+				province:3237 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Highgarden
+				province:2723 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Pyke
+				province:7312 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Somberys
+				province:4432 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Gullet Tower
+				province:1658 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Riverrun
+				province:1764 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  The Twins
+				province:2251 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  The Eyrie
+				province:2433 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Grafton's Holdfast
+				province:2619 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Secondstone
+				province:424 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  White Harbor
+				province:1650 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Moat Cailin
+				province:840 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Slate Watch
+				province:1646 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Woodfoot Watch
+				province:333 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Dreadfort
+				province:9 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Westwatch-by-the-Bridge
+				province:1634 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Riis
+				province:5687 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  The Empty
+				province:5748 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Selkie Sund
+				province:5948 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Horned Keep
+				province:5859 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Icepoint
+				province:5 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Castle Black
+				province:77 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Winterfell
+				province:8072 ?= { dol_expedition_setup_permanent_lite_effect = yes } #  Abberyn
+			}
+
+			cdol_expedition_site_locs_setting_warcraft = {
+				province:3879 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Serpent's Heart
+				province:502 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Waterspeak
+				province:1156 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Mogushan
+				province:2266 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Upper Atul'alman
+				province:2255 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Necropolis
+				province:2232 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Golden Throne
+				province:2243 ?= { dol_expedition_setup_permanent_lite_effect = yes } # King's Rest
+				province:2278 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Turtle Rock
+				province:1229 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Lei Shen
+				province:560 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Mount Kajaro
+				province:569 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Volcanoth
+				province:1601 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Caverns of Time
+				province:1570 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Tahret
+				province:1585 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Sunsuph
+				province:1580 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Moonsuph
+				province:5082 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Direwood
+				province:1741 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Razorfen
+				province:1646 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Dream Bough
+				province:1715 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Spitescale Cove
+				province:1875 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Arkkokan
+				province:1921 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Nordrassil
+				province:1916 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Nighthaven
+				province:1973 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Warrior's Terrace
+				province:737 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Grizzlemaw
+				province:729 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Venture Bay
+				province:849 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Nexus
+				province:695 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Icecrown
+				province:4282 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Halls of Stone
+				province:858 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Ulduar
+				province:696 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Utgarde
+				province:734 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Bluedome
+				province:746 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Tethys
+				province:6440 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Nighthold
+				province:6492 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Nartha'las
+				province:6528 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Warden's Edge
+				province:6569 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Black Rock Hold
+				province:6854 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Darkheart
+				province:6645 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Thunder Totem
+				province:6768 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Tomb of Sargeras
+				province:2179 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Boralus
+				province:250 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Daralan
+				province:269 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Lordaeron
+				province:320 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Caer Darrow
+				province:348 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Elrendar Crossing
+				province:164 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Loch Islands
+				province:102 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Ironforge
+				province:2217 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Balor
+				province:6380 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Atal'hakkar
+				province:2486 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Nahoh'ji
+				province:2231 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Sarasil
+			}
+
+
+			cdol_expedition_site_locs_setting_lotr = {
+				province:7884 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Ursulbazari
+				province:7636 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Boas-Oner
+				province:5249 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Nar Agathol
+				province:5809 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Kelungart
+				province:5746 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Mbajak
+				province:5852 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Ardinak
+				province:7519 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Kitoriar
+				province:5696 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Ayahopa
+				province:5317 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Mispir
+				province:5355 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Ainglad
+				province:5380 ?= { dol_expedition_setup_permanent_lite_effect = yes } # World's End
+				province:5411 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Arpel
+				province:7695 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Mirdamas
+				province:7530 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Korlan
+				province:7781 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Eluakifar
+				province:7823 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Thaamutasenga
+				province:6783 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Murghyr
+				province:6846 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Mejhat
+				province:6352 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Ultharash
+				province:6600 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Ashrakuzar
+				province:6271 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Pelepelplu
+				province:2819 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Tozal
+				province:2250 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Abrakhan
+				province:2093 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Bozisha-Dar
+				province:1791 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Nilulonde
+				province:1542 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Hazaj Tollin
+				province:1481 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Narik-Zadan
+				province:1581 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Urud an-Khibil
+				province:2392 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Yargisin
+				province:2884 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Bojaghal
+				province:880 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Amrun
+				province:4049 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Ubesesh-uta-Paveter
+				province:621 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Orodruin (Mount Doom)
+				province:19 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Paths of the Dead
+				province:483 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Tharagrondost
+				province:4903 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Ibriz Garan
+				province:4909 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Durin's Hall
+				province:3342 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Gathburz
+				province:5024 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Nordinbad (Azan-zaram)
+				province:3563 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Sadvar
+				province:3694 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Egil Dorn
+				province:4115 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Tol Eressea
+				province:4265 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Himring
+				province:1977 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Khorsaj
+				province:7033 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Marnesk
+				province:1299 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Cirith Umbar
+				province:819 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Umbar
+				province:1018 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Tol Uialgaer
+				province:2550 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Tir Anduin
+				province:4745 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Fornost Erain
+			}
+
+			cdol_expedition_site_locs_setting_calradian = {
+				province:1801 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Razih
+				province:1727 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Husn Fulq
+				province:3677 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Ekiton
+				province:1348 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Baltakhand
+				province:3474 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Lerol
+				province:3077 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Attuapav
+				province:5671 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Hudeyna
+				province:3239 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Slepich
+				province:2929 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Coiltan
+				province:2842 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Noberis
+				province:19 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Pravend
+				province:54 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Charas
+				province:5243 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Varersa
+				province:6784 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Ngelandaay
+				province:5305 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Martilet
+				province:4454 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Zosimi
+				province:335 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Bryn Rhem
+				province:1520 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Tyal
+				province:3617 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Lychiz
+				province:1383 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Kohi Ajik
+				province:5458 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Potenzam
+				province:5414 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Cioro
+				province:6761 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Syraug
+				province:5618 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Mawfza
+				province:1664 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Sanala
+				province:3963 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Sizad
+				province:4129 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Riqwa
+				province:4213 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Raqibun
+				province:6750 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Itriabrid
+				province:6203 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Galani
+				province:6255 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Olumbra
+				province:6152 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Janto
+				province:6313 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Jelbu
+				province:6370 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Kiseli
+				province:6604 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Kobaaire
+				province:6631 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Sagayee
+				province:6454 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Jomadiaa
+				province:5698 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Agadir
+				province:1867 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Mehar
+				province:4620 ?= { dol_expedition_setup_permanent_lite_effect = yes }  # Enychias
+				province:4712 ?= { dol_expedition_setup_permanent_lite_effect = yes }  # Astis
+				province:1029 ?= { dol_expedition_setup_permanent_lite_effect = yes }  # Antipa
+				province:989 ?= { dol_expedition_setup_permanent_lite_effect = yes }  # Lavenia Castle
+				province:973 ?= { dol_expedition_setup_permanent_lite_effect = yes }  # Corenia Castle
+				province:5057 ?= { dol_expedition_setup_permanent_lite_effect = yes }  # Lipathos
+				province:750 ?= { dol_expedition_setup_permanent_lite_effect = yes }  # Rhesos
+				province:484 ?= { dol_expedition_setup_permanent_lite_effect = yes }  # Vathera
+				province:902 ?= { dol_expedition_setup_permanent_lite_effect = yes }  # Lycaron
+				province:1143 ?= { dol_expedition_setup_permanent_lite_effect = yes }  # Vostrum
+				province:318 ?= { dol_expedition_setup_permanent_lite_effect = yes }  # Flintolg
+			}
+
+			cdol_expedition_site_locs_setting_shogunate = {
+				province:360 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Tsushima
+				province:595 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Shuri
+				province:588 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Kikai
+				province:333 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Kokubu
+				province:305 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Sonoki
+				province:411 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Yashiro
+				province:338 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Onsen
+				province:326 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Usuki
+				province:275 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Izumo
+				province:250 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Shikama
+				province:206 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Kyoto
+				province:217 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Nara
+				province:237 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Arima
+				province:397 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Yoshida
+				province:122 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Noto
+				province:137 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Mashita
+				province:117 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Fuji
+				province:98 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Ashigara
+				province:96 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Kamakura
+				province:62 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Ashikaga 
+				province:71 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Edo
+				province:30 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Kashima 
+				province:371 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Kochi
+				province:64 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Agatsuma
+				province:356 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Sawata
+				province:6 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Iwate
+				province:11 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Miyagi
+				province:414 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Inara
+				province:35 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Yuri (eheheh)
+				province:688 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Uruppu
+				province:626 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Yam-us-nay
+				province:647 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Kamikawa (Cup-pet)
+				province:683 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Kina-sir (Kunashiri)
+				province:692 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Toyohara (Oro-kot-i)
+				province:707 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Shisuka (Kuuji)
+				province:148 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Gifu
+				province:79 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Chichibu
+				province:103 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Yamanashi
+				province:158 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Aichi
+				province:190 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Mikasa
+			}
+
+			cdol_expedition_site_locs_setting_godherja = {
+				province:5277 ?= { dol_expedition_setup_permanent_lite_effect = yes } # The Eye
+				province:2576 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Pelopdus
+				province:5864 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Aberkan Temnwiyt
+				province:5850 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Aralon
+				province:5547 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Tubliadi
+				province:5804 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Irtour
+				province:5093 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Ascension Gate
+				province:5398 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Neapinda
+				province:6267 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Tripeneia
+				province:6099 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Kame
+				province:6774 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Dorbenra
+				province:5857 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Qathumlat
+				province:6671 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Ahtep Sr Djadys
+				province:6314 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Seryal
+				province:6330 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Kolverish
+				province:6429 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Tchouran
+				province:5486 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Dumabiya
+				province:6283 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Keszkecske
+				province:4129 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Sectraeond
+				province:1892 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Chens
+				province:1928 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Oraispol
+				province:3910 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Marnarix
+				province:2122 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Kannenion
+				province:2327 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Gournenia
+				province:2451 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Kyraeras
+				province:2629 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Pycanos
+				province:3320 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Ialyrian
+				province:3713 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Khoroa Tika
+				province:3619 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Tarofa
+				province:3893 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Pettingen
+				province:95 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Theophanoeras
+				province:39 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Cnidenimahos
+				province:150 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Seinantio
+				province:4408 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Mengle
+				province:4260 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Mopot
+				province:4232 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Astrolory
+				province:549 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Ellawala
+				province:364 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Prievaky
+				province:3184 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Savca
+				province:1478 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Mar Atrakanni
+				province:137 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Kelenye
+				province:1568 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Dark Slate Cave
+				province:930 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Dudakh
+				province:837 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Joutseno
+				province:2785 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Panax
+				province:3166 ?= { dol_expedition_setup_permanent_lite_effect = yes } # sasdsd
+				province:3014 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Wizardspire
+				province:2883 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Syren
+				province:6908 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Doncei
+				province:7041 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Orcinde
+				province:6942 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Folkendange
+				province:3933 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Abdsini
+				province:3974 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Atkanris
+				province:4949 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Wulfclif
+				province:1830 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Broken Bridge
+				province:1826 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Audient Chamberies
+				province:1832 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Vixion's Terrace
+				province:5145 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Trelea
+				province:6237 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Iolcylos
+				province:1049 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Algonrwst
+			}
+
+			cdol_expedition_site_locs_setting_ek2 = {
+				province:665 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Kufan
+				province:675 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Klithi
+				province:690 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Asil
+				province:5393 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Amenos Station
+				province:468 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Herne
+				province:19 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Daggerfall
+				province:5473 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Hunding Palace
+				province:466 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Hegathe
+				province:1 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Adamantine
+				province:732 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Taneth
+				province:2658 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Castle Rilis
+				province:3041 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Crystal
+				province:3091 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Cloudrest
+				province:3077 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Illumination Academy
+				province:1414 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Alinor
+				province:3067 ?= { dol_expedition_setup_permanent_lite_effect = yes } # College of Sapiarchs
+				province:5420 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Deepmarch
+				province:4402 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Sandil
+				province:4381 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Fane of the Ancestors
+				province:4480 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Tel Vanni
+				province:4380 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Vas
+				province:1683 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Solvjord
+				province:5345 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Fort Rootspire
+				province:4258 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Kogoruhn
+				province:4119 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Vivec Temple
+				province:5025 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Thorn
+				province:4037 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Seht Crater
+				province:4061 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Mournhold
+				province:2453 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Facian
+				province:2061 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Arcanorum
+				province:2071 ?= { dol_expedition_setup_permanent_lite_effect = yes } # White-Gold
+				province:2360 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Bravil
+				province:2444 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Grief
+				province:2525 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Leyawiin
+				province:3542 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Senchal
+				province:3518 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Tideholm
+				province:3582 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Tor'val
+				province:3171 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Labyrinth
+				province:3378 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Abamath
+				province:3679 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Predator Mesa
+				province:4939 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Soulrest
+				province:5078 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Arnesia
+				province:4691 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Mazzatun
+				province:4719 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Deep-Graves
+				province:1771 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Akatosh
+				province:1730 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Garlas Agea
+				province:765 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Rihad
+				province:880 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Elinhir
+				province:2176 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Bruma
+				province:703 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Ska'vyn
+				province:400 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Volenfell
+				province:434 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Sentinel
+				province:81 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Cath Bedraud
+				province:297 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Grayhome
+				province:1459 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Markarth
+				province:1479 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Hroldan
+				province:1239 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Dragonsreach
+				province:1116 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Windhelm
+				province:1145 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Winterhold
+				province:1392 ?= { dol_expedition_setup_permanent_lite_effect = yes } # Solitude
+			}
+		}
+	}
+}
+
+on_game_start = {
+	on_actions = {
+		cdol_compatibility_setup
+		# dol_fsb_sort_traits_effect
+		succ_adventurer_on_action
+	}
+}
+
+cdol_compatibility_setup = { # For compatibility reasons
+	effect = {
+		set_global_variable = {
+			name = CDOL_is_loaded
+			value = yes
+		}
+	}
+}
+
+cdol_no_fp3_setup = {
+	effect = {
+		# landless is free with 1.21, so we don't need this anymore
+        if = {
+            limit = {
+                exists = character:cdol_deirdre
+                has_game_rule = cdol_game_setting_vanilla
+                # has_ep3_dlc_trigger = yes            
+            }
+            title:c_oriel.holder = { save_scope_as = armagh_owner }
+            character:cdol_deirdre = {
+            	scope:armagh_owner = { save_scope_as = host }
+				create_landless_adventurer_title_effect = {
+					REASON = flag:voluntary
+					FLAVOR_CHAR = character:cdol_deirdre
+				}
+				scope:new_landless_adventurer_title = {
+					set_title_name = d_deirdres_second_life
+				}
+                # Starter pack!
+                add_gold = medium_gold_value_check
+                add_prestige = 300
+                add_piety = 300
+                # starter pack end
+                random_player = {
+                    limit = { this = scope:armagh_owner }
+                    set_player_character = character:cdol_deirdre
+                }
+				populate_location_with_contracts_effect = {
+					AREA_CHAR = scope:new_landless_adventurer
+					AMOUNT = 5
+				}
+				# 0.18 - add this from the game_start OA - since these are generated post-lobby they won't get grabbed by the on_game_start OA
+				if = {
+					limit = { is_ai = no }
+					# Set up additional firing contracts.
+					player_adventurer_contract_generation_on_wait_in_place_effect = yes
+					#generate contracts if you are far away from your previous location
+					player_adventurer_contract_generation_on_domicile_moved_effect = yes
+				}
+				else = {
+					create_story = { type = story_adventurer_ai }
+					trigger_event = {
+						on_action = on_adventurer_ai_new_employer_arrival
+						days = { 10 30 }
+					}
+				}
+                trigger_event = {
+                    id = cdol_start_scenario.1001
+                    days = 1
+                }
+            }
+        } 
+
+		else_if = {
+			limit = {
+				exists = character:cdol_deirdre
+				has_game_rule = cdol_game_setting_tc	
+			}
+			character:cdol_deirdre = {
+				set_employer = province:17.barony.county.holder
+				if = { # ATE
+					limit = { exists = character:canada_beaton_caitlin_beaton1 }
+					set_culture = culture:gaidheal
+					set_employer = character:canada_beaton_caitlin_beaton1
+				}
+				save_scope_as = new_landless_adventurer
+				create_adventurer_title = {
+					name = d_deirdres_second_life
+					holder = scope:new_landless_adventurer
+					article = special_building_skills
+					save_scope_as = new_title
+				}
+				save_scope_value_as = {
+					name = adventurer_creation_reason
+					value = flag:voluntary
+				}
+				create_title_and_vassal_change = {
+					type = created
+					save_scope_as = change
+					add_claim_on_loss = no
+				}
+				scope:new_title ?= {
+					create_landless_adventurer_title_history_effect = yes
+					set_variable = {
+						name = adventurer_creation_reason
+						value = scope:adventurer_creation_reason
+					}
+					change_title_holder = {
+						holder = scope:new_landless_adventurer
+						change = scope:change
+					}
+				}
+				resolve_title_and_vassal_change = scope:change
+				scope:new_title = { save_scope_as = new_landless_adventurer_title }
+				scope:new_landless_adventurer = {
+					if = {
+						limit = {
+							NOT = { has_government = landless_adventurer_government }
+						}
+						change_government = landless_adventurer_government
+					}
+					if = {
+						limit = {
+							NOT = { has_realm_law = landless_adventurer_succession_law }
+						}
+						add_realm_law = landless_adventurer_succession_law
+					}
+					if = {
+						limit = {
+							has_realm_law = crown_authority_0
+						}
+						remove_realm_law = crown_authority_0
+					}
+					domicile = { change_provisions = starting_provisions_value }
+				}
+				# 0.18 - add this from the game_start OA - since these are generated post-lobby they won't get grabbed by the on_game_start OA
+				if = {
+					limit = { is_ai = no }
+					# Set up additional firing contracts.
+					player_adventurer_contract_generation_on_wait_in_place_effect = yes
+					#generate contracts if you are far away from your previous location
+					player_adventurer_contract_generation_on_domicile_moved_effect = yes
+				}
+				else = {
+					create_story = { type = story_adventurer_ai }
+					trigger_event = {
+						on_action = on_adventurer_ai_new_employer_arrival
+						days = { 10 30 }
+					}
+				}
+                # Starter pack!
+                add_gold = medium_gold_value_check
+                add_prestige = 300
+                add_piety = 300
+                # starter pack end
+				#trigger_event = {
+				#	id = cdol_start_scenario.1001
+				#	days = 1
+				#}
+				set_culture = character:cdol_deirdre.location.culture
+			}
+		}
+
+		if = {
+			limit = {
+				exists = character:cdol_aspasia
+				has_game_rule = cdol_game_setting_vanilla 
+				has_ep3_dlc_trigger = yes			
+			}		
+			title:c_attica.holder = { save_scope_as = athens_holder }
+			character:cdol_aspasia = {
+				if = {
+					limit = { scope:athens_holder.top_liege = { government_has_flag = government_is_administrative } }
+					create_noble_family_effect = { GOVERNMENT_GIVER = scope:athens_holder.top_liege }
+					domicile ?= { set_up_domicile_estate_effect = yes }
+					change_government = administrative_government
+					add_to_list = estatified_list
+					create_title_and_vassal_change = {
+						type = swear_fealty
+						save_scope_as = change
+					}
+					change_liege = {
+						liege = scope:athens_holder.top_liege
+						change = scope:change
+					}
+					add_opinion = {
+						modifier = became_vassal
+						target = scope:athens_holder.top_liege
+						opinion = 10
+					}
+					resolve_title_and_vassal_change = scope:change
+					random_player = {
+						limit = { this = scope:athens_holder }
+						set_player_character = character:cdol_aspasia
+					}
+                	# Starter pack!
+                	add_gold = medium_gold_value_check
+                	add_prestige = 300
+                	add_piety = 300
+                	change_influence = massive_influence_value
+                	# starter pack end
+					trigger_event = {
+						id = cdol_start_scenario.1051
+						days = 1
+					}
+				}
+				else = {
+					save_scope_as = new_landless_adventurer
+					create_adventurer_title = {
+						name = adventurer_name_001
+						holder = scope:new_landless_adventurer
+						article = special_building_skills
+						save_scope_as = new_title
+					}
+					save_scope_value_as = {
+						name = adventurer_creation_reason
+						value = flag:voluntary
+					}
+                	# Starter pack!
+                	add_gold = medium_gold_value_check
+                	add_prestige = 300
+                	add_piety = 300
+                	# starter pack end
+					create_title_and_vassal_change = {
+						type = created
+						save_scope_as = change
+						add_claim_on_loss = no
+					}
+					scope:new_title ?= {
+						create_landless_adventurer_title_history_effect = yes
+						set_variable = {
+							name = adventurer_creation_reason
+							value = scope:adventurer_creation_reason
+						}
+						change_title_holder = {
+							holder = scope:new_landless_adventurer
+							change = scope:change
+						}
+					}
+					resolve_title_and_vassal_change = scope:change
+					scope:new_title = { save_scope_as = new_landless_adventurer_title }
+					scope:new_landless_adventurer = {
+						if = {
+							limit = {
+								NOT = { has_government = landless_adventurer_government }
+							}
+							change_government = landless_adventurer_government
+						}
+						if = {
+							limit = {
+								NOT = { has_realm_law = landless_adventurer_succession_law }
+							}
+							add_realm_law = landless_adventurer_succession_law
+						}
+						if = {
+							limit = {
+								has_realm_law = crown_authority_0
+							}
+							remove_realm_law = crown_authority_0
+						}
+						domicile = { change_provisions = starting_provisions_value }
+					}		
+					random_player = {
+						limit = { this = scope:athens_holder }
+						set_player_character = character:cdol_aspasia
+					}			
+					populate_location_with_contracts_effect = {
+						AREA_CHAR = scope:new_landless_adventurer
+						AMOUNT = 5
+					}								
+					trigger_event = {
+						id = cdol_start_scenario.1051
+						days = 1
+					}		
+				}
+			}
+		}
+
+		else_if = {
+			 limit = {
+				 exists = character:cdol_aspasia
+				 has_game_rule = cdol_game_setting_tc
+				 has_ep3_dlc_trigger = yes	
+			 }		
+			 # title:c_attica.holder = { save_scope_as = athens_holder }
+			 character:cdol_aspasia = { # Just becausse California is Administrative-ish in ATE
+				set_employer = province:482.barony.county.holder			 	
+				if = { # ATE - doesn't really have a Greek equivalent, so wherever you can have a domicile matters more
+					 limit = { exists = character:brazil_de_braganca_pedro_10 }
+					 set_employer = character:brazil_de_braganca_pedro_10
+				}
+				create_noble_family_effect = { GOVERNMENT_GIVER = province:482.barony.county.holder }
+				domicile ?= { set_up_domicile_estate_effect = yes }
+				change_government = administrative_government
+				add_to_list = estatified_list
+                # Starter pack!
+                add_gold = medium_gold_value_check
+                add_prestige = 300
+                add_piety = 300
+                change_influence = medium_influence_gain
+				if = { # If not admin already from above, make Aspasia an adventurer
+					limit = { NOT = { government_has_flag = government_has_influence } }
+					save_scope_as = new_landless_adventurer
+					create_adventurer_title = {
+						name = adventurer_name_003
+						holder = scope:new_landless_adventurer
+						article = special_building_skills
+						save_scope_as = new_title
+					}
+					save_scope_value_as = {
+						name = adventurer_creation_reason
+						value = flag:voluntary
+					}
+					create_title_and_vassal_change = {
+						type = created
+						save_scope_as = change
+						add_claim_on_loss = no
+					}
+					scope:new_title ?= {
+						create_landless_adventurer_title_history_effect = yes
+						set_variable = {
+							name = adventurer_creation_reason
+							value = scope:adventurer_creation_reason
+						}
+						change_title_holder = {
+							holder = scope:new_landless_adventurer
+							change = scope:change
+						}
+					}
+					resolve_title_and_vassal_change = scope:change
+					scope:new_title = { save_scope_as = new_landless_adventurer_title }
+					scope:new_landless_adventurer = {
+						if = {
+							limit = {
+								NOT = { has_government = landless_adventurer_government }
+							}
+							change_government = landless_adventurer_government
+						}
+						if = {
+							limit = {
+								NOT = { has_realm_law = landless_adventurer_succession_law }
+							}
+							add_realm_law = landless_adventurer_succession_law
+						}
+						if = {
+							limit = {
+								has_realm_law = crown_authority_0
+							}
+							remove_realm_law = crown_authority_0
+						}
+						domicile = { change_provisions = starting_provisions_value }
+					}
+					# 0.18 - add this from the game_start OA - since these are generated post-lobby they won't get grabbed by the on_game_start OA
+					if = {
+						limit = { is_ai = no }
+						# Set up additional firing contracts.
+						player_adventurer_contract_generation_on_wait_in_place_effect = yes
+						#generate contracts if you are far away from your previous location
+						player_adventurer_contract_generation_on_domicile_moved_effect = yes
+					}
+					else = {
+						create_story = { type = story_adventurer_ai }
+						trigger_event = {
+							on_action = on_adventurer_ai_new_employer_arrival
+							days = { 10 30 }
+						}
+					}
+				}				
+				set_culture = character:cdol_aspasia.location.culture
+			}
+		}
+
+		else_if = {
+            limit = {
+                exists = character:cdol_aspasia
+            }
+            title:c_attica.holder = { save_scope_as = athens_holder }
+            character:cdol_aspasia = {
+            	scope:athens_holder = { save_scope_as = host }
+				create_landless_adventurer_title_effect = {
+					REASON = flag:voluntary
+					FLAVOR_CHAR = character:cdol_aspasia
+				}
+                # Starter pack!
+                add_gold = medium_gold_value_check
+                add_prestige = 300
+                add_piety = 300
+                # starter pack end
+                random_player = {
+                    limit = { this = scope:athens_holder }
+                    set_player_character = character:cdol_aspasia
+                }
+				populate_location_with_contracts_effect = {
+					AREA_CHAR = scope:new_landless_adventurer
+					AMOUNT = 5
+				}
+				# 0.18 - add this from the game_start OA - since these are generated post-lobby they won't get grabbed by the on_game_start OA
+				if = {
+					limit = { is_ai = no }
+					# Set up additional firing contracts.
+					player_adventurer_contract_generation_on_wait_in_place_effect = yes
+					#generate contracts if you are far away from your previous location
+					player_adventurer_contract_generation_on_domicile_moved_effect = yes
+				}
+				else = {
+					create_story = { type = story_adventurer_ai }
+					trigger_event = {
+						on_action = on_adventurer_ai_new_employer_arrival
+						days = { 10 30 }
+					}
+				}
+				if = {
+					limit = { has_game_rule = cdol_game_setting_vanilla }
+                	trigger_event = {
+                    	id = cdol_start_scenario.1051
+                    	days = 1
+                	}
+                }
+            }
+		}
+
+		if = {
+			limit = {
+				exists = character:CdolCleopatraVII
+				has_game_rule = cdol_game_setting_vanilla
+				# has_ep3_dlc_trigger = yes			
+			}
+			title:c_alexandria.holder = { save_scope_as = alex_holder }
+			if = {
+				limit = { scope:alex_holder.top_liege = { government_has_flag = government_is_administrative } }
+				character:CdolCleopatraVII = {
+					create_noble_family_effect = { GOVERNMENT_GIVER = scope:alex_holder.top_liege }
+					domicile ?= { set_up_domicile_estate_effect = yes }
+					change_government = administrative_government
+					add_to_list = estatified_list
+					create_title_and_vassal_change = {
+						type = swear_fealty
+						save_scope_as = change
+					}
+					change_liege = {
+						liege = scope:alex_holder.top_liege
+						change = scope:change
+					}
+					add_opinion = {
+						modifier = became_vassal
+						target = scope:alex_holder.top_liege
+						opinion = 10
+					}
+					resolve_title_and_vassal_change = scope:change
+					random_player = {
+						limit = { this = scope:alex_holder }
+						set_player_character = character:CdolCleopatraVII
+					}					
+					trigger_event = {
+						id = cdol_start_scenario.1101
+						days = 1
+					}
+                	# Starter pack!
+                	add_gold = medium_gold_value_check
+                	add_prestige = 300
+                	add_piety = 300
+                	change_influence = medium_influence_gain
+				}
+			}
+			else = {
+				character:CdolCleopatraVII = {
+					scope:alex_holder.top_liege = { save_scope_as = host }
+					create_landless_adventurer_title_effect = {
+						REASON = flag:voluntary
+						FLAVOR_CHAR = character:CdolCleopatraVII
+					}
+					scope:new_landless_adventurer_title = {
+						set_title_name = d_ptolemaic_host
+						set_coa = d_ptolemaic_host
+					}				
+                	# Starter pack!
+                	add_gold = medium_gold_value_check
+                	add_prestige = 300
+                	add_piety = 300
+					random_player = {
+						limit = { this = scope:alex_holder }
+						set_player_character = character:CdolCleopatraVII
+					}		
+					populate_location_with_contracts_effect = {
+						AREA_CHAR = scope:new_landless_adventurer
+						AMOUNT = 5
+					}				
+					# 0.18 - add this from the game_start OA - since these are generated post-lobby they won't get grabbed by the on_game_start OA
+					if = {
+						limit = { is_ai = no }
+						# Set up additional firing contracts.
+						player_adventurer_contract_generation_on_wait_in_place_effect = yes
+						#generate contracts if you are far away from your previous location
+						player_adventurer_contract_generation_on_domicile_moved_effect = yes
+					}
+					else = {
+						create_story = { type = story_adventurer_ai }
+						trigger_event = {
+							on_action = on_adventurer_ai_new_employer_arrival
+							days = { 10 30 }
+						}
+					}
+					trigger_event = {
+						id = cdol_start_scenario.1101
+						days = 1
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				exists = character:CdolCleopatraVII
+				has_game_rule = cdol_game_setting_tc
+				# has_ep3_dlc_trigger = yes			
+			}
+			character:CdolCleopatraVII = { # Veria, prized possession of Makedon - Alexandria's ID doesn't go that high.
+				set_employer = province:3784.barony.county.holder
+				if = { # ATE - lol it's little egypt - also it's close to Iuka, where there used to be a hoax that Cleo was buried there
+					limit = { exists = character:heartland_ramsey_napoleon_1 }
+					set_culture = culture:butternutter
+					set_employer = character:heartland_ramsey_napoleon_1
+				}
+				save_scope_as = new_landless_adventurer
+				create_adventurer_title = {
+					name = d_ptolemaic_host
+					holder = scope:new_landless_adventurer
+					article = special_building_skills
+					save_scope_as = new_title
+				}
+                # Starter pack!
+                add_gold = medium_gold_value_check
+                add_prestige = 300
+                add_piety = 300
+				save_scope_value_as = {
+					name = adventurer_creation_reason
+					value = flag:voluntary
+				}
+				create_title_and_vassal_change = {
+					type = created
+					save_scope_as = change
+					add_claim_on_loss = no
+				}
+				scope:new_title ?= {
+					create_landless_adventurer_title_history_effect = yes
+					set_variable = {
+						name = adventurer_creation_reason
+						value = scope:adventurer_creation_reason
+					}
+					change_title_holder = {
+						holder = scope:new_landless_adventurer
+						change = scope:change
+					}
+				}
+				resolve_title_and_vassal_change = scope:change
+				scope:new_title = { save_scope_as = new_landless_adventurer_title }
+				scope:new_landless_adventurer = {
+					if = {
+						limit = {
+							NOT = { has_government = landless_adventurer_government }
+						}
+						change_government = landless_adventurer_government
+					}
+					if = {
+						limit = {
+							NOT = { has_realm_law = landless_adventurer_succession_law }
+						}
+						add_realm_law = landless_adventurer_succession_law
+					}
+					if = {
+						limit = {
+							has_realm_law = crown_authority_0
+						}
+						remove_realm_law = crown_authority_0
+					}
+					domicile = { change_provisions = starting_provisions_value }
+				}
+				# 0.18 - add this from the game_start OA - since these are generated post-lobby they won't get grabbed by the on_game_start OA
+				if = {
+					limit = { is_ai = no }
+					# Set up additional firing contracts.
+					player_adventurer_contract_generation_on_wait_in_place_effect = yes
+					#generate contracts if you are far away from your previous location
+					player_adventurer_contract_generation_on_domicile_moved_effect = yes
+				}
+				else = {
+					create_story = { type = story_adventurer_ai }
+					trigger_event = {
+						on_action = on_adventurer_ai_new_employer_arrival
+						days = { 10 30 }
+					}
+				}
+				#trigger_event = { # Cleo's Aspirations don't even make sense in a TC anyway
+				#	id = cdol_start_scenario.1001
+				#	days = 1
+				#}
+				set_culture = character:CdolCleopatraVII.location.culture
+			}
+		}
+
+		# Nuke the stupid temp title since we literally have no other use for it 
+		character:dol_ashina_asena = {
+			destroy_title = title:c_suyab_holdings
+			trigger_event = cdol_start_scenario.1351
+			# Starter pack!
+			add_gold = medium_gold_value_check
+			add_prestige = 300
+			add_piety = 300
+		}
+		# character:cdol_libuse = {
+			# destroy_title = title:c_vysehrad_holdings
+			# # Starter pack!
+			# add_gold = medium_gold_value_check
+			# add_prestige = 300
+			# add_piety = 300
+			# # starter pack end
+			# # 0.18 - add this from the game_start OA - since these are generated post-lobby they won't get grabbed by the on_game_start OA
+			# if = {
+				# limit = { is_landless_adventurer = yes }
+				# if = {
+					# limit = { is_ai = no }
+					# # Set up additional firing contracts.
+					# player_adventurer_contract_generation_on_wait_in_place_effect = yes
+					# #generate contracts if you are far away from your previous location
+					# player_adventurer_contract_generation_on_domicile_moved_effect = yes
+				# }
+				# else = {
+					# create_story = { type = story_adventurer_ai }
+					# trigger_event = {
+						# on_action = on_adventurer_ai_new_employer_arrival
+						# days = { 10 30 }
+					# }
+				# }
+			# }
+		# }
+
+
+		# if = {
+			# limit = { 
+				# exists = character:cdol_libuse
+				# has_game_rule = cdol_game_setting_vanilla
+				# has_ep3_dlc_trigger = no
+			# }
+			# character:cdol_libuse = { save_scope_as = libuse }
+			# random_player ?= {
+				# limit = { this = scope:cdol_libuse }
+				# set_player_character = province:4125.county.holder
+			# }		
+			# every_player ?= {
+				# limit = { this = province:4125.county.holder }
+				# trigger_event = cdol_start_scenario.1301
+			# }
+		# }
+		# if = {
+			# limit = {
+				# exists = character:cdol_libuse
+				# has_game_rule = cdol_game_setting_vanilla
+				# character:cdol_libuse = character:cdol_libuse.house.house_head
+			# }
+			# # It's almost always a Premyslid 
+			# character:cdol_libuse.house = { 
+				# random_house_member ?= {
+					# limit = { is_landed = yes }
+					# save_scope_as = backup_premyslid
+				# }
+				# if = {
+					# limit = { title:c_praha.holder.house ?= character:cdol_libuse.house }
+					# set_house_head = title:c_praha.holder 
+				# }
+				# else_if = {
+					# limit = { exists = scope:backup_premyslid }
+					# set_house_head = scope:backup_premyslid
+				# }
+			# }
+		# }
+
+		# 0.16 Libuse
+		#if = {
+			#limit = { 
+				#exists = character:cdol_libuse
+				#has_game_rule = cdol_game_setting_vanilla
+				#has_ep3_dlc_trigger = no
+			#}
+			## libuse - c_plzen, Armagh.
+			#character:cdol_libuse = { save_scope_as = libuse }
+			#title:c_plzen.holder = { save_scope_as = praha_owner }
+			#if = {
+				#limit = { scope:praha_owner = { is_ai = no } }
+				#create_title_and_vassal_change = {
+					#type = conquest
+					#save_scope_as = title_change
+				#}
+				#scope:praha_owner = {
+					#every_held_title = {
+						#limit = { tier >= tier_county }
+						#change_title_holder = {
+							#holder = character:cdol_libuse
+							#change = scope:title_change
+						#}
+					#}
+				#}
+				#random_player = {
+					#limit = { this = scope:praha_owner }
+					#set_player_character = character:cdol_libuse
+				#}
+				#resolve_title_and_vassal_change = scope:title_change
+				#scope:praha_owner = { set_employer = character:cdol_libuse }
+				## set_player_character = character:cdol_libuse
+				#scope:libuse = {
+				##	trigger_event = {
+				##		id = cdol_start_scenario.1001
+				##		days = 1
+				##	}
+				#}
+			#}
+			#else = {
+				#scope:praha_owner = {
+					#add_courtier = scope:libuse
+				#}
+			#}
+		#}
+
+        #else_if = {
+            #limit = {
+                #exists = character:cdol_libuse
+                #has_game_rule = cdol_game_setting_vanilla
+                #has_ep3_dlc_trigger = yes            
+            #}
+            #title:c_plzen.holder = { save_scope_as = praha_owner }
+            #character:cdol_libuse = {
+				#create_landless_adventurer_title_effect = {
+					#REASON = flag:voluntary
+					#FLAVOR_CHAR = character:cdol_libuse
+				#}
+				#scope:new_landless_adventurer_title = {
+					#set_title_name = d_libuses_second_life
+					#set_coa = scope:praha_owner.house
+				#}
+                #random_player = {
+                    #limit = { this = scope:praha_owner }
+                    #set_player_character = character:cdol_libuse
+                #}
+				#populate_location_with_contracts_effect = {
+					#AREA_CHAR = scope:new_landless_adventurer
+					#AMOUNT = 5
+				#}	                
+                ##trigger_event = {
+                ##    id = cdol_start_scenario.1001
+                ##    days = 1
+                ##}
+            #}
+        #} 
+
+		#else_if = {
+			#limit = {
+				#exists = character:cdol_libuse
+				#has_game_rule = cdol_game_setting_tc
+				#has_ep3_dlc_trigger = yes			
+			#}
+			#character:cdol_libuse = {
+				##set_employer = province:17.barony.county.holder
+				##if = { # ATE
+				##	limit = { exists = character:canada_beaton_caitlin_beaton1 }
+				##	set_culture = culture:gaidheal
+				##	set_employer = character:canada_beaton_caitlin_beaton1
+				##}
+				#save_scope_as = new_landless_adventurer
+				#create_adventurer_title = {
+					#name = d_libuses_second_life
+					#holder = scope:new_landless_adventurer
+					#article = special_building_skills
+					#save_scope_as = new_title
+				#}
+				#save_scope_value_as = {
+					#name = adventurer_creation_reason
+					#value = flag:voluntary
+				#}
+				#create_title_and_vassal_change = {
+					#type = created
+					#save_scope_as = change
+					#add_claim_on_loss = no
+				#}
+				#scope:new_title ?= {
+					#create_landless_adventurer_title_history_effect = yes
+					#set_variable = {
+						#name = adventurer_creation_reason
+						#value = scope:adventurer_creation_reason
+					#}
+					#change_title_holder = {
+						#holder = scope:new_landless_adventurer
+						#change = scope:change
+					#}
+				#}
+				#resolve_title_and_vassal_change = scope:change
+				#scope:new_title = { save_scope_as = new_landless_adventurer_title }
+				#scope:new_landless_adventurer = {
+					#if = {
+						#limit = {
+							#NOT = { has_government = landless_adventurer_government }
+						#}
+						#change_government = landless_adventurer_government
+					#}
+					#if = {
+						#limit = {
+							#NOT = { has_realm_law = landless_adventurer_succession_law }
+						#}
+						#add_realm_law = landless_adventurer_succession_law
+					#}
+					#if = {
+						#limit = {
+							#has_realm_law = crown_authority_0
+						#}
+						#remove_realm_law = crown_authority_0
+					#}
+					#domicile = { change_provisions = starting_provisions_value }
+				#}
+				##trigger_event = {
+				##	id = cdol_start_scenario.1001
+				##	days = 1
+				##}
+				#set_culture = character:cdol_libuse.location.culture
+			#}
+		#}
+
+		#character:cdol_libuse = { set_house = character:168345.house }
+		#character:168346 = { set_mother = character:cdol_libuse }
+
+		# PoD character seeding - they override your faith anyway so just console it back I guess
+		character:cdol_deirdre = { 
+			if = { # PoD related nonsense
+				limit = { 
+					exists = character:790179 
+					is_ai = yes
+				}
+				# trigger_event = POD_chargen.1
+				pod_compatibility_scripted_effect = yes
+				house = { save_scope_as = cdol_deirdre_house }
+				rite = { save_scope_as = cdol_deirdre_rite }
+				# execute_decision = PODcustom_vampire_decision
+				trigger_event = POD_chargen.2
+				remove_character_flag = POD_used_character_generator
+				set_house = scope:cdol_deirdre_house
+				set_character_rite = scope:cdol_deirdre_rite
+			}
+			set_focus = no
+		} 
+		character:cdol_aspasia = { 
+			if = { # PoD related nonsense
+				limit = { 
+					exists = character:790179 
+					is_ai = yes
+				}
+				# trigger_event = POD_chargen.1
+				pod_compatibility_scripted_effect = yes
+				house = { save_scope_as = cdol_aspasia_house }
+				rite = { save_scope_as = cdol_aspasia_rite }
+				# execute_decision = PODcustom_vampire_decision
+				trigger_event = POD_chargen.2
+				remove_character_flag = POD_used_character_generator
+				set_house = scope:cdol_aspasia_house
+				set_character_rite = scope:cdol_aspasia_rite
+			}
+			set_focus = no
+		}	 
+		character:CdolCleopatraVII = { 
+			if = { # PoD related nonsense
+				limit = { 
+					exists = character:790179 
+					is_ai = yes
+				}
+				# trigger_event = POD_chargen.1
+				pod_compatibility_scripted_effect = yes
+				house = { save_scope_as = CdolCleopatraVII_house }
+				rite = { save_scope_as = CdolCleopatraVII_rite }
+				# execute_decision = PODcustom_vampire_decision
+				trigger_event = POD_chargen.2
+				remove_character_flag = POD_used_character_generator
+				set_house = scope:CdolCleopatraVII_house
+				set_character_rite = scope:CdolCleopatraVII_rite
+			}
+			set_focus = no
+		} 
+		# character:cdol_libuse = { 
+			# if = { # PoD related nonsense
+				# limit = { 
+					# exists = character:790179 
+					# is_ai = yes
+				# }
+				# # trigger_event = POD_chargen.1
+				# pod_compatibility_scripted_effect = yes
+			# }
+			# set_focus = no
+		# } 
+		character:dol_ashina_asena = { 
+			if = { # PoD related nonsense
+				limit = { 
+					exists = character:790179 
+					is_ai = yes
+				}
+				# trigger_event = POD_chargen.1
+				pod_compatibility_scripted_effect = yes
+				house = { save_scope_as = dol_ashina_asena_house }
+				rite = { save_scope_as = dol_ashina_asena_rite }
+				# execute_decision = PODcustom_vampire_decision
+				trigger_event = POD_chargen.2
+				remove_character_flag = POD_used_character_generator
+				set_house = scope:dol_ashina_asena_house
+				set_character_rite = scope:dol_ashina_asena_rite
+			}
+			set_focus = no
+		} 
+
+		province:5681.barony.county.holder = { # Lysandra
+			trigger_event = {
+				id = cdol_start_scenario.1151
+			}
+		}	
+
+		# 0.15
+
+		if = {
+			limit = { has_global_variable = Historical_Bloodline_is_loaded }
+			title:d_dol_lilith_bloodline = {
+				set_title_name = dol_bloodline_desc_invisible
+			}
+			title:d_dol_lust_sovereign_bloodline = {
+				set_title_name = dol_bloodline_desc_invisible
+			}
+			title:d_dol_helen_bloodline = {
+				set_title_name = dol_bloodline_desc_invisible
+			}
+			title:d_dol_sheba_bloodline = {
+				set_title_name = dol_bloodline_desc_invisible
+			}
+		}
+	}
+}
+
+succ_adventurer_on_action = {
+	events = {
+		cdol_adventurers.0004 # Setup event
+	}
+}
+
+on_title_gain = {
+	on_actions = {
+		cdol_on_title_gain
+		cdol_on_title_gain_dynasty
+		cdol_on_title_gain_deirdre
+		cdol_on_title_gain_lysandra
+		cdol_on_title_gain_succubus_lords
+		cdol_on_title_gain_succubus_tributaries
+		cdol_on_title_gain_asena
+		cdol_on_title_gain_asena_2
+		cdol_on_title_gain_wasteland
+	}
+}
+
+cdol_on_title_gain_wasteland = {
+	trigger = {
+		scope:title = { has_variable = wasteland_title }
+	}
+	effect = {
+		root = { add_character_flag = wasteland_ruler }
+	}
+}
+
+cdol_on_title_gain_asena = {
+	trigger = {
+		root = character:dol_ashina_asena
+		scope:title.tier >= tier_kingdom
+		game_start_date < 900
+		is_house_head = no
+		# no freebies the second time
+		NOT = { has_character_flag = auto_house_head_triggered }
+	}
+	effect = {
+		root.house ?= { set_house_head = root }
+		add_character_flag = auto_house_head_triggered
+	}
+}
+
+cdol_on_title_gain_asena_2 = {
+	trigger = {
+		root = character:dol_ashina_asena
+		scope:title.tier >= tier_duchy
+		any_owned_story = {
+			type = story_asena
+			NOT = { is_target_in_variable_list = { name = dol_kokbori_titles target = scope:title } }
+		}
+		any_character_artifact = { has_variable = asena_kokbori_sword }
+	}
+	effect = {
+		if = {
+			limit = {
+				scope:title.tier = tier_duchy
+				NOT = { has_character_flag = dol_kokbori_duchy_feat }
+			}
+			trigger_event = cdol_start_scenario.1381
+			random_owned_story = {
+				type = story_asena
+				add_to_variable_list = {
+					name = dol_kokbori_titles
+					target = scope:title
+				}
+			}
+			add_character_flag = dol_kokbori_duchy_feat
+		}
+		else = {
+			if = {
+				limit = {
+					scope:title.tier = tier_kingdom
+					OR = {
+						NOT = { has_variable = dol_kokbori_kingdom_counter }
+						var:dol_kokbori_kingdom_counter < 8
+					}
+					# any_owned_story = {
+						# type = story_asena
+						# NOT = { is_target_in_variable_list = { name = dol_kokbori_titles target = scope:title } }
+					# }
+				}
+				trigger_event = cdol_start_scenario.1381
+				if = {
+					limit = { NOT = { has_variable = dol_kokbori_kingdom_counter } }
+					set_variable = { name = dol_kokbori_kingdom_counter value = 1 }
+				}
+				else = {
+					change_variable = { name = dol_kokbori_kingdom_counter add = 1 }
+				}
+				random_owned_story = {
+					type = story_asena
+					add_to_variable_list = {
+						name = dol_kokbori_titles
+						target = scope:title
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:title.tier = tier_empire
+					OR = {
+						NOT = { has_variable = dol_kokbori_empire_counter }
+						var:dol_kokbori_empire_counter < 4
+					}
+					# any_owned_story = {
+						# type = story_asena
+						# NOT = { is_target_in_variable_list = { name = dol_kokbori_titles target = scope:title } }
+					# }
+				}
+				trigger_event = cdol_start_scenario.1381
+				if = {
+					limit = { NOT = { has_variable = dol_kokbori_empire_counter } }
+					set_variable = { name = dol_kokbori_empire_counter value = 1 }
+				}
+				else = {
+					change_variable = { name = dol_kokbori_empire_counter add = 1 }
+				}
+				random_owned_story = {
+					type = story_asena
+					add_to_variable_list = {
+						name = dol_kokbori_titles
+						target = scope:title
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:title.tier = tier_hegemony
+					OR = {
+						NOT = { has_variable = dol_kokbori_hegemony_counter }
+						var:dol_kokbori_hegemony_counter < 1
+					}
+					# any_owned_story = {
+						# type = story_asena
+						# NOT = { is_target_in_variable_list = { name = dol_kokbori_titles target = scope:title } }
+					# }
+				}
+				trigger_event = cdol_start_scenario.1381
+				if = {
+					limit = { NOT = { has_variable = dol_kokbori_hegemony_counter } }
+					set_variable = { name = dol_kokbori_hegemony_counter value = 1 }
+				}
+				else = {
+					change_variable = { name = dol_kokbori_hegemony_counter add = 1 }
+				}
+				random_owned_story = {
+					type = story_asena
+					add_to_variable_list = {
+						name = dol_kokbori_titles
+						target = scope:title
+					}
+				}
+			}
+		}
+	}
+}
+
+cdol_on_title_gain = { 
+	trigger = {
+		root = { # Specifically checking for succubus.
+			cdol_is_succubus_trigger = yes
+			has_character_flag = cdol_succubus_adventurer # For adventurers only
+		}		
+		scope:title.tier >= tier_duchy
+	}	
+	effect = { # Destroy the temp title if they found a new duchy title
+		every_held_title = {
+			limit = { has_variable = temporary_title }
+			save_scope_as = destroyable_title
+			scope:attacker = { destroy_title = scope:destroyable_title }
+		}
+		trigger_event = {
+			id = cdol_adventurers.0100
+			days = 1
+			delayed = yes
+		}
+	}
+}
+
+cdol_on_title_gain_deirdre = {
+	trigger = {
+		root = {
+			OR = {
+				this = character:cdol_deirdre
+				this = character:cdol_aspasia
+				this = character:CdolCleopatraVII
+				# Gisele Karling
+				this = character:163172
+			}
+		}
+		# scope:title.tier >= tier_duchy
+	}
+	effect = {
+		if = {
+			limit = { 
+				scope:title = title:d_brittany 
+				has_character_modifier = cdol_aspiration_conquer_brittany
+			}
+			create_title_and_vassal_change = {
+				type = created
+				save_scope_as = title_change
+				add_claim_on_loss = no
+			}
+			title:d_cdol_ys = {
+				change_title_holder = {
+					holder = character:cdol_deirdre
+					change = scope:title_change
+				}
+			}
+			resolve_title_and_vassal_change = scope:title_change		
+		}
+		if = {
+			limit = { 
+				scope:title = title:k_ireland 
+				root = {
+					has_character_modifier = cdol_aspiration_conquer_ireland
+				}
+			}
+			trigger_event = cdol_start_scenario.1021
+		}
+		if = {
+			limit = { 
+				scope:title = title:k_brittany 
+				root = {
+					has_character_modifier = cdol_aspiration_conquer_brittany
+				}
+			}
+			trigger_event = cdol_start_scenario.1022
+		}
+		if = {
+			limit = { 
+				scope:title = title:k_cdol_shadow_isles
+				root = {
+					has_character_modifier = cdol_aspiration_form_stronghold
+				}
+			}
+			trigger_event = cdol_start_scenario.1023
+		}
+		# Strictly speaking this is Aspasia but I'm lazy
+		if = {
+			limit = { 
+				scope:title = title:d_athens
+				root = {
+					has_character_modifier = cdol_aspiration_athens_rule
+				}
+			}
+			trigger_event = cdol_start_scenario.1063
+		}
+		# Cleo
+		if = {
+			limit = { 
+				scope:title = title:k_egypt
+				root = {
+					has_character_modifier = cdol_aspiration_reclaim_egypt
+				}
+			}
+			trigger_event = { 
+				id = cdol_start_scenario.1110
+				years = 5
+			}
+		}
+		if = {
+			limit = { 
+				OR = { 
+					AND = {
+						scope:title = title:d_thessalonika
+						root = { has_title = title:d_thessaly }
+					}
+					AND = {
+						scope:title = title:d_thessaly
+						root = { has_title = title:d_thessalonika }
+					}
+				}
+				root = {
+					has_character_modifier = cdol_aspiration_reclaim_macedonia
+					NOT = { has_character_flag = already_has_thessalonika_trigger }
+				}
+			}
+			trigger_event = { 
+				id = cdol_start_scenario.1111
+				years = 5
+			}
+			add_character_flag = {
+				flag = already_has_thessalonika_trigger
+				weeks = 1
+			}
+		}
+		if = {
+			limit = { 
+				scope:title = title:k_romagna
+				root = {
+					has_character_modifier = cdol_aspiration_conquer_latium
+				}
+			}
+			trigger_event = { 
+				id = cdol_start_scenario.1112
+				years = 5
+			}
+		}
+		if = {
+			limit = { 
+				scope:title = title:e_persia
+				root = {
+					has_character_modifier = cdol_aspiration_conquer_persia
+				}
+			}
+			trigger_event = { 
+				id = cdol_start_scenario.1113
+				years = 5
+			}
+		}
+		# 0.14
+		if = {
+			limit = { 
+				scope:title = title:k_italy
+				root = {
+					has_character_modifier = cdol_aspiration_claim_birthright_italy
+				}
+			}
+			trigger_event = { 
+				id = cdol_start_scenario.1211
+			}
+		}
+		if = {
+			limit = { 
+				scope:title = title:e_hre
+				root = {
+					has_character_modifier = cdol_aspiration_claim_birthright_hre
+				}
+			}
+			trigger_event = { 
+				id = cdol_start_scenario.1212
+				# 0.15 - stagger the event out so that you don't accidentally click it first and null the effect of changing law
+				days = 1
+			}
+		}
+		if = {
+			limit = { 
+				scope:title = {
+					tier >= tier_duchy
+				}
+				capital_county ?= {
+					scope:title = {
+						is_de_jure_liege_or_above_target = prev
+					}
+					OR = {
+						rite = { rite_has_parameter = witchcraft_accepted }
+						rite = { rite_has_parameter = cdol_succubus_accepted_in_faith }
+						rite = { dol_is_lilithist_faith_in_general = yes }
+						culture = {
+							has_cultural_parameter = cdol_succubus_acceptance_tradition_parameter
+						}						
+					}
+				}
+				root = {
+					has_character_modifier = cdol_aspiration_outer_heaven
+				}
+			}
+			trigger_event = { 
+				id = cdol_start_scenario.1213
+			}
+		}		
+	}
+}
+
+cdol_on_title_gain_dynasty = {
+	trigger = {
+		exists = dynasty
+		dynasty = { has_dynasty_modifier = cdol_succubus_dynasty }
+		cdol_is_succubus_trigger = yes
+		is_female = yes		
+	}
+	# The effect works by giving you a flag with your highest tier title, which prevents it from ever triggering at this level again.
+	# This flag is replaced if you gain a higher tier title, but not if you gain a lower tier one, even if you lose your current title.
+	# The renown gain is based on the difference in tier. From unlanded, the values are Hegemony 500, Empire 300, Kingdom 150, Duchy 80, County 20, Barony 2.
+	effect = {
+		if = {
+			limit = {
+				is_alive = yes
+				is_female = yes
+				is_ruler = yes
+				exists = dynasty
+				dynasty = { has_dynasty_modifier = cdol_succubus_dynasty }
+				cdol_is_succubus_trigger = yes
+				highest_held_title_tier = tier_hegemony
+				NOT = { has_character_flag = succubus_trigger_tier_hegemony }
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_empire }
+				dynasty = { add_dynasty_prestige = 200 }
+			}
+			else_if = {
+				limit = { has_character_flag = succubus_trigger_tier_kingdom }
+				dynasty = { add_dynasty_prestige = 350 }
+			}
+			else_if = {
+				limit = { has_character_flag = succubus_trigger_tier_duchy }
+				dynasty = { add_dynasty_prestige = 420 }
+			}
+			else_if = {
+				limit = { has_character_flag = succubus_trigger_tier_county }
+				dynasty = { add_dynasty_prestige = 480 }
+			}
+			else_if = {
+				limit = { has_character_flag = succubus_trigger_tier_barony }
+				dynasty = { add_dynasty_prestige = 498 }
+			}
+			else = {
+				dynasty = { add_dynasty_prestige = 500 }
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_hegemony }
+				remove_character_flag = succubus_trigger_tier_hegemony
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_empire }
+				remove_character_flag = succubus_trigger_tier_empire
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_kingdom }
+				remove_character_flag = succubus_trigger_tier_kingdom
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_duchy }
+				remove_character_flag = succubus_trigger_tier_duchy
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_county }
+				remove_character_flag = succubus_trigger_tier_county
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_barony }
+				remove_character_flag = succubus_trigger_tier_barony
+			}
+			add_character_flag = succubus_trigger_tier_hegemony
+		}
+
+		if = {
+			limit = {
+				is_alive = yes
+				is_female = yes
+				is_ruler = yes
+				exists = dynasty
+				dynasty = { has_dynasty_modifier = cdol_succubus_dynasty }
+				cdol_is_succubus_trigger = yes
+				highest_held_title_tier = tier_empire
+				NOR = { 
+					has_character_flag = succubus_trigger_tier_hegemony
+					has_character_flag = succubus_trigger_tier_empire 
+				}
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_kingdom }
+				dynasty = { add_dynasty_prestige = 150 }
+			}
+			else_if = {
+				limit = { has_character_flag = succubus_trigger_tier_duchy }
+				dynasty = { add_dynasty_prestige = 220 }
+			}
+			else_if = {
+				limit = { has_character_flag = succubus_trigger_tier_county }
+				dynasty = { add_dynasty_prestige = 280 }
+			}
+			else_if = {
+				limit = { has_character_flag = succubus_trigger_tier_barony }
+				dynasty = { add_dynasty_prestige = 298 }
+			}
+			else = {
+				dynasty = { add_dynasty_prestige = 300 }
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_empire }
+				remove_character_flag = succubus_trigger_tier_empire
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_kingdom }
+				remove_character_flag = succubus_trigger_tier_kingdom
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_duchy }
+				remove_character_flag = succubus_trigger_tier_duchy
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_county }
+				remove_character_flag = succubus_trigger_tier_county
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_barony }
+				remove_character_flag = succubus_trigger_tier_barony
+			}
+			add_character_flag = succubus_trigger_tier_empire
+		}
+
+		if = {
+			limit = {
+				is_female = yes
+				is_ruler = yes
+				exists = dynasty
+				dynasty = { has_dynasty_modifier = cdol_succubus_dynasty }
+				cdol_is_succubus_trigger = yes
+				highest_held_title_tier = tier_kingdom
+				NOR = { 
+					has_character_flag = succubus_trigger_tier_hegemony
+					has_character_flag = succubus_trigger_tier_empire 
+					has_character_flag = succubus_trigger_tier_kingdom
+				}
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_duchy }
+				dynasty = { add_dynasty_prestige = 70 }
+			}
+			else_if = {
+				limit = { has_character_flag = succubus_trigger_tier_county }
+				dynasty = { add_dynasty_prestige = 130 }
+			}
+			else_if = {
+				limit = { has_character_flag = succubus_trigger_tier_barony }
+				dynasty = { add_dynasty_prestige = 148 }
+			}
+			else = {
+				dynasty = { add_dynasty_prestige = 150 }
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_empire }
+				remove_character_flag = succubus_trigger_tier_empire
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_kingdom }
+				remove_character_flag = succubus_trigger_tier_kingdom
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_duchy }
+				remove_character_flag = succubus_trigger_tier_duchy
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_county }
+				remove_character_flag = succubus_trigger_tier_county
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_barony }
+				remove_character_flag = succubus_trigger_tier_barony
+			}
+			add_character_flag = succubus_trigger_tier_kingdom
+		}
+
+		if = {
+			limit = {
+				is_female = yes
+				is_ruler = yes
+				exists = dynasty
+				dynasty = { has_dynasty_modifier = cdol_succubus_dynasty }
+				cdol_is_succubus_trigger = yes
+				highest_held_title_tier = tier_duchy
+				NOR = { 
+					has_character_flag = succubus_trigger_tier_hegemony
+					has_character_flag = succubus_trigger_tier_empire 
+					has_character_flag = succubus_trigger_tier_kingdom
+					has_character_flag = succubus_trigger_tier_duchy
+				}
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_county }
+				dynasty = { add_dynasty_prestige = 60 }
+			}
+			else_if = {
+				limit = { has_character_flag = succubus_trigger_tier_barony }
+				dynasty = { add_dynasty_prestige = 78 }
+			}
+			else = {
+				dynasty = { add_dynasty_prestige = 80 }
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_empire }
+				remove_character_flag = succubus_trigger_tier_empire
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_kingdom }
+				remove_character_flag = succubus_trigger_tier_kingdom
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_duchy }
+				remove_character_flag = succubus_trigger_tier_duchy
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_county }
+				remove_character_flag = succubus_trigger_tier_county
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_barony }
+				remove_character_flag = succubus_trigger_tier_barony
+			}			
+			add_character_flag = succubus_trigger_tier_duchy
+		}	
+
+		if = {
+			limit = {
+				is_female = yes
+				is_ruler = yes
+				exists = dynasty
+				dynasty = { has_dynasty_modifier = cdol_succubus_dynasty }
+				cdol_is_succubus_trigger = yes
+				highest_held_title_tier = tier_county
+				NOR = { 
+					has_character_flag = succubus_trigger_tier_hegemony
+					has_character_flag = succubus_trigger_tier_empire 
+					has_character_flag = succubus_trigger_tier_kingdom
+					has_character_flag = succubus_trigger_tier_duchy
+					has_character_flag = succubus_trigger_tier_county
+				}
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_barony }
+				dynasty = { add_dynasty_prestige = 18 }
+			}
+			else = {
+				dynasty = { add_dynasty_prestige = 20 }
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_empire }
+				remove_character_flag = succubus_trigger_tier_empire
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_kingdom }
+				remove_character_flag = succubus_trigger_tier_kingdom
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_duchy }
+				remove_character_flag = succubus_trigger_tier_duchy
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_county }
+				remove_character_flag = succubus_trigger_tier_county
+			}
+			if = {
+				limit = { has_character_flag = succubus_trigger_tier_barony }
+				remove_character_flag = succubus_trigger_tier_barony
+			}			
+			add_character_flag = succubus_trigger_tier_county
+		}		
+
+		if = {
+			limit = {
+				is_female = yes
+				is_ruler = yes
+				dynasty = { has_dynasty_modifier = cdol_succubus_dynasty }
+				cdol_is_succubus_trigger = yes
+				highest_held_title_tier = tier_barony
+				NOR = {
+					has_character_flag = succubus_trigger_tier_hegemony
+					has_character_flag = succubus_trigger_tier_barony
+					has_character_flag = succubus_trigger_tier_county
+					has_character_flag = succubus_trigger_tier_duchy
+					has_character_flag = succubus_trigger_tier_kingdom
+					has_character_flag = succubus_trigger_tier_empire
+				}
+			}
+			dynasty = { add_dynasty_prestige = 2 }
+			add_character_flag = succubus_trigger_tier_barony
+		}
+	}
+}
+
+cdol_on_title_gain_lysandra = {
+	effect = {
+		if = {
+			limit = { 
+				scope:title = title:e_byzantium 
+				has_character_flag = hermaphroditus_claimant
+				government_allows = state_faith
+				exists = primary_title.state_faith
+			}
+			add_piety = 5000
+			change_influence = 5000
+			execute_decision = change_state_faith
+			random_ruler ?= {
+				limit = {
+					has_character_flag = cdol_lysandra_char
+				}
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = hermaphroditus_new_state_faith
+					left_icon = root				
+				}
+			}			
+		}
+	}
+}
+
+cdol_on_title_gain_succubus_lords = {
+	trigger = {
+		cdol_is_succubus_trigger = yes
+		exists = dynasty
+		culture = { has_cultural_parameter = cdol_succubus_lords_succubus_renown_on_title_gain }
+		scope:title.tier >= tier_county
+	}	
+	effect = {
+		if = {
+			limit = {
+				is_alive = yes
+				is_female = yes
+				is_ruler = yes
+				exists = dynasty
+				culture = { has_cultural_parameter = cdol_succubus_lords_succubus_renown_on_title_gain }
+				cdol_is_succubus_trigger = yes
+				highest_held_title_tier = tier_empire
+				NOT = { has_character_flag = succubus_lords_trigger_tier_empire }
+			}
+			if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_kingdom }
+				dynasty = { add_dynasty_prestige = 150 }
+			}
+			else_if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_duchy }
+				dynasty = { add_dynasty_prestige = 220 }
+			}
+			else_if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_county }
+				dynasty = { add_dynasty_prestige = 280 }
+			}
+			else_if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_barony }
+				dynasty = { add_dynasty_prestige = 298 }
+			}
+			else = {
+				dynasty = { add_dynasty_prestige = 300 }
+			}
+			if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_empire }
+				remove_character_flag = succubus_lords_trigger_tier_empire
+			}
+			if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_kingdom }
+				remove_character_flag = succubus_lords_trigger_tier_kingdom
+			}
+			if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_duchy }
+				remove_character_flag = succubus_lords_trigger_tier_duchy
+			}
+			if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_county }
+				remove_character_flag = succubus_lords_trigger_tier_county
+			}
+			if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_barony }
+				remove_character_flag = succubus_lords_trigger_tier_barony
+			}
+			add_character_flag = succubus_lords_trigger_tier_empire
+		}
+
+		if = {
+			limit = {
+				is_female = yes
+				is_ruler = yes
+				exists = dynasty
+				culture = { has_cultural_parameter = cdol_succubus_lords_succubus_renown_on_title_gain }
+				cdol_is_succubus_trigger = yes
+				highest_held_title_tier = tier_kingdom
+				NOR = { 
+					has_character_flag = succubus_lords_trigger_tier_empire 
+					has_character_flag = succubus_lords_trigger_tier_kingdom
+				}
+			}
+			if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_duchy }
+				dynasty = { add_dynasty_prestige = 70 }
+			}
+			else_if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_county }
+				dynasty = { add_dynasty_prestige = 130 }
+			}
+			else_if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_barony }
+				dynasty = { add_dynasty_prestige = 148 }
+			}
+			else = {
+				dynasty = { add_dynasty_prestige = 150 }
+			}
+			if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_empire }
+				remove_character_flag = succubus_lords_trigger_tier_empire
+			}
+			if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_kingdom }
+				remove_character_flag = succubus_lords_trigger_tier_kingdom
+			}
+			if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_duchy }
+				remove_character_flag = succubus_lords_trigger_tier_duchy
+			}
+			if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_county }
+				remove_character_flag = succubus_lords_trigger_tier_county
+			}
+			if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_barony }
+				remove_character_flag = succubus_lords_trigger_tier_barony
+			}
+			add_character_flag = succubus_lords_trigger_tier_kingdom
+		}
+
+		if = {
+			limit = {
+				is_female = yes
+				is_ruler = yes
+				exists = dynasty
+				culture = { has_cultural_parameter = cdol_succubus_lords_succubus_renown_on_title_gain }
+				cdol_is_succubus_trigger = yes
+				highest_held_title_tier = tier_duchy
+				NOR = { 
+					has_character_flag = succubus_lords_trigger_tier_empire 
+					has_character_flag = succubus_lords_trigger_tier_kingdom
+					has_character_flag = succubus_lords_trigger_tier_duchy
+				}
+			}
+			if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_county }
+				dynasty = { add_dynasty_prestige = 60 }
+			}
+			else_if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_barony }
+				dynasty = { add_dynasty_prestige = 78 }
+			}
+			else = {
+				dynasty = { add_dynasty_prestige = 80 }
+			}
+			if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_empire }
+				remove_character_flag = succubus_lords_trigger_tier_empire
+			}
+			if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_kingdom }
+				remove_character_flag = succubus_lords_trigger_tier_kingdom
+			}
+			if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_duchy }
+				remove_character_flag = succubus_lords_trigger_tier_duchy
+			}
+			if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_county }
+				remove_character_flag = succubus_lords_trigger_tier_county
+			}
+			if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_barony }
+				remove_character_flag = succubus_lords_trigger_tier_barony
+			}			
+			add_character_flag = succubus_lords_trigger_tier_duchy
+		}	
+
+		if = {
+			limit = {
+				is_female = yes
+				is_ruler = yes
+				exists = dynasty
+				culture = { has_cultural_parameter = cdol_succubus_lords_succubus_renown_on_title_gain }
+				cdol_is_succubus_trigger = yes
+				highest_held_title_tier = tier_county
+				NOR = { 
+					has_character_flag = succubus_lords_trigger_tier_empire 
+					has_character_flag = succubus_lords_trigger_tier_kingdom
+					has_character_flag = succubus_lords_trigger_tier_duchy
+					has_character_flag = succubus_lords_trigger_tier_county
+				}
+			}
+			if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_barony }
+				dynasty = { add_dynasty_prestige = 18 }
+			}
+			else = {
+				dynasty = { add_dynasty_prestige = 20 }
+			}
+			if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_empire }
+				remove_character_flag = succubus_lords_trigger_tier_empire
+			}
+			if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_kingdom }
+				remove_character_flag = succubus_lords_trigger_tier_kingdom
+			}
+			if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_duchy }
+				remove_character_flag = succubus_lords_trigger_tier_duchy
+			}
+			if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_county }
+				remove_character_flag = succubus_lords_trigger_tier_county
+			}
+			if = {
+				limit = { has_character_flag = succubus_lords_trigger_tier_barony }
+				remove_character_flag = succubus_lords_trigger_tier_barony
+			}			
+			add_character_flag = succubus_lords_trigger_tier_county
+		}		
+
+		if = {
+			limit = {
+				is_female = yes
+				is_ruler = yes
+				culture = { has_cultural_parameter = cdol_succubus_lords_succubus_renown_on_title_gain }
+				cdol_is_succubus_trigger = yes
+				highest_held_title_tier = tier_barony
+				NOR = {
+					has_character_flag = succubus_lords_trigger_tier_barony
+					has_character_flag = succubus_lords_trigger_tier_county
+					has_character_flag = succubus_lords_trigger_tier_duchy
+					has_character_flag = succubus_lords_trigger_tier_kingdom
+					has_character_flag = succubus_lords_trigger_tier_empire
+				}
+			}
+			dynasty = { add_dynasty_prestige = 2 }
+			add_character_flag = succubus_lords_trigger_tier_barony
+		}
+
+		if = {
+			limit = {
+				scope:previous_holder ?= {
+					is_alive = yes
+					this = root.liege
+				}
+				OR = {
+					scope:transfer_type = flag:granted
+					scope:transfer_type = flag:appointment
+				}
+				scope:title = {
+					is_landless_type_title = no
+				}
+			}
+			root = {
+				add_legitimacy = {
+					value = 2
+					if = {
+						limit = { scope:title.tier = tier_county }
+						add = miniscule_legitimacy_gain
+					}
+					if = {
+						limit = { scope:title.tier = tier_duchy }
+						add = minor_legitimacy_gain
+					}
+					if = {
+						limit = { scope:title.tier = tier_kingdom }
+						add = medium_legitimacy_gain
+					}
+					if = {
+						limit = { scope:title.tier = tier_empire }
+						add = major_legitimacy_gain
+					}
+					if = {
+						limit = { scope:title.tier = tier_hegemony }
+						add = massive_legitimacy_gain
+					}
+				}
+			}
+		}
+	}
+}
+
+####
+
+on_title_lost = {
+	on_actions = {
+		cdol_on_title_lost
+		cdol_on_wasteland_title_lost
+	}
+}
+
+cdol_on_wasteland_title_lost = {
+	trigger = {
+		scope:title = { has_variable = wasteland_title }
+		NOT = { any_held_title = { has_variable = wasteland_title } }
+	}
+	effect = {
+		remove_character_flag = wasteland_ruler
+	}
+}
+
+cdol_on_title_lost = {
+	effect = {
+		if = {
+			limit = {
+				cdol_is_succubus_trigger = yes
+				is_female = yes
+				#Must have lost their last piece of land.
+				is_landed = no
+			}
+			add_to_global_variable_list = {
+				name = succubus_adventurer_list
+				target = this
+			}
+		}
+	}
+}
+
+carn_on_sex = {
+	on_actions = {
+		cdol_sex_pulse
+	}
+}
+
+cdol_sex_pulse = {
+	effect = {
+		debug_log = "cdol on sex pulse"
+		if = { # Tracking for Temptress trait track - You can't hotload an on_action into the seduce scheme so my original idea is SOL
+			# 0.17 - Turns out 0.9 Lyskorie lied. You (kinda) can
+			limit = {
+				has_trait = cdol_succubus
+			}
+			add_trait_xp = { 
+				trait = cdol_succubus 
+				track = cdol_temptress
+				value =	{ # It should average out to ~0.3, so just like before
+					value = 0
+					add = { fixed_range = { min = 0.2 max = 0.8 } }
+					multiply = 100
+					round = yes
+					divide = 100
+				}
+			} 
+		}
+		# 0.18 - DOL lustful house aspiration merit gain on sex
+		dol_merit_from_sex_from_house_aspiration_effect = yes
+		# 0.19 - Lustful Carnality xp gain
+		if = {
+			limit = { has_trait = seducer }
+			add_trait_xp = {
+				trait = seducer
+				track = carnality
+				value = {
+					fixed_range = { min = 0.2 max = 0.8 }
+				}
+			}
+		}
+		scope:carn_sex_partner = {
+			if = {
+				limit = { has_trait = seducer }
+				add_trait_xp = {
+					trait = seducer
+					track = carnality
+					value = {
+						fixed_range = { min = 0.2 max = 0.8 }
+					}
+				}
+			}
+		}
+	}
+	events = {
+		cdol_drain.0001 # succubus drain on sex
+		cdol_drain.0002
+		cdol_cambion.0001 
+		cdol_start_scenario.9999
+		# cdol_mastery.0001
+		cdol_transformation.0010
+	}
+	random_events = {
+		chance_of_no_event = 65
+		100 = cdol_pregnancy.0005
+	}
+}
+
+on_birth_child = { 
+	on_actions = {
+		cdol_cambion_on_action
+		cdol_succubus_descendant_on_action
+		dol_no_fsb_trait_prune_on_action
+	}
+}
+
+dol_no_fsb_trait_prune_on_action = {
+	trigger = {
+		DOL_FSB_is_loaded = yes
+	}
+	effect = {
+		scope:child = {
+			swap_tier_4_to_tier_3_genetic_traits = yes
+		}
+	}
+}
+
+cdol_cambion_on_action = {
+	events = {
+		cdol_cambion.0004
+	}
+}
+
+cdol_succubus_descendant_on_action = {
+	events = {
+		cdol_cambion.0006
+		delay = { days = { 7 14 } } # Just to make sure enough down time for the kid to get all the variables needed.
+	}
+}
+
+on_death = {
+	on_actions = {
+		cdol_on_death_succubus
+		cdol_on_death_goetia
+		cdol_on_death_djinn
+		cdol_on_death_yakshi
+		cdol_on_death_demon_generic
+	}
+}
+
+cdol_on_death_succubus = {
+	trigger = {
+		root = { # Specifically checking for dead succubus.
+			cdol_is_succubus_trigger = yes
+			# has_character_flag = is_major_revealed_succubus # just so it doesn't spam the big event every time an adventurer succ dies.
+		}		
+	}
+	effect = {
+		root = { 
+			save_scope_as = dead_succubus 
+			location ?= { save_scope_as = succubus_center }
+		}
+        # hidden_effect = {
+            # change_global_variable = {
+                # name = major_succubus_count
+                # add = -1
+            # }
+           	# debug_log = "succ gone"
+            # if = {
+            	# limit = { global_var:major_succubus_count < 1 }
+            	# remove_global_variable = succubus_at_large
+            	# debug_log = "succ gone for good"
+            # }
+        # }
+		create_artifact = { # Dehorning
+			name = succubus_horn_artifact
+			description = succubus_horn_artifact_desc
+			modifier = artifact_intrigue_2_modifier
+			modifier = artifact_monthly_prestige_2_modifier
+			modifier = artifact_monthly_prestige_gain_per_dread_add_2_modifier
+			modifier = artifact_court_grandeur_baseline_add_1_modifier
+			type = cdol_succubus_horns
+			visuals = succubus_horn
+			rarity = masterwork
+			save_scope_as = newly_created_artifact
+		}				
+		scope:newly_created_artifact = {
+			set_variable = has_succubus_horn_artifact		
+			save_scope_as = succubus_horn_artifact
+			random_list = {
+				35 = {
+					add_scaled_artifact_modifier_majesty_effect = yes
+				}
+				35 = {
+					add_scaled_artifact_modifier_dynasty_prestige_effect = yes
+				}
+				15 = {
+					add_2_scaled_artifact_modifier_majesty_effect = yes
+				}
+			}
+		}	
+		if = {
+			limit = { exists = scope:killer }
+			scope:succubus_horn_artifact = { set_owner = scope:killer }
+		}
+		every_ruler ?= {
+			limit = { 
+				#has_character_flag = cdol_succubus_fate_notification
+				# capital_county = {
+					# squared_distance = {
+						# target = scope:succubus_center
+						# value < squared_distance_large
+					# }	
+				# }
+				NOT = { has_character_flag = cdol_succubus_revelation_event_suppressed }
+				is_ai = no
+				root = { highest_held_title_tier >= tier_duchy }
+			}
+			trigger_event = {
+				id = cdol_revelation.0099
+				days = 1
+			}
+		}
+	}
+}
+
+random_yearly_playable_pulse = { # Random events
+	#trigger = {
+		#basic_is_valid_for_yearly_events_trigger = yes
+	#}
+	on_actions = {
+		cdol_other_events_on_action
+		#cdol_legends_pulse_on_action
+		cdol_artifacts_on_action
+		cdol_artifact_possessed_on_action
+		# cdol_ai_mastery_passive_gain # Moved down
+		cdol_ai_mastery_passive_spousal_gain
+		cdol_aspasia_laureate_on_action
+		cdol_reliquary_yearly_on_action
+	}
+}
+
+cdol_reliquary_yearly_on_action = {
+	random_events = {
+		chance_to_happen = 10
+		20 = cdol_reliquary.0100
+		100 = 0
+	}
+	events = {
+		cdol_reliquary.0002
+	}
+}
+
+random_yearly_everyone_pulse = {
+	on_actions = {
+		cdol_ai_mastery_passive_gain
+	}
+}
+
+cdol_ai_mastery_passive_gain = {
+	trigger = {
+        is_ai = yes
+        cdol_is_succubus_trigger = yes
+        basic_is_valid_for_yearly_events_trigger = yes
+	}
+	random_events = {
+		75 = cdol_start_scenario.0003
+		25 = 0
+	}
+}
+
+cdol_ai_mastery_passive_spousal_gain = {
+	trigger = {
+        #is_ai = yes
+        any_consort = { cdol_is_succubus_trigger = yes }
+        basic_is_valid_for_yearly_events_trigger = yes
+	}
+	effect = {
+		every_consort = {
+			limit = { cdol_is_succubus_trigger = yes }
+			random_list = {
+				75 = {
+					trigger_event = cdol_start_scenario.0003
+				}
+				25 = {}
+			}
+		}
+	}
+}
+
+cdol_other_events_on_action = {
+	trigger = {
+		cdol_is_succubus_trigger = yes
+	}
+	random_events = {
+		30 = cdol_suspicion.2500 # Opp to send lock of hair to a lover
+		100 = 0
+	}
+}
+
+cdol_aspasia_laureate_on_action = {
+	trigger = {
+		OR = {
+			any_held_county = {
+				any_county_province = {
+					has_holding = yes
+					num_buildings > 0
+					# has_special_building = yes
+					province_has_district = cdol_aspasia_salon_district
+				}
+			}	
+			# Domicile down here
+		}		
+	}
+	random_events = {
+		5 = cdol_start_scenario.1053
+		20 = 0
+	}
+	events = { # Has to fire the Laureate completion event this way because otherwise it just doesn't fucking work for some reason
+		cdol_start_scenario.1061
+	}
+}
+
+random_yearly_playable_pulse = {
+	on_actions = {
+		cdol_deirdre_britannia_aspiration_on_action
+		cdol_succubus_yearly_tick_on_action
+		cdol_lysandra_yearly_on_action
+		cdol_beastly_courtier_on_action
+	}
+}
+
+cdol_deirdre_britannia_aspiration_on_action = {
+	trigger = {
+		#has_title = title:e_britannia
+		completely_controls_region = world_europe_west_britannia
+		has_character_modifier = cdol_aspiration_reclaim_britannia	
+		is_target_in_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:reclaim_britannia_decision
+		}				
+	}
+	effect = {
+		trigger_event = cdol_start_scenario.1028
+	}
+}
+
+
+cdol_succubus_yearly_tick_on_action = {
+	trigger = {}
+	events = {
+		cdol_transformation.0004 # Benefactress (with stats)
+		cdol_transformation.0008 # Matriarch (based on children count)
+	}
+}
+
+cdol_lysandra_yearly_on_action = {
+	trigger = {
+		has_character_flag = cdol_lysandra_char
+	}
+	random_events = {
+		100 = cdol_start_scenario.1172
+		10 = 0
+	}
+}
+
+# 0.19
+cdol_beastly_courtier_on_action = {
+	trigger = {
+		OR = {
+			# Dragonewt
+			any_maa_regiment = { 
+				is_maa_type = cdol_dragonewt
+				maa_size >= 3
+			}
+			# Papiliodaemon
+			any_maa_regiment = { 
+				is_maa_type = cdol_alukah
+				maa_size >= 3
+			}
+		}
+		NOT = { has_character_flag = recently_received_beastly_courtier_event }
+	}
+	random_events = {
+		chance_to_happen = 80
+		100 = dol_beastly.0001
+		100 = dol_beastly.0101
+		50 = 0
+	}
+}
+
+# cdol_legends_pulse_on_action = {
+	# trigger = {
+		# has_dlc_feature = legends
+		# cdol_is_succubus_trigger = yes
+	# }
+	# random_events = {
+		# 50 = cdol_transformation.3001
+		# 100 = 0
+	# }
+# }
+
+cdol_artifacts_on_action = { # Side effects for holding on to a succubus artifact
+	trigger = {
+		is_adult = yes
+		cdol_is_succubus_trigger = no
+		any_character_artifact = { 
+			OR = {
+				artifact_type = cdol_succubus_horns
+				artifact_type = cdol_succubus_lock_hair
+				artifact_type = cdol_succubus_horn_throne
+				artifact_type = cdol_miscellaneous
+				artifact_type = cdol_dildo
+				## artifact_type = cdol_succubus_genealogy_book
+				artifact_type = cdol_horn_powder
+			}
+		}
+	}
+	random_events = {
+		20 = cdol_suspicion.2600 # Become lustful (trait)
+		40 = cdol_suspicion.2601 # Stress gain (representing arousal) (or arousal with CAF)
+		1 = cdol_suspicion.2602 # Becomes succubus (for females)
+		20 = cdol_suspicion.2603 # Hallucinations of sex with a succubus (increments futa succubus corruption count) (only with dildos)
+		20 = cdol_suspicion.2604 # Deviant + random fetish gain (representing *alternative* means of relieving arousal)
+		40 = cdol_suspicion.2605 # Lactation (for females) # Assuming the lactation code actually fucking works stop doing this to me
+		20 = cdol_suspicion.2606 # Rakish
+		10 = cdol_suspicion.2607 # Possession by succubus ghost
+		20 = cdol_suspicion.2608
+		20 = cdol_suspicion.2609
+		80 = cdol_suspicion.2613
+		2000 = cdol_suspicion.2620 # Use powder to cure pox
+		1000 = 0
+	}
+}
+
+cdol_artifact_possessed_on_action = { # Side effects for to someone who got possessed by a succubus ghost from an artifact
+	trigger = {
+		is_adult = yes
+		cdol_is_succubus_trigger = no
+		has_character_flag = possessed_by_succubus_artifact
+	}
+	random_events = {
+		30 = cdol_suspicion.2611
+		30 = cdol_suspicion.2610
+		30 = cdol_suspicion.2612
+		10 = cdol_suspicion.2613
+		100 = 0
+	}
+}
+
+five_year_playable_pulse = {
+	on_actions = { cdol_passive_aspirant_pulse }
+}
+
+cdol_passive_aspirant_pulse = {
+	trigger = {
+		is_female = yes
+		OR = {
+			is_landed = yes
+			is_landless_adventurer = yes
+			is_landless_administrative = yes
+		}
+		is_adult = yes
+		# is_playable_character = yes
+		NOT = { government_has_flag = government_is_herder }
+		has_game_rule = cdol_passive_succubus_transformation_enabled
+		cdol_is_succubus_trigger = no
+		dol_ntls_is_fox_spirit_trigger = no
+		highest_held_title_tier <= tier_duchy
+		highest_held_title_tier > tier_barony
+	}
+	effect = {
+		ai_chance_to_become_succubus_conqueror_effect = yes
+	}
+}
+
+five_year_everyone_pulse = {
+	on_actions = {
+		cdol_passive_succubus_transformation_pulse
+		dol_ntls_passive_fox_transformation_pulse
+	}
+}
+
+cdol_passive_succubus_transformation_pulse = {
+	trigger = {
+		has_game_rule = cdol_passive_succubus_transformation_enabled
+		is_female = yes
+		is_ai = yes
+		has_trait = lustful
+		cdol_is_succubus_trigger = no
+		trigger_if = {
+			limit = { has_game_rule = dol_ntls_succubus_exclusivity_enabled }
+			dol_ntls_is_fox_spirit_trigger = no
+		}
+		OR = {
+			# 0.17 - Barons are practically lobotomised - checking them will just waste computational power.
+			highest_held_title_tier >= tier_county
+			is_landless_adventurer = yes
+			is_landless_administrative = yes
+			any_spouse = {
+				OR = {
+					highest_held_title_tier >= tier_duchy
+					is_landless_adventurer = yes
+					is_landless_administrative = yes	
+				}				
+			}
+		}
+		OR = {
+			has_trait_with_flag = commander_trait_flag
+			has_trait = cynical
+			has_trait = seducer
+			has_trait = eccentric
+			has_trait = rakish	
+			has_trait = fecund
+			has_trait = lifestyle_prostitute
+			has_trait = lifestyle_mystic
+			has_trait = lifestyle_herbalist
+			has_trait = violet_poet # Throw in a bone for Wallada mostly because I thought it'd be funny. She also lives to like 90 so you never know.
+			has_trait = witch
+			has_trait_rank = {
+				trait = education_martial
+				rank >= 2
+			}
+			has_trait_rank = {
+				trait = education_intrigue
+				rank >= 2
+			}
+		}
+	}
+	events = {
+		cdol_transformation.1000 # General event to bracket off into getting ancestry/awakened/none.
+	}
+}
+
+## 0.18
+dol_ntls_passive_fox_transformation_pulse = {
+	trigger = {
+		has_game_rule = cdol_passive_succubus_transformation_enabled
+		is_female = yes
+		is_ai = yes
+		#has_trait = lustful
+		dol_ntls_is_fox_spirit_trigger = no
+		trigger_if = {
+			limit = { has_game_rule = dol_ntls_succubus_exclusivity_enabled }
+			cdol_is_succubus_trigger = no
+		}
+		OR = {
+			# 0.17 - Barons are practically lobotomised - checking them will just waste computational power.
+			highest_held_title_tier >= tier_county
+			is_landless_adventurer = yes
+			is_landless_administrative = yes
+			any_spouse = {
+				OR = {
+					highest_held_title_tier >= tier_duchy
+					is_landless_adventurer = yes
+					is_landless_administrative = yes	
+				}				
+			}
+		}
+		# culture check - this isn't really a thing outside of East Asia + Vietnam, primary sinosphere stuff
+		# we make it a bit wider, but still generally confined to the map expansion
+		OR = {
+			culture = { has_cultural_pillar = heritage_nivkh }
+			culture = { has_cultural_pillar = heritage_tai }
+			culture = { has_cultural_pillar = heritage_chinese }
+			culture = { has_cultural_pillar = heritage_hmongic }
+			culture = { has_cultural_pillar = heritage_japonic }
+			culture = { has_cultural_pillar = heritage_ainuic }
+			culture = { has_cultural_pillar = heritage_mon_khmer }
+			culture = { has_cultural_pillar = heritage_korean }
+			culture = { has_cultural_pillar = heritage_buyeo }
+			culture = { has_cultural_pillar = heritage_austronesian }
+			culture = { has_cultural_pillar = heritage_mongolic }
+			culture = { has_cultural_pillar = heritage_tibetan }
+			culture = { has_cultural_pillar = heritage_viet }
+		}
+		OR = {
+			has_trait_with_flag = commander_trait_flag
+			has_trait = cynical
+			has_trait = seducer
+			has_trait = eccentric
+			has_trait = fickle
+			has_trait = rakish	
+			has_trait = fecund
+			has_trait = lifestyle_prostitute
+			has_trait = lifestyle_mystic
+			has_trait = lifestyle_herbalist
+			has_trait = witch
+			has_trait_rank = {
+				trait = education_diplomacy
+				rank >= 2
+			}
+			has_trait_rank = {
+				trait = education_learning
+				rank >= 2
+			}
+		}
+	}
+	events = {
+		dol_ntls.0221 # General event to bracket off into getting ancestry/awakened/none.
+	}
+}
+
+on_combat_end_winner = {
+	on_actions = {
+		cdol_combat_on_action
+	} 
+}
+
+cdol_combat_on_action = {
+	events = {
+		cdol_combat_event.0001 # Unkillable Demon Queen 
+		cdol_combat_event.0100 # Increment vanquisher track xp
+		cdol_combat_event.0101 # Auterveltin Arts commander track
+		cdol_combat_event.0102 # Succubus martial xp track increment
+		cdol_combat_event.0111 # Beastly (dragonewt/papiliodaemon) XP change
+	}
+}
+
+# 0.17 
+on_combat_end_loser = {
+	on_actions = {
+		cdol_combat_loser_on_action
+	}
+}
+
+cdol_combat_loser_on_action = {
+	events = {
+		cdol_combat_event.0002 # Unkillable Demon Queen disqualification
+		cdol_combat_event.0121 # Beastly (dragonewt/papiliodaemon) XP change
+	}
+}
+
+on_siege_completion = {
+	on_actions = {
+		cdol_on_siege_completion
+	}
+}
+
+cdol_on_siege_completion = {
+	events = {
+		cdol_combat_event.0103 # Succubus martial xp track increment on siege
+	}
+}
+
+# 0.18
+## Ninetails setup
+on_army_enter_province = {
+	on_actions = {
+		cdol_on_army_enter_province
+	}
+}
+
+cdol_on_army_enter_province = {
+	events = {
+		dol_ntls.0200
+	}
+}
+#
+
+# Travel stuff - should only be with vanilla
+on_travel_plan_movement = {
+	on_actions = {
+		cdol_travelling_locales_on_action
+		cdol_travelling_on_action
+		cdol_holy_site_tracker_movement
+	}
+}
+
+on_travel_plan_arrival = {
+	on_actions = {
+		cdol_holy_site_tracker_movement
+		cdol_succubus_peril_invalidate_contracts
+	}	
+}
+
+on_travel_plan_complete = {
+	on_actions = {
+		cdol_holy_site_tracker_movement
+		cdol_succubus_peril_invalidate_contracts
+	}	
+}
+
+cdol_travelling_locales_on_action = { # For specific locales where we want scripted things to happen, such as in Troy
+	trigger = {
+		is_playable_character = yes
+		is_adult = yes 
+	}
+	events = {
+		cdol_transformation.3000 # Troy/Ilion
+		cdol_transformation.3010 # Sheba
+		# Lysandra(?) stuff
+		cdol_start_scenario.1161
+		cdol_start_scenario.1162
+		cdol_start_scenario.1163
+		cdol_start_scenario.1164
+		cdol_start_scenario.1165
+		cdol_start_scenario.1171
+		cdol_start_scenario.1173
+	}
+	random_events = {
+		chance_of_no_event = {
+			value = 75
+			if = {
+				limit = {
+					is_ai = yes
+					highest_held_title_tier < tier_duchy
+				}
+				add = 24 # AI counts aren't particularly important
+			}
+			if = {
+				limit = {
+					is_ai = yes
+					highest_held_title_tier > tier_duchy
+				}
+				add = 5 # AI counts aren't particularly important
+			}
+			if = {
+				limit = {
+					is_ai = no
+				}
+				subtract = 10 # Slightly more likely for players
+			}
+			if = {
+				limit = {
+					debug_only = yes
+				}
+				subtract = 60 # To save my own sanity as I debug
+			}
+		}	
+		10000 = 0
+		800 = cdol_religion_events.0001 # Maromil in Bulgaria
+		800 = cdol_religion_events.0002 # Madeleinist in Burgundy
+		200 = cdol_religion_events.0003 # Khadimist in western Arabia. Lower odds, as way more places are eligible
+		50 = cdol_religion_events.0004 # Umayist in the steppes. It's a very big fucking place, hence the weights have been rebalanced
+		100 = cdol_religion_events.0005 # Lilityadharma
+	}
+}
+
+cdol_travelling_on_action = { # For general travelling stuff
+	trigger = {
+		is_playable_character = yes
+		is_adult = yes 
+		NOT = { has_character_flag = in_pilgrimage_event_chain }
+		#Barons don't need travel events - to avoid them bloating their court when getting add_courtier events
+		highest_held_title_tier >= tier_county
+	}
+	effect = {
+		# Invalidate travelling hostages
+		hostage_travel_invalidation_effect = yes
+		# Invalidate travelling wards
+		ward_travel_invalidation_effect = yes
+		# Invalidate travelling guardians
+		guardian_travel_invalidation_effect = yes
+	}
+	random_events = { # Make it rare - vanilla spam is already bad enough
+		chance_of_no_event = {
+			value = 85
+			if = {
+				limit = {
+					is_ai = yes
+					highest_held_title_tier < tier_duchy
+				}
+				add = 10 # AI counts aren't particularly important
+			}
+		}
+		100 = 0
+		50 = cdol_travel.0001
+		10 = cdol_travel.0002
+		20 = cdol_travel.0003
+		10 = cdol_travel.0004
+		50 = cdol_travel.0005
+		# Lysandra 
+		100 = cdol_start_scenario.1166		
+	}
+}
+
+cdol_holy_site_tracker_movement = {
+	trigger = {
+		is_playable_character = yes
+		is_adult = yes 
+		# is_female = yes # You wouldn't be introducisng Lilith into a faith as a male char anyway
+	}	
+
+	effect = {
+		cdol_holy_site_tracker_effect = yes
+	}
+}
+
+cdol_succubus_peril_invalidate_contracts = {
+	trigger = {
+		has_trait = cdol_succubus
+		OR = {
+			has_character_modifier = cdol_revelation_perils_modifier
+			any_owned_story = { type = dol_peril_succubus_story }
+		}
+	}
+	effect = {
+		every_character_task_contract = {
+			limit = {
+				NOR = {
+					has_task_contract_group = laamp_contracts_criminal_group
+					task_contract_location.county.holder = {
+						OR = {
+							rite = { dol_is_lilithist_faith_in_general = yes }
+							rite = { trait_is_virtue_rite = cdol_succubus }
+							rite = { rite_has_parameter = witchcraft_accepted }
+							cdol_is_succubus_trigger = yes
+							culture = { has_cultural_parameter = cdol_succubus_acceptance_tradition_parameter }
+						}
+					}
+				}
+			}
+			invalidate_contract = yes
+		}
+
+		if = {
+			limit = {
+				has_variable = 1025_has_contracted_recently
+				location.county = {
+					holder = {
+						OR = {
+							rite = { dol_is_lilithist_faith_in_general = yes }
+							rite = { trait_is_virtue_rite = cdol_succubus }
+							rite = { rite_has_parameter = witchcraft_accepted }
+							cdol_is_succubus_trigger = yes
+							culture = { has_cultural_parameter = cdol_succubus_acceptance_tradition_parameter }
+						}
+					}
+					OR = {	
+						rite = { dol_is_lilithist_faith_in_general = yes }
+						rite = { trait_is_virtue_rite = cdol_succubus }
+						rite = { rite_has_parameter = witchcraft_accepted }
+						culture = { has_cultural_parameter = cdol_succubus_acceptance_tradition_parameter }
+					}
+				}
+			}
+			send_interface_message = {
+				type = event_generic_good
+				title = dol_peril_contracts.good
+				custom_tooltip = dol_peril_contracts.good.tt
+				remove_variable = 1025_has_contracted_recently
+			}
+		}
+
+		if = {
+			limit = {
+				NOT = { has_variable = 1025_has_contracted_recently }
+				location.county = {
+					holder = {
+						NOR = {
+							rite = { dol_is_lilithist_faith_in_general = yes }
+							rite = { trait_is_virtue_rite = cdol_succubus }
+							rite = { rite_has_parameter = witchcraft_accepted }
+							cdol_is_succubus_trigger = yes
+							culture = { has_cultural_parameter = cdol_succubus_acceptance_tradition_parameter }
+						}
+					}
+					NOR = {
+						rite = { dol_is_lilithist_faith_in_general = yes }
+						rite = { trait_is_virtue_rite = cdol_succubus }
+						rite = { rite_has_parameter = witchcraft_accepted }
+						culture = { has_cultural_parameter = cdol_succubus_acceptance_tradition_parameter }
+					}
+				}
+			}
+			send_interface_message = {
+				type = event_generic_bad
+				title = dol_peril_contracts.bad
+				custom_tooltip = dol_peril_contracts.bad.tt
+				set_variable = 1025_has_contracted_recently
+			}
+		}
+	}
+}
+
+on_entered_diarchy = { 
+	on_actions = {
+		cdol_aspasia_diarchy_on_action
+	}
+}
+
+on_diarch_change = {
+	on_actions = {
+		cdol_aspasia_diarchy_on_action
+	}
+}
+
+cdol_aspasia_diarchy_on_action = {
+	trigger = {
+		exists = character:cdol_aspasia
+		diarch = character:cdol_aspasia
+		character:cdol_aspasia = {
+			OR = {
+				has_character_modifier = cdol_aspiration_athens_regent
+				has_character_modifier = cdol_aspiration_byzantine_regent
+			}
+		}
+	}
+
+	effect = {
+		diarch = { save_scope_as = diarch }
+		character:cdol_aspasia = { save_scope_as = aspasia }
+		if = {
+			limit = {
+				OR = { 
+					has_title = title:d_athens 
+					has_title = title:e_byzantium
+					# If exists, somehow
+					has_title = title:h_roman_empire
+					# If cleaved
+					has_title = title:h_eastern_roman_empire
+				}
+			}
+			character:cdol_aspasia = {
+				trigger_event = cdol_start_scenario.1062
+			}
+		}
+	}
+}
+
+# 0.12 LEGACIES 
+on_16th_birthday = {
+	on_actions = {
+		cdol_16th_birthday_on_action
+		cdol_16th_birthday_general_on_action
+	}
+}
+
+cdol_16th_birthday_on_action = {
+	trigger = {
+		exists = dynasty
+		# dynasty = { has_dynasty_perk = cdol_lustborn_progeny_5 }
+		dynasty.dynast = { cdol_is_succubus_trigger = yes }
+	}
+
+	events = {
+		cdol_transformation.0003
+		delay = { days = { 7 14 } } # Give them time to decide 
+		cdol_transformation.0005
+	}
+}
+
+cdol_16th_birthday_general_on_action = {
+	effect = {
+		if = {
+			limit = { NOT = { has_game_rule = cdol_humours_resonance_disabled } }
+			DOL_POD_determine_flavor_of_resonance_effect = yes
+		}
+		if = {
+			limit = {
+				is_independent_ruler = no
+				liege ?= {
+					cdol_is_succubus_trigger = yes
+					has_realm_law = ius_carnalis
+				}
+				NOT = { has_character_modifier = cdol_has_not_paid_ius_carnalis_modifier }
+			}
+			add_character_modifier = cdol_has_not_paid_ius_carnalis_modifier
+		}
+		# if = {
+			# limit = {
+				# is_independent_ruler = yes
+				# culture = { has_cultural_parameter = cdol_succubus_lords_sexual_tributary }
+				# primary_title.tier >= tier_duchy
+				# is_landed = yes
+				# cdol_is_succubus_trigger = yes
+				# NOT = { has_realm_law = ius_carnalis }
+			# }
+			# add_realm_law = ius_carnalis
+		# }
+	}
+}
+
+# 0.13
+
+cdol_outerworld_setup = {
+	trigger = {
+		has_game_rule = cdol_outerworld_enabled
+	}
+	effect = {
+		set_global_variable = {
+			name = cdol_outerworld_phase 
+			value = flag:STABLE
+		}
+		set_global_variable = {
+			name = outerworld_epicurean_phase_progress
+			value = 0
+		}
+		
+		set_global_variable = {
+			name = outerworld_stable_phase_progress
+			value = 0
+		}
+		
+		set_global_variable = {
+			name = outerworld_discord_phase_progress
+			value = 0
+		}
+		
+		set_global_variable = {
+			name = outerworld_strife_phase_progress
+			value = 0
+		}
+		
+		set_global_variable = {
+			name = outerworld_eclipse_phase_progress
+			value = 0
+		}
+		
+		set_global_variable = {
+			name = outerworld_dusk_phase_progress
+			value = 0
+		}
+		
+		set_global_variable = {
+			name = outerworld_dawn_phase_progress
+			value = 0
+		}	
+		random_list = {
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:LILITH
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:MORGAN 
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:BRISVEILLE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:SYLTHINE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:KELOVA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:ELINORIN
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:FYRELESHE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:CATORIE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:LYSELLE 
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:NESSEA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:HARELORA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:PHISTILA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:LILEVERA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:KATTYSE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:VYSORIE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:DRENVYRA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:HYRAYA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:VYELLE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:INANNA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:BRIZORA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:PHISOTH
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:THELYSS
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:ORIANA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:KARVIENE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:GWYNEVERA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:LILYNORE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:ELRINESS
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:VYLLYTH
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:DENAKI
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:HALVOL
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:AORNETH
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:REISILYN
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:RUKHAMIRS
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:LUNECLAIRE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:VENUS
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:AOIFE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:UDELTH
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:VELDREDEI
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:NINSYANA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:KYLYSTE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:ZELRITH
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:ALVRANJA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:PRISAJA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:MORRIGAN
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:XYLLYN
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:VLORA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:KELVIRA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:YSUKEA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:SOLEIVORN
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:HINAVA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:QUINE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:KRIVEIGE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:TYRENA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:VOLQUEMANE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:VESPE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:HESPE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:KLOVANYA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:VUROMERZ
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:KRENOHISE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:AZTYSE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:RHENIXI
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:LILLENNE
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:ASTRAPHIRA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:KASTORIHHI			
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:ABEKO
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:ABITO
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:AMIZO
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:BATNA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:EILO
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:IZORPO
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:PARTASAH
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:PATROTA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:PODO
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:SATRINA
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:TALTO
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:ZEFONITH
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:ZAHRIEL
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:THILTHO
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:KAKASH
+				}
+			}
+			1 = {
+				set_global_variable = {
+					name = outerworld_current_regent
+					value = flag:GYLO
+				}
+			}
+
+		}	
+	}
+}
+
+quarterly_playable_pulse = {
+	on_actions = {
+		#cdol_outerworld_phase_quarterly_on_action
+		cdol_quarterly_pulse_lysandra
+	}
+	events = { # Seed temperament, if applicable
+		cdol_start_scenario.0004
+	}
+}
+
+# cdol_outerworld_phase_quarterly_on_action = {
+	# trigger = {
+		# this = province:1.barony.county.holder
+		# has_game_rule = cdol_outerworld_enabled
+	# }
+	# effect = {
+		# province:1.barony.county.holder = {
+			# trigger_event = cdol_outerworld.0001
+		# }
+		# province:1.barony.county.holder = {
+			# trigger_event = {
+				# id = cdol_outerworld.0001
+				# months = 1
+			# }
+		# }
+		# province:1.barony.county.holder = {
+			# trigger_event = {
+				# id = cdol_outerworld.0001
+				# months = 2
+			# }
+		# }				
+	# }
+# }
+
+# yearly_global_pulse = {
+	# on_actions = {
+		# cdol_outerworld_phase_yearly_on_action	
+	# }
+# }
+# 
+# cdol_outerworld_phase_yearly_on_action = {
+	# trigger = {
+		# #exists = province:1.barony.county.holder
+		# has_game_rule = cdol_outerworld_enabled
+		# NOT = { has_global_variable = cdol_outerworld_phase_ticked }
+	# }
+	# effect = {
+		# #random_ruler = {
+			# #limit = {
+			# #	is_alive = yes
+			# #	is_adult = yes
+			# #	is_healthy = yes
+			# #	highest_held_title_tier >= tier_duchy
+			# #}
+			# #save_scope_as = scoped_ruler
+		# #}
+		# #scope:scoped_ruler = {
+			# trigger_event = cdol_outerworld.0001
+		# #}
+		# set_global_variable = cdol_outerworld_phase_ticked		
+	# }
+# }
+
+cdol_quarterly_pulse_lysandra = {
+	trigger = {
+		has_character_flag = cdol_lysandra_char
+	}
+	effect = {
+
+	}
+	random_events = {
+		chance_of_no_event = 50
+		100 = cdol_start_scenario.1166
+		100 = cdol_start_scenario.1167
+		100 = 0
+	}
+	events = {
+		cdol_start_scenario.1168
+	}
+}
+
+on_siege_completion = {
+	on_actions = {
+		auterveltin_arts_on_action
+	}
+}
+
+auterveltin_arts_on_action = {
+	effect = {
+		location = {
+			every_army_in_location = {
+				army_commander ?= {
+					if = {
+						limit = {
+							has_trait = outerworld_auterveltin_arts
+							is_commanding_army = yes
+							location.barony = scope:barony
+						}
+						add_trait_xp = {
+							trait = outerworld_auterveltin_arts
+							track = auterveltin_marauder
+							value = {
+								value = 0.2
+								add = {
+									value = martial
+									divide = 30
+								}
+							}
+						}
+					}
+					if = {
+						limit = {
+							has_trait = asena_steppe_wolf_trait
+							is_commanding_army = yes
+							location.barony = scope:barony
+						}
+						add_trait_xp = {
+							trait = asena_steppe_wolf_trait
+							value = {
+								value = 0.5
+								add = {
+									value = martial
+									divide = 15
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# 0.15 
+# Disabled with BGA - I'm not arsed enough to debug it
+# on_faith_monthly = {
+	# on_actions = {
+		# delay = { days = { 2 5 }}
+		# dol_faith_heresy_events_pulse
+	# }
+# }
+# 
+# dol_faith_heresy_events_pulse = {
+	# trigger = {
+		# fervor <= 40
+		# NOR = {
+			# has_doctrine_parameter = unreformed
+			# has_variable = current_heresy
+		# }
+		# NOT = { has_game_rule = cdol_heresy_timer_disabled }
+		# has_game_rule = cdol_game_setting_vanilla
+	# }
+# 
+	# random_events = {
+		# chance_to_happen = 25
+		# chance_of_no_event = {
+			# if = {
+				# limit = { fervor > 30 }
+				# value = 90
+			# }
+			# else_if = {
+				# limit = { fervor > 20 }
+				# value = 70
+			# }
+			# else_if = {
+				# limit = { fervor > 10 }
+				# value = 40
+			# }
+		# }
+		# 100 = cdol_religion_events.1001
+	# }
+# }
+
+carn_sex_scene_hidden = {
+	effect = {}
+}
+
+# 0.17.1.1
+## Temporarily rolled back due to reports of bugs involving domain_limit_max on PDX's end.
+# on_government_change = {
+	# on_actions = {
+		# dol_ld3_on_government_change
+	# }
+# }
+# 
+# dol_ld3_on_government_change = {
+	# trigger = {
+		# dynasty = { has_dynasty_perk = cdol_lustborn_destiny_3 }
+		# is_female = yes
+	# }
+	# effect = {
+		# #if = {
+			# #limit = { NOT = { government_has_flag = government_uses_domain_limit } }
+			# #remove_character_modifier = dol_ld3_succubus_sancta_modifier
+		# #}
+		# #if = {
+			# #limit = { government_has_flag = government_uses_domain_limit }
+			# #add_character_modifier = dol_ld3_succubus_sancta_modifier
+		# #}
+		# remove_character_modifier = dol_ld3_succubus_sancta_modifier
+		# if = {
+			# limit = { NOT = { government_has_flag = government_uses_domain_limit } }
+			# add_character_modifier = dol_ld3_succubus_sancta_modifier
+		# }
+	# }
+# }
+
+dol_important_sites_setup = {
+	effect = {
+		# Otuken Valley
+		title:c_karabalgasun = {
+			set_important_location = {
+				title = title:e_dol_gokturk
+				enter_realm_event = cdol_major_decisions.0122
+			}
+			set_important_location = {
+				title = title:h_dol_gokturk
+				enter_realm_event = cdol_major_decisions.0122
+			}
+		}
+		if = {	
+			limit = { NOT = { has_game_rule = cdol_poi_holy_site_disabled } }
+			every_province = {
+				limit = { geographical_region = cdol_lilithist_holy_sites_reference }
+				add_travel_point_of_interest = poi_lilithic_knowledge_hub
+			}
+		}
+
+		if = {
+			limit = { NOT = { has_game_rule = dol_religions_scatter_disabled } }
+			rite:cdol_tengri_umayism = { dol_religion_scatter_lilithism_effect = yes }
+			rite:cdol_leananic = { dol_religion_scatter_lilithism_effect = yes }
+			rite:cdol_hermaphrodite = { dol_religion_scatter_lilithism_effect = yes }
+			rite:dol_himedo = { dol_religion_scatter_lilithism_effect = yes }
+			rite:dol_valfreya = { dol_religion_scatter_lilithism_effect = yes }
+			rite:carnd_lilith_redrose = { dol_religion_scatter_lilithism_effect = yes }
+			rite:carnd_lilith_ebonrose = { dol_religion_scatter_lilithism_effect = yes }
+			rite:cdol_eosphoros = { dol_religion_scatter_lilithism_effect = yes }
+			rite:cdol_serpentine = { dol_religion_scatter_lilithism_effect = yes }
+			rite:cdol_khadimiyya = { dol_religion_scatter_lilithism_effect = yes }
+			rite:cdol_siddiqa = { dol_religion_scatter_lilithism_effect = yes }
+			rite:carnd_madeleinist = { dol_religion_scatter_lilithism_effect = yes }
+			rite:dol_maromil = { dol_religion_scatter_lilithism_effect = yes }
+			rite:carnd_xuansu = { dol_religion_scatter_lilithism_effect = yes }
+			rite:cdol_lilithachakra = { dol_religion_scatter_lilithism_effect = yes }
+			rite:cdol_lilitya_shaktism = { dol_religion_scatter_lilithism_effect = yes }
+		}
+	}
+}
+
+dol_asena_random_events_on_action = {
+	random_events = {
+		chance_of_no_event = {
+			value = 50
+		}
+		100 = cdol_start_scenario.1352
+		100 = cdol_start_scenario.1354
+		100 = 0
+	}
+}
+
+on_tradition_added = {
+	on_actions = {
+		dol_on_tradition_added
+	}
+}
+
+dol_on_tradition_added = {
+	effect = {
+		if = {
+			limit = { root = { has_cultural_parameter = cdol_succubus_lords_sexual_tributary } }
+			every_ruler = {
+				limit = {
+					is_landed = yes
+					culture = root
+					highest_held_title_tier >= tier_duchy
+					cdol_is_succubus_trigger = yes
+				}
+				add_realm_law = ius_carnalis
+			}
+			every_ruler = {
+				limit = {
+					is_landed = yes
+					culture = root
+					highest_held_title_tier >= tier_duchy
+					cdol_is_succubus_trigger = no
+					NOT = { has_realm_law = ius_carnalis }
+				}
+				add_realm_law = no_ius_carnalis
+			}
+		}
+	}
+}
+
+on_tradition_removed = {
+	on_actions = {
+		dol_on_tradition_removed
+	}
+}
+
+dol_on_tradition_removed = {
+	effect = {
+		if = {
+			limit = { root = { NOT = { has_cultural_parameter = cdol_succubus_lords_sexual_tributary } } }
+			every_ruler = {
+				limit = {
+					is_landed = yes
+					culture = root
+					highest_held_title_tier >= tier_duchy
+					# cdol_is_succubus_trigger = yes
+				}
+				remove_realm_law = ius_carnalis
+				remove_realm_law = no_ius_carnalis
+				every_vassal = {
+					limit = {
+						is_adult = yes
+						# Baronies are too irrelevant.
+						highest_held_title_tier >= tier_county
+						OR = {
+							has_character_modifier = cdol_has_paid_ius_carnalis_modifier
+							has_character_modifier = cdol_has_not_paid_ius_carnalis_modifier
+						}
+					}
+					remove_character_modifier = cdol_has_not_paid_ius_carnalis_modifier
+					remove_character_modifier = cdol_has_paid_ius_carnalis_modifier
+				}
+			}
+		}
+	}
+}
+
+on_vassal_change = {
+	on_actions = {
+		dol_on_vassal_change
+	}
+}
+
+dol_on_vassal_change = {
+	# Remove Submission if you're independent.
+	effect = {
+		if = {
+			limit = {
+				liege = root
+				#has_character_modifier = cdol_has_not_paid_ius_carnalis_modifier
+				scope:old_liege = { has_realm_law = ius_carnalis }
+			}
+			remove_character_modifier = cdol_has_not_paid_ius_carnalis_modifier
+			remove_character_modifier = cdol_has_paid_ius_carnalis_modifier
+		}
+
+		if = {
+			limit = {
+				liege = root
+				#has_character_modifier = cdol_has_not_paid_ius_carnalis_modifier
+				# scope:old_liege = { has_realm_law = ius_carnalis }
+				has_realm_law = ius_carnalis
+				NOT = { culture = { has_cultural_parameter = cdol_succubus_lords_sexual_tributary } }
+			}
+			remove_realm_law = ius_carnalis
+		}
+
+		if = {
+			limit = {
+				liege != root
+				liege ?= { has_realm_law = ius_carnalis }
+				NOR = {
+					has_character_modifier = cdol_has_not_paid_ius_carnalis_modifier
+					has_character_modifier = cdol_has_paid_ius_carnalis_modifier
+				}
+				primary_title.tier >= tier_county
+				liege.primary_title.tier >= tier_duchy
+			}
+			add_character_modifier = cdol_has_not_paid_ius_carnalis_modifier
+		}
+	}
+}
+
+cdol_on_title_gain_succubus_tributaries = {
+	trigger = {
+		OR = {
+			culture = { has_cultural_parameter = cdol_succubus_lords_sexual_tributary }
+			liege.culture ?= { has_cultural_parameter = cdol_succubus_lords_sexual_tributary }
+		}
+	}
+	effect = {
+		if = {
+			limit = {
+				# Add law, if you are duchy+ so that you can start sexing your counts.
+				scope:title.tier >= tier_duchy
+				NOT = { has_realm_law = ius_carnalis }
+				# is_independent_ruler = no
+				# This is rather janky - it is what it is 
+				trigger_if = {
+					limit = { 
+						is_independent_ruler = no 
+						cdol_is_succubus_trigger = no
+					}
+					liege ?= { has_realm_law = ius_carnalis }
+				}
+				trigger_else = {
+					cdol_is_succubus_trigger = yes
+				}
+			}
+			add_realm_law = ius_carnalis
+		}
+
+		if = {
+			limit = {
+				# Add requirement, for if you give a baron a county etc
+				scope:title.tier > tier_barony
+				# NOT = { has_character_modifier = cdol_has_not_paid_ius_carnalis_modifier }
+				is_independent_ruler = no
+				liege ?= { has_realm_law = ius_carnalis }
+				NOT = { has_character_modifier = cdol_has_paid_ius_carnalis_modifier }
+			}
+			add_character_modifier = cdol_has_not_paid_ius_carnalis_modifier
+		}
+	}
+}
+
+on_title_gain_inheritance = {
+	on_actions = {
+		cdol_on_title_gain_succubus_tributaries
+	}
+}
+on_title_gain_usurpation = {
+	on_actions = {
+		cdol_on_title_gain_succubus_tributaries
+	}
+}
+
+on_title_lost = {
+	on_actions = {
+		cdol_on_title_loss_succubus_tributaries
+	}
+}
+
+cdol_on_title_loss_succubus_tributaries = {
+	trigger = {
+		has_realm_law = ius_carnalis
+		primary_title.tier < tier_duchy
+	}
+	effect = {
+		remove_realm_law = ius_carnalis
+	}
+}
+
+on_became_house_head = {
+	on_actions = {
+		dol_tgp_on_became_house_head
+	}
+}
+
+dol_tgp_on_became_house_head = {
+	trigger = {
+		house ?= { has_house_aspiration_parameter = aspect_of_lust }
+	}
+	effect = {
+		house ?= {
+			if = {
+				limit = {
+					any_house_member = { has_character_modifier = cdol_tgp_libidinist_aspect }
+				}
+				every_house_member = {
+					limit = {
+						has_character_modifier = cdol_tgp_libidinist_aspect
+					}
+					remove_character_modifier = cdol_tgp_libidinist_aspect
+				}
+			}
+
+			house_head ?= {
+				remove_character_modifier = cdol_tgp_libidinist_aspect
+				add_character_modifier = cdol_tgp_libidinist_aspect
+			}
+		}
+	}
+}
+
+on_house_aspiration_changed = {
+	on_actions = {
+		dol_tgp_on_house_aspiration_changed
+	}	
+}
+
+dol_tgp_on_house_aspiration_changed = {
+    effect = {
+    	#####################
+    	# Mandala Government
+    	#####################
+    	if = {
+    		limit = { government_has_flag = government_is_mandala }
+	    	#Give or update the Creator modifier
+	    	if = {
+	    		limit = {
+	    			NOT = { house = { has_house_aspiration_parameter = aspect_of_lust } }
+	    			is_house_head = yes
+	    		}
+	    		#Save what we gained so far so we can add it to the refreshed variable
+	    		if = {
+	    			limit = { has_character_modifier = cdol_tgp_libidinist_aspect }
+	    			remove_character_modifier = cdol_tgp_libidinist_aspect
+	    		}
+	    	}
+	    	if = {
+	    		limit = {
+	    			house = { has_house_aspiration_parameter = aspect_of_lust }
+	    			is_house_head = yes
+	    		}
+	    		#Save what we gained so far so we can add it to the refreshed variable
+	    		if = {
+	    			limit = { NOT = { has_character_modifier = cdol_tgp_libidinist_aspect } }
+	    			add_character_modifier = cdol_tgp_libidinist_aspect
+	    		}
+	    	}
+	    	#Just started on this track
+	    	if = {
+	    		limit = {
+	    			house = { has_house_aspiration_parameter = aspect_of_lust_01 }
+	    		}
+	    		create_character_memory = { type = picked_lust_aspect_memory }
+	    	}
+    	}
+	}
+}
+
+on_house_aspiration_upgraded = {
+	on_actions = {
+		dol_tgp_on_house_aspiration_upgraded
+	}
+}
+
+dol_tgp_on_house_aspiration_upgraded = {
+	effect = {
+		#####################
+    	# Mandala Government
+    	#####################
+		if = {
+			limit = { government_has_flag = government_is_mandala }
+			#Completion memory
+			if = {
+				limit = {
+					house = { has_house_aspiration_parameter = aspect_of_lust_05 }
+				}
+				if = {
+					limit = {
+						house = { has_house_aspiration_parameter = aspect_of_lust_05 }
+					}
+					create_character_memory = { type = completed_lust_aspect_memory }
+				}
+			}
+			#Upgrade memory
+			else_if = {
+				limit = {
+					NOT = {
+						house = { has_house_aspiration_parameter = aspect_of_lust_01 }
+					}
+				}
+				if = {
+					limit = {
+						house = { has_house_aspiration_parameter = aspect_of_lust }
+					}
+					create_character_memory = { type = upgraded_lust_aspect_memory }
+				}
+			}
+
+			if = {
+				limit = {
+					has_character_modifier = cdol_tgp_libidinist_aspect
+				}
+				# Refresh
+				remove_character_modifier = cdol_tgp_libidinist_aspect
+				add_character_modifier = cdol_tgp_libidinist_aspect
+			}
+		}
+	}
+}
+
+# Experimental???
+on_war_started = {
+	on_actions = {
+		dol_wasteland_war_on_action
+	}
+}
+
+dol_wasteland_war_on_action = {
+	trigger = {
+		OR = {
+			scope:attacker = { has_trait = dol_wasteland }
+			scope:defender = { has_trait = dol_wasteland }
+		}
+	}
+	effect = {
+		scope:defender = {
+			send_interface_message = {
+				type = event_war_invalidated
+				title = END_WAR_INVALIDATED_MESSAGE_TITLE
+				desc = END_WAR_INVALIDATED_MESSAGE_DESC
+				left_icon = scope:attacker
+				right_icon = scope:defender
+			}
+			every_character_war = {
+				limit = {
+					scope:attacker = { has_trait = dol_wasteland }
+				}
+				end_war = white_peace
+			}
+		}
+		scope:attacker = {
+			send_interface_message = {
+				type = event_war_invalidated
+				title = END_WAR_INVALIDATED_MESSAGE_TITLE
+				desc = END_WAR_INVALIDATED_MESSAGE_DESC
+				left_icon = scope:attacker
+				right_icon = scope:defender
+			}
+			every_character_war = {
+				limit = {
+					scope:defender = { has_trait = dol_wasteland }
+				}
+				end_war = white_peace
+			}
+			add_truce_both_ways = {
+				character = scope:defender
+				years = 999
+				name = wasteland_truce
+			}
+		}
+	}
+}

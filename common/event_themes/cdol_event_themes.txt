@@ -1,0 +1,90 @@
+﻿@generic_event_theme_sound = "event:/SFX/Events/Themes/sfx_event_theme_type_generic"
+
+cdol_succubus = {
+	icon = {
+		reference = "gfx/interface/icons/event_types/type_cdol_succubus.dds"
+	}
+	header_background = {
+		reference = "gfx/interface/window_event/event_header_purple.dds"
+	}
+	sound = {
+		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_seduction"
+	}
+	background = { # Landless Adventurer
+		trigger = { government_has_flag = government_is_landless_adventurer }
+		reference = ep3_relaxing_tent
+	}
+	background = {
+		reference = relaxing_room
+	}
+}
+
+cdol_demonology = {
+	icon = {
+		reference = "gfx/interface/icons/event_types/type_cdol_demonology.dds"
+	}
+	header_background = {
+		reference = "gfx/interface/window_event/event_header_deep_red.dds"
+	}
+	sound = {
+		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_learning"
+	}
+	background = { # Landless Adventurer
+		trigger = { government_has_flag = government_is_landless_adventurer }
+		reference = ep3_relaxing_tent
+	}
+	background = {
+		reference = study
+	}
+}
+
+dol_ntls = {
+	icon = {
+		reference = "gfx/interface/icons/event_types/type_dol_ntls.dds"
+	}
+	header_background = {
+		reference = "gfx/interface/window_event/event_header_sharp_blue.dds"
+	}
+	sound = {
+		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_learning"
+	}
+	background = { # Landless Adventurer
+		trigger = { government_has_flag = government_is_landless_adventurer }
+		reference = ep3_relaxing_tent
+	}
+	background = {
+		reference = study
+	}
+}
+
+dol_colonization = {
+	icon = {
+		reference = "gfx/interface/icons/event_types/type_journey.dds"
+	}
+	header_background = {
+		reference = "gfx/interface/window_event/event_header_yellow.dds"
+	}
+	sound = {
+		reference = "event:/DLC/EP2/SFX/Events/Travel/ep2_evn_travel_end_neutral"
+	}
+	background = {
+		# remember to save location as background_wilderness_scope
+		reference = wilderness_scope
+	}
+}
+
+dol_spatioquake = {
+	icon = {
+		reference = "gfx/interface/icons/event_types/type_dol_spatioquake.dds"
+	}
+	header_background = {
+		reference = "gfx/interface/window_event/event_header_sharp_darkpurple.dds"
+	}
+	sound = {
+		reference = "event:/DLC/EP2/SFX/Events/Travel/ep2_evn_travel_end_neutral"
+	}
+	background = {
+		# remember to save location as background_wilderness_scope
+		reference = wilderness_scope
+	}
+}

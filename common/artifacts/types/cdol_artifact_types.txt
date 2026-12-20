@@ -1,0 +1,112 @@
+﻿cdol_succubus_lock_hair = {
+	slot = miscellaneous
+	required_features = { generic_material_cloth decoration_pattern }
+}
+
+## Books
+#cdol_succubus_genealogy_book = {
+	#slot = miscellaneous
+	#optional_features = { book_subject book_cover_material book_topic book_title book_decoration decoration_pattern generic_material_wood #decoration_material_gem decoration_material_inlay_HSB }
+#} 
+
+cdol_succubus_horns = {
+	slot = wall_small
+	optional_features = { animal_trinket_type } 
+}
+
+cdol_succubus_horn_throne = { # Special historical thrones, such as Solomon's or Charlemagne's, do not enforce the material requirements due to their unique construction.
+	slot = throne
+	optional_features = { generic_material_wood generic_material_cloth }
+}
+
+cdol_dildo = {
+	slot = miscellaneous
+	optional_features = { generic_material_cloth decoration_pattern }
+}
+
+cdol_horn_powder = {
+	slot = miscellaneous
+	optional_features = { book_subject book_cover_material book_topic book_title book_decoration decoration_pattern generic_material_wood decoration_material_gem decoration_material_inlay_HSB }
+	can_reforge = no
+}
+
+cdol_miscellaneous = {
+	slot = miscellaneous
+	optional_features = { book_subject book_cover_material book_topic book_title book_decoration decoration_pattern generic_material_wood decoration_material_gem decoration_material_inlay_HSB }
+	can_reforge = no
+}
+
+cdol_hermaphroditus_herma = {
+	slot = miscellaneous
+}
+
+cdol_succubus_auterveltin_heart = { 
+	slot = miscellaneous
+}
+
+cdol_succubus_weapon = {
+	slot = primary_armament
+	optional_features = {
+		# General decorations:
+		decoration_pattern decoration_material_inlay decoration_material_inlay_HSB decoration_material_wire
+	}	
+}
+
+cdol_succubus_regalia = {
+	slot = regalia
+	optional_features = {
+		# Core regalia components:
+		regalia_scepter regalia_clothes regalia_accessory
+
+		# Necessary regalia materials:	
+		decoration_material_wire # Base material for the scepter and accessory
+		decoration_material_gem # Gems decorating the scepter and accessory
+		generic_material_cloth # Base textile for the robe/cape.
+		decoration_material_embroidery # Thread for embroidering the robe/cape.
+	}
+}
+
+cdol_succubus_armor = {
+	slot = armor
+	required_features = { armor_material generic_material_cloth armor_helmet } 
+	optional_features = {
+		# Armor-specific
+		armor_decoration
+		# General decorations
+		decoration_pattern decoration_material_inlay decoration_material_wire armor_property
+	}	
+}
+
+cdol_succubus_helmet = {
+	slot = helmet
+	required_features = { crown_decoration decoration_material_wire }
+	optional_features = { decoration_material_gem }	
+}
+
+cdol_succubus_book = {
+	slot = journal
+	optional_features = { book_topic book_title book_decoration decoration_pattern generic_material_wood decoration_material_gem decoration_material_inlay_HSB }
+}
+
+cdol_succubus_pedestal = { 
+	slot = pedestal
+}
+
+# 0.18.6...?
+dol_artifact_augment = {
+	slot = miscellaneous
+	can_reforge = no
+	default_visuals = artifact_augment_generic
+}
+
+# Regular ass clothing
+dol_armor_clothing = {
+	slot = armor
+	required_features = { generic_material_cloth } 
+	optional_features = {
+		# Armor-specific
+		armor_decoration armor_material armor_helmet
+		# General decorations
+		decoration_pattern decoration_material_inlay decoration_material_wire armor_property
+	}
+}

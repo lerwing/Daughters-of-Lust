@@ -1,0 +1,23 @@
+﻿# From Medieval Matriarchs and Sappho's Daughter, mostly
+## You shouldn't normally see/use any of these during a normal CDOL gameplay if neither are active. They are here for error suppression.
+
+mz_matriarchy_modifier = {
+	icon = mz_matriarch_positive
+	opinion_of_female_rulers = 10
+}
+
+mz_ep3_matriarchy_admin_modifier = {
+	icon = mz_matriarch_positive
+}
+
+sd_matriarchy_modifier = {
+	icon = sd_matriarch_positive
+	opinion_of_female_rulers = 10
+}
+
+# This isn't a compatibility thing, but I'm lazy.
+dol_ld3_succubus_sancta_modifier = {
+	icon = stewardship_positive
+	#hide_effects = yes
+	domain_limit_max = 1
+}

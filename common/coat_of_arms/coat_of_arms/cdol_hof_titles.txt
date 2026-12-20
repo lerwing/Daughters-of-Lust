@@ -1,0 +1,41 @@
+﻿d_eosphoros_cult ={
+	pattern="pattern_solid.dds"
+	color1=blue
+	color2=white
+	colored_emblem={
+		color1=yellow_light
+		color2=white
+		texture="ce_religion_custom_faith_4.dds"
+		instance={
+			scale={ 0.720000 0.720000 }
+		}
+	}
+}
+
+d_serpentine_order ={
+	pattern="pattern_solid.dds"
+	color1=black
+	color2=white
+	colored_emblem={
+		color1=white
+		color2=yellow_light
+		color3=red
+		texture="ce_snake.dds"
+		instance={
+			scale={ 0.950000 0.950000 }
+		}
+	}
+}
+
+d_lilityadharma_sangha ={
+	pattern="pattern_solid.dds"
+	color1=purple
+	color2=white
+	colored_emblem={
+		color1=white
+		texture="ce_religion_buddhism_generic.dds"
+		instance={
+			scale={ 0.950000 0.950000 }
+		}
+	}
+}

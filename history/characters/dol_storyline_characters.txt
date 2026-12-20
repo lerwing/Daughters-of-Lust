@@ -1,0 +1,326 @@
+﻿# 
+## Korie Archelys 
+dynamic_autervelt_korie = {
+	name = "dynamic_autervelt_korie_name"
+	dna = "template_korie"
+	female = yes
+	rite = "carnd_lilith_redrose"
+	culture = "primeval_lilithic"
+	trait = education_learning_3
+	trait = beauty_good_2
+	trait = honest
+	trait = calm
+	trait = gregarious
+	# stats don't really matter - it's a template
+	learning = 5
+	diplomacy = 7
+	martial = 3
+	intrigue = 4
+	stewardship = 2
+	1.1.1 = {
+		birth = "1.1.1"
+	}
+	1.1.2 = {
+		death = "1.1.2"
+	}
+}
+
+dynamic_autervelt_lyske = {
+	name = "dynamic_autervelt_lyske_name"
+	dna = "template_lyske"
+	female = yes
+	rite = "carnd_lilith_redrose"
+	culture = "primeval_lilithic"
+	trait = education_learning_3
+	trait = beauty_good_2
+	trait = honest
+	trait = calm
+	trait = gregarious
+	# stats don't really matter - it's a template
+	learning = 5
+	diplomacy = 7
+	martial = 3
+	intrigue = 4
+	stewardship = 2
+	1.1.1 = {
+		birth = "1.1.1"
+	}
+	1.1.2 = {
+		death = "1.1.2"
+	}
+}
+
+# here to set a founder for the Archelys house
+dynamic_autervelt_arkeris = {
+	name = "dynamic_autervelt_arkeris_name"
+	dna = "template_korie"
+	dynasty_house = house_archelys
+	female = yes
+	rite = "carnd_madeleinist"
+	culture = "primeval_lilithic"
+	# stats don't really matter - it's a template
+	learning = 5
+	diplomacy = 7
+	martial = 3
+	intrigue = 4
+	stewardship = 2
+	1.1.1 = {
+		birth = "1.1.1"
+	}
+	25.1.1 = {
+		death = { death_reason = death_outerworld_returned }
+	}
+}
+
+# Founder for the main Auterveltin house
+dynamic_autervelt_autia = {
+	name = "dynamic_autervelt_autia_name"
+	dna = "template_korie"
+	dynasty = dol_auterveltin
+	female = yes
+	rite = "carnd_lilith_redrose"
+	culture = "primeval_lilithic"
+	# stats don't really matter - it's a template
+	learning = 5
+	diplomacy = 7
+	martial = 3
+	intrigue = 4
+	stewardship = 2
+	1.1.1 = {
+		birth = "1.1.1"
+	}
+	25.1.1 = {
+		death = { death_reason = death_outerworld_returned }
+	}
+}
+
+dynamic_autervelt_lilja = {
+	name = "dynamic_autervelt_lilja_name"
+	dna = "template_korie"
+	dynasty_house = house_snjolilje
+	female = yes
+	rite = "dol_valfreya"
+	culture = "primeval_lilithic"
+	# stats don't really matter - it's a template
+	learning = 5
+	diplomacy = 7
+	martial = 3
+	intrigue = 4
+	stewardship = 2
+	1.1.1 = {
+		birth = "1.1.1"
+	}
+	25.1.1 = {
+		death = { death_reason = death_outerworld_returned }
+	}
+}
+
+dynamic_autervelt_lysithea = {
+	name = "dynamic_autervelt_lysithea_name"
+	dna = "template_korie"
+	dynasty_house = house_terra_dominica
+	female = yes
+	rite = "cdol_eosphoros"
+	culture = "primeval_lilithic"
+	# stats don't really matter - it's a template
+	learning = 5
+	diplomacy = 7
+	martial = 3
+	intrigue = 4
+	stewardship = 2
+	1.1.1 = {
+		birth = "1.1.1"
+	}
+	25.1.1 = {
+		death = { death_reason = death_outerworld_returned }
+	}
+}
+
+dynamic_autervelt_zorya = {
+	name = "dynamic_autervelt_zorya_name"
+	dna = "template_korie"
+	dynasty_house = house_terra_dominica
+	female = yes
+	rite = "carnd_lilith_ebonrose"
+	culture = "primeval_lilithic"
+	# stats don't really matter - it's a template
+	learning = 5
+	diplomacy = 7
+	martial = 3
+	intrigue = 4
+	stewardship = 2
+	1.1.1 = {
+		birth = "1.1.1"
+	}
+	25.1.1 = {
+		death = { death_reason = death_outerworld_returned }
+	}
+}
+
+dynamic_autervelt_dihya = {
+	name = "dynamic_autervelt_dihya_name"
+	dna = "template_korie"
+	dynasty_house = house_rimalid
+	female = yes
+	rite = "carnd_lilith_ebonrose"
+	culture = "primeval_lilithic"
+	# stats don't really matter - it's a template
+	learning = 5
+	diplomacy = 7
+	martial = 3
+	intrigue = 4
+	stewardship = 2
+	1.1.1 = {
+		birth = "1.1.1"
+	}
+	25.1.1 = {
+		death = { death_reason = death_outerworld_returned }
+	}
+}
+
+dynamic_autervelt_hawwah = {
+	name = "dynamic_autervelt_hawwah_name"
+	dna = "template_korie"
+	dynasty_house = house_edinnu
+	female = yes
+	rite = "carnd_lilith_redrose"
+	culture = "primeval_lilithic"
+	# stats don't really matter - it's a template
+	learning = 5
+	diplomacy = 7
+	martial = 3
+	intrigue = 4
+	stewardship = 2
+	1.1.1 = {
+		birth = "1.1.1"
+	}
+	25.1.1 = {
+		death = { death_reason = death_outerworld_returned }
+	}
+}
+
+dynamic_autervelt_rati = {
+	name = "dynamic_autervelt_rati_name"
+	dna = "template_korie"
+	dynasty_house = house_aryavij
+	female = yes
+	rite = "cdol_lilithachakra"
+	culture = "primeval_lilithic"
+	# stats don't really matter - it's a template
+	learning = 5
+	diplomacy = 7
+	martial = 3
+	intrigue = 4
+	stewardship = 2
+	1.1.1 = {
+		birth = "1.1.1"
+	}
+	25.1.1 = {
+		death = { death_reason = death_outerworld_returned }
+	}
+}
+
+dynamic_autervelt_aigerim = {
+	name = "dynamic_autervelt_aigerim_name"
+	dna = "template_korie"
+	dynasty_house = house_sarikiz
+	female = yes
+	rite = "cdol_tengri_umayism"
+	culture = "primeval_lilithic"
+	# stats don't really matter - it's a template
+	learning = 5
+	diplomacy = 7
+	martial = 3
+	intrigue = 4
+	stewardship = 2
+	1.1.1 = {
+		birth = "1.1.1"
+	}
+	25.1.1 = {
+		death = { death_reason = death_outerworld_returned }
+	}
+}
+
+dynamic_autervelt_altan = {
+	name = "dynamic_autervelt_altan_name"
+	dna = "template_korie"
+	dynasty_house = house_sybiri
+	female = yes
+	rite = "cdol_tengri_umayism"
+	culture = "primeval_lilithic"
+	# stats don't really matter - it's a template
+	learning = 5
+	diplomacy = 7
+	martial = 3
+	intrigue = 4
+	stewardship = 2
+	1.1.1 = {
+		birth = "1.1.1"
+	}
+	25.1.1 = {
+		death = { death_reason = death_outerworld_returned }
+	}
+}
+
+dynamic_autervelt_sunu = {
+	name = "dynamic_autervelt_sunu_name"
+	dna = "template_korie"
+	dynasty_house = house_baihezu
+	female = yes
+	rite = "carnd_xuansu"
+	culture = "primeval_lilithic"
+	# stats don't really matter - it's a template
+	learning = 5
+	diplomacy = 7
+	martial = 3
+	intrigue = 4
+	stewardship = 2
+	1.1.1 = {
+		birth = "1.1.1"
+	}
+	25.1.1 = {
+		death = { death_reason = death_outerworld_returned }
+	}
+}
+
+dynamic_autervelt_uzume = {
+	name = "dynamic_autervelt_uzume_name"
+	dna = "template_korie"
+	dynasty_house = house_amanoyuri
+	female = yes
+	rite = "dol_himedo"
+	culture = "primeval_lilithic"
+	# stats don't really matter - it's a template
+	learning = 5
+	diplomacy = 7
+	martial = 3
+	intrigue = 4
+	stewardship = 2
+	1.1.1 = {
+		birth = "1.1.1"
+	}
+	25.1.1 = {
+		death = { death_reason = death_outerworld_returned }
+	}
+}
+
+dynamic_autervelt_nagarani = {
+	name = "dynamic_autervelt_nagarani_name"
+	dna = "template_korie"
+	dynasty_house = house_suvarna
+	female = yes
+	rite = "cdol_lilitya_shaktism"
+	culture = "primeval_lilithic"
+	# stats don't really matter - it's a template
+	learning = 5
+	diplomacy = 7
+	martial = 3
+	intrigue = 4
+	stewardship = 2
+	1.1.1 = {
+		birth = "1.1.1"
+	}
+	25.1.1 = {
+		death = { death_reason = death_outerworld_returned }
+	}
+}

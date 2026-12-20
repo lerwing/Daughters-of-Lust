@@ -1,0 +1,41 @@
+﻿carnm_ethos_erotic = {
+	type = ethos
+
+	parameters = {
+		lustful_trait_more_common = yes
+		carnm_lewd_trait_bonuses = yes
+	}
+    
+	character_modifier = {
+		health = 0.25
+		fertility = 0.2
+        attraction_opinion = 20
+		max_seduce_schemes_add = 1
+		max_personal_schemes_add = 1
+        ai_sociability = medium_positive_ai_value
+        ai_amenity_target_baseline = 0.1
+	}
+
+	ai_will_do = {
+		value = 1
+		if = {
+			limit = {
+				scope:character = {
+					NOT = { has_trait = lustful }
+				}
+			}
+			multiply = 0
+		}
+		if = {
+			limit = {
+				scope:character = {
+					OR = {
+						cdol_is_succubus_trigger = yes
+						dol_ntls_is_fox_spirit_trigger = yes
+					}
+				}
+			}
+			add = 1
+		}
+	}
+}

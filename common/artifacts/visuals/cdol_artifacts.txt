@@ -1,0 +1,165 @@
+﻿succubus_cheese = {
+	icon = "artefact_icons_mystifying_cheese.dds"
+	asset = ep1_western_pouch_basic_01_a_entity
+}
+
+succubus_horn = {
+	icon = "artifact_icons_succubus_horn.dds"
+	asset = ep1_generic_trophy_aurochs_01_a_entity
+}
+
+succubus_horn_throne = {
+	icon = "artifact_unique_succubus_horn_throne.dds"
+	asset = ep1_mediterranean_throne_basic_01_a_entity
+}
+
+succubus_ivory_instrument = {
+	icon = "artifact_icons_succubus_ivory_instrument.dds"
+	asset = ep3_hydraulic_organ_01_a_entity
+}
+
+succubus_ivory_dildo = {
+	icon = "artifact_icons_ivory_dildo.dds"
+	asset = ep1_western_pouch_basic_01_a_entity
+}
+
+succubus_apple = {
+	icon = "artefact_icons_eden_apple.dds"
+	asset = ep1_western_pouch_basic_01_a_entity
+}
+
+hermaphroditus_herma = {
+	icon = "artifact_aphroditus_herma.dds"
+	asset = ep1_western_pouch_basic_01_a_entity
+}
+
+succubus_icecream = {
+	icon = "artifact_mystifying_sushan.dds"
+	asset = ep1_western_pouch_basic_01_a_entity
+}
+
+succubus_auterveltin_heart = {
+	icon = "succubus_auterveltin_heart.dds"
+	asset = ep1_western_pouch_basic_01_a_entity
+}
+
+succubus_arc_en_ciel = { # Longsword
+	icon = {
+		reference = succubus_arc_en_ciel.dds
+	}
+	asset = {
+		reference = ep2_western_longsword_01_a_portrait_entity
+	}
+	asset = {
+		reference = ep2_western_longsword_01_b_portrait_entity
+	}
+}
+
+succubus_nordljoss = { # Longsword
+	icon = {
+		reference = succubus_nordljoss.dds
+	}
+	asset = {
+		reference = ep2_western_longsword_01_a_portrait_entity
+	}
+	asset = {
+		reference = ep2_western_longsword_01_b_portrait_entity
+	}
+}
+
+succubus_serpent_venom = {
+	icon = "succubus_serpent_venom.dds"
+	asset = ep1_western_pouch_basic_01_a_entity
+}
+
+dol_crown_sheba = {
+	icon = "artifact_crown_sheba.dds"
+	# Placeholder - I can't 3D model for shit
+	asset = male_headgear_secular_byzantine_imperial_01_artifact_entity
+}
+
+succubus_artifact_medallion = {
+	icon = "artifact_medallion.dds"
+	asset = ep1_western_pouch_basic_01_a_entity
+}
+
+succubus_wax_seal = {
+	icon = "artifact_lustborne_seal.dds"
+	asset = ep1_generic_jewelry_01_a_entity 
+}
+
+succubus_panoplia = {
+	icon = "artifact_panoplia.dds"
+	# Used a Persian/Scythian model armor for reference here.
+	asset = m_clothes_sec_fp3_iranian_war_nob_01_entity
+}
+
+succubus_diamond = {
+	default_type = pedestal
+	icon = "artifact_dol_unique_diamond.dds"
+	pedestal = "tall_pillow"
+	asset = ep1_generic_diamond_massive_01_a_entity
+}
+
+# 0.16
+succubus_yogurt = {
+	icon = "artifact_mystifying_yogurt.dds"
+	asset = ep1_western_pouch_basic_01_a_entity
+}
+
+succubus_kumis = {
+	icon = "artifact_mystifying_kumis.dds"
+	asset = ep1_western_pouch_basic_01_a_entity
+}
+
+# 0.17
+taniniver_fang = {
+	icon = "artifact_tusk.dds"
+	asset = ep1_generic_animal_hide_small_01_a_entity
+}
+
+#0.18.6...?
+artifact_augment_stewardship = {
+	icon = "artifact_augment_stewardship.dds"
+	asset = ep1_western_pouch_basic_01_a_entity
+}
+
+artifact_augment_diplomacy = {
+	icon = "artifact_augment_diplomacy.dds"
+	asset = ep1_western_pouch_basic_01_a_entity
+}
+
+artifact_augment_intrigue = {
+	icon = "artifact_augment_intrigue.dds"
+	asset = ep1_western_pouch_basic_01_a_entity
+}
+
+artifact_augment_learning = {
+	icon = "artifact_augment_learning.dds"
+	asset = ep1_western_pouch_basic_01_a_entity
+}
+
+artifact_augment_martial = {
+	icon = "artifact_augment_martial.dds"
+	asset = ep1_western_pouch_basic_01_a_entity
+}
+
+artifact_augment_prowess = {
+	icon = "artifact_augment_prowess.dds"
+	asset = ep1_western_pouch_basic_01_a_entity
+}
+
+artifact_augment_generic = {
+	icon = "artifact_augment_generic.dds"
+	asset = ep1_western_pouch_basic_01_a_entity
+}
+
+artifact_augment_special = {
+	icon = "artifact_augment_special.dds"
+	asset = ep1_western_pouch_basic_01_a_entity
+}
+
+artifact_spatioquake_capacitor = {
+	icon = "dol_spatioquake_capacitor.dds"
+	asset = ep1_western_pouch_basic_01_a_entity
+}

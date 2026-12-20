@@ -1,0 +1,122 @@
+﻿
+cdol_demoness_skin = {
+
+	usage = game
+
+	cdol_demoness_skin = {
+
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = demon
+				template = demon
+				value = 1.0
+			}
+		}
+		weight = {
+			base = 0
+			modifier = { 
+				add = 200
+				cdol_is_succubus_trigger = yes
+				has_character_flag = cdol_skin_equipped
+			}
+		}
+	}
+}
+
+cdol_dunmer_skin = {
+
+	usage = game
+
+	cdol_dunmer_skin = {
+
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = demon
+				template = dunmer
+				value = 1.0
+			}
+		}
+		weight = {
+			base = 0
+			modifier = { 
+				add = 200
+				cdol_is_succubus_trigger = yes
+				has_character_flag = cdol_skin_alt_equipped
+			}
+		}
+	}
+}
+
+cdol_ogre_skin = {
+
+	usage = game
+
+	cdol_ogre_skin = {
+
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = demon
+				template = ogre
+				value = 1.0
+			}
+		}
+		weight = {
+			base = 0
+			modifier = { 
+				add = 200
+				cdol_is_succubus_trigger = yes
+				has_character_flag = cdol_skin_alt2_equipped
+			}
+		}
+	}
+}
+
+cdol_custom_lemuel = {
+
+	#usage = game
+
+	cdol_custom_lemuel = {
+
+		dna_modifiers = {
+			color = {
+				gene = hair_color
+				mode = replace
+
+				x = 1.0
+				y = 1.0
+			}			
+
+            # accessory = {
+                # mode = add				
+                # gene = pod_halo_gene
+                # template = halo
+                # value = 1.0
+            # }	
+
+			morph = {
+				mode = add
+				gene = demon
+				template = lemuel
+				value = 1.0
+			}            		
+		}	
+		#dna_modifiers = {
+		#	morph = {
+		#		mode = add
+		#		gene = demon
+		#		template = lemuel
+		#		value = 1.0
+		#	}
+		#}
+		weight = {
+			base = 0
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_custom_lemuel
+			}
+		}
+	}
+}

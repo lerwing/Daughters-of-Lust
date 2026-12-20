@@ -1,0 +1,388 @@
+﻿CustomMapModeLegends_CDOL = {
+	name = "custom_map_mode_legends_CDOL"
+}
+types CustomMapModeLegendsTypes {
+	type CustomMapModeLegends_CDOL = window {
+		name = "custom_map_mode_legends_CDOL"
+		visible = "[IsMapMode('cdol_mapmode')]"
+		layer = hud_layer
+		parentanchor = bottom|right
+		allow_outside = yes
+		position = {20 -50}
+		size = {100 100}
+		flowcontainer = {
+			parentanchor = top|hcenter
+			direction = vertical
+			ignoreinvisible = yes
+			min_width = 120
+			# margin_left = 10
+			# margin_bottom = 10
+			# margin_top = -12
+			# margin_right = 10
+
+			state = {
+				name = _show
+				using = Animation_FadeIn_Standard
+			}
+
+			state = {
+				name = _hide
+				using = Animation_FadeOut_Standard
+			}
+
+			background = {
+				using = Background_Area_Dark
+				margin = { 10 10 }
+				margin_top = 5
+				color = { 0.15 0.15 0.15 0.75 }
+			}
+
+			text_single = {
+				parentanchor = hcenter
+				text = "CDOL_MAP_LEGEND"
+			}
+
+			flowcontainer = {
+				direction = vertical
+				spacing = 20
+				margin_bottom = 10
+				widget = {
+					hbox = {
+						icon = {
+							texture = "gfx/interface/colors/white.dds"
+							size = { 8 8 }
+							color = { 0.45 0.05 0.55 1 } 
+						}
+						spacing = 5
+						text_single = {
+							margin_top = -6
+							align = center
+							text = "CDOL_HIDDEN_TT"
+						}
+						expand = {}
+					}
+				}
+				widget = {
+					hbox = {
+						icon = {
+							texture = "gfx/interface/colors/white.dds"
+							size = { 8 8 }
+							color = { 0.65 0.06 0.06 1 }
+						}
+						spacing = 5
+						text_single = {
+							margin_top = -6
+							align = center
+							text = "CDOL_PUBLIC_TT"
+						}
+						expand = {}
+					}
+				}
+				widget = {
+					hbox = {
+						icon = {
+							texture = "gfx/interface/colors/white.dds"
+							size = { 8 8 }
+							color = { 0.05 0.94 0.99 1 }
+						}
+						spacing = 5
+						text_single = {
+							margin_top = -6
+							align = center
+							text = "CDOL_PRESENCE_TT"
+						}
+						expand = {}
+					}
+				}
+				widget = {
+					hbox = {
+						icon = {
+							texture = "gfx/interface/colors/white.dds"
+							size = { 8 8 }
+							color = { 0.65 0.65 0.65 1 }
+						}
+						spacing = 5
+						text_single = {
+							margin_top = -6
+							align = center
+							text = "CDOL_NOT_TT"
+						}
+						expand = {}
+					}
+				}
+			}
+		}
+	}
+
+	type CustomMapModeLegends_Expeditions = window {
+		name = "custom_map_mode_legends_Expeditions"
+		visible = "[IsMapMode('cdol_expeditions_mapmode')]"
+		layer = hud_layer
+		parentanchor = bottom|left
+		allow_outside = yes
+		position = {75 5}
+		size = {100 100}
+		flowcontainer = {
+			parentanchor = top|hcenter
+			direction = vertical
+			ignoreinvisible = yes
+			min_width = 140
+			# margin_left = 10
+			# margin_bottom = 10
+			# margin_top = -12
+			# margin_right = 10
+
+			state = {
+				name = _show
+				using = Animation_FadeIn_Standard
+			}
+
+			state = {
+				name = _hide
+				using = Animation_FadeOut_Standard
+			}
+
+			background = {
+				using = Background_Area_Dark
+				margin = { 10 10 }
+				margin_top = 5
+				color = { 0.15 0.15 0.15 0.75 }
+			}
+
+			text_single = {
+				parentanchor = hcenter
+				text = "CDOL_MAP_LEGEND"
+			}
+
+			flowcontainer = {
+				direction = vertical
+				spacing = 20
+				margin_bottom = 10
+				widget = {
+					hbox = {
+						icon = {
+							texture = "gfx/interface/colors/white.dds"
+							size = { 8 8 }
+							color = { 0.45 0.05 0.55 1 } 
+						}
+						spacing = 5
+						text_single = {
+							margin_top = -6
+							align = center
+							text = "DOL_EXPEDITIONS_PERMANENT"
+						}
+						expand = {}
+					}
+				}
+				widget = {
+					hbox = {
+						icon = {
+							texture = "gfx/interface/colors/white.dds"
+							size = { 8 8 }
+							color = { 0.87 0.72 0.10 1 }
+						}
+						spacing = 5
+						text_single = {
+							margin_top = -6
+							align = center
+							text = "DOL_EXPEDITIONS_AVAILABLE"
+						}
+						expand = {}
+					}
+				}
+				widget = {
+					hbox = {
+						icon = {
+							texture = "gfx/interface/colors/white.dds"
+							size = { 8 8 }
+							color = { 0.65 0.06 0.06 1 }
+						}
+						spacing = 5
+						text_single = {
+							margin_top = -6
+							align = center
+							text = "DOL_EXPEDITIONS_COOLDOWN"
+						}
+						expand = {}
+					}
+				}				
+				widget = {
+					hbox = {
+						icon = {
+							texture = "gfx/interface/colors/white.dds"
+							size = { 8 8 }
+							color = { 0.03 0.03 0.03 1 }
+						}
+						spacing = 5
+						text_single = {
+							margin_top = -6
+							align = center
+							text = "DOL_EXPEDITIONS_UNAVAILABLE"
+						}
+						expand = {}
+					}
+				}
+			}
+		}
+	}
+
+	type CustomMapModeLegends_Expeditions2 = window {
+		name = "custom_map_mode_legends_Expeditions"
+		visible = "[IsMapMode('cdol_expeditions_ruintype_mapmode')]"
+		layer = hud_layer
+		parentanchor = bottom|left
+		allow_outside = yes
+		position = {80 5}
+		size = {110 175}
+		flowcontainer = {
+			parentanchor = top|hcenter
+			direction = vertical
+			ignoreinvisible = yes
+			min_width = 140
+			# margin_left = 10
+			# margin_bottom = 10
+			# margin_top = -12
+			# margin_right = 10
+
+			state = {
+				name = _show
+				using = Animation_FadeIn_Standard
+			}
+
+			state = {
+				name = _hide
+				using = Animation_FadeOut_Standard
+			}
+
+			background = {
+				using = Background_Area_Dark
+				margin = { 10 10 }
+				margin_top = 5
+				color = { 0.15 0.15 0.15 0.75 }
+			}
+
+			text_single = {
+				parentanchor = hcenter
+				text = "CDOL_MAP_LEGEND"
+			}
+
+			flowcontainer = {
+				direction = vertical
+				spacing = 20
+				margin_bottom = 10
+				widget = {
+					hbox = {
+						icon = {
+							texture = "gfx/interface/colors/white.dds"
+							size = { 8 8 }
+							color = { 0.082 0.082 0.89 1 }
+						}
+						spacing = 5
+						text_single = {
+							margin_top = -6
+							align = center
+							text = "DOL_EXPEDITIONS_RUINTYPE_COURT"
+						}
+						expand = {}
+					}
+				}	
+				widget = {
+					hbox = {
+						icon = {
+							texture = "gfx/interface/colors/white.dds"
+							size = { 8 8 }
+							color = { 0.65 0.06 0.06 1 }
+						}
+						spacing = 5
+						text_single = {
+							margin_top = -6
+							align = center
+							text = "DOL_EXPEDITIONS_RUINTYPE_ARMORY"
+						}
+						expand = {}
+					}
+				}	
+				widget = {
+					hbox = {
+						icon = {
+							texture = "gfx/interface/colors/white.dds"
+							size = { 8 8 }
+							color = { 0.184 0.702 0.235 1 }
+						}
+						spacing = 5
+						text_single = {
+							margin_top = -6
+							align = center
+							text = "DOL_EXPEDITIONS_RUINTYPE_URBAN"
+						}
+						expand = {}
+					}
+				}	
+				widget = {
+					hbox = {
+						icon = {
+							texture = "gfx/interface/colors/white.dds"
+							size = { 8 8 }
+							color = { 0.45 0.05 0.55 1 } 
+						}
+						spacing = 5
+						text_single = {
+							margin_top = -6
+							align = center
+							text = "DOL_EXPEDITIONS_RUINTYPE_PRISON"
+						}
+						expand = {}
+					}
+				}
+				widget = {
+					hbox = {
+						icon = {
+							texture = "gfx/interface/colors/white.dds"
+							size = { 8 8 }
+							color = { 0.95 0.95 0.95 1 }
+						}
+						spacing = 5
+						text_single = {
+							margin_top = -6
+							align = center
+							text = "DOL_EXPEDITIONS_RUINTYPE_ARCHIVE"
+						}
+						expand = {}
+					}
+				}	
+				widget = {
+					hbox = {
+						icon = {
+							texture = "gfx/interface/colors/white.dds"
+							size = { 8 8 }
+							color = { 0.96 0.55 0.03 1 }
+						}
+						spacing = 5
+						text_single = {
+							margin_top = -6
+							align = center
+							text = "DOL_EXPEDITIONS_RUINTYPE_OUTPOST"
+						}
+						expand = {}
+					}
+				}	
+				widget = {
+					hbox = {
+						icon = {
+							texture = "gfx/interface/colors/white.dds"
+							size = { 8 8 }
+							color = { 0.87 0.72 0.10 1 }
+						}
+						spacing = 5
+						text_single = {
+							margin_top = -6
+							align = center
+							text = "DOL_EXPEDITIONS_RUINTYPE_GENERIC"
+						}
+						expand = {}
+					}
+				}			
+			}
+		}
+	}
+}

@@ -1,0 +1,513 @@
+﻿cdol_succubus_conversion_interaction = {
+	# icon = icon_scheme_convert_to_witchcraft
+	interface_priority = 70
+	category = interaction_category_friendly
+
+	send_name = START_SCHEME
+
+	scheme = succubus_conversion
+	ignores_pending_interaction_block = yes
+	
+	is_shown = {
+        scope:actor = {
+		    cdol_has_succubus_powers_trigger = yes
+            cdol_has_succubus_mastery_trigger = {
+                VALUE = cdol_succubus_conversion_succubus_mastery_level
+            }
+            NOT = { has_character_flag = concealing_succubus_identity }
+        }
+		scope:recipient = {
+			is_female = yes
+			cdol_has_succubus_powers_trigger = no
+			is_adult = yes
+			trigger_if = {
+				limit = { has_game_rule = dol_ntls_succubus_exclusivity_enabled }
+				dol_ntls_is_fox_spirit_trigger = no
+			}
+		}
+	}
+
+	desc = {
+		triggered_desc = {
+			trigger = {
+				scope:actor = {
+					can_start_scheme = {
+						type = succubus_conversion
+						target_character = scope:recipient
+					}
+				}
+			}
+			desc = cdol_succubus_conversion_interaction_desc
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			stress_impact = {
+				zealous = medium_stress_impact_gain
+				chaste = minor_stress_impact_gain
+				lustful = minor_stress_impact_loss
+				cynical = minor_stress_impact_loss
+				callous = minor_stress_impact_loss
+			}
+		}
+		hidden_effect = {
+			scope:actor = {
+				send_interface_toast = {
+					title = start_cdol_succubus_conversion_title
+
+					left_icon = scope:actor					
+					right_icon = scope:recipient
+
+					begin_scheme_basic_effect = {
+						SCHEME_TYPE = succubus_conversion
+						TARGET_TYPE = target_character
+						TARGET_SCOPE = scope:recipient
+					}
+					
+					show_as_tooltip = {
+						stress_impact = {
+							zealous = medium_stress_impact_gain
+							chaste = minor_stress_impact_gain
+							lustful = minor_stress_impact_loss
+							cynical = minor_stress_impact_loss
+							callous = minor_stress_impact_loss
+						}
+					}
+				}
+            	cdol_suspicion_counter_effect = {
+                	VALUE = cdol_succubus_conversion_succubus_suspicion
+            	}
+			}
+		}
+	}
+	
+	auto_accept = yes
+
+	is_available = {
+		cdol_has_succubus_powers_trigger = yes
+	}
+	
+	ai_target_quick_trigger = {
+		adult = yes
+	}
+
+	ai_targets = {
+		ai_recipients = family
+		max = 5
+	}
+	ai_targets = {
+		ai_recipients = guests
+		ai_recipients = courtiers
+		ai_recipients = liege
+		ai_recipients = vassals
+		ai_recipients = scripted_relations
+		chance = 0.2
+	}
+	
+	ai_frequency = 72
+
+
+	ai_will_do = {
+		base = -45
+		
+		# Do I like recipient & are they trustworthy
+		opinion_modifier = {
+			who = scope:actor
+			opinion_target = scope:recipient
+			multiplier = 0.5
+		}
+		compatibility_modifier = {
+			who = scope:actor
+			compatibility_target = scope:recipient
+			multiplier = 0.2
+		}
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 0.5
+		}
+		ai_value_modifier = {
+			who = scope:recipient
+			ai_honor = 0.2
+			ai_compassion = 0.1
+			ai_rationality = 0.2
+			ai_greed = 0.2
+			ai_sociability = 0.1
+		}
+		ai_value_modifier = {
+			trigger = { trait_is_shunned_or_criminal_in_rite_trigger = { RITE = scope:recipient.rite TRAIT = trait:witch GENDER_CHARACTER = scope:actor } }
+			ai_zeal = -0.5
+			max = 20
+		}
+
+		# Are they important (to me)
+		modifier = {
+			add = {
+				value = scope:recipient.highest_held_title_tier
+				subtract = scope:actor.highest_held_title_tier
+				multiply = 10
+			}
+		}
+		modifier = {
+			OR = {
+				is_close_family_of = scope:recipient
+				is_consort_of = scope:recipient
+				has_relation_lover = scope:recipient
+				has_relation_friend = scope:recipient
+			}
+			add = 60
+		}
+		modifier = {
+			OR = {
+				has_relation_best_friend = scope:recipient
+				has_relation_soulmate = scope:recipient
+			}
+			add = 100
+		}
+		modifier = {
+			exists = house
+			exists = scope:recipient.house
+			house = scope:recipient.house
+			add = 20
+		}
+
+		# Do I want to spread the word
+		ai_value_modifier = {
+			ai_sociability = 0.2
+			ai_compassion = 0.1
+			ai_boldness = 0.4
+			min = -20
+		}
+	}
+}
+
+reveal_as_succubus_interaction = {
+	category = interaction_category_friendly
+
+	interface_priority = 100
+
+	desc = reveal_as_succubus_interaction_desc
+	notification_text = succubus_conversion.2900.desc
+
+	is_shown = {
+		scope:actor = {
+			is_adult = yes
+			any_secret = {
+				secret_type = cdol_secret_succubus
+				NOT = { is_known_by = scope:recipient }
+			}
+			knows_about_character_being_succubus_trigger = { CHARACTER = scope:recipient }
+		}
+		scope:recipient = {
+			is_adult = yes
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			NOT = { is_at_war_with = scope:recipient }
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			#Secret reveals.
+			random_secret = {
+				limit = {
+					secret_type = cdol_secret_succubus
+					NOT = { is_known_by = scope:recipient }
+				}
+				save_scope_as = succubus_secret
+				reveal_to = scope:recipient
+			}
+			#Send a reply.
+			trigger_event = succubus_conversion.2901
+			#Opinion effects.
+			reverse_add_opinion = {
+				target = scope:recipient
+				modifier = trust_opinion
+				opinion = 20
+			}
+		}
+
+		# If we're a clan this interaction affects unity
+		add_clan_unity_interaction_effect = {
+			CHARACTER = scope:actor
+			TARGET = scope:recipient
+			VALUE = miniscule_unity_loss
+			DESC = clan_unity_witch_reveal.desc
+			REVERSE_NON_HOUSE_TARGET = no
+		}
+	}
+
+	auto_accept = yes
+	force_notification = yes
+
+	#AI will do
+	
+	is_available = {
+		always = yes
+	}
+	
+	ai_target_quick_trigger = {
+		adult = yes
+	}
+
+	ai_targets = {
+		ai_recipients = liege
+		ai_recipients = known_secrets
+	}
+	ai_targets = {
+		ai_recipients = vassals
+		ai_recipients = peer_vassals
+		chance = 0.2
+	}
+	ai_targets = {
+		ai_recipients = courtiers
+		ai_recipients = guests
+		# Friends, wards, etc.
+		ai_recipients = scripted_relations
+		chance = 0.8
+	}
+	ai_frequency = 144
+
+
+	ai_will_do = {
+		base = -45
+
+		# Do I like recipient & are they trustworthy
+		opinion_modifier = {
+			who = scope:actor
+			opinion_target = scope:recipient
+			multiplier = 0.5
+		}
+		compatibility_modifier = {
+			who = scope:actor
+			compatibility_target = scope:recipient
+			multiplier = 0.2
+		}
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 0.5
+		}
+		ai_value_modifier = {
+			who = scope:recipient
+			ai_honor = 0.2
+			ai_compassion = 0.1
+		}
+
+		# Are they important
+		modifier = {
+			add = {
+				value = scope:recipient.highest_held_title_tier
+				subtract = scope:actor.highest_held_title_tier
+				multiply = 10
+				max = 30
+			}
+		}
+
+		#Do I want to tell anyone
+		ai_value_modifier = {
+			ai_sociability = 0.2
+			ai_compassion = 0.1
+			min = -20
+		}
+
+		modifier = {
+			has_trait = paranoid
+			add = -40
+		}
+
+		modifier = {
+			has_trait = lustful
+			add = 20
+		}
+	}
+}
+
+cdol_succubus_awakening_interaction = {
+	icon = cdol_succubus_conversion_interaction
+	interface_priority = 70
+	category = interaction_category_friendly
+
+	send_name = START_SCHEME
+
+	scheme = succubus_awakening
+	ignores_pending_interaction_block = yes
+	
+	is_shown = {
+        scope:actor = {
+		    cdol_has_succubus_powers_trigger = yes
+            cdol_has_succubus_mastery_trigger = {
+                VALUE = cdol_succubus_conversion_succubus_mastery_level
+            }
+            NOT = { has_character_flag = concealing_succubus_identity }
+        }
+		scope:recipient = {
+			is_female = yes
+			cdol_has_succubus_powers_trigger = no
+			cdol_has_succubus_ancestry_trigger = yes
+			is_adult = yes
+			trigger_if = {
+				limit = { has_game_rule = dol_ntls_succubus_exclusivity_enabled }
+				dol_ntls_is_fox_spirit_trigger = no
+			}
+		}
+	}
+
+	desc = {
+		triggered_desc = {
+			trigger = {
+				scope:actor = {
+					can_start_scheme = {
+						type = succubus_awakening
+						target_character = scope:recipient
+					}
+				}
+			}
+			desc = cdol_succubus_awakening_interaction_desc
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			stress_impact = {
+				zealous = medium_stress_impact_gain
+				chaste = minor_stress_impact_gain
+				lustful = minor_stress_impact_loss
+				cynical = minor_stress_impact_loss
+				callous = minor_stress_impact_loss
+			}
+		}
+		hidden_effect = {
+			scope:actor = {
+				send_interface_toast = {
+					title = start_cdol_succubus_awakening_title
+
+					left_icon = scope:actor					
+					right_icon = scope:recipient
+
+					begin_scheme_basic_effect = {
+						SCHEME_TYPE = succubus_awakening
+						TARGET_TYPE = target_character
+						TARGET_SCOPE = scope:recipient
+					}
+					
+					show_as_tooltip = {
+						stress_impact = {
+							zealous = medium_stress_impact_gain
+							chaste = minor_stress_impact_gain
+							lustful = minor_stress_impact_loss
+							cynical = minor_stress_impact_loss
+							callous = minor_stress_impact_loss
+						}
+					}
+				}
+            	cdol_suspicion_counter_effect = {
+                	VALUE = cdol_unsoul_light_succubus_suspicion
+            	}
+			}
+		}
+	}
+	
+	auto_accept = yes
+
+	is_available = {
+		cdol_has_succubus_powers_trigger = yes
+	}
+	
+	ai_target_quick_trigger = {
+		adult = yes
+	}
+
+	ai_targets = {
+		ai_recipients = family
+		max = 5
+	}
+	ai_targets = {
+		ai_recipients = guests
+		ai_recipients = courtiers
+		ai_recipients = liege
+		ai_recipients = vassals
+		ai_recipients = scripted_relations
+		chance = 0.2
+	}
+	
+	ai_frequency = 72
+
+
+	ai_will_do = {
+		base = -45
+		
+		# Do I like recipient & are they trustworthy
+		opinion_modifier = {
+			who = scope:actor
+			opinion_target = scope:recipient
+			multiplier = 0.5
+		}
+		compatibility_modifier = {
+			who = scope:actor
+			compatibility_target = scope:recipient
+			multiplier = 0.2
+		}
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 0.5
+		}
+		ai_value_modifier = {
+			who = scope:recipient
+			ai_honor = 0.2
+			ai_compassion = 0.1
+			ai_rationality = 0.2
+			ai_greed = 0.2
+			ai_sociability = 0.1
+		}
+		ai_value_modifier = {
+			trigger = { trait_is_shunned_or_criminal_in_rite_trigger = { RITE = scope:recipient.rite TRAIT = trait:witch GENDER_CHARACTER = scope:actor } }
+			ai_zeal = -0.5
+			max = 20
+		}
+
+		# Are they important (to me)
+		modifier = {
+			add = {
+				value = scope:recipient.highest_held_title_tier
+				subtract = scope:actor.highest_held_title_tier
+				multiply = 10
+			}
+		}
+		modifier = {
+			OR = {
+				is_close_family_of = scope:recipient
+				is_consort_of = scope:recipient
+				has_relation_lover = scope:recipient
+				has_relation_friend = scope:recipient
+			}
+			add = 60
+		}
+		modifier = {
+			OR = {
+				has_relation_best_friend = scope:recipient
+				has_relation_soulmate = scope:recipient
+			}
+			add = 100
+		}
+		modifier = {
+			exists = house
+			exists = scope:recipient.house
+			house = scope:recipient.house
+			add = 20
+		}
+
+		# Do I want to spread the word
+		ai_value_modifier = {
+			ai_sociability = 0.2
+			ai_compassion = 0.1
+			ai_boldness = 0.4
+			min = -20
+		}
+	}
+}

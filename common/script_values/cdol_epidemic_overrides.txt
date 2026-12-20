@@ -1,0 +1,276 @@
+﻿# ============================================================================
+# BASE-GAME OVERRIDE - recent_epidemics_outbreak_mult_value
+# ============================================================================
+# Copied VERBATIM from game/common/script_values/06_ce1_epidemics_values.txt with ONE addition:
+# a realm purified by cdol_purify_realm_decision gets a hard 0 natural-outbreak chance
+# (multiply = 0; the value's min = 0 makes that a true zero). This is the only way to make a
+# realm immune to engine-spawned natural outbreaks - create_epidemic_outbreak / the natural roll
+# ignore all resistance & immunity modifiers.
+#
+# !! This wholly REPLACES the vanilla value. If a CK3 patch changes the vanilla definition,
+#    re-sync this copy (only the "DOL - Purify Realm" if-block is ours). !!
+recent_epidemics_outbreak_mult_value = {
+	value = 1
+	#Recently recovered from this epidemic
+	if = {
+		limit = {
+			is_target_in_variable_list = {
+				name = epidemic_cooldown #Average lifespan
+				target = scope:epidemic_type
+			}
+		}
+		if = {
+			limit = {
+				has_game_rule = epidemic_frequency_very_often
+			}
+			value = outbreak_decrease_mult_high
+		}
+		else_if = {
+			limit = {
+				has_game_rule = epidemic_frequency_doomsday
+			}
+			value = outbreak_decrease_mult_medium
+		}
+		else = {
+			value = outbreak_decrease_mult_unlikely
+		}
+
+	}
+
+	#People still remember how to social distance in general
+	else_if = {
+		limit = {
+			has_variable = epidemic_cooldown_general #Average social memory
+		}
+		if = {
+			limit = {
+				has_game_rule = epidemic_frequency_very_often
+			}
+			value = outbreak_decrease_mult_medium
+		}
+		else_if = {
+			limit = {
+				has_game_rule = epidemic_frequency_doomsday
+			}
+			value = outbreak_decrease_mult_low
+		}
+		else = {
+			value = outbreak_decrease_mult_high
+		}
+	}
+
+	# DOL - Purify Realm: a purified realm cannot suffer NEW natural outbreaks.
+	if = {
+		limit = {
+			exists = county.holder
+			county.holder.top_liege = { has_character_flag = cdol_realm_purified }
+		}
+		multiply = 0
+	}
+	min = 0
+}
+
+# ============================================================================
+# BASE-GAME OVERRIDE - spread_chance_epidemics_mult_value
+# ============================================================================
+# Copied VERBATIM from game/common/script_values/06_ce1_epidemics_values.txt with TWO changes:
+#  - min lowered 0.001 -> 0 so a purified realm can reach a true zero spread chance.
+#  - a realm purified by cdol_purify_realm_decision multiplies its spread-IN chance to 0,
+#    which halts an active outbreak from spreading to any further province in that realm.
+# !! Wholly REPLACES the vanilla value. Re-sync if a CK3 patch changes it (only the "DOL - Purify
+#    Realm" if-block and the min=0 are ours). !!
+spread_chance_epidemics_mult_value = {
+	value = 1
+	min = 0
+	#Coastal Statistics Squash
+	if = {
+		limit = {
+			OR = {
+				is_coastal = yes
+				is_riverside_province = yes
+			}
+			NOR = {
+				has_building_or_higher = pb_port_02
+				num_buildings > 4
+			}
+		}
+		add = spread_decrease_mult_medium
+	}
+
+	#Making sure that England gets properly rekted by the Black Plague
+	if = {
+		limit = {
+			has_global_variable = black_death
+			scope:epidemic = global_var:black_death
+			OR = {
+				is_coastal = yes
+				is_riverside_province = yes
+			}
+			has_building_or_higher = pb_port_03
+			num_buildings > 10
+		}
+		add = spread_increase_mult_high
+	}
+
+	#less patchy, mult
+	if = {
+		limit = {
+			county = {
+				any_county_province_epidemic = {
+					this.epidemic_type = scope:epidemic.epidemic_type
+				}
+			}
+		}
+		add = spread_increase_mult_very_high
+	}
+
+	#Development
+	add = {
+		value = county.prosperity_level
+		multiply = 0.025
+	}
+
+	# Game rules
+	if = {
+		limit = {
+			has_game_rule = epidemic_frequency_doomsday
+		}
+		add = spread_increase_mult_very_high
+	}
+	else_if = {
+		limit = {
+			has_game_rule = epidemic_frequency_very_often
+		}
+		add = spread_increase_mult_medium
+	}
+	else_if = {
+		limit = {
+			has_game_rule = epidemic_frequency_often
+		}
+		add = spread_increase_mult_low
+	}
+	else_if = {
+		limit = {
+			has_game_rule = epidemic_frequency_very_rare
+		}
+		add = spread_decrease_mult_medium
+	}
+	else_if = {
+		limit = {
+			has_game_rule = epidemic_frequency_rare
+		}
+		add = spread_decrease_mult_low
+	}
+
+	#Intensity mult
+
+	if = {
+		limit = {
+			scope:epidemic = {
+				outbreak_intensity = apocalyptic
+			}
+		}
+		add = spread_increase_mult_high
+	}
+	else_if = {
+		limit = {
+			scope:epidemic = {
+				outbreak_intensity = major
+			}
+		}
+		add = spread_increase_mult_medium
+	}
+
+	#Recent Epidemics
+	if = {
+		limit = {
+			is_target_in_variable_list = {
+				name = epidemic_cooldown #Average lifespan
+				target = scope:epidemic.epidemic_type
+			}
+		}
+		if = {
+			limit = {
+				has_game_rule = epidemic_frequency_often
+			}
+			add = spread_decrease_mult_high
+		}
+		else_if = {
+			limit = {
+				has_game_rule = epidemic_frequency_very_often
+			}
+			add = spread_decrease_mult_medium
+		}
+		else_if = {
+			limit = {
+				has_game_rule = epidemic_frequency_doomsday
+			}
+			add = spread_decrease_mult_low
+		}
+		else = {
+			add = spread_decrease_mult_unlikely
+		}
+	}
+
+	#People still remember how to social distance in general
+	if = {
+		limit = {
+			has_variable = epidemic_cooldown_general #Average social memory
+		}
+		if = {
+			limit = {
+				has_game_rule = epidemic_frequency_very_often
+			}
+			add = spread_decrease_mult_medium
+		}
+		else_if = {
+			limit = {
+				has_game_rule = epidemic_frequency_doomsday
+			}
+			add = spread_decrease_mult_low
+		}
+		else = {
+			add = spread_decrease_mult_high
+		}
+	}
+
+	#Developed places
+	if = {
+		limit = {
+			has_holding = yes
+		}
+		add = spread_increase_mult_low
+	}
+	if = {
+		limit = {
+			OR = {
+				has_holding_type = castle_holding
+				has_holding_type = church_holding
+			}
+		}
+		add = spread_increase_mult_low
+	}
+	if = {
+		limit = {
+			has_holding_type = city_holding
+		}
+		add = spread_increase_mult_medium
+	}
+	if = {
+		limit = {
+			OR = {
+				has_holding_type = herder_holding
+				has_holding_type = nomad_holding
+			}
+		}
+		add = spread_decrease_mult_unlikely
+	}
+	# DOL - Purify Realm: a purified realm's provinces cannot be infected by spread (stops active plagues dead).
+	if = {
+		limit = {
+			exists = county.holder
+			county.holder.top_liege = { has_character_flag = cdol_realm_purified }
+		}
+		multiply = 0
+	}
+}

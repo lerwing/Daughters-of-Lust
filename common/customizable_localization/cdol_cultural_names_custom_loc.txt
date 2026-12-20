@@ -1,0 +1,516 @@
+﻿CdolSuccubusName = {
+	type = character
+
+	text = {
+		trigger = {
+			OR = {
+				cdol_succubus_name_succubus_trigger = yes
+				has_game_rule = cdol_game_setting_tc
+			}
+		}
+		localization_key = cdol_succubus
+	}
+
+	text = {
+		trigger = {
+			cdol_succubus_name_yakshi_trigger = yes
+		}
+		localization_key = cdol_yakshi
+	}
+
+	text = {
+		trigger = {
+			cdol_succubus_name_qarinah_trigger = yes
+		}
+		localization_key = cdol_qarinah
+	}
+
+	text = {
+		trigger = {
+			cdol_succubus_name_leannan_sidhe_trigger = yes
+		}
+		localization_key = cdol_leannan_sidhe
+	}
+
+	text = {
+		trigger = {
+			cdol_succubus_name_baobhan_sith_trigger = yes
+		}
+		localization_key = cdol_baobhan_sith
+	}
+
+	text = {
+		trigger = {
+			cdol_succubus_name_liderc_trigger = yes
+		}
+		localization_key = cdol_liderc
+	}
+
+	text = { # Huldra
+		trigger = {
+			cdol_succubus_name_huldra_trigger = yes
+		}
+		localization_key = cdol_huldra
+	}
+
+	text = { # Ulda
+		trigger = {
+			cdol_succubus_name_ulda_trigger = yes
+		}
+		localization_key = cdol_ulda
+	}
+
+	text = {
+		localization_key = cdol_demoness
+		fallback = yes
+	}
+}
+
+CdolSuccubusNamePlural = {
+	type = character
+
+	text = {
+		trigger = {
+			OR = {
+				cdol_succubus_name_succubus_trigger = yes
+				has_game_rule = cdol_game_setting_tc
+			}
+		}
+		localization_key = cdol_succubus_plural
+	}
+
+	text = {
+		trigger = {
+			cdol_succubus_name_yakshi_trigger = yes
+		}
+		localization_key = cdol_yakshi_plural
+	}
+
+	text = {
+		trigger = {
+			cdol_succubus_name_qarinah_trigger = yes
+		}
+		localization_key = cdol_qarinah_plural
+	}
+
+	text = {
+		trigger = {
+			cdol_succubus_name_leannan_sidhe_trigger = yes
+		}
+		localization_key = cdol_leannan_sidhe_plural
+	}
+
+	text = {
+		trigger = {
+			cdol_succubus_name_baobhan_sith_trigger = yes
+		}
+		localization_key = cdol_baobhan_sith_plural
+	}
+
+	text = {
+		trigger = {
+			cdol_succubus_name_liderc_trigger = yes
+		}
+		localization_key = cdol_liderc_plural
+	}	
+
+	text = { # Huldra
+		trigger = {
+			cdol_succubus_name_huldra_trigger = yes
+		}
+		localization_key = cdol_huldra_plural
+	}
+
+	text = { # Ulda
+		trigger = {
+			cdol_succubus_name_ulda_trigger = yes
+		}
+		localization_key = cdol_ulda_plural
+	}
+
+	text = {
+		localization_key = cdol_demoness_plural
+		fallback = yes
+	}
+}
+
+CdolSuccubusPatron = {
+	type = character
+
+	text = {
+		trigger = {
+			OR = {
+				cdol_succubus_name_succubus_trigger = yes
+				has_game_rule = cdol_game_setting_tc
+			}
+		}
+		localization_key = cdol_succubus_patron
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				faith = faith:cdol_lilithachakra
+				faith = faith:cdol_lilitya_shaktism
+			}
+		}
+		localization_key = cdol_lilithachakra_religion_high_god_name
+	}
+
+	text = {
+		trigger = {
+			cdol_succubus_name_yakshi_trigger = yes
+		}
+		localization_key = cdol_yakshi_patron
+	}
+
+	text = {
+		trigger = {
+			cdol_succubus_name_qarinah_trigger = yes
+		}
+		localization_key = cdol_qarinah_patron
+	}
+
+	text = {
+		trigger = {
+			cdol_succubus_name_leannan_sidhe_trigger = yes
+		}
+		localization_key = cdol_leannan_sidhe_patron
+	}
+
+	text = {
+		trigger = {
+			cdol_succubus_name_baobhan_sith_trigger = yes
+		}
+		localization_key = cdol_baobhan_sith_patron
+	}
+
+	text = {
+		trigger = {
+			cdol_succubus_name_liderc_trigger = yes
+		}
+		localization_key = cdol_liderc_patron
+	}
+
+	text = { # Huldra
+		trigger = {
+			cdol_succubus_name_huldra_trigger = yes
+		}
+		localization_key = cdol_huldra_patron
+	}
+
+	text = { # Ulda
+		trigger = {
+			cdol_succubus_name_ulda_trigger = yes
+		}
+		localization_key = cdol_ulda_patron
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				religion = religion:taoism_religion
+				faith = faith:carnd_xuansu
+			}
+		}
+		localization_key = carnd_jiutian_xuannu
+	}
+
+	text = {
+		localization_key = cdol_demoness_patron
+		fallback = yes
+	}
+}
+
+CdolSuccubusNameGameConcept = {
+	type = character
+
+	text = {
+		trigger = {
+			OR = {
+				cdol_succubus_name_succubus_trigger = yes
+				has_game_rule = cdol_game_setting_tc
+			}
+		}
+		localization_key = cdol_succubus_game_concept
+	}
+
+	text = {
+		trigger = {
+			cdol_succubus_name_yakshi_trigger = yes
+		}
+		localization_key = cdol_yakshi_game_concept
+	}
+
+	text = {
+		trigger = {
+			cdol_succubus_name_qarinah_trigger = yes
+		}
+		localization_key = cdol_qarinah_game_concept
+	}
+
+	text = {
+		trigger = {
+			cdol_succubus_name_leannan_sidhe_trigger = yes
+		}
+		localization_key = cdol_leannan_sidhe_game_concept
+	}
+
+	text = {
+		trigger = {
+			cdol_succubus_name_baobhan_sith_trigger = yes
+		}
+		localization_key = cdol_baobhan_sith_game_concept
+	}
+
+	text = {
+		trigger = {
+			cdol_succubus_name_liderc_trigger = yes
+		}
+		localization_key = cdol_liderc_game_concept
+	}	
+
+	text = { # Huldra
+		trigger = {
+			cdol_succubus_name_huldra_trigger = yes
+		}
+		localization_key = cdol_huldra_game_concept
+	}
+
+	text = { # Ulda
+		trigger = {
+			cdol_succubus_name_ulda_trigger = yes
+		}
+		localization_key = cdol_ulda_game_concept
+	}
+
+	text = {
+		localization_key = cdol_demoness_game_concept
+		fallback = yes
+	}
+}
+
+CdolSuccubusPositiveDescription = {
+	type = character
+
+	text = {
+		trigger = {
+			OR = {
+				cdol_succubus_positive_description_angel_trigger = yes
+				has_game_rule = cdol_game_setting_tc
+			}		
+		}
+		localization_key = cdol_an_angel_sent_by_highgodname
+	}
+
+	text = {
+		trigger = {
+			cdol_succubus_positive_description_bodhisattva_trigger = yes
+		}
+		localization_key = cdol_a_bodhisattva
+	}
+
+	text = {
+		trigger = {
+			cdol_succubus_positive_description_kubera_emissary_trigger = yes
+		}
+		localization_key = cdol_an_emissary_of_kubera
+	}
+
+	text = {
+		trigger = {
+			cdol_succubus_positive_description_fairy_trigger = yes
+		}
+		localization_key = cdol_an_innocent_sidhe
+	}
+
+	text = {
+		trigger = {
+			cdol_succubus_positive_description_wild_maiden_trigger = yes
+		}
+		localization_key = cdol_a_sacred_maiden_of_the_wild
+	}
+
+	text = {
+		localization_key = cdol_a_divine_spirit
+		fallback = yes
+	}
+}
+
+# Cambions / changelings
+CdolCambionName = {
+	type = character
+
+	text = {
+		trigger = {
+			cdol_succubus_name_succubus_trigger = yes
+		}
+		localization_key = cdol_cambion
+	}
+
+	text = {
+		trigger = {
+			cdol_cambion_name_nephilim_trigger = yes
+		}
+		localization_key = cdol_nephilim
+	}
+
+	text = {
+		trigger = {
+			cdol_succubus_name_leannan_sidhe_trigger = yes
+		}
+		localization_key = cdol_siofra
+	}
+
+	text = {
+		trigger = {
+			cdol_cambion_name_wisselkind_trigger = yes
+		}
+		localization_key = cdol_wisselkind
+	}
+
+	text = {
+		trigger = {
+			cdol_cambion_name_wechselkind_trigger = yes
+		}
+		localization_key = cdol_wechselkind
+	}
+
+	text = {
+		trigger = {
+			cdol_cambion_name_dhampir_trigger = yes
+		}
+		localization_key = cdol_dhampir
+	}
+
+	text = {
+		trigger = {
+			cdol_cambion_name_xanin_trigger = yes
+		}
+		localization_key = cdol_xanin
+	}
+
+
+	text = {
+		localization_key = cdol_demon_child
+		fallback = yes
+	}
+}
+
+CdolCambionGameConcept = {
+	type = character
+
+	text = {
+		trigger = {
+			cdol_succubus_name_succubus_trigger = yes
+		}
+		localization_key = cdol_cambion_plural
+	}
+
+	text = {
+		trigger = {
+			cdol_cambion_name_nephilim_trigger = yes
+		}
+		localization_key = cdol_nephilim_plural
+	}
+
+	text = {
+		trigger = {
+			cdol_succubus_name_leannan_sidhe_trigger = yes
+		}
+		localization_key = cdol_siofra_plural
+	}
+
+	text = {
+		trigger = {
+			cdol_cambion_name_wisselkind_trigger = yes
+		}
+		localization_key = cdol_wisselkind_plural
+	}
+
+	text = {
+		trigger = {
+			cdol_cambion_name_wechselkind_trigger = yes
+		}
+		localization_key = cdol_wechselkind_plural
+	}
+
+	text = {
+		trigger = {
+			cdol_cambion_name_dhampir_trigger = yes
+		}
+		localization_key = cdol_dhampir_plural
+	}
+
+	text = {
+		trigger = {
+			cdol_cambion_name_xanin_trigger = yes
+		}
+		localization_key = cdol_xanin_plural
+	}
+
+
+	text = {
+		localization_key = cdol_demoness_plural
+		fallback = yes
+	}
+}
+
+CdolCambionNamePlural = {
+	type = character
+
+	text = {
+		trigger = {
+			cdol_succubus_name_succubus_trigger = yes
+		}
+		localization_key = cdol_cambion_game_concept
+	}
+
+	text = {
+		trigger = {
+			cdol_cambion_name_nephilim_trigger = yes
+		}
+		localization_key = cdol_nephilim_game_concept
+	}
+
+	text = {
+		trigger = {
+			cdol_succubus_name_leannan_sidhe_trigger = yes
+		}
+		localization_key = cdol_siofra_game_concept
+	}
+
+	text = {
+		trigger = {
+			cdol_cambion_name_wisselkind_trigger = yes
+		}
+		localization_key = cdol_wisselkind_game_concept
+	}
+
+	text = {
+		trigger = {
+			cdol_cambion_name_wechselkind_trigger = yes
+		}
+		localization_key = cdol_wechselkind_game_concept
+	}
+
+	text = {
+		trigger = {
+			cdol_cambion_name_dhampir_trigger = yes
+		}
+		localization_key = cdol_dhampir_game_concept
+	}
+
+	text = {
+		trigger = {
+			cdol_cambion_name_xanin_trigger = yes
+		}
+		localization_key = cdol_xanin_game_concept
+	}
+
+
+	text = {
+		localization_key = cdol_demonkin_game_concept
+		fallback = yes
+	}
+}

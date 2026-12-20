@@ -1,0 +1,79 @@
+﻿cdol_achievement_easy_unlocked = {
+	value = 0
+	
+	if = { 
+		limit = { has_global_variable = cdol_achievements_01 }
+		add = 1
+	}
+	if = { 
+		limit = { has_global_variable = cdol_achievements_08 }
+		add = 1
+	}
+	if = { 
+		limit = { has_global_variable = cdol_achievements_13 }
+		add = 1
+	}
+}
+
+cdol_achievement_medium_unlocked = {
+	value = 0
+	
+	if = { 
+		limit = { has_global_variable = cdol_achievements_02 }
+		add = 1
+	}
+	if = { 
+		limit = { has_global_variable = cdol_achievements_06 }
+		add = 1
+	}
+	if = { 
+		limit = { has_global_variable = cdol_achievements_09 }
+		add = 1
+	}
+}
+
+cdol_achievement_hard_unlocked = {
+	value = 0
+	
+	if = { 
+		limit = { has_global_variable = cdol_achievements_03 }
+		add = 1
+	}
+	if = { 
+		limit = { has_global_variable = cdol_achievements_05 }
+		add = 1
+	}
+	if = { 
+		limit = { has_global_variable = cdol_achievements_10 }
+		add = 1
+	}
+}
+
+cdol_achievement_very_hard_unlocked = {
+	value = 0
+	
+	if = { 
+		limit = { has_global_variable = cdol_achievements_04 }
+		add = 1
+	}
+	if = { 
+		limit = { has_global_variable = cdol_achievements_07 }
+		add = 1
+	}
+	if = { 
+		limit = { has_global_variable = cdol_achievements_11 }
+		add = 1
+	}
+	if = { 
+		limit = { has_global_variable = cdol_achievements_12 }
+		add = 1
+	}
+}
+
+cdol_total_achievements = {
+	value = 0
+	add = cdol_achievement_very_hard_unlocked
+	add = cdol_achievement_hard_unlocked
+	add = cdol_achievement_medium_unlocked
+	add = cdol_achievement_easy_unlocked
+}

@@ -1,0 +1,37 @@
+﻿dol_succubus_realm_revolt_assertion_trigger = {
+	any_sub_realm_county = {
+		percent >= 0.67
+		OR = {
+			#faith = { trait_is_virtue = cdol_succubus }
+			#faith = { has_doctrine = cdol_succubus_opinion_doctrine_good }
+			rite = { rite_has_parameter = cdol_succubus_accepted_in_faith }
+			rite = { dol_is_lilithist_faith_in_general = yes }
+			culture = {
+				has_cultural_parameter = cdol_succubus_acceptance_tradition_parameter
+			}
+			holder = { cdol_is_succubus_trigger = yes }
+		}
+	}
+}
+
+dol_succubus_realm_rebellious_vassal_trigger = {
+	trigger_if = {
+		limit = {
+			OR = {
+				rite = {
+					OR = {
+						trait_is_virtue_rite = cdol_succubus
+						rite_has_parameter = witchcraft_accepted
+					}
+				}
+
+				culture = { has_cultural_parameter = cdol_succubus_acceptance_tradition_parameter }
+			}
+		}
+
+		opinion = {
+			target = liege
+			value < 0
+		}
+	}
+}

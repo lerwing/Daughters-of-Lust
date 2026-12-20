@@ -1,0 +1,10 @@
+﻿# Elf Destiny scripted triggers
+# Here to prevent errors; if ED is loaded, it will override these due to file name ordering
+
+times_had_sex_with_a_lord_count = {
+	always = no
+}
+
+is_valar = {
+	always = no
+}

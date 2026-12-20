@@ -1,0 +1,81 @@
+﻿cdol_exorcise_self_interaction = {
+    interface_priority = 70
+    category = interaction_category_friendly
+
+    send_name = START_SCHEME
+
+    scheme = exorcise_self
+    ignores_pending_interaction_block = yes
+    is_shown = {
+        NOT = { has_game_rule = cdol_demonology_disabled }
+        scope:actor = {
+            is_adult = yes
+            is_imprisoned = no
+            OR = {
+                has_trait = cdol_ars_goetia
+                has_trait = cdol_djinn
+                has_trait = cdol_yakshi
+                has_trait = cdol_demon_generic  
+            }
+        }
+        scope:recipient = scope:actor
+    }
+
+    desc = {
+        triggered_desc = {
+            trigger = {
+                scope:actor = {
+                    can_start_scheme = {
+                        type = exorcise_self
+                        target_character = scope:recipient
+                    }
+                }
+            }
+            desc = cdol_exorcise_self_interaction_desc
+        }
+    }
+
+    on_accept = {
+        scope:actor = {
+            begin_scheme_basic_effect = {
+                SCHEME_TYPE = exorcise_self
+                TARGET_TYPE = target_character
+                TARGET_SCOPE = scope:recipient
+            }
+        }
+    }
+    
+    auto_accept = yes
+
+    is_available = {
+        is_adult = yes
+        is_imprisoned = no
+        OR = {
+            has_trait = cdol_ars_goetia
+            has_trait = cdol_djinn
+            has_trait = cdol_yakshi
+            has_trait = cdol_demon_generic  
+        }
+    }
+    
+    ai_target_quick_trigger = {
+        adult = yes
+    }
+
+    ai_frequency = 72
+    ai_targets = {
+        ai_recipients = self
+    }
+
+    ai_will_do = {
+        base = -100
+        
+        # Do I want to spread the word
+        ai_value_modifier = {
+            ai_sociability = 0.2
+            ai_compassion = 0.1
+            ai_boldness = 0.4
+            min = -20
+        }
+    }
+}

@@ -1,0 +1,103 @@
+﻿# These assets are then used in the genes (game/common/genes/..) at the bottom of the file. 
+
+dragon_wings = {
+
+	entity = {	required_tags = "" 	shared_pose_entity = torso	entity = "dragon_wings_entity" }
+
+}
+
+angel_wings_folded = {
+
+	entity = {	required_tags = "" 	shared_pose_entity = torso	entity = "angel_wings_folded_entity" }
+
+}
+
+angel_wings_unfolded = {
+
+	entity = {	required_tags = "" 	shared_pose_entity = torso	entity = "angel_wings_unfolded_entity" }
+
+}
+
+demon_wings_folded = {
+
+	entity = {	required_tags = "" 	shared_pose_entity = torso	entity = "archdemon_wings_folded_entity" }
+
+}
+
+demon_wings_unfolded = {
+
+	entity = {	required_tags = "" 	shared_pose_entity = torso	entity = "archdemon_wings_unfolded_entity" }
+
+}
+
+bee_wings_f = {
+	entity = {	required_tags = "" 	shared_pose_entity = torso	entity = "pod_beewings_female_entity" }
+}
+
+bee_wings_m = {
+	entity = {	required_tags = "" 	shared_pose_entity = torso	entity = "pod_beewings_male_entity" }
+}
+
+ant_wings_f = {
+	entity = {	required_tags = "" 	shared_pose_entity = torso	entity = "pod_antwings_female_entity" }
+}
+
+ant_wings_m = {
+	entity = {	required_tags = "" 	shared_pose_entity = torso	entity = "pod_antwings_male_entity" }
+}
+
+butterfly_wings_f = {
+	entity = {	required_tags = "" 	shared_pose_entity = torso	entity = "pod_butterflywings_female_entity" }
+}
+
+butterfly_wings_m = {
+	entity = {	required_tags = "" 	shared_pose_entity = torso	entity = "pod_butterflywings_male_entity" }
+}
+
+raven_wings_f = {
+	entity = {	required_tags = "" 	shared_pose_entity = torso	entity = "pod_ravenwings_female_entity" }
+}
+
+raven_wings_m = {
+	entity = {	required_tags = "" 	shared_pose_entity = torso	entity = "pod_ravenwings_male_entity" }
+}
+
+flandre_wings_f = {
+	entity = {	required_tags = "" 	shared_pose_entity = torso	entity = "pod_flandrewings_female_entity" }
+}
+
+flandre_wings_m = {
+	entity = {	required_tags = "" 	shared_pose_entity = torso	entity = "pod_flandrewings_male_entity" }
+}
+
+bone_wings_f = {
+	entity = {	required_tags = "" 	shared_pose_entity = torso	entity = "pod_bonewings_female_entity" }
+}
+
+bone_wings_m = {
+	entity = {	required_tags = "" 	shared_pose_entity = torso	entity = "pod_bonewings_male_entity" }
+}
+
+angel_wings_fallen_folded = {
+
+	entity = {	required_tags = "" 	shared_pose_entity = torso	entity = "angel_wings_fallen_folded_entity" }
+
+}
+
+angel_wings_fallen_unfolded = {
+
+	entity = {	required_tags = "" 	shared_pose_entity = torso	entity = "angel_wings_fallen_unfolded_entity" }
+
+}
+
+angel_wings_dark_folded = {
+
+	entity = {	required_tags = "" 	shared_pose_entity = torso	entity = "angel_wings_dark_folded_entity" }
+
+}
+
+angel_wings_dark_unfolded = {
+
+	entity = {	required_tags = "" 	shared_pose_entity = torso	entity = "angel_wings_dark_unfolded_entity" }
+
+}

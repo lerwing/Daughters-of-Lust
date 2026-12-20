@@ -1,0 +1,45 @@
+﻿
+d_cdol_succrealm_hidden = {
+	color = { 116 13 140 }
+	can_create = { always = no }
+}
+
+d_cdol_succrealm_public = {
+	color = { 168 16 16 }
+	can_create = { always = no }
+}
+
+d_cdol_succrealm_not = {
+	color = { 168 168 168 }
+	can_create = { always = no }
+}
+
+d_dol_expedition_available = {
+	color = { 222 186 25 }
+	can_create = { always = no }
+}
+
+d_dol_expedition_unavailable = {
+	color = { 10 10 10 }
+	can_create = { always = no }
+}
+
+d_dol_expedition_diplo = {
+	color = { 15 27 187 }
+	can_create = { always = no }
+}
+
+d_dol_expedition_stewardship = {
+	color = { 37 173 71 }
+	can_create = { always = no }
+}
+
+d_dol_expedition_learning = {
+	color = { 220 213 213 }
+	can_create = { always = no }
+}
+
+d_dol_expedition_generic = {
+	color = { 250 100 20 }
+	can_create = { always = no }
+}

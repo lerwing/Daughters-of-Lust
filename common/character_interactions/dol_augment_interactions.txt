@@ -1,0 +1,558 @@
+﻿# For Augments
+
+dol_augment_artifact_interaction = {
+	category = interaction_category_friendly
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	common_interaction = yes
+	desc = dol_augment_artifact_interaction_desc
+	icon = dol_artificing
+	interface_priority = 500
+	#cooldown = { months = 3 }
+	target_type = artifact
+	target_filter = recipient_artifacts
+
+	is_shown = {
+		# debug_only = yes # Can't do this because it also annuls the thing
+		scope:recipient = {
+			any_character_artifact = { 
+				exists = this 
+				custom_tooltip = {
+					text = artifact_is_rarer_than_masterwork_tt
+					NOR = {
+						rarity = common
+						rarity = masterwork
+					}
+				}
+				NOT = { has_variable = max_augments }
+			}
+			any_character_artifact = { 
+				exists = this 
+				artifact_type = dol_artifact_augment
+			}
+			# NOT = { has_character_flag = recently_augmented_artifact }
+		}
+		scope:recipient = scope:actor
+		# 0.15 - Actually disables Autervelt interaction if Autervelt is disabled
+		# NOT = { has_game_rule = cdol_outerworld_disabled }
+	}
+
+	can_be_picked_artifact = {
+		scope:target = {
+			# custom_tooltip = {
+				# text = artifact_is_rarer_than_masterwork_tt
+				NOR = {
+					this ?= { rarity = common }
+					this ?= { rarity = masterwork }
+					this ?= { artifact_type = dol_artifact_augment }
+					this ?= { has_variable = max_augments }
+				}
+			# }
+		}
+	}
+
+	has_valid_target_showing_failures_only = {
+		scope:target = { 
+			NOR = {
+				this ?= { artifact_type = dol_artifact_augment }
+				this ?= { has_variable = max_augments }
+			}
+		}
+	}
+
+	on_accept = {
+		scope:target = { save_scope_as = augment_target }
+		scope:actor = {
+			set_variable = { name = augment_target value = scope:target }
+			custom_tooltip = augment_target_step_2_tt
+			if = {
+				limit = {
+					scope:target = {
+						rarity = famed
+						is_unique = no
+					}
+				}
+				custom_tooltip = dol_augment_limit_famed_not_unique_orig_desc
+			}
+			else_if = {
+				limit = {
+					scope:target = {
+						rarity = famed
+						is_unique = yes
+					}
+				}
+				custom_tooltip = dol_augment_limit_famed_unique_orig_desc
+			}
+			else_if = {
+				limit = {
+					scope:target = {
+						rarity = illustrious
+						is_unique = no
+					}
+				}
+				custom_tooltip = dol_augment_limit_illustrious_not_unique_orig_desc
+			}
+			else_if = {
+				limit = {
+					scope:target = {
+						rarity = illustrious
+						is_unique = yes
+					}
+				}
+				custom_tooltip = dol_augment_limit_illustrious_unique_orig_desc
+			}
+			open_interaction_window = {
+				interaction = dol_choose_augment_interaction
+				actor = scope:actor
+				recipient = scope:recipient
+			}
+		}
+	}
+
+	auto_accept = yes
+	ai_targets = {
+		ai_recipients = self
+	}	
+
+	ai_frequency = 12
+	ai_will_do = {
+		base = 100
+	}
+	
+	is_available = { always = yes }
+}
+
+
+dol_choose_augment_interaction = {
+	category = interaction_category_friendly
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	common_interaction = no
+	desc = dol_choose_augment_interaction_desc
+	icon = dol_artificing
+	interface_priority = 0
+	# cooldown = { months = 3 }
+	target_type = artifact
+	target_filter = recipient_artifacts
+
+	is_shown = {
+		# debug_only = yes # Can't do this because it also annuls the thing
+		scope:recipient = {
+			any_character_artifact = { 
+				exists = this 
+				artifact_type = dol_artifact_augment
+			}
+			# NOT = { has_character_flag = recently_augmented_artifact }
+		}
+		scope:recipient = scope:actor
+		# 0.15 - Actually disables Autervelt interaction if Autervelt is disabled
+		# NOT = { has_game_rule = cdol_outerworld_disabled }
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = dol_choose_augment_interaction_max_augments_tt
+			scope:actor.var:augment_target = { NOT = { has_variable = max_augments } }
+		}
+	}
+
+	can_be_picked_artifact = {
+		scope:target = {
+			artifact_type = dol_artifact_augment
+		}
+	}
+
+	has_valid_target_showing_failures_only = {
+		scope:target = { 
+			artifact_type = dol_artifact_augment
+		}
+	}
+
+	on_accept = {
+		scope:actor.var:augment_target ?= {
+			save_scope_as = augment_target
+			if = {
+				limit = { NOT = { has_variable = num_augments } }
+				set_variable = { name = num_augments value = 1 }
+			}
+			else = { change_variable = { name = num_augments add = 1 } }
+			# hidden_effect = {
+				# if = {
+					# limit = { NOT = { has_variable = initialised_augment_count } }
+					# scope:actor = {
+						# create_artifact = {	
+							# name = dummy_artifact
+							# description = dummy_artifact
+							# type = pedestal
+							# visuals = tree_automa
+							# wealth = 0
+							# quality = 0
+							# rarity = common
+							# template = tree_automa_template
+							# history = {
+								# type = created_before_history
+							# }
+							# # modifier = dol_augment_tabulation_count
+							# save_scope_as = newly_created_artifact
+							# # decaying = no
+						# }
+					# }
+					# scope:newly_created_artifact = {
+						# copy_artifact_modifiers = scope:actor.var:augment_target
+						# # set_owner = scope:actor
+					# }
+					# scope:actor.var:augment_target = { 
+						# clear_artifact_modifiers = yes 
+						# set_variable = initialised_augment_count
+						# add_artifact_modifier = 00_dol_augment_tabulation_count
+						# copy_artifact_modifiers = scope:newly_created_artifact
+					# }
+					# destroy_artifact = scope:newly_created_artifact
+					# set_artifact_description = dol_augmented_count_artifact_desc
+					# set_variable = initialised_augment_count
+				# }
+			# }
+			# else = {
+				# set_artifact_description = dol_augmented_count_artifact_2_desc
+			# }
+			# show_as_tooltip = {
+				# custom_tooltip = augment_target_will_be_modified_tt
+				# # hidden_effect = {
+				# copy_artifact_modifiers = scope:target
+			# }
+			# }
+			# custom_tooltip = dol_choose_augment_interaction_augment_limit_tt
+			if = {
+				limit = {
+					rarity = famed
+					is_unique = no
+				}
+				custom_tooltip = dol_augment_limit_famed_not_unique_desc
+			}
+			else_if = {
+				limit = {
+					rarity = famed
+					is_unique = yes
+				}
+				custom_tooltip = dol_augment_limit_famed_unique_desc
+			}
+			else_if = {
+				limit = {
+					rarity = illustrious
+					is_unique = no
+				}
+				custom_tooltip = dol_augment_limit_illustrious_not_unique_desc
+			}
+			else_if = {
+				limit = {
+					rarity = illustrious
+					is_unique = yes
+				}
+				custom_tooltip = dol_augment_limit_illustrious_unique_desc
+			}
+			if = {
+				limit = { var:num_augments ?= dol_artifact_augment_times }
+				set_variable = { name = max_augments value = yes }	
+			}
+		}
+		# scope:target = { save_scope_as = augment }
+		scope:actor = {
+			random_list = {
+				100 = {
+					modifier = {
+						add = {
+							value = 0
+						 	subtract = scope:actor.var:augment_target.dol_infinite_series_addition_for_total_fails
+						}
+					}
+					modifier = {
+						has_trait = dol_artificer
+						add = 5
+					}
+					desc = dol_augment_successful_roll
+					send_interface_message = {
+						type = cdol_artificing
+						title = dol_augment_successful_title
+						left_icon = scope:actor
+						right_icon = scope:augment_target
+						# right_icon = scope:target
+						scope:augment_target = {
+							custom_tooltip = augment_target_will_be_modified_tt
+							copy_artifact_modifiers = scope:target
+							if = {
+								limit = {
+									scope:target = {
+										OR = {
+											has_variable = sp_cap_percent
+											has_variable = sp_gain_percent
+											has_variable = sp_cap_flat
+											has_variable = sp_gain_flat
+											has_variable = essence_cap_percent
+											has_variable = essence_gain_percent
+											has_variable = essence_cap_flat
+											has_variable = essence_gain_flat
+										}
+									}
+								}
+								if = {
+									limit = { has_variable = sp_cap_percent }
+									change_variable = { name = sp_cap_percent add = scope:target.var:sp_cap_percent }
+								}
+								else = { set_variable = { name = sp_cap_percent value = scope:target.var:sp_cap_percent } }
+								if = {
+									limit = { has_variable = sp_gain_percent }
+									change_variable = { name = sp_gain_percent add = scope:target.var:sp_gain_percent }
+								}
+								else = { set_variable = { name = sp_gain_percent value = scope:target.var:sp_gain_percent } }
+								if = {
+									limit = { has_variable = sp_cap_flat }
+									change_variable = { name = sp_cap_flat add = scope:target.var:sp_cap_flat }
+								}
+								else = { set_variable = { name = sp_cap_flat value = scope:target.var:sp_cap_flat } }
+								if = {
+									limit = { has_variable = sp_gain_flat }
+									change_variable = { name = sp_gain_flat add = scope:target.var:sp_gain_flat }
+								}
+								else = { set_variable = { name = sp_gain_flat value = scope:target.var:sp_gain_flat } }
+								if = {
+									limit = { has_variable = essence_cap_percent }
+									change_variable = { name = essence_cap_percent add = scope:target.var:essence_cap_percent }
+								}
+								else = { set_variable = { name = essence_cap_percent value = scope:target.var:essence_cap_percent } }
+								if = {
+									limit = { has_variable = essence_gain_percent }
+									change_variable = { name = essence_gain_percent add = scope:target.var:essence_gain_percent }
+								}
+								else = { set_variable = { name = essence_gain_percent value = scope:target.var:essence_gain_percent } }
+								if = {
+									limit = { has_variable = essence_cap_flat }
+									change_variable = { name = essence_cap_flat add = scope:target.var:essence_cap_flat }
+								}
+								else = { set_variable = { name = essence_cap_flat value = scope:target.var:essence_cap_flat } }
+								if = {
+									limit = { has_variable = essence_gain_flat }
+									change_variable = { name = essence_gain_flat add = scope:target.var:essence_gain_flat }
+								}
+								else = { set_variable = { name = essence_gain_flat value = scope:target.var:essence_gain_flat } }
+							}
+						}
+						scope:target = { destroy_artifact = this }
+					}
+				}
+				0 = {
+					modifier = {
+						add = {
+							value = scope:actor.var:augment_target.dol_infinite_series_addition_for_total_fails
+							subtract = scope:actor.var:augment_target.dol_crit_fails_odds
+						}
+					}
+					modifier = {
+						factor = 0
+						trigger = { has_game_rule = cdol_augments_fail_chance_disabled }
+					}
+					modifier = {
+						has_trait = dol_artificer
+						add = -4
+					}
+					desc = dol_augment_failed_roll
+					send_interface_message = {
+						type = cdol_artificing_bad
+						title = dol_augment_failed_title
+						left_icon = scope:actor
+						right_icon = scope:augment_target
+						# right_icon = scope:target
+						# scope:augment_target = { destroy_artifact = this }
+						scope:target = { destroy_artifact = this }
+					}
+				}
+				0 = {
+					modifier = {
+						add = scope:actor.var:augment_target.dol_crit_fails_odds
+					}
+					modifier = {
+						factor = 0
+						trigger = { has_game_rule = cdol_augments_fail_chance_disabled }
+					}
+					modifier = {
+						has_trait = dol_artificer
+						add = -1
+					}
+					desc = dol_augment_critically_failed_roll
+					send_interface_message = {
+						type = cdol_artificing_bad
+						title = dol_augment_critically_failed_title
+						right_icon = scope:actor
+						# right_icon = scope:target
+						scope:augment_target = { destroy_artifact = this }
+						scope:target = { destroy_artifact = this }
+					}
+				}
+			}
+			if = {
+				limit = { NOT = { has_trait = dol_artificer } }
+				random = { 
+					chance = 2.5
+					add_trait = dol_artificer
+				}
+			}
+		}
+		scope:actor = {
+			if = {
+				limit = { var:augment_target = { has_variable = max_augments } }
+				remove_variable = augment_target
+			}
+		}
+	}
+
+	auto_accept = yes
+	ai_targets = {
+		ai_recipients = self
+	}	
+
+	ai_frequency = 12
+	ai_will_do = {
+		base = 100
+	}
+	
+	is_available = { always = yes }
+}
+
+dol_refactor_artifact_interaction = {
+	category = interaction_category_friendly
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	desc = dol_refactor_artifact_interaction_desc
+	icon = dol_artificing
+	# Prevent some cheese
+	cooldown = { months = 1 }
+	interface_priority = 0
+	target_type = artifact
+	target_filter = recipient_artifacts
+
+	is_shown = {
+		# debug_only = yes # Can't do this because it also annuls the thing
+		scope:recipient = {
+			any_character_artifact = { 
+				exists = this 
+				# custom_tooltip = {
+					# text = artifact_is_not_illustrious_tt
+				NOT = { rarity = illustrious }
+				# }
+				NOT = { artifact_type = dol_artifact_augment }
+				is_unique = no
+			}
+		}
+		scope:recipient = scope:actor
+		# 0.15 - Actually disables Autervelt interaction if Autervelt is disabled
+		# NOT = { has_game_rule = cdol_outerworld_disabled }
+	}
+
+	can_be_picked_artifact = {
+		scope:target = {
+			# custom_tooltip = {
+				# text = artifact_is_rarer_than_masterwork_tt
+				NOT = { rarity = illustrious }
+				NOT = { this ?= { artifact_type = dol_artifact_augment } }
+				is_unique = no
+			# }
+		}
+	}
+
+	has_valid_target_showing_failures_only = {
+		scope:target = { 
+			NOT = { rarity = illustrious }
+			NOT = { this ?= { artifact_type = dol_artifact_augment } }
+			is_unique = no
+		}
+	}
+
+	on_accept = {
+		scope:target = { save_scope_as = refactor_target }
+		scope:actor = {
+			if = {
+				limit = { scope:target = { rarity = famed } }
+				custom_tooltip = {
+					text = dol_refactoring_artifact_famed_tt
+					random = {
+						chance = {
+							value = 40
+							if = { limit = { has_trait = dol_artificer } add = 10 }
+						}
+						set_variable = { name = guaranteed_substats value = scope:target.dol_refactoring_guaranteed_enhancements }
+						dol_create_random_augment_effect = yes 
+						scope:newly_created_artifact = { save_scope_as = sub_augment_2 }
+					}
+					random = {
+						chance = {
+							value = 20
+							if = { limit = { has_trait = dol_artificer } add = 10 }
+						}
+						set_variable = { name = guaranteed_substats value = scope:target.dol_refactoring_guaranteed_enhancements }
+						dol_create_random_augment_effect = yes 
+						scope:newly_created_artifact = { save_scope_as = sub_augment_1 }
+					}
+					set_variable = { name = guaranteed_substats value = scope:target.dol_refactoring_guaranteed_enhancements }
+					dol_create_random_augment_effect = yes
+				}
+				scope:newly_created_artifact = { save_scope_as = main_augment }
+			}
+			else_if = {
+				limit = { scope:target = { rarity = masterwork } }
+				custom_tooltip = {
+					text = dol_refactoring_artifact_masterwork_tt
+					random = {
+						chance = {
+							value = 20
+							if = { limit = { has_trait = dol_artificer } add = 10 }
+						}
+						set_variable = { name = guaranteed_substats value = scope:target.dol_refactoring_guaranteed_enhancements }  
+						dol_create_random_augment_effect = yes 
+						scope:newly_created_artifact = { save_scope_as = sub_augment_1 }
+					}
+					set_variable = { name = guaranteed_substats value = scope:target.dol_refactoring_guaranteed_enhancements }  
+					dol_create_random_augment_effect = yes
+				}
+				scope:newly_created_artifact = { save_scope_as = main_augment }
+			}
+			else_if = {
+				limit = { scope:target = { rarity = common } }
+				dol_create_random_augment_effect = yes
+				scope:newly_created_artifact = { save_scope_as = main_augment }
+			}
+		}
+		scope:actor = { 
+			remove_variable = guaranteed_substats 
+			show_as_tooltip = { destroy_artifact = scope:target }
+			hidden_effect = {
+				send_interface_message = {
+					type = cdol_artificing
+					title = artifact_refactored_tt
+					left_icon = scope:actor
+					right_icon = scope:newly_created_artifact
+					destroy_artifact = scope:target
+					custom_tooltip = artifact_refactored_main_augment_tt
+					if = {
+						limit = { exists = scope:sub_augment_1 } 
+						custom_tooltip = artifact_refactored_sub_augment_1_tt
+					}
+					if = {
+						limit = { exists = scope:sub_augment_2 }
+						custom_tooltip = artifact_refactored_sub_augment_2_tt
+					}
+				}
+			}
+		}
+	}
+
+	auto_accept = yes
+	ai_targets = {
+		ai_recipients = self
+	}	
+
+	ai_frequency = 20
+	ai_will_do = {
+		base = 20
+	}
+	
+	is_available = { always = yes }
+}

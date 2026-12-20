@@ -1,0 +1,1272 @@
+﻿
+namespace = cdol_combat_event
+
+# Unkillable Demon Queen
+## yes another League reference what are you gonna do about it
+#####################
+# The Undefeatable 	#
+# by Sean Hughes 	#
+# 0001-0005			#
+#####################
+
+#Event for Winning Side: Keeps track of total number of victories the side's commander has (if they have never lost a battle). At 100 victories, they earn the nickname 'the Undefeatable'.
+cdol_combat_event.0001 = {
+	hidden = yes
+	scope = combat_side
+
+	trigger = {
+		exists = side_commander
+		side_commander = { is_alive = yes }
+		side_commander = { is_ai = no } # Too expensive performance-wise to track for all commanders in the game. Substantial savings on cycles to only track for players.
+		side_commander = { has_trait = cdol_succubus } # Track specifically for major succubi.
+		OR = {
+			side_commander = {
+				# Event will only occur if this character has never lost a battle.
+				OR = {
+					NOT = { has_variable = cdol_combat_event_0001_tracker }
+					trigger_if = {
+						limit = {
+							has_variable = cdol_combat_event_0001_tracker
+						}
+						var:cdol_combat_event_0001_tracker > 0
+					}
+				}
+			}
+			AND = {
+				# However, as a special case we will fire this event if we defeat 'the Undefeatable'...
+				exists = enemy_side.side_commander
+				enemy_side.side_commander = {
+					has_character_flag = cdol_combat_event_undefeatable_flag
+				}
+				# ...But only if we haven't already defeated 'the Undefeatable' before!
+				side_commander = {
+					NOT = { has_character_flag = cdol_combat_event_triumphant_flag }
+				}
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			#If we have defeated 'the Undefeatable', execute a special use case (skipping the rest of this event's effects).
+			limit = {
+				exists = enemy_side.side_commander
+				enemy_side.side_commander = {
+					has_character_flag = cdol_combat_event_undefeatable_flag
+				}
+			}
+
+			# Save the enemy commander's scope for localization.
+			enemy_side.side_commander = {
+				save_scope_as = enemy_commander
+			}
+
+			# Gain special recognition for defeating 'the Undefeatable.'
+			side_commander = {
+				# Save this scope for localization.
+				save_scope_as = friendly_commander
+
+				# So we don't get this outcome more than once per character.
+				add_character_flag = cdol_combat_event_triumphant_flag
+
+				# Trigger the event.
+				trigger_event = {
+					id = cdol_combat_event.0004
+					days = 1
+				}
+			}
+		}
+		else = {
+			# In almost all situations, add to our victory tracker. Once we reach 100, fire the special Undefeatable event.
+			side_commander = {
+				if = {
+					limit = {
+						is_alive = yes # Can be killed in combat
+					}
+					# If the victory tracking variable does not yet exist, create it.
+					if = {
+						limit = {
+							NOT = {
+								has_variable = cdol_combat_event_0001_tracker
+							}
+						}
+						set_variable = {
+							name = cdol_combat_event_0001_tracker
+							value = 1
+						}
+					}
+					# Otherwise, increment it.
+					else = {
+						change_variable = {
+							name = cdol_combat_event_0001_tracker
+							add = 1
+						}
+					}
+
+					#If the commander has accumulateed 100 victories, fire the event which gives them the nickname 'the Undefeatable'.
+					if = {
+						limit = {
+							var:cdol_combat_event_0001_tracker = 100
+						}
+
+						# If there is an enemy commander, save their scope for portraits/localization in the following event.
+						if = {
+							limit = {
+								exists = root.enemy_side.side_commander
+							}
+							root.enemy_side.side_commander = {
+								save_scope_as = enemy_commander
+							}
+						}
+
+						# Fire the event which gives the victorious commander the nickname 'the Undefeatable'.
+						trigger_event = {
+							id = cdol_combat_event.0003
+							days = 1
+						}
+					}	
+				}
+			}
+		}
+	}
+}
+
+# Event for Losing Side: Disqualifies the side's commander from ever earning the nickname 'the Undefeatable'.
+cdol_combat_event.0002 = {
+	hidden = yes
+	scope = combat_side
+
+	trigger = {
+		exists = side_commander
+		side_commander = {
+			is_alive = yes
+		}
+	}
+
+	immediate = {
+		side_commander = {
+			#If we ever lose a battle, we are disqualified from achieving 'the Undefeatable' nickname.
+			set_variable = {
+				name = cdol_combat_event_0001_tracker
+				value = 0
+			}
+		}
+	}
+}
+
+#Once a commander wins 100 battles with 0 defeats, they get a special 'the Undefeatable' nickname.
+cdol_combat_event.0003 = {
+	type = character_event
+	title = cdol_combat_event.0003.t
+	desc = {
+		desc = cdol_combat_event.0003.desc.opening
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					exists = scope:enemy_commander
+				}
+				desc = cdol_combat_event.0003.desc.commander
+			}
+			desc = cdol_combat_event.0003.desc.no_commander
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOR = {
+						has_trait = shy
+						has_trait = humble
+						has_trait = craven
+						has_trait = content
+						has_trait = paranoid
+						has_trait = cautious_leader
+					}
+				}
+				desc = cdol_combat_event.0003.desc.alt_ending
+			}
+			desc = cdol_combat_event.0003.desc.ending
+		}
+	}
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	override_background = { reference = battlefield	}	
+	left_portrait = {
+		character = root
+		animation = war_over_win
+	}
+	right_portrait = {
+		character = scope:enemy_commander
+		animation = war_over_loss
+	}
+
+	immediate = {
+		add_character_flag = cdol_combat_event_undefeatable_flag
+		set_signature_weapon_effect = yes
+	}
+
+	#Option A: Accept the title "the Undefeatable", gain prestige.
+	option = { # Hi Faker
+		name = cdol_combat_event.0003.a
+		give_nickname = nick_unkillable_demon_monarch # We don't use 'set_nick_effect' here because this is important enough we want it to override event 'good' nicknames. Plus it's an opt-in.
+		add_prestige = massive_prestige_gain
+
+		add_martial_skill = 3	
+
+		if = {
+			limit = { 
+				has_dlc_feature = legends
+				# NOT = { has_game_rule = historical_legends_only }
+			}
+			send_interface_toast = {
+				title = cdol_faker_legend_toast
+				left_icon = root
+				create_legend_seed = {
+					type = heroic
+					quality = famed
+					chronicle = unkillable_demon_monarch
+					properties = {
+						title = root.primary_title
+						winner = root
+						loser = scope:enemy_commander
+					}
+				}
+			}
+			debug_log = "legend created"
+		}
+
+		#AI will always pick this unless Humble.
+		stress_impact = {
+			humble = medium_stress_gain
+		}
+		ai_chance = {
+			base = 100
+			
+			modifier = {
+				has_trait = humble
+				add = -100
+			}
+		}
+	}
+
+	#Option B: Reject the title "the Undefeatable", gain piety.
+	option = {
+		name = {
+			trigger = { has_trait = zealous }
+			text = cdol_combat_event.0003.b.zealous
+		}
+		name = {
+			trigger = { NOT = { has_trait = zealous }}
+			text = cdol_combat_event.0003.b
+		}
+
+		if = {
+			limit = {
+				has_trait = zealous
+			}
+			add_piety = massive_piety_gain
+		}
+		else = {
+			add_prestige = medium_prestige_gain
+			add_piety = medium_piety_gain
+		}
+
+		add_martial_skill = 3
+
+		#AI will only pick this if Humble.
+		stress_impact = {
+			arrogant = medium_stress_gain
+		}
+		ai_chance = {
+			base = 0
+			
+			modifier = {
+				has_trait = humble
+				add = 100
+			}
+		}
+	}
+}
+
+#If 'the Undefeatable' is ever defeated, the commander who defeated them gets a special title.
+cdol_combat_event.0004 = {
+	type = character_event
+	title = cdol_combat_event.0004.t
+	desc = cdol_combat_event.0004.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	override_background = { reference = battlefield	}	
+	left_portrait = {
+		character = root
+		animation = war_over_win
+	}
+	right_portrait = {
+		character = scope:enemy_commander
+		animation = war_over_loss
+	}
+
+	immediate = {
+		set_signature_weapon_effect = yes
+	}
+
+	#Option A: Accept the title "the Triumphant", gain prestige.
+	option = {
+		name = cdol_combat_event.0004.a
+		give_nickname = nick_the_triumphant
+		add_prestige = massive_prestige_gain
+
+		add_martial_skill = 3
+
+		#AI will always pick this unless Humble
+		stress_impact = {
+			humble = medium_stress_gain
+		}
+		ai_chance = {
+			base = 100
+			
+			modifier = {
+				has_trait = humble
+				add = -100
+			}
+		}
+	}
+
+	#Option B: Reject the title "the Triumphant", gain piety.
+	option = {
+		name = {
+			trigger = { has_trait = zealous }
+			text = cdol_combat_event.0004.b.zealous
+		}
+		name = {
+			trigger = { NOT = { has_trait = zealous }}
+			text = cdol_combat_event.0004.b
+		}
+
+		if = {
+			limit = {
+				has_trait = zealous
+			}
+			add_piety = massive_piety_gain
+		}
+		else = {
+			add_prestige = medium_prestige_gain
+			add_piety = medium_piety_gain
+		}
+
+		add_martial_skill = 3
+
+		#AI will never pick this unless Humble
+		stress_impact = {
+			arrogant = medium_stress_gain
+		}
+		ai_chance = {
+			base = 0
+			
+			modifier = {
+				has_trait = humble
+				add = 100
+			}
+		}
+	}
+
+	after = {
+		#Inform 'the Undefeatable' that they have, in fact, been defeated.
+		scope:enemy_commander = {
+			remove_character_flag = cdol_combat_event_undefeatable_flag
+			trigger_event = {
+				id = cdol_combat_event.0005
+				days = 1
+			}
+			show_as_tooltip = {
+				add_prestige_level = -1
+			}
+		}
+	}
+}
+
+#'The Undefeatable' is informed that they have, in fact, been defeated.
+cdol_combat_event.0005 = {
+	type = character_event
+	title = cdol_combat_event.0005.t
+	desc = cdol_combat_event.0005.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	override_background = { reference = battlefield	}	
+	left_portrait = {
+		character = scope:friendly_commander
+		animation = war_over_win
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				scope:friendly_commander = {
+					has_nickname = nick_the_triumphant
+				}
+			}
+			show_as_tooltip = {
+				scope:friendly_commander = {
+					give_nickname = nick_the_triumphant
+				}
+			}
+		}
+	}
+
+	#Option A: Accept that they have defeated you.
+	option = {
+		name = cdol_combat_event.0005.a
+
+		add_prestige_level = -1
+
+		stress_impact = {
+			vengeful = medium_stress_gain
+			arrogant = medium_stress_gain
+			wrathful = minor_stress_gain
+		}
+		ai_chance = {
+			base = 50
+			
+			ai_value_modifier = {
+				ai_vengefulness = -5
+			}
+		}
+	}
+
+	#Option B: Declare them your rival!
+	option = {
+		name = cdol_combat_event.0005.b
+
+		add_prestige_level = -1
+
+		if = {
+			limit = {
+				NOT = { has_relation_rival = scope:friendly_commander }
+			}
+			scope:friendly_commander = {
+				send_interface_toast = {
+					title = cdol_combat_event.0005.message
+					set_relation_rival = {
+						target = root
+						reason = rival_undefeated_defeated
+					}
+				}
+			}
+		}
+
+		stress_impact = {
+			forgiving = medium_stress_gain
+			humble = medium_stress_gain
+			calm = minor_stress_gain
+		}
+		ai_chance = {
+			base = 5000
+			
+			ai_value_modifier = {
+				ai_vengefulness = 5
+			}
+		}
+	}
+}
+
+# Increment vanquisher track xp
+cdol_combat_event.0100 = {
+	hidden = yes
+	scope = combat_side
+	
+	trigger = {
+		exists = side_commander
+		side_commander = { is_alive = yes }
+		# side_commander = { is_ai = no } # Too expensive performance-wise to track for all commanders in the game. Substantial savings on cycles to only track for players.
+		side_commander = { has_trait = cdol_succubus }
+	}
+
+	immediate = {
+		if = {
+			limit = { # For if a succubus commander gets defeated in combat
+				exists = enemy_side.side_commander
+				enemy_side.side_commander = {
+					has_trait = cdol_succubus
+				}
+			}
+
+			# Save the enemy commander's scope for localization.
+			enemy_side.side_commander = {
+				save_scope_as = enemy_commander
+			}
+
+			scope:enemy_commander = { # Much more punishing if the succ loses
+				if = {
+					limit = {
+						is_alive = yes # Can be killed in combat
+					}
+					random_list = {
+						5 = { 
+							add_trait_xp = { 
+								trait = cdol_succubus 
+								track = cdol_vanquisher 
+								value = -4 
+							} 
+						}
+						65 = { 
+							add_trait_xp = { 
+								trait = cdol_succubus 
+								track = cdol_vanquisher 
+								value = -2
+							} 
+						}
+						30 = { 
+							add_trait_xp = { 
+								trait = cdol_succubus 
+								track = cdol_vanquisher 
+								value = 0
+							} 
+						}
+					}
+				}				
+			}
+		}
+		else = {
+			side_commander = {
+				if = {
+					limit = {
+						is_alive = yes # Can be killed in combat
+					}
+					random_list = {
+						5 = { 
+							add_trait_xp = { 
+								trait = cdol_succubus 
+								track = cdol_vanquisher 
+								value = 2 
+							} 
+						}
+						65 = { 
+							add_trait_xp = { 
+								trait = cdol_succubus 
+								track = cdol_vanquisher 
+								value = 1
+							} 
+						}
+						30 = { 
+							add_trait_xp = { 
+								trait = cdol_succubus 
+								track = cdol_vanquisher 
+								value = 0
+							} 
+						}
+					}
+				}
+			}
+		}
+	}
+}
+# increment Auterveltin Arts
+cdol_combat_event.0101 = {
+	hidden = yes
+	scope = combat_side
+	
+	trigger = {
+		exists = side_commander
+		side_commander = { is_alive = yes }
+		# side_commander = { is_ai = no } # Too expensive performance-wise to track for all commanders in the game. Substantial savings on cycles to only track for players.
+		side_commander = { has_trait = outerworld_auterveltin_arts }
+	}
+
+	immediate = {
+		side_commander = {
+			if = {
+				limit = {
+					is_alive = yes # Can be killed in combat
+				}
+				random_list = {
+					10 = { 
+						add_trait_xp = { 
+							trait = outerworld_auterveltin_arts 
+							track = auterveltin_commander 
+							value = {
+								value = 0.4
+								add = {
+									value = martial
+									divide = 15
+								}
+							}
+						} 
+					}
+					60 = { 
+						add_trait_xp = { 
+							trait = outerworld_auterveltin_arts 
+							track = auterveltin_commander 
+							value = {
+								value = 0.4
+								add = {
+									value = martial
+									divide = 15
+								}
+							}
+						} 
+					}
+					30 = { 
+						add_trait_xp = { 
+							trait = outerworld_auterveltin_arts 
+							track = auterveltin_commander 
+							value = 0
+						} 
+					}
+				}
+			}
+		}
+	}
+}
+
+cdol_combat_event.0102 = {
+	hidden = yes
+	scope = combat_side
+	
+	trigger = {
+		exists = side_commander
+		exists = combat.location
+		exists = side_primary_participant
+		exists = enemy_side.side_primary_participant
+		side_commander = { is_alive = yes }
+		side_commander = { has_trait = cdol_succubus }
+	}
+
+	immediate = {
+		save_scope_value_as = {
+			name = num_enemies_killed_count
+			value = num_enemies_killed
+		}
+		side_commander = { 
+			save_scope_as = focused_succubus
+			add_to_list = succubus_vanquisher_xp_notifs 
+		}
+		side_primary_participant = { 
+			if = { 
+				limit = { cdol_is_succubus_trigger = yes }
+				add_to_list = succubus_vanquisher_xp_notifs 
+			}
+		}
+		side_commander.liege = { 
+			if = { 
+				limit = { cdol_is_succubus_trigger = yes }
+				add_to_list = succubus_vanquisher_xp_notifs 
+			}
+		}
+		side_commander = {
+			if = {
+				limit = {
+					is_alive = yes # Can be killed in combat
+				}
+				add_trait_xp = { 
+					trait = cdol_succubus 
+					track = cdol_vanquisher 
+					value = { # Ideally, 1000 kills should get you one full xp point, scaling more with later.
+						value = scope:num_enemies_killed_count
+						divide = 1000
+						min = 0.01
+						max = 1
+						multiply = { # Multiply by martial, capping at 50 MRT/40%
+							value = martial
+							subtract = 10
+							divide = 100
+							add = 1
+							max = 1.4
+						}
+						# Bonus for high-kills
+						if = {
+							limit = {
+								scope:num_enemies_killed_count >= 10000
+							}
+							add = 1
+						}
+					}
+				}
+			}
+		}
+		every_in_list = {
+			list = succubus_vanquisher_xp_notifs
+			send_interface_message = {
+				type = cdol_succubus_event_good
+				title = cdol_combat_event_0102_xp_gained
+				left_icon = scope:focused_succubus
+				right_icon = this
+				show_as_tooltip = { # The effect loc doesn't do decimals. You gotta take my word that there are decimals.
+					scope:focused_succubus = {
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_vanquisher 
+							value = { # Ideally, 1000 kills should get you one full xp point
+								value = scope:num_enemies_killed_count
+								divide = 1000
+								min = 0.01
+								max = 1
+								multiply = { # Multiply by martial, capping at 50 MRT/40%
+									value = martial
+									subtract = 10
+									divide = 100
+									add = 1
+									max = 1.4
+								}
+								# Bonus for high-kills
+								if = {
+									limit = {
+										scope:num_enemies_killed_count >= 10000
+									}
+									add = 1
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+cdol_combat_event.0103 = {
+	hidden = yes
+	
+	trigger = {
+		has_trait = cdol_succubus
+	}
+
+	immediate = {
+		# Commander trait leveling
+		scope:barony.title_province = {
+			every_army_in_location = {
+				army_commander ?= {
+					if = {  
+						limit = {
+							has_trait = cdol_succubus
+							is_commanding_army = yes
+							location.barony = scope:barony
+						}
+						save_scope_as = focused_succubus
+						add_trait_xp = {
+							trait = cdol_succubus
+							track = cdol_vanquisher
+							value = {
+								value = location.fort_level
+								divide = 10
+								min = 0.1
+								add = {
+									value = scope:barony.county.prosperity_level
+									divide = 100
+									min = 0.01
+									max = 0.3
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		send_interface_message = {
+			type = cdol_succubus_event_good
+			title = cdol_combat_event_0102_xp_gained
+			left_icon = scope:focused_succubus
+			right_icon = scope:barony
+			show_as_tooltip = { # The effect loc doesn't do decimals. You gotta take my word that there are decimals.
+				scope:focused_succubus = {
+					add_trait_xp = {
+						trait = cdol_succubus
+						track = cdol_vanquisher
+						value = {
+							value = location.fort_level
+							divide = 10
+							min = 0.1
+							add = {
+								value = scope:barony.county.prosperity_level
+								divide = 100
+								min = 0.01
+								max = 0.3
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# Sneaky succubus nonsense pre-battle to gain advantage
+cdol_combat_event.0200 = {
+	type = character_event
+	title = cdol_combat_event.0200.t
+	desc = cdol_combat_event.0200.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	override_background = { reference = battlefield	}
+	left_portrait = {
+		character = scope:succ_commander
+		animation = war_over_win
+	}
+	right_portrait = {
+		character = scope:succ_enemy_commander
+		animation = fear
+	}
+	lower_center_portrait = {
+		character = scope:succ_enemy_knight
+		animation = fear
+	}	
+	cooldown = { months = 12 }
+
+	option = { # commander
+		name = cdol_combat_event.0200.a
+		custom_tooltip = cdol_combat_event.0200.risktt
+		scope:succ_enemy_commander = { save_scope_as = succ_battle_target }
+
+		ai_chance = {
+			base = 20
+		}
+	}	
+
+	option = { # knight
+		name = cdol_combat_event.0200.b
+		custom_tooltip = cdol_combat_event.0200.risktt
+		scope:succ_enemy_knight = { save_scope_as = succ_battle_target }
+
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	option = { # nah
+		name = cdol_combat_event.0200.c
+
+		ai_chance = {
+			base = 100
+		}
+	}			
+
+	after = {
+		if = {
+			limit = { exists = scope:succ_battle_target }
+			trigger_event = cdol_combat_event.0201
+		}
+	}		
+}
+
+cdol_combat_event.0201 = {
+	type = character_event
+	title = cdol_combat_event.0201.t
+	desc = cdol_combat_event.0201.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	override_background = { reference = battlefield	}
+	left_portrait = {
+		character = scope:succ_commander
+		animation = war_over_win
+	}
+	right_portrait = {
+		character = scope:succ_battle_target
+		animation = fear
+	}
+
+	option = { # seduce
+		name = cdol_combat_event.0201.a
+		duel = {
+			skill = intrigue				
+			target = scope:succ_battle_target
+			50 = {		
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.5
+					min = -49
+				}
+				desc = cdol_combat_event.0201.a.success.tt
+				scope:succ_battle_target = { 
+					if = {
+						limit = { this = scope:succ_enemy_commander }
+						add_character_modifier = {
+							modifier = cdol_distracted_commander 
+							days = 30
+						}
+					}
+					else = {
+						add_character_modifier = {
+							modifier = cdol_distracted_knight
+							days = 30
+						}				
+					}
+				}	
+				save_scope_value_as = {
+					name = cdol_combat_event_0201_choice
+					value = flag:seduction
+				}				
+			}
+			50 = {		
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -3.5
+					min = -49
+				}
+				desc = cdol_combat_event.0201.a.failure.tt
+			}
+		}		
+		stress_impact = {
+			compassionate = medium_stress_impact_gain
+			forgiving = medium_stress_impact_gain
+			sadistic = medium_stress_impact_loss
+			vengeful = medium_stress_impact_loss
+		}		
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = { # ambush and beat up
+		name = cdol_combat_event.0201.b
+		duel = {
+			skills = { martial prowess }		
+			target = scope:succ_battle_target
+			50 = {		
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.5
+					min = -49
+				}
+				desc = cdol_combat_event.0201.b.success.tt
+				scope:succ_battle_target = { 
+					add_character_modifier = {
+						modifier = cdol_distracted_commander_minor 
+						days = 30
+					}
+					increase_wounds_effect = { REASON = fight }
+				}
+				save_scope_value_as = {
+					name = cdol_combat_event_0201_choice
+					value = flag:beatup_commander
+				}							
+			}
+			50 = {		
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -4.5
+					min = 0
+				}
+				desc = cdol_combat_event.0201.b.failure.tt
+				increase_wounds_effect = { REASON = fight }
+			}
+		}
+		scope:succ_battle_target = {
+			progress_towards_rival_effect = {
+				CHARACTER = root
+				REASON = rival_fighter_rivalry
+				OPINION = default_rival_opinion
+			}
+		}		
+		stress_impact = {
+			compassionate = medium_stress_impact_gain
+			forgiving = medium_stress_impact_gain
+			sadistic = medium_stress_impact_loss
+			vengeful = medium_stress_impact_loss
+		}		
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = { # ambush and beat up (knight, prowess)
+		name = cdol_combat_event.0201.bb
+		trigger = {
+			scope:succ_battle_target = scope:succ_enemy_knight
+		}
+		duel = {
+			skills = { martial prowess }		
+			target = scope:succ_battle_target
+			50 = {		
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.5
+					min = -49
+				}
+				desc = cdol_combat_event.0201.b.success.tt
+				scope:succ_battle_target = { 
+					add_character_modifier = {
+						modifier = cdol_distracted_knight 
+						days = 30
+					}
+					increase_wounds_effect = { REASON = fight }
+				}
+				save_scope_value_as = {
+					name = cdol_combat_event_0201_choice
+					value = flag:beatup_knight
+				}
+			}
+			50 = {		
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -4.5
+					min = -25
+				}
+				desc = cdol_combat_event.0201.b.failure.tt
+				increase_wounds_effect = { REASON = fight }
+			}
+		}
+		scope:succ_battle_target = {
+			progress_towards_rival_effect = {
+				CHARACTER = root
+				REASON = rival_fighter_rivalry
+				OPINION = default_rival_opinion
+			}
+		}		
+		stress_impact = {
+			compassionate = medium_stress_impact_gain
+			forgiving = medium_stress_impact_gain
+			sadistic = medium_stress_impact_loss
+			vengeful = medium_stress_impact_loss
+		}		
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = { # distract with power
+		name = cdol_combat_event.0201.c
+		trigger = {
+            cdol_has_sexual_power_trigger = {
+                VALUE = 20
+            }
+		}
+		show_as_unavailable = { always = yes }
+		cdol_lose_sexual_power_effect = {
+			VALUE = 20
+		}		
+		scope:succ_battle_target = { 
+			if = {
+				limit = { this = scope:succ_enemy_commander }
+				add_character_modifier = {
+					modifier = cdol_distracted_commander 
+					days = 30
+				}
+			}
+			else = {
+				add_character_modifier = {
+					modifier = cdol_distracted_knight
+					days = 30
+				}				
+			}
+		}		
+		save_scope_value_as = {
+			name = cdol_combat_event_0201_choice
+			value = flag:sexpower_distract
+		}		
+		stress_impact = {
+			compassionate = medium_stress_impact_gain
+			forgiving = medium_stress_impact_gain
+			sadistic = medium_stress_impact_loss
+			vengeful = medium_stress_impact_loss
+		}		
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = { # magical kidnap
+		name = cdol_combat_event.0201.d
+		trigger = {
+            cdol_has_sexual_power_trigger = {
+                VALUE = 50
+            }
+		}
+		show_as_unavailable = { always = yes }
+		cdol_lose_sexual_power_effect = {
+			VALUE = 50
+		}		
+		duel = {
+			skills = { diplomacy learning }		
+			target = scope:succ_battle_target
+			50 = {		
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.5
+					min = -49
+				}
+				desc = cdol_combat_event.0201.d.success.tt
+				imprison = {
+					target = scope:succ_battle_target
+					type = house_arrest
+				}	
+				save_scope_value_as = {
+					name = cdol_combat_event_0201_choice
+					value = flag:abduct
+				}								
+			}
+			50 = {		
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -3.5
+					min = 0
+				}
+				desc = cdol_combat_event.0201.d.failure.tt
+				scope:succ_battle_target = {
+					if = {
+						limit = { is_ruler = yes }
+						imprison = {
+							target = ROOT
+							type = house_arrest
+						}	
+					}			
+				}				
+			}
+		}
+		scope:succ_battle_target = {
+			progress_towards_rival_effect = {
+				CHARACTER = root
+				REASON = rival_imprisoned
+				OPINION = default_rival_opinion
+			}
+		}
+		stress_impact = {
+			compassionate = medium_stress_impact_gain
+			forgiving = medium_stress_impact_gain
+			sadistic = medium_stress_impact_loss
+			vengeful = medium_stress_impact_loss
+		}		
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	option = { # nah
+		name = cdol_combat_event.0201.fallback
+		scope:succ_battle_target = {
+			add_character_flag = { # 0.14.3 - change `name` to `flag`, as is proper coding for this.
+				flag = cdol_combat_event_0201_noaction
+				days = 1
+			}
+		}		
+		stress_impact = {
+			compassionate = medium_stress_impact_loss
+			forgiving = medium_stress_impact_loss
+			sadistic = medium_stress_impact_gain
+			vengeful = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 100
+		}
+	}	
+
+	after = {
+		if = {
+			limit = {
+				scope:succ_battle_target = { NOT = { has_character_flag = cdol_combat_event_0201_noaction } }
+				#exists = scope:cdol_combat_event_0201_choice
+			}
+			scope:succ_battle_target = {
+				trigger_event = {
+					id = cdol_combat_event.0202
+					days = 1
+				}
+			}
+		}
+	}
+}
+
+cdol_combat_event.0202 = {
+	type = character_event
+	title = cdol_combat_event.0202.t
+	desc = {
+		desc = cdol_combat_event.0202.desc.opening
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:cdol_combat_event_0201_choice = flag:seduction }
+				desc = cdol_combat_event.0202.body.seduction
+			}
+			triggered_desc = {
+				trigger = { scope:cdol_combat_event_0201_choice = flag:beatup_commander }
+				desc = cdol_combat_event.0202.body.beatup_commander
+			}
+			triggered_desc = {
+				trigger = { scope:cdol_combat_event_0201_choice = flag:beatup_knight }
+				desc = cdol_combat_event.0202.body.beatup_knight
+			}
+			triggered_desc = {
+				trigger = { scope:cdol_combat_event_0201_choice = flag:sexpower_distract }
+				desc = cdol_combat_event.0202.body.sexpower_distract
+			}
+			triggered_desc = {
+				trigger = { scope:cdol_combat_event_0201_choice = flag:abduct }
+				desc = cdol_combat_event.0202.body.abduct
+			}
+			desc = cdol_combat_event.0202.body.fallback
+		}
+	}
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	override_background = { reference = battlefield	}
+	left_portrait = {
+		character = scope:succ_commander
+		animation = war_over_win
+	}
+	right_portrait = {
+		character = scope:succ_battle_target
+		animation = fear
+	}
+
+
+	option = { # Scheisse!
+		name = cdol_combat_event.0202.fallback	
+		if = {
+			limit = { scope:cdol_combat_event_0201_choice = flag:seduction }
+			show_as_tooltip = {
+				scope:succ_battle_target = {
+					if = {
+						limit = { this = scope:succ_enemy_commander }
+						add_character_modifier = {
+							modifier = cdol_distracted_commander 
+							days = 30
+						}
+					}
+					else = {
+						add_character_modifier = {
+							modifier = cdol_distracted_knight
+							days = 30
+						}				
+					}
+				}
+			}
+		}
+		if = {
+			limit = { scope:cdol_combat_event_0201_choice = flag:beatup_commander }
+			show_as_tooltip = {
+				add_character_modifier = {
+					modifier = cdol_distracted_commander_minor 
+					days = 30
+				}
+				increase_wounds_effect = { REASON = fight }
+			}
+		}
+		if = {
+			limit = { scope:cdol_combat_event_0201_choice = flag:beatup_knight }
+			show_as_tooltip = {
+				add_character_modifier = {
+					modifier = cdol_distracted_knight
+					days = 30
+				}
+				increase_wounds_effect = { REASON = fight }
+			}
+		}
+		if = {
+			limit = { scope:cdol_combat_event_0201_choice = flag:sexpower_distract }
+			show_as_tooltip = {
+				add_character_modifier = {
+					modifier = cdol_distracted_commander 
+					days = 30
+				}
+			}
+		}
+		if = {
+			limit = { scope:cdol_combat_event_0201_choice = flag:abduct }
+			show_as_tooltip = {
+				scope:succ_commander = {
+					imprison = {
+						target = scope:succ_battle_target
+						type = house_arrest
+					}					
+				}
+			}
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+}

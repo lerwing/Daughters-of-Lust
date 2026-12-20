@@ -1,0 +1,491 @@
+﻿# DOL Transition Rework - the transition effects.
+#
+# The engine has no way to change a living character's sex, so a new woman takes over his life, as in DOL;
+# what changes is how much of that life she gets. See README.txt.
+#
+# Scopes used throughout: scope:owner (the succubus), scope:target (him), scope:forcefem_result (her).
+
+# Entry point: the scheme's success (dtr_transition.0004).
+dtr_transition_execute_effect = {
+	dtr_classic_transition_effect = yes
+}
+
+# ---------------------------------------------------------------- shared
+# Mark children to be transferred - ones stand to inherit titles are transfered
+dtr_mark_children_effect = {
+	every_child = {
+		limit = {
+			exists = mother
+			mother = { is_female = yes }
+			OR = {
+				has_global_variable = dtr_children_keep_mother
+				AND = {
+					NOT = { has_global_variable = dtr_children_keep_him }
+					OR = {
+						scope:target = { highest_held_title_tier < 1 } # no titles to inherit from him
+						mother = { highest_held_title_tier > scope:target.highest_held_title_tier }
+					}
+				}
+			}
+		}
+		add_character_flag = dtr_child_keeps_mother
+		scope:target = { add_to_variable_list = { name = dtr_flagged_children target = prev } }
+	}
+}
+
+# Clear child flag
+dtr_clear_child_flags_effect = {
+	if = {
+		limit = { has_variable_list = dtr_flagged_children }
+		every_in_list = {
+			variable = dtr_flagged_children
+			limit = { has_character_flag = dtr_child_keeps_mother }
+			remove_character_flag = dtr_child_keeps_mother
+		}
+		clear_variable_list = dtr_flagged_children
+	}
+}
+
+# Maintain attraction
+dtr_keep_attractions_effect = {
+	if = {
+		limit = { has_sexuality = heterosexual }
+		set_sexuality = homosexual
+	}
+	else_if = {
+		limit = { has_sexuality = homosexual }
+		set_sexuality = heterosexual
+	}
+}
+
+# ---------------------------------------------------------------- Classic
+dtr_classic_transition_effect = {
+	if = {
+		limit = { NOT = { exists = scope:forcefem_result } }
+		dtr_create_clone_effect = yes
+	}
+	scope:target = { dtr_mark_children_effect = yes }
+	dtr_snapshot_effect = yes # before anything moves
+	dtr_transition_consequences_effect = yes # tools/build_dtr.py: DOL's discovery fallout and sorceress XP
+	scope:forcefem_result = { dtr_keep_attractions_effect = yes }
+	dtr_transition_classic_effect = yes # tools/build_dtr.py: DOL's transfer; calls dtr_classic_before_death_effect
+}
+
+# Un-create clone if scheme fails
+dtr_create_clone_effect = {
+	if = {
+		limit = { scope:target = { is_courtier = yes } }
+		create_character = {
+			template = cdol_forcefem_template
+			employer = scope:target.employer
+			save_scope_as = forcefem_result
+		}
+	}
+	else_if = {
+		limit = { exists = scope:target.capital_province }
+		create_character = {
+			template = cdol_forcefem_template
+			location = scope:target.capital_province
+			save_scope_as = forcefem_result
+		}
+	}
+	else = {
+		create_character = {
+			template = cdol_forcefem_template
+			location = scope:target.location
+			save_scope_as = forcefem_result
+		}
+	}
+}
+
+# Grab skill totals and relations
+dtr_snapshot_effect = {
+	scope:target = {
+		set_variable = { name = dtr_skill_diplomacy value = diplomacy }
+		set_variable = { name = dtr_skill_martial value = martial }
+		set_variable = { name = dtr_skill_stewardship value = stewardship }
+		set_variable = { name = dtr_skill_intrigue value = intrigue }
+		set_variable = { name = dtr_skill_learning value = learning }
+		set_variable = { name = dtr_skill_prowess value = prowess }
+
+		every_relation = { type = soulmate add_to_temporary_list = dtr_people }
+		every_relation = { type = lover add_to_temporary_list = dtr_people }
+		every_relation = { type = friend add_to_temporary_list = dtr_people }
+		every_relation = { type = best_friend add_to_temporary_list = dtr_people }
+		every_relation = { type = rival add_to_temporary_list = dtr_people }
+		every_relation = { type = nemesis add_to_temporary_list = dtr_people }
+		every_spouse = { add_to_temporary_list = dtr_people }
+		every_close_family_member = { add_to_temporary_list = dtr_people }
+		every_vassal = { add_to_temporary_list = dtr_people }
+		every_courtier = { add_to_temporary_list = dtr_people }
+		liege ?= { add_to_temporary_list = dtr_people }
+		employer ?= { add_to_temporary_list = dtr_people }
+
+		# What only a ruler has, captured before DOL hands his titles over
+		primary_title ?= { save_scope_as = dtr_his_primary_title }
+		capital_county ?= { save_scope_as = dtr_his_capital }
+		designated_heir ?= { save_scope_as = dtr_his_designated_heir }
+		every_courtier = { add_to_temporary_list = dtr_his_courtiers }
+		every_prisoner = {
+			add_to_temporary_list = dtr_his_prisoners
+			if = {
+				limit = { is_in_prison_type = dungeon }
+				add_to_temporary_list = dtr_his_dungeon_prisoners
+			}
+		}
+		every_concubine = { add_to_temporary_list = dtr_his_concubines }
+		house ?= { save_scope_as = dtr_his_house }
+		if = {
+			limit = { exists = primary_title }
+			scope:forcefem_result = {
+				set_variable = { name = dtr_his_legitimacy value = scope:target.legitimacy }
+				set_variable = { name = dtr_his_reign_years value = scope:target.years_as_ruler }
+			}
+		}
+	}
+	dtr_record_his_court_effect = yes 
+	dtr_record_realm_laws_effect = yes 
+	dtr_record_maa_effect = yes 
+	dtr_record_maa_troops_effect = yes 
+	scope:forcefem_result = { set_variable = { name = dtr_settle_maa value = yes } }
+	dtr_record_contract_effect = yes
+	dtr_record_council_tasks_effect = yes
+	# Bank dread + tyranny
+	scope:forcefem_result = {
+		set_variable = { name = dtr_his_dread value = scope:target.dread }
+		set_variable = { name = dtr_his_tyranny value = scope:target.tyranny }
+	}
+	dtr_copy_focus_effect = yes 
+
+	# War tranasfer logic
+	if = {
+		limit = {
+			exists = scope:dtr_his_primary_title
+			scope:target = {
+				any_character_war = { is_war_leader = scope:target }
+				NOT = { has_realm_law = male_only_law } # no woman can be his heir; don't even try
+			}
+		}
+		scope:target = { set_designated_heir_unsafe = scope:forcefem_result }
+		if = {
+			limit = { scope:forcefem_result = { is_primary_heir_of = scope:target } }
+			save_scope_value_as = { name = dtr_inherit_route value = yes }
+			# Maintain titular cohesion due to post-death shenanigans
+			scope:target = {
+				every_vassal = {
+					save_temporary_scope_as = dtr_vassal
+					every_held_title = {
+						scope:dtr_vassal = { add_to_variable_list = { name = dtr_titles_held target = prev } }
+					}
+					# on her, not global: two transitions on one day would otherwise clear each other's list
+					scope:forcefem_result = { add_to_variable_list = { name = dtr_watched_vassals target = scope:dtr_vassal } }
+				}
+			}
+		}
+		else_if = {
+			limit = { exists = scope:dtr_his_designated_heir }
+			scope:target = { set_designated_heir_unsafe = scope:dtr_his_designated_heir }
+		}
+	}
+	every_in_list = {
+		list = dtr_people
+		limit = {
+			NOT = { this = scope:target }
+			NOT = { this = scope:forcefem_result }
+		}
+		set_variable = { name = dtr_op_of_him value = "opinion(scope:target)" }
+		set_variable = { name = dtr_his_op value = "reverse_opinion(scope:target)" }
+		scope:forcefem_result = { add_to_variable_list = { name = dtr_remembered target = prev } }
+	}
+}
+
+# Stress, dread and tyranny changes pass through her gain and loss modifiers (from his traits), so adding the
+# difference overshoots or falls short (93 stress arrived as 112). Ask for the difference, see how much arrived,
+# and scale the next request in the same direction by that: the first gain and the first loss are measured,
+# the third step lands. Root = her; $STAT$ = stress, dread or tyranny; $TO$ = the value to end at.
+dtr_match_stat_effect = {
+	set_variable = { name = dtr_gain_ratio value = 1 }
+	set_variable = { name = dtr_loss_ratio value = 1 }
+	dtr_match_stat_step_effect = { STAT = $STAT$ TO = $TO$ }
+	dtr_match_stat_step_effect = { STAT = $STAT$ TO = $TO$ }
+	dtr_match_stat_step_effect = { STAT = $STAT$ TO = $TO$ }
+	remove_variable = dtr_gain_ratio
+	remove_variable = dtr_loss_ratio
+}
+
+dtr_match_stat_step_effect = {
+	save_temporary_scope_value_as = { name = dtr_stat_to value = $TO$ }
+	save_temporary_scope_value_as = { name = dtr_stat_was value = $STAT$ }
+	if = {
+		limit = { $STAT$ < scope:dtr_stat_to }
+		save_temporary_scope_value_as = {
+			name = dtr_stat_ask
+			value = { value = scope:dtr_stat_to subtract = $STAT$ divide = var:dtr_gain_ratio }
+		}
+		add_$STAT$ = { value = scope:dtr_stat_ask }
+		if = {
+			limit = { $STAT$ > scope:dtr_stat_was }
+			set_variable = { name = dtr_gain_ratio value = { value = $STAT$ subtract = scope:dtr_stat_was divide = scope:dtr_stat_ask } }
+		}
+	}
+	else_if = {
+		limit = { $STAT$ > scope:dtr_stat_to }
+		save_temporary_scope_value_as = {
+			name = dtr_stat_ask
+			value = { value = $STAT$ subtract = scope:dtr_stat_to divide = var:dtr_loss_ratio }
+		}
+		add_$STAT$ = { value = scope:dtr_stat_ask multiply = -1 }
+		if = {
+			limit = { $STAT$ < scope:dtr_stat_was }
+			set_variable = { name = dtr_loss_ratio value = { value = scope:dtr_stat_was subtract = $STAT$ divide = scope:dtr_stat_ask } }
+		}
+	}
+}
+
+# Unmourn the death
+dtr_clean_grief_effect = {
+	if = {
+		limit = { has_variable = previous_life }
+		var:previous_life = { save_scope_as = dtr_old_body }
+		dtr_clean_death_memories_effect = { DEAD = scope:dtr_old_body } # she is his "sister" and was told he died
+		if = {
+			limit = { has_variable_list = dtr_remembered }
+			every_in_list = {
+				variable = dtr_remembered
+				limit = { is_alive = yes }
+				dtr_clean_death_memories_effect = { DEAD = scope:dtr_old_body }
+			}
+		}
+		every_in_list = {
+			list = dtr_grief_memories
+			destroy_character_memory = this
+		}
+	}
+}
+
+# Set up laws, legitimacy, primary title, capital, heir, court appointees, council, vassal contract
+dtr_finish_realm_effect = {
+	dtr_copy_realm_laws_effect = yes 
+	scope:forcefem_result = {
+		if = {
+			limit = { has_variable = dtr_his_legitimacy }
+			add_legitimacy = { value = var:dtr_his_legitimacy subtract = legitimacy }
+			remove_variable = dtr_his_legitimacy
+		}
+		if = {
+			limit = {
+				exists = scope:dtr_his_primary_title
+				has_title = scope:dtr_his_primary_title
+			}
+			set_primary_title_to = scope:dtr_his_primary_title
+		}
+		if = {
+			limit = {
+				exists = scope:dtr_his_capital
+				has_title = scope:dtr_his_capital
+			}
+			set_realm_capital = scope:dtr_his_capital
+		}
+		if = {
+			limit = {
+				exists = scope:dtr_his_designated_heir
+				NOT = { scope:dtr_his_designated_heir = scope:forcefem_result }
+			}
+			set_designated_heir_unsafe = scope:dtr_his_designated_heir
+		}
+	}
+	dtr_restore_his_court_effect = yes
+	dtr_restore_council_tasks_effect = yes
+	dtr_restore_contract_effect = yes
+}
+
+dtr_classic_before_death_effect = {
+	dtr_move_court_positions_effect = yes
+	dtr_move_council_position_effect = yes
+	scope:forcefem_result = {
+		every_spouse = {
+			every_memory = {
+				limit = {
+					OR = {
+						AND = {
+							OR = {
+								has_memory_type = divorced_actor
+								has_memory_type = divorced_recipient
+							}
+							has_memory_participant = scope:target
+						}
+						AND = {
+							has_memory_type = married
+							has_memory_participant = scope:forcefem_result
+						}
+					}
+				}
+				add_to_temporary_list = dtr_bookkeeping_memories
+			}
+		}
+		every_memory = {
+			limit = { has_memory_type = married }
+			add_to_temporary_list = dtr_bookkeeping_memories
+		}
+	}
+	every_in_list = {
+		list = dtr_bookkeeping_memories
+		destroy_character_memory = this
+	}
+	# Move gold (or debt)
+	if = {
+		limit = { NOT = { exists = scope:dtr_inherit_route } }
+		if = {
+			limit = { scope:target = { gold > 0 } }
+			scope:target = { pay_short_term_gold = { target = scope:forcefem_result gold = gold } }
+		}
+		else_if = {
+			limit = { scope:target = { gold < 0 } } # his debt is hers
+			scope:forcefem_result = { remove_short_term_gold = { value = scope:target.gold multiply = -1 } }
+			scope:target = { add_gold = { value = gold multiply = -1 } }
+		}
+	}
+	scope:target = {
+		every_character_artifact = { set_owner = { target = scope:forcefem_result } }
+		every_claim = {
+			explicit = yes
+			pressed = yes
+			scope:forcefem_result = { add_pressed_claim = prev }
+		}
+		every_claim = {
+			explicit = yes
+			pressed = no
+			scope:forcefem_result = { add_unpressed_claim = prev }
+		}
+		every_secret = { set_secret_owner = scope:forcefem_result }
+		every_known_secret = { reveal_to = scope:forcefem_result }
+	}
+	# Prestige and piety: his amounts, not his added to hers (a new character starts with some of each).
+	# Dread and tyranny wait for the day after (dtr_transition.0010), when she rules.
+	scope:forcefem_result = {
+		add_prestige_level = { value = scope:target.prestige_level subtract = prestige_level }
+		add_piety_level = { value = scope:target.piety_level subtract = piety_level }
+		add_prestige = { value = scope:target.prestige subtract = prestige }
+		add_piety = { value = scope:target.piety subtract = piety }
+		dtr_match_stat_effect = { STAT = stress TO = scope:target.stress }
+	}
+	# Perks, languages, hooks he holds over others, and (for a ruler) his realm laws: generated tables
+	# (his focus was copied in dtr_snapshot_effect)
+	dtr_copy_perks_effect = yes
+	dtr_trim_perks_effect = yes # adding a perk can bring its prerequisites; keep exactly his
+	dtr_trim_perk_traits_effect = yes # ...and the traits those extra perks granted
+	dtr_copy_languages_effect = yes
+	dtr_copy_hooks_effect = yes
+	dtr_move_hooks_on_him_effect = yes
+	dtr_copy_nickname_effect = yes
+	dtr_copy_character_modifiers_effect = yes
+	# Transfer house head
+	if = {
+		limit = {
+			exists = scope:dtr_his_house.house_head
+			scope:dtr_his_house.house_head = scope:target
+		}
+		scope:dtr_his_house = { set_house_head = scope:forcefem_result }
+	}
+	# Check wars
+	scope:target = { every_character_war = { add_to_temporary_list = dtr_his_wars } }
+	every_in_list = {
+		list = dtr_his_wars
+		limit = { NOT = { is_war_leader = scope:target } }
+		if = {
+			limit = { NOT = { is_participant = scope:forcefem_result } }
+			if = {
+				limit = { is_attacker = scope:target }
+				add_attacker = scope:forcefem_result
+			}
+			else = {
+				add_defender = scope:forcefem_result
+			}
+		}
+		if = {
+			limit = { is_participant = scope:target }
+			remove_participant = scope:target
+		}
+	}
+	# A ruler's realm: the same primary title, capital, laws, legitimacy, heir, court, contract, prisoners and soldiers
+	if = {
+		limit = { exists = scope:dtr_inherit_route }
+		scope:forcefem_result = { set_variable = { name = dtr_finish_inheritance value = yes } } # finished a day later (dtr_transition.0010)
+	}
+	else_if = {
+		limit = { exists = scope:dtr_his_primary_title }
+		every_in_list = { # usually his court has already followed his titles to her; catch anyone left behind
+			list = dtr_his_courtiers
+			limit = {
+				is_alive = yes
+				NOT = { this = scope:forcefem_result }
+				NOT = { is_courtier_of = scope:forcefem_result }
+			}
+			scope:forcefem_result = { add_courtier = prev }
+		}
+		dtr_finish_realm_effect = yes # after the courtiers: she can only appoint her own court to his council
+		every_in_list = {
+			list = dtr_his_prisoners
+			limit = { is_alive = yes }
+			save_temporary_scope_as = dtr_prisoner
+			if = {
+				limit = { is_in_list = dtr_his_dungeon_prisoners }
+				scope:forcefem_result = { imprison = { target = scope:dtr_prisoner type = dungeon } }
+			}
+			else = {
+				scope:forcefem_result = { imprison = { target = scope:dtr_prisoner type = house_arrest } }
+			}
+		}
+		scope:forcefem_result = { save_temporary_scope_value_as = { name = dtr_gold_before_maa value = gold } }
+		dtr_restore_maa_effect = yes
+		dtr_restore_maa_troops_effect = yes
+		scope:forcefem_result = { # refunding gold for recreating regiments 
+			if = {
+				limit = { gold < scope:dtr_gold_before_maa }
+				add_gold = { value = scope:dtr_gold_before_maa subtract = gold }
+			}
+		}
+	}
+	every_in_list = { # transfers concubines, makes lovers if unpermitted by faith
+		list = dtr_his_concubines
+		limit = { is_alive = yes }
+		save_temporary_scope_as = dtr_concubine
+		scope:target = { remove_concubine = scope:dtr_concubine }
+		scope:forcefem_result = { make_concubine = scope:dtr_concubine }
+		if = {
+			limit = { NOT = { is_concubine_of = scope:forcefem_result } }
+			set_relation_lover = { target = scope:forcefem_result reason = pre_forcefem_lover }
+		}
+	}
+	# Recreate memories (backdate impossible, sadly)
+	if = {
+		limit = { NOT = { has_global_variable = dtr_no_memory_copy } }
+		dtr_copy_memories_effect = yes
+	}
+
+	every_in_list = { list = former_soulmate scope:target = { remove_relation_soulmate = prev } }
+	every_in_list = { list = former_lovers scope:target = { remove_relation_lover = prev } }
+	every_in_list = { list = former_friends scope:target = { remove_relation_friend = prev } }
+	every_in_list = { list = former_besties scope:target = { remove_relation_best_friend = prev } }
+	every_in_list = { list = former_rivals scope:target = { remove_relation_rival = prev } }
+	every_in_list = { list = former_nemeses scope:target = { remove_relation_nemesis = prev } }
+	every_in_list = { list = former_blood_brother scope:target = { remove_relation_blood_brother = prev } }
+
+	scope:forcefem_result = {
+		force_character_skill_recalculation = yes
+		add_diplomacy_skill = { value = scope:target.var:dtr_skill_diplomacy subtract = diplomacy }
+		add_martial_skill = { value = scope:target.var:dtr_skill_martial subtract = martial }
+		add_stewardship_skill = { value = scope:target.var:dtr_skill_stewardship subtract = stewardship }
+		add_intrigue_skill = { value = scope:target.var:dtr_skill_intrigue subtract = intrigue }
+		add_learning_skill = { value = scope:target.var:dtr_skill_learning subtract = learning }
+		add_prowess_skill = { value = scope:target.var:dtr_skill_prowess subtract = prowess }
+		force_character_skill_recalculation = yes
+		create_character_memory = {
+			type = dtr_transitioned_memory
+			participants = { succubus = scope:owner }
+		}
+		set_variable = { name = dtr_transition_owner value = scope:owner }
+		trigger_event = { id = dtr_transition.0010 days = 1 } # opinion cushion, once opinions have settled
+	}
+	scope:target = { dtr_clear_child_flags_effect = yes }
+}

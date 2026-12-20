@@ -1,0 +1,382 @@
+﻿outerworld_increase_grace_effect = {
+	if = {
+		limit = { NOT = { exists = var:outerworld_grace_amount } }
+		custom_description = {
+			text = outerworld_increase_grace_effect
+			value = $VALUE$
+			set_variable = {
+				name = outerworld_grace_amount
+				value = $VALUE$
+			}
+		}
+	}
+	else = {
+		custom_description = {
+			text = outerworld_increase_grace_effect
+			value = $VALUE$		
+			change_variable = {
+				name = outerworld_grace_amount
+				add = $VALUE$
+			}
+		}
+	}
+}
+
+outerworld_hasten_eclipseduskdawn_effect = {
+	if = {
+		limit = { 
+			global_var:cdol_outerworld_phase ?= flag:ECLIPSE
+		}
+		random_list = {
+			100 = {
+				change_global_variable = {
+					name = outerworld_dawn_phase_progress
+					add = {
+						value = outerworld_phase_progress_very_low
+						multiply = 6
+					}
+				}					
+			}
+			150 = {
+				change_global_variable = {
+					name = outerworld_dawn_phase_progress
+					add = {
+						value = outerworld_phase_progress_low
+						multiply = 6
+					}
+				}					
+			}
+			200 = {
+				change_global_variable = {
+					name = outerworld_dawn_phase_progress
+					add = {
+						value = outerworld_phase_progress_average
+						multiply = 6
+					}
+				}					
+			}
+			150 = {
+				change_global_variable = {
+					name = outerworld_dawn_phase_progress
+					add = {
+						value = outerworld_phase_progress_high
+						multiply = 6
+					}
+				}					
+			}
+			100 = {
+				change_global_variable = {
+					name = outerworld_dawn_phase_progress
+					add = {
+						value = outerworld_phase_progress_very_high
+						multiply = 6
+					}
+				}					
+			}
+		}
+		random_list = {
+			100 = {
+				change_global_variable = {
+					name = outerworld_dusk_phase_progress
+					add = {
+						value = outerworld_phase_progress_very_low
+						multiply = 6
+					}
+				}					
+			}
+			150 = {
+				change_global_variable = {
+					name = outerworld_dusk_phase_progress
+					add = {
+						value = outerworld_phase_progress_low
+						multiply = 6
+					}
+				}					
+			}
+			200 = {
+				change_global_variable = {
+					name = outerworld_dusk_phase_progress
+					add = {
+						value = outerworld_phase_progress_average
+						multiply = 6
+					}
+				}					
+			}
+			150 = {
+				change_global_variable = {
+					name = outerworld_dusk_phase_progress
+					add = {
+						value = outerworld_phase_progress_high
+						multiply = 6
+					}
+				}					
+			}
+			100 = {
+				change_global_variable = {
+					name = outerworld_dusk_phase_progress
+					add = {
+						value = outerworld_phase_progress_very_high
+						multiply = 6
+					}
+				}					
+			}
+		}			
+		random_list = {
+			100 = {
+				change_global_variable = {
+					name = outerworld_stable_phase_progress
+					add = {
+						value = outerworld_phase_progress_very_low
+						multiply = 6
+					}
+				}					
+			}
+			150 = {
+				change_global_variable = {
+					name = outerworld_stable_phase_progress
+					add = {
+						value = outerworld_phase_progress_low
+						multiply = 6
+					}
+				}					
+			}
+			200 = {
+				change_global_variable = {
+					name = outerworld_stable_phase_progress
+					add = {
+						value = outerworld_phase_progress_average
+						multiply = 6
+					}
+				}					
+			}
+			150 = {
+				change_global_variable = {
+					name = outerworld_stable_phase_progress
+					add = {
+						value = outerworld_phase_progress_high
+						multiply = 6
+					}
+				}					
+			}
+			100 = {
+				change_global_variable = {
+					name = outerworld_stable_phase_progress
+					add = {
+						value = outerworld_phase_progress_very_high
+						multiply = 6
+					}
+				}					
+			}
+		}			
+	}
+	if = {
+		limit = { 
+			global_var:cdol_outerworld_phase ?= flag:DUSK
+		}
+		random_list = {
+			100 = {
+				change_global_variable = {
+					name = outerworld_dawn_phase_progress
+					add = {
+						value = outerworld_phase_progress_very_low
+						multiply = 6
+					}
+				}					
+			}
+			150 = {
+				change_global_variable = {
+					name = outerworld_dawn_phase_progress
+					add = {
+						value = outerworld_phase_progress_low
+						multiply = 6
+					}
+				}					
+			}
+			200 = {
+				change_global_variable = {
+					name = outerworld_dawn_phase_progress
+					add = {
+						value = outerworld_phase_progress_average
+						multiply = 6
+					}
+				}					
+			}
+			150 = {
+				change_global_variable = {
+					name = outerworld_dawn_phase_progress
+					add = {
+						value = outerworld_phase_progress_high
+						multiply = 6
+					}
+				}					
+			}
+			100 = {
+				change_global_variable = {
+					name = outerworld_dawn_phase_progress
+					add = {
+						value = outerworld_phase_progress_very_high
+						multiply = 6
+					}
+				}					
+			}
+		}
+		random_list = {
+			100 = {
+				change_global_variable = {
+					name = outerworld_eclipse_phase_progress
+					add = {
+						value = outerworld_phase_progress_very_low
+						multiply = 6
+					}
+				}					
+			}
+			150 = {
+				change_global_variable = {
+					name = outerworld_eclipse_phase_progress
+					add = {
+						value = outerworld_phase_progress_low
+						multiply = 6
+					}
+				}					
+			}
+			200 = {
+				change_global_variable = {
+					name = outerworld_eclipse_phase_progress
+					add = {
+						value = outerworld_phase_progress_average
+						multiply = 6
+					}
+				}					
+			}
+			150 = {
+				change_global_variable = {
+					name = outerworld_eclipse_phase_progress
+					add = {
+						value = outerworld_phase_progress_high
+						multiply = 6
+					}
+				}					
+			}
+			100 = {
+				change_global_variable = {
+					name = outerworld_eclipse_phase_progress
+					add = {
+						value = outerworld_phase_progress_very_high
+						multiply = 6
+					}
+				}					
+			}
+		}
+		random_list = {
+			100 = {
+				change_global_variable = {
+					name = outerworld_stable_phase_progress
+					add = {
+						value = outerworld_phase_progress_very_low
+						multiply = 6
+					}
+				}					
+			}
+			150 = {
+				change_global_variable = {
+					name = outerworld_stable_phase_progress
+					add = {
+						value = outerworld_phase_progress_low
+						multiply = 6
+					}
+				}					
+			}
+			200 = {
+				change_global_variable = {
+					name = outerworld_stable_phase_progress
+					add = {
+						value = outerworld_phase_progress_average
+						multiply = 6
+					}
+				}					
+			}
+			150 = {
+				change_global_variable = {
+					name = outerworld_stable_phase_progress
+					add = {
+						value = outerworld_phase_progress_high
+						multiply = 6
+					}
+				}					
+			}
+			100 = {
+				change_global_variable = {
+					name = outerworld_stable_phase_progress
+					add = {
+						value = outerworld_phase_progress_very_high
+						multiply = 6
+					}
+				}					
+			}
+		}	
+	}	
+	if = {
+		limit = { 
+			global_var:cdol_outerworld_phase ?= flag:DAWN
+		}
+		random_list = {
+			100 = {
+				change_global_variable = {
+					name = outerworld_stable_phase_progress
+					add = {
+						value = outerworld_phase_progress_very_low
+						multiply = 6
+					}
+				}					
+			}
+			150 = {
+				change_global_variable = {
+					name = outerworld_stable_phase_progress
+					add = {
+						value = outerworld_phase_progress_low
+						multiply = 6
+					}
+				}					
+			}
+			200 = {
+				change_global_variable = {
+					name = outerworld_stable_phase_progress
+					add = {
+						value = outerworld_phase_progress_average
+						multiply = 6
+					}
+				}					
+			}
+			150 = {
+				change_global_variable = {
+					name = outerworld_stable_phase_progress
+					add = {
+						value = outerworld_phase_progress_high
+						multiply = 6
+					}
+				}					
+			}
+			100 = {
+				change_global_variable = {
+					name = outerworld_stable_phase_progress
+					add = {
+						value = outerworld_phase_progress_very_high
+						multiply = 6
+					}
+				}					
+			}
+		}
+	}
+}
+
+dol_lustborn_divinity_5_grace_gain_effect = {
+	if = {
+		limit = {
+			has_game_rule = cdol_outerworld_enabled
+		}
+		outerworld_increase_grace_effect = { VALUE = $SCOPE$.dol_lustborn_divinity_5_grace_gain_effect_value } 
+	}
+	else = {
+		add_prestige = $SCOPE$.dol_lustborn_divinity_5_grace_gain_effect_value
+	}
+}

@@ -1,0 +1,262 @@
+﻿template = {
+	cdol_succubus_icon_01 = {
+		pattern = "pattern_solid.dds"
+		color1 = list "normal_colors"
+		color2 = list "metal_colors"
+		color3 = list "metal_colors"
+		
+		colored_emblem = {
+			texture = list "succubus_lustmark"
+			color1 = list "metal_colors"
+			color2 = list "metal_colors"
+			instance = { scale = { 0.7 0.7 } }
+		}
+	}
+	cdol_succubus_icon_01_metal = {
+		pattern = "pattern_solid.dds"
+		color1 = list "metal_colors"
+		color2 = list "normal_colors"
+		color3 = list "normal_colors"
+		
+		colored_emblem = {
+			texture = list "succubus_lustmark"
+			color1 = list "normal_colors"
+			color2 = list "normal_colors"
+			instance = { scale = { 0.7 0.7 } }
+		}
+	}
+	cdol_succubus_icon_02 = {
+		pattern = "pattern_checkers_01.dds"
+		color1 = list "normal_colors"
+		color2 = list "metal_colors"
+		color3 = list "metal_colors"
+		
+		colored_emblem = {
+			texture = list "succubus_lustmark"
+			color1 = list "metal_colors"
+			color2 = list "metal_colors"
+			instance = { scale = { 0.7 0.7 } }
+		}
+	}
+	cdol_succubus_icon_02_metal = {
+		pattern = "pattern_checkers_01.dds"
+		color1 = list "metal_colors"
+		color2 = list "normal_colors"
+		color3 = list "normal_colors"
+		
+		colored_emblem = {
+			texture = list "succubus_lustmark"
+			color1 = list "normal_colors"
+			color2 = list "normal_colors"
+			instance = { scale = { 0.7 0.7 } }
+		}
+	}
+	cdol_succubus_icon_03 = {
+		pattern = "pattern_checkers_02.dds"
+		color1 = list "normal_colors"
+		color2 = list "metal_colors"
+		color3 = list "metal_colors"
+		
+		colored_emblem = {
+			texture = list "succubus_lustmark"
+			color1 = list "metal_colors"
+			color2 = list "metal_colors"
+			instance = { scale = { 0.7 0.7 } }
+		}
+	}
+	cdol_succubus_icon_03_metal = {
+		pattern = "pattern_checkers_02.dds"
+		color1 = list "metal_colors"
+		color2 = list "normal_colors"
+		color3 = list "normal_colors"
+		
+		colored_emblem = {
+			texture = list "succubus_lustmark"
+			color1 = list "normal_colors"
+			color2 = list "normal_colors"
+			instance = { scale = { 0.7 0.7 } }
+		}
+	}
+	cdol_succubus_icon_04 = {
+		pattern = "pattern_ttt.dds"
+		color1 = list "normal_colors"
+		color2 = list "metal_colors"
+		color3 = list "metal_colors"
+		
+		colored_emblem = {
+			texture = list "succubus_lustmark"
+			color1 = list "metal_colors"
+			color2 = list "metal_colors"
+			instance = { scale = { 0.7 0.7 } }
+		}
+	}
+	cdol_succubus_icon_04_metal = {
+		pattern = "pattern_ttt.dds"
+		color1 = list "metal_colors"
+		color2 = list "normal_colors"
+		color3 = list "normal_colors"
+		
+		colored_emblem = {
+			texture = list "succubus_lustmark"
+			color1 = list "normal_colors"
+			color2 = list "normal_colors"
+			instance = { scale = { 0.7 0.7 } }
+		}
+	}
+	cdol_succubus_icon_05 = {
+		pattern = "pattern_cross_01.dds"
+		color1 = list "normal_colors"
+		color2 = list "metal_colors"
+		color3 = list "metal_colors"
+		
+		colored_emblem = {
+			texture = list "succubus_lustmark"
+			color1 = list "metal_colors"
+			color2 = list "metal_colors"
+			instance = { scale = { 0.7 0.7 } }
+		}
+	}
+	cdol_succubus_icon_05_metal = {
+		pattern = "pattern_cross_01.dds"
+		color1 = list "metal_colors"
+		color2 = list "normal_colors"
+		color3 = list "normal_colors"
+		
+		colored_emblem = {
+			texture = list "succubus_lustmark"
+			color1 = list "normal_colors"
+			color2 = list "normal_colors"
+			instance = { scale = { 0.7 0.7 } }
+		}
+	}
+	cdol_succubus_icon_06 = {
+		pattern = "pattern_cross_02.dds"
+		color1 = list "normal_colors"
+		color2 = list "metal_colors"
+		color3 = list "metal_colors"
+		
+		colored_emblem = {
+			texture = list "succubus_lustmark"
+			color1 = list "metal_colors"
+			color2 = list "metal_colors"
+			instance = { scale = { 0.7 0.7 } }
+		}
+	}
+	cdol_succubus_icon_06_metal = {
+		pattern = "pattern_cross_02.dds"
+		color1 = list "metal_colors"
+		color2 = list "normal_colors"
+		color3 = list "normal_colors"
+		
+		colored_emblem = {
+			texture = list "succubus_lustmark"
+			color1 = list "normal_colors"
+			color2 = list "normal_colors"
+			instance = { scale = { 0.7 0.7 } }
+		}
+	}
+	cdol_succubus_icon_07 = {
+		pattern = "pattern_horizontal_split_02.dds"
+		color1 = list "normal_colors"
+		color2 = list "metal_colors"
+		color3 = list "metal_colors"
+		
+		colored_emblem = {
+			texture = list "succubus_lustmark"
+			color1 = list "metal_colors"
+			color2 = list "metal_colors"
+			instance = { scale = { 0.7 0.7 } }
+		}
+	}
+	cdol_succubus_icon_07_metal = {
+		pattern = "pattern_horizontal_split_02.dds"
+		color1 = list "metal_colors"
+		color2 = list "normal_colors"
+		color3 = list "normal_colors"
+		
+		colored_emblem = {
+			texture = list "succubus_lustmark"
+			color1 = list "normal_colors"
+			color2 = list "normal_colors"
+			instance = { scale = { 0.7 0.7 } }
+		}
+	}
+	cdol_succubus_icon_08 = {
+		pattern = "pattern_chief.dds"
+		color1 = list "normal_colors"
+		color2 = list "metal_colors"
+		color3 = list "metal_colors"
+		
+		colored_emblem = {
+			texture = list "succubus_lustmark"
+			color1 = list "metal_colors"
+			color2 = list "metal_colors"
+			instance = { scale = { 0.7 0.7 } }
+		}
+	}
+	cdol_succubus_icon_08_metal = {
+		pattern = "pattern_chief.dds"
+		color1 = list "metal_colors"
+		color2 = list "normal_colors"
+		color3 = list "normal_colors"
+		
+		colored_emblem = {
+			texture = list "succubus_lustmark"
+			color1 = list "normal_colors"
+			color2 = list "normal_colors"
+			instance = { scale = { 0.7 0.7 } }
+		}
+	}
+	cdol_succubus_icon_09 = {
+		pattern = "pattern_chevron_01.dds"
+		color1 = list "normal_colors"
+		color2 = list "metal_colors"
+		color3 = list "metal_colors"
+		
+		colored_emblem = {
+			texture = list "succubus_lustmark"
+			color1 = list "metal_colors"
+			color2 = list "metal_colors"
+			instance = { scale = { 0.7 0.7 } }
+		}
+	}
+	cdol_succubus_icon_09_metal = {
+		pattern = "pattern_chevron_01.dds"
+		color1 = list "metal_colors"
+		color2 = list "normal_colors"
+		color3 = list "normal_colors"
+		
+		colored_emblem = {
+			texture = list "succubus_lustmark"
+			color1 = list "normal_colors"
+			color2 = list "normal_colors"
+			instance = { scale = { 0.7 0.7 } }
+		}
+	}
+	cdol_succubus_icon_10 = {
+		pattern = "pattern_quarter.dds"
+		color1 = list "normal_colors"
+		color2 = list "metal_colors"
+		color3 = list "metal_colors"
+		
+		colored_emblem = {
+			texture = list "succubus_lustmark"
+			color1 = list "metal_colors"
+			color2 = list "metal_colors"
+			instance = { position = { 0.25 0.25 } scale = { 0.35 0.35 } }
+		}
+	}
+	cdol_succubus_icon_10_metal = {
+		pattern = "pattern_quarter.dds"
+		color1 = list "metal_colors"
+		color2 = list "normal_colors"
+		color3 = list "normal_colors"
+		
+		colored_emblem = {
+			texture = list "succubus_lustmark"
+			color1 = list "normal_colors"
+			color2 = list "normal_colors"
+			instance = { position = { 0.25 0.25 } scale = { 0.35 0.35 } }
+		}
+	}
+}

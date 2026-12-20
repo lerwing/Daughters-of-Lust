@@ -1,0 +1,10 @@
+﻿carnd_special_palace_of_sodom_and_gomorrah_01_district = {
+	primary_building = carnd_special_palace_of_sodom_and_gomorrah_01
+	
+	#Fallback
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/gdp_mena_merchant_domicile.dds"
+	}
+
+	type = special
+}

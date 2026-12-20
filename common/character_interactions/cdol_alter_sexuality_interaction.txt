@@ -1,0 +1,76 @@
+﻿cdol_alter_sexuality_interaction = {
+    category = interaction_category_friendly
+	interface_priority = 9
+	common_interaction = yes
+    
+    desc = cdol_alter_sexuality_interaction_desc
+
+    is_shown = {
+        scope:actor = {
+		    cdol_has_succubus_powers_trigger = yes
+            cdol_has_succubus_mastery_trigger = {
+                VALUE = cdol_alter_sexuality_succubus_mastery_level
+            }
+            NOT = { has_character_flag = concealing_succubus_identity }
+        }
+        scope:recipient = {
+            NOT = { has_sexuality = none }
+		    cdol_has_succubus_powers_trigger = no
+        }
+    }
+
+    is_valid_showing_failures_only = {
+        # cdol_recent_succubus_sex_partner_is_recipient_trigger = yes
+        scope:actor = {
+            cdol_has_sexual_power_trigger = {
+                VALUE = cdol_alter_sexuality_sexual_power_cost
+            }
+        }
+    }
+
+    on_accept = {
+        scope:actor = {
+            trigger_event = { id = cdol_ability.0300 }
+            hidden_effect = {
+                cdol_suspicion_counter_effect = {
+                    VALUE = cdol_alter_sexuality_succubus_suspicion
+                }
+            }
+            if = {
+                limit = { is_ai = no }
+                set_global_variable = cdol_achievements_08
+            }
+        }
+    }
+
+    auto_accept = yes
+
+    is_available = {
+        cdol_has_succubus_powers_trigger = yes
+        cdol_has_succubus_mastery_trigger = {
+            VALUE = cdol_alter_sexuality_succubus_mastery_level
+        }
+    }    
+
+    ai_will_do = {
+        base = 10
+    }
+
+    ai_targets = {
+        ai_recipients = liege
+    }
+    ai_targets = {
+        ai_recipients = vassals
+        ai_recipients = peer_vassals
+        chance = 0.8
+    }
+    ai_targets = {
+        ai_recipients = courtiers
+        ai_recipients = guests
+        # Friends, wards, etc.
+        ai_recipients = scripted_relations
+        chance = 0.5
+    }
+
+    ai_frequency = 50
+}

@@ -1,0 +1,301 @@
+﻿dol_succubus_exact_tribute_interaction_for_subject = {
+	category = interaction_category_vassal
+	icon = demand_tributary_interaction
+
+	auto_accept = yes
+	popup_on_receive = yes
+	common_interaction = yes
+
+	interface_priority = 4
+
+	cooldown = { years = 5 }
+
+	ai_targets = {
+		ai_recipients = liege
+		ai_recipients = suzerain
+	}
+
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 60
+		duchy = 36
+		kingdom = 36
+		empire = 36
+		hegemony = 0
+	}
+
+	desc = dol_succubus_exact_tribute_interaction_for_subject_desc
+
+	is_shown = {
+		scope:recipient = {
+			is_adult = yes
+			has_realm_law = ius_carnalis
+			is_travelling = no
+			is_available = yes 
+			# culture = { has_cultural_parameter = cdol_succubus_lords_sexual_tributary }
+			OR = {
+				is_independent_ruler = yes
+				AND = {
+					is_independent_ruler = no
+					highest_held_title_tier >= tier_duchy
+				}
+			}
+			NOT = { has_character_flag = dol_succubus_exact_tribute_not_accepting_all }
+			trigger_if = {
+				limit = { scope:actor = { is_male = yes } }
+				NOT = { has_character_flag = dol_succubus_exact_tribute_not_accepting_males }
+			}
+			trigger_if = {
+				limit = { scope:actor = { is_female = yes } }
+				NOT = { has_character_flag = dol_succubus_exact_tribute_not_accepting_females }
+			}
+		}
+		scope:actor = {
+			is_adult = yes
+			NOT = { has_character_modifier = cdol_has_paid_ius_carnalis_modifier }
+			trigger_if = {
+				limit = { is_tributary_of = scope:recipient }
+				subject_standing < exact_tribute_subject_standing_value
+			}
+			trigger_else = {
+				is_tributary = no
+				is_vassal_of = scope:recipient
+				has_character_modifier = cdol_has_not_paid_ius_carnalis_modifier
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			is_physically_able = yes
+			is_adult = yes
+			#Is already engaged
+			custom_tooltip = {
+				text = exact_tribute_interaction_already_engaged_tt
+				NOR = { 
+					var:requested_tribute_mission ?= scope:actor
+					has_variable = tribute_mission_type
+				}
+			}
+		}
+	}
+
+	greeting = positive
+	notification_text = EXACT_TRIBUTE_INTERACTION_NOTIFICATION
+
+	on_accept = {
+		scope:recipient = {
+			if = {
+				limit = { 
+					is_ai = no 
+					NOT = { has_global_variable = dol_carnal_tribute_msg_feed }
+				}
+				trigger_event = cdol_travel.1010
+			}
+		}
+		scope:actor = {
+			#set_variable = {
+				#name = requested_tribute_mission
+				#value = scope:actor
+				#years = requested_tribute_mission_deadline_years
+			#}
+			#trigger_event = {
+				#id = tribute_mission.9500
+				#years = requested_tribute_mission_deadline_years
+			#}
+			start_travel_plan = {
+				destination = scope:recipient.capital_province
+				on_arrival_event = cdol_travel.1011
+				on_arrival_destinations = all_but_last
+			} 
+			#execute_decision = tribute_mission_decision
+		}
+	}
+
+	is_available = {
+		always = yes
+	}
+
+	# ai_will_do = {
+		# base = 100
+		# modifier = {
+			# scope:recipient = { has_realm_law = mandala_decree_reverence }
+			# factor = 2
+		# }
+		# modifier = {
+			# scope:actor = { has_trait = lustful }
+			# factor = 2
+		# }
+		# modifier = {
+			# scope:actor = { has_trait = seducer }
+			# factor = 2
+		# }
+	# }
+
+	ai_will_do = {
+		base = 5
+		#Base
+		modifier = {
+			government_has_flag = government_is_mandala
+			add = -25
+			desc = base_with_value
+		}
+        modifier = {
+            add = {
+            	value = 10
+            	add = scope:recipient.attraction
+            }
+            scope:actor = { is_attracted_to_gender_of = scope:recipient  }
+            desc = SCHEME_ATTRACTION
+        } 
+        modifier = {
+            add = 100
+            cdol_is_succubus_trigger = yes
+            desc = cdol_is_succubus
+        } 
+		modifier = {
+			scope:recipient = { has_realm_law = mandala_decree_reverence }
+			factor = 2
+		}
+		modifier = {
+			scope:actor = { has_trait = lustful }
+			factor = 2
+		}
+		modifier = {
+			scope:actor = { has_trait = seducer }
+			factor = 2
+		}
+		modifier = { # Special case for Hegemonic Tributaries
+			scope:actor = {
+				highest_held_title_tier >= tier_hegemony
+			}
+			add = {
+				add = 25
+				if = {
+					limit = { 
+						OR = {
+							NOT = { scope:recipient.primary_title = title:h_china } 
+							government_has_flag = government_is_meritocratic
+						}
+					}
+					add = 25
+				}
+			}
+			desc = tributary_interaction_aibehavior_recipient_hegemon_tier_tt
+		}
+
+		modifier = { # Special case for Hegemonic Tributaries in the Dynastic Cycle - Stable Phase
+			scope:actor = {
+				highest_held_title_tier >= tier_hegemony
+				any_character_situation = {
+					situation_type = dynastic_cycle
+				}
+			}
+			add = {
+				if = { # Unstable Phase
+					limit = {
+						any_character_situation = {
+							situation_type = dynastic_cycle
+							OR = {
+								situation_current_phase = situation_dynastic_cycle_phase_instability
+								situation_current_phase = situation_dynastic_cycle_phase_instability_conquest
+							}
+						}
+					}
+					add = -50
+					desc = tributary_interaction_aibehavior_recipient_unstable_cycle_tt
+				}
+				else = { # Stable Phase
+					if = {
+						limit = {
+							scope:actor.legitimacy_level < dynastic_cycle_legitimacy_expectation
+						}
+						add = -25
+						desc = tributary_interaction_aibehavior_recipient_low_legitimacy_tt
+					}
+					else_if = {
+						limit = {
+							scope:actor.legitimacy_level > dynastic_cycle_legitimacy_expectation
+						}
+						add = 25
+						desc = tributary_interaction_aibehavior_recipient_high_legitimacy_tt
+					}
+				}
+			}
+			desc = ai_will_do_debug # For debugging, not shown to players
+		}
+
+		#MINOR MODIFIERS
+		modifier = { # Rivalry modifier.
+			desc = embrace_tributarization_interaction_aibehavior_rival_tt
+			trigger = {
+				scope:recipient = {
+					has_relation_rival = scope:actor
+					NOT = { has_relation_nemesis = scope:actor }
+				}
+			}
+			add = -30
+		}
+		modifier = { # Nemesis modifier.
+			desc = embrace_tributarization_interaction_aibehavior_nemesis_tt
+			trigger = {
+				scope:recipient = {
+					has_relation_nemesis = scope:actor
+				}
+			}
+			add = -100
+		}
+		modifier = { # Same Dynasty modifier.
+			desc = embrace_tributarization_interaction_aibehavior_dynasty_tt
+			trigger = {
+				scope:recipient = {
+					dynasty = scope:actor.dynasty
+				}
+			}
+			add = 10
+		}
+		modifier = { # Same Dynasty modifier.
+			desc = would_be_incestuous_tt
+			trigger = {
+				scope:recipient = {
+					relation_with_character_is_incestuous_in_rite_trigger = { CHARACTER = scope:actor RITE = scope:recipient.rite }
+				}
+			}
+			add = -100
+		}
+		# Tributaries do not get legitimacy malus, and is not particularly pressed whether they have to go or not.
+		# It also gets *really spammy* if you're a mandala.
+		modifier = {
+			desc = is_tributary_global
+			scope:recipient = {
+				is_tributary = yes
+			}
+			add = -100
+		}
+		#Mandala Piety Level
+		#This is only checked if you are not a Devaraja/haven't got a capital temple complex - Otherwise we use Radiance
+		mandala_devaraja_piety_level_add_weight_modifier = { DEVARAJA = scope:actor }
+
+		#Your Radiance
+		modifier = {
+			scope:actor = { has_unruined_mandala_capital_trigger = yes }
+			add = {
+				value = scope:actor.mandala_radiance_value
+				multiply = 2
+			}
+			desc = actor_positive_mandala_radiance
+		}
+		opinion_modifier = { # Compare Opinion modifier.
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 1
+		}
+
+  		# if the actor is a major threat to the recipient they're more likely to accept
+		ai_military_threat_modifier = {
+			SENDER = scope:recipient
+			RECEIVER = scope:actor
+			MULTIPLIER = 1
+		}
+	}
+}

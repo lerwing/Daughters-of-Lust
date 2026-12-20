@@ -1,0 +1,1459 @@
+﻿cdol_reclaim_eden_scripted_effect = {
+	scope:founder = {
+		if = {
+			limit = {
+				faith.religion = religion:islam_religion
+			}
+			title:e_cdol_eden = {
+				set_title_name = eden_jannat_adn
+			}
+		}
+		#Standard effects.
+		##Adjust the de jure capital appropriately first up, since otherwise we won't be able to see your preferred title.
+		hidden_effect = {
+			title:d_al-hasa = { set_de_jure_liege_title = title:k_dilmun }
+			title:d_bahrain = { set_de_jure_liege_title = title:k_dilmun }
+			title:d_oman = { set_de_jure_liege_title = title:k_dilmun }
+		}
+		##Hand over the High Kingdom.
+		create_title_and_vassal_change = {
+			type = created
+			save_scope_as = title_change
+			add_claim_on_loss = no
+		}
+		title:e_cdol_eden = {
+			change_title_holder = {
+				holder = scope:founder
+				change = scope:title_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:title_change
+		##Configure the new de jure setup.
+		title:k_jazira = { set_de_jure_liege_title = title:e_cdol_eden }
+		title:k_mesopotamia = { set_de_jure_liege_title = title:e_cdol_eden }
+		title:k_dilmun = { set_de_jure_liege_title = title:e_cdol_eden }
+
+		#Variable effects.
+		##Unreformed tribals.
+		if = {
+			limit = {
+				government_has_flag = government_is_tribal
+				faith = { has_doctrine_parameter = unreformed }
+			}
+			#You become feudal.
+			convert_whole_realm_to_feudalism_effect = yes
+			#To keep you stable, we give you a nice permanent modifier.
+			# if = {
+				# limit = { is_male = yes }
+				# add_character_modifier = { modifier = high_king_of_the_seas_fp1_modifier }
+			# }
+			# else = {
+				# add_character_modifier = { modifier = high_queen_of_the_seas_fp1_modifier }
+			# }	
+		}
+		## Reuses the North Sea effect
+		if = {
+			limit = {
+				# faith.religion = { is_in_family = rf_pagan }
+				NOT = {
+					faith = { has_doctrine_parameter = unreformed }
+				}
+			}
+			#We give you a nice hefty conversion boost against other reformed faiths for twenty years.
+			if = {
+				limit = { is_male = yes }
+				add_character_modifier = {
+					modifier = defiant_high_king_conversion_boost_modifier
+					years = 20
+				}
+			}
+			else = {
+				add_character_modifier = {
+					modifier = defiant_high_queen_conversion_boost_modifier
+					years = 20
+				}
+			}
+		}
+		#Loyalty hooks & huge opinion boost from all agreeable succubi and demon vassals.
+		every_vassal = {
+			limit = {
+				is_powerful_vassal = yes
+				opinion = {
+					target = scope:founder
+					value >= 1
+				}
+				OR = {
+					cdol_is_succubus_trigger = yes
+					has_trait = cdol_demon_generic
+					has_trait = cdol_ars_goetia
+					has_trait = cdol_yakshi
+					has_trait = cdol_djinn
+				}
+			}
+			add_opinion = {
+				modifier = cdol_restorer_of_eden_opinion
+				target = scope:founder
+			}
+			save_temporary_scope_as = current_vassal
+			scope:founder = {
+				add_hook = {
+					type = loyalty_hook
+					target = scope:current_vassal
+				}
+			}
+		}
+		give_nickname = nick_restitutor_paradisus
+		dynasty = { add_dynasty_prestige = 10000 }
+	}
+}
+
+cdol_proclaim_shambhala_scripted_effect = {
+	title:k_maryul = { save_scope_as = maryul }
+	title:k_lhomon = { save_scope_as = lhomon }
+	title:k_xia = { save_scope_as = xia }
+	title:k_guge = { save_scope_as = guge }
+	title:k_gyalrong = { save_scope_as = gyalrong }
+	title:k_amdo = { save_scope_as = amdo }
+	title:k_kham = { save_scope_as = kham }
+	title:k_tsang = { save_scope_as = tsang }
+	title:k_u = { save_scope_as = u }
+	title:k_khotan = { save_scope_as = khotan }
+	title:k_himalaya = { save_scope_as = himalaya }
+	title:k_kashmir = { save_scope_as = kashmir }
+	# AUH
+	title:k_hexi = { save_scope_as = hexi }
+	title:e_cdol_shambhala = { save_scope_as = shambhala }
+	scope:founder = {
+		##Hand over the High Kingdom.
+		create_title_and_vassal_change = {
+			type = created
+			save_scope_as = title_change
+			add_claim_on_loss = no
+		}
+		title:e_cdol_shambhala = {
+			change_title_holder = {
+				holder = scope:founder
+				change = scope:title_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:title_change
+		##Configure the new de jure setup.
+		#Sort maryul.
+		if = {
+			limit = { completely_controls = title:k_maryul }
+			title:k_maryul = { set_de_jure_liege_title = title:e_cdol_shambhala }
+		}
+		else = { custom_tooltip = form_shambhala_kingdom_decision_effect_maryul_stretch_goals_tt }
+		#Sort lhomon.
+		if = {
+			limit = { completely_controls = title:k_lhomon }
+			title:k_lhomon = { set_de_jure_liege_title = title:e_cdol_shambhala }
+		}
+		else = { custom_tooltip = form_shambhala_kingdom_decision_effect_lhomon_stretch_goals_tt }
+		#Sort xia.
+		# Takes Hexi instead since AUH
+		# if = {
+			# limit = { completely_controls = title:k_xia }
+			# title:k_xia = { set_de_jure_liege_title = title:e_cdol_shambhala }
+		# }
+		# else = { custom_tooltip = form_shambhala_kingdom_decision_effect_xia_stretch_goals_tt }
+		#Sort guge.
+		if = {
+			limit = { completely_controls = title:k_guge }
+			title:k_guge = { set_de_jure_liege_title = title:e_cdol_shambhala }
+		}
+		else = { custom_tooltip = form_shambhala_kingdom_decision_effect_guge_stretch_goals_tt }
+		#Sort gyalrong.
+		if = {
+			limit = { completely_controls = title:k_gyalrong }
+			title:k_gyalrong = { set_de_jure_liege_title = title:e_cdol_shambhala }
+		}
+		else = { custom_tooltip = form_shambhala_kingdom_decision_effect_gyalrong_stretch_goals_tt }
+		#Sort amdo.
+		if = {
+			limit = { completely_controls = title:k_amdo }
+			title:k_amdo = { set_de_jure_liege_title = title:e_cdol_shambhala }
+		}
+		else = { custom_tooltip = form_shambhala_kingdom_decision_effect_amdo_stretch_goals_tt }
+		#Sort kham.
+		if = {
+			limit = { completely_controls = title:k_kham }
+			title:k_kham = { set_de_jure_liege_title = title:e_cdol_shambhala }
+		}
+		else = { custom_tooltip = form_shambhala_kingdom_decision_effect_kham_stretch_goals_tt }
+		#Sort tsang.
+		if = {
+			limit = { completely_controls = title:k_tsang }
+			title:k_tsang = { set_de_jure_liege_title = title:e_cdol_shambhala }
+		}
+		else = { custom_tooltip = form_shambhala_kingdom_decision_effect_tsang_stretch_goals_tt }
+		#Sort u.
+		if = {
+			limit = { completely_controls = title:k_u }
+			title:k_u = { set_de_jure_liege_title = title:e_cdol_shambhala }
+		}
+		else = { custom_tooltip = form_shambhala_kingdom_decision_effect_u_stretch_goals_tt }
+		#Sort khotan.
+		if = {
+			limit = { completely_controls = title:k_khotan }
+			title:k_khotan = { set_de_jure_liege_title = title:e_cdol_shambhala }
+		}
+		else = { custom_tooltip = form_shambhala_kingdom_decision_effect_khotan_stretch_goals_tt }
+		#Sort himalaya.
+		if = {
+			limit = { completely_controls = title:k_himalaya }
+			title:k_himalaya = { set_de_jure_liege_title = title:e_cdol_shambhala }
+		}
+		else = { custom_tooltip = form_shambhala_kingdom_decision_effect_himalaya_stretch_goals_tt }
+		#Sort kashmir.
+		if = {
+			limit = { completely_controls = title:k_kashmir }
+			title:k_kashmir = { set_de_jure_liege_title = title:e_cdol_shambhala }
+		}
+		else = { custom_tooltip = form_shambhala_kingdom_decision_effect_kashmir_stretch_goals_tt }
+		#sort hexi
+		if = {
+			limit = { completely_controls = title:k_hexi }
+			title:k_hexi = { set_de_jure_liege_title = title:e_cdol_shambhala }
+		}
+		else = { custom_tooltip = form_shambhala_kingdom_decision_effect_hexi_stretch_goals_tt }
+
+		#Variable effects.
+		##Unreformed tribals.
+		if = {
+			limit = {
+				government_has_flag = government_is_tribal
+				faith = { has_doctrine_parameter = unreformed }
+			}
+			#You become feudal.
+			convert_whole_realm_to_feudalism_effect = yes
+		}
+		## Reuses the North Sea effect
+		if = {
+			limit = {
+				# faith.religion = { is_in_family = rf_pagan }
+				NOT = {
+					faith = { has_doctrine_parameter = unreformed }
+				}
+			}
+			#We give you a nice hefty conversion boost against other reformed faiths for twenty years.
+			if = {
+				limit = { is_male = yes }
+				add_character_modifier = {
+					modifier = defiant_high_king_conversion_boost_modifier
+					years = 20
+				}
+			}
+			else = {
+				add_character_modifier = {
+					modifier = defiant_high_queen_conversion_boost_modifier
+					years = 20
+				}
+			}
+		}
+		#Loyalty hooks & huge opinion boost from all agreeable succubi and demon vassals.
+		every_vassal = {
+			limit = {
+				is_powerful_vassal = yes
+				opinion = {
+					target = scope:founder
+					value >= 1
+				}
+				OR = {
+					cdol_is_succubus_trigger = yes
+					has_trait = cdol_demon_generic
+					has_trait = cdol_ars_goetia
+					has_trait = cdol_yakshi
+					has_trait = cdol_djinn
+				}
+			}
+			add_opinion = {
+				modifier = cdol_vanquisher_of_darkness_opinion
+				target = scope:founder
+			}
+			save_temporary_scope_as = current_vassal
+			scope:founder = {
+				add_hook = {
+					type = loyalty_hook
+					target = scope:current_vassal
+				}
+			}
+		}
+		give_nickname = nick_kalmallkinam
+		dynasty = { add_dynasty_prestige = 10000 }
+	}
+}
+
+cdol_reaffirm_fortress_of_shadows_scripted_effect = {
+	title:k_cdol_shadow_isles = { save_scope_as = dunscaith }
+	title:c_isle_of_wight = { save_scope_as = wight }
+	title:d_western_isles = { save_scope_as = hebrides }
+	title:d_the_isles = { save_scope_as = mann }
+	title:d_northern_isles = { save_scope_as = northern_isles }
+	title:c_anglesey = { save_scope_as = ynys_mon }
+	title:d_iceland = { save_scope_as = iceland }
+	title:d_western_isles.de_jure_liege = { save_scope_as = old_liege }
+	scope:founder = {
+		##Hand over the High Kingdom.
+		create_title_and_vassal_change = {
+			type = created
+			save_scope_as = title_change
+			add_claim_on_loss = no
+		}
+		title:k_cdol_shadow_isles = {
+			change_title_holder = {
+				holder = scope:founder
+				change = scope:title_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:title_change
+		##Configure the new de jure setup.
+
+		title:d_western_isles = { set_de_jure_liege_title = title:k_cdol_shadow_isles }
+		#Sort Mann.
+		if = {
+			limit = { completely_controls = title:d_the_isles }
+			title:d_the_isles = { set_de_jure_liege_title = title:k_cdol_shadow_isles }
+		}
+		else = { custom_tooltip = form_dunscaith_kingdom_decision_effect_mann_stretch_goals_tt }
+		#Sort Northern Isles.
+		if = {
+			limit = { completely_controls = title:d_northern_isles }
+			title:d_northern_isles = { set_de_jure_liege_title = title:k_cdol_shadow_isles }
+		}
+		else = { custom_tooltip = form_dunscaith_kingdom_decision_effect_northern_isles_stretch_goals_tt }
+		#Sort Anglesey.
+		if = {
+			limit = { completely_controls = title:c_anglesey }
+			title:c_anglesey = { set_de_jure_liege_title = title:d_ynys_mon }
+		}
+		else = { custom_tooltip = form_dunscaith_kingdom_decision_effect_anglesey_stretch_goals_tt }
+		#Sort Wight.
+		if = {
+			limit = { completely_controls = title:c_isle_of_wight }
+			title:c_isle_of_wight = { set_de_jure_liege_title = title:d_ynys_wyth }
+		}
+		else = { custom_tooltip = form_dunscaith_kingdom_decision_effect_wight_stretch_goals_tt }
+		#Sort Iceland (lol).
+		if = {
+			limit = { completely_controls = title:d_iceland }
+			title:d_iceland = { set_de_jure_liege_title = title:k_cdol_shadow_isles }
+		}
+		else = { custom_tooltip = form_dunscaith_kingdom_decision_effect_iceland_stretch_goals_tt }
+
+		title:k_cdol_shadow_isles = { set_de_jure_liege_title = scope:old_liege.de_jure_liege }
+
+		# Buff Skye
+		title:c_outer_hebrides = {
+			# Give it some extra building slots
+			title_province = { 
+				add_province_modifier = fortress_of_shadows
+				add_province_modifier = extra_building_slot
+			}
+			# And a decent development boost.
+			change_prosperity_level = 50
+		}
+		# Give you Skye if you don't already own it, to make it your capital
+		if = {
+			limit = {
+				NOT = { title:c_outer_hebrides.holder = root }
+			}
+			get_title = title:c_outer_hebrides
+		}
+		# Make it your capital if it wasn't already.
+		if = {
+			limit = {
+				NOT = { capital_county = title:c_outer_hebrides }
+			}
+			set_realm_capital = title:c_outer_hebrides
+		}
+		# And convert it to your culture.
+		title:c_outer_hebrides = { set_county_culture = scope:founder.culture }
+
+		#Variable effects.
+		##Unreformed tribals.
+		if = {
+			limit = {
+				government_has_flag = government_is_tribal
+				faith = { has_doctrine_parameter = unreformed }
+			}
+			#You become feudal.
+			convert_whole_realm_to_feudalism_effect = yes
+		}
+		## Reuses the North Sea effect
+		if = {
+			limit = {
+				# faith.religion = { is_in_family = rf_pagan }
+				NOT = {
+					faith = { has_doctrine_parameter = unreformed }
+				}
+			}
+			#We give you a nice hefty conversion boost against other reformed faiths for twenty years.
+			if = {
+				limit = { is_male = yes }
+				add_character_modifier = {
+					modifier = defiant_high_king_conversion_boost_modifier
+					years = 20
+				}
+			}
+			else = {
+				add_character_modifier = {
+					modifier = defiant_high_queen_conversion_boost_modifier
+					years = 20
+				}
+			}
+		}
+		#Loyalty hooks & huge opinion boost from all agreeable succubi and demon vassals.
+		every_vassal = {
+			limit = {
+				is_powerful_vassal = yes
+				opinion = {
+					target = scope:founder
+					value >= 1
+				}
+				OR = {
+					cdol_is_succubus_trigger = yes
+					has_trait = cdol_demon_generic
+					has_trait = cdol_ars_goetia
+					has_trait = cdol_yakshi
+					has_trait = cdol_djinn
+				}
+			}
+			add_opinion = {
+				modifier = cdol_inheritor_of_dunscaith
+				target = scope:founder
+			}
+			save_temporary_scope_as = current_vassal
+			scope:founder = {
+				add_hook = {
+					type = loyalty_hook
+					target = scope:current_vassal
+				}
+			}
+		}
+		dynasty = { add_dynasty_prestige = 2500 }
+	}
+}
+
+cdol_holy_site_variable_effect = {
+	add_to_variable_list = {
+		name = visited_cdol_holy_site
+		target = $PROVINCE$
+	}
+}
+
+cdol_holy_site_tracker_effect = { # Also like it doesn't have a unique marker so you could just loop around lol
+	if = {
+		limit = {
+			location = { # Will have to manually write down province IDs
+				save_temporary_scope_as = province_temp
+				OR = { # Also it sometimes just, doesn't count, for some reason
+					# Red Rose / Ebon Rose
+					this = province:5980 #Kerak
+					this = province:5910 #Ugarit/Jebel Aqra
+					this = province:4828 #Baghdad # erroneously labeled as Babylon in Dei
+					this = province:487 # Mytilene, Lesbos
+					this = province:2333 # Paris
+					# Eosphoros
+					this = province:5965 # Jerusalem
+					this = province:482 # Athens
+					this = province:745 # Smyrna
+					this = province:6053 # Alexandria
+					# Serpentine
+					this = province:6156 # Uwal/Dilmun
+					this = province:6022 # Basra
+					this = province:2638 # Syracuse
+					# Lilityadharma
+					this = province:4826 # al-Hila, actual Babylon
+					this = province:4335 # Balkh
+					#this = province:873 # Bodh Gaya
+					this = province:1276 # Gaya (where the Bodh Gaya holy site is, for some reason)
+					# this = province:9237 # Lhasa
+					this = province:9238 # Potala - barony of the Lhasa holy site
+					# this = province:1162 # Kusinagara
+					this = province:9109 # Lumbini - actual birth place of the Buddha PDX why the hell are you like this
+					this = province:1440 # Khotan
+					this = province:1351 # Gilgit
+					this = province:9068 # Purang - or the capital barony of it
+					this = province:7412 # Terektai - Mount Belukha
+					# Umayist
+					this = province:7514 # Tavan Bogd
+					this = province:1457 # Karakorum
+					this = province:7168 # Qayaliq
+					this = province:7540 # Burkhan Khaldun
+					this = province:1445 # Aksu, for Khan Tengri mountain
+					this = province:562 # Kerch
+					# Leannan Tuatha
+					this = province:13 # Slemish, Giant's Causeway
+					this = province:1577 # Winterstoke, Glastonbury
+					this = province:36 # Uisneach
+					this = province:1692 # Skye, Dunscaith
+					this = province:37 # Wexford
+					this = province:1673 # Anglesey
+					this = province:1726 # St. Andrews
+					this = province:2379 # Montbard - Alesia
+					this = province:2855 # Frankfurt - Glauberg
+					this = province:1792 # Lugo
+					this = province:2023 # Aix-en-Provence
+					# this = province:2508 # Aquileia
+					this = province:2083 # Trier
+					# Hermaphroditus
+					this = province:5681 # Nicosia
+					this = province:5563 # Pessinus
+					this = province:3750 # Ilion/Mount Ida
+					this = province:5929 # Hims/Homs/Edesa
+					# Madeleinist
+					this = province:2577 # Vaticano // This is specifically where PDX's "Rome" holy site is at
+					this = province:5959 # Magdala / Tiberias 
+					this = province:746 # Ephesos
+					this = province:2018 # Marseille
+					this = province:2349 # Vezelay
+					# Khadimist
+					this = province:6223 # Makkah
+					this = province:6212 # al-Madinah
+					this = province:5993 # Nadjaf
+					this = province:5924 # Damascus
+					this = province:4109 # Qom
+					# Maromil
+					this = province:496 # Konstantinopolis
+					this = province:547 # Kyiv
+					this = province:3645 # Mount Veles
+				}
+				root = {
+					NOT = {
+						is_target_in_variable_list = {
+							name = visited_cdol_holy_site
+							target = prev # scope:province_temp
+						}
+					}
+				}
+			}
+		}
+		location = { save_scope_as = province }
+		if = {
+			limit = {
+				NOT = {
+					has_variable = cdol_holy_sites_visited 
+				}
+			}
+			set_variable = {
+				name = cdol_holy_sites_visited
+				value = 1
+			}
+			cdol_holy_site_variable_effect = { PROVINCE = scope:province }
+			debug_log = "unique Lilithist holy site visited"
+		}
+		else = {
+			change_variable = {
+				name = cdol_holy_sites_visited
+				add = 1
+			}
+			cdol_holy_site_variable_effect = { PROVINCE = scope:province }
+			debug_log = "unique Lilithist holy site visited"
+		}
+	}
+}
+
+# 0.14.3 - reenabled...?
+reclaim_gaul_decision_effect = {
+	every_sub_realm_county = {
+		limit = {
+			NOR = {
+				culture = { has_cultural_pillar = heritage_goidelic }
+				culture = { has_cultural_pillar = heritage_brythonic }
+			}
+			title_province = { geographical_region = world_europe_west_francia }
+		}
+		custom = cdol_start_scenario.1029.custom
+		add_county_modifier = { # it's going to say reclaim britannia, i can't change that 
+			modifier = reclaim_britannia_culture_modifier
+			days = 3650
+		}
+	}
+	capital_county = {
+		set_county_culture = root.culture
+	}
+}
+
+# 0.13
+cdol_reform_garden_of_hesperides_scripted_effect = {
+	title:k_cdol_hesperides = { save_scope_as = hesperides }
+	title:d_rif = { save_scope_as = rif }
+	title:d_fes = { save_scope_as = fes }
+	title:d_sevilla = { save_scope_as = sevilla }
+	title:d_granada = { save_scope_as = granada }
+	title:c_gharb = { save_scope_as = gharb }
+	title:b_al-basra.title_province = { save_scope_as = lixus }
+	title:d_rif.de_jure_liege = { save_scope_as = old_liege }
+	scope:founder = {
+		##Hand over the High Kingdom.
+		create_title_and_vassal_change = {
+			type = created
+			save_scope_as = title_change
+			add_claim_on_loss = no
+		}
+		title:k_cdol_hesperides = {
+			change_title_holder = {
+				holder = scope:founder
+				change = scope:title_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:title_change
+		##Configure the new de jure setup.
+		scope:lixus = {
+			set_holding_type = castle_holding
+			add_province_modifier = extra_building_slot
+			add_province_modifier = extra_building_slot
+		}
+		title:c_gharb = { set_de_jure_liege_title = title:d_rif }
+
+		title:c_gharb = {
+			set_title_name = lixus_name
+		}
+		title:b_al-basra = {
+			set_title_name = lixus_name
+		}
+
+		title:d_rif = { set_de_jure_liege_title = title:k_cdol_hesperides }
+		#Sort Fes.
+		if = {
+			limit = { completely_controls = title:d_fes }
+			title:d_fes = { set_de_jure_liege_title = title:k_cdol_hesperides }
+		}
+		else = { custom_tooltip = form_hesperides_kingdom_decision_effect_fes_stretch_goals_tt }
+		#Sort Sevilla.
+		if = {
+			limit = { completely_controls = title:d_sevilla }
+			title:d_sevilla = { set_de_jure_liege_title = title:k_cdol_hesperides }
+			title:c_sevilla = {
+				set_title_name = tartessos_name
+			}
+			title:b_sevilla = {
+				set_title_name = tartessos_name
+			}			
+		}
+		else = { custom_tooltip = form_hesperides_kingdom_decision_effect_sevilla_stretch_goals_tt }
+		#Sort Granada.
+		if = {
+			limit = { completely_controls = title:d_granada }
+			title:d_granada = { set_de_jure_liege_title = title:k_cdol_hesperides }
+		}
+		else = { custom_tooltip = form_hesperides_kingdom_decision_effect_granada_stretch_goals_tt }
+
+
+		title:k_cdol_hesperides = { set_de_jure_liege_title = scope:old_liege.de_jure_liege }
+
+		#title:b_al-basra = { set_capital_barony = yes }	
+
+		# Buff Skye
+		title:c_gharb = {
+			# Give it some extra building slots
+			title_province = { 
+				add_province_modifier = garden_of_hesperides
+			}
+			# And a decent development boost.
+			change_prosperity_level = 50		
+		}
+		# Give you Skye if you don't already own it, to make it your capital
+		if = {
+			limit = {
+				NOT = { title:c_gharb.holder = root }
+			}
+			get_title = title:c_gharb
+		}
+		# Make it your capital if it wasn't already.
+		if = {
+			limit = {
+				NOT = { capital_county = title:c_gharb }
+			}
+			set_realm_capital = title:c_gharb
+		}
+		title:b_al-basra = { set_capital_barony = yes }	
+		# And convert it to your culture.
+		title:c_gharb = { set_county_culture = scope:founder.culture }
+
+		#Variable effects.
+		##Unreformed tribals.
+		if = {
+			limit = {
+				government_has_flag = government_is_tribal
+				faith = { has_doctrine_parameter = unreformed }
+			}
+			#You become feudal.
+			convert_whole_realm_to_feudalism_effect = yes
+		}
+		## Reuses the North Sea effect
+		if = {
+			limit = {
+				# faith.religion = { is_in_family = rf_pagan }
+				NOT = {
+					faith = { has_doctrine_parameter = unreformed }
+				}
+			}
+			#We give you a nice hefty conversion boost against other reformed faiths for twenty years.
+			if = {
+				limit = { is_male = yes }
+				add_character_modifier = {
+					modifier = defiant_high_king_conversion_boost_modifier
+					years = 20
+				}
+			}
+			else = {
+				add_character_modifier = {
+					modifier = defiant_high_queen_conversion_boost_modifier
+					years = 20
+				}
+			}
+		}
+		#Loyalty hooks & huge opinion boost from all agreeable succubi and demon vassals.
+		every_vassal = {
+			limit = {
+				is_powerful_vassal = yes
+				opinion = {
+					target = scope:founder
+					value >= 1
+				}
+				OR = {
+					cdol_is_succubus_trigger = yes
+					has_trait = cdol_demon_generic
+					has_trait = cdol_ars_goetia
+					has_trait = cdol_yakshi
+					has_trait = cdol_djinn
+				}
+			}
+			add_opinion = {
+				modifier = cdol_daughter_of_evening
+				target = scope:founder
+			}
+			save_temporary_scope_as = current_vassal
+			scope:founder = {
+				add_hook = {
+					type = loyalty_hook
+					target = scope:current_vassal
+				}
+			}
+		}
+		dynasty = { add_dynasty_prestige = 2500 }
+	}
+}
+
+cdol_found_oponskoye_scripted_effect = {
+	title:k_cdol_oponskoye = { save_scope_as = oponskoye }
+	title:d_chudia = { save_scope_as = chudia }
+	title:c_kargopol = { save_scope_as = kargopol }
+	title:d_chudia.de_jure_liege = { save_scope_as = old_liege }
+	scope:founder = {
+		##Hand over the High Kingdom.
+		create_title_and_vassal_change = {
+			type = created
+			save_scope_as = title_change
+			add_claim_on_loss = no
+		}
+		title:k_cdol_oponskoye = {
+			change_title_holder = {
+				holder = scope:founder
+				change = scope:title_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:title_change
+		##Configure the new de jure setup.
+
+		title:d_chudia = { set_de_jure_liege_title = title:k_cdol_oponskoye }
+		# 0.14.3 - remove excess closing bracket 
+		custom_tooltip = form_oponskoye_kingdom_decision_effect_stretch_goals_tt
+		every_duchy = {
+			limit = {
+				#tier = tier_duchy
+				holder = root
+				OR = {
+					this.de_jure_liege = title:k_novgorod
+					this.de_jure_liege = title:k_bjarmaland
+					this.de_jure_liege = title:k_opolye
+				}
+				NOT = { this = title:d_chudia }
+				root = { completely_controls = prev }
+			}
+			set_de_jure_liege_title = title:k_cdol_oponskoye
+		}		
+
+
+		title:k_cdol_oponskoye = { set_de_jure_liege_title = scope:old_liege.de_jure_liege }
+
+		# Buff Skye
+		title:c_kargopol = {
+			# Give it some extra building slots
+			title_province = { 
+				add_province_modifier = land_of_white_water
+			}
+			# And a decent development boost.
+			change_prosperity_level = 50
+		}
+		# Give you Skye if you don't already own it, to make it your capital
+		if = {
+			limit = {
+				NOT = { title:c_kargopol.holder = root }
+			}
+			get_title = title:c_kargopol
+		}
+		# Make it your capital if it wasn't already.
+		if = {
+			limit = {
+				NOT = { capital_county = title:c_kargopol }
+			}
+			set_realm_capital = title:c_kargopol
+		}
+		# And convert it to your culture.
+		title:c_kargopol = { set_county_culture = scope:founder.culture }
+
+		#Variable effects.
+		##Unreformed tribals.
+		if = {
+			limit = {
+				government_has_flag = government_is_tribal
+				faith = { has_doctrine_parameter = unreformed }
+			}
+			#You become feudal.
+			convert_whole_realm_to_feudalism_effect = yes
+		}
+		## Reuses the North Sea effect
+		if = {
+			limit = {
+				# faith.religion = { is_in_family = rf_pagan }
+				NOT = {
+					faith = { has_doctrine_parameter = unreformed }
+				}
+			}
+			#We give you a nice hefty conversion boost against other reformed faiths for twenty years.
+			if = {
+				limit = { is_male = yes }
+				add_character_modifier = {
+					modifier = defiant_high_king_conversion_boost_modifier
+					years = 20
+				}
+			}
+			else = {
+				add_character_modifier = {
+					modifier = defiant_high_queen_conversion_boost_modifier
+					years = 20
+				}
+			}
+		}
+		#Loyalty hooks & huge opinion boost from all agreeable succubi and demon vassals.
+		every_vassal = {
+			limit = {
+				is_powerful_vassal = yes
+				opinion = {
+					target = scope:founder
+					value >= 1
+				}
+				OR = {
+					cdol_is_succubus_trigger = yes
+					has_trait = cdol_demon_generic
+					has_trait = cdol_ars_goetia
+					has_trait = cdol_yakshi
+					has_trait = cdol_djinn
+				}
+			}
+			add_opinion = {
+				modifier = cdol_white_tsaritsa
+				target = scope:founder
+			}
+			save_temporary_scope_as = current_vassal
+			scope:founder = {
+				add_hook = {
+					type = loyalty_hook
+					target = scope:current_vassal
+				}
+			}
+		}
+		dynasty = { add_dynasty_prestige = 2500 }
+	}
+}
+
+### 0.15 - mend schism - no port to TC pls
+dol_special_bogomil_mend_great_schism_scripted_effect = {
+	root.faith = {
+		if = { #If from obscure branch of Christianity, make it official.
+			limit = {
+				root.faith = { NOT = { has_doctrine = special_doctrine_ecumenical_christian } }
+			}
+			add_doctrine = special_doctrine_ecumenical_christian
+		}
+		change_fervor = {
+			value = 50
+			desc = fervor_gain_mended_schism
+		}
+		hidden_effect = {
+			religion:christianity_religion = {
+				every_faith = {
+					limit = {
+						NOT = { this = religious_head.faith }
+					}
+					remove_religious_head_title = yes
+				}
+			}
+		}
+	}
+	every_player = { #Notify all players of the same Faith.
+		limit = {
+			NOT = { this = root }
+			faith = root.faith
+		}
+		trigger_event = cdol_religion_events.0103
+	}
+	every_ruler = { #Notify rulers of other Christian branches that they are no longer valid and offer chance at conversion.
+		limit = {
+			faith.religion = religion:christianity_religion
+			NOT = { faith = root.faith }
+			NOT = { government_has_flag = government_is_theocracy }
+			NOT = { this = this.faith.religious_head }
+			faith = {
+				has_doctrine = special_doctrine_ecumenical_christian
+			}
+		}
+		trigger_event = cdol_religion_events.0101
+	}
+	every_player = { #Then notify all infidel players that might be around.
+		limit = {
+			OR = {
+				AND = { #Either filthy heretics...
+					faith.religion = religion:christianity_religion
+					faith = { NOT = { has_doctrine = special_doctrine_ecumenical_christian } }
+				}
+				NOT = { faith.religion = religion:christianity_religion } #...Or Heathens.
+			}
+			# NOT = { this = scope:scoped_emperor }
+		}
+		trigger_event = cdol_religion_events.0102
+	}
+	religion:christianity_religion = {
+		every_faith = { #All main branches of Christianity that were considered Ecumenical are now heresies.
+			custom = every_ecumenical_christian_faith.tt
+			limit = {
+				this.religion = religion:christianity_religion
+				has_doctrine = special_doctrine_ecumenical_christian
+				NOT = { this = root.faith }
+			}
+			remove_doctrine = special_doctrine_ecumenical_christian
+			change_fervor = {
+				value = -50
+				desc = fervor_loss_mended_schism
+			}
+		}
+	}
+
+	set_nickname_effect = { NICKNAME = nick_the_ecumenist }
+}
+
+# 0.18
+
+cdol_proclaim_shambhala_hegemony_scripted_effect = {
+	title:k_maryul = { save_scope_as = maryul }
+	title:k_lhomon = { save_scope_as = lhomon }
+	title:k_xia = { save_scope_as = xia }
+	title:k_guge = { save_scope_as = guge }
+	title:k_gyalrong = { save_scope_as = gyalrong }
+	title:k_amdo = { save_scope_as = amdo }
+	title:k_kham = { save_scope_as = kham }
+	title:k_tsang = { save_scope_as = tsang }
+	title:k_u = { save_scope_as = u }
+	title:k_khotan = { save_scope_as = khotan }
+	title:k_himalaya = { save_scope_as = himalaya }
+	title:k_kashmir = { save_scope_as = kashmir }
+	# AUH
+	title:k_hexi = { save_scope_as = hexi }
+	title:e_cdol_shambhala = { save_scope_as = shambhala }
+	title:h_cdol_shambhala = { save_scope_as = shambhala_hegemony }
+	title:e_cdol_u_tsang = { save_scope_as = u_tsang_e }
+	title:e_cdol_amdo = { save_scope_as = amdo_e }
+	title:e_cdol_khotan = { save_scope_as = khotan_e }
+	title:e_himalaya = { save_scope_as = himalaya_e }
+	#scope:founder = {
+		##Hand over the High Kingdom.
+		# create_title_and_vassal_change = {
+			# type = created
+			# save_scope_as = title_change
+			# add_claim_on_loss = no
+		# }
+		# title:h_cdol_shambhala = {
+			# change_title_holder = {
+				# holder = scope:founder
+				# change = scope:title_change
+			# }
+		# }
+		# resolve_title_and_vassal_change = scope:title_change
+		title:e_tibet = { set_de_jure_liege_title = title:h_cdol_shambhala }
+		get_title = title:h_cdol_shambhala
+		##Configure the new de jure setup.
+		#Sort maryul.
+		if = {
+			limit = {
+				var:shambhala_division_choice ?= flag:three
+			}
+			title:k_maryul = { set_de_jure_liege_title = title:e_tibet }
+		}
+		else = {
+			title:k_maryul = { set_de_jure_liege_title = title:e_cdol_u_tsang }
+		}
+		#Sort lhomon.
+		title:k_lhomon = { set_de_jure_liege_title = title:e_himalaya }
+		#Sort guge.
+		if = {
+			limit = {
+				var:shambhala_division_choice ?= flag:three
+			}
+			title:k_guge = { set_de_jure_liege_title = title:e_tibet }
+		}
+		else = {
+			title:k_guge = { set_de_jure_liege_title = title:e_cdol_u_tsang }
+		}
+		#Sort gyalrong.
+		if = {
+			limit = {
+				var:shambhala_division_choice ?= flag:three
+			}
+			title:k_gyalrong = { set_de_jure_liege_title = title:e_tibet }
+		}
+		else = {
+			title:k_gyalrong = { set_de_jure_liege_title = title:e_cdol_amdo }
+		}
+		#Sort amdo.
+		if = {
+			limit = {
+				var:shambhala_division_choice ?= flag:three
+			}
+			title:k_amdo = { set_de_jure_liege_title = title:e_tibet }
+		}
+		else = {
+			title:k_amdo = { set_de_jure_liege_title = title:e_cdol_amdo }
+		}
+		#Sort kham.
+		if = {
+			limit = {
+				var:shambhala_division_choice ?= flag:three
+			}
+			title:k_kham = { set_de_jure_liege_title = title:e_tibet }
+		}
+		else = {
+			title:k_kham = { set_de_jure_liege_title = title:e_cdol_amdo }
+		}
+		#Sort tsang.
+		if = {
+			limit = {
+				var:shambhala_division_choice ?= flag:three
+			}
+			title:k_tsang = { set_de_jure_liege_title = title:e_tibet }
+		}
+		else = {
+			title:k_tsang = { set_de_jure_liege_title = title:e_cdol_u_tsang }
+		}
+		#Sort u.
+		if = {
+			limit = {
+				var:shambhala_division_choice ?= flag:three
+			}
+			title:k_u = { set_de_jure_liege_title = title:e_tibet }
+		}
+		else = {
+			title:k_u = { set_de_jure_liege_title = title:e_cdol_u_tsang }
+		}
+		#Sort khotan.
+		title:k_khotan = { set_de_jure_liege_title = title:e_cdol_khotan }
+		#Sort himalaya.
+		title:k_himalaya = { set_de_jure_liege_title = title:e_himalaya }
+		#Sort kashmir.
+		if = {
+			limit = {
+				var:shambhala_division_choice ?= flag:three
+			}
+			title:k_kashmir = { set_de_jure_liege_title = title:e_tibet }
+		}
+		else = {
+			title:k_kashmir = { set_de_jure_liege_title = title:e_cdol_u_tsang }
+		}
+		#sort hexi
+		title:k_hexi = { set_de_jure_liege_title = title:e_cdol_khotan }
+
+		#Variable effects.
+		##Unreformed tribals.
+		if = {
+			limit = {
+				government_has_flag = government_is_tribal
+				faith = { has_doctrine_parameter = unreformed }
+			}
+			#You become feudal.
+			convert_whole_realm_to_feudalism_effect = yes
+		}
+		dynasty = { add_dynasty_prestige = 10000 }
+	#}
+}
+
+####
+# Steppe
+dol_gokturk_form_the_greatest_khan_empire_effect = {
+	save_scope_as = gok
+
+	hidden_effect = {
+		#Create the title
+		create_title_and_vassal_change = {
+			type = created
+			save_scope_as = title_change
+			add_claim_on_loss = no
+		}	
+		title:e_dol_gokturk = {
+			change_title_holder = {
+				holder = scope:gok
+				change = scope:title_change
+			}
+			save_scope_as = gok_title
+		}
+		resolve_title_and_vassal_change = scope:title_change
+		
+		if = {	
+			limit = { NOT = { has_realm_law = single_heir_succession_kurultai_law } }
+			add_realm_law_skip_effects = single_heir_succession_kurultai_law
+		}
+		hidden_effect = {
+			if = {
+				limit = { 
+					NOR = {
+						has_realm_law = female_only_law
+						has_realm_law = female_preference_law
+					}
+				}
+				add_realm_law_skip_effects = female_preference_law
+			}
+		}
+
+		set_primary_title_to = scope:gok_title
+		every_held_title = {
+			limit = {
+				tier = tier_empire
+				NOT = { this = scope:gok_title }
+			}
+			scope:gok = {
+				destroy_title = prev
+			}
+		}
+		# if = {
+			# limit = {
+				# exists = capital_county.empire
+				# capital_county.empire = {
+					# NOT = {
+						# exists = holder
+					# }
+				# }
+			# }
+			every_kingdom = {
+				limit = {
+					OR = {
+						empire = title:e_caspian-pontic_steppe
+						empire = title:e_tartaria
+						empire = title:e_turan
+						empire = title:e_kara_khitai
+					}
+				}
+				# Bank the old de jure liege, so that we can re-partition when we hegemonise it.
+				set_variable = {
+					name = previous_de_jure_liege
+					value = this.empire
+				}
+				set_de_jure_liege_title = scope:gok_title
+			}
+		# }
+	}
+	
+	if = {
+		limit = { has_dlc_feature = khans_of_the_steppe }
+		spawn_gok_troops_effect = yes
+	}
+	else = {
+		while = {
+			count = 10
+			spawn_army = {
+				uses_supply = no
+				inheritable = no
+				name = onoq_khaganate_event_troops
+				levies = {
+					value = 200
+				}
+				men_at_arms = {
+					type = horse_archers
+					stacks = 2
+				}
+				men_at_arms = {
+					type = light_horsemen
+					stacks = 2
+				}
+				men_at_arms = {
+					type = light_horsemen
+					stacks = 2
+				}
+				men_at_arms = {
+					type = armored_horsemen
+					stacks = 2
+				}
+				men_at_arms = {
+					type = trebuchet
+					stacks = 2
+				}
+				location = capital_province
+				origin = capital_province
+			}
+		}
+	}
+	# set_global_variable = {
+		# name = mongol_empire_has_spawned
+		# value = yes
+	# }
+}
+
+# Clone to give us more control over what it does
+dol_gok_upgrade_realm_and_government_effect = {
+	if = {
+		limit = {
+			exists = scope:realm_culture_1
+		}
+		culture = {
+			get_random_innovation_from = scope:realm_culture_1
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:realm_culture_2
+		}
+		culture = {
+			get_random_innovation_from = scope:realm_culture_2
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:realm_culture_3
+		}
+		culture = {
+			get_random_innovation_from = scope:realm_culture_3
+		}
+	}
+
+	custom_tooltip = gok_every_held_title_gains_castles
+	if = {
+		limit = { has_dlc_feature = khans_of_the_steppe }
+		custom_tooltip = gok_some_nomad_vassals_holdings_switch
+	}
+	hidden_effect = {
+		every_held_title = {
+			limit = {
+				tier = tier_county
+				any_county_province = {
+					is_county_capital = yes
+					trigger_if = {
+						limit = { has_dlc_feature = khans_of_the_steppe }
+						OR = {
+							has_holding_type = nomad_holding
+							has_holding_type = herder_holding
+						}
+					}
+					trigger_else = {
+						has_holding_type = tribal_holding
+					}
+				}
+			}
+			every_county_province = {
+				limit = {
+					is_county_capital = yes
+					trigger_if = {
+						limit = { has_dlc_feature = khans_of_the_steppe }
+						OR = {
+							has_holding_type = nomad_holding
+							has_holding_type = herder_holding
+						}
+					}
+					trigger_else = {
+						has_holding_type = tribal_holding
+					}
+				}
+				set_holding_type = castle_holding
+			}
+		}
+		every_realm_county = {
+			limit = {
+				any_county_province = {
+					is_county_capital = yes
+					trigger_if = {
+						limit = { has_dlc_feature = khans_of_the_steppe }
+						OR = {
+							has_holding_type = nomad_holding
+							has_holding_type = herder_holding
+						}
+					}
+					trigger_else = {
+						has_holding_type = tribal_holding
+					}
+				}
+				holder = {
+					is_in_list = switching_vassals
+				}
+			}
+			every_county_province = {
+				limit = {
+					is_county_capital = yes
+					trigger_if = {
+						limit = { has_dlc_feature = khans_of_the_steppe }
+						OR = {
+							has_holding_type = nomad_holding
+							has_holding_type = herder_holding
+						}
+					}
+					trigger_else = {
+						has_holding_type = tribal_holding
+					}
+				}
+				set_holding_type = castle_holding
+				#holder is a high lord, upgrade their castle a bit
+				if = {
+					limit = {
+						county.holder = {
+							highest_held_title_tier >= tier_duchy
+						}
+						this = county.holder.capital_province
+					}
+					if = {
+						limit = {
+							any_culture_global = {
+								has_cultural_era_or_later = culture_era_high_medieval
+							}
+						}
+						# add_building = castle_02
+					}
+					if = {
+						limit = {
+							any_culture_global = {
+								has_cultural_era_or_later = culture_era_late_medieval
+							}
+						}
+						# add_building = castle_03
+					}
+				}
+			}
+			#Holder is a king, give capital some extra holdings
+			if = {
+				limit = {
+					holder = {
+						highest_held_title_tier >= tier_kingdom
+					}
+					this = holder.capital_county
+				}
+				random_county_province = {
+					limit = {
+						has_holding = no
+					}
+					save_scope_as = capital_prov_1
+					begin_create_holding = church_holding
+				}
+				random_county_province = {
+					limit = {
+						exists = scope:capital_prov_1
+						has_holding = no
+						NOT = {
+							this = scope:capital_prov_1
+						}
+					}
+					begin_create_holding = city_holding
+				}
+			}
+		}
+	}
+}
+
+# Use in county scope, for capital
+dol_gok_upgrade_capital_effect = {
+	add_county_modifier = {
+		modifier = dol_steppe_throne_modifier
+		years = 50
+	}
+	custom_tooltip = gok_capital_holdings_switch_tt
+	hidden_effect = {
+		every_county_province = {
+			limit = {
+				has_holding = yes
+				trigger_if = {
+					limit = { has_dlc_feature = khans_of_the_steppe }
+					OR = {
+						has_holding_type = nomad_holding
+						has_holding_type = herder_holding
+					}
+				}
+				trigger_else = {
+					has_holding_type = tribal_holding
+				}
+			}
+			set_holding_type = castle_holding
+			# add_building = castle_02
+			if = {
+				limit = {
+					any_culture_global = {
+						has_cultural_era_or_later = culture_era_high_medieval
+					}
+				}
+				# add_building = castle_03
+			}
+			if = {
+				limit = {
+					any_culture_global = {
+						has_cultural_era_or_later = culture_era_late_medieval
+					}
+				}
+				# add_building = castle_04
+			}
+		}
+		random_county_province = {
+			limit = {
+				has_holding = no
+			}
+			save_scope_as = capital_prov_1
+			set_holding_type = church_holding
+			if = {
+				limit = {
+					any_culture_global = {
+						has_cultural_era_or_later = culture_era_high_medieval
+					}
+				}
+				# add_building = temple_03
+			}
+			if = {
+				limit = {
+					any_culture_global = {
+						has_cultural_era_or_later = culture_era_late_medieval
+					}
+				}
+				# add_building = temple_02
+			}
+		}
+		random_county_province = {
+			limit = {
+				exists = scope:capital_prov_1
+				has_holding = no
+				NOT = {
+					this = scope:capital_prov_1
+				}
+			}
+			set_holding_type = city_holding
+			if = {
+				limit = {
+					any_culture_global = {
+						has_cultural_era_or_later = culture_era_high_medieval
+					}
+				}
+				# add_building = city_03
+			}
+			if = {
+				limit = {
+					any_culture_global = {
+						has_cultural_era_or_later = culture_era_late_medieval
+					}
+				}
+				# add_building = city_02
+			}
+		}
+	}
+}

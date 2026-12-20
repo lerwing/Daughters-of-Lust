@@ -1,0 +1,88 @@
+﻿cdol_random_nickname_effect = {
+	hidden_effect = {
+		if = {
+			limit = { 
+				OR = {
+					has_any_nickname = no 
+					has_bad_nickname = yes
+				}
+			}
+			random_list = {
+				100 = { give_nickname = nick_cdol_the_succubus }
+				100 = { 
+					trigger = { is_landed = yes }
+					give_nickname = nick_cdol_the_succubus_of_location 
+				}
+				100 = {
+					trigger = {
+						is_independent_ruler = yes
+						highest_held_title_tier >= tier_kingdom
+					}
+					give_nickname = nick_cdol_the_queen_of_succubi 
+				}
+				50 = { give_nickname = nick_cdol_the_daughter_of_patron }
+				10 = { give_nickname = nick_cdol_the_reincarnation_of_patron }
+				50 = { # Vanilla
+					trigger = { 
+						faith = {
+							OR = {
+								has_doctrine_parameter = witchcraft_illegal
+								has_doctrine_parameter = witchcraft_shunned
+								trait_is_sin = cdol_succubus
+							}
+						}
+					}
+					give_nickname = nick_the_heathen
+				}
+				50 = { # Vanilla
+					trigger = { 
+						faith = {
+							OR = {
+								has_doctrine_parameter = witchcraft_illegal
+								has_doctrine_parameter = witchcraft_shunned
+								trait_is_sin = cdol_succubus
+							}
+						}
+					}
+					give_nickname = nick_the_accursed
+				}				
+				20 = { # Vanilla
+					trigger = { 
+						faith = {
+							OR = {
+								has_doctrine_parameter = witchcraft_accepted
+								has_doctrine = doctrine_witchcraft_virtuous
+								trait_is_virtue = cdol_succubus
+							}
+						}
+					}
+					give_nickname = nick_the_anointed
+				}
+				20 = { # Vanilla
+					trigger = { 
+						faith = {
+							OR = {
+								has_doctrine_parameter = witchcraft_accepted
+								has_doctrine = doctrine_witchcraft_virtuous
+								trait_is_virtue = cdol_succubus
+							}
+						}
+					}
+					give_nickname = nick_the_blessed
+				}
+				100 = {
+					trigger = { cdol_succubus_name_liderc_trigger = yes }
+					give_nickname = nick_cdol_the_ordogszereto
+				}
+				100 = {
+					trigger = { cdol_succubus_name_yakshi_trigger = yes }
+					give_nickname = nick_cdol_the_yakshirani
+				}
+				100 = {
+					trigger = { any_hooked_character = { has_trait = cdol_cambion } }
+					give_nickname = nick_mother_of_demons
+				}
+			}	
+		}
+	}
+}

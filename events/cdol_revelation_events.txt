@@ -1,0 +1,1993 @@
+﻿namespace = cdol_revelation
+
+# 0001. Succubus Announced/Exposed
+cdol_revelation.0001 = {
+	type = character_event
+	content_source = dlc_CDOL
+	queue_icon = "gfx/interface/icons/cdol_icon.dds"
+	window = fullscreen_event
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_succubus_revelation_exposed 
+					exists = scope:cdol_succubus_public_exposer
+				}
+				desc = cdol_revelation.0001.t.exposed
+			}			
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_succubus_revelation_announced 
+				}
+				desc = cdol_revelation.0001.t
+			}
+			desc = cdol_revelation.0001.t
+		}
+	}
+	
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_succubus_revelation_exposed 
+					exists = scope:cdol_succubus_public_exposer
+				}
+				desc = cdol_revelation.0001.desc.start.exposed
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_succubus_revelation_announced 
+				}
+				desc = cdol_revelation.0001.desc.start
+			}
+			desc = cdol_revelation.0001.desc.start
+		}
+		# desc = cdol_revelation.0001.desc.start
+		first_valid = {
+			triggered_desc = {
+				trigger = { cdol_has_negative_attitude_towards_succubi_trigger = yes }
+				desc = cdol_revelation.0001.desc.standard
+			}
+			triggered_desc = {
+				trigger = { cdol_has_negative_attitude_towards_succubi_trigger = no }
+				desc = cdol_revelation.0001.desc.succubus
+			}
+			desc = cdol_revelation.0001.desc.standard
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_character_flag = cdol_revealed_true_colors }
+				desc = cdol_revelation.0001.desc.succlead
+			}			
+			triggered_desc = {
+				trigger = { cdol_has_negative_attitude_towards_succubi_trigger = yes }
+				desc = cdol_revelation.0001.desc.end
+			}
+			triggered_desc = {
+				trigger = { cdol_has_negative_attitude_towards_succubi_trigger = no }
+				desc = cdol_revelation.0001.desc.endsucc
+			}
+			desc = cdol_revelation.0001.desc.end
+		}
+	}
+	theme = cdol_succubus
+	
+	override_background = { reference = cdol_succubus_revelation }
+
+	trigger = { NOT = { has_character_flag = cdol_succubus_revelation_event_suppressed } }
+
+	immediate = {
+		# add some sort of global flag later that a succubus is public?
+		#set_global_variable = {
+			#name = succubus_at_large
+			#value = yes
+		#}
+		#debug_log = "who let the succ out"
+		#if = { # Cheevos
+			#limit = {
+				#is_ai = no
+			#}
+			#set_global_variable = cdol_achievements_04
+		#}
+	}
+
+	# acknowledge
+	option = { 
+		name = cdol_revelation.0001.a 
+		custom_tooltip = cdol_revelation.adventurers
+		custom_tooltip = cdol_revelation.cb_unlocked
+		debug_log = "Preposterous!"
+	}
+
+	# play as the succ 
+	option = {
+		name = cdol_revelation.0001.b
+		custom_tooltip = cdol_revelation.adventurers
+		custom_tooltip = cdol_revelation.cb_unlocked
+		trigger = { 
+			is_ai = no 
+			NOT = { root = scope:cdol_succubus_public }
+		}
+		add_internal_flag = dangerous
+		set_player_character = scope:cdol_succubus_public
+		debug_log = "play as succ!"
+	}
+
+	# delve into heritage 
+	option = {
+		name = cdol_revelation.0001.c
+		custom_tooltip = cdol_revelation.adventurers
+		custom_tooltip = cdol_revelation.cb_unlocked
+		trigger = { 
+			cdol_is_succubus_trigger = no 
+			is_female = yes
+		}
+		if = {
+			limit = { is_ai = yes }
+			trigger_event = { # Just to initialise the numbers so that the AI can start stacking mastery too.
+				id = cdol_start_scenario.9999
+			}
+		}
+		debug_log = "Heritage!"
+	}
+
+	# acknowledge (Lilith)
+	option = { 
+		name = cdol_revelation.0001.d 
+		custom_tooltip = cdol_revelation.adventurers
+		custom_tooltip = cdol_revelation.cb_unlocked
+		trigger = { 
+			OR = {
+				cdol_is_succubus_trigger = yes 
+				cdol_faith_has_negative_attitude_towards_succubi_trigger = no
+			}
+		}
+		debug_log = "Lilith!"
+	}
+
+	after = { # Cleanup
+		scope:cdol_succubus_public = { remove_character_flag = cdol_succubus_revelation_announced }
+		scope:cdol_succubus_public = { remove_character_flag = cdol_succubus_revelation_exposed }
+	}
+}
+
+# 0002. A succubus is nearby! - Currently unused
+cdol_revelation.0002 = {
+	type = character_event
+	content_source = dlc_CDOL
+	# 0.17 - temporarily orphan it so that it stops fucking erroring. I will get back to it in time.
+	orphan = yes
+	queue_icon = "gfx/interface/icons/cdol_icon.dds"
+	window = fullscreen_event
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 
+					cdol_faith_has_negative_attitude_towards_succubi_trigger = yes
+				}
+				desc = cdol_revelation.0002.t.neg
+			}			
+			triggered_desc = {
+				trigger = { 
+					cdol_faith_has_negative_attitude_towards_succubi_trigger = no
+				}
+				desc = cdol_revelation.0002.t.pos
+			}
+			desc = cdol_revelation.0002.t.pos
+		}
+	}
+	
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 
+					cdol_faith_has_negative_attitude_towards_succubi_trigger = yes 
+				}
+				desc = cdol_revelation.0002.desc.start.neg
+			}
+			triggered_desc = {
+				trigger = { 
+					cdol_faith_has_negative_attitude_towards_succubi_trigger = no
+				}
+				desc = cdol_revelation.0002.desc.start.pos
+			}
+			desc = cdol_revelation.0002.desc.start.pos
+		}
+		# desc = cdol_revelation.0001.desc.start
+		first_valid = {
+			triggered_desc = {
+				trigger = { cdol_has_negative_attitude_towards_succubi_trigger = yes }
+				desc = cdol_revelation.0002.desc.standard
+			}
+			triggered_desc = {
+				trigger = { cdol_has_negative_attitude_towards_succubi_trigger = no }
+				desc = cdol_revelation.0002.desc.succubus
+			}
+			desc = cdol_revelation.0002.desc.standard
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { cdol_is_succubus_trigger = yes }
+				desc = cdol_revelation.0002.desc.succlead
+			}			
+			triggered_desc = {
+				trigger = { cdol_has_negative_attitude_towards_succubi_trigger = yes }
+				desc = cdol_revelation.0002.desc.end
+			}
+			triggered_desc = {
+				trigger = { cdol_has_negative_attitude_towards_succubi_trigger = no }
+				desc = cdol_revelation.0002.desc.endsucc
+			}
+			desc = cdol_revelation.0002.desc.end
+		}
+	}
+	theme = cdol_succubus
+	
+	override_background = { reference = cdol_succubus_revelation }
+
+	immediate = {
+		# add some sort of global flag later that a succubus is public?
+		# set_global_variable = {
+			# name = succubus_at_large
+			# value = yes
+		# }
+		debug_log = "who let the succ out"
+	}
+
+	# acknowledge
+	option = { 
+		name = cdol_revelation.0002.a 
+		custom_tooltip = cdol_revelation.cb_unlocked
+		debug_log = "Preposterous!"
+	}
+
+	# play as the succ 
+	option = {
+		name = cdol_revelation.0001.b
+		custom_tooltip = cdol_revelation.cb_unlocked
+		trigger = { 
+			is_ai = no 
+			NOT = { root = scope:cdol_succubus_public }
+		}
+		add_internal_flag = dangerous
+		set_player_character = scope:cdol_succubus_public
+		debug_log = "play as succ!"
+	}
+
+	# delve into heritage 
+	option = {
+		name = cdol_revelation.0001.c
+		custom_tooltip = cdol_revelation.cb_unlocked
+		trigger = { 
+			cdol_is_succubus_trigger = no 
+			is_female = yes
+		}
+		if = {
+			limit = { is_ai = yes }
+			trigger_event = { # Just to initialise the numbers so that the AI can start stacking mastery too.
+				id = cdol_start_scenario.9999
+			}
+		}
+		debug_log = "Heritage!"
+	}
+
+	# acknowledge (Lilith)
+	option = { 
+		name = cdol_revelation.0001.d 
+		custom_tooltip = cdol_revelation.cb_unlocked
+		trigger = { 
+			OR = {
+				cdol_is_succubus_trigger = yes 
+				cdol_faith_has_negative_attitude_towards_succubi_trigger = no
+			}
+		}
+		debug_log = "Lilith!"
+	}
+
+	after = { # Cleanup
+		
+	}
+}
+
+# 0003 
+
+cdol_revelation.0003 = {
+	hidden = yes
+	trigger = {
+	}
+	immediate = {
+		# add some sort of global flag later that a succubus is public?
+		# set_global_variable = {
+			# name = succubus_at_large
+			# value = yes
+		# }
+		debug_log = "who let the succ out"
+		if = { # Cheevos
+			limit = {
+				is_ai = no
+			}
+			set_global_variable = cdol_achievements_04
+		}
+		every_ruler = {
+			limit = {
+				is_ai = no
+				NOT = { has_character_flag = cdol_succubus_revelation_event_suppressed }
+				scope:cdol_succubus_public.highest_held_title_tier >= tier_duchy
+			}
+			trigger_event = cdol_revelation.0001
+		}
+
+		switch = {
+			trigger = has_game_rule
+			cdol_succubus_revelation_hard_mode_enabled = {
+				trigger_event = cdol_revelation.0010				
+			}
+			cdol_succubus_revelation_hard_mode_enabled_player = {
+				if = {
+					limit = { is_ai = no }
+					trigger_event = cdol_revelation.0010
+				}
+			}
+			cdol_succubus_revelation_hard_mode_enabled_ai = {
+				if = {
+					limit = { is_ai = yes }
+					trigger_event = cdol_revelation.0010
+				}
+			}
+			cdol_succubus_revelation_hard_mode_disabled = {	}
+		}
+	}
+}
+
+#### 0004 - mandala
+cdol_revelation.0004 = {
+	type = character_event
+	window = big_event_window
+	title = tgp_dol_mandala_devotion_decision
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:devaraja_outcome = flag:budding_godhood_modifier
+				}
+				desc = cdol_revelation.0004.desc.budding_godhood_modifier
+			}
+			triggered_desc = {
+				trigger = {
+					scope:devaraja_outcome = flag:budding_deity_modifier
+				}
+				desc = cdol_revelation.0004.desc.budding_deity_modifier
+			}
+			triggered_desc = {
+				trigger = {
+					scope:devaraja_outcome = flag:budding_divinity_modifier
+				}
+				desc = cdol_revelation.0004.desc.budding_divinity_modifier
+			}
+			desc = cdol_revelation.0004.desc.fallback
+		}
+	}
+	theme = mandala
+	content_source = dlc_CDOL
+	left_portrait = {
+		character = scope:onlooker
+		animation = admiration
+	}
+	center_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+	right_portrait = {
+		character = scope:onlooker_2
+		camera = camera_event_scheme_vs_center_positioned_left
+		animation = ecstasy
+	}
+	override_effect_2d = { reference = legend_glow }
+	immediate = {
+		random_courtier = {
+			limit = { 
+				is_available_adult = yes
+				this != root
+			}
+			save_scope_as = onlooker
+		}
+		if = {
+			limit = {
+				NOT = { exists = scope:onlooker }
+			}
+			random_pool_character = {
+				province = root.capital_province
+				limit = { is_available_adult = yes }
+				save_scope_as = onlooker
+			}
+		}
+		random_courtier = {
+			limit = { 
+				is_available_adult = yes
+				this != root
+				this != scope:onlooker
+			}
+			save_scope_as = onlooker_2
+		}
+		if = {
+			limit = {
+				NOT = { exists = scope:onlooker_2 }
+			}
+			random_pool_character = {
+				province = root.capital_province
+				limit = { is_available_adult = yes }
+				save_scope_as = onlooker_2
+			}
+		}	
+	}
+	#Run effects
+	option = { 
+		name = {
+			text = {
+				first_valid = {
+					triggered_desc = {
+						trigger = {
+							scope:devaraja_outcome = flag:budding_godhood_modifier
+						}
+						desc = cdol_revelation.0004.a.budding_godhood_modifier
+					}
+					triggered_desc = {
+						trigger = {
+							scope:devaraja_outcome = flag:budding_deity_modifier
+						}
+						desc = cdol_revelation.0004.a.budding_deity_modifier
+					}
+					triggered_desc = {
+						trigger = {
+							scope:devaraja_outcome = flag:budding_divinity_modifier
+						}
+						desc = cdol_revelation.0004.a.budding_divinity_modifier
+					}
+					desc = cdol_revelation.0004.a.fallback
+				}
+			}
+		}	
+
+		switch = {
+			trigger = scope:devaraja_outcome
+			flag:budding_godhood_modifier = { 
+				hidden_effect = { remove_character_modifier = budding_deity_modifier }
+				add_character_modifier = budding_godhood_modifier 
+			}
+			flag:budding_deity_modifier = { 
+				hidden_effect = { remove_character_modifier = budding_divinity_modifier }
+				add_character_modifier = budding_deity_modifier 
+			}
+			flag:budding_divinity_modifier = { 
+				add_character_modifier = budding_divinity_modifier 
+			}
+		}	
+	}
+}
+
+# 0010 - 0019: Gehenna Bound mode
+cdol_revelation.0010 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_revelation.0010.t
+	desc = cdol_revelation.0010.desc
+	theme = cdol_succubus
+
+	left_portrait = root
+
+	trigger = {
+	}
+
+	immediate = {
+		save_scope_as = succubus
+		add_character_modifier = cdol_revelation_perils_modifier
+		create_story = dol_peril_succubus_story
+		custom_tooltip = {
+			text = cdol_revelation.0010.low_opinion
+			every_ruler = {
+				limit = {
+					highest_held_title_tier >= tier_county # Barons are practically lobotomised.
+					in_diplomatic_range = root
+					NOR = {
+						rite = { dol_is_lilithist_faith_in_general = yes }
+						rite = { trait_is_virtue_rite = cdol_succubus }
+						rite = { rite_has_parameter = witchcraft_accepted }
+						cdol_is_succubus_trigger = yes
+						culture = { has_cultural_parameter = cdol_succubus_acceptance_tradition_parameter }
+						any_relation = { 
+							type = soulmate
+							this = scope:succubus
+						}
+					}
+				}
+				add_opinion = {
+					target = root
+					modifier = disgusted_opinion
+					opinion = -200
+				}
+			}
+
+			# Stagger, based on proximity to capital
+			every_ruler = {
+				limit = {
+					# The game screams bloody murder here but I don't fucking know what it wants honestly, it works in game.
+					"scope:succubus.capital_province.squared_distance(this.capital_province)" <= squared_distance_massive
+					highest_held_title_tier >= tier_county # Barons are practically lobotomised.
+					NOT = { in_diplomatic_range = root }
+					NOR = {
+						rite = { dol_is_lilithist_faith_in_general = yes }
+						rite = { trait_is_virtue_rite = cdol_succubus }
+						rite = { rite_has_parameter = witchcraft_accepted }
+						cdol_is_succubus_trigger = yes
+						culture = { has_cultural_parameter = cdol_succubus_acceptance_tradition_parameter }
+						any_relation = { 
+							type = soulmate
+							this = scope:succubus
+						}
+					}
+				}
+				if = {
+					limit = { root = { is_alive = yes } }
+					trigger_event = {
+						id = cdol_revelation.0013
+						days = { 90 120 }
+					}
+				}
+			}
+
+			# Stagger, based on proximity to capital
+			every_ruler = {
+				limit = {
+					# The game screams bloody murder here but I don't fucking know what it wants honestly, it works in game.
+					"scope:succubus.capital_province.squared_distance(this.capital_province)" > squared_distance_massive
+					"scope:succubus.capital_province.squared_distance(this.capital_province)" <= squared_distance_mega
+					highest_held_title_tier >= tier_county # Barons are practically lobotomised.
+					NOT = { in_diplomatic_range = root }
+					NOR = {
+						rite = { dol_is_lilithist_faith_in_general = yes }
+						rite = { trait_is_virtue_rite = cdol_succubus }
+						rite = { rite_has_parameter = witchcraft_accepted }
+						cdol_is_succubus_trigger = yes
+						culture = { has_cultural_parameter = cdol_succubus_acceptance_tradition_parameter }
+						any_relation = { 
+							type = soulmate
+							this = scope:succubus
+						}
+					}
+				}
+				if = {
+					limit = { root = { is_alive = yes } }
+					trigger_event = {
+						id = cdol_revelation.0013
+						days = { 120 240 }
+					}
+				}
+			}
+		}
+		custom_tooltip = cdol_revelation.0010.murderschemes
+		hidden_effect = {
+			every_ruler = {
+				limit = {
+					this != root
+					is_ai = yes
+					highest_held_title_tier >= tier_kingdom
+					in_diplomatic_range = root
+
+					trigger_if = {
+						limit = {
+							OR = {
+								rite = { dol_is_lilithist_faith_in_general = yes }
+								rite = { trait_is_virtue_rite = cdol_succubus }
+								rite = { rite_has_parameter = witchcraft_accepted }
+								cdol_is_succubus_trigger = yes
+								culture = { has_cultural_parameter = cdol_succubus_acceptance_tradition_parameter }
+								any_relation = {
+									type = soulmate
+									this = root
+								}
+							}
+						}
+
+						opinion = {
+							target = root
+							value < low_positive_ai_value
+						}
+					}
+				}
+
+				random = {
+					chance = 33
+					start_scheme = {
+						type = murder
+						target_character = root
+					}
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				is_landed = yes
+				exists = liege
+				# 0.18.2.1 - shouldn't fire if you're independent - you're your own liege.
+				root.liege != root
+			}
+			root.liege ?= { save_scope_as = scoped_liege }
+			scope:scoped_liege ?= { # Liege has to decide whether to imprison/banish/revoke you or not.
+				if = {
+					# Liege should not want to banish you if they are a succubus themselves, or at least sympathetic to succubus rule.
+					limit = {
+						NOR = {
+							rite = { dol_is_lilithist_faith_in_general = yes }
+							rite = { trait_is_virtue_rite = cdol_succubus }
+							rite = { rite_has_parameter = witchcraft_accepted }
+							cdol_is_succubus_trigger = yes
+							culture = { has_cultural_parameter = cdol_succubus_acceptance_tradition_parameter }
+						}
+					}
+					trigger_event = {
+						id = cdol_revelation.0011
+						days = 1
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				government_has_flag = government_is_landless_adventurer
+				is_landed = no
+			}
+			root.location.county.holder = { save_scope_as = landlord }
+			scope:landlord = {
+				if = {
+					# Liege should not want to banish you if they are a succubus themselves, or at least sympathetic to succubus rule.
+					limit = {
+						NOR = {
+							rite = { dol_is_lilithist_faith_in_general = yes }
+							rite = { trait_is_virtue_rite = cdol_succubus }
+							rite = { rite_has_parameter = witchcraft_accepted }
+							cdol_is_succubus_trigger = yes
+							culture = { has_cultural_parameter = cdol_succubus_acceptance_tradition_parameter }
+						}
+					}
+					run_interaction = {
+						interaction = evict_adventurer_interaction
+						actor = scope:landlord
+						recipient = root
+						execute_threshold = decline
+					}
+				}
+			}
+			# Nuke contracts
+			# Ideally we should be doing this *everywhere* the perilled succubus travelled to, then only spawn in contract types of type we want
+			# mostly crime ones, and those that are sympathetic to succubi.
+			scope:succubus = {
+				custom_tooltip = {
+					text = dol_revelation_0010.evict_adventurer_interaction.tt.contracts_invalidated
+					every_character_task_contract = {
+						limit = {
+							NOR = {
+								has_task_contract_group = laamp_contracts_criminal_group
+									task_contract_location.county.holder = {
+									OR = {
+										rite = { dol_is_lilithist_faith_in_general = yes }
+										rite = { trait_is_virtue_rite = cdol_succubus }
+										rite = { rite_has_parameter = witchcraft_accepted }
+										cdol_is_succubus_trigger = yes
+										culture = { has_cultural_parameter = cdol_succubus_acceptance_tradition_parameter }
+									}
+								}
+							}
+						}
+						invalidate_contract = yes
+					}
+					### DISABLES SPAWNING CONTRACTS VIA HOLDING
+					### [EVIL]
+					if = {
+						limit = {
+							location.county = {
+								NOR = {
+									holder = {
+										OR = {
+											rite = { dol_is_lilithist_faith_in_general = yes }
+											rite = { trait_is_virtue_rite = cdol_succubus }
+											rite = { rite_has_parameter = witchcraft_accepted }
+											cdol_is_succubus_trigger = yes
+											culture = { has_cultural_parameter = cdol_succubus_acceptance_tradition_parameter }
+										}
+									}
+									faith = { dol_is_lilithist_faith_in_general = yes }
+									rite = { trait_is_virtue_rite = cdol_succubus }
+									rite = { rite_has_parameter = witchcraft_accepted }
+									culture = { has_cultural_parameter = cdol_succubus_acceptance_tradition_parameter }
+								}
+							}
+						}
+						remove_variable = 1025_has_contracted_recently			
+						set_variable = 1025_has_contracted_recently
+					}
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				# is_independent_ruler = yes
+				is_landed = yes
+			}
+			save_scope_as = founder
+			dol_dominance_revolt_depose_effect = yes
+		}
+	}
+
+	option = { # Dang!
+		name = cdol_revelation.0010.a
+		flavor = cdol_revelation.0010.a.flavor
+	}
+}
+
+cdol_revelation.0011 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_revelation.0011.t
+	desc = cdol_revelation.0011.desc
+	theme = cdol_succubus
+
+	left_portrait = scope:succubus
+	right_portrait = scope:scoped_liege
+
+	option = { # Banish
+		name = cdol_revelation.0011.a
+		custom_tooltip = cdol_revelation.0011.flavor.accept
+		show_as_tooltip = {
+			scope:succubus = {
+				banish_effect = { BANISHER = scope:scoped_liege }
+				add_opinion = {
+					modifier = banished_me
+					target = scope:scoped_liege
+				}
+			}
+		}
+		save_scope_value_as = {
+			name = cdol_revelation_0011_outcome
+			value = flag:banish
+		}
+		
+		scope:succubus = {
+			trigger_event = {
+				id = cdol_revelation.0012
+				days = { 6 7 }
+			}
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = { # Imprison
+		name = cdol_revelation.0011.b
+		custom_tooltip = cdol_revelation.0011.flavor.accept
+		show_as_tooltip = {
+			scope:scoped_liege = {
+				imprison = {
+					target = scope:succubus
+					type = dungeon
+				}
+			}
+			scope:succubus = {
+				add_opinion = {
+					modifier = imprisoned_me
+					target = scope:scoped_liege
+				}
+			}
+		}
+		save_scope_value_as = {
+			name = cdol_revelation_0011_outcome
+			value = flag:imprison
+		}
+		
+		scope:succubus = {
+			trigger_event = {
+				id = cdol_revelation.0012
+				days = { 6 7 }
+			}
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = { # Revoke titles
+		# In retrospect, this is basically the same time as Banish option (a)
+		name = cdol_revelation.0011.c
+		trigger = {
+			scope:succubus = {
+				exists = primary_heir
+				primary_heir ?= { NOT = { has_trait = cdol_succubus } }
+				primary_title ?= {
+					any_title_heir = {
+						prev = { # For getting the correct title
+							place_in_line_of_succession = {
+								target = prev # And again for going back and getting the correct character
+								value <= 1
+							}
+						}
+						NOT = { has_trait = cdol_succubus }
+					}
+				}
+			}
+		}
+		custom_tooltip = cdol_revelation.0011.flavor.accept
+		show_as_tooltip = {
+			scope:succubus = {
+				depose = yes
+			}
+			# create_title_and_vassal_change = {
+				# type = revoked
+				# save_scope_as = change
+				# add_claim_on_loss = no
+			# }
+			# scope:succubus = {
+				# every_held_title = {
+					# limit = {
+						# tier >= tier_county
+						# is_titular = no
+					# }
+					# change_title_holder = {
+						# holder = scope:scoped_liege
+						# change = scope:change
+					# }
+				# }
+			# }
+			# resolve_title_and_vassal_change = scope:change
+
+		}
+		save_scope_value_as = {
+			name = cdol_revelation_0011_outcome
+			value = flag:revoke
+		}
+		scope:succubus = {
+			trigger_event = {
+				id = cdol_revelation.0012
+				days = { 6 7 }
+			}
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = { # Do nothing
+		name = cdol_revelation.0011.d
+		trigger = {
+			OR = {
+				rite = { dol_is_lilithist_faith_in_general = yes }
+				rite = { trait_is_virtue_rite = cdol_succubus }
+				rite = { rite_has_parameter = witchcraft_accepted }
+				cdol_is_succubus_trigger = yes
+				culture = { has_cultural_parameter = cdol_succubus_acceptance_tradition_parameter }
+				any_relation = { 
+					type = lover 
+					this = scope:succubus
+				}
+				any_relation = { 
+					type = soulmate
+					this = scope:succubus
+				}
+				any_spouse = { 
+					this = scope:succubus
+				}
+				any_close_family_member = {
+					this = scope:succubus
+				}
+				scope:succubus = { has_strong_hook = scope:scoped_liege }
+			}
+		}
+		scope:scoped_liege = {
+			add_piety_level = -2
+			add_prestige_level = -2
+			add_legitimacy = {
+				value = medium_legitimacy_loss
+				multiply = scope:succubus.primary_title.tier
+			}
+			if = {
+				limit = {
+					has_targeting_faction = yes
+				}
+				add_targeting_factions_discontent = 25
+			}
+			every_vassal = {
+				add_opinion = {
+					target = prev
+					modifier = disgusted_opinion
+					opinion = -20
+				}
+			}
+		}
+		ai_chance = {
+			base = 1000
+		}
+	}
+}
+
+cdol_revelation.0012 = {
+	type = letter_event
+	opening = {
+		desc = cdol_revelation.0012.opening # "To [succubus.Custom('CdolSuccubusName').GetShortUIName], most reviled [succubus.Custom('CdolSuccubusName')],"
+	}
+	desc = {
+		desc = cdol_revelation.0012.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:cdol_revelation_0011_outcome ?= flag:banish }
+				desc = cdol_revelation.0012.banish
+			}
+			triggered_desc = {
+				trigger = { scope:cdol_revelation_0011_outcome ?= flag:imprison }
+				desc = cdol_revelation.0012.imprison
+			}
+			triggered_desc = {
+				trigger = { scope:cdol_revelation_0011_outcome ?= flag:revoke }
+				desc = cdol_revelation.0012.revoke
+			}
+			desc = cdol_revelation.0012.fallback
+		}
+	}
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+
+	sender = {
+		character = scope:scoped_liege
+		animation = anger
+	}
+
+	option = {
+		name = cdol_revelation.0012.a
+		switch = {
+			trigger = scope:cdol_revelation_0011_outcome
+			flag:banish = {
+				scope:succubus = {
+					banish_effect = { BANISHER = scope:scoped_liege }
+					add_opinion = {
+						modifier = banished_me
+						target = scope:scoped_liege
+					}
+				}
+			}
+			flag:imprison = {
+				scope:scoped_liege = {
+					imprison = {
+						target = scope:succubus
+						type = dungeon
+					}
+				}
+				scope:succubus = {
+					add_opinion = {
+						modifier = imprisoned_me
+						target = scope:scoped_liege
+					}
+				}
+			}
+			flag:revoke = {
+				# create_title_and_vassal_change = {
+					# type = revoked
+					# save_scope_as = change
+					# add_claim_on_loss = no
+				# }
+				scope:succubus = {
+					# every_held_title = {
+						# limit = {
+							# tier >= tier_county
+							# is_titular = no
+						# }
+						# change_title_holder = {
+							# holder = scope:scoped_liege
+							# change = scope:change
+						# }
+					# }
+					depose = yes
+				}
+				# resolve_title_and_vassal_change = scope:change
+				if = {
+					limit = { has_dlc_feature = roads_to_power }
+					scope:scoped_liege = { save_scope_as = host }
+					scope:succubus = {
+						create_landless_adventurer_title_effect = {
+							REASON = flag:exile
+							FLAVOR_CHAR = scope:succubus
+						}
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = cdol_revelation.0012.b
+		scope:succubus = {
+			start_war = {
+				# custom cb?
+				casus_belli = refused_liege_demand_war
+				target = scope:scoped_liege
+			}
+		}
+		if = {
+			limit = {
+				any_targeting_faction = {
+					exists = this
+					NOT = { exists = faction_war }
+				}
+			}
+			add_targeting_factions_discontent = massive_discontent_loss
+		}
+	}
+}
+
+cdol_revelation.0013 = {
+	hidden = yes
+	immediate = {
+		# Further away ones would have less negative opinion just out of sheer distance + trickle-down second hand sources
+		add_opinion = {
+			target = scope:succubus
+			modifier = disgusted_opinion
+			opinion = -100
+		}
+	}
+}
+
+# Was supposed to pick out a reason of death for the succ for triggered desc, but it doesn't work and I am very tired of debugging.
+# cdol_revelation.0098 = {
+	# hidden = yes
+	# immediate = {
+		# if = {
+			# limit = {
+				# OR = {
+					# root = { death_reason = death_murder }
+					# root = { death_reason = death_duel }
+					# root = { death_reason = death_bloody_wedding }
+					# root = { death_reason = death_murder_feast }
+					# root = { death_reason = death_poison }
+					# root = { death_reason = death_murder_known }
+					# root = { death_reason = death_defenestration }
+					# root = { death_reason = death_botched_decapitation }
+					# root = { death_reason = death_assassination }
+					# root = { death_reason = death_snakes }
+					# root = { death_reason = death_brutally_despatched }		
+					# root = { death_reason = death_trepanned }		
+					# root = { death_reason = death_starved_killer }		
+					# root = { death_reason = death_while_assassinating }			
+					# root = { death_reason = death_strongest_potion }		
+					# root = { death_reason = death_skull_removed }	
+					# root = { death_reason = death_nailed_in_cabinet }
+					# root = { death_reason = death_by_artifact }
+					# root = { death_reason = death_bell_killer }
+					# root = { death_reason = death_bell }
+					# root = { death_reason = death_beaten_by_mob }
+					# root = { death_reason = death_for_corpse_forest }
+					# root = { death_reason = death_burned_by_mob }
+					# root = { death_reason = death_bell_revenge }
+					# root = { death_reason = death_hanged_and_disemboweled_by_mob }
+					# root = { death_reason = death_crucified_by_mob }
+					# root = { death_reason = death_defenestrated_by_mob }
+					# root = { death_reason = death_molten_silver_by_mob }
+					# root = { death_reason = death_torn_to_pieces_by_mob }
+					# root = { death_reason = death_scuffle_with_soldiers }
+					# root = { death_reason = death_euthanasia_killer }
+					# root = { death_reason = death_by_buddhists }
+					# root = { death_reason = death_launched_out_of_catapult }
+					# root = { death_reason = death_killed_by_harem_slave }
+					# root = { death_reason = death_murdered_by_rebels }
+					# root = { death_reason = death_murdered_by_religious_rebels }
+					# root = { death_reason = death_court_intrigue }
+					# root = { death_reason = death_killed_by_khurramites }
+					# root = { death_reason = death_flogged_by_censors }
+					# root = { death_reason = death_trampled }
+					# root = { death_reason = death_manhunted }
+					# root = { death_reason = death_manhunted_eaten }
+					# root = { death_reason = death_revenge }
+					# root = { death_reason = death_martyrdom }
+					# root = { death_reason = death_martyrdom_killer }
+					# root = { death_reason = death_smothered_by_downy_robe }
+					# root = { death_reason = death_smothered_by_downy_robe_killer }
+					# root = { death_reason = death_cut_down_by_many_swords }
+					# root = { death_reason = death_hunting_trap }
+					# root = { death_reason = death_hunting_mistakenly_shot }
+					# root = { death_reason = death_hunting_mistakenly_stabbed }
+					# root = { death_reason = death_courtier_mistakenly_stabbed }
+					# root = { death_reason = death_dragged }
+					# root = { death_reason = death_coup_successful }
+					# root = { death_reason = death_coup_failed }
+					# root = { death_reason = death_slaughtered_by_guards }
+					# root = { death_reason = death_assassinated_by_soldiers }
+					# root = { death_reason = death_hostage_execution }
+				# }
+			# }
+			# set_global_variable = {
+				# name = cdol_dead_character_killed
+				# value = yes
+			# }
+			# debug_log = "deadsucc"	
+		# }
+		# else_if = {
+			# limit = {
+				# OR = {
+					# scope:dead_succubus = { death_reason = death_punishment }
+					# scope:dead_succubus = { death_reason = death_execution }
+					# scope:dead_succubus = { death_reason = death_execution_blood_eagle }
+					# scope:dead_succubus = { death_reason = death_execution_blood_eagle_killer }
+					# scope:dead_succubus = { death_reason = death_execution_blot }
+					# scope:dead_succubus = { death_reason = death_execution_killer }
+					# scope:dead_succubus = { death_reason = death_sacrificed_to_gods }
+					# scope:dead_succubus = { death_reason = death_crucified }
+					# scope:dead_succubus = { death_reason = death_burned_witch }
+					# scope:dead_succubus = { death_reason = death_sun_trial }
+					# scope:dead_succubus = { death_reason = death_ritually_hung_then_eaten }
+					# scope:dead_succubus = { death_reason = death_ritually_hung }
+					# scope:dead_succubus = { death_reason = death_ritually_eaten }
+					# scope:dead_succubus = { death_reason = death_hanged }					
+					# scope:dead_succubus = { death_reason = death_sacrificed_to_foreign_gods }	
+				# }			
+			# }
+			# set_global_variable = {
+				# name = cdol_dead_character_executed
+				# value = yes
+			# }
+			# debug_log = "deadsucc"	
+		# }
+		# else_if = {
+			# limit = {
+				# OR = {
+					# scope:dead_succubus = { death_reason = death_contest_melee_accident }
+					# scope:dead_succubus = { death_reason = death_contest_joust_accident }
+					# scope:dead_succubus = { death_reason = death_contest_wrestling_accident }
+					# scope:dead_succubus = { death_reason = death_contest_duel_accident }
+					# scope:dead_succubus = { death_reason = death_contest_board_game_accident }
+					# scope:dead_succubus = { death_reason = death_contest_horse_sport_accident }
+					# scope:dead_succubus = { death_reason = death_tournament_pas_darmes_defend }
+					# scope:dead_succubus = { death_reason = death_tournament_pas_darmes_challenge }
+					# scope:dead_succubus = { death_reason = death_tournament_piledriver }
+					# scope:dead_succubus = { death_reason = death_tournament_melee_throat }
+					# scope:dead_succubus = { death_reason = death_tournament_roundhouse }
+					# scope:dead_succubus = { death_reason = death_tournament_archery_fall }
+					# scope:dead_succubus = { death_reason = death_tournament_quintain_hit }
+				# }			
+			# }
+			# set_global_variable = {
+				# name = cdol_dead_character_tournament
+				# value = yes
+			# }
+			# debug_log = "deadsucc"	
+		# }
+		# else_if = {
+			# limit = {
+				# OR = {
+					# scope:dead_succubus = { death_reason = death_fight }
+					# scope:dead_succubus = { death_reason = death_fight_killer }
+					# scope:dead_succubus = { death_reason = death_battle }
+					# scope:dead_succubus = { death_reason = death_head_ripped_off }
+					# scope:dead_succubus = { death_reason = death_cloven_in_half }
+					# scope:dead_succubus = { death_reason = death_viciously_dismembered }
+					# scope:dead_succubus = { death_reason = death_ripped_apart_limb_by_limb }
+					# scope:dead_succubus = { death_reason = death_chopped_to_pieces }
+					# scope:dead_succubus = { death_reason = death_heart_ripped_out }
+					# scope:dead_succubus = { death_reason = death_fear }
+					# scope:dead_succubus = { death_reason = death_skull_cracked_open }
+					# scope:dead_succubus = { death_reason = death_strangled_with_own_intestines }
+					# scope:dead_succubus = { death_reason = death_decapitated }
+					# scope:dead_succubus = { death_reason = death_piteously_cut_down }
+					# scope:dead_succubus = { death_reason = death_cut_off_by_enemy_troops_offensive }
+					# scope:dead_succubus = { death_reason = death_cut_off_by_enemy_troops_defensive }
+				# }			
+			# }
+			# set_global_variable = {
+				# name = cdol_dead_character_slain
+				# value = yes
+			# }
+			# debug_log = "deadsucc"	
+		# }
+		# else_if = {
+			# limit = {
+				# OR = {
+					# scope:dead_succubus = { death_reason = death_bubonic_plague }
+					# scope:dead_succubus = { death_reason = death_smallpox }
+					# scope:dead_succubus = { death_reason = death_typhus }
+					# scope:dead_succubus = { death_reason = death_cancer }
+					# scope:dead_succubus = { death_reason = death_dysentery }
+					# scope:dead_succubus = { death_reason = death_pneumonic }
+					# scope:dead_succubus = { death_reason = death_consumption }
+					# scope:dead_succubus = { death_reason = death_leper }
+					# scope:dead_succubus = { death_reason = death_ergotism }
+					# scope:dead_succubus = { death_reason = death_measles }
+					# scope:dead_succubus = { death_reason = death_gout_ridden }
+					# scope:dead_succubus = { death_reason = death_great_pox }
+					# scope:dead_succubus = { death_reason = death_ill }
+					# scope:dead_succubus = { death_reason = death_sickly }
+					# scope:dead_succubus = { death_reason = death_giant }
+					# scope:dead_succubus = { death_reason = death_spindly }
+					# scope:dead_succubus = { death_reason = death_wheezing }
+					# scope:dead_succubus = { death_reason = death_bleeder }
+					# scope:dead_succubus = { death_reason = death_lunatic }
+					# scope:dead_succubus = { death_reason = death_possessed }
+					# scope:dead_succubus = { death_reason = death_incapable }
+					# scope:dead_succubus = { death_reason = blind }
+					# scope:dead_succubus = { death_reason = death_inbred }
+					# scope:dead_succubus = { death_reason = death_physician_mistreatment }
+					# scope:dead_succubus = { death_reason = death_apoplexy }
+					# scope:dead_succubus = { death_reason = death_camp_fever }
+					# scope:dead_succubus = { death_reason = death_march_malaise }
+					# scope:dead_succubus = { death_reason = death_froze }
+					# scope:dead_succubus = { death_reason = death_heatstroke }
+				# }			
+			# }
+			# set_global_variable = {
+				# name = cdol_dead_character_disease
+				# value = yes
+			# }
+			# debug_log = "deadsucc"	
+		# }
+		# else_if = {
+			# limit = {
+				# OR = {
+					# scope:dead_succubus = { death_reason = death_wounded_1 }
+					# scope:dead_succubus = { death_reason = death_wounded_2 }
+					# scope:dead_succubus = { death_reason = death_wounded_3 }
+					# scope:dead_succubus = { death_reason = death_maimed }
+					# scope:dead_succubus = { death_reason = death_torture }
+					# scope:dead_succubus = { death_reason = death_torture_killer }							
+					# scope:dead_succubus = { death_reason = death_torture_passive }
+					# scope:dead_succubus = { death_reason = death_flagellant }
+				# }			
+			# }
+			# set_global_variable = {
+				# name = cdol_dead_character_wounds
+				# value = yes
+			# }
+			# debug_log = "deadsucc"	
+		# }
+		# else_if = {
+			# limit = {
+				# OR = {
+					# scope:dead_succubus = { death_reason = death_wolf }
+					# scope:dead_succubus = { death_reason = death_wolves }
+					# scope:dead_succubus = { death_reason = death_wolverine }
+					# scope:dead_succubus = { death_reason = death_lynx }
+					# scope:dead_succubus = { death_reason = death_moose }
+					# scope:dead_succubus = { death_reason = death_bear }
+					# scope:dead_succubus = { death_reason = death_maimed_by_wild_beast } 
+					# scope:dead_succubus = { death_reason = death_crushed_by_elephant } 
+					# scope:dead_succubus = { death_reason = death_riding_animal }
+					# scope:dead_succubus = { death_reason = death_trampled_by_horse }
+					# scope:dead_succubus = { death_reason = death_maimed_by_wild_beast }
+					# # Hunt-related deaths
+					# scope:dead_succubus = { death_reason = death_deer }
+					# scope:dead_succubus = { death_reason = death_antelope }
+					# scope:dead_succubus = { death_reason = death_gazelle }
+					# scope:dead_succubus = { death_reason = death_bison }
+					# scope:dead_succubus = { death_reason = death_boar }
+					# scope:dead_succubus = { death_reason = death_aurochs }
+					# scope:dead_succubus = { death_reason = death_hyena }
+					# scope:dead_succubus = { death_reason = death_lion }
+					# scope:dead_succubus = { death_reason = death_tiger }
+					# scope:dead_succubus = { death_reason = death_leopard }
+					# scope:dead_succubus = { death_reason = death_roe }
+					# scope:dead_succubus = { death_reason = death_hart }
+				# }			
+			# }
+			# set_global_variable = {
+				# name = cdol_dead_character_animals
+				# value = yes
+			# }
+			# debug_log = "deadsucc"	
+		# }	
+		# else_if = {
+			# limit = {
+				# OR = {
+					# scope:dead_succubus = { death_reason = death_prison }
+					# scope:dead_succubus = { death_reason = death_dungeon }
+					# scope:dead_succubus = { death_reason = death_dungeon_passive }
+				# }			
+			# }
+			# set_global_variable = {
+				# name = cdol_dead_character_rotted
+				# value = yes
+			# }
+			# debug_log = "deadsucc"	
+		# }			
+		# else = {
+			# set_global_variable = {
+				# name = cdol_dead_character_vanished
+				# value = yes
+			# }
+			# debug_log = "deadsucc"
+		# }
+	# }
+ 
+	# after = {
+		# every_ruler = {
+			# limit = { 
+				# has_character_flag = cdol_succubus_fate_notification
+			# }
+			# trigger_event = {
+				# id = cdol_revelation.0099
+				# days = 1
+			# }
+		# }
+	# }
+# }
+
+# Succubus vanquished/dead/whatever else
+cdol_revelation.0099 = {
+	type = character_event
+	content_source = dlc_CDOL
+	queue_icon = "gfx/interface/icons/cdol_icon.dds"
+	window = fullscreen_event
+	theme = cdol_succubus
+	override_background = { reference = cdol_succubus_vanquished }	
+	# trigger = { has_global_variable = succubus_at_large }
+	title = cdol_revelation.0099.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					cdol_has_negative_attitude_towards_succubi_trigger = yes
+				}
+				desc = cdol_revelation.0099.desc.negative
+			}
+			triggered_desc = {
+				trigger = {
+					cdol_has_negative_attitude_towards_succubi_trigger = no
+				}
+				desc = cdol_revelation.0099.desc.positive
+			}
+			desc = cdol_revelation.0099.desc.negative
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { 
+					has_global_variable = cdol_dead_character_killed 
+				}
+				desc = cdol_revelation.0099.desc.killed
+			}
+			triggered_desc = {
+				trigger = { 
+					has_global_variable = cdol_dead_character_executed 
+				}
+				desc = cdol_revelation.0099.desc.executed
+			}
+			triggered_desc = {
+				trigger = { 
+					has_global_variable = cdol_dead_character_tournament 
+				}
+				desc = cdol_revelation.0099.desc.tournament
+			}
+			triggered_desc = {
+				trigger = { 
+					has_global_variable = cdol_dead_character_slain 
+				}
+				desc = cdol_revelation.0099.desc.slain
+			}
+			triggered_desc = {
+				trigger = { 
+					has_global_variable = cdol_dead_character_disease 
+				}
+				desc = cdol_revelation.0099.desc.disease
+			}
+			triggered_desc = {
+				trigger = { 
+					has_global_variable = cdol_dead_character_wounds 
+				}
+				desc = cdol_revelation.0099.desc.wounds
+			}
+			triggered_desc = {
+				trigger = { 
+					has_global_variable = cdol_dead_character_animal 
+				}
+				desc = cdol_revelation.0099.desc.animal
+			}
+			triggered_desc = {
+				trigger = { 
+					has_global_variable = cdol_dead_character_rotted 
+				}
+				desc = cdol_revelation.0099.desc.rotted
+			}
+			desc = cdol_revelation.0099.desc # Vanished
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					cdol_has_negative_attitude_towards_succubi_trigger = yes
+				}
+				desc = cdol_revelation.0099.ending.negative
+			}
+			triggered_desc = {
+				trigger = {
+					cdol_has_negative_attitude_towards_succubi_trigger = no
+				}
+				desc = cdol_revelation.0099.ending.positive
+			}
+			desc = cdol_revelation.0099.ending.negative
+		}
+	}
+
+	trigger = { NOT = { has_character_flag = cdol_succubus_revelation_event_suppressed } }
+
+	immediate = {
+        # hidden_effect = {
+            # change_global_variable = {
+                # name = major_succubus_count
+                # add = -1
+            	# debug_log = "succ gone"
+            # }
+            # if = {
+            	# limit = { global_var:major_succubus_count < 1 }
+            	# remove_global_variable = succubus_at_large
+            	# debug_log = "succ gone for good"
+            # }
+        # }
+		#remove_global_variable = succubus_at_large
+		#debug_log = "succ gone"
+		every_ruler = {
+			# limit = { 
+				# has_character_flag = cdol_succubus_fate_notification
+			# }
+			# remove_character_flag = cdol_succubus_fate_notification
+			# remove_character_flag = cdol_succubus_marauder_notification
+		}
+	}
+
+	# Thank god.
+	option = { 
+		name = cdol_revelation.0099.a 
+		custom_tooltip = cdol_revelation.may_reemerge
+		debug_log = "thank god it's over"
+	}
+
+	# god's will be done (zealots)
+	option = { 
+		trigger = {
+			OR = {
+				has_trait = zealous 
+				has_trait = devoted
+				has_trait = saint
+				has_trait = theologian
+			}
+		}
+		name = cdol_revelation.0099.b 
+		custom_tooltip = cdol_revelation.may_reemerge
+		debug_log = "thank you god"
+	}
+
+	# succ will rise again!
+	option = { 
+		name = cdol_revelation.0099.c 
+		custom_tooltip = cdol_revelation.may_reemerge
+		trigger = { 
+			OR = {
+				cdol_is_succubus_trigger = yes 
+				cdol_faith_has_negative_attitude_towards_succubi_trigger = no 
+			}
+		}
+		debug_log = "rise again!"
+	}
+
+	# fear for safety (for succ)
+	option = { 
+		name = cdol_revelation.0099.d 
+		custom_tooltip = cdol_revelation.may_reemerge
+		trigger = { 
+			cdol_is_succubus_trigger = yes 
+		}
+		debug_log = "what now?"
+	}
+
+	after = {
+		remove_global_variable = cdol_dead_character_killed
+		remove_global_variable = cdol_dead_character_executed
+		remove_global_variable = cdol_dead_character_tournament
+		remove_global_variable = cdol_dead_character_slain
+		remove_global_variable = cdol_dead_character_disease
+		remove_global_variable = cdol_dead_character_wounds
+		remove_global_variable = cdol_dead_character_animal
+		remove_global_variable = cdol_dead_character_rotted
+		remove_global_variable = cdol_dead_character_vanished
+		remove_character_flag = cdol_succubus_fate_notification
+	}
+}
+
+# Support a succubus under threat?
+cdol_revelation.0100 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_revelation.0100.t
+	desc = cdol_revelation.0100.desc
+	theme = cdol_succubus
+
+	left_portrait = root
+	right_portrait = scope:defender
+
+	option = { # Join war
+		name = cdol_revelation.0100.a
+		scope:war = {
+			add_defender = root
+		}
+        if = { # Tracking for Benefactress track
+            limit = {
+                has_trait = cdol_succubus
+            }
+            random_list = {
+                5 = { 
+                    add_trait_xp = { 
+                        trait = cdol_succubus 
+                        track = cdol_fautress
+                        value = 3
+                    } 
+                }
+                70 = { 
+                    add_trait_xp = { 
+                        trait = cdol_succubus 
+                        track = cdol_fautress
+                        value = 2
+                    } 
+                }
+                25 = { 
+                    add_trait_xp = { 
+                        trait = cdol_succubus 
+                        track = cdol_fautress
+                        value = 0
+                    } 
+                }
+            }
+        }
+	}
+
+	option = { # Do not
+		name = cdol_revelation.0100.b
+		reverse_add_opinion = {
+			target = scope:defender
+			modifier = disappointed_opinion
+			opinion = -15
+		}
+	}
+
+	option = { # Betray your fellow succ
+		name = cdol_revelation.0100.c
+		trigger = {
+			OR = {
+				OR = { # has trait that can theoretically compel you to betray a succ
+					has_trait = ambitious
+					has_trait = cynical
+					has_trait = deceitful
+					has_trait = arbitrary
+					has_trait = callous
+					has_trait = disloyal
+				}
+				opinion = { # or hate the defender enough, for whatever reason
+					target = scope:defender
+					value <= -25
+				}
+			}
+		}
+		scope:war = {
+			add_attacker = root
+		}
+		reverse_add_opinion = {
+			target = scope:defender
+			modifier = disappointed_opinion
+			opinion = -50
+		}
+		if = {
+			limit = { is_ai = no }
+			set_global_variable = cdol_achievements_06
+		}
+        if = { # Tracking for Benefactress track - major penalty for betrayal
+            limit = {
+                has_trait = cdol_succubus
+            }
+            add_trait_xp = { 
+                trait = cdol_succubus 
+                track = cdol_fautress
+                value = -5
+            } 
+        }
+	}
+}
+
+# Attacker victory - decide what to do with succubus
+cdol_revelation.0200 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_revelation.0200.t
+	desc = cdol_revelation.0200.desc
+	theme = cdol_succubus
+
+	left_portrait = scope:attacker
+	right_portrait = {
+		character = scope:defender
+		animation = stress
+	}
+
+	option = { # Let her rot. Fallback option.
+		trigger = { always = yes }
+		custom_tooltip = cdol_victor_do_nothing
+		name = cdol_revelation.0200.a 
+	}
+	option = { # Burn at the stake!
+		trigger = { 
+			NOT = {
+				has_trait = compassionate
+				has_trait = forgiving
+			}
+		}
+		#show_as_tooltip = {
+			#execute_prisoner_effect = {
+			#	VICTIM = scope:defender
+			#	EXECUTIONER = scope:attacker
+			#}
+			scope:defender = { # please work i am tired
+				death = {
+					killer = scope:attacker
+					death_reason = death_execution
+				}
+			}
+		#}
+		name = cdol_revelation.0200.b 
+	}
+	option = { # Banish her - no good comes from having a demoness in the dungeon.
+		trigger = { 
+			NOT = {
+				has_trait = compassionate
+				has_trait = forgiving
+			}
+		}
+		scope:defender = { banish = yes }
+		name = cdol_revelation.0200.c 
+	}
+	option = { # Release from prison and keep at court.
+		trigger = { 
+			NOT = {
+				has_trait = wrathful
+				has_trait = vengeful
+				has_trait = paranoid
+				has_trait = sadistic
+			}
+		}
+		scope:defender = { release_from_prison = yes }
+		add_courtier = scope:defender
+		name = cdol_revelation.0200.d
+	}
+	option = { # Marry the succubus? Sure, I guess?
+		trigger = { 
+			NOT = {
+				has_trait = wrathful
+				has_trait = vengeful
+				has_trait = paranoid
+				has_trait = sadistic
+				has_trait = chaste
+			}
+			OR = {
+				has_trait = lustful
+				has_trait = eccentric
+			}
+			is_married = no # Of course you have to be single.
+		}
+		scope:defender = { release_from_prison = yes }
+		marry = scope:defender
+		custom_tooltip = {
+			text = cdol_revelation.0200.aa
+			every_ruler = {
+				limit = {
+					in_diplomatic_range = scope:attacker
+					faith = {
+						NOT = { has_doctrine_parameter = witchcraft_accepted }
+					}
+				}
+				add_opinion = { 
+					target = scope:attacker
+					modifier = disgusted_opinion
+					opinion = -100
+				}
+			}
+		}
+		scope:defender = {
+			add_opinion = { 
+				target = scope:attacker
+				modifier = disgusted_opinion
+				opinion = -100
+			}		
+		}
+		name = cdol_revelation.0200.e
+	}
+	option = { # Make the succubus a concubine. Because you still have to respect the sancity of marriage or something?
+		trigger = { 
+			NOT = {
+				has_trait = wrathful
+				has_trait = vengeful
+				has_trait = paranoid
+				has_trait = sadistic
+				has_trait = chaste
+			}
+			OR = {
+				has_trait = lustful
+				has_trait = eccentric
+			}
+			allowed_concubines = yes
+			number_of_concubines < 3
+		}
+		make_concubine = scope:defender
+		custom_tooltip = {
+			text = cdol_revelation.0200.ab
+			every_ruler = {
+				limit = {
+					in_diplomatic_range = scope:attacker
+					faith = {
+						NOT = { has_doctrine_parameter = witchcraft_accepted }
+					}
+				}
+				add_opinion = { 
+					target = scope:attacker
+					modifier = disgusted_opinion
+					opinion = -50
+				}
+			}
+		}
+		scope:defender = {
+			add_opinion = { 
+				target = scope:attacker
+				modifier = disgusted_opinion
+				opinion = -100
+			}		
+		}
+		name = cdol_revelation.0200.f
+	}
+	option = { # Enslave
+		trigger = { 
+			NOT = {
+				has_trait = compassionate
+				has_trait = forgiving
+			}
+			NOT = { has_game_rule = carn_slavery_content_disabled }
+			OR = {
+				AND = {
+					scope:defender.faith = scope:attacker.faith
+					faith = { has_doctrine = carn_doctrine_same_slavery_accepted }
+				}
+				faith = { NOT = { has_doctrine = carn_doctrine_other_slavery_crime } }
+			}
+		}
+		custom_tooltip = {
+			text = "cdol_enslave_succubus_tt"
+			carn_enslave_effect = {
+				SLAVE = scope:defender
+				OWNER = scope:attacker
+				DRAMA = yes
+			}
+		}
+		custom_tooltip = {
+			text = cdol_revelation.0200.ac
+			every_ruler = {
+				limit = {
+					in_diplomatic_range = scope:attacker
+					faith = {
+						NOT = { has_doctrine_parameter = witchcraft_accepted }
+					}
+				}
+				add_opinion = { 
+					target = scope:attacker
+					modifier = disgusted_opinion
+					opinion = -25
+				}
+			}
+		}
+		scope:defender = {
+			add_opinion = { 
+				target = scope:attacker
+				modifier = disgusted_opinion
+				opinion = -100
+			}		
+		}
+		name = cdol_revelation.0200.g
+	}
+}
+
+# Defender victory - decide what to do with succubus
+cdol_revelation.0201 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_revelation.0200.t
+	desc = cdol_revelation.0201.desc
+	theme = cdol_succubus
+
+	trigger = { NOT = { has_character_flag = paid_off_succubus } }
+
+	left_portrait = scope:defender
+	right_portrait = {
+		character = scope:attacker
+		animation = stress
+	}
+
+	option = { # Let her rot. Fallback option.
+		trigger = { always = yes }
+		custom_tooltip = cdol_victor_do_nothing
+		name = cdol_revelation.0201.a 
+	}
+	option = { # Burn at the stake!
+		trigger = { 
+			NOT = {
+				has_trait = compassionate
+				has_trait = forgiving
+			}
+		}
+		#show_as_tooltip = {
+			#execute_prisoner_effect = {
+			#	VICTIM = scope:attacker
+			#	EXECUTIONER = scope:defender
+			#}
+			scope:attacker = { # please work i am tired
+				death = {
+					killer = scope:defender
+					death_reason = death_execution
+				}
+			}
+		#}
+		name = cdol_revelation.0201.b 
+	}
+	option = { # Banish her - no good comes from having a demoness in the dungeon.
+		trigger = { 
+			NOT = {
+				has_trait = compassionate
+				has_trait = forgiving
+			}
+		}
+		scope:attacker = { banish = yes }
+		name = cdol_revelation.0201.c 
+	}
+	option = { # Release from prison and keep at court.
+		trigger = { 
+			NOT = {
+				has_trait = wrathful
+				has_trait = vengeful
+				has_trait = paranoid
+				has_trait = sadistic
+			}
+		}
+		scope:attacker = { release_from_prison = yes }
+		add_courtier = scope:attacker
+		name = cdol_revelation.0201.d
+	}
+	option = { # Marry the succubus? Sure, I guess?
+		trigger = { 
+			NOT = {
+				has_trait = wrathful
+				has_trait = vengeful
+				has_trait = paranoid
+				has_trait = sadistic
+				has_trait = chaste
+			}
+			OR = {
+				has_trait = lustful
+				has_trait = eccentric
+			}
+			is_married = no # Of course you have to be single.
+		}
+		scope:attacker = { release_from_prison = yes }
+		marry = scope:attacker
+		custom_tooltip = {
+			text = cdol_revelation.0200.aa
+			every_ruler = {
+				limit = {
+					in_diplomatic_range = scope:defender
+					faith = {
+						NOT = { has_doctrine_parameter = witchcraft_accepted }
+					}
+				}
+				add_opinion = { 
+					target = scope:defender
+					modifier = disgusted_opinion
+					opinion = -100
+				}
+			}
+		}
+		scope:attacker = {
+			add_opinion = { 
+				target = scope:defender
+				modifier = disgusted_opinion
+				opinion = -100
+			}		
+		}
+		name = cdol_revelation.0201.e
+	}
+	option = { # Make the succubus a concubine. Because you still have to respect the sancity of marriage or something?
+		trigger = { 
+			NOT = {
+				has_trait = wrathful
+				has_trait = vengeful
+				has_trait = paranoid
+				has_trait = sadistic
+				has_trait = chaste
+			}
+			OR = {
+				has_trait = lustful
+				has_trait = eccentric
+			}
+			allowed_concubines = yes
+			number_of_concubines < 3
+		}
+		make_concubine = scope:attacker
+		custom_tooltip = {
+			text = cdol_revelation.0200.ab
+			every_ruler = {
+				limit = {
+					in_diplomatic_range = scope:defender
+					faith = {
+						NOT = { has_doctrine_parameter = witchcraft_accepted }
+					}
+				}
+				add_opinion = { 
+					target = scope:defender
+					modifier = disgusted_opinion
+					opinion = -50
+				}
+			}
+		}
+		scope:attacker = {
+			add_opinion = { 
+				target = scope:defender
+				modifier = disgusted_opinion
+				opinion = -100
+			}		
+		}
+		name = cdol_revelation.0201.f
+	}
+	option = { # Enslave
+		trigger = { 
+			NOT = {
+				has_trait = compassionate
+				has_trait = forgiving
+			}
+			NOT = { has_game_rule = carn_slavery_content_disabled }
+			OR = {
+				AND = {
+					scope:attacker.faith = scope:defender.faith
+					faith = { has_doctrine = carn_doctrine_same_slavery_accepted }
+				}
+				faith = { NOT = { has_doctrine = carn_doctrine_other_slavery_crime } }
+			}
+		}
+		custom_tooltip = {
+			text = "cdol_enslave_succubus_tt_b"
+			carn_enslave_effect = {
+				SLAVE = scope:attacker
+				OWNER = scope:defender
+				DRAMA = yes
+			}
+		}
+		custom_tooltip = {
+			text = cdol_revelation.0200.ac
+			every_ruler = {
+				limit = {
+					in_diplomatic_range = scope:defender
+					faith = {
+						NOT = { has_doctrine_parameter = witchcraft_accepted }
+					}
+				}
+				add_opinion = { 
+					target = scope:defender
+					modifier = disgusted_opinion
+					opinion = -25
+				}
+			}
+		}
+		scope:attacker = {
+			add_opinion = { 
+				target = scope:defender
+				modifier = disgusted_opinion
+				opinion = -100
+			}		
+		}
+		name = cdol_revelation.0201.g
+	}
+}

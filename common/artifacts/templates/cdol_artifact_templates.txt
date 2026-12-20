@@ -1,0 +1,235 @@
+﻿cdol_bone_throne_template = {
+	can_equip = {
+		always = yes
+	}
+
+	# # can this character benefit from the full modifiers of the artifact?
+	# can_benefit = {
+		# OR = {
+			# judaism_or_syncretic_with_judaism_trigger = { CHARACTER = root }
+			# christianity_or_syncretic_with_christianity_trigger = { CHARACTER = root }
+			# islam_or_syncretic_with_islam_trigger = { CHARACTER = root }
+		# }
+	# }
+ 
+	# # if a given character does not pass the "can_benefit" trigger then this modifier will be applied instead.
+	# fallback = {
+		# court_grandeur_baseline_add = 3
+	# }
+
+	unique = yes
+}
+
+cdol_horn_powder_template = {
+	can_equip = {
+		always = yes
+	}
+
+	can_repair = {
+		always = no
+	}
+	
+	#unique = yes
+}
+
+cdol_gae_bolg_template = {
+	can_equip = {
+		always = yes
+	}
+
+	unique = yes	
+}
+
+cdol_auterveltin_heart_template = {
+	can_benefit = {
+		is_female = yes
+		cdol_is_succubus_trigger = yes
+	}
+
+	fallback = {
+		monthly_prestige = 0.05
+	}
+
+	unique = yes
+}
+
+cdol_succubus_weapon_generic_template = {
+	can_benefit = {
+		is_female = yes
+		cdol_is_succubus_trigger = yes
+	}
+
+	fallback = {
+		prowess = 4
+	}
+
+	unique = yes
+}
+
+cdol_succubus_serpentine_holy_template = {
+	can_equip = {
+		is_female = yes
+	}
+
+	can_benefit = {
+		cdol_is_succubus_trigger = yes
+		faith = faith:cdol_serpentine
+	}
+
+	fallback = {
+		monthly_prestige = 0.05
+	}
+
+	unique = yes
+}
+
+dol_succubus_artifact_unique_generic_template = {
+	can_equip = {
+		always = yes
+	}
+
+	# can this character benefit from the full modifiers of the artifact?
+	can_benefit = {
+		cdol_is_succubus_trigger = yes
+	}
+
+	# if a given character does not pass the "can_benefit" trigger then this modifier will be applied instead.
+	fallback = {
+		monthly_prestige = 0.05
+	}
+
+	unique = yes
+}
+
+dol_female_good_male_bad_template = {
+	can_equip = {
+		always = yes
+	}	
+
+	can_benefit = {
+		is_female = yes
+	}
+
+	fallback = {
+		health = -1.0
+	}
+
+	unique = yes
+}
+
+dol_asena_sword = {
+	can_equip = {
+		always = yes
+	}
+	can_reforge = {
+		always = no
+	}
+	ai_score = {
+		value = 1000
+	}
+	unique = yes	
+}
+
+
+dol_augment_normal = {
+	can_equip = {
+		custom_tooltip = {
+			text = dol_cannot_equip_augments
+			always = no
+		}
+	}
+
+	can_repair = {
+		always = no
+	}
+	
+	#unique = yes
+}
+
+
+dol_augment_unique = {
+	can_equip = {
+		custom_tooltip = {
+			text = dol_cannot_equip_augments
+			always = no
+		}
+	}
+
+	can_repair = {
+		always = no
+	}
+	
+	unique = yes
+}
+
+# Holy relics
+dol_christian_holy_relic = {
+	can_equip = {
+		always = yes
+	}
+
+	# Can this character benefit from the full modifiers of the artifact?
+	can_benefit = {
+		christian_artifact_access_trigger = yes
+	}
+
+	is_holy_relic = {
+		OR = {
+			religion = religion:christianity_religion
+			main_rite = { rite_has_parameter = christian_syncretic_actor }
+		}
+	}
+
+	# If a given character does not pass the "can_benefit" trigger then this modifier will be applied instead.
+	fallback = {
+		monthly_prestige = 0.5
+	}
+
+	unique = yes
+}
+
+
+dol_fallback_holy_relic = {
+	can_equip = { always = yes }
+
+	can_benefit = {
+		scope:artifact = { exists = var:relic_religion }
+		faith.religion = scope:artifact.var:relic_religion
+	}
+
+	is_holy_relic = {
+		scope:artifact = { exists = var:relic_religion }
+		religion = scope:artifact.var:relic_religion
+	}
+
+	fallback = {
+		monthly_prestige = 0.5
+	}
+
+	unique = yes
+}
+
+dol_islam_holy_relic = {
+	can_equip = {
+		always = yes
+	}
+
+	# can this character benefit from the full modifiers of the artifact?
+	can_benefit = {
+		islamic_artifact_access_trigger = yes
+	}
+
+	is_holy_relic = {
+		OR = {
+			religion = religion:islam_religion
+			main_rite = { rite_has_parameter = islamic_syncretic_actor }
+		}
+	}
+
+	# if a given character does not pass the "can_benefit" trigger then this modifier will be applied instead.
+	fallback = {
+		monthly_prestige = 0.5
+	}
+
+	unique = yes
+}

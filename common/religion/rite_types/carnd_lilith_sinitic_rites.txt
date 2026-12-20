@@ -1,0 +1,49 @@
+﻿carnd_xuansu = {
+	name = carnd_xuansu
+	desc = carnd_xuansu_desc
+	faith = carnd_xuansu
+	color = { 8 140 131 }
+	icon = carnd_xuansu
+	doctrines = {
+		#Main Group
+		doctrine_no_head
+		doctrine_gender_equal
+		doctrine_pluralism_pluralistic
+		doctrine_theocracy_temporal			
+		#Marriage
+		doctrine_divorce_allowed
+		doctrine_bastardry_none
+		doctrine_consanguinity_cousins			
+		#Crimes
+		doctrine_homosexuality_accepted
+		doctrine_kinslaying_any_dynasty_member_crime
+		doctrine_witchcraft_accepted			
+		#Clerical Functions
+		doctrine_clerical_function_prostitution
+		doctrine_clerical_marriage_allowed
+		doctrine_clerical_succession_spiritual_fixed_appointment			
+		#Special Doctrine for Eastern Syncretism
+		special_doctrine_is_eastern_faith			
+		#Allow pilgrimages
+		doctrine_pilgrimage_encouraged			
+		#Funeral tradition
+		doctrine_funeral_stoic	
+		doctrine_concubines
+		doctrine_adultery_men_accepted
+		doctrine_adultery_women_accepted
+		doctrine_deviancy_accepted
+		doctrine_clerical_gender_female_only
+		carn_doctrine_prostitution_sacred
+		carnd_doctrine_lust_mystical
+		special_doctrine_immaterial_harmony
+		# Medieval Matriarchs
+		mz_doctrine_lesbian_marriage
+	}
+	#carnd_tenet_sacred_prostitution
+	#carnd_tenet_tantric_sex
+	tenets = {	
+		tenet_inner_journey
+		tenet_esotericism
+		tenet_hedonistic
+	}
+}

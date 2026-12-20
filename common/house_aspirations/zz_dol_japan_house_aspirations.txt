@@ -1,0 +1,160 @@
+﻿# intrigue/learning (and whoring)
+
+dol_jpn_sensuality = {
+	show_in_main_hud = yes
+	is_shown = {
+		OR = {
+			house_head ?= {
+				government_is_japanese_trigger = yes
+				OR = {
+					is_female = yes
+					cdol_is_succubus_trigger = yes
+					dol_ntls_is_fox_spirit_trigger = yes
+					has_trait = lustful
+					has_trait = seducer
+					has_trait = lifestyle_prostitute
+					NOR = { 
+						faith = { has_doctrine = carnd_doctrine_lust_shunned } 
+						# the "accepted" level is at best neutral
+						faith = { has_doctrine = carnd_doctrine_lust_accepted } 
+					}
+					# I contemplated adding Dynastic Pragmatism but that would make every Japanese holder eligible which I do not want.
+				}
+			}
+			house_confederation.leading_house ?= { has_house_aspiration_parameter = unlocks_japanese_pleasure_house }
+		}
+	}
+
+	# What confederation type does this house prefer?
+	confederation_type = house_bloc_dol_jpn_sensuality
+
+	level = {
+		cost = {
+			prestige = house_aspiration_level_1_cost_value
+		}
+
+		powerful_family_member_modifier = {
+			negate_intrigue_penalty_add = 1
+			monthly_influence_mult = 0.05
+		}
+
+		any_house_member_modifier = {
+			attraction_opinion = 5
+			learning = 1
+			intrigue = 1
+		}
+
+		parameters = {
+			# have to keep one of these around, rather annoyingly
+			aspiration_prosperity = yes
+			aspiration_lust = yes
+			# service_house_improved_educator_outcome_chance = yes #Do not change this, it is used to check for this house aspiration in many places.
+			unlocks_japanese_pleasure_house = yes
+			aspiration_level_1 = yes
+		}
+
+		ai_score = {
+			value = house_aspiration_service_ai_score_value
+			add = -25 # First level is less attractive (to discourage switching track)
+			add = -25 # AI should be less likely to pick this
+		}
+
+		can_upgrade = {
+			can_upgrade_house_aspiration_trigger = yes
+		}
+	}
+
+	level = {
+		cost = {
+			prestige = house_aspiration_level_2_cost_value
+		}
+
+		powerful_family_member_modifier = {
+			negate_intrigue_penalty_add = 1
+			monthly_influence_mult = 0.1
+			learning_per_influence_level = 1
+			monthly_influence = 0.1
+		}
+
+		any_house_member_modifier = {
+			attraction_opinion = 10
+			learning = 1
+			intrigue = 1
+			monthly_influence_mult = 0.05
+			owned_political_scheme_success_chance_add = 5
+			owned_personal_scheme_success_chance_add = 5
+		}
+
+		parameters = {
+			# have to keep one of these around, rather annoyingly
+			aspiration_prosperity = yes
+			aspiration_lust = yes
+			service_house_cheaper_influence_candidacy_investments = yes
+			# From previous levels
+			# service_house_improved_educator_outcome_chance = yes
+			unlocks_japanese_pleasure_house = yes
+			aspiration_level_2 = yes
+
+			influence_on_make_love_bonus_1 = yes
+		}
+
+		ai_score = {
+			value = house_aspiration_service_ai_score_value
+		}
+
+		can_upgrade = {
+			can_upgrade_house_aspiration_trigger = yes
+		}
+	}
+
+	level = {
+		cost = {
+			prestige = house_aspiration_level_3_cost_value
+		}
+
+		powerful_family_member_modifier = {
+			negate_intrigue_penalty_add = 1
+			monthly_influence_mult = 0.15
+			learning_per_influence_level = 1
+			monthly_influence = 0.1
+			max_political_schemes_add = 1
+			intrigue_per_influence_level = 1
+			character_max_influence_level_add = 1
+		}
+
+		any_house_member_modifier = {
+			attraction_opinion = 15
+			learning = 1
+			intrigue = 1
+			monthly_influence_mult = 0.05
+			owned_political_scheme_success_chance_add = 5
+			owned_personal_scheme_success_chance_add = 5
+		}
+
+		parameters = {
+			# have to keep one of these around, rather annoyingly
+			aspiration_prosperity = yes
+			aspiration_lust = yes
+			service_house_governor_efficiency_bonus = yes
+			# From previous levels
+			# service_house_improved_educator_outcome_chance = yes
+			unlocks_japanese_pleasure_house = yes
+			service_house_cheaper_influence_candidacy_investments = yes
+			aspiration_level_3 = yes
+
+			influence_on_make_love_bonus_3 = yes
+		}
+
+		ai_score = {
+			value = house_aspiration_service_ai_score_value
+		}
+	}
+
+	cooldown = { years = 5 }
+
+	on_changed = {
+		trigger_event = { id = tgp_house_blocs.0010 delayed = yes } # Delayed so message is correct
+	}
+
+	illustration = "gfx/interface/icons/culture_pillars/ethos_communal.dds"
+}

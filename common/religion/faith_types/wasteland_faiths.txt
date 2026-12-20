@@ -1,0 +1,11 @@
+﻿dol_wasteland_faith = {
+	faith_details = {
+		religion = dol_wasteland_religion
+		color = { 0.0 0.0 0.0 0.0 } # invisible
+		icon = dol_blank_religion
+		reformed_icon = dol_blank_religion
+	}
+	doctrines = {
+		tenet_dummy_blocker # 2M piety cost — prevents conversion to this faith		
+	}
+}

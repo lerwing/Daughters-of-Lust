@@ -1,0 +1,49 @@
+﻿dol_peril_succubus_story = { 
+	# Story cycle for optional "hard mode" - govern certain particularly desperate things that may happen
+	on_setup = {
+		story_owner = {
+		}
+	}
+	on_owner_death = {
+		end_story = yes
+	}
+	on_end = {
+	}
+
+	# Something happens - random events
+	effect_group = {
+		days = { 60 120 }
+	
+		trigger = {
+			story_owner = {
+				is_landless_adventurer = yes
+				is_travelling = no
+				any_character_task_contract = {
+					count < 5
+				}
+			}
+		}
+	
+		triggered_effect = { 
+			trigger = {
+				story_owner = {
+					is_landless_adventurer = yes
+					is_travelling = no
+					any_character_task_contract = {
+						count < 5
+					}
+				}
+			}
+			effect = {
+				story_owner = {
+					populate_task_contracts_for_area = {
+						location = this.location
+						amount = 2
+						group = { laamp_contracts_criminal_group }
+					}
+					debug_log = "gallowsbait contract generated for peril succ"
+				}
+			}
+		}
+	}
+}

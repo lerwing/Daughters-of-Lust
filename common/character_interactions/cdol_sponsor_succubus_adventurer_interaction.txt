@@ -1,0 +1,239 @@
+﻿cdol_sponsor_succubus_adventurer_interaction = {
+	category = interaction_category_diplomacy
+	interface_priority = 10
+    
+    desc = cdol_sponsor_succubus_adventurer_interaction_desc
+
+    ai_targets = {
+        ai_recipients = courtiers
+    }
+    cooldown = { years = 10 }
+
+    is_shown = {
+        scope:actor = {
+		    cdol_has_succubus_powers_trigger = yes
+            # NOT = { has_character_flag = concealing_succubus_identity }
+        }
+        scope:recipient = {
+		    cdol_is_succubus_trigger = yes
+            NOT = { is_primary_heir_of = scope:actor }
+            is_courtier_of = scope:actor
+        }
+    }
+
+    is_valid_showing_failures_only = {
+        custom_tooltip = {
+            text = cdol_succubus_at_large
+            major_succubus_count > 0
+        }
+        scope:actor.primary_title = { # They must not be close to succession
+            place_in_line_of_succession = {
+                target = scope:recipient
+                value >= 3
+            }
+        }
+    }
+
+    on_accept = {
+        scope:actor = {
+            #send_interface_toast = {
+                #title = cdol_fascinate_interaction_notification
+                #left_icon = scope:actor
+               # right_icon = scope:recipient
+                reverse_add_opinion = {
+                    modifier = cdol_fascinated_opinion
+                    target = scope:recipient
+                }
+            #}
+            remove_short_term_gold = major_gold_value
+            ## cdol_add_suspicion_effect = yes
+            hidden_effect = {
+                if = {
+                    limit = { 
+                        NOT = { exists = var:cdol_sponsor_count } 
+                        is_ai = no
+                    }
+                    set_variable = {
+                        name = cdol_sponsor_count
+                        value = 1
+                    }
+                }
+                else = {
+                    change_variable = {
+                        name = cdol_sponsor_count
+                        add = 1
+                    }
+                }
+                if = {
+                    limit = { 
+                        is_ai = no 
+                        var:cdol_sponsor_count = 3
+                    }
+                    set_global_variable = cdol_achievements_05
+                }
+                if = { # Tracking for Benefactress track
+                    limit = {
+                        has_trait = cdol_succubus
+                    }
+                    random_list = {
+                        5 = { 
+                            add_trait_xp = { 
+                                trait = cdol_succubus 
+                                track = cdol_fautress
+                                value = 3
+                            } 
+                        }
+                        70 = { 
+                            add_trait_xp = { 
+                                trait = cdol_succubus 
+                                track = cdol_fautress
+                                value = 2
+                            } 
+                        }
+                        25 = { 
+                            add_trait_xp = { 
+                                trait = cdol_succubus 
+                                track = cdol_fautress
+                                value = 0
+                            } 
+                        }
+                    }
+                }
+            }
+        }
+        scope:recipient = {
+            add_short_term_gold = major_gold_value
+            custom_tooltip = { 
+                text = cdol_will_start_sponsored_invasion
+                save_scope_as = succ_adventurer
+            }
+        }
+        hidden_effect = {
+            trigger_event = {
+                id = cdol_adventurers.0003
+                days = 1
+                delayed = yes
+            }
+        }
+    }
+    send_option = {
+        is_valid = {
+            scope:actor = {
+                has_usable_hook = scope:recipient
+            }
+        }
+        flag = hook
+        localization = SCHEME_HOOK
+    }
+    should_use_extra_icon = {
+        scope:actor = { has_usable_hook = scope:recipient }
+    }
+    extra_icon = "gfx/interface/icons/character_interactions/hook_icon.dds"
+
+    send_options_exclusive = no
+
+    cost = {
+        prestige = scope:actor.minor_prestige_value
+    }
+
+    auto_accept = {
+        custom_description = {
+            text = "spending_hook"
+            subject = scope:actor
+            object = scope:recipient
+            AND = {
+                always = scope:hook
+                scope:actor = { has_strong_hook = scope:recipient }
+            }
+        }
+    }
+
+    is_available = { always = yes }
+
+    ai_accept = {
+        base = 0
+
+        modifier = {
+            trigger = {
+                always = scope:hook
+            }
+            add = 100
+            desc = SCHEME_WEAK_HOOK_USED
+        }
+
+        modifier = {
+            trigger = {
+                has_education_martial_trigger = yes
+            }
+            add = 20
+            desc = INTERACTION_MARTIAL_EDUCATION
+        }
+
+        # Weight up for personality values.
+        ai_value_modifier = {
+            who = scope:recipient
+            ai_boldness = {
+                if = {
+                    limit = {
+                        scope:recipient = {
+                            NOT = { ai_boldness = 0 }
+                        }
+                    }
+                    value = 0.5
+                }
+            }
+            ai_compassion = {
+                if = {
+                    limit = {
+                        scope:recipient = {
+                            NOT = { ai_compassion = 0 }
+                        }
+                    }
+                    value = -0.5
+                }
+            }
+        }
+
+        modifier = {
+            add = -1000
+            has_trait = craven
+            desc = INTERACTION_CRAVEN
+        }
+
+        modifier = {
+            add = -50
+            has_trait = content
+            desc = INTERACTION_CONTENT
+        }
+
+        modifier = {
+            add = -50
+            has_trait = humble
+            desc = INTERACTION_HUMBLE
+        }
+
+        modifier = {
+            add = -50
+            has_trait = lazy
+            desc = INTERACTION_LAZY
+        }
+
+        modifier = {
+            add = 100
+            has_trait = brave
+            desc = INTERACTION_BRAVE
+        }
+
+        modifier = {
+            add = 100
+            has_trait = ambitious
+            desc = INTERACTION_AMBITIOUS
+        }
+    }
+
+    ai_will_do = {
+        base = 5
+    }
+
+    ai_frequency = 60
+}

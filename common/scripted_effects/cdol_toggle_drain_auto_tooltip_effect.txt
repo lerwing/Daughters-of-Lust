@@ -1,0 +1,62 @@
+﻿cdol_toggle_drain_auto_tooltip_effect = {
+	if = {
+		limit = {
+			scope:cdol_drain_outcome = flag:diplomacy
+		}
+		custom_tooltip = cdol_drain_diplomacy_auto_tooltip
+	}
+	if = {
+		limit = {
+			scope:cdol_drain_outcome = flag:martial
+		}
+		custom_tooltip = cdol_drain_martial_auto_tooltip
+	}
+	if = {
+		limit = {
+			scope:cdol_drain_outcome = flag:stewardship
+		}
+		custom_tooltip = cdol_drain_stewardship_auto_tooltip
+	}
+	if = {
+		limit = {
+			scope:cdol_drain_outcome = flag:intrigue
+		}
+		custom_tooltip = cdol_drain_intrigue_auto_tooltip
+	}
+	if = {
+		limit = {
+			scope:cdol_drain_outcome = flag:learning
+		}
+		custom_tooltip = cdol_drain_learning_auto_tooltip
+	}
+	if = {
+		limit = {
+			scope:cdol_drain_outcome = flag:prowess
+		}
+		custom_tooltip = cdol_drain_prowess_auto_tooltip
+	}
+	if = {
+		limit = {
+			scope:cdol_drain_outcome = flag:beauty
+		}
+		custom_tooltip = cdol_drain_beauty_auto_tooltip
+	}
+	if = {
+		limit = {
+			scope:cdol_drain_outcome = flag:intellect
+		}
+		custom_tooltip = cdol_drain_intellect_auto_tooltip
+	}
+	if = {
+		limit = {
+			scope:cdol_drain_outcome = flag:titsdick
+		}
+		custom_tooltip = cdol_drain_titsdick_auto_tooltip
+	}
+	if = {
+		limit = {
+			scope:cdol_drain_outcome = flag:health
+		}
+		custom_tooltip = cdol_drain_health_auto_tooltip
+	}
+}

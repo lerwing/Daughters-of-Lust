@@ -1,0 +1,186 @@
+﻿cdol_check_succubus_stats_decision = {
+	ai_check_interval = 0
+	decision_group_type = cdol
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_check_succubus_stats.dds" 
+	}
+	sort_order = 200
+
+	desc = {
+		desc = cdol_check_succubus_stats_decision_desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_trait = cdol_succubus }
+				desc = cdol_succubus_suspicion_revealed_custom_desc
+			}	
+			triggered_desc = {
+				trigger = { var:cdol_succubus_suspicion >= { value = cdol_succubus_suspicion_threshold_doomsday } }
+				desc = cdol_succubus_suspicion_apocalyptic_custom_desc
+			}	
+			triggered_desc = {
+				trigger = { var:cdol_succubus_suspicion >= { value = cdol_succubus_suspicion_threshold_severe } }
+				desc = cdol_succubus_suspicion_severe_custom_desc
+			}	
+			triggered_desc = {
+				trigger = { var:cdol_succubus_suspicion >= { value = cdol_succubus_suspicion_threshold_medium } }
+				desc = cdol_succubus_suspicion_medium_custom_desc
+			}	
+			triggered_desc = {
+				trigger = { var:cdol_succubus_suspicion >= { value = cdol_succubus_suspicion_threshold_light } }
+				desc = cdol_succubus_suspicion_light_custom_desc
+			}	
+			desc = cdol_succubus_suspicion_none_custom_desc				
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { debug_only = yes }
+				desc = cdol_succubus_suspicion_debug_counter
+			}	
+			desc = cdol_empty			
+		}
+		triggered_desc = {
+			trigger = { NOT = { has_trait = cdol_succubus } }
+			desc = cdol_escalate_openbrack
+		}
+		random_valid = {
+			triggered_desc = {
+				trigger = { 
+					has_variable = cdol_succubus_suspicion_critfails
+					var:cdol_succubus_suspicion_critfails >= 1
+					NOT = { has_trait = cdol_succubus }
+				}
+				desc = cdol_crossed_out
+			}	
+			triggered_desc = {
+				trigger = { 
+					has_variable = cdol_succubus_suspicion_critfails
+					var:cdol_succubus_suspicion_critfails < 1
+					NOT = { has_trait = cdol_succubus }
+				}
+				desc = cdol_icon_loc
+			}	
+		}
+		random_valid = {
+			triggered_desc = {
+				trigger = { 
+					has_variable = cdol_succubus_suspicion_critfails
+					var:cdol_succubus_suspicion_critfails >= 2
+					NOT = { has_trait = cdol_succubus }
+				}
+				desc = cdol_crossed_out
+			}	
+			triggered_desc = {
+				trigger = { 
+					has_variable = cdol_succubus_suspicion_critfails
+					var:cdol_succubus_suspicion_critfails < 2
+					NOT = { has_trait = cdol_succubus }
+				}
+				desc = cdol_icon_loc
+			}	
+		}
+		random_valid = {
+			triggered_desc = {
+				trigger = { 
+					has_variable = cdol_succubus_suspicion_critfails
+					var:cdol_succubus_suspicion_critfails >= 3
+					NOT = { has_trait = cdol_succubus }
+				}
+				desc = cdol_crossed_out
+			}	
+			triggered_desc = {
+				trigger = { 
+					has_variable = cdol_succubus_suspicion_critfails
+					var:cdol_succubus_suspicion_critfails < 3
+					NOT = { has_trait = cdol_succubus }
+				}
+				desc = cdol_icon_loc
+			}	
+		}
+		triggered_desc = {
+			trigger = { NOT = { has_trait = cdol_succubus } }
+			desc = cdol_escalate_closebrack
+		}
+	}
+
+	selection_tooltip = cdol_check_succubus_stats_decision_tooltip
+
+	is_shown = {
+		cdol_has_succubus_powers_trigger = yes
+	}
+	
+	effect = {
+		# custom_description_no_bullet = {
+		# 	text = cdol_current_sexual_power_description
+		# 	VALUE = var:cdol_sexual_power
+		# }
+		custom_description_no_bullet = {
+			text = cdol_current_succubus_mastery_level_description
+			# VALUE = var:cdol_succubus_mastery_level
+		}
+		custom_description_no_bullet = {
+			text = cdol_line_break_spacer
+		}
+		custom_description_no_bullet = {
+			text = cdol_unlocked_abilities_text
+		}
+		cdol_unlocked_abilities_tooltip_effect = yes
+	}
+	
+	ai_potential = {
+		always = no
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}
+
+cdol_enter_into_slumber = {
+	ai_check_interval = 0
+	decision_group_type = cdol
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_slumber.dds" 
+	}
+	desc = cdol_enter_into_slumber_desc
+	sort_order = 1
+
+	is_shown = {
+		cdol_is_succubus_trigger = yes
+		NOT = { has_trait = cdol_slumbering }	
+	}
+
+	is_valid = {
+		OR = {
+			cdol_has_succubus_mastery_trigger = { VALUE = 200 }
+			is_immortal = yes
+		}
+		NOT = { has_trait = cdol_slumbering }		
+	}
+
+	effect = {
+		add_trait = cdol_slumbering
+		depose = yes
+	}
+}
+
+cdol_arise_from_slumber = {
+	ai_check_interval = 0
+	decision_group_type = cdol
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_slumber.dds" 
+	}
+	desc = cdol_arise_from_slumber_desc
+	sort_order = 1
+
+	is_shown = {
+		cdol_is_succubus_trigger = yes
+		OR = {
+			has_trait = cdol_slumbering
+			#cdol_has_succubus_mastery_trigger = { VALUE = 200 }
+		}
+	}
+
+	effect = {
+		remove_trait = cdol_slumbering
+	}
+}

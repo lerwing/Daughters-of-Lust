@@ -1,0 +1,2029 @@
+﻿# Ars Goetia demons - for summoning
+cdol_ars_goetia = {
+	category = fame
+
+	diplomacy = 2
+	martial = 2
+	stewardship = 2
+	intrigue = 2
+	learning = 2
+	prowess = 2
+	same_opinion = 10
+	dread_baseline_add = 10
+	stress_gain_mult = 0.25
+	# You're basically summoning demons
+	triggered_opinion = {
+		parameter = witchcraft_illegal
+		opinion_modifier = cdol_succubus_crime
+		ignore_opinion_value_if_same_trait = yes
+	}
+	triggered_opinion = {
+		parameter = witchcraft_shunned
+		opinion_modifier = cdol_succubus_intolerant
+		ignore_opinion_value_if_same_trait = yes
+	}
+
+	shown_in_ruler_designer = no
+	icon = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = cdol_ars_goetia.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_bael 
+				}
+				desc = cdol_ars_01_bael.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_agares 
+				}
+				desc = cdol_ars_02_agares.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_vassago 
+				}
+				desc = cdol_ars_03_vassago.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_samigina 
+				}
+				desc = cdol_ars_04_samigina.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_marbas 
+				}
+				desc = cdol_ars_05_marbas.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_valefor 
+				}
+				desc = cdol_ars_06_valefor.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_amon 
+				}
+				desc = cdol_ars_07_amon.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_barbatos 
+				}
+				desc = cdol_ars_08_barbatos.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_paimon 
+				}
+				desc = cdol_ars_09_paimon.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_buer 
+				}
+				desc = cdol_ars_10_buer.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_gusion 
+				}
+				desc = cdol_ars_11_gusion.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_sitri 
+				}
+				desc = cdol_ars_12_sitri.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_byleth 
+				}
+				desc = cdol_ars_13_byleth.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_leraie 
+				}
+				desc = cdol_ars_14_leraie.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_eligos 
+				}
+				desc = cdol_ars_15_eligos.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_zepar 
+				}
+				desc = cdol_ars_16_zepar.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_botis 
+				}
+				desc = cdol_ars_17_botis.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_bathin 
+				}
+				desc = cdol_ars_18_bathin.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_sallos 
+				}
+				desc = cdol_ars_19_sallos.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_purson 
+				}
+				desc = cdol_ars_20_purson.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_marax 
+				}
+				desc = cdol_ars_21_marax.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_ipos 
+				}
+				desc = cdol_ars_22_ipos.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_aim 
+				}
+				desc = cdol_ars_23_aim.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_naberius 
+				}
+				desc = cdol_ars_24_naberius.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_glasya_labolas 
+				}
+				desc = cdol_ars_25_glasya_labolas.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_bune 
+				}
+				desc = cdol_ars_26_bune.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_ronove 
+				}
+				desc = cdol_ars_27_ronove.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_berith 
+				}
+				desc = cdol_ars_28_berith.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_astaroth 
+				}
+				desc = cdol_ars_29_astaroth.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_forneus 
+				}
+				desc = cdol_ars_30_forneus.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_foras 
+				}
+				desc = cdol_ars_31_foras.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_asmodeus 
+				}
+				desc = cdol_ars_32_asmodeus.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_gaap 
+				}
+				desc = cdol_ars_33_gaap.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_furfur 
+				}
+				desc = cdol_ars_34_furfur.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_marchosias 
+				}
+				desc = cdol_ars_35_marchosias.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_stolas 
+				}
+				desc = cdol_ars_36_stolas.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_phenex 
+				}
+				desc = cdol_ars_37_phenex.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_halphas 
+				}
+				desc = cdol_ars_38_halphas.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_malphas 
+				}
+				desc = cdol_ars_39_malphas.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_raum 
+				}
+				desc = cdol_ars_40_raum.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_focalor 
+				}
+				desc = cdol_ars_41_focalor.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_vepar 
+				}
+				desc = cdol_ars_42_vepar.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_sabnac 
+				}
+				desc = cdol_ars_43_sabnac.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_shax 
+				}
+				desc = cdol_ars_44_shax.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_vine 
+				}
+				desc = cdol_ars_45_vine.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_bifrons 
+				}
+				desc = cdol_ars_46_bifrons.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_vual 
+				}
+				desc = cdol_ars_47_vual.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_haagenti 
+				}
+				desc = cdol_ars_48_haagenti.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_crocell 
+				}
+				desc = cdol_ars_49_crocell.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_furcas 
+				}
+				desc = cdol_ars_50_furcas.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_balam 
+				}
+				desc = cdol_ars_51_balam.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_alloces 
+				}
+				desc = cdol_ars_52_alloces.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_camio 
+				}
+				desc = cdol_ars_53_camio.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_murmur 
+				}
+				desc = cdol_ars_54_murmur.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_orobas 
+				}
+				desc = cdol_ars_55_orobas.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_gremory 
+				}
+				desc = cdol_ars_56_gremory.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_ose 
+				}
+				desc = cdol_ars_57_ose.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_amy 
+				}
+				desc = cdol_ars_58_amy.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_orias 
+				}
+				desc = cdol_ars_59_orias.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_vapula 
+				}
+				desc = cdol_ars_60_vapula.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_zagan 
+				}
+				desc = cdol_ars_61_zagan.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_valac 
+				}
+				desc = cdol_ars_62_valac.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_andras 
+				}
+				desc = cdol_ars_63_andras.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_haures 
+				}
+				desc = cdol_ars_64_haures.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_andrealphus 
+				}
+				desc = cdol_ars_65_andrealphus.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_cimeies 
+				}
+				desc = cdol_ars_66_cimeies.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_amdusias 
+				}
+				desc = cdol_ars_67_amdusias.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_belial 
+				}
+				desc = cdol_ars_68_belial.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_decarabia 
+				}
+				desc = cdol_ars_69_decarabia.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_seir 
+				}
+				desc = cdol_ars_70_seir.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_dantalion 
+				}
+				desc = cdol_ars_71_dantalion.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_andromalius 
+				}
+				desc = cdol_ars_72_andromalius.dds
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_character_flag = cdol_possessed_demon_lilith 
+				}
+				desc = cdol_ars_99_lilith.dds
+			}
+			desc = cdol_ars_goetia.dds
+		}
+	}
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_cdol_ars_goetia
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_bael 
+				}
+				desc = cdol_ars_01_bael
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_agares 
+				}
+				desc = cdol_ars_02_agares
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_vassago 
+				}
+				desc = cdol_ars_03_vassago
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_samigina 
+				}
+				desc = cdol_ars_04_samigina
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_marbas 
+				}
+				desc = cdol_ars_05_marbas
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_valefor 
+				}
+				desc = cdol_ars_06_valefor
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_amon 
+				}
+				desc = cdol_ars_07_amon
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_barbatos 
+				}
+				desc = cdol_ars_08_barbatos
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_paimon 
+				}
+				desc = cdol_ars_09_paimon
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_buer 
+				}
+				desc = cdol_ars_10_buer
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_gusion 
+				}
+				desc = cdol_ars_11_gusion
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_sitri 
+				}
+				desc = cdol_ars_12_sitri
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_byleth 
+				}
+				desc = cdol_ars_13_byleth
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_leraie 
+				}
+				desc = cdol_ars_14_leraie
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_eligos 
+				}
+				desc = cdol_ars_15_eligos
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_zepar 
+				}
+				desc = cdol_ars_16_zepar
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_botis 
+				}
+				desc = cdol_ars_17_botis
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_bathin 
+				}
+				desc = cdol_ars_18_bathin
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_sallos 
+				}
+				desc = cdol_ars_19_sallos
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_purson 
+				}
+				desc = cdol_ars_20_purson
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_marax 
+				}
+				desc = cdol_ars_21_marax
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_ipos 
+				}
+				desc = cdol_ars_22_ipos
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_aim 
+				}
+				desc = cdol_ars_23_aim
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_naberius 
+				}
+				desc = cdol_ars_24_naberius
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_glasya_labolas 
+				}
+				desc = cdol_ars_25_glasya_labolas
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_bune 
+				}
+				desc = cdol_ars_26_bune
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_ronove 
+				}
+				desc = cdol_ars_27_ronove
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_berith 
+				}
+				desc = cdol_ars_28_berith
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_astaroth 
+				}
+				desc = cdol_ars_29_astaroth
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_forneus 
+				}
+				desc = cdol_ars_30_forneus
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_foras 
+				}
+				desc = cdol_ars_31_foras
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_asmodeus 
+				}
+				desc = cdol_ars_32_asmodeus
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_gaap 
+				}
+				desc = cdol_ars_33_gaap
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_furfur 
+				}
+				desc = cdol_ars_34_furfur
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_marchosias 
+				}
+				desc = cdol_ars_35_marchosias
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_stolas 
+				}
+				desc = cdol_ars_36_stolas
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_phenex 
+				}
+				desc = cdol_ars_37_phenex
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_halphas 
+				}
+				desc = cdol_ars_38_halphas
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_malphas 
+				}
+				desc = cdol_ars_39_malphas
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_raum 
+				}
+				desc = cdol_ars_40_raum
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_focalor 
+				}
+				desc = cdol_ars_41_focalor
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_vepar 
+				}
+				desc = cdol_ars_42_vepar
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_sabnac 
+				}
+				desc = cdol_ars_43_sabnac
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_shax 
+				}
+				desc = cdol_ars_44_shax
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_vine 
+				}
+				desc = cdol_ars_45_vine
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_bifrons 
+				}
+				desc = cdol_ars_46_bifrons
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_vual 
+				}
+				desc = cdol_ars_47_vual
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_haagenti 
+				}
+				desc = cdol_ars_48_haagenti
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_crocell 
+				}
+				desc = cdol_ars_49_crocell
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_furcas 
+				}
+				desc = cdol_ars_50_furcas
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_balam 
+				}
+				desc = cdol_ars_51_balam
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_alloces 
+				}
+				desc = cdol_ars_52_alloces
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_camio 
+				}
+				desc = cdol_ars_53_camio
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_murmur 
+				}
+				desc = cdol_ars_54_murmur
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_orobas 
+				}
+				desc = cdol_ars_55_orobas
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_gremory 
+				}
+				desc = cdol_ars_56_gremory
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_ose 
+				}
+				desc = cdol_ars_57_ose
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_amy 
+				}
+				desc = cdol_ars_58_amy
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_orias 
+				}
+				desc = cdol_ars_59_orias
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_vapula 
+				}
+				desc = cdol_ars_60_vapula
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_zagan 
+				}
+				desc = cdol_ars_61_zagan
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_valac 
+				}
+				desc = cdol_ars_62_valac
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_andras 
+				}
+				desc = cdol_ars_63_andras
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_haures 
+				}
+				desc = cdol_ars_64_haures
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_andrealphus 
+				}
+				desc = cdol_ars_65_andrealphus
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_cimeies 
+				}
+				desc = cdol_ars_66_cimeies
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_amdusias 
+				}
+				desc = cdol_ars_67_amdusias
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_belial 
+				}
+				desc = cdol_ars_68_belial
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_decarabia 
+				}
+				desc = cdol_ars_69_decarabia
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_seir 
+				}
+				desc = cdol_ars_70_seir
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_dantalion 
+				}
+				desc = cdol_ars_71_dantalion
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_andromalius 
+				}
+				desc = cdol_ars_72_andromalius
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_lilith 
+				}
+				desc = cdol_ars_99_lilith
+			}
+			desc = trait_cdol_ars_goetia
+		}
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_cdol_ars_goetia_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_bael 
+				}
+				desc = cdol_ars_01_bael_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_agares 
+				}
+				desc = cdol_ars_02_agares_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_vassago 
+				}
+				desc = cdol_ars_03_vassago_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_samigina 
+				}
+				desc = cdol_ars_04_samigina_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_marbas 
+				}
+				desc = cdol_ars_05_marbas_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_valefor 
+				}
+				desc = cdol_ars_06_valefor_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_amon 
+				}
+				desc = cdol_ars_07_amon_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_barbatos 
+				}
+				desc = cdol_ars_08_barbatos_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_paimon 
+				}
+				desc = cdol_ars_09_paimon_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_buer 
+				}
+				desc = cdol_ars_10_buer_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_gusion 
+				}
+				desc = cdol_ars_11_gusion_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_sitri 
+				}
+				desc = cdol_ars_12_sitri_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_byleth 
+				}
+				desc = cdol_ars_13_byleth_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_leraie 
+				}
+				desc = cdol_ars_14_leraie_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_eligos 
+				}
+				desc = cdol_ars_15_eligos_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_zepar 
+				}
+				desc = cdol_ars_16_zepar_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_botis 
+				}
+				desc = cdol_ars_17_botis_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_bathin 
+				}
+				desc = cdol_ars_18_bathin_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_sallos 
+				}
+				desc = cdol_ars_19_sallos_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_purson 
+				}
+				desc = cdol_ars_20_purson_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_marax 
+				}
+				desc = cdol_ars_21_marax_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_ipos 
+				}
+				desc = cdol_ars_22_ipos_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_aim 
+				}
+				desc = cdol_ars_23_aim_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_naberius 
+				}
+				desc = cdol_ars_24_naberius_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_glasya_labolas 
+				}
+				desc = cdol_ars_25_glasya_labolas_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_bune 
+				}
+				desc = cdol_ars_26_bune_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_ronove 
+				}
+				desc = cdol_ars_27_ronove_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_berith 
+				}
+				desc = cdol_ars_28_berith_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_astaroth 
+				}
+				desc = cdol_ars_29_astaroth_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_forneus 
+				}
+				desc = cdol_ars_30_forneus_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_foras 
+				}
+				desc = cdol_ars_31_foras_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_asmodeus 
+				}
+				desc = cdol_ars_32_asmodeus_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_gaap 
+				}
+				desc = cdol_ars_33_gaap_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_furfur 
+				}
+				desc = cdol_ars_34_furfur_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_marchosias 
+				}
+				desc = cdol_ars_35_marchosias_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_stolas 
+				}
+				desc = cdol_ars_36_stolas_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_phenex 
+				}
+				desc = cdol_ars_37_phenex_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_halphas 
+				}
+				desc = cdol_ars_38_halphas_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_malphas 
+				}
+				desc = cdol_ars_39_malphas_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_raum 
+				}
+				desc = cdol_ars_40_raum_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_focalor 
+				}
+				desc = cdol_ars_41_focalor_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_vepar 
+				}
+				desc = cdol_ars_42_vepar_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_sabnac 
+				}
+				desc = cdol_ars_43_sabnac_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_shax 
+				}
+				desc = cdol_ars_44_shax_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_vine 
+				}
+				desc = cdol_ars_45_vine_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_bifrons 
+				}
+				desc = cdol_ars_46_bifrons_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_vual 
+				}
+				desc = cdol_ars_47_vual_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_haagenti 
+				}
+				desc = cdol_ars_48_haagenti_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_crocell 
+				}
+				desc = cdol_ars_49_crocell_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_furcas 
+				}
+				desc = cdol_ars_50_furcas_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_balam 
+				}
+				desc = cdol_ars_51_balam_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_alloces 
+				}
+				desc = cdol_ars_52_alloces_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_camio 
+				}
+				desc = cdol_ars_53_camio_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_murmur 
+				}
+				desc = cdol_ars_54_murmur_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_orobas 
+				}
+				desc = cdol_ars_55_orobas_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_gremory 
+				}
+				desc = cdol_ars_56_gremory_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_ose 
+				}
+				desc = cdol_ars_57_ose_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_amy 
+				}
+				desc = cdol_ars_58_amy_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_orias 
+				}
+				desc = cdol_ars_59_orias_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_vapula 
+				}
+				desc = cdol_ars_60_vapula_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_zagan 
+				}
+				desc = cdol_ars_61_zagan_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_valac 
+				}
+				desc = cdol_ars_62_valac_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_andras 
+				}
+				desc = cdol_ars_63_andras_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_haures 
+				}
+				desc = cdol_ars_64_haures_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_andrealphus 
+				}
+				desc = cdol_ars_65_andrealphus_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_cimeies 
+				}
+				desc = cdol_ars_66_cimeies_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_amdusias 
+				}
+				desc = cdol_ars_67_amdusias_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_belial 
+				}
+				desc = cdol_ars_68_belial_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_decarabia 
+				}
+				desc = cdol_ars_69_decarabia_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_seir 
+				}
+				desc = cdol_ars_70_seir_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_dantalion 
+				}
+				desc = cdol_ars_71_dantalion_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_andromalius 
+				}
+				desc = cdol_ars_72_andromalius_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					exists = this 
+					has_character_flag = cdol_possessed_demon_lilith 
+				}
+				desc = cdol_ars_99_lilith_char_desc
+			}
+			triggered_desc = {
+				trigger = { exists = this }
+				desc = trait_cdol_ars_goetia_char_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_bael 
+				}
+				desc = cdol_ars_01_bael_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_agares 
+				}
+				desc = cdol_ars_02_agares_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_vassago 
+				}
+				desc = cdol_ars_03_vassago_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_samigina 
+				}
+				desc = cdol_ars_04_samigina_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_marbas 
+				}
+				desc = cdol_ars_05_marbas_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_valefor 
+				}
+				desc = cdol_ars_06_valefor_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_amon 
+				}
+				desc = cdol_ars_07_amon_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_barbatos 
+				}
+				desc = cdol_ars_08_barbatos_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_paimon 
+				}
+				desc = cdol_ars_09_paimon_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_buer 
+				}
+				desc = cdol_ars_10_buer_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_gusion 
+				}
+				desc = cdol_ars_11_gusion_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_sitri 
+				}
+				desc = cdol_ars_12_sitri_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_byleth 
+				}
+				desc = cdol_ars_13_byleth_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_leraie 
+				}
+				desc = cdol_ars_14_leraie_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_eligos 
+				}
+				desc = cdol_ars_15_eligos_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_zepar 
+				}
+				desc = cdol_ars_16_zepar_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_botis 
+				}
+				desc = cdol_ars_17_botis_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_bathin 
+				}
+				desc = cdol_ars_18_bathin_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_sallos 
+				}
+				desc = cdol_ars_19_sallos_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_purson 
+				}
+				desc = cdol_ars_20_purson_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_marax 
+				}
+				desc = cdol_ars_21_marax_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_ipos 
+				}
+				desc = cdol_ars_22_ipos_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_aim 
+				}
+				desc = cdol_ars_23_aim_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_naberius 
+				}
+				desc = cdol_ars_24_naberius_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_glasya_labolas 
+				}
+				desc = cdol_ars_25_glasya_labolas_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_bune 
+				}
+				desc = cdol_ars_26_bune_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_ronove 
+				}
+				desc = cdol_ars_27_ronove_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_berith 
+				}
+				desc = cdol_ars_28_berith_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_astaroth 
+				}
+				desc = cdol_ars_29_astaroth_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_forneus 
+				}
+				desc = cdol_ars_30_forneus_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_foras 
+				}
+				desc = cdol_ars_31_foras_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_asmodeus 
+				}
+				desc = cdol_ars_32_asmodeus_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_gaap 
+				}
+				desc = cdol_ars_33_gaap_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_furfur 
+				}
+				desc = cdol_ars_34_furfur_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_marchosias 
+				}
+				desc = cdol_ars_35_marchosias_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_stolas 
+				}
+				desc = cdol_ars_36_stolas_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_phenex 
+				}
+				desc = cdol_ars_37_phenex_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_halphas 
+				}
+				desc = cdol_ars_38_halphas_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_malphas 
+				}
+				desc = cdol_ars_39_malphas_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_raum 
+				}
+				desc = cdol_ars_40_raum_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_focalor 
+				}
+				desc = cdol_ars_41_focalor_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_vepar 
+				}
+				desc = cdol_ars_42_vepar_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_sabnac 
+				}
+				desc = cdol_ars_43_sabnac_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_shax 
+				}
+				desc = cdol_ars_44_shax_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_vine 
+				}
+				desc = cdol_ars_45_vine_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_bifrons 
+				}
+				desc = cdol_ars_46_bifrons_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_vual 
+				}
+				desc = cdol_ars_47_vual_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_haagenti 
+				}
+				desc = cdol_ars_48_haagenti_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_crocell 
+				}
+				desc = cdol_ars_49_crocell_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_furcas 
+				}
+				desc = cdol_ars_50_furcas_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_balam 
+				}
+				desc = cdol_ars_51_balam_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_alloces 
+				}
+				desc = cdol_ars_52_alloces_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_camio 
+				}
+				desc = cdol_ars_53_camio_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_murmur 
+				}
+				desc = cdol_ars_54_murmur_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_orobas 
+				}
+				desc = cdol_ars_55_orobas_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_gremory 
+				}
+				desc = cdol_ars_56_gremory_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_ose 
+				}
+				desc = cdol_ars_57_ose_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_amy 
+				}
+				desc = cdol_ars_58_amy_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_orias 
+				}
+				desc = cdol_ars_59_orias_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_vapula 
+				}
+				desc = cdol_ars_60_vapula_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_zagan 
+				}
+				desc = cdol_ars_61_zagan_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_valac 
+				}
+				desc = cdol_ars_62_valac_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_andras 
+				}
+				desc = cdol_ars_63_andras_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_haures 
+				}
+				desc = cdol_ars_64_haures_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_andrealphus 
+				}
+				desc = cdol_ars_65_andrealphus_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_cimeies 
+				}
+				desc = cdol_ars_66_cimeies_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_amdusias 
+				}
+				desc = cdol_ars_67_amdusias_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_belial 
+				}
+				desc = cdol_ars_68_belial_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_decarabia 
+				}
+				desc = cdol_ars_69_decarabia_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_seir 
+				}
+				desc = cdol_ars_70_seir_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_dantalion 
+				}
+				desc = cdol_ars_71_dantalion_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_andromalius 
+				}
+				desc = cdol_ars_72_andromalius_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = cdol_possessed_demon_lilith 
+				}
+				desc = cdol_ars_99_lilith_desc
+			}
+			desc = trait_cdol_ars_goetia_desc
+		}
+	}
+
+	track = { # 0 = President
+		20 = { # Earls/Knights
+			diplomacy = 1
+			martial = 1
+			stewardship = 1
+			intrigue = 1
+			learning = 1
+			prowess = 1
+			dread_baseline_add = 10
+			dread_decay_mult = -0.1
+			stress_gain_mult = -0.05
+		}
+		40 = { # Marquis
+			diplomacy = 1
+			martial = 1
+			stewardship = 1
+			intrigue = 1
+			learning = 1
+			prowess = 1
+			dread_baseline_add = 10
+			dread_decay_mult = -0.1
+			stress_gain_mult = -0.05
+		}
+		60 = { # Prince
+			diplomacy = 1
+			martial = 1
+			stewardship = 1
+			intrigue = 1
+			learning = 1
+			prowess = 1
+			hostile_county_attrition = -0.05
+			dread_baseline_add = 10
+			dread_decay_mult = -0.1
+			min_combat_roll = 1
+			max_combat_roll = 2
+			stress_gain_mult = -0.05
+		}
+		80 = { # Duke
+			diplomacy = 1
+			martial = 1
+			stewardship = 1
+			intrigue = 1
+			learning = 1
+			prowess = 1
+			health = 0.25
+			hostile_county_attrition = -0.05
+			dread_baseline_add = 10
+			dread_decay_mult = -0.1
+			min_combat_roll = 2
+			max_combat_roll = 4
+			stress_gain_mult = -0.05
+		}
+		100 = { # King
+			diplomacy = 2
+			martial = 2
+			stewardship = 2
+			intrigue = 2
+			learning = 2
+			prowess = 2
+			health = 0.25
+			hostile_county_attrition = -0.05
+			dread_baseline_add = 10
+			dread_decay_mult = -0.1
+			min_combat_roll = 4
+			max_combat_roll = 8
+			stress_gain_mult = -0.05
+		}
+	}
+
+	ai_zeal = 20
+}

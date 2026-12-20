@@ -1,0 +1,1011 @@
+﻿@japanese_manor_main_construction_time_tier_2 = 180
+@japanese_manor_main_construction_time_tier_3 = 360
+@japanese_manor_main_construction_time_tier_4 = 520 
+@japanese_manor_main_construction_time_tier_5 = 600
+@japanese_manor_main_construction_time_tier_6 = 720
+@japanese_manor_main_construction_time_tier_7 = 840
+
+@japanese_manor_external_construction_time_tier_1 = 90 
+@japanese_manor_external_construction_time_tier_2 = 180
+@japanese_manor_external_construction_time_tier_3 = 270 
+@japanese_manor_external_construction_time_tier_4 = 300 
+@japanese_manor_external_construction_time_tier_5 = 360 
+@japanese_manor_external_construction_time_tier_6 = 420
+@japanese_manor_external_construction_time_tier_7 = 480 
+
+@japanese_manor_internal_construction_time_tier_1 = 30
+@japanese_manor_internal_construction_time_tier_2 = 60
+@japanese_manor_internal_construction_time_tier_3 = 90
+@japanese_manor_internal_construction_time_tier_4 = 120
+@japanese_manor_internal_construction_time_tier_5 = 200
+@japanese_manor_internal_construction_time_tier_6 = 320
+@japanese_manor_internal_construction_time_tier_7 = 400
+
+@japanese_manor_monthly_prestige_add_1 = 0.1
+@japanese_manor_monthly_prestige_add_2 = 0.25
+@japanese_manor_monthly_prestige_add_3 = 0.5
+@japanese_manor_monthly_prestige_mult_1 = 0.025
+@japanese_manor_monthly_dynasty_prestige_add_1 = 0.05
+@japanese_manor_monthly_dynasty_prestige_add_2 = 0.1
+@japanese_manor_monthly_influence_add_1 = 0.15
+@japanese_manor_monthly_influence_add_2 = 0.25
+@japanese_manor_monthly_influence_add_3 = 0.5
+@japanese_manor_monthly_influence_mult_1 = 0.025
+@japanese_manor_monthly_gold_add_0 = 0.1
+@japanese_manor_monthly_gold_add_1 = 0.2
+@japanese_manor_monthly_gold_add_2 = 0.35
+@japanese_manor_monthly_gold_add_3 = 0.5
+@japanese_manor_monthly_gold_mult_domain_1 = 0.01
+@japanese_manor_monthly_gold_mult_1 = 0.04
+@japanese_manor_monthly_piety_add_1 = 0.1
+@japanese_manor_monthly_piety_add_2 = 0.25
+@japanese_manor_monthly_piety_add_3 = 0.5
+@japanese_manor_monthly_piety_mult_1 = 0.025
+@japanese_manor_stress_loss_mult_1 = 0.025
+@japanese_manor_stress_gain_mult_1 = -0.025
+@japanese_manor_opinion_add_1 = 2
+@japanese_manor_maa_recruitment_cost_mult_1 = -0.04
+@japanese_manor_maa_maintenance_mult_1 = -0.025
+@japanese_manor_maa_effectiveness_mult_1 = 0.025
+@japanese_manor_control_growth_factor_1 = 0.05
+@japanese_manor_advantage_add_1 = 1
+@japanese_manor_mercenary_hire_cost_mult_1 = -0.025
+@japanese_manor_supply_capacity_mult_1 = 0.025
+@japanese_manor_knight_effectiveness_mult_1 = 0.01
+@japanese_manor_lifestyle_xp_gain_mult = 0.05
+@japanese_manor_owned_scheme_potential_add = 2
+@japanese_manor_owned_scheme_success_chance_add = 2
+@japanese_manor_owned_scheme_success_chance_max_add = 2
+@japanese_manor_owned_scheme_success_growth_add = 2
+@japanese_manor_owned_scheme_phase_duration_add = -5
+@japanese_manor_enemy_scheme_success_chance_add = -2
+@japanese_manor_enemy_scheme_success_chance_max_add = -2
+@japanese_manor_enemy_scheme_success_growth_add = -2
+@japanese_manor_enemy_scheme_phase_duration_add = -5
+@japanese_manor_pursue_efficiency_1 = 0.025
+@japanese_manor_movement_speed_1 = 0.025
+@japanese_manor_influence_level_impact_mult_1 = 0.025
+@japanese_manor_character_travel_speed_mult = 0.025
+@japanese_manor_hostile_raid_time_1 = 0.1
+@japanese_manor_prosperity_growth_factor_1 = 0.025
+@japanese_manor_prosperity_growth_1 = 0.05
+@japanese_manor_county_control_growth_add_1 = 0.1
+@japanese_manor_prestige_gain_per_dread_mult_1 = 0.05
+@japanese_manor_dread_decay_mult_1 = -0.025
+@japanese_manor_dread_baseline_add_1 = 2
+@japanese_manor_health_add_1 = 0.05
+@japanese_manor_epidemic_resistance_1 = 2
+@japanese_manor_dread_gain_mult_1 = 0.025
+@japanese_manor_domicile_build_speed = -0.05
+@japanese_manor_domicile_build_speed_minor = -0.03
+@japanese_manor_domicile_build_gold_cost_minor = -0.03
+@japanese_manor_domicile_build_gold_cost = -0.05
+@japanese_manor_holding_build_gold_cost_minor = -0.03
+@japanese_manor_holding_build_gold_cost = -0.05
+@japanese_manor_faith_creation_piety_cost_mult = -0.05
+@japanese_manor_character_travel_safety = 2
+
+# I'm not gonna be arsed to update the associated scripted effects to destroy things. Oh well.
+
+japanese_pleasure_house_01 = { # Yūkaku 遊廓 / Irozato
+	construction_time = @japanese_manor_external_construction_time_tier_1
+	allowed_domicile_types = { japanese_manor }
+	internal_slots = 1
+
+	can_construct = {
+		trigger_if = {
+			limit = { is_ai = yes }
+			government_has_flag = government_is_administrative
+		}
+		custom_tooltip = {
+			text = dol_jpn_sensuality_house_power_tt
+			house = { has_house_aspiration_parameter = unlocks_japanese_pleasure_house }
+		}
+	}
+
+	cost = {
+		gold = { value = japanese_manor_external_building_normal_cost_tier_1_value }
+	}
+
+	character_modifier = {
+		courtly_opinion = -10
+		intrigue_per_influence_level = 1
+		stress_gain_mult = @japanese_manor_stress_gain_mult_1
+		stress_loss_mult = @japanese_manor_stress_loss_mult_1
+		domicile_monthly_gold_add = @japanese_manor_monthly_gold_add_2
+		intrigue_scheme_phase_duration = -8
+		domicile_monthly_influence_add = @japanese_manor_monthly_influence_add_2
+		epidemic_resistance = -5
+	}
+
+	parameters = {
+		japanese_manor_local_theme_cost_reduction = yes
+		japanese_manor_may_hit_up_brothel = yes
+		# estate_governor_efficiency_bonus = yes
+		# estate_governor_trait_xp_bonus_for_contracts = yes
+	}
+	
+	ai_value = {
+		value = 9
+		add = ai_building_domicile_main_upgrade_value
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_pleasure_tents.dds"
+		texture =  "gfx/interface/window_domiciles/estate_building_mansion_japanese.dds" 
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_mansion_japanese_mask.png"
+		soundeffect = "event:/DLC/EP4/SFX/UI/domicile_buildings/tgp_ui_domicile_building_archives_japanese"
+	}
+}
+japanese_pleasure_house_02 = {
+	construction_time = @japanese_manor_external_construction_time_tier_2
+	allowed_domicile_types = { japanese_manor }
+	internal_slots = 1
+	previous_building = japanese_pleasure_house_01
+
+	can_construct = {
+		trigger_if = {
+			limit = { is_ai = yes }
+			government_has_flag = government_is_administrative
+		}
+		domicile ?= { has_domicile_building_or_higher = japanese_manor_main_02 }
+		custom_tooltip = {
+			text = dol_jpn_sensuality_house_power_tt
+			house = { has_house_aspiration_parameter = unlocks_japanese_pleasure_house }
+		}
+	}
+
+	cost = {
+		gold = { value = japanese_manor_external_building_normal_cost_tier_2_value }
+	}
+
+	character_modifier = {
+		stress_gain_mult = @japanese_manor_stress_gain_mult_1
+		stress_loss_mult = @japanese_manor_stress_loss_mult_1
+		domicile_monthly_gold_add = @japanese_manor_monthly_gold_add_2
+		intrigue_scheme_phase_duration = -8
+		domicile_monthly_influence_add = @japanese_manor_monthly_influence_add_2
+	}
+
+	parameters = {
+		japanese_manor_local_theme_cost_reduction = yes
+		japanese_manor_may_hit_up_brothel = yes
+		# estate_governor_efficiency_bonus = yes
+		# estate_governor_trait_xp_bonus_for_contracts = yes
+	}
+
+	ai_value = {
+		value = 8
+		add = ai_building_domicile_main_upgrade_value
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_pleasure_tents.dds"
+		texture =  "gfx/interface/window_domiciles/estate_building_mansion_japanese.dds" 
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_mansion_japanese_mask.png"
+		soundeffect = "event:/DLC/EP4/SFX/UI/domicile_buildings/tgp_ui_domicile_building_archives_japanese"
+	}
+}
+japanese_pleasure_house_03 = {
+	construction_time = @japanese_manor_external_construction_time_tier_3
+	allowed_domicile_types = { japanese_manor }
+	internal_slots = 2
+	previous_building = japanese_pleasure_house_02
+
+	can_construct = {
+		trigger_if = {
+			limit = { is_ai = yes }
+			government_has_flag = government_is_administrative
+		}
+		domicile ?= { has_domicile_building_or_higher = japanese_manor_main_03 }
+		custom_tooltip = {
+			text = dol_jpn_sensuality_house_power_tt
+			house = { has_house_aspiration_parameter = unlocks_japanese_pleasure_house }
+		}
+	}
+
+	cost = {
+		gold = { value = japanese_manor_external_building_normal_cost_tier_3_value }
+	}
+
+	character_modifier = {
+		stress_gain_mult = @japanese_manor_stress_gain_mult_1
+		stress_loss_mult = @japanese_manor_stress_loss_mult_1
+		domicile_monthly_gold_add = @japanese_manor_monthly_gold_add_2
+		intrigue_scheme_phase_duration = -8
+		domicile_monthly_influence_add = @japanese_manor_monthly_influence_add_2
+		epidemic_resistance = -5
+	}
+
+	parameters = {
+		japanese_manor_local_theme_cost_reduction = yes
+		japanese_manor_may_hit_up_brothel = yes
+		# estate_governor_efficiency_bonus = yes
+		# estate_governor_trait_xp_bonus_for_contracts = yes
+	}
+	
+	ai_value = {
+		value = 7
+		add = ai_building_domicile_main_upgrade_value
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_pleasure_tents.dds"
+		texture =  "gfx/interface/window_domiciles/estate_building_mansion_japanese.dds" 
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_mansion_japanese_mask.png"
+		soundeffect = "event:/DLC/EP4/SFX/UI/domicile_buildings/tgp_ui_domicile_building_archives_japanese"
+	}
+}
+japanese_pleasure_house_04 = {
+	construction_time = @japanese_manor_external_construction_time_tier_4
+	allowed_domicile_types = { japanese_manor }
+	internal_slots = 2
+	previous_building = japanese_pleasure_house_03
+
+	can_construct = {
+		trigger_if = {
+			limit = { is_ai = yes }
+			government_has_flag = government_is_administrative
+		}
+		domicile ?= { has_domicile_building_or_higher = japanese_manor_main_04 }
+		custom_tooltip = {
+			text = dol_jpn_sensuality_house_power_tt
+			house = { has_house_aspiration_parameter = unlocks_japanese_pleasure_house }
+		}
+	}
+
+	cost = {
+		gold = { value = japanese_manor_external_building_normal_cost_tier_4_value }
+	}
+
+	character_modifier = {
+		intrigue_per_influence_level = 1
+		stress_gain_mult = @japanese_manor_stress_gain_mult_1
+		stress_loss_mult = @japanese_manor_stress_loss_mult_1
+		domicile_monthly_gold_add = @japanese_manor_monthly_gold_add_2
+		intrigue_scheme_phase_duration = -8
+		domicile_monthly_influence_add = @japanese_manor_monthly_influence_add_2
+	}
+
+	parameters = {
+		japanese_manor_local_theme_cost_reduction = yes
+		japanese_manor_may_hit_up_brothel = yes
+		# estate_governor_efficiency_bonus = yes
+		# estate_governor_trait_xp_bonus_for_contracts = yes
+	}
+	
+	ai_value = {
+		value = 7
+		add = ai_building_domicile_main_upgrade_value
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_pleasure_tents.dds"
+		texture =  "gfx/interface/window_domiciles/estate_building_mansion_japanese.dds" 
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_mansion_japanese_mask.png"
+		soundeffect = "event:/DLC/EP4/SFX/UI/domicile_buildings/tgp_ui_domicile_building_archives_japanese"
+	}
+}
+japanese_pleasure_house_05 = {
+	construction_time = @japanese_manor_external_construction_time_tier_5
+	allowed_domicile_types = { japanese_manor }
+	internal_slots = 3
+	previous_building = japanese_pleasure_house_04
+
+	can_construct = {
+		trigger_if = {
+			limit = { is_ai = yes }
+			government_has_flag = government_is_administrative
+		}
+		domicile ?= { has_domicile_building_or_higher = japanese_manor_main_05 }
+		custom_tooltip = {
+			text = dol_jpn_sensuality_house_power_tt
+			house = { has_house_aspiration_parameter = unlocks_japanese_pleasure_house }
+		}
+	}
+
+	cost = {
+		gold = { value = japanese_manor_external_building_normal_cost_tier_5_value }
+	}
+
+	character_modifier = {
+		stress_gain_mult = @japanese_manor_stress_gain_mult_1
+		stress_loss_mult = @japanese_manor_stress_loss_mult_1
+		domicile_monthly_gold_add = @japanese_manor_monthly_gold_add_2
+		intrigue_scheme_phase_duration = -8
+		domicile_monthly_influence_add = @japanese_manor_monthly_influence_add_2
+		epidemic_resistance = -5
+	}
+
+	parameters = {
+		japanese_manor_local_theme_cost_reduction = yes
+		japanese_manor_may_hit_up_brothel = yes
+		# estate_governor_efficiency_bonus = yes
+		# estate_governor_trait_xp_bonus_for_contracts = yes
+	}
+	
+	ai_value = {
+		value = 7
+		add = ai_building_domicile_main_upgrade_value
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_pleasure_tents.dds"
+		texture =  "gfx/interface/window_domiciles/estate_building_mansion_japanese.dds" 
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_mansion_japanese_mask.png"
+		soundeffect = "event:/DLC/EP4/SFX/UI/domicile_buildings/tgp_ui_domicile_building_archives_japanese"
+	}
+}
+japanese_pleasure_house_06 = {
+	construction_time = @japanese_manor_external_construction_time_tier_6
+	allowed_domicile_types = { japanese_manor }
+	internal_slots = 3
+	previous_building = japanese_pleasure_house_05
+
+	can_construct = {
+		trigger_if = {
+			limit = { is_ai = yes }
+			government_has_flag = government_is_administrative
+		}
+		domicile ?= { has_domicile_building_or_higher = japanese_manor_main_06 }
+		custom_tooltip = {
+			text = dol_jpn_sensuality_house_power_tt
+			house = { has_house_aspiration_parameter = unlocks_japanese_pleasure_house }
+		}
+	}
+
+	cost = {
+		gold = { value = japanese_manor_external_building_normal_cost_tier_5_value }
+	}
+
+	character_modifier = {
+		stress_gain_mult = @japanese_manor_stress_gain_mult_1
+		stress_loss_mult = @japanese_manor_stress_loss_mult_1
+		domicile_monthly_gold_add = @japanese_manor_monthly_gold_add_2
+		intrigue_scheme_phase_duration = -10
+		domicile_monthly_influence_add = @japanese_manor_monthly_influence_add_2
+	}
+
+	parameters = {
+		japanese_manor_local_theme_cost_reduction = yes
+		japanese_manor_may_hit_up_brothel = yes
+		# estate_governor_efficiency_bonus = yes
+		# estate_governor_trait_xp_bonus_for_contracts = yes
+	}
+	
+	ai_value = {
+		value = 7
+		add = ai_building_domicile_main_upgrade_value
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_pleasure_tents.dds"
+		texture =  "gfx/interface/window_domiciles/estate_building_mansion_japanese.dds" 
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_mansion_japanese_mask.png"
+		soundeffect = "event:/DLC/EP4/SFX/UI/domicile_buildings/tgp_ui_domicile_building_archives_japanese"
+	}
+}
+# Internal
+## Quarters for sex workers
+japanese_pleasure_house_quarters_01 = {
+	construction_time = @japanese_manor_internal_construction_time_tier_1
+	allowed_domicile_types = { japanese_manor }
+	slot_type = internal
+	previous_building = japanese_pleasure_house_01
+
+	cost = {
+		gold = { value = japanese_manor_internal_building_normal_cost_tier_1_value }
+	}
+
+	character_modifier = {
+		owned_personal_scheme_success_chance_add = 3
+		owned_personal_scheme_success_chance_max_add = 3
+		seduce_scheme_phase_duration_add = -5
+		courting_scheme_phase_duration_add = -5
+		courtier_and_guest_opinion = 2
+	}
+
+	parameters = {
+		# estate_unlock_teach_governor_interaction = yes
+	}
+	
+	ai_value = {
+		value = 9
+		add = ai_building_domicile_main_upgrade_value
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/east_asian_estate_servants_quarters.dds"
+		texture =  "gfx/interface/icons/domicile_building/east_asian_estate_servants_quarters.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_construction_japanese_mask.png"
+	}
+}
+japanese_pleasure_house_quarters_02 = {
+	construction_time = @japanese_manor_internal_construction_time_tier_2
+	allowed_domicile_types = { japanese_manor }
+	slot_type = internal
+	previous_building = japanese_pleasure_house_quarters_01
+
+	can_construct = {
+		domicile ?= { has_domicile_building_or_higher = japanese_manor_main_02 }
+	}
+
+	cost = {
+		gold = { value = japanese_manor_internal_building_normal_cost_tier_2_value }
+	}
+
+	character_modifier = {
+		owned_personal_scheme_success_chance_add = 3
+		owned_personal_scheme_success_chance_max_add = 3
+		seduce_scheme_phase_duration_add = -5
+		courting_scheme_phase_duration_add = -5
+		courtier_and_guest_opinion = 2
+	}
+
+	parameters = {
+		# estate_unlock_teach_governor_interaction = yes
+	}
+
+	ai_value = {
+		value = 8
+		add = ai_building_domicile_main_upgrade_value
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/east_asian_estate_servants_quarters.dds"
+		texture =  "gfx/interface/icons/domicile_building/east_asian_estate_servants_quarters.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_construction_japanese_mask.png"
+	}
+}
+japanese_pleasure_house_quarters_03 = {
+	construction_time = @japanese_manor_internal_construction_time_tier_3
+	allowed_domicile_types = { japanese_manor }
+	slot_type = internal
+	previous_building = japanese_pleasure_house_quarters_02
+
+	can_construct = {
+		domicile ?= { has_domicile_building_or_higher = japanese_manor_main_03 }
+	}
+
+	cost = {
+		gold = { value = japanese_manor_internal_building_normal_cost_tier_3_value }
+	}
+
+	character_modifier = {
+		owned_personal_scheme_success_chance_add = 3
+		owned_personal_scheme_success_chance_max_add = 3
+		seduce_scheme_phase_duration_add = -5
+		courting_scheme_phase_duration_add = -5
+		courtier_and_guest_opinion = 2
+	}
+	
+	parameters = {
+		# estate_unlock_teach_governor_interaction = yes
+	}
+
+	ai_value = {
+		value = 7
+		add = ai_building_domicile_main_upgrade_value
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/east_asian_estate_servants_quarters.dds"
+		texture =  "gfx/interface/icons/domicile_building/east_asian_estate_servants_quarters.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_construction_japanese_mask.png"
+	}
+}
+japanese_pleasure_house_quarters_04 = {
+	construction_time = @japanese_manor_internal_construction_time_tier_4
+	allowed_domicile_types = { japanese_manor }
+	slot_type = internal
+	previous_building = japanese_pleasure_house_quarters_03
+
+	can_construct = {
+		domicile ?= { has_domicile_building_or_higher = japanese_manor_main_04 }
+	}
+
+	cost = {
+		gold = { value = japanese_manor_internal_building_normal_cost_tier_4_value }
+	}
+
+	character_modifier = {
+		owned_personal_scheme_success_chance_add = 3
+		owned_personal_scheme_success_chance_max_add = 3
+		seduce_scheme_phase_duration_add = -5
+		courting_scheme_phase_duration_add = -5
+		courtier_and_guest_opinion = 2
+	}
+	
+	parameters = {
+		# estate_unlock_teach_governor_interaction = yes
+	}
+
+	ai_value = {
+		value = 7
+		add = ai_building_domicile_main_upgrade_value
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/east_asian_estate_servants_quarters.dds"
+		texture =  "gfx/interface/icons/domicile_building/east_asian_estate_servants_quarters.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_construction_japanese_mask.png"
+	}
+}
+japanese_pleasure_house_quarters_05 = {
+	construction_time = @japanese_manor_internal_construction_time_tier_5
+	allowed_domicile_types = { japanese_manor }
+	slot_type = internal
+	previous_building = japanese_pleasure_house_quarters_04
+
+	can_construct = {
+		domicile ?= { has_domicile_building_or_higher = japanese_manor_main_05 }
+	}
+
+	cost = {
+		gold = { value = japanese_manor_internal_building_normal_cost_tier_5_value }
+	}
+
+	character_modifier = {
+		owned_personal_scheme_success_chance_add = 4
+		owned_personal_scheme_success_chance_max_add = 4
+		seduce_scheme_phase_duration_add = -5
+		courting_scheme_phase_duration_add = -5
+		courtier_and_guest_opinion = 2
+	}
+	
+	parameters = {
+		# estate_unlock_teach_governor_interaction = yes
+	}
+
+	ai_value = {
+		value = 7
+		add = ai_building_domicile_main_upgrade_value
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/east_asian_estate_servants_quarters.dds"
+		texture =  "gfx/interface/icons/domicile_building/east_asian_estate_servants_quarters.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_construction_japanese_mask.png"
+	}
+}
+japanese_pleasure_house_quarters_06 = {
+	construction_time = @japanese_manor_internal_construction_time_tier_6
+	allowed_domicile_types = { japanese_manor }
+	slot_type = internal
+	previous_building = japanese_pleasure_house_quarters_05
+
+	can_construct = {
+		domicile ?= { has_domicile_building_or_higher = japanese_manor_main_06 }
+	}
+
+	cost = {
+		gold = { value = japanese_manor_internal_building_normal_cost_tier_6_value }
+	}
+
+	character_modifier = {
+		owned_personal_scheme_success_chance_add = 4
+		owned_personal_scheme_success_chance_max_add = 4
+		seduce_scheme_phase_duration_add = -5
+		courting_scheme_phase_duration_add = -5
+		courtier_and_guest_opinion = 2
+	}
+	
+	parameters = {
+		# estate_unlock_teach_governor_interaction = yes
+	}
+	
+	ai_value = {
+		value = 7
+		add = ai_building_domicile_main_upgrade_value
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/east_asian_estate_servants_quarters.dds"
+		texture =  "gfx/interface/icons/domicile_building/east_asian_estate_servants_quarters.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_construction_japanese_mask.png"
+	}
+}
+
+japanese_pleasure_house_accounting_01 = {
+	construction_time = @japanese_manor_internal_construction_time_tier_1
+	allowed_domicile_types = { japanese_manor }
+	slot_type = internal
+	previous_building = japanese_pleasure_house_01
+
+	cost = {
+		gold = { value = japanese_manor_internal_building_normal_cost_tier_1_value }
+	}
+
+	character_modifier = {
+		domicile_monthly_gold_add = 0.5
+		domicile_monthly_gold_mult = 0.025
+	}
+
+	parameters = {
+		# estate_unlock_teach_governor_interaction = yes
+	}
+	
+	ai_value = {
+		value = 9
+		add = ai_building_domicile_main_upgrade_value
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_market.dds"
+		texture =  "gfx/interface/icons/domicile_building/domicile_building_market.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_construction_japanese_mask.png"
+	}
+}
+japanese_pleasure_house_accounting_02 = {
+	construction_time = @japanese_manor_internal_construction_time_tier_2
+	allowed_domicile_types = { japanese_manor }
+	slot_type = internal
+	previous_building = japanese_pleasure_house_accounting_01
+
+	can_construct = {
+		domicile ?= { has_domicile_building_or_higher = japanese_manor_main_02 }
+	}
+
+	cost = {
+		gold = { value = japanese_manor_internal_building_normal_cost_tier_2_value }
+	}
+
+	character_modifier = {
+		domicile_monthly_gold_mult = 0.025
+	}
+
+	parameters = {
+		# estate_unlock_teach_governor_interaction = yes
+	}
+
+	ai_value = {
+		value = 8
+		add = ai_building_domicile_main_upgrade_value
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_market.dds"
+		texture =  "gfx/interface/icons/domicile_building/domicile_building_market.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_construction_japanese_mask.png"
+	}
+}
+japanese_pleasure_house_accounting_03 = {
+	construction_time = @japanese_manor_internal_construction_time_tier_3
+	allowed_domicile_types = { japanese_manor }
+	slot_type = internal
+	previous_building = japanese_pleasure_house_accounting_02
+
+	can_construct = {
+		domicile ?= { has_domicile_building_or_higher = japanese_manor_main_03 }
+	}
+
+	cost = {
+		gold = { value = japanese_manor_internal_building_normal_cost_tier_3_value }
+	}
+
+	character_modifier = {
+		domicile_monthly_gold_mult = 0.025
+	}
+	
+	parameters = {
+		# estate_unlock_teach_governor_interaction = yes
+	}
+
+	ai_value = {
+		value = 7
+		add = ai_building_domicile_main_upgrade_value
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_market.dds"
+		texture =  "gfx/interface/icons/domicile_building/domicile_building_market.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_construction_japanese_mask.png"
+	}
+}
+japanese_pleasure_house_accounting_04 = {
+	construction_time = @japanese_manor_internal_construction_time_tier_4
+	allowed_domicile_types = { japanese_manor }
+	slot_type = internal
+	previous_building = japanese_pleasure_house_accounting_03
+
+	can_construct = {
+		domicile ?= { has_domicile_building_or_higher = japanese_manor_main_04 }
+	}
+
+	cost = {
+		gold = { value = japanese_manor_internal_building_normal_cost_tier_4_value }
+	}
+
+	character_modifier = {
+		domicile_monthly_gold_mult = 0.025
+	}
+	
+	parameters = {
+		# estate_unlock_teach_governor_interaction = yes
+	}
+
+	ai_value = {
+		value = 7
+		add = ai_building_domicile_main_upgrade_value
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_market.dds"
+		texture =  "gfx/interface/icons/domicile_building/domicile_building_market.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_construction_japanese_mask.png"
+	}
+}
+japanese_pleasure_house_accounting_05 = {
+	construction_time = @japanese_manor_internal_construction_time_tier_5
+	allowed_domicile_types = { japanese_manor }
+	slot_type = internal
+	previous_building = japanese_pleasure_house_accounting_04
+
+	can_construct = {
+		domicile ?= { has_domicile_building_or_higher = japanese_manor_main_05 }
+	}
+
+	cost = {
+		gold = { value = japanese_manor_internal_building_normal_cost_tier_5_value }
+	}
+
+	character_modifier = {
+		domicile_monthly_gold_mult = 0.025
+	}
+	
+	parameters = {
+		# estate_unlock_teach_governor_interaction = yes
+	}
+
+	ai_value = {
+		value = 7
+		add = ai_building_domicile_main_upgrade_value
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_market.dds"
+		texture =  "gfx/interface/icons/domicile_building/domicile_building_market.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_construction_japanese_mask.png"
+	}
+}
+japanese_pleasure_house_accounting_06 = {
+	construction_time = @japanese_manor_internal_construction_time_tier_6
+	allowed_domicile_types = { japanese_manor }
+	slot_type = internal
+	previous_building = japanese_pleasure_house_accounting_05
+
+	can_construct = {
+		domicile ?= { has_domicile_building_or_higher = japanese_manor_main_06 }
+	}
+
+	cost = {
+		gold = { value = japanese_manor_internal_building_normal_cost_tier_6_value }
+	}
+
+	character_modifier = {
+		domicile_monthly_gold_mult = 0.025
+	}
+	
+	parameters = {
+		# estate_unlock_teach_governor_interaction = yes
+	}
+	
+	ai_value = {
+		value = 7
+		add = ai_building_domicile_main_upgrade_value
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_market.dds"
+		texture =  "gfx/interface/icons/domicile_building/domicile_building_market.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_construction_japanese_mask.png"
+	}
+}
+
+japanese_pleasure_house_private_quarters_01 = {
+	construction_time = @japanese_manor_internal_construction_time_tier_1
+	allowed_domicile_types = { japanese_manor }
+	slot_type = internal
+	previous_building = japanese_pleasure_house_01
+
+	cost = {
+		gold = { value = japanese_manor_internal_building_normal_cost_tier_1_value }
+	}
+
+	character_modifier = {
+		owned_political_scheme_success_chance_growth_add = @japanese_manor_owned_scheme_success_growth_add
+		monthly_intrigue_lifestyle_xp_gain_mult = 0.025
+		domicile_monthly_gold_add = @japanese_manor_monthly_gold_add_1
+		enemy_political_scheme_success_chance_growth_add = @japanese_manor_enemy_scheme_success_growth_add
+	}
+
+	parameters = {
+		# estate_unlock_teach_governor_interaction = yes
+	}
+	
+	ai_value = {
+		value = 9
+		add = ai_building_domicile_main_upgrade_value
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/east_asian_guest_room.dds"
+		texture =  "gfx/interface/icons/domicile_building/east_asian_guest_room.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_construction_japanese_mask.png"
+	}
+}
+japanese_pleasure_house_private_quarters_02 = {
+	construction_time = @japanese_manor_internal_construction_time_tier_2
+	allowed_domicile_types = { japanese_manor }
+	slot_type = internal
+	previous_building = japanese_pleasure_house_private_quarters_01
+
+	can_construct = {
+		domicile ?= { has_domicile_building_or_higher = japanese_manor_main_02 }
+	}
+
+	cost = {
+		gold = { value = japanese_manor_internal_building_normal_cost_tier_2_value }
+	}
+
+	character_modifier = {
+		owned_political_scheme_success_chance_growth_add = @japanese_manor_owned_scheme_success_growth_add
+		monthly_intrigue_lifestyle_xp_gain_mult = 0.025
+		domicile_monthly_gold_add = @japanese_manor_monthly_gold_add_1
+	}
+
+	parameters = {
+		# estate_unlock_teach_governor_interaction = yes
+	}
+
+	ai_value = {
+		value = 8
+		add = ai_building_domicile_main_upgrade_value
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/east_asian_guest_room.dds"
+		texture =  "gfx/interface/icons/domicile_building/east_asian_guest_room.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_construction_japanese_mask.png"
+	}
+}
+japanese_pleasure_house_private_quarters_03 = {
+	construction_time = @japanese_manor_internal_construction_time_tier_3
+	allowed_domicile_types = { japanese_manor }
+	slot_type = internal
+	previous_building = japanese_pleasure_house_private_quarters_02
+
+	can_construct = {
+		domicile ?= { has_domicile_building_or_higher = japanese_manor_main_03 }
+	}
+
+	cost = {
+		gold = { value = japanese_manor_internal_building_normal_cost_tier_3_value }
+	}
+
+	character_modifier = {
+		owned_political_scheme_success_chance_growth_add = @japanese_manor_owned_scheme_success_growth_add
+		monthly_intrigue_lifestyle_xp_gain_mult = 0.025
+		domicile_monthly_gold_add = @japanese_manor_monthly_gold_add_1
+	}
+	
+	parameters = {
+		# estate_unlock_teach_governor_interaction = yes
+	}
+
+	ai_value = {
+		value = 7
+		add = ai_building_domicile_main_upgrade_value
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/east_asian_guest_room.dds"
+		texture =  "gfx/interface/icons/domicile_building/east_asian_guest_room.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_construction_japanese_mask.png"
+	}
+}
+japanese_pleasure_house_private_quarters_04 = {
+	construction_time = @japanese_manor_internal_construction_time_tier_4
+	allowed_domicile_types = { japanese_manor }
+	slot_type = internal
+	previous_building = japanese_pleasure_house_private_quarters_03
+
+	can_construct = {
+		domicile ?= { has_domicile_building_or_higher = japanese_manor_main_04 }
+	}
+
+	cost = {
+		gold = { value = japanese_manor_internal_building_normal_cost_tier_4_value }
+	}
+
+	character_modifier = {
+		owned_political_scheme_success_chance_growth_add = @japanese_manor_owned_scheme_success_growth_add
+		monthly_intrigue_lifestyle_xp_gain_mult = 0.025
+		domicile_monthly_gold_add = @japanese_manor_monthly_gold_add_1
+	}
+	
+	parameters = {
+		# estate_unlock_teach_governor_interaction = yes
+	}
+
+	ai_value = {
+		value = 7
+		add = ai_building_domicile_main_upgrade_value
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/east_asian_guest_room.dds"
+		texture =  "gfx/interface/icons/domicile_building/east_asian_guest_room.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_construction_japanese_mask.png"
+	}
+}
+japanese_pleasure_house_private_quarters_05 = {
+	construction_time = @japanese_manor_internal_construction_time_tier_5
+	allowed_domicile_types = { japanese_manor }
+	slot_type = internal
+	previous_building = japanese_pleasure_house_private_quarters_04
+
+	can_construct = {
+		domicile ?= { has_domicile_building_or_higher = japanese_manor_main_05 }
+	}
+
+	cost = {
+		gold = { value = japanese_manor_internal_building_normal_cost_tier_5_value }
+	}
+
+	character_modifier = {
+		owned_political_scheme_success_chance_growth_add = @japanese_manor_owned_scheme_success_growth_add
+		monthly_intrigue_lifestyle_xp_gain_mult = 0.025
+		domicile_monthly_gold_add = @japanese_manor_monthly_gold_add_1
+	}
+	
+	parameters = {
+		# estate_unlock_teach_governor_interaction = yes
+	}
+
+	ai_value = {
+		value = 7
+		add = ai_building_domicile_main_upgrade_value
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/east_asian_guest_room.dds"
+		texture =  "gfx/interface/icons/domicile_building/east_asian_guest_room.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_construction_japanese_mask.png"
+	}
+}
+japanese_pleasure_house_private_quarters_06 = {
+	construction_time = @japanese_manor_internal_construction_time_tier_6
+	allowed_domicile_types = { japanese_manor }
+	slot_type = internal
+	previous_building = japanese_pleasure_house_private_quarters_05
+
+	can_construct = {
+		domicile ?= { has_domicile_building_or_higher = japanese_manor_main_06 }
+	}
+
+	cost = {
+		gold = { value = japanese_manor_internal_building_normal_cost_tier_6_value }
+	}
+
+	character_modifier = {
+		owned_political_scheme_success_chance_growth_add = @japanese_manor_owned_scheme_success_growth_add
+		monthly_intrigue_lifestyle_xp_gain_mult = 0.025
+		domicile_monthly_gold_add = @japanese_manor_monthly_gold_add_1
+	}
+	
+	parameters = {
+		# estate_unlock_teach_governor_interaction = yes
+	}
+	
+	ai_value = {
+		value = 7
+		add = ai_building_domicile_main_upgrade_value
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/east_asian_guest_room.dds"
+		texture =  "gfx/interface/icons/domicile_building/east_asian_guest_room.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_construction_japanese_mask.png"
+	}
+}

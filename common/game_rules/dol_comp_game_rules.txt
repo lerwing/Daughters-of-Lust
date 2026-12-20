@@ -1,0 +1,46 @@
+﻿cdol_mm_comp_check = { # Medieval Matriarchs
+	default = cdol_mm_comp_check_no
+	categories = { tweaks cdol cdol_compat }
+	cdol_mm_comp_check_no = {}
+	cdol_mm_comp_check_yes = {}
+}
+
+cdol_sd2_comp_check = { # Sappho's Daughter II
+	default = cdol_sd2_comp_check_no
+	categories = { tweaks cdol cdol_compat }
+	cdol_sd2_comp_check_no = {}
+	cdol_sd2_comp_check_yes = {}
+}
+
+# cdol_histblood_comp_check = { # Historical Bloodlines
+	# default = cdol_histblood_comp_check_no
+	# categories = { tweaks cdol cdol_compat }
+	# cdol_histblood_comp_check_no = {}
+	# cdol_histblood_comp_check_yes = {}
+# }
+
+building_religion_restrictions = {
+	default = building_no_religion_restrictions_enabled
+	building_no_religion_restrictions_enabled = {}
+	building_no_religion_restrictions_disabled = {}
+}
+
+building_tech_restrictions = {
+	default = building_no_tech_restrictions_enabled
+	building_no_tech_restrictions_enabled = {}
+	building_no_tech_restrictions_disabled = {}
+}
+
+cdol_expedition_site_locs_setting = {
+	default = cdol_expedition_site_locs_setting_vanilla
+	categories = { tweaks cdol cdol_rne cdol_compat }	
+	cdol_expedition_site_locs_setting_vanilla = {}	
+	cdol_expedition_site_locs_setting_ate = {}	
+	cdol_expedition_site_locs_setting_agot = {}	
+	cdol_expedition_site_locs_setting_lotr = {}	
+	cdol_expedition_site_locs_setting_warcraft = {}	
+	cdol_expedition_site_locs_setting_calradian = {}	
+	cdol_expedition_site_locs_setting_shogunate = {}
+	cdol_expedition_site_locs_setting_godherja = {}	
+	cdol_expedition_site_locs_setting_ek2 = {}
+}

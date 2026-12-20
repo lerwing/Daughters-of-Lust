@@ -1,0 +1,266 @@
+﻿dol_ntls_splitting_image = {
+    category = interaction_category_hostile
+	interface_priority = 10
+    
+    icon = dol_ntls_fox_interactions
+    cooldown = { years = 5 }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:actor = scope:recipient }
+                desc = dol_ntls_splitting_image_revert_desc
+            }
+            desc = dol_ntls_splitting_image_desc
+        }
+    }
+
+    name = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:actor = scope:recipient }
+                desc = dol_ntls_splitting_image_revert
+            }
+            desc = dol_ntls_splitting_image
+        }
+    }
+    use_diplomatic_range = yes
+
+    is_shown = {
+        scope:actor = {
+            dol_ntls_is_fox_spirit_trigger = yes
+            has_perk = kitsune_left_7_perk
+        }
+        scope:recipient = {
+            is_female = yes
+            OR = {
+                dol_ntls_is_fox_spirit_trigger = no
+                this = scope:actor
+            }
+            #is_adult = yes
+        }
+    }
+
+    is_valid_showing_failures_only = {
+        trigger_if = {
+            limit = { NOT = { scope:actor = scope:recipient } } 
+            cdol_recent_succubus_sex_partner_is_recipient_trigger = yes
+        }
+        scope:actor = {
+            dol_ntls_has_essence_trigger = {
+                VALUE = 50
+            }
+        }
+        # scope:recipient = {
+            # NOT = {
+                # scope:actor = {
+                    # is_target_in_variable_list = {
+                        # name = skinwalker_targets
+                        # target = prev
+                    # }
+                # }
+            # }
+        # }
+    }
+
+    on_accept = {
+        scope:actor = {
+            dol_ntls_change_essence_effect = { VALUE = -50 }
+            send_interface_toast = {
+                title = dol_ntls_splitting_image_notification
+                left_icon = scope:actor
+                right_icon = scope:recipient
+                # Create a clone carrying the original image so that we can revert.
+                if = {
+                    limit = { NOT = { exists = var:OG_appearance } }
+                    create_character = {
+                        age = 20 # Just in case the succubus is too old
+                        dynasty = none
+                        random_traits = no
+                        gender = female
+                        intrigue = 0
+                        martial = 0
+                        diplomacy = 0
+                        stewardship = 0
+                        learning = 0
+                        culture = scope:actor.culture
+                        faith = scope:actor.faith
+                        location = scope:actor.location
+                        save_scope_as = dummy_succubus
+                    }        
+                    hidden_effect = {
+                        scope:dummy_succubus = {
+                            copy_inheritable_appearance_from = scope:actor
+                        }
+                    }
+                    set_variable = {
+                        name = OG_appearance
+                        value = scope:dummy_succubus
+                    }
+                    scope:dummy_succubus = { silent_disappearance_effect = yes }
+                }
+                if = {
+                    limit = { NOT = { scope:actor = scope:recipient } }
+                    copy_inheritable_appearance_from = scope:recipient
+                    add_character_modifier = {
+                        modifier = dol_ntls_copy_appearance
+                        months = 6
+                    }
+                }
+                else = {
+                    custom_tooltip = {
+                        text = dol_ntls_splitting_image_notification_reverted
+                        copy_inheritable_appearance_from = var:OG_appearance
+                        remove_character_modifier = dol_ntls_copy_appearance
+                    }
+                }
+            }
+            cdol_drain_stress_impact_effect = {
+                VICTIM = scope:recipient
+            }
+            # cdol_add_suspicion_effect = yes
+            hidden_effect = {
+                cdol_on_ability_milk_production_effect = yes 
+                trigger_event = {
+                    id = dol_ntls.0111
+                    months = 6
+                }
+            }
+        }
+    }
+
+    auto_accept = yes
+
+    is_available = {
+        dol_ntls_is_fox_spirit_trigger = yes
+        trigger_if = {
+            limit = { is_ai = yes }
+            has_perk = kitsune_left_7_perk
+            dol_ntls_has_essence_trigger = {
+                VALUE = 50
+            }
+            NOT = { has_trait = just }
+        }
+    }
+
+    ai_will_do = {
+        # They shouldn't always do this.
+        base = -25
+
+        # Obvious factor.
+        opinion_modifier = {
+            opinion_target = scope:recipient
+            multiplier = -1
+        }
+        ai_value_modifier = { ai_honor = -1 }
+        # Traits.
+        ## Disloyal.
+        modifier = {
+            add = 100
+            has_trait = disloyal
+        }
+        ## Ambitious.
+        modifier = {
+            add = 75
+            has_trait = ambitious
+        }
+        ## Arrogant.
+        modifier = {
+            add = 25
+            has_trait = arrogant
+        }
+        ## Fickle.
+        modifier = {
+            add = 25
+            has_trait = fickle
+        }
+        ## Callous.
+        modifier = {
+            add = 25
+            has_trait = callous
+        }
+        ## Compassionate.
+        modifier = {
+            add = -50
+            has_trait = compassionate
+        }
+        ## Humble.
+        modifier = {
+            add = -50
+            has_trait = humble
+        }
+        ## Content.
+        modifier = {
+            add = -100
+            has_trait = content
+        }
+        ## Loyal.
+        modifier = {
+            add = -300
+            has_trait = loyal
+        }
+    }
+
+    ai_targets = {
+        ai_recipients = liege
+    }
+    ai_targets = {
+        ai_recipients = vassals
+        ai_recipients = peer_vassals
+        chance = 1
+    }
+    ai_targets = {
+        ai_recipients = courtiers
+        ai_recipients = guests
+        # Friends, wards, etc.
+        ai_recipients = scripted_relations
+        chance = 1
+    }
+
+    ai_frequency = 5
+}
+
+cdol_toggle_fox_ear_interaction = {
+    category = interaction_category_diplomacy
+    interface_priority = 0
+    
+    name = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    scope:actor = {
+                        has_character_flag = fox_features_suppressed
+                    }
+                }
+                desc = cdol_toggle_fox_ear_interaction_enabled
+            }
+            desc = cdol_toggle_fox_ear_interaction_disabled
+        }
+    }
+
+    desc = cdol_toggle_fox_ear_interaction_desc
+    ignores_pending_interaction_block = yes
+
+    is_shown = {
+        scope:recipient = scope:actor
+        scope:actor = { has_trait = dol_ntls_fox_spirit }
+    }
+
+    on_accept = {
+        scope:actor = {
+            if = {
+                limit = { 
+                    has_character_flag = fox_features_suppressed
+                }
+                remove_character_flag = fox_features_suppressed
+                debug_log = "fox_features_suppressed removed"
+            }
+            else = {
+                add_character_flag = fox_features_suppressed
+                debug_log = "fox_features_suppressed added"
+            }
+        }
+    }
+
+    auto_accept = yes
+}
+

@@ -1,0 +1,2253 @@
+﻿namespace = ars_goetia_outcome
+# Prep event
+ars_goetia_outcome.0001 = {
+	hidden = yes
+
+	immediate = {
+		add_character_flag = { #Only resolve one abduction in the same day
+			flag = is_in_event_ars_goetia_outcome_0001
+			days = 1
+		}
+		trigger_event = ars_goetia_outcome.1000
+	}	
+}
+
+# Ongoing - spend power to increase chance
+ars_goetia_outcome.0101 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = ars_goetia_outcome.0101.title
+	desc = ars_goetia_outcome.0101.desc
+
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	theme = cdol_demonology
+	widget = {
+		gui = "event_window_widget_scheme"
+		container = "custom_widgets_container"
+	}
+
+	trigger = {
+		scope:scheme = {
+			scheme_agent_charges < opportunity_cap_value
+		}
+        cdol_has_sexual_power_trigger = { # Value for the scheme
+            VALUE = 30
+        }
+	}	
+
+	option = { # Get advantages
+		name = ars_goetia_outcome.0101.a
+		scope:scheme = {
+			change_opportunities = 1
+		}
+        cdol_lose_sexual_power_effect = {
+            VALUE = 30
+        }
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_rationality = 0.5
+				ai_vengefulness = 0.25
+			}
+		}
+	}
+
+	option = { #Focus on scheme
+		name = ars_goetia_outcome.0101.b
+		scope:scheme = {
+			add_scheme_modifier = {
+				type = scheme_apa_positive_0061_modifier
+				years = 10
+			}
+		}
+        cdol_lose_sexual_power_effect = {
+            VALUE = 30
+        }
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_rationality = 0.5
+				ai_vengefulness = 0.25
+			}
+		}
+	}	
+
+	option = { # No need
+		name = ars_goetia_outcome.0101.c
+		ai_chance = {
+			base = 150
+		}
+	}	
+}
+
+# Outcome - Ready or not?
+ars_goetia_outcome.1000 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = ars_goetia_outcome.1000.title
+	desc = ars_goetia_outcome.1000.desc
+	left_portrait = {
+		character = scope:target
+		animation = personality_zealous
+	}
+	theme = cdol_demonology
+
+	widget = {
+		gui = "event_window_widget_scheme"
+		container = "custom_widgets_container"
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	option = {
+		name = ars_goetia_outcome.1000.a
+		remove_short_term_gold = minor_gold_value
+		ars_goetia_outcome_roll_effect = yes
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = {
+		name = ars_goetia_outcome.1000.b
+		custom_tooltip = do_not_execute_ars_goetia_tooltip
+
+		scope:scheme = {
+			reset_failed_scheme_effect = yes
+		}
+
+		ai_chance = {
+			base = 0
+		}
+		stress_impact = {
+			impatient = medium_stress_impact_gain
+			stubborn = medium_stress_impact_gain
+		}
+	}
+}
+
+# Successful conjuration
+ars_goetia_outcome.1001 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = ars_goetia_outcome.1001.title
+	desc = ars_goetia_outcome.1001.desc
+
+	left_portrait = {
+		character = scope:target
+		animation = personality_zealous
+	}
+	right_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+	theme = cdol_demonology
+
+	immediate = {
+		scope:target = {
+			save_scope_as = demon_possessed
+			add_trait = cdol_ars_goetia
+			custom_tooltip = {
+				text = cdol_ars_goetia_will_summon_random_demon
+				random_list = {	
+					10 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_bael } }
+						add_character_flag = cdol_possessed_demon_bael 
+						set_global_variable = {
+							name = cdol_possessed_demon_bael 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 100
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_agares } }
+						add_character_flag = cdol_possessed_demon_agares 
+						set_global_variable = {
+							name = cdol_possessed_demon_agares 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 80
+						}
+					}
+					90 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_vassago } }
+						add_character_flag = cdol_possessed_demon_vassago 
+						set_global_variable = {
+							name = cdol_possessed_demon_vassago 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 60
+						}
+					}
+					120 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_samigina } }
+						add_character_flag = cdol_possessed_demon_samigina 
+						set_global_variable = {
+							name = cdol_possessed_demon_samigina 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 40
+						}
+					}
+					200 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_marbas } }
+						add_character_flag = cdol_possessed_demon_marbas 
+						set_global_variable = {
+							name = cdol_possessed_demon_marbas 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 0
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_valefor } }
+						add_character_flag = cdol_possessed_demon_valefor 
+						set_global_variable = {
+							name = cdol_possessed_demon_valefor 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 80
+						}
+					}
+					120 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_amon } }
+						add_character_flag = cdol_possessed_demon_amon 
+						set_global_variable = {
+							name = cdol_possessed_demon_amon 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 40
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_barbatos } }
+						add_character_flag = cdol_possessed_demon_barbatos 
+						set_global_variable = {
+							name = cdol_possessed_demon_barbatos 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 80
+						}
+					}
+					10 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_paimon } }
+						add_character_flag = cdol_possessed_demon_paimon 
+						set_global_variable = {
+							name = cdol_possessed_demon_paimon 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 100
+						}
+					}
+					200 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_buer } }
+						add_character_flag = cdol_possessed_demon_buer 
+						set_global_variable = {
+							name = cdol_possessed_demon_buer 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 0
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_gusion } }
+						add_character_flag = cdol_possessed_demon_gusion 
+						set_global_variable = {
+							name = cdol_possessed_demon_gusion 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 80
+						}
+					}
+					90 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_sitri } }
+						add_character_flag = cdol_possessed_demon_sitri 
+						set_global_variable = {
+							name = cdol_possessed_demon_sitri 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 60
+						}
+					}
+					10 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_byleth } }
+						add_character_flag = cdol_possessed_demon_byleth 
+						set_global_variable = {
+							name = cdol_possessed_demon_byleth 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 100
+						}
+					}
+					120 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_leraie } }
+						add_character_flag = cdol_possessed_demon_leraie 
+						set_global_variable = {
+							name = cdol_possessed_demon_leraie 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 40
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_eligos } }
+						add_character_flag = cdol_possessed_demon_eligos 
+						set_global_variable = {
+							name = cdol_possessed_demon_eligos 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 80
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_zepar } }
+						add_character_flag = cdol_possessed_demon_zepar 
+						set_global_variable = {
+							name = cdol_possessed_demon_zepar 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 80
+						}
+					}
+					200 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_botis } }
+						add_character_flag = cdol_possessed_demon_botis 
+						set_global_variable = {
+							name = cdol_possessed_demon_botis 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 0
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_bathin } }
+						add_character_flag = cdol_possessed_demon_bathin 
+						set_global_variable = {
+							name = cdol_possessed_demon_bathin 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 80
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_sallos } }
+						add_character_flag = cdol_possessed_demon_sallos 
+						set_global_variable = {
+							name = cdol_possessed_demon_sallos 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 80
+						}
+					}
+					10 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_purson } }
+						add_character_flag = cdol_possessed_demon_purson 
+						set_global_variable = {
+							name = cdol_possessed_demon_purson 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 100
+						}
+					}
+					200 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_marax } }
+						add_character_flag = cdol_possessed_demon_marax 
+						set_global_variable = {
+							name = cdol_possessed_demon_marax 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 0
+						}
+					}
+					90 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_ipos } }
+						add_character_flag = cdol_possessed_demon_ipos 
+						set_global_variable = {
+							name = cdol_possessed_demon_ipos 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 60
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_aim } }
+						add_character_flag = cdol_possessed_demon_aim 
+						set_global_variable = {
+							name = cdol_possessed_demon_aim 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 80
+						}
+					}
+					120 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_naberius } }
+						add_character_flag = cdol_possessed_demon_naberius 
+						set_global_variable = {
+							name = cdol_possessed_demon_naberius 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 40
+						}
+					}
+					200 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_glasya_labolas } }
+						add_character_flag = cdol_possessed_demon_glasya_labolas 
+						set_global_variable = {
+							name = cdol_possessed_demon_glasya_labolas 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 0
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_bune } }
+						add_character_flag = cdol_possessed_demon_bune 
+						set_global_variable = {
+							name = cdol_possessed_demon_bune 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 80
+						}
+					}
+					120 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_ronove } }
+						add_character_flag = cdol_possessed_demon_ronove 
+						set_global_variable = {
+							name = cdol_possessed_demon_ronove 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 40
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_berith } }
+						add_character_flag = cdol_possessed_demon_berith 
+						set_global_variable = {
+							name = cdol_possessed_demon_berith 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 80
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_astaroth } }
+						add_character_flag = cdol_possessed_demon_astaroth 
+						set_global_variable = {
+							name = cdol_possessed_demon_astaroth 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 80
+						}
+					}
+					120 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_forneus } }
+						add_character_flag = cdol_possessed_demon_forneus 
+						set_global_variable = {
+							name = cdol_possessed_demon_forneus 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 40
+						}
+					}
+					200 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_foras } }
+						add_character_flag = cdol_possessed_demon_foras 
+						set_global_variable = {
+							name = cdol_possessed_demon_foras 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 0
+						}
+					}
+					10 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_asmodeus } }
+						add_character_flag = cdol_possessed_demon_asmodeus 
+						set_global_variable = {
+							name = cdol_possessed_demon_asmodeus 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 100
+						}
+					}
+					90 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_gaap } }
+						add_character_flag = cdol_possessed_demon_gaap 
+						set_global_variable = {
+							name = cdol_possessed_demon_gaap 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 60
+						}
+					}
+					150 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_furfur } }
+						add_character_flag = cdol_possessed_demon_furfur 
+						set_global_variable = {
+							name = cdol_possessed_demon_furfur 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 20
+						}
+					}
+					120 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_marchosias } }
+						add_character_flag = cdol_possessed_demon_marchosias 
+						set_global_variable = {
+							name = cdol_possessed_demon_marchosias 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 40
+						}
+					}
+					90 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_stolas } }
+						add_character_flag = cdol_possessed_demon_stolas 
+						set_global_variable = {
+							name = cdol_possessed_demon_stolas 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 60
+						}
+					}
+					120 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_phenex } }
+						add_character_flag = cdol_possessed_demon_phenex 
+						set_global_variable = {
+							name = cdol_possessed_demon_phenex 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 40
+						}
+					}
+					150 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_halphas } }
+						add_character_flag = cdol_possessed_demon_halphas 
+						set_global_variable = {
+							name = cdol_possessed_demon_halphas 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 20
+						}
+					}
+					200 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_malphas } }
+						add_character_flag = cdol_possessed_demon_malphas 
+						set_global_variable = {
+							name = cdol_possessed_demon_malphas 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 0
+						}
+					}
+					150 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_raum } }
+						add_character_flag = cdol_possessed_demon_raum 
+						set_global_variable = {
+							name = cdol_possessed_demon_raum 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 20
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_focalor } }
+						add_character_flag = cdol_possessed_demon_focalor 
+						set_global_variable = {
+							name = cdol_possessed_demon_focalor 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 80
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_vepar } }
+						add_character_flag = cdol_possessed_demon_vepar 
+						set_global_variable = {
+							name = cdol_possessed_demon_vepar 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 80
+						}
+					}
+					120 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_sabnac } }
+						add_character_flag = cdol_possessed_demon_sabnac 
+						set_global_variable = {
+							name = cdol_possessed_demon_sabnac 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 40
+						}
+					}
+					120 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_shax } }
+						add_character_flag = cdol_possessed_demon_shax 
+						set_global_variable = {
+							name = cdol_possessed_demon_shax 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 40
+						}
+					}
+					10 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_vine } }
+						add_character_flag = cdol_possessed_demon_vine 
+						set_global_variable = {
+							name = cdol_possessed_demon_vine 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 100
+						}
+					}
+					150 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_bifrons } }
+						add_character_flag = cdol_possessed_demon_bifrons 
+						set_global_variable = {
+							name = cdol_possessed_demon_bifrons 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 20
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_vual } }
+						add_character_flag = cdol_possessed_demon_vual 
+						set_global_variable = {
+							name = cdol_possessed_demon_vual 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 80
+						}
+					}
+					200 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_haagenti } }
+						add_character_flag = cdol_possessed_demon_haagenti 
+						set_global_variable = {
+							name = cdol_possessed_demon_haagenti 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 0
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_crocell } }
+						add_character_flag = cdol_possessed_demon_crocell 
+						set_global_variable = {
+							name = cdol_possessed_demon_crocell 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 80
+						}
+					}
+					150 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_furcas } }
+						add_character_flag = cdol_possessed_demon_furcas 
+						set_global_variable = {
+							name = cdol_possessed_demon_furcas 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 20
+						}
+					}
+					10 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_balam } }
+						add_character_flag = cdol_possessed_demon_balam 
+						set_global_variable = {
+							name = cdol_possessed_demon_balam 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 100
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_alloces } }
+						add_character_flag = cdol_possessed_demon_alloces 
+						set_global_variable = {
+							name = cdol_possessed_demon_alloces 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 80
+						}
+					}
+					200 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_camio } }
+						add_character_flag = cdol_possessed_demon_camio 
+						set_global_variable = {
+							name = cdol_possessed_demon_camio 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 0
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_murmur } }
+						add_character_flag = cdol_possessed_demon_murmur 
+						set_global_variable = {
+							name = cdol_possessed_demon_murmur 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 80
+						}
+					}
+					90 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_orobas } }
+						add_character_flag = cdol_possessed_demon_orobas 
+						set_global_variable = {
+							name = cdol_possessed_demon_orobas 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 60
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_gremory } }
+						add_character_flag = cdol_possessed_demon_gremory 
+						set_global_variable = {
+							name = cdol_possessed_demon_gremory 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 80
+						}
+					}
+					200 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_ose } }
+						add_character_flag = cdol_possessed_demon_ose 
+						set_global_variable = {
+							name = cdol_possessed_demon_ose 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 0
+						}
+					}
+					200 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_amy } }
+						add_character_flag = cdol_possessed_demon_amy 
+						set_global_variable = {
+							name = cdol_possessed_demon_amy 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 0
+						}
+					}
+					120 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_orias } }
+						add_character_flag = cdol_possessed_demon_orias 
+						set_global_variable = {
+							name = cdol_possessed_demon_orias 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 40
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_vapula } }
+						add_character_flag = cdol_possessed_demon_vapula 
+						set_global_variable = {
+							name = cdol_possessed_demon_vapula 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 80
+						}
+					}
+					10 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_zagan } }
+						add_character_flag = cdol_possessed_demon_zagan 
+						set_global_variable = {
+							name = cdol_possessed_demon_zagan 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 100
+						}
+					}
+					200 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_valac } }
+						add_character_flag = cdol_possessed_demon_valac 
+						set_global_variable = {
+							name = cdol_possessed_demon_valac 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 0
+						}
+					}
+					120 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_andras } }
+						add_character_flag = cdol_possessed_demon_andras 
+						set_global_variable = {
+							name = cdol_possessed_demon_andras 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 40
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_haures } }
+						add_character_flag = cdol_possessed_demon_haures 
+						set_global_variable = {
+							name = cdol_possessed_demon_haures 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 80
+						}
+					}
+					120 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_andrealphus } }
+						add_character_flag = cdol_possessed_demon_andrealphus 
+						set_global_variable = {
+							name = cdol_possessed_demon_andrealphus 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 40
+						}
+					}
+					120 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_cimeies } }
+						add_character_flag = cdol_possessed_demon_cimeies 
+						set_global_variable = {
+							name = cdol_possessed_demon_cimeies 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 40
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_amdusias } }
+						add_character_flag = cdol_possessed_demon_amdusias 
+						set_global_variable = {
+							name = cdol_possessed_demon_amdusias 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 80
+						}
+					}
+					10 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_belial } }
+						add_character_flag = cdol_possessed_demon_belial 
+						set_global_variable = {
+							name = cdol_possessed_demon_belial 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 100
+						}
+					}
+					120 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_decarabia } }
+						add_character_flag = cdol_possessed_demon_decarabia 
+						set_global_variable = {
+							name = cdol_possessed_demon_decarabia 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 40
+						}
+					}
+					90 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_seir } }
+						add_character_flag = cdol_possessed_demon_seir 
+						set_global_variable = {
+							name = cdol_possessed_demon_seir 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 60
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_dantalion } }
+						add_character_flag = cdol_possessed_demon_dantalion 
+						set_global_variable = {
+							name = cdol_possessed_demon_dantalion 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 80
+						}
+					}
+					150 = {
+						trigger = { NOT = { has_global_variable = cdol_possessed_demon_andromalius } }
+						add_character_flag = cdol_possessed_demon_andromalius 
+						set_global_variable = {
+							name = cdol_possessed_demon_andromalius 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 20
+						}
+					}
+					1 = {
+						trigger = { 
+							NOT = { has_global_variable = cdol_possessed_demon_lilith } 
+							is_female = yes
+						}
+						add_character_flag = cdol_possessed_demon_lilith 
+						set_global_variable = {
+							name = cdol_possessed_demon_lilith 
+							value = scope:target
+						}
+						add_trait_xp = {
+							trait = cdol_ars_goetia
+							value = 100
+						}
+					}
+				}	
+				add_character_modifier = ignores_gender_army_rules
+			}
+		}		
+		hidden_effect = { # Add xp for sorceress track
+			if = {
+				limit = { has_trait = cdol_succubus }
+				random_list = {
+					5 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 6
+						} 
+					}
+					65 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 4
+						} 
+					}
+					30 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 2
+						} 
+					}
+				}
+			}
+			if = { 
+				limit = { any_secret = { secret_type = cdol_secret_succubus } }
+				change_variable = { # Count, to increment track xp when trait is finally revealed
+					name = cdol_sorceress_count
+					add = 1
+				}
+			}
+		}
+	}
+
+	option = {
+		name = ars_goetia_outcome.1001.a
+		root = { add_courtier = scope:target }
+		# Reused the vanilla effect since it does the job.
+		successful_abduct_outcome_event_option_effect = yes 
+		set_global_variable = {
+			name = num_goetia_demon_summoned
+			value = {
+				value = global_var:num_goetia_demon_summoned
+				add = 1
+			}
+		}
+	}
+
+	after = {
+		trigger_event = { # The demon demands sacrifice.
+			id = ars_goetia_outcome.2100
+			years = 1
+			delayed = yes
+		}
+	}
+}
+
+# Failed conjuration
+ars_goetia_outcome.1002 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = ars_goetia_outcome.1002.title
+	desc = ars_goetia_outcome.1002.desc
+
+	left_portrait = {
+		character = scope:target
+		animation = worry
+	}
+	right_portrait = {
+		character = root
+		animation = anger
+	}
+	theme = cdol_demonology
+
+
+	option = { # Abandon scheme
+		name = ars_goetia_outcome.1002.a
+		scope:scheme = {
+			end_scheme = yes
+		}
+		stress_impact = {
+			stubborn = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = { # Try again!
+		name = ars_goetia_outcome.1002.b
+		play_music_cue = "mx_cue_stress"
+		custom_tooltip = restart_scheme_tt
+
+		scope:scheme = {
+			reset_failed_scheme_effect = yes
+		}
+
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 200
+				has_trait = stubborn
+			}
+		}
+	}	
+}
+
+# Rank ascension
+ars_goetia_outcome.1010 = {
+	type = character_event
+
+	hidden = yes
+
+	immediate = {
+		#SUCCESS ROLL
+		random = {
+			chance = scope:scheme.scheme_success_chance
+			
+			save_scope_value_as = { 
+				name = scheme_successful
+				value = flag:success
+			}
+			mandala_trickster_increment_successful_schemes_effect = yes
+		}
+		#Set Failure flag.
+		if = {
+			limit = {
+				NOT = { exists = scope:scheme_successful }
+			}
+			save_scope_value_as = {  #Regular failure
+				name = scheme_failed
+				value = flag:failed
+			}
+		}
+
+		if = {
+			limit = {
+				exists = scope:scheme_successful
+				scope:scheme_successful = flag:success
+			}
+			trigger_event = {
+				id = ars_goetia_outcome.1011
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					exists = scope:scheme_failed
+					scope:scheme_failed = flag:failed
+				}
+				trigger_event = {
+					id = ars_goetia_outcome.1012
+				}
+			}
+		}
+	}
+}
+
+ars_goetia_outcome.1011 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = ars_goetia_outcomes.1011.t
+	desc = ars_goetia_outcomes.1011.desc
+	theme = cdol_succubus
+	override_background = {
+		reference = sitting_room
+	}
+	left_portrait = {
+		character = scope:target
+		animation = admiration
+	}
+	right_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+	immediate = {
+		scope:target = {
+			switch = {
+				trigger = has_trait
+				cdol_ars_goetia = {
+					add_trait_xp = {
+						trait = cdol_ars_goetia
+						value = 20
+					}
+				}
+				cdol_djinn = {
+					add_trait_xp = {
+						trait = cdol_djinn
+						value = 20
+					}
+				}
+				cdol_yakshi = {
+					add_trait_xp = {
+						trait = cdol_yakshi
+						value = 20
+					}
+				}
+				cdol_demon_generic = {
+					add_trait_xp = {
+						trait = cdol_demon_generic
+						value = 20
+					}
+				}
+			}
+		}
+		hidden_effect = { # Add xp for sorceress track
+			if = {
+				limit = { has_trait = cdol_succubus }
+				random_list = {
+					5 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 4
+						} 
+					}
+					65 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 2
+						} 
+					}
+					30 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 1
+						} 
+					}
+				}
+			}
+			if = { 
+				limit = { any_secret = { secret_type = cdol_secret_succubus } }
+				change_variable = { # Count, to increment track xp when trait is finally revealed
+					name = cdol_sorceress_count
+					add = 1
+				}
+			}
+		}
+	}
+
+	#Great!
+	option = {
+		name = ars_goetia_outcomes.1011.a
+
+		scope:scheme = {
+			end_scheme = yes
+		}
+	}
+}
+
+ars_goetia_outcome.1012 = { 
+	type = character_event
+	content_source = dlc_CDOL
+	title = ars_goetia_outcomes.1012.t
+	desc = ars_goetia_outcomes.1012.desc
+	theme = cdol_succubus
+	override_background = {
+		reference = sitting_room
+	}
+	left_portrait = {
+		character = scope:target
+		animation = sadness
+	}
+
+	immediate = {
+		scope:target = {
+			add_stress = massive_stress_gain 
+		}
+	}
+	
+	option = {
+		name = ars_goetia_outcomes.1012.a
+
+		scope:scheme = {
+			end_scheme = yes
+		}
+	}
+
+	option = {
+		name = ars_goetia_outcomes.1012.b
+		show_as_tooltip = {
+			start_scheme = {
+				type = demonology_ascension
+				target_character = scope:target
+			}
+		}
+		hidden_effect = {
+			scope:scheme = {
+				# Track how many times we've restarted, so we can reset progress.
+				increment_variable_effect = {
+					VAR = scheme_reset_to_zero_value
+					VAL = scheme_success_chance
+				}
+				# Reset our scheme.
+				reset_failed_scheme_effect = yes
+			}
+		}
+	}
+}
+
+ars_goetia_outcome.2000 = {
+	hidden = yes
+
+	trigger = {
+		has_trait = cdol_ars_goetia
+	}
+	
+	immediate = {
+		send_interface_message = {
+			type = cdol_ars_goetia_demonic_paralysis
+			right_icon = this
+			add_stress = {
+				value = minor_stress_impact_loss 	
+				multiply = -1
+				if = {
+					limit = {
+						has_trait_xp = {
+							trait = cdol_ars_goetia
+							value >= 20
+						}
+					}
+					multiply = 2
+				}
+				if = {
+					limit = {
+						has_trait_xp = {
+							trait = cdol_ars_goetia
+							value >= 40
+						}
+					}
+					multiply = 1.6
+				}
+				if = {
+					limit = {
+						has_trait_xp = {
+							trait = cdol_ars_goetia
+							value >= 60
+						}
+					}
+					multiply = 1.2
+				}
+				if = {
+					limit = {
+						has_trait_xp = {
+							trait = cdol_ars_goetia
+							value >= 80
+						}
+					}
+					multiply = 0.8
+				}
+				if = {
+					limit = {
+						has_trait_xp = {
+							trait = cdol_ars_goetia
+							value >= 100
+						}
+					}
+					multiply = 0.4
+				}
+			}
+		}
+	}	
+}
+
+# Demon connection is tenuous and demands sacrifice or it will fuck with the host - direct follow-up from summon ver
+ars_goetia_outcome.2100 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = ars_goetia_outcome.2100.title
+	desc = ars_goetia_outcome.2100.desc
+
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	lower_center_portrait = scope:sacrifice
+	right_portrait = {
+		character = scope:demon_possessed
+		animation = personality_zealous
+	}	
+	theme = cdol_demonology
+
+	trigger = {
+		OR = {
+			any_vassal = {
+				has_trait = cdol_ars_goetia
+				NOT = { has_character_flag = recently_appeased_demon }
+			}
+			any_courtier = {
+				has_trait = cdol_ars_goetia
+				NOT = { has_character_flag = recently_appeased_demon }
+			}
+			any_knight = {
+				has_trait = cdol_ars_goetia
+				NOT = { has_character_flag = recently_appeased_demon }
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { exists = scope:demon_possessed }
+			}
+			every_vassal = {
+				limit = { has_trait = cdol_ars_goetia }
+				add_to_list = demon_list
+			}
+			every_courtier = {
+				limit = { has_trait = cdol_ars_goetia }
+				add_to_list = demon_list
+			}
+			every_knight = {
+				limit = { has_trait = cdol_ars_goetia }
+				add_to_list = demon_list
+			}
+			random_in_list = {
+				list = demon_list
+				save_scope_as = demon_possessed
+			}			
+		}
+		if = {
+			limit = {
+				any_courtier = { 
+					is_female = yes
+					sexyele_is_virgin_trigger = yes 
+					is_adult = yes
+				}
+			}
+			random_courtier = {
+				limit = {
+					is_female = yes
+					sexyele_is_virgin_trigger = yes 	
+					is_adult = yes				
+				}
+				save_scope_as = sacrifice
+			}
+		}
+	}
+
+	option = { # Perform an animal sacrifice (by paying money)
+		name = ars_goetia_outcome.2100.a
+		trigger = { gold >= major_gold_value }
+		remove_short_term_gold = major_gold_value
+		scope:demon_possessed = {
+			add_character_flag = {
+				flag = recently_appeased_demon
+				years = 5
+			}
+		}
+	}
+
+	option = { # Sacrifice a virgin (if there is one)
+		name = ars_goetia_outcome.2100.b
+		trigger = { exists = scope:sacrifice }
+		scope:sacrifice = {
+			death = natural
+		}
+		scope:demon_possessed = {
+			add_character_flag = {
+				flag = recently_appeased_demon
+				years = 5
+			}
+		}
+	}
+
+	option = { # Infuse Sexual Power
+		name = ars_goetia_outcome.2100.c
+		trigger = { 
+			cdol_is_succubus_trigger = yes 
+            has_variable = cdol_sexual_power
+			var:cdol_sexual_power > 30
+		}
+		cdol_lose_sexual_power_effect = {
+            VALUE = cdol_inspire_sexual_power_cost
+        }
+        scope:demon_possessed = {
+        	add_character_flag = {
+        		flag = recently_appeased_demon
+        		years = 5
+        	}
+        }
+	}
+
+	option = { # Conduct a Goetic Ritual (lump sum of piety)
+		name = ars_goetia_outcome.2100.d
+		trigger = { piety >= 250 }
+		add_piety = major_piety_loss
+		scope:demon_possessed = {
+			add_character_flag = {
+				flag = recently_appeased_demon
+				years = 5
+			}
+		}
+	}	
+
+	option = { # Hecc no (may have random bad effects on host)
+		name = ars_goetia_outcome.2100.e
+		scope:demon_possessed = {
+			custom_tooltip = {
+				text = demon_possessed_reprecussions
+				random_list = {
+					# Diseases
+					15 = {
+						contract_disease_effect = { DISEASE = great_pox TREATMENT_EVENT = no }
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:great_pox
+						}
+					}
+					15 = {
+						contract_disease_effect = { DISEASE = leper TREATMENT_EVENT = no }
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:leper
+						}
+					}
+					15 = {
+						contract_disease_effect = { DISEASE = bubonic_plague TREATMENT_EVENT = no }
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:bubonic_plague
+						}
+					}
+					# lol
+					15 = {
+						add_trait = infertile
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:infertile
+						}
+					}
+					# lmao, even
+					5 = {
+						scope:demon_possessed.location = {
+							create_epidemic_outbreak = { type = bubonic_plague intensity = minor }
+						}
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:bubonic_outbreak
+						}
+					}
+					5 = {
+						trigger = {
+							NOT = {
+								has_trait = dick_small_bad_3
+								has_trait = dick_small_good_3
+							}
+						}
+						carn_decrease_dick_size_one_step_effect = yes
+						carn_decrease_dick_size_one_step_effect = yes
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:dick_down
+						}
+					}		
+					5 = {
+						trigger = {
+							NOT = {
+								has_trait = tits_small_bad_3
+								has_trait = tits_small_good_3
+							}
+						}
+						carn_decrease_tits_size_one_step_effect = yes
+						carn_decrease_tits_size_one_step_effect = yes
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:tits_down
+						}
+					}		
+					3 = { 
+						trigger = {
+							NOT = {
+								has_trait = beauty_bad_3
+							}
+						}
+						carn_decrease_beauty_one_step_effect = yes
+						carn_decrease_beauty_one_step_effect = yes
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:beauty_down
+						}
+					}
+					3 = { 
+						trigger = {
+							NOT = {
+								has_trait = intellect_bad_3
+							}
+						}
+						carn_decrease_intellect_one_step_effect = yes
+						carn_decrease_intellect_one_step_effect = yes
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:intellect_down
+						}
+					}
+					3 = { 
+						trigger = {
+							NOT = {
+								has_trait = physique_bad_3
+							}
+						}
+						carn_decrease_physique_one_step_effect = yes
+						carn_decrease_physique_one_step_effect = yes
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:physique_down
+						}
+					}
+					5 = { # Kill after event so that we don't accidentally yeet the variable
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:death
+						}
+					}
+					3 = { # Demon leaves.
+						if = {
+							limit = { cdol_succubus_name_succubus_trigger = yes }
+							remove_trait = cdol_ars_goetia
+							set_global_variable = {
+								name = num_goetia_demon_summoned
+								value = {
+									value = global_var:num_goetia_demon_summoned
+									subtract = 1
+								}
+							}	
+						}
+						add_trait = possessed_1
+						# Goetia
+						if = { 
+							limit = { has_character_flag = cdol_possessed_demon_bael }
+							remove_character_flag = cdol_possessed_demon_bael
+							remove_global_variable = cdol_possessed_demon_bael
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_agares }
+							remove_character_flag = cdol_possessed_demon_agares
+							remove_global_variable = cdol_possessed_demon_agares
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_vassago }
+							remove_character_flag = cdol_possessed_demon_vassago
+							remove_global_variable = cdol_possessed_demon_vassago
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_samigina }
+							remove_character_flag = cdol_possessed_demon_samigina
+							remove_global_variable = cdol_possessed_demon_samigina
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_marbas }
+							remove_character_flag = cdol_possessed_demon_marbas
+							remove_global_variable = cdol_possessed_demon_marbas
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_valefor }
+							remove_character_flag = cdol_possessed_demon_valefor
+							remove_global_variable = cdol_possessed_demon_valefor
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_amon }
+							remove_character_flag = cdol_possessed_demon_amon
+							remove_global_variable = cdol_possessed_demon_amon
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_barbatos }
+							remove_character_flag = cdol_possessed_demon_barbatos
+							remove_global_variable = cdol_possessed_demon_barbatos
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_paimon }
+							remove_character_flag = cdol_possessed_demon_paimon
+							remove_global_variable = cdol_possessed_demon_paimon
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_buer }
+							remove_character_flag = cdol_possessed_demon_buer
+							remove_global_variable = cdol_possessed_demon_buer
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_gusion }
+							remove_character_flag = cdol_possessed_demon_gusion
+							remove_global_variable = cdol_possessed_demon_gusion
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_sitri }
+							remove_character_flag = cdol_possessed_demon_sitri
+							remove_global_variable = cdol_possessed_demon_sitri
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_byleth }
+							remove_character_flag = cdol_possessed_demon_byleth
+							remove_global_variable = cdol_possessed_demon_byleth
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_leraie }
+							remove_character_flag = cdol_possessed_demon_leraie
+							remove_global_variable = cdol_possessed_demon_leraie
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_eligos }
+							remove_character_flag = cdol_possessed_demon_eligos
+							remove_global_variable = cdol_possessed_demon_eligos
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_zepar }
+							remove_character_flag = cdol_possessed_demon_zepar
+							remove_global_variable = cdol_possessed_demon_zepar
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_botis }
+							remove_character_flag = cdol_possessed_demon_botis
+							remove_global_variable = cdol_possessed_demon_botis
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_bathin }
+							remove_character_flag = cdol_possessed_demon_bathin
+							remove_global_variable = cdol_possessed_demon_bathin
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_sallos }
+							remove_character_flag = cdol_possessed_demon_sallos
+							remove_global_variable = cdol_possessed_demon_sallos
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_purson }
+							remove_character_flag = cdol_possessed_demon_purson
+							remove_global_variable = cdol_possessed_demon_purson
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_marax }
+							remove_character_flag = cdol_possessed_demon_marax
+							remove_global_variable = cdol_possessed_demon_marax
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_ipos }
+							remove_character_flag = cdol_possessed_demon_ipos
+							remove_global_variable = cdol_possessed_demon_ipos
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_aim }
+							remove_character_flag = cdol_possessed_demon_aim
+							remove_global_variable = cdol_possessed_demon_aim
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_naberius }
+							remove_character_flag = cdol_possessed_demon_naberius
+							remove_global_variable = cdol_possessed_demon_naberius
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_glasya_labolas }
+							remove_character_flag = cdol_possessed_demon_glasya_labolas
+							remove_global_variable = cdol_possessed_demon_glasya_labolas
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_bune }
+							remove_character_flag = cdol_possessed_demon_bune
+							remove_global_variable = cdol_possessed_demon_bune
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_ronove }
+							remove_character_flag = cdol_possessed_demon_ronove
+							remove_global_variable = cdol_possessed_demon_ronove
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_berith }
+							remove_character_flag = cdol_possessed_demon_berith
+							remove_global_variable = cdol_possessed_demon_berith
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_astaroth }
+							remove_character_flag = cdol_possessed_demon_astaroth
+							remove_global_variable = cdol_possessed_demon_astaroth
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_forneus }
+							remove_character_flag = cdol_possessed_demon_forneus
+							remove_global_variable = cdol_possessed_demon_forneus
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_foras }
+							remove_character_flag = cdol_possessed_demon_foras
+							remove_global_variable = cdol_possessed_demon_foras
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_asmodeus }
+							remove_character_flag = cdol_possessed_demon_asmodeus
+							remove_global_variable = cdol_possessed_demon_asmodeus
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_gaap }
+							remove_character_flag = cdol_possessed_demon_gaap
+							remove_global_variable = cdol_possessed_demon_gaap
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_furfur }
+							remove_character_flag = cdol_possessed_demon_furfur
+							remove_global_variable = cdol_possessed_demon_furfur
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_marchosias }
+							remove_character_flag = cdol_possessed_demon_marchosias
+							remove_global_variable = cdol_possessed_demon_marchosias
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_stolas }
+							remove_character_flag = cdol_possessed_demon_stolas
+							remove_global_variable = cdol_possessed_demon_stolas
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_phenex }
+							remove_character_flag = cdol_possessed_demon_phenex
+							remove_global_variable = cdol_possessed_demon_phenex
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_halphas }
+							remove_character_flag = cdol_possessed_demon_halphas
+							remove_global_variable = cdol_possessed_demon_halphas
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_malphas }
+							remove_character_flag = cdol_possessed_demon_malphas
+							remove_global_variable = cdol_possessed_demon_malphas
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_raum }
+							remove_character_flag = cdol_possessed_demon_raum
+							remove_global_variable = cdol_possessed_demon_raum
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_focalor }
+							remove_character_flag = cdol_possessed_demon_focalor
+							remove_global_variable = cdol_possessed_demon_focalor
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_vepar }
+							remove_character_flag = cdol_possessed_demon_vepar
+							remove_global_variable = cdol_possessed_demon_vepar
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_sabnac }
+							remove_character_flag = cdol_possessed_demon_sabnac
+							remove_global_variable = cdol_possessed_demon_sabnac
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_shax }
+							remove_character_flag = cdol_possessed_demon_shax
+							remove_global_variable = cdol_possessed_demon_shax
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_vine }
+							remove_character_flag = cdol_possessed_demon_vine
+							remove_global_variable = cdol_possessed_demon_vine
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_bifrons }
+							remove_character_flag = cdol_possessed_demon_bifrons
+							remove_global_variable = cdol_possessed_demon_bifrons
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_vual }
+							remove_character_flag = cdol_possessed_demon_vual
+							remove_global_variable = cdol_possessed_demon_vual
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_haagenti }
+							remove_character_flag = cdol_possessed_demon_haagenti
+							remove_global_variable = cdol_possessed_demon_haagenti
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_crocell }
+							remove_character_flag = cdol_possessed_demon_crocell
+							remove_global_variable = cdol_possessed_demon_crocell
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_furcas }
+							remove_character_flag = cdol_possessed_demon_furcas
+							remove_global_variable = cdol_possessed_demon_furcas
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_balam }
+							remove_character_flag = cdol_possessed_demon_balam
+							remove_global_variable = cdol_possessed_demon_balam
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_alloces }
+							remove_character_flag = cdol_possessed_demon_alloces
+							remove_global_variable = cdol_possessed_demon_alloces
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_camio }
+							remove_character_flag = cdol_possessed_demon_camio
+							remove_global_variable = cdol_possessed_demon_camio
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_murmur }
+							remove_character_flag = cdol_possessed_demon_murmur
+							remove_global_variable = cdol_possessed_demon_murmur
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_orobas }
+							remove_character_flag = cdol_possessed_demon_orobas
+							remove_global_variable = cdol_possessed_demon_orobas
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_gremory }
+							remove_character_flag = cdol_possessed_demon_gremory
+							remove_global_variable = cdol_possessed_demon_gremory
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_ose }
+							remove_character_flag = cdol_possessed_demon_ose
+							remove_global_variable = cdol_possessed_demon_ose
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_amy }
+							remove_character_flag = cdol_possessed_demon_amy
+							remove_global_variable = cdol_possessed_demon_amy
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_orias }
+							remove_character_flag = cdol_possessed_demon_orias
+							remove_global_variable = cdol_possessed_demon_orias
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_vapula }
+							remove_character_flag = cdol_possessed_demon_vapula
+							remove_global_variable = cdol_possessed_demon_vapula
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_zagan }
+							remove_character_flag = cdol_possessed_demon_zagan
+							remove_global_variable = cdol_possessed_demon_zagan
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_valac }
+							remove_character_flag = cdol_possessed_demon_valac
+							remove_global_variable = cdol_possessed_demon_valac
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_andras }
+							remove_character_flag = cdol_possessed_demon_andras
+							remove_global_variable = cdol_possessed_demon_andras
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_haures }
+							remove_character_flag = cdol_possessed_demon_haures
+							remove_global_variable = cdol_possessed_demon_haures
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_andrealphus }
+							remove_character_flag = cdol_possessed_demon_andrealphus
+							remove_global_variable = cdol_possessed_demon_andrealphus
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_cimeies }
+							remove_character_flag = cdol_possessed_demon_cimeies
+							remove_global_variable = cdol_possessed_demon_cimeies
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_amdusias }
+							remove_character_flag = cdol_possessed_demon_amdusias
+							remove_global_variable = cdol_possessed_demon_amdusias
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_belial }
+							remove_character_flag = cdol_possessed_demon_belial
+							remove_global_variable = cdol_possessed_demon_belial
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_decarabia }
+							remove_character_flag = cdol_possessed_demon_decarabia
+							remove_global_variable = cdol_possessed_demon_decarabia
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_seir }
+							remove_character_flag = cdol_possessed_demon_seir
+							remove_global_variable = cdol_possessed_demon_seir
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_dantalion }
+							remove_character_flag = cdol_possessed_demon_dantalion
+							remove_global_variable = cdol_possessed_demon_dantalion
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_andromalius }
+							remove_character_flag = cdol_possessed_demon_andromalius
+							remove_global_variable = cdol_possessed_demon_andromalius
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_demon_lilith }
+							remove_character_flag = cdol_possessed_demon_lilith
+							remove_global_variable = cdol_possessed_demon_lilith
+						}
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:expelled_demon
+						}
+					}
+					5 = { # nothing, you're lucky. or the dawg in you are powerful enough.
+						modifier = { 
+							add = 10
+							has_trait_xp = {
+								trait = cdol_ars_goetia
+								value >= 20
+							}
+						}	
+						modifier = { 
+							add = 10
+							has_trait_xp = {
+								trait = cdol_ars_goetia
+								value >= 40
+							}
+						}	
+						modifier = { 
+							add = 10
+							has_trait_xp = {
+								trait = cdol_ars_goetia
+								value >= 60
+							}
+						}	
+						modifier = { 
+							add = 15
+							has_trait_xp = {
+								trait = cdol_ars_goetia
+								value >= 80
+							}
+						}	
+						modifier = { 
+							add = 15
+							has_trait_xp = {
+								trait = cdol_ars_goetia
+								value >= 100
+							}
+						}
+						modifier = {
+							add = 9999
+							is_female = yes
+							has_character_flag = cdol_possessed_demon_lilith
+						}						
+					}			
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					scope:demon_possessed = { has_variable = possessed_reprecussions }
+				}
+				trigger_event = {
+					id = ars_goetia_outcome.2101
+					days = 7 
+					delayed = yes
+				}
+			}
+		}
+	}
+}
+
+# Follow-up, if demands for sacrifice are not met.
+ars_goetia_outcome.2101 = {
+	type = character_event
+	content_source = dlc_CDOL	
+	title = ars_goetia_outcome.2101.title
+	desc = {
+		desc = ars_goetia_outcome.2101.intro
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:demon_possessed = {
+						has_variable = possessed_reprecussions
+						var:possessed_reprecussions = flag:great_pox
+					}
+				}
+				desc = ars_goetia_outcome.2101.great_pox
+			}
+			triggered_desc = {
+				trigger = {
+					scope:demon_possessed = {
+						has_variable = possessed_reprecussions
+						var:possessed_reprecussions = flag:leper
+					}
+				}
+				desc = ars_goetia_outcome.2101.leper
+			}
+			triggered_desc = {
+				trigger = {
+					scope:demon_possessed = {
+						has_variable = possessed_reprecussions
+						var:possessed_reprecussions = flag:bubonic_plague
+					}
+				}
+				desc = ars_goetia_outcome.2101.bubonic_plague
+			}
+			triggered_desc = {
+				trigger = {
+					scope:demon_possessed = {
+						has_variable = possessed_reprecussions
+						var:possessed_reprecussions = flag:infertile
+					}
+				}
+				desc = ars_goetia_outcome.2101.infertile
+			}
+			triggered_desc = {
+				trigger = {
+					scope:demon_possessed = {
+						has_variable = possessed_reprecussions
+						var:possessed_reprecussions = flag:bubonic_outbreak
+					}
+				}
+				desc = ars_goetia_outcome.2101.bubonic_outbreak
+			}
+			triggered_desc = {
+				trigger = {
+					scope:demon_possessed = {
+						has_variable = possessed_reprecussions
+						var:possessed_reprecussions = flag:dick_down
+					}
+				}
+				desc = ars_goetia_outcome.2101.dick_down
+			}
+			triggered_desc = {
+				trigger = {
+					scope:demon_possessed = {
+						has_variable = possessed_reprecussions
+						var:possessed_reprecussions = flag:tits_down
+					}
+				}
+				desc = ars_goetia_outcome.2101.tits_down
+			}
+			triggered_desc = {
+				trigger = {
+					scope:demon_possessed = {
+						has_variable = possessed_reprecussions
+						var:possessed_reprecussions = flag:beauty_down
+					}
+				}
+				desc = ars_goetia_outcome.2101.beauty_down
+			}
+			triggered_desc = {
+				trigger = {
+					scope:demon_possessed = {
+						has_variable = possessed_reprecussions
+						var:possessed_reprecussions = flag:intellect_down
+					}
+				}
+				desc = ars_goetia_outcome.2101.intellect_down
+			}
+			triggered_desc = {
+				trigger = {
+					scope:demon_possessed = {
+						has_variable = possessed_reprecussions
+						var:possessed_reprecussions = flag:physique_down
+					}
+				}
+				desc = ars_goetia_outcome.2101.physique_down
+			}
+			triggered_desc = {
+				trigger = {
+					scope:demon_possessed = {
+						has_variable = possessed_reprecussions
+						var:possessed_reprecussions = flag:death
+					}
+				}
+				desc = ars_goetia_outcome.2101.death
+			}
+			triggered_desc = {
+				trigger = {
+					scope:demon_possessed = {
+						has_variable = possessed_reprecussions
+						var:possessed_reprecussions = flag:expelled_demon
+					}
+				}
+				desc = ars_goetia_outcome.2101.expelled_demon
+			}
+			desc = ars_goetia_outcome.2101.fallback
+		}
+		desc = ars_goetia_outcome.2101.outro
+	}
+
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:demon_possessed
+		animation = sick
+	}
+	theme = cdol_demonology
+
+	option = {
+		name = ars_goetia_outcome.2101.a
+	}
+
+	after = {
+		if = {
+			limit = {
+				scope:demon_possessed = {
+					has_variable = possessed_reprecussions
+					var:possessed_reprecussions = flag:death
+				}
+			}
+			scope:demon_possessed = {
+				death = natural
+			}			
+		}
+	}
+}

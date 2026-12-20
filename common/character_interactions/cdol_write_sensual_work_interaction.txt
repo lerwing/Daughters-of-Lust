@@ -1,0 +1,434 @@
+﻿cdol_write_sensual_work_interaction = {
+    category = interaction_category_diplomacy
+	interface_priority = 55
+    
+    desc = cdol_write_sensual_work_interaction_desc
+    ignores_pending_interaction_block = yes
+
+    cooldown = { years = 1 }
+
+    is_shown = {
+        # scope:actor = character:cdol_deirdre
+        scope:recipient = scope:actor
+        scope:actor = { 
+            is_adult = yes 
+            any_character_artifact = {
+                has_artifact_modifier = sensual_memoir_modifier
+            }         
+            NAND = {
+                has_character_flag = had_sex_giving_player_vaginal_cum_inside_consensual_written
+                has_character_flag = had_sex_receiving_player_vaginal_cum_inside_consensual_written
+                has_character_flag = had_sex_giving_player_vaginal_cum_outside_consensual_written
+                has_character_flag = had_sex_receiving_player_vaginal_cum_outside_consensual_written
+                has_character_flag = had_sex_giving_player_anal_consensual_written
+                has_character_flag = had_sex_receiving_player_anal_consensual_written
+                has_character_flag = had_sex_giving_player_oral_consensual_written
+                has_character_flag = had_sex_receiving_player_oral_consensual_written
+            }
+        }
+    }	
+
+    is_valid = {
+        scope:actor = {
+            is_alive = yes
+            is_available_adult = yes
+            has_contagious_deadly_disease_trigger = no
+            is_incapable = no
+            cdol_has_specific_sex_memory_trigger = yes
+        }
+    }  
+
+    send_option = {
+        is_shown = {
+           scope:actor = { NOT = { has_character_flag = had_sex_giving_player_vaginal_cum_inside_consensual_written } }
+        }
+        is_valid = { 
+        	scope:actor = { 
+                custom_tooltip = {
+                    text = cdol_have_carnalitas_specific_sex_memory
+                    any_memory = { 
+                        has_memory_type = had_sex_giving_player_vaginal_cum_inside_consensual 
+                      NOT = { has_variable = sensual_recorded_memory }
+                    } 
+                }
+            }
+        }
+        flag = cdol_had_sex_giving_player_vaginal_cum_inside_consensual
+        localization = cdol_had_sex_giving_player_vaginal_cum_inside_consensual
+        current_description = cdol_had_sex_giving_player_vaginal_cum_inside_consensual_desc
+    }
+
+    send_option = {
+        is_shown = {
+            scope:actor = { NOT = { has_character_flag = had_sex_receiving_player_vaginal_cum_inside_consensual_written } }
+        }
+        is_valid = { 
+        	scope:actor = { 
+                custom_tooltip = {
+                    text = cdol_have_carnalitas_specific_sex_memory
+                    any_memory = { 
+                        has_memory_type = had_sex_receiving_player_vaginal_cum_inside_consensual 
+                      NOT = { has_variable = sensual_recorded_memory }
+                    } 
+                }
+            }
+        }
+        flag = cdol_had_sex_receiving_player_vaginal_cum_inside_consensual
+        localization = cdol_had_sex_receiving_player_vaginal_cum_inside_consensual
+        current_description = cdol_had_sex_receiving_player_vaginal_cum_inside_consensual_desc
+    }    
+    send_option = {
+        is_shown = {
+            scope:actor = { NOT = { has_character_flag = had_sex_giving_player_vaginal_cum_outside_consensual_written } }
+        }
+        is_valid = { 
+            scope:actor = { 
+                custom_tooltip = {
+                    text = cdol_have_carnalitas_specific_sex_memory
+                    any_memory = { 
+                        has_memory_type = had_sex_giving_player_vaginal_cum_outside_consensual 
+                      NOT = { has_variable = sensual_recorded_memory }
+                    } 
+                }
+            }
+        }
+        flag = cdol_had_sex_giving_player_vaginal_cum_outside_consensual
+        localization = cdol_had_sex_giving_player_vaginal_cum_outside_consensual
+        current_description = cdol_had_sex_giving_player_vaginal_cum_outside_consensual_desc
+    }    
+    send_option = {
+        is_shown = {
+            scope:actor = { NOT = { has_character_flag = had_sex_receiving_player_vaginal_cum_outside_consensual_written } }
+        }
+        is_valid = { 
+            scope:actor = { 
+                custom_tooltip = {
+                    text = cdol_have_carnalitas_specific_sex_memory
+                    any_memory = { 
+                        has_memory_type = had_sex_receiving_player_vaginal_cum_outside_consensual 
+                      NOT = { has_variable = sensual_recorded_memory }
+                    } 
+                }
+            }
+        }
+        flag = cdol_had_sex_receiving_player_vaginal_cum_outside_consensual
+        localization = cdol_had_sex_receiving_player_vaginal_cum_outside_consensual
+        current_description = cdol_had_sex_receiving_player_vaginal_cum_outside_consensual_desc
+    }    
+    send_option = {
+        is_shown = {
+            scope:actor = { NOT = { has_character_flag = had_sex_giving_player_anal_consensual_written } }
+        }
+        is_valid = { 
+            scope:actor = { 
+                custom_tooltip = {
+                    text = cdol_have_carnalitas_specific_sex_memory
+                    any_memory = { 
+                        has_memory_type = had_sex_giving_player_anal_consensual 
+                      NOT = { has_variable = sensual_recorded_memory }
+                    } 
+                }
+            }
+        }
+        flag = cdol_had_sex_giving_player_anal_consensual
+        localization = cdol_had_sex_giving_player_anal_consensual
+        current_description = cdol_had_sex_giving_player_anal_consensual_desc
+    }    
+    send_option = {
+        is_shown = {
+            scope:actor = { NOT = { has_character_flag = had_sex_receiving_player_anal_consensual_written } }
+        }
+        is_valid = { 
+            scope:actor = { 
+                custom_tooltip = {
+                    text = cdol_have_carnalitas_specific_sex_memory
+                    any_memory = { 
+                        has_memory_type = had_sex_receiving_player_anal_consensual 
+                      NOT = { has_variable = sensual_recorded_memory }
+                    } 
+                }
+            }
+        }
+        flag = cdol_had_sex_receiving_player_anal_consensual
+        localization = cdol_had_sex_receiving_player_anal_consensual
+        current_description = cdol_had_sex_receiving_player_anal_consensual_desc
+    }    
+    send_option = {
+        is_shown = {
+            scope:actor = { NOT = { has_character_flag = had_sex_giving_player_oral_consensual_written } }
+        }
+        is_valid = { 
+            scope:actor = { 
+                custom_tooltip = {
+                    text = cdol_have_carnalitas_specific_sex_memory
+                    any_memory = { 
+                        has_memory_type = had_sex_giving_player_oral_consensual 
+                      NOT = { has_variable = sensual_recorded_memory }
+                    } 
+                }
+            }
+        }
+        flag = cdol_had_sex_giving_player_oral_consensual
+        localization = cdol_had_sex_giving_player_oral_consensual
+        current_description = cdol_had_sex_giving_player_oral_consensual_desc
+    }    
+    send_option = {
+        is_shown = {
+            scope:actor = { NOT = { has_character_flag = had_sex_receiving_player_oral_consensual_written } }
+        }
+        is_valid = { 
+            scope:actor = { 
+                custom_tooltip = {
+                    text = cdol_have_carnalitas_specific_sex_memory
+                    any_memory = { 
+                        has_memory_type = had_sex_receiving_player_oral_consensual 
+                      NOT = { has_variable = sensual_recorded_memory }
+                    } 
+                }
+            }
+        }
+        flag = cdol_had_sex_receiving_player_oral_consensual
+        localization = cdol_had_sex_receiving_player_oral_consensual
+        current_description = cdol_had_sex_receiving_player_oral_consensual_desc
+    }    
+
+    on_accept = {
+    	scope:actor = {
+    		switch = {
+    			trigger = yes
+                scope:cdol_had_sex_giving_player_vaginal_cum_inside_consensual = {
+                    scope:actor = {
+                        random_memory = {
+                            limit = { has_memory_type = had_sex_giving_player_vaginal_cum_inside_consensual }
+                            save_scope_as = recorded_memory
+                            if = {
+                                limit = {
+                                    any_memory_participant = {
+                                        NOT = {
+                                            this = scope:actor
+                                        }
+                                    }
+                                }
+                                random_memory_participant = {
+                                    limit = {
+                                        NOT = {
+                                            this = scope:actor
+                                        }
+                                    }
+                                    save_scope_as = memory_participant
+                                }
+                            }                            
+                        }
+                        add_character_flag = had_sex_giving_player_vaginal_cum_inside_consensual_written
+                        trigger_event = cdol_suspicion.2701
+                    }
+                }
+                scope:cdol_had_sex_receiving_player_vaginal_cum_inside_consensual = {
+                    scope:actor = {
+                        random_memory = {
+                            limit = { has_memory_type = had_sex_receiving_player_vaginal_cum_inside_consensual }
+                            save_scope_as = recorded_memory
+                            if = {
+                                limit = {
+                                    any_memory_participant = {
+                                        NOT = {
+                                            this = scope:actor
+                                        }
+                                    }
+                                }
+                                random_memory_participant = {
+                                    limit = {
+                                        NOT = {
+                                            this = scope:actor
+                                        }
+                                    }
+                                    save_scope_as = memory_participant
+                                }
+                            }                            
+                        }
+                        add_character_flag = had_sex_receiving_player_vaginal_cum_inside_consensual_written
+                        trigger_event = cdol_suspicion.2701
+                    }
+                }
+                scope:cdol_had_sex_giving_player_vaginal_cum_outside_consensual = {
+                    scope:actor = {
+                        random_memory = {
+                            limit = { has_memory_type = had_sex_giving_player_vaginal_cum_outside_consensual }
+                            save_scope_as = recorded_memory
+                            if = {
+                                limit = {
+                                    any_memory_participant = {
+                                        NOT = {
+                                            this = scope:actor
+                                        }
+                                    }
+                                }
+                                random_memory_participant = {
+                                    limit = {
+                                        NOT = {
+                                            this = scope:actor
+                                        }
+                                    }
+                                    save_scope_as = memory_participant
+                                }
+                            }                            
+                        }
+                        add_character_flag = had_sex_giving_player_vaginal_cum_outside_consensual_written
+                        trigger_event = cdol_suspicion.2701
+                    }
+                }
+                scope:cdol_had_sex_receiving_player_vaginal_cum_outside_consensual = {
+                    scope:actor = {
+                        random_memory = {
+                            limit = { has_memory_type = had_sex_receiving_player_vaginal_cum_outside_consensual }
+                            save_scope_as = recorded_memory
+                            if = {
+                                limit = {
+                                    any_memory_participant = {
+                                        NOT = {
+                                            this = scope:actor
+                                        }
+                                    }
+                                }
+                                random_memory_participant = {
+                                    limit = {
+                                        NOT = {
+                                            this = scope:actor
+                                        }
+                                    }
+                                    save_scope_as = memory_participant
+                                }
+                            }                            
+                        }
+                        add_character_flag = had_sex_receiving_player_vaginal_cum_outside_consensual_written
+                        trigger_event = cdol_suspicion.2701
+                    }
+                }
+                scope:cdol_had_sex_giving_player_anal_consensual = {
+                    scope:actor = {
+                        random_memory = {
+                            limit = { has_memory_type = had_sex_giving_player_anal_consensual }
+                            save_scope_as = recorded_memory
+                            if = {
+                                limit = {
+                                    any_memory_participant = {
+                                        NOT = {
+                                            this = scope:actor
+                                        }
+                                    }
+                                }
+                                random_memory_participant = {
+                                    limit = {
+                                        NOT = {
+                                            this = scope:actor
+                                        }
+                                    }
+                                    save_scope_as = memory_participant
+                                }
+                            }                            
+                        }
+                        add_character_flag = had_sex_giving_player_anal_consensual_written
+                        trigger_event = cdol_suspicion.2701
+                    }
+                }
+                scope:cdol_had_sex_receiving_player_anal_consensual = {
+                    scope:actor = {
+                        random_memory = {
+                            limit = { has_memory_type = had_sex_receiving_player_anal_consensual }
+                            save_scope_as = recorded_memory
+                            if = {
+                                limit = {
+                                    any_memory_participant = {
+                                        NOT = {
+                                            this = scope:actor
+                                        }
+                                    }
+                                }
+                                random_memory_participant = {
+                                    limit = {
+                                        NOT = {
+                                            this = scope:actor
+                                        }
+                                    }
+                                    save_scope_as = memory_participant
+                                }
+                            }                            
+                        }
+                        add_character_flag = had_sex_receiving_player_anal_consensual_written
+                        trigger_event = cdol_suspicion.2701
+                    }
+                }
+                scope:cdol_had_sex_giving_player_oral_consensual = {
+                    scope:actor = {
+                        random_memory = {
+                            limit = { has_memory_type = had_sex_giving_player_oral_consensual }
+                            save_scope_as = recorded_memory
+                            if = {
+                                limit = {
+                                    any_memory_participant = {
+                                        NOT = {
+                                            this = scope:actor
+                                        }
+                                    }
+                                }
+                                random_memory_participant = {
+                                    limit = {
+                                        NOT = {
+                                            this = scope:actor
+                                        }
+                                    }
+                                    save_scope_as = memory_participant
+                                }
+                            }                            
+                        }
+                        add_character_flag = had_sex_giving_player_oral_consensual_written
+                        trigger_event = cdol_suspicion.2701
+                    }
+                }
+                scope:cdol_had_sex_receiving_player_oral_consensual = {
+                    scope:actor = {
+                        random_memory = {
+                            limit = { has_memory_type = had_sex_receiving_player_oral_consensual }
+                            save_scope_as = recorded_memory
+                            if = {
+                                limit = {
+                                    any_memory_participant = {
+                                        NOT = {
+                                            this = scope:actor
+                                        }
+                                    }
+                                }
+                                random_memory_participant = {
+                                    limit = {
+                                        NOT = {
+                                            this = scope:actor
+                                        }
+                                    }
+                                    save_scope_as = memory_participant
+                                }
+                            }                            
+                        }
+                        add_character_flag = had_sex_receiving_player_oral_consensual_written
+                        trigger_event = cdol_suspicion.2701
+                    }
+                }
+    		}
+    	}
+    }
+
+    cost = { prestige = 50 }
+
+    is_available = { always = yes }
+
+    ai_will_do = {
+        base = 200
+    }
+
+    ai_targets = {
+        ai_recipients = self
+    }
+
+    ai_frequency = 200
+    
+    auto_accept = yes      
+}

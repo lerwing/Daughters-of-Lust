@@ -1,0 +1,4233 @@
+﻿# Create succubus hair
+cdol_create_lock_of_hair_effect = {
+	# Get the character the artifact is being made for.
+	$OWNER$ = {
+		get_artifact_quality_effect = yes
+		get_artifact_wealth_effect = yes
+		save_scope_as = owner
+	}
+	$RECIPIENT$ = { save_scope_as = recipient }
+	hidden_effect_new_object = {
+		# Get artifact quality, wealth, and materials
+		get_artifact_quality_effect = yes
+		get_artifact_wealth_effect = yes
+		scope:owner.location = { add_to_list = artifact_material_sources }
+		scope:recipient = {
+			# Create the artifact
+			create_artifact = {
+				name = succubus_lock_of_hair
+				creator = scope:owner
+				description = placeholder
+				visuals = small_box
+				type = cdol_succubus_lock_hair
+				modifier = artifact_monthly_prestige_add_1_modifier
+				modifier = artifact_seduce_scheme_phase_duration_add_1_modifier
+				wealth = scope:wealth
+				quality = scope:quality
+				max_durability = 10
+				save_scope_as = newly_created_artifact
+				history = {
+					type = given
+					location = scope:owner.location
+					recipient = scope:recipient
+				}
+			}
+		}
+		scope:newly_created_artifact = {
+			flag_as_trash_artifact = yes
+			set_variable = {
+				name = favor_giver
+				value = scope:owner
+			}
+			#get_artifact_feature_references_effect = yes
+			set_artifact_description = succubus_lock_of_hair_description
+			switch = {
+				trigger = rarity
+				illustrious = { add_artifact_modifier = artifact_monthly_prestige_add_4_modifier }
+				famed = { add_artifact_modifier = artifact_monthly_prestige_add_3_modifier }
+				masterwork = { add_artifact_modifier = artifact_monthly_prestige_add_2_modifier }
+				common = { add_artifact_modifier = artifact_monthly_prestige_add_1_modifier }
+			}
+			add_scaled_artifact_modifier_attractiveness_effect = yes
+		}
+	}
+}
+
+cdol_create_artifact_bone_throne_effect = {
+	# Get the character the artifact is being made for.
+	$OWNER$ = { save_scope_as = owner }
+	# Not really used, but if we don't set the scopes we get errors in the feature selection
+	set_artifact_rarity_illustrious = yes
+
+	# Create the artifact
+	create_artifact = {	
+		name = artifact_cdol_bone_throne
+		description = artifact_cdol_bone_throne_description
+		type = cdol_succubus_horn_throne
+		visuals = succubus_horn_throne
+		wealth = scope:wealth
+		quality = scope:quality
+		template = cdol_bone_throne_template
+		history = {
+			type = created_before_history
+		}
+		modifier = throne_solomon_modifier
+		save_scope_as = newly_created_artifact
+		decaying = no
+	}
+
+	scope:newly_created_artifact = {
+		set_variable = cdol_bone_throne
+		save_scope_as = epic
+		add_scaled_artifact_modifier_majesty_effect = yes
+		add_scaled_artifact_modifier_rulership_effect = yes
+		add_scaled_artifact_modifier_devotion_effect = yes
+		save_scope_value_as = {
+			name = throne
+			value = yes
+		}
+	}
+}
+
+cdol_create_artifact_horn_powder_effect = {
+	# Get the character the artifact is being made for.
+	$OWNER$ = { save_scope_as = owner }
+	# Not really used, but if we don't set the scopes we get errors in the feature selection
+	set_artifact_rarity_common = yes
+
+	# Create the artifact
+	create_artifact = {	
+		name = artifact_cdol_horn_powder
+		description = artifact_cdol_horn_powder_description
+		type = cdol_horn_powder
+		template = cdol_horn_powder_template
+		visuals = pouch
+		wealth = scope:wealth
+		quality = scope:quality
+		modifier = artifact_seduce_scheme_phase_duration_add_2_modifier
+		modifier = artifact_health_gain_1_modifier
+		modifier = artifact_fertility_gain_1_modifier
+		save_scope_as = newly_created_artifact
+	}
+
+	scope:newly_created_artifact = {
+		set_variable = cdol_horn_powder
+		save_scope_as = cdol_horn_powder
+		flag_as_trash_artifact = yes
+	}
+}
+
+create_artifact_succubus_ivory_instrument_effect = {
+	# Get the character the artifact is being made for.
+	$OWNER$ = { save_scope_as = owner }
+	set_artifact_rarity_famed = yes
+
+	# Create the artifact
+	create_artifact = {	
+		name = artifact_cdol_ivory_instrument
+		description = artifact_cdol_ivory_instrument_description
+		type = cdol_miscellaneous # So that you can actually carry it around
+		visuals = succubus_ivory_instrument
+		wealth = scope:wealth
+		quality = scope:quality
+		modifier = succubus_ivory_instrument_modifier
+		save_scope_as = newly_created_artifact
+	}
+
+	scope:newly_created_artifact = {
+		set_variable = cdol_succubus_ivory_instrument
+		save_scope_as = epic
+	}
+}
+
+cdol_create_dildo_effect = {
+	# Get the character the artifact is being made for.
+	$OWNER$ = { save_scope_as = owner }
+	# Not really used, but if we don't set the scopes we get errors in the feature selection
+	set_artifact_rarity_common = yes
+
+	# Create the artifact
+	create_artifact = {	
+		name = artifact_cdol_ivory_dildo
+		description = artifact_cdol_ivory_dildo_description
+		type = cdol_dildo
+		visuals = succubus_ivory_dildo
+		wealth = scope:wealth
+		quality = scope:quality
+		modifier = artifact_health_gain_1_modifier
+		modifier = artifact_stress_gain_4_modifier
+		modifier = artifact_seduce_scheme_phase_duration_add_1_modifier
+		modifier = artifact_monthly_piety_negative_1_modifier
+		modifier = artifact_monthly_piety_negative_1_modifier
+		save_scope_as = newly_created_artifact
+	}
+
+	scope:newly_created_artifact = {
+		set_variable = cdol_ivory_dildo
+		save_scope_as = cdol_ivory_dildo
+		flag_as_trash_artifact = yes
+	}
+}
+
+cdol_create_gae_bolg_effect = {
+	# Get the character the artifact is being made for.
+	$OWNER$ = { save_scope_as = owner }
+	# Not really used, but if we don't set the scopes we get errors in the feature selection
+	set_artifact_rarity_illustrious = yes
+	random_dummy_gender_effect = yes
+	# Create the artifact
+	create_artifact = {
+		# 0.14.3 - disabled to stop the game from bitching about it.
+		#OWNER = scope:owner
+		CREATOR = scope:dummy_gender
+		name = cdol_spear_gae_bolg
+		description = cdol_spear_gae_bolg_desc 
+		visuals = spear
+		type = spear
+		modifier = artifact_prowess_5_modifier
+		modifier = artifact_knight_limit_2_modifier
+		modifier = artifact_knight_effectiveness_9_modifier
+		modifier = artifact_plains_advantage_2_modifier
+		modifier = artifact_hills_advantage_2_modifier
+		modifier = artifact_wetlands_advantage_2_modifier
+		wealth = 100
+		quality = 100
+		save_scope_as = newly_created_artifact
+		history = { type = created_before_history }
+		decaying = no
+		template = cdol_gae_bolg_template
+	}
+	scope:newly_created_artifact = {
+		get_spear_decoration_effect = yes
+		get_artifact_feature_references_effect = yes
+		add_scaled_artifact_modifier_prowess_effect = yes
+		set_variable = {
+			name = quality
+			value = scope:quality
+		}
+		set_variable = {
+			name = wealth
+			value = scope:wealth
+		}
+		equip_artifact_to_owner_replace = yes
+	}
+}
+
+cdol_sensual_memoir_artifact_modifier_add_effect = {
+	random_list = {
+		1 = {
+			add_artifact_modifier = artifact_general_opinion_1_modifier
+		}
+		1 = {
+			add_artifact_modifier = artifact_monthly_intrigue_lifestyle_xp_1_modifier
+		}
+		1 = {
+			add_artifact_modifier = artifact_seduce_scheme_phase_duration_add_1_modifier
+		}
+		1 = {
+			add_artifact_modifier = artifact_stress_gain_2_modifier
+		}
+		1 = {
+			add_artifact_modifier = artifact_attraction_opinion_1_modifier
+		}
+		1 = {
+			add_artifact_modifier = artifact_intrigue_1_modifier
+		}
+		1 = {
+			add_artifact_modifier = artifact_fertility_gain_1_modifier
+		}
+		1 = {
+			add_artifact_modifier = artifact_personal_scheme_phase_duration_add_2_modifier
+		}
+		1 = {
+			add_artifact_modifier = artifact_courting_scheme_phase_duration_add_1_modifier
+		}		
+		1 = {
+			add_artifact_modifier = artifact_owned_scheme_secrecy_add_3_modifier
+		}
+		1 = {
+			add_artifact_modifier = artifact_owned_personal_scheme_success_chance_add_2_modifier
+		}
+	}
+}
+
+cdol_sensual_memoir_artifact_modifier_add_buffed_effect = {
+	random_list = {
+		1 = {
+			add_artifact_modifier = artifact_general_opinion_1_modifier
+		}
+		1 = {
+			add_artifact_modifier = artifact_monthly_intrigue_lifestyle_xp_2_modifier
+		}
+		1 = {
+			add_artifact_modifier = artifact_seduce_scheme_phase_duration_add_2_modifier
+		}
+		1 = {
+			add_artifact_modifier = artifact_stress_gain_4_modifier
+		}
+		1 = {
+			add_artifact_modifier = artifact_attraction_opinion_4_modifier
+		}
+		1 = {
+			add_artifact_modifier = artifact_intrigue_2_modifier
+		}
+		1 = {
+			add_artifact_modifier = artifact_fertility_gain_2_modifier
+		}
+		1 = {
+			add_artifact_modifier = artifact_personal_scheme_phase_duration_add_4_modifier
+		}
+		1 = {
+			add_artifact_modifier = artifact_courting_scheme_phase_duration_add_2_modifier
+		}		
+		1 = {
+			add_artifact_modifier = artifact_owned_scheme_secrecy_add_6_modifier
+		}
+		1 = {
+			add_artifact_modifier = artifact_owned_personal_scheme_success_chance_add_4_modifier
+		}
+	}
+}
+
+cdol_get_sex_event_chronicle_effect = {
+	if = {
+		limit = { scope:recorded_memory = { has_memory_type = had_sex_giving_player_vaginal_cum_inside_consensual } }
+		set_artifact_description = {
+			first_valid = {
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_male = yes}
+						scope:memory_participant = { is_female = yes}
+						scope:memory_participant = {is_close_or_extended_family_of = scope:owner}
+					}
+					desc = chronicle_had_sex_giving_player_vaginal_cum_inside_consensual_mf_relative_desc
+				}
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_male = yes}
+						scope:memory_participant = { is_female = yes}
+					}
+					desc = chronicle_had_sex_giving_player_vaginal_cum_inside_consensual_mf_desc
+				}
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_female = yes}
+						scope:memory_participant = { is_male = yes}
+						scope:memory_participant = {is_close_or_extended_family_of = scope:owner}
+					}
+					desc = chronicle_had_sex_giving_player_vaginal_cum_inside_consensual_fm_relative_desc
+				}
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_female = yes}
+						scope:memory_participant = { is_male = yes}
+					}
+					desc = chronicle_had_sex_giving_player_vaginal_cum_inside_consensual_fm_desc
+				}
+				desc = chronicle_had_sex_giving_player_vaginal_cum_inside_consensual_generic_desc
+			}
+		}
+	}
+	else_if = {
+		limit = { scope:recorded_memory = { has_memory_type = had_sex_receiving_player_vaginal_cum_inside_consensual } }
+		set_artifact_description = {
+			first_valid = {
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_male = yes}
+						scope:memory_participant = { is_female = yes}
+						scope:memory_participant = {is_close_or_extended_family_of = scope:owner}
+					}
+					desc = chronicle_had_sex_receiving_player_vaginal_cum_inside_consensual_mf_relative_desc
+				}
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_male = yes}
+						scope:memory_participant = { is_female = yes}
+					}
+					desc = chronicle_had_sex_receiving_player_vaginal_cum_inside_consensual_mf_desc
+				}
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_female = yes}
+						scope:memory_participant = { is_male = yes}
+						scope:memory_participant = {is_close_or_extended_family_of = scope:owner}
+					}
+					desc = chronicle_had_sex_receiving_player_vaginal_cum_inside_consensual_fm_relative_desc
+				}
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_female = yes}
+						scope:memory_participant = { is_male = yes}
+					}
+					desc = chronicle_had_sex_receiving_player_vaginal_cum_inside_consensual_fm_desc
+				}
+				desc = chronicle_had_sex_receiving_player_vaginal_cum_inside_consensual_generic_desc
+			}
+		}
+	}
+	else_if = {
+		limit = { scope:recorded_memory = { has_memory_type = had_sex_giving_player_vaginal_cum_outside_consensual } }
+		set_artifact_description = {
+			first_valid = {
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_male = yes}
+						scope:memory_participant = { is_female = yes}
+						scope:memory_participant = {is_close_or_extended_family_of = scope:owner}
+					}
+					desc = chronicle_had_sex_giving_player_vaginal_cum_outside_consensual_mf_relative_desc
+				}
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_male = yes}
+						scope:memory_participant = { is_female = yes}
+					}
+					desc = chronicle_had_sex_giving_player_vaginal_cum_outside_consensual_mf_desc
+				}
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_female = yes}
+						scope:memory_participant = { is_male = yes}
+						scope:memory_participant = {is_close_or_extended_family_of = scope:owner}
+					}
+					desc = chronicle_had_sex_giving_player_vaginal_cum_outside_consensual_fm_relative_desc
+				}
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_female = yes}
+						scope:memory_participant = { is_male = yes}
+					}
+					desc = chronicle_had_sex_giving_player_vaginal_cum_outside_consensual_fm_desc
+				}
+				desc = chronicle_had_sex_giving_player_vaginal_cum_outside_consensual_generic_desc
+			}
+		}
+	}
+	else_if = {
+		limit = { scope:recorded_memory = { has_memory_type = had_sex_receiving_player_vaginal_cum_outside_consensual } }
+		set_artifact_description = {
+			first_valid = {
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_male = yes}
+						scope:memory_participant = { is_female = yes}
+						scope:memory_participant = {is_close_or_extended_family_of = scope:owner}
+					}
+					desc = chronicle_had_sex_receiving_player_vaginal_cum_outside_consensual_mf_relative_desc
+				}
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_male = yes}
+						scope:memory_participant = { is_female = yes}
+					}
+					desc = chronicle_had_sex_receiving_player_vaginal_cum_outside_consensual_mf_desc
+				}
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_female = yes}
+						scope:memory_participant = { is_male = yes}
+						scope:memory_participant = {is_close_or_extended_family_of = scope:owner}
+					}
+					desc = chronicle_had_sex_receiving_player_vaginal_cum_outside_consensual_fm_relative_desc
+				}
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_female = yes}
+						scope:memory_participant = { is_male = yes}
+					}
+					desc = chronicle_had_sex_receiving_player_vaginal_cum_outside_consensual_fm_desc
+				}
+				desc = chronicle_had_sex_receiving_player_vaginal_cum_outside_consensual_generic_desc
+			}
+		}
+	}
+	else_if = {
+		limit = { scope:recorded_memory = { has_memory_type = had_sex_giving_player_anal_consensual } }
+		set_artifact_description = {
+			first_valid = {
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_male = yes}
+						scope:memory_participant = { is_female = yes}
+						scope:memory_participant = {is_close_or_extended_family_of = scope:owner}
+					}
+					desc = chronicle_had_sex_giving_player_anal_consensual_mf_relative_desc
+				}
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_male = yes}
+						scope:memory_participant = { is_female = yes}
+					}
+					desc = chronicle_had_sex_giving_player_anal_consensual_mf_desc
+				}
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_female = yes}
+						scope:memory_participant = { is_male = yes}
+						scope:memory_participant = {is_close_or_extended_family_of = scope:owner}
+					}
+					desc = chronicle_had_sex_giving_player_anal_consensual_fm_relative_desc
+				}
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_female = yes}
+						scope:memory_participant = { is_male = yes}
+					}
+					desc = chronicle_had_sex_giving_player_anal_consensual_fm_desc
+				}
+				desc = chronicle_had_sex_giving_player_anal_consensual_generic_desc
+			}
+		}
+	}
+	else_if = {
+		limit = { scope:recorded_memory = { has_memory_type = had_sex_receiving_player_anal_consensual } }
+		set_artifact_description = {
+			first_valid = {
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_male = yes}
+						scope:memory_participant = { is_female = yes}
+						scope:memory_participant = {is_close_or_extended_family_of = scope:owner}
+					}
+					desc = chronicle_had_sex_receiving_player_anal_consensual_mf_relative_desc
+				}
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_male = yes}
+						scope:memory_participant = { is_female = yes}
+					}
+					desc = chronicle_had_sex_receiving_player_anal_consensual_mf_desc
+				}
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_female = yes}
+						scope:memory_participant = { is_male = yes}
+						scope:memory_participant = {is_close_or_extended_family_of = scope:owner}
+					}
+					desc = chronicle_had_sex_receiving_player_anal_consensual_fm_relative_desc
+				}
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_female = yes}
+						scope:memory_participant = { is_male = yes}
+					}
+					desc = chronicle_had_sex_receiving_player_anal_consensual_fm_desc
+				}
+				desc = chronicle_had_sex_receiving_player_anal_consensual_generic_desc
+			}
+		}
+	}
+	else_if = {
+		limit = { scope:recorded_memory = { has_memory_type = had_sex_giving_player_oral_consensual } }
+		set_artifact_description = {
+			first_valid = {
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_male = yes}
+						scope:memory_participant = { is_female = yes}
+						scope:memory_participant = {is_close_or_extended_family_of = scope:owner}
+					}
+					desc = chronicle_had_sex_giving_player_oral_consensual_mf_relative_desc
+				}
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_male = yes}
+						scope:memory_participant = { is_female = yes}
+					}
+					desc = chronicle_had_sex_giving_player_oral_consensual_mf_desc
+				}
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_female = yes}
+						scope:memory_participant = { is_male = yes}
+						scope:memory_participant = {is_close_or_extended_family_of = scope:owner}
+					}
+					desc = chronicle_had_sex_giving_player_oral_consensual_fm_relative_desc
+				}
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_female = yes}
+						scope:memory_participant = { is_male = yes}
+					}
+					desc = chronicle_had_sex_giving_player_oral_consensual_fm_desc
+				}
+				desc = chronicle_had_sex_giving_player_oral_consensual_generic_desc
+			}
+		}
+	}
+	else_if = {
+		limit = { scope:recorded_memory = { has_memory_type = had_sex_receiving_player_oral_consensual } }
+		set_artifact_description = {
+			first_valid = {
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_male = yes}
+						scope:memory_participant = { is_female = yes}
+						scope:memory_participant = {is_close_or_extended_family_of = scope:owner}
+					}
+					desc = chronicle_had_sex_receiving_player_oral_consensual_mf_relative_desc
+				}
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_male = yes}
+						scope:memory_participant = { is_female = yes}
+					}
+					desc = chronicle_had_sex_receiving_player_oral_consensual_mf_desc
+				}
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_female = yes}
+						scope:memory_participant = { is_male = yes}
+						scope:memory_participant = {is_close_or_extended_family_of = scope:owner}
+					}
+					desc = chronicle_had_sex_receiving_player_oral_consensual_fm_relative_desc
+				}
+				triggered_desc = {
+					trigger = {
+						scope:owner = {is_female = yes}
+						scope:memory_participant = { is_male = yes}
+					}
+					desc = chronicle_had_sex_receiving_player_oral_consensual_fm_desc
+				}
+				desc = chronicle_had_sex_receiving_player_oral_consensual_generic_desc
+			}
+		}
+	}
+	else = { set_artifact_description = cdol_sensual_memoir_desc_new }	
+}
+
+cdol_remove_sex_event_fallback_chronicle_effect = {
+	if = {
+		limit = { scope:recorded_memory = { has_memory_type = had_sex_giving_player_vaginal_cum_inside_consensual } }
+		remove_character_flag = had_sex_giving_player_vaginal_cum_inside_consensual_written
+	}
+	else_if = {
+		limit = { scope:recorded_memory = { has_memory_type = had_sex_receiving_player_vaginal_cum_inside_consensual } }
+		remove_character_flag = had_sex_receiving_player_vaginal_cum_inside_consensual_written
+	}
+	else_if = {
+		limit = { scope:recorded_memory = { has_memory_type = had_sex_giving_player_vaginal_cum_outside_consensual } }
+		remove_character_flag = had_sex_giving_player_vaginal_cum_outside_consensual_written
+	}
+	else_if = {
+		limit = { scope:recorded_memory = { has_memory_type = had_sex_receiving_player_vaginal_cum_outside_consensual } }
+		remove_character_flag = had_sex_receiving_player_vaginal_cum_outside_consensual_written
+	}
+	else_if = {
+		limit = { scope:recorded_memory = { has_memory_type = had_sex_giving_player_anal_consensual } }
+		remove_character_flag = had_sex_giving_player_anal_consensual_written
+	}
+	else_if = {
+		limit = { scope:recorded_memory = { has_memory_type = had_sex_receiving_player_anal_consensual } }
+		remove_character_flag = had_sex_receiving_player_anal_consensual_written
+	}
+	else_if = {
+		limit = { scope:recorded_memory = { has_memory_type = had_sex_giving_player_oral_consensual } }
+		remove_character_flag = had_sex_giving_player_oral_consensual_written
+	}
+	else_if = {
+		limit = { scope:recorded_memory = { has_memory_type = had_sex_receiving_player_oral_consensual } }
+		remove_character_flag = had_sex_receiving_player_oral_consensual_written
+	}
+}
+
+cdol_create_artifact_herma_effect = {
+	# Get the character the artifact is being made for.
+	$OWNER$ = { save_scope_as = owner }
+	# Not really used, but if we don't set the scopes we get errors in the feature selection
+	set_artifact_rarity_common = yes
+
+	# Create the artifact
+	create_artifact = {	
+		name = artifact_cdol_hermaphroditus_herma
+		description = artifact_cdol_hermaphroditus_herma_description
+		type = cdol_hermaphroditus_herma
+		visuals = hermaphroditus_herma
+		wealth = scope:wealth
+		quality = scope:quality
+		history = {
+			type = created_before_history
+		}
+		modifier = artifact_monthly_piety_gain_mult_1_modifier
+		modifier = artifact_seduce_scheme_phase_duration_add_1_modifier
+		save_scope_as = newly_created_artifact
+	}
+
+	scope:newly_created_artifact = {
+		set_variable = hermaphroditus_herma
+		
+		save_scope_value_as = {
+			name = hermaphroditus_herma
+			value = yes
+		}
+	}
+}
+
+cdol_create_artifact_auterveltin_heart_effect = {
+	# Get the character the artifact is being made for.
+	$OWNER$ = { save_scope_as = owner }
+	# Not really used, but if we don't set the scopes we get errors in the feature selection
+	set_artifact_rarity_illustrious = yes
+
+	# Create the artifact
+	create_artifact = {	
+		name = artifact_cdol_auterveltin_heart
+		description = artifact_cdol_auterveltin_heart_description
+		type = cdol_succubus_auterveltin_heart
+		visuals = succubus_auterveltin_heart
+		wealth = scope:wealth
+		quality = scope:quality
+		template = cdol_auterveltin_heart_template
+		history = {
+			type = created_before_history
+		}
+		modifier = auterveltin_heart_modifier
+		save_scope_as = newly_created_artifact
+		decaying = no
+	}
+
+	scope:newly_created_artifact = {
+		set_variable = cdol_auterveltin_heart
+		save_scope_as = epic
+		save_scope_value_as = {
+			name = auterveltin_heart
+			value = yes
+		}
+		set_variable = {
+			name = sp_cap_percent
+			value = 4
+		}
+		# You unfortunately cannot use scaled mods on artifacts apparently?
+		hidden_effect = {
+			add_artifact_modifier = dol_sexual_power_sexual_power_cap_mult_xp_x2
+			add_artifact_modifier = dol_sexual_power_sexual_power_cap_mult_xp_x2
+		}
+	}
+	# Change this to global target list later?
+	hidden_effect = {
+		add_to_global_variable_list = {
+			name = unavailable_unique_lustborne_artifacts
+			target = flag:cdol_auterveltin_heart
+		}
+	}
+}
+
+cdol_create_artifact_sword_light_effect = {
+	# Get the character the artifact is being made for.
+	$OWNER$ = { save_scope_as = owner }
+	# Not really used, but if we don't set the scopes we get errors in the feature selection
+	set_artifact_rarity_illustrious = yes
+
+	# Create the artifact
+	create_artifact = {	
+		name = artifact_cdol_arcenciel
+		description = artifact_cdol_arcenciel_description
+		type = cdol_succubus_weapon
+		visuals = succubus_arc_en_ciel
+		wealth = scope:wealth
+		quality = scope:quality
+		template = cdol_succubus_weapon_generic_template
+		history = {
+			type = created_before_history
+		}
+		modifier = arcenciel_modifier
+		save_scope_as = newly_created_artifact
+		decaying = no
+	}
+
+	scope:newly_created_artifact = {
+		set_variable = arcenciel_sword
+		save_scope_as = epic
+		save_scope_value_as = {
+			name = arcenciel_sword
+			value = yes
+		}
+		set_variable = {
+			name = sp_gain_flat
+			value = 1
+		}
+		hidden_effect = { add_artifact_modifier = dol_sexual_power_sexual_power_gain_xp }
+	}
+
+	hidden_effect = {
+		add_to_global_variable_list = {
+			name = unavailable_unique_lustborne_artifacts
+			target = flag:arcenciel_sword
+		}
+	}	
+}
+
+cdol_create_artifact_sword_dark_effect = {
+	# Get the character the artifact is being made for.
+	$OWNER$ = { save_scope_as = owner }
+	# Not really used, but if we don't set the scopes we get errors in the feature selection
+	set_artifact_rarity_illustrious = yes
+
+	# Create the artifact
+	create_artifact = {	
+		name = artifact_cdol_nordljoss
+		description = artifact_cdol_nordljoss_description
+		type = cdol_succubus_weapon
+		visuals = succubus_nordljoss
+		wealth = scope:wealth
+		quality = scope:quality
+		template = cdol_succubus_weapon_generic_template
+		history = {
+			type = created_before_history
+		}
+		modifier = nordljoss_modifier
+		save_scope_as = newly_created_artifact
+		decaying = no
+	}
+
+	scope:newly_created_artifact = {
+		set_variable = nordljoss_sword
+		save_scope_as = epic
+		save_scope_value_as = {
+			name = nordljoss_sword
+			value = yes
+		}
+		set_variable = {
+			name = sp_gain_flat
+			value = 1
+		}
+		hidden_effect = { add_artifact_modifier = dol_sexual_power_sexual_power_gain_xp }
+	}
+	hidden_effect = {
+		add_to_global_variable_list = {
+			name = unavailable_unique_lustborne_artifacts
+			target = flag:nordljoss_sword
+		}
+	}	
+}
+
+cdol_create_artifact_serpentine_venom_effect = {
+	# Get the character the artifact is being made for.
+	$OWNER$ = { save_scope_as = owner }
+	# Not really used, but if we don't set the scopes we get errors in the feature selection
+	set_artifact_rarity_illustrious = yes
+
+	# Create the artifact
+	create_artifact = {	
+		name = artifact_cdol_serpentine_venom
+		description = artifact_cdol_serpentine_venom_description
+		type = cdol_succubus_auterveltin_heart
+		visuals = succubus_serpent_venom
+		wealth = scope:wealth
+		quality = scope:quality
+		template = cdol_succubus_serpentine_holy_template
+		history = {
+			type = created_before_history
+		}
+		modifier = serpent_venom_modifier
+		save_scope_as = newly_created_artifact
+		decaying = no
+	}
+
+	scope:newly_created_artifact = {
+		set_variable = cdol_serpent_venom
+		save_scope_as = epic
+		save_scope_value_as = {
+			name = cdol_serpent_venom
+			value = yes
+		}
+	}
+	hidden_effect = {
+		add_to_global_variable_list = {
+			name = unavailable_unique_lustborne_artifacts
+			target = flag:cdol_serpent_venom
+		}
+	}	
+}
+
+cdol_create_testament_of_lilith_effect = {
+	$OWNER$ = { save_scope_as = owner }
+	set_artifact_rarity_illustrious = yes
+	scope:owner = {
+		create_artifact = {	
+			name = artifact_testament_of_lilith # Will be regenerated in the post-creation effects
+			history = {
+				type = created_before_history
+			}
+			description = artifact_testament_of_lilith_desc # Will be regenerated in the post-creation effects
+			visuals = book
+			type = cdol_succubus_book
+			template = cdol_auterveltin_heart_template
+			modifier = artifact_placeholder_modifier
+			save_scope_as = newly_created_artifact
+			wealth = scope:wealth
+			quality = scope:quality		
+			decaying = no					
+		}
+	}
+
+	scope:newly_created_artifact = {
+		set_variable = cdol_testament_of_lilith
+		#set_artifact_feature_group = book_subject
+		#set_artifact_feature_group = book_cover_material
+		#set_artifact_feature_group = book_topic
+		#set_artifact_feature_group = book_title
+		#set_artifact_feature_group = book_decoration
+		#set_artifact_feature_group = decoration_pattern
+		#get_artifact_feature_references_effect = yes	
+		add_artifact_modifier = artifact_monthly_intrigue_lifestyle_xp_4_modifier	
+		add_artifact_modifier = artifact_short_reign_duration_mult_7_modifier
+		add_artifact_modifier = artifact_health_gain_1_modifier
+		add_artifact_modifier = artifact_domain_tax_same_faith_mult_4_modifier
+		add_artifact_modifier = artifact_owned_hostile_scheme_success_chance_add_5_modifier
+		add_artifact_modifier = artifact_intrigue_2_modifier
+	}
+	hidden_effect = {
+		add_to_global_variable_list = {
+			name = unavailable_unique_lustborne_artifacts
+			target = flag:cdol_testament_of_lilith
+		}
+	}	
+}
+
+create_artifact_sheba_crown_effect = {
+	# Get the character the artifact is being made for.
+	$OWNER$ = { save_scope_as = owner }
+
+	hidden_effect_new_object = {
+		set_artifact_rarity_illustrious = yes
+		# Get artifact quality, wealth, materials, and decorations
+		save_scope_value_as = {
+			name = quality
+			value = 200
+		}
+		save_scope_value_as = {
+			name = wealth
+			value = 200
+		}
+
+		create_artifact = {
+			name = artifact_dol_crown_lilith_south
+			history = {
+				type = created_before_history
+			}
+			description = placeholder
+			visuals = dol_crown_sheba
+			type = cdol_succubus_helmet
+			template = dol_succubus_artifact_unique_generic_template
+			modifier = sheba_crown_artifact_modifier
+			wealth = scope:wealth
+			quality = scope:quality
+			save_scope_as = newly_created_artifact
+			decaying = no
+		}
+
+		scope:newly_created_artifact = {
+			# Get gem type if necessary and update description
+			get_artifact_feature_references_effect = yes
+			set_artifact_description = artifact_dol_crown_lilith_south_desc
+
+			add_scaled_artifact_modifier_minor_prestige_effect = yes
+			add_scaled_artifact_modifier_rulership_effect = yes
+
+			set_variable = {
+				name = quality
+				value = scope:quality
+			}
+			set_variable = {
+				name = wealth
+				value = scope:wealth
+			}
+			set_variable = dol_sheba_crown
+			save_scope_as = epic
+			save_scope_value_as = {
+				name = dol_sheba_crown
+				value = yes
+			}			
+		}
+	}
+	hidden_effect = {
+		add_to_global_variable_list = {
+			name = unavailable_unique_lustborne_artifacts
+			target = flag:sheba_crown
+		}
+	}		
+}
+
+create_artifact_lovelust_medallion_effect = {
+	# Get the character the artifact is being made for.
+	$OWNER$ = { save_scope_as = owner }
+
+	hidden_effect_new_object = {
+		set_artifact_rarity_illustrious = yes
+		# Get artifact quality, wealth, materials, and decorations
+		save_scope_value_as = {
+			name = quality
+			value = 200
+		}
+		save_scope_value_as = {
+			name = wealth
+			value = 200
+		}
+		# Create the artifact
+			create_artifact = {
+				name = artifact_dol_lovelust_medallion
+				description = placeholder # Will be updated in the post-creation effects after decorations are assigned.
+				visuals = succubus_artifact_medallion
+				type = cdol_succubus_auterveltin_heart
+				template = dol_succubus_artifact_unique_generic_template
+				modifier = artifact_diplomacy_2_modifier
+				wealth = scope:wealth
+				quality = scope:quality
+				save_scope_as = newly_created_artifact
+				history = { type = created_before_history }
+				decaying = no
+			}
+
+		scope:newly_created_artifact = {
+			# Finish generating decorations and update description
+			if = {
+				limit = {
+					OR = {
+						has_artifact_feature = brooch_decoration_adornment
+						has_artifact_feature = brooch_decoration_centerpiece_and_adornment
+					}
+				}
+				set_artifact_feature_group = brooch_adornment
+			}
+			if = {
+				limit = {
+					OR = {
+						has_artifact_feature = brooch_decoration_centerpiece
+						has_artifact_feature = brooch_decoration_centerpiece_and_adornment
+					}
+				}
+				set_artifact_feature_group = brooch_centerpiece
+			}
+			get_artifact_feature_references_effect = yes
+			set_artifact_description = artifact_dol_lovelust_medallion_desc
+
+			# Add artifact modifiers
+			add_scaled_artifact_modifier_minor_prestige_effect = yes
+			add_scaled_artifact_modifier_attractiveness_effect = yes
+			add_scaled_artifact_modifier_rulership_effect = yes
+			if = {
+				limit = {
+					OR = {
+						rarity = famed
+						rarity = illustrious
+					}
+				}
+				add_scaled_artifact_modifier_rulership_effect = yes
+			}
+
+			set_variable = {
+				name = quality
+				value = scope:quality
+			}
+			set_variable = {
+				name = wealth
+				value = scope:wealth
+			}
+			set_variable = dol_lovelust_medallion
+			save_scope_as = epic
+			save_scope_value_as = {
+				name = dol_lovelust_medallion
+				value = yes
+			}				
+		}
+	}
+	hidden_effect = {
+		add_to_global_variable_list = {
+			name = unavailable_unique_lustborne_artifacts
+			target = flag:lust_medallion
+		}
+	}		
+}
+
+create_artifact_dol_panoplia_effect = {
+	# Get the character the artifact is being made for.
+	$OWNER$ = { save_scope_as = owner }
+
+	hidden_effect_new_object = {
+		set_artifact_rarity_illustrious = yes
+		# Get artifact quality, wealth, materials, and decorations
+		save_scope_value_as = {
+			name = quality
+			value = 200
+		}
+		save_scope_value_as = {
+			name = wealth
+			value = 200
+		}
+		# Create the artifact
+			create_artifact = {
+				name = artifact_dol_horseback_panoplia
+				description = placeholder # Will be updated in the post-creation effects after decorations are assigned.
+				visuals = succubus_panoplia
+				type = cdol_succubus_armor
+				template = dol_succubus_artifact_unique_generic_template
+				modifier = artifact_prowess_1_modifier
+				wealth = scope:wealth
+				quality = scope:quality
+				save_scope_as = newly_created_artifact
+				history = { type = created_before_history }
+				decaying = no
+			}
+
+		scope:newly_created_artifact = {
+			# Finish generating decorations and update description
+			set_artifact_feature_group = armor_decoration
+			set_artifact_feature_group = armor_property
+			get_artifact_feature_references_effect = yes
+			set_artifact_description = artifact_dol_horseback_panoplia_desc
+
+			# Add artifact modifiers
+			add_scaled_artifact_modifier_minor_prestige_effect = yes
+			add_scaled_artifact_modifier_attractiveness_effect = yes
+			# Rarity determines prowess bonus
+			add_scaled_artifact_modifier_prowess_effect = yes
+			# Rarity determines combat bonus
+			add_scaled_artifact_modifier_combat_effect = yes
+			add_artifact_modifier = artifact_dread_baseline_add_3_modifier
+
+			# Only apt, for its supposedly Scythian origin
+			add_artifact_modifier = artifact_archer_cavalry_screen_add_4_modifier
+			add_artifact_modifier = artifact_archer_cavalry_screen_add_4_modifier
+			add_artifact_modifier = artifact_archer_cavalry_damage_add_4_modifier
+			add_artifact_modifier = artifact_archer_cavalry_damage_add_4_modifier			
+			if = { # Gold gives more prestige
+				limit = {
+					OR = {
+						has_artifact_feature = armor_decoration_gold_plating
+						has_artifact_feature = armor_material_gold
+					}
+				}
+				add_artifact_modifier = artifact_monthly_prestige_2_modifier
+			}
+
+			set_variable = {
+				name = quality
+				value = scope:quality
+			}
+			set_variable = {
+				name = wealth
+				value = scope:wealth
+			}
+			set_variable = dol_succubus_panoplia
+			save_scope_as = epic
+			save_scope_value_as = {
+				name = dol_succubus_panoplia
+				value = yes
+			}				
+		}
+	}
+	hidden_effect = {
+		add_to_global_variable_list = {
+			name = unavailable_unique_lustborne_artifacts
+			target = flag:succubus_panoplia
+		}
+	}		
+}
+
+create_artifact_lustborne_seal_effect = {
+	# Get the character the artifact is being made for.
+	$OWNER$ = { save_scope_as = owner }
+
+	hidden_effect_new_object = {
+		set_artifact_rarity_illustrious = yes
+		# Get artifact quality, wealth, materials, and decorations
+		save_scope_value_as = {
+			name = quality
+			value = 200
+		}
+		save_scope_value_as = {
+			name = wealth
+			value = 200
+		}
+		# Create the artifact
+			create_artifact = {
+				name = artifact_dol_lustborne_seal
+				description = artifact_dol_lustborne_seal_desc # Will be updated in the post-creation effects after decorations are assigned.
+				visuals = succubus_wax_seal
+				type = cdol_succubus_regalia
+				template = dol_succubus_artifact_unique_generic_template
+				modifier = artifact_placeholder_modifier
+				wealth = scope:wealth
+				quality = scope:quality
+				save_scope_as = newly_created_artifact
+				history = { type = created_before_history }
+				decaying = no
+			}
+
+		scope:newly_created_artifact = {
+
+			# Add artifact modifiers
+			add_scaled_artifact_modifier_minor_prestige_effect = yes
+			random_list = {
+				10 = {
+					add_artifact_modifier = artifact_monthly_prestige_penalty_modifier
+					add_artifact_modifier = artifact_monthly_piety_5_modifier
+				}
+				10 = { add_artifact_modifier = artifact_monthly_piety_2_modifier }
+			}
+
+			# Add a Majesty-related modifier based on the Quality of the artifact.
+			if = {
+				limit = { # Add a second Majesty-related modifier for high rarity artifacts.
+					OR = {
+						rarity = famed
+						rarity = illustrious
+					}
+				}
+				add_2_scaled_artifact_modifier_majesty_effect = yes
+			}
+			else = {
+				add_scaled_artifact_modifier_majesty_effect = yes
+			}
+
+			add_scaled_artifact_modifier_attractiveness_effect = yes
+			if = {
+				limit = {
+					OR = {
+						rarity = famed
+						rarity = illustrious
+					}
+				}
+				add_scaled_artifact_modifier_rulership_effect = yes
+			}
+			add_artifact_modifier = artifact_legitimacy_gain_mult_4_modifier
+
+			set_variable = {
+				name = quality
+				value = scope:quality
+			}
+			set_variable = {
+				name = wealth
+				value = scope:wealth
+			}
+			set_variable = dol_lustborne_seal
+			save_scope_as = epic
+			save_scope_value_as = {
+				name = dol_lustborne_seal
+				value = yes
+			}				
+		}
+	}
+	hidden_effect = {
+		add_to_global_variable_list = {
+			name = unavailable_unique_lustborne_artifacts
+			target = flag:succubus_waxseal
+		}
+	}		
+}
+
+create_artifact_pedestal_first_teardrop_effect = {
+	# Get the character the artifact is being made for.
+	$OWNER$ = { save_scope_as = owner }
+	# Not really used, but if we don't set the scopes we get errors in the feature selection
+	set_artifact_rarity_illustrious = yes
+
+	# Create the artifact
+	create_artifact = {	
+		name = artifact_first_teardrop
+		description = artifact_first_teardrop_desc
+		template = dol_female_good_male_bad_template
+		type = cdol_succubus_pedestal
+		visuals = succubus_diamond
+		wealth = scope:wealth
+		quality = scope:quality
+		history = {
+			type = created_before_history
+		}
+		modifier = dol_first_teardrop_modifier
+		save_scope_as = newly_created_artifact
+		decaying = no
+	}
+
+	scope:newly_created_artifact = {
+		set_variable = { name = historical_unique_artifact value = yes }
+		set_variable = first_teardrop
+		save_scope_as = epic
+	}
+	hidden_effect = {
+		add_to_global_variable_list = {
+			name = unavailable_unique_lustborne_artifacts
+			target = flag:first_teardrop
+		}
+	}	
+}
+
+dol_auterveltin_weapon_rarity_refresh_effect = {
+	if = {
+		limit = {
+			rarity = common
+		}
+		random_list = {
+			20 = {
+				# Base is 1 prowess
+			}
+			15 = {
+				add_artifact_modifier = artifact_prowess_1_modifier
+				if = { # Daggers get less Prowess
+					limit = { artifact_type = dagger }
+					add_artifact_modifier = artifact_prowess_1_negative_modifier
+				}
+			}
+			5 = {
+				add_artifact_modifier = artifact_prowess_2_modifier
+				if = { # Daggers get less Prowess
+					limit = { artifact_type = dagger }
+					add_artifact_modifier = artifact_prowess_1_negative_modifier
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			rarity = masterwork
+		}
+		random_list = {
+			20 = {
+				add_artifact_modifier = artifact_prowess_3_modifier
+				if = { # Daggers get less Prowess
+					limit = { artifact_type = dagger }
+					add_artifact_modifier = artifact_prowess_1_negative_modifier
+				}
+			}
+			15 = {
+				add_artifact_modifier = artifact_prowess_4_modifier
+				if = { # Daggers get less Prowess
+					limit = { artifact_type = dagger }
+					add_artifact_modifier = artifact_prowess_1_negative_modifier
+				}
+			}
+			5 = {
+				add_artifact_modifier = artifact_prowess_5_modifier
+				if = { # Daggers get less Prowess
+					limit = { artifact_type = dagger }
+					add_artifact_modifier = artifact_prowess_1_negative_modifier
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			rarity = famed
+		}
+		random_list = {
+			20 = {
+				add_artifact_modifier = artifact_prowess_6_modifier
+				if = { # Daggers get less Prowess
+					limit = { artifact_type = dagger }
+					add_artifact_modifier = artifact_prowess_2_negative_modifier
+				}
+			}
+			15 = {
+				add_artifact_modifier = artifact_prowess_7_modifier
+				if = { # Daggers get less Prowess
+					limit = { artifact_type = dagger }
+					add_artifact_modifier = artifact_prowess_2_negative_modifier
+				}
+			}
+			5 = {
+				add_artifact_modifier = artifact_prowess_8_modifier
+				if = { # Daggers get less Prowess
+					limit = { artifact_type = dagger }
+					add_artifact_modifier = artifact_prowess_2_negative_modifier
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			rarity = illustrious
+		}
+		random_list = {
+			20 = {
+				add_artifact_modifier = artifact_prowess_9_modifier
+				if = { # Daggers get less Prowess
+					limit = { artifact_type = dagger }
+					add_artifact_modifier = artifact_prowess_2_negative_modifier
+				}
+			}
+			15 = {
+				add_artifact_modifier = artifact_prowess_10_modifier
+				if = { # Daggers get less Prowess
+					limit = { artifact_type = dagger }
+					add_artifact_modifier = artifact_prowess_2_negative_modifier
+				}
+			}
+			5 = {
+				add_artifact_modifier = artifact_prowess_11_modifier
+				if = { # Daggers get less Prowess
+					limit = { artifact_type = dagger }
+					add_artifact_modifier = artifact_prowess_2_negative_modifier
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				rarity = famed
+				rarity = illustrious
+			}
+			OR = {
+				has_artifact_feature_group = blade_decoration
+				has_artifact_feature_group = hilt_decoration
+				has_artifact_feature_group = shaft_decoration
+				has_artifact_feature_group = head_decoration
+				artifact_type = dagger
+			}
+		}
+		if = {
+			limit = { artifact_type = dagger }
+			add_2_scaled_artifact_modifier_intrigue_effect = yes
+		}
+		else = {
+			add_2_scaled_artifact_modifier_combat_effect = yes
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				rarity = common
+				rarity = masterwork
+			}
+			OR = {
+				has_artifact_feature_group = blade_decoration
+				has_artifact_feature_group = hilt_decoration
+				has_artifact_feature_group = shaft_decoration
+				has_artifact_feature_group = head_decoration
+				artifact_type = dagger
+			}
+		}
+		if = {
+			limit = { artifact_type = dagger }
+			add_scaled_artifact_modifier_intrigue_effect = yes
+		}
+		else = {
+			add_scaled_artifact_modifier_combat_effect = yes
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				rarity = famed
+				rarity = illustrious
+			}
+			# No decorations
+		}
+		if = {
+			limit = { artifact_type = dagger }
+			add_scaled_artifact_modifier_intrigue_effect = yes
+			add_artifact_modifier = artifact_prowess_no_decorations_high_tier_modifier
+		}
+		else = {
+			add_scaled_artifact_modifier_combat_effect = yes
+			add_artifact_modifier = artifact_prowess_no_decorations_high_tier_modifier
+		}
+	}
+	else_if = {
+		limit = {
+			rarity = masterwork
+			# No decorations
+		}
+		if = {
+			limit = { artifact_type = dagger }
+			add_scaled_artifact_modifier_intrigue_effect = yes
+			add_artifact_modifier = artifact_prowess_no_decorations_modifier
+		}
+		else = {
+			add_artifact_modifier = artifact_prowess_no_decorations_medium_tier_modifier
+		}
+	}
+	else = {
+		add_artifact_modifier = artifact_prowess_no_decorations_modifier
+	}	
+}
+
+dol_auterveltin_weapon_rename_effect = {
+	# 0.14.3  - I'm not sure why this didn't start with an if but an else-if but still
+	if = {
+		limit = { artifact_type = axe }
+		set_artifact_name = artifact_dol_axe_name
+		set_artifact_description = artifact_dol_axe_desc
+	}
+	else_if = {
+		limit = { artifact_type = hammer }
+		set_artifact_name = artifact_dol_hammer_name
+		set_artifact_description = artifact_dol_hammer_desc
+	}
+	else_if = {
+		limit = { artifact_type = spear }
+		set_artifact_name = artifact_dol_spear_name
+		set_artifact_description = artifact_dol_spear_desc
+	}
+	else_if = {
+		limit = { artifact_type = mace }
+		set_artifact_name = artifact_dol_mace_name
+		set_artifact_description = artifact_dol_mace_desc
+	}
+	else_if = {
+		limit = { artifact_type = dagger }
+		set_artifact_name = artifact_dol_dagger_name
+		set_artifact_description = artifact_dol_dagger_desc
+	}
+	else_if = {
+		limit = { 
+			artifact_type = sword	
+			artifact_owner.culture = {
+				has_unit_gfx = western_unit_gfx
+				has_cultural_era_or_later = culture_era_late_medieval
+			}
+		}
+		set_artifact_name = artifact_dol_longsword_name
+		set_artifact_description = artifact_dol_longsword_desc
+	}	
+	else_if = {
+		limit = { artifact_type = sword	}
+		set_artifact_name = artifact_dol_sword_name
+		set_artifact_description = artifact_dol_sword_desc
+	}
+	else_if = {
+		limit = { artifact_type = longbow }
+		set_artifact_name = artifact_dol_longbow_name
+		set_artifact_description = artifact_dol_longbow_desc
+	}
+	else_if = {
+		limit = { artifact_type = composite	}
+		set_artifact_name = artifact_dol_composite_name
+		set_artifact_description = artifact_dol_composite_desc
+	}
+	else_if = {
+		limit = { artifact_type = crossbow }
+		set_artifact_name = artifact_dol_crossbow_name
+		set_artifact_description = artifact_dol_crossbow_desc
+	}
+	else_if = {
+		limit = { artifact_type = bow }
+		set_artifact_name = artifact_dol_bow_name
+		set_artifact_description = artifact_dol_bow_desc
+	}				
+	else = {
+		set_artifact_name = artifact_dol_weapon_generic_name
+		set_artifact_description = artifact_dol_weapon_generic_desc	
+	}
+}
+
+create_artifact_dol_weapon_generic_effect = {
+	# Get the character the artifact is being made for.
+	$OWNER$ = { save_scope_as = owner }
+
+	hidden_effect_new_object = {
+		get_artifact_quality_effect = yes
+		get_artifact_wealth_effect = yes
+		# Create the artifact
+		create_artifact = {
+			name = placeholder
+			description = placeholder
+			visuals = $VISUALS$
+			type = $WEAPON$
+			modifier = artifact_placeholder_modifier
+			wealth = scope:wealth
+			quality = scope:quality
+			save_scope_as = newly_created_artifact
+			history = { type = created_before_history }
+		}
+
+		scope:newly_created_artifact = {
+			# 0.14.3 - limit this to handheld weapons and not bows, as corresponding effects don't exist for bows
+			if = { 
+				limit = {
+					OR = {
+						flag:$WEAPON$ = flag:axe
+						flag:$WEAPON$ = flag:mace
+						flag:$WEAPON$ = flag:spear
+						flag:$WEAPON$ = flag:hammer
+						flag:$WEAPON$ = flag:dagger
+						flag:$WEAPON$ = flag:sword					
+					}				
+				}
+				get_$WEAPON$_decoration_effect = yes
+			}
+			get_artifact_feature_references_effect = yes
+			set_artifact_description = artifact_$WEAPON$_description
+		}		
+
+		scope:newly_created_artifact = {
+			random_list = {
+				85 = { set_artifact_rarity = common }
+				14 = { set_artifact_rarity = masterwork }
+				1 = { set_artifact_rarity = famed }						
+			}			
+			# Prowess from weapon rarity
+			add_scaled_artifact_modifier_prowess_effect = yes
+			if = {
+				limit = {
+					OR = {
+						flag:$WEAPON$ = flag:axe
+						flag:$WEAPON$ = flag:mace
+						flag:$WEAPON$ = flag:spear
+						flag:$WEAPON$ = flag:hammer
+						flag:$WEAPON$ = flag:dagger
+						flag:$WEAPON$ = flag:sword					
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							rarity = famed
+							rarity = illustrious
+						}
+						OR = {
+							has_artifact_feature_group = blade_decoration
+							has_artifact_feature_group = hilt_decoration
+							has_artifact_feature_group = shaft_decoration
+							has_artifact_feature_group = head_decoration
+							flag:$WEAPON$ = flag:dagger
+						}
+					}
+					if = {
+						limit = { flag:$WEAPON$ = flag:dagger }
+						add_2_scaled_artifact_modifier_intrigue_effect = yes
+					}
+					else = {
+						add_2_scaled_artifact_modifier_combat_effect = yes
+					}
+				}
+				else_if = {
+					limit = {
+						OR = {
+							rarity = common
+							rarity = masterwork
+						}
+						OR = {
+							has_artifact_feature_group = blade_decoration
+							has_artifact_feature_group = hilt_decoration
+							has_artifact_feature_group = shaft_decoration
+							has_artifact_feature_group = head_decoration
+							flag:$WEAPON$ = flag:dagger
+						}
+					}
+					if = {
+						limit = { flag:$WEAPON$ = flag:dagger }
+						add_scaled_artifact_modifier_intrigue_effect = yes
+					}
+					else = {
+						add_scaled_artifact_modifier_combat_effect = yes
+					}
+				}
+				else_if = {
+					limit = {
+						OR = {
+							rarity = famed
+							rarity = illustrious
+						}
+						# No decorations
+					}
+					if = {
+						limit = { flag:$WEAPON$ = flag:dagger }
+						add_scaled_artifact_modifier_intrigue_effect = yes
+						add_artifact_modifier = artifact_prowess_no_decorations_high_tier_modifier
+					}
+					else = {
+						add_scaled_artifact_modifier_combat_effect = yes
+						add_artifact_modifier = artifact_prowess_no_decorations_high_tier_modifier
+					}
+				}
+				else_if = {
+					limit = {
+						rarity = masterwork
+						# No decorations
+					}
+					if = {
+						limit = { flag:$WEAPON$ = flag:dagger }
+						add_scaled_artifact_modifier_intrigue_effect = yes
+						add_artifact_modifier = artifact_prowess_no_decorations_modifier
+					}
+					else = {
+						add_artifact_modifier = artifact_prowess_no_decorations_medium_tier_modifier
+					}
+				}
+				else_if = {
+					limit = {
+						OR = {
+							rarity = famed
+							rarity = illustrious
+						}
+					}
+					if = {
+						limit = { flag:$WEAPON$ = flag:composite }
+						add_scaled_artifact_modifier_archer_cavalry_screen_add_effect = yes
+					}
+					else_if = {
+						limit = { flag:$WEAPON$ = flag:longbow }
+						add_scaled_artifact_modifier_archers_screen_add_effect = yes
+					}
+					else = { add_2_scaled_artifact_modifier_combat_effect = yes }
+				}
+				else_if = {
+					limit = {
+						OR = {
+							rarity = common
+							rarity = masterwork
+						}
+					}
+					if = {
+						limit = { flag:$WEAPON$ = flag:composite }
+						add_scaled_artifact_modifier_archer_cavalry_screen_add_effect = yes
+					}
+					else_if = {
+						limit = { flag:$WEAPON$ = flag:longbow }
+						add_scaled_artifact_modifier_archers_screen_add_effect = yes
+					}
+					else = { add_2_scaled_artifact_modifier_combat_effect = yes }
+				}
+				add_artifact_modifier = artifact_prowess_1_modifier
+			}
+			else = {
+				if = {
+					limit = {
+						OR = {
+							rarity = famed
+							rarity = illustrious
+						}
+						# No decorations
+					}
+					if = {
+						limit = { flag:$WEAPON$ = flag:composite }
+						add_scaled_artifact_modifier_archer_cavalry_screen_add_effect = yes
+					}
+					else_if = {
+						limit = { flag:$WEAPON$ = flag:longbow }
+						add_scaled_artifact_modifier_archers_screen_add_effect = yes
+					}
+					else = { add_2_scaled_artifact_modifier_combat_effect = yes }
+				}
+				else_if = {
+					limit = {
+						rarity = masterwork
+						# No decorations
+					}
+					if = {
+						limit = { flag:$WEAPON$ = flag:composite }
+						add_scaled_artifact_modifier_archer_cavalry_screen_add_effect = yes
+					}
+					else_if = {
+						limit = { flag:$WEAPON$ = flag:longbow }
+						add_scaled_artifact_modifier_archers_screen_add_effect = yes
+					}
+					else = { add_2_scaled_artifact_modifier_combat_effect = yes }
+				}			
+				else = { add_artifact_modifier = artifact_prowess_no_decorations_modifier }
+			}
+			# Auterveltin bonus
+			add_scaled_artifact_modifier_combat_effect = yes
+			# Save the quality and wealth of this artifact in case we need to reference it later.
+			set_variable = {
+				name = quality
+				value = scope:quality
+			}
+			set_variable = {
+				name = wealth
+				value = scope:wealth
+			}
+			set_variable = succubus_weapon
+			set_artifact_name = artifact_dol_$WEAPON$_name
+			set_artifact_description = artifact_dol_$WEAPON$_desc
+		}
+	}
+}
+
+create_artifact_dol_armor_generic_effect = {
+	# Get the character the artifact is being made for.
+	$OWNER$ = { save_scope_as = owner }
+
+	hidden_effect_new_object = {
+		save_scope_value_as = {
+			name = armor_type
+			value = flag:armor_type_$TYPE$
+		}	
+		get_artifact_quality_effect = yes
+		get_artifact_wealth_effect = yes
+		# Create the artifact
+		create_artifact = {
+			name = placeholder
+			description = placeholder
+			visuals = $VISUALS$
+			type = armor_$TYPE$
+			modifier = artifact_prowess_1_modifier
+			wealth = scope:wealth
+			quality = scope:quality
+			save_scope_as = newly_created_artifact
+			history = { type = created_before_history }
+		}
+
+		scope:newly_created_artifact = {
+			set_artifact_feature_group = armor_decoration
+			set_artifact_feature_group = armor_property
+			get_artifact_feature_references_effect = yes
+		}
+
+		scope:newly_created_artifact = {
+			random_list = {
+				85 = { set_artifact_rarity = common }
+				14 = { set_artifact_rarity = masterwork }
+				1 = { set_artifact_rarity = famed }						
+			}			
+			set_variable = {
+				name = artifact_armor_type
+				value = flag:armor_type_$TYPE$
+			}			
+			# Rarity determines prowess bonus
+			add_scaled_artifact_modifier_prowess_effect = yes
+			# Rarity determines combat bonus
+			add_scaled_artifact_modifier_combat_effect = yes
+
+			if = { # Chain mail gets a higher prowess due to the lack of decoration
+				limit = { artifact_type = armor_mail }
+				add_artifact_modifier = artifact_prowess_no_decorations_modifier
+			}
+			else_if = { # Fashion gets an attraction boost
+				limit = {
+					OR = {
+						artifact_type = armor_brigandine
+						artifact_type = armor_plate
+					}
+				}
+				add_artifact_modifier = artifact_attraction_opinion_1_modifier
+			}
+			else = { # For all other armor-types you get some prestige
+				add_artifact_modifier = artifact_placeholder_modifier
+			}
+
+			if = { # Gold gives more prestige
+				limit = {
+					OR = {
+						has_artifact_feature = armor_decoration_gold_plating
+						has_artifact_feature = armor_material_gold
+					}
+				}
+				add_artifact_modifier = artifact_monthly_prestige_2_modifier
+			}			# Rarity determines prowess bonus
+			add_scaled_artifact_modifier_prowess_effect = yes
+			# Rarity determines combat bonus
+			add_scaled_artifact_modifier_combat_effect = yes
+
+			if = { # Chain mail gets a higher prowess due to the lack of decoration
+				limit = { artifact_type = armor_mail }
+				add_artifact_modifier = artifact_prowess_no_decorations_modifier
+			}
+			else_if = { # Fashion gets an attraction boost
+				limit = {
+					OR = {
+						artifact_type = armor_brigandine
+						artifact_type = armor_plate
+					}
+				}
+				add_artifact_modifier = artifact_attraction_opinion_1_modifier
+			}
+			else = { # For all other armor-types you get some prestige
+				add_artifact_modifier = artifact_placeholder_modifier
+			}
+
+			if = { # Gold gives more prestige
+				limit = {
+					OR = {
+						has_artifact_feature = armor_decoration_gold_plating
+						has_artifact_feature = armor_material_gold
+					}
+				}
+				add_artifact_modifier = artifact_monthly_prestige_2_modifier
+			}
+			# Auterveltin bonus
+			add_scaled_artifact_modifier_combat_effect = yes
+			# Save the quality and wealth of this artifact in case we need to reference it later.
+			set_variable = {
+				name = quality
+				value = scope:quality
+			}
+			set_variable = {
+				name = wealth
+				value = scope:wealth
+			}
+			set_variable = succubus_weapon
+			random_list = {
+				1 = { set_artifact_name = artifact_dol_armor_name_basic }
+				1 = { set_artifact_name = artifact_dol_armor_name_culture }
+				1 = { set_artifact_name = artifact_dol_armor_name_dynasty }
+				1 = { set_artifact_name = artifact_dol_armor_name_descriptor }
+			}
+			set_artifact_description = artifact_armor_description
+			set_artifact_description = artifact_dol_armor_desc
+		}
+	}
+}
+
+dol_create_horn_effect = {
+	$OWNER$ = { save_scope_as = owner }
+	create_artifact = { # Dehorning
+		name = succubus_horn_artifact
+		description = succubus_horn_artifact_desc
+		modifier = artifact_intrigue_2_modifier
+		modifier = artifact_monthly_prestige_2_modifier
+		modifier = artifact_monthly_prestige_gain_per_dread_add_2_modifier
+		modifier = artifact_court_grandeur_baseline_add_1_modifier
+		type = cdol_succubus_horns
+		visuals = succubus_horn
+		rarity = masterwork
+		save_scope_as = newly_created_artifact
+	}				
+	scope:newly_created_artifact = {
+		set_variable = has_succubus_horn_artifact		
+		save_scope_as = succubus_horn_artifact
+		random_list = {
+			35 = {
+				add_scaled_artifact_modifier_majesty_effect = yes
+			}
+			35 = {
+				add_scaled_artifact_modifier_dynasty_prestige_effect = yes
+			}
+			15 = {
+				add_2_scaled_artifact_modifier_majesty_effect = yes
+			}
+		}
+	}		
+}
+
+cdol_create_artifact_herbal_medicine_effect = {
+	# Get the character the artifact is being made for.
+	$OWNER$ = { save_scope_as = owner }
+	# Not really used, but if we don't set the scopes we get errors in the feature selection
+	set_artifact_rarity_common = yes
+
+	# Create the artifact
+	create_artifact = {	
+		name = artifact_cdol_herbal_medicine
+		description = artifact_cdol_herbal_medicine_description
+		type = cdol_miscellaneous
+		template = cdol_horn_powder_template
+		visuals = flowers
+		wealth = scope:wealth
+		quality = scope:quality
+		modifier = artifact_health_gain_1_modifier
+		save_scope_as = newly_created_artifact
+		generate_history = no
+		max_durability = 5
+	}
+
+	scope:newly_created_artifact = {
+		set_variable = dol_herbs
+		flag_as_trash_artifact = yes
+	}
+}
+
+cdol_create_artifact_sensual_statue_effect = {
+	# Get the character the artifact is being made for.
+	$OWNER$ = { save_scope_as = owner }
+	# Not really used, but if we don't set the scopes we get errors in the feature selection
+	set_artifact_rarity_common = yes
+
+	# Create the artifact
+	create_artifact = {	
+		name = artifact_cdol_sensual_statue
+		description = artifact_cdol_sensual_statue_description
+		type = cdol_succubus_pedestal
+		template = cdol_horn_powder_template
+		visuals = animal_figurine
+		wealth = scope:wealth
+		quality = scope:quality
+		modifier = artifact_fertility_gain_1_modifier
+		save_scope_as = newly_created_artifact
+		generate_history = no
+		max_durability = 20
+	}
+
+	scope:newly_created_artifact = {
+		set_variable = dol_sensual_statue
+		flag_as_trash_artifact = yes
+	}
+}
+
+cdol_create_artifact_succubus_earthenware_effect = {
+	# Get the character the artifact is being made for.
+	$OWNER$ = { save_scope_as = owner }
+	# Not really used, but if we don't set the scopes we get errors in the feature selection
+	set_artifact_rarity_masterwork = yes
+
+	# Create the artifact
+	create_artifact = {	
+		name = artifact_cdol_succubus_earthenware
+		description = artifact_cdol_succubus_earthenware_description
+		type = cdol_succubus_pedestal
+		template = cdol_horn_powder_template
+		visuals = glazed_jar
+		wealth = scope:wealth
+		quality = scope:quality
+		modifier = artifact_epidemic_resistance_3_modifier
+		modifier = artifact_negate_health_penalty_add_2_modifier
+		save_scope_as = newly_created_artifact
+		generate_history = no
+		max_durability = 30
+	}
+
+	scope:newly_created_artifact = {
+		set_variable = dol_sensual_statue
+		flag_as_trash_artifact = yes
+	}
+}
+
+create_artifact_taniniver_fang_effect = {
+	# Get the character the artifact is being made for.
+	$OWNER$ = { save_scope_as = owner }
+	# Not really used, but if we don't set the scopes we get errors in the feature selection
+	set_artifact_rarity_illustrious = yes
+
+	# Create the artifact
+	create_artifact = {	
+		name = artifact_taniniver_fang
+		description = artifact_taniniver_fang_desc
+		template = dol_succubus_artifact_unique_generic_template
+		type = cdol_miscellaneous
+		visuals = taniniver_fang
+		wealth = scope:wealth
+		quality = scope:quality
+		history = {
+			type = created_before_history
+		}
+		modifier = taniniver_fang_modifier
+		save_scope_as = newly_created_artifact
+		decaying = no
+	}
+
+	scope:newly_created_artifact = {
+		set_variable = { name = historical_unique_artifact value = yes }
+		set_variable = taniniver_fang
+		save_scope_as = epic
+	}
+
+	hidden_effect = {
+		add_to_global_variable_list = {
+			name = unavailable_unique_lustborne_artifacts
+			target = flag:taniniver_fang
+		}
+	}	
+}
+
+create_artifact_crystallised_spatioquake_effect = {
+	# Get the character the artifact is being made for.
+	$OWNER$ = { save_scope_as = owner }
+	# Not really used, but if we don't set the scopes we get errors in the feature selection
+	set_artifact_rarity_illustrious = yes
+
+	# Create the artifact
+	create_artifact = {	
+		name = artifact_crystallised_spatioquake
+		description = artifact_crystallised_spatioquake_desc
+		template = dol_asena_sword # Reuse, lmao
+		type = cdol_succubus_regalia
+		visuals = artifact_spatioquake_capacitor
+		wealth = scope:wealth
+		quality = scope:quality
+		history = {
+			type = created_before_history
+		}
+		modifier = dol_crystallised_spatioquake_modifier
+		save_scope_as = newly_created_artifact
+		decaying = no
+	}
+
+	scope:newly_created_artifact = {
+		set_variable = { name = historical_unique_artifact value = yes }
+		set_variable = crystal_spatioquake
+		save_scope_as = epic
+		set_variable = { name = sp_cap_percent value = 10 }
+		set_variable = { name = sp_gain_percent value = 10 }
+		set_variable = { name = essence_cap_percent value = 10 }
+		set_variable = { name = essence_gain_percent value = 10 }
+		# You unfortunately cannot use scaled mods on artifacts apparently?
+		hidden_effect = {
+			add_artifact_modifier = dol_sexual_power_sexual_power_cap_mult_xp_x5
+			add_artifact_modifier = dol_sexual_power_sexual_power_cap_mult_xp_x5
+			add_artifact_modifier = dol_sexual_power_sexual_power_gain_mult_xp_x5
+			add_artifact_modifier = dol_sexual_power_sexual_power_gain_mult_xp_x5
+			add_artifact_modifier = dol_sexual_power_sexual_power_cap_2_mult_xp_x5
+			add_artifact_modifier = dol_sexual_power_sexual_power_cap_2_mult_xp_x5
+			add_artifact_modifier = dol_sexual_power_sexual_power_gain_2_mult_xp_x5
+			add_artifact_modifier = dol_sexual_power_sexual_power_gain_2_mult_xp_x5
+		}
+	}
+	hidden_effect = {
+		add_to_global_variable_list = {
+			name = unavailable_unique_lustborne_artifacts
+			target = flag:crystal_spatioquake
+		}
+	}	
+}
+
+# Roguelike (?)
+dol_kokbori_roguelike_buff_select_effect = {
+	random_list = {
+		1 = {
+			trigger = {
+				has_variable = kokbori_diplomacy
+				var:kokbori_diplomacy < 6
+			}
+			if = {
+				limit = { NOT = { exists = scope:selected_modifier_1 } }
+				save_scope_value_as = { name = selected_modifier_1 value = flag:kokbori_diplomacy }
+			}
+		}
+		1 = {
+			trigger = {
+				has_variable = kokbori_martial
+				var:kokbori_martial < 6				
+			}
+			if = {
+				limit = { NOT = { exists = scope:selected_modifier_1 } }
+				save_scope_value_as = { name = selected_modifier_1 value = flag:kokbori_martial }
+			}
+		}
+		1 = {
+			trigger = {
+				has_variable = kokbori_stewardship
+				var:kokbori_stewardship < 6				
+			}
+			if = {
+				limit = { NOT = { exists = scope:selected_modifier_1 } }
+				save_scope_value_as = { name = selected_modifier_1 value = flag:kokbori_stewardship }
+			}
+		}
+		1 = {
+			trigger = {
+				has_variable = kokbori_intrigue
+				var:kokbori_intrigue < 6				
+			}
+			if = {
+				limit = { NOT = { exists = scope:selected_modifier_1 } }
+				save_scope_value_as = { name = selected_modifier_1 value = flag:kokbori_intrigue }
+			}
+		}
+		1 = {
+			trigger = {
+				has_variable = kokbori_learning
+				var:kokbori_learning < 6				
+			}
+			if = {
+				limit = { NOT = { exists = scope:selected_modifier_1 } }
+				save_scope_value_as = { name = selected_modifier_1 value = flag:kokbori_learning }
+			}
+		}
+		1 = {
+			trigger = {
+				has_variable = kokbori_prowess
+				var:kokbori_prowess < 6				
+			}
+			if = {
+				limit = { NOT = { exists = scope:selected_modifier_1 } }
+				save_scope_value_as = { name = selected_modifier_1 value = flag:kokbori_prowess }
+			}
+		}
+	}	
+	random_list = {
+		1 = {
+			trigger = {
+				has_variable = kokbori_diplomacy
+				var:kokbori_diplomacy < 6				
+				scope:selected_modifier_1 != flag:kokbori_diplomacy
+			}
+			if = {
+				limit = { NOT = { exists = scope:selected_modifier_2 } }
+				save_scope_value_as = { name = selected_modifier_2 value = flag:kokbori_diplomacy }
+			}
+		}
+		1 = {
+			trigger = {
+				has_variable = kokbori_martial
+				var:kokbori_martial < 6				
+				scope:selected_modifier_1 != flag:kokbori_martial
+			}
+			if = {
+				limit = { NOT = { exists = scope:selected_modifier_2 } }
+				save_scope_value_as = { name = selected_modifier_2 value = flag:kokbori_martial }
+			}
+		}
+		1 = {
+			trigger = {
+				has_variable = kokbori_stewardship
+				var:kokbori_stewardship < 6				
+				scope:selected_modifier_1 != flag:kokbori_stewardship
+			}
+			if = {
+				limit = { NOT = { exists = scope:selected_modifier_2 } }
+				save_scope_value_as = { name = selected_modifier_2 value = flag:kokbori_stewardship }
+			}
+		}
+		1 = {
+			trigger = {
+				has_variable = kokbori_intrigue
+				var:kokbori_intrigue < 6				
+				scope:selected_modifier_1 != flag:kokbori_intrigue
+			}
+			if = {
+				limit = { NOT = { exists = scope:selected_modifier_2 } }
+				save_scope_value_as = { name = selected_modifier_2 value = flag:kokbori_intrigue }
+			}
+		}
+		1 = {
+			trigger = {
+				has_variable = kokbori_learning
+				var:kokbori_learning < 6				
+				scope:selected_modifier_1 != flag:kokbori_learning
+			}
+			if = {
+				limit = { NOT = { exists = scope:selected_modifier_2 } }
+				save_scope_value_as = { name = selected_modifier_2 value = flag:kokbori_learning }
+			}
+		}
+		1 = {
+			trigger = {
+				has_variable = kokbori_prowess
+				var:kokbori_prowess < 6				
+				scope:selected_modifier_1 != flag:kokbori_prowess
+			}
+			if = {
+				limit = { NOT = { exists = scope:selected_modifier_2 } }
+				save_scope_value_as = { name = selected_modifier_2 value = flag:kokbori_prowess }
+			}
+		}
+	}	
+	random_list = {
+		1 = {
+			trigger = {
+				has_variable = kokbori_diplomacy
+				var:kokbori_diplomacy < 6				
+				scope:selected_modifier_1 != flag:kokbori_diplomacy
+				scope:selected_modifier_2 != flag:kokbori_diplomacy
+			}
+			if = {
+				limit = { NOT = { exists = scope:selected_modifier_3 } }
+				save_scope_value_as = { name = selected_modifier_3 value = flag:kokbori_diplomacy }
+			}
+		}
+		1 = {
+			trigger = {
+				has_variable = kokbori_martial
+				var:kokbori_martial < 6				
+				scope:selected_modifier_1 != flag:kokbori_martial
+				scope:selected_modifier_2 != flag:kokbori_martial
+			}
+			if = {
+				limit = { NOT = { exists = scope:selected_modifier_3 } }
+				save_scope_value_as = { name = selected_modifier_3 value = flag:kokbori_martial }
+			}
+		}
+		1 = {
+			trigger = {
+				has_variable = kokbori_stewardship
+				var:kokbori_stewardship < 6				
+				scope:selected_modifier_1 != flag:kokbori_stewardship
+				scope:selected_modifier_2 != flag:kokbori_stewardship
+			}
+			if = {
+				limit = { NOT = { exists = scope:selected_modifier_3 } }
+				save_scope_value_as = { name = selected_modifier_3 value = flag:kokbori_stewardship }
+			}
+		}
+		1 = {
+			trigger = {
+				has_variable = kokbori_intrigue
+				var:kokbori_intrigue < 6				
+				scope:selected_modifier_1 != flag:kokbori_intrigue
+				scope:selected_modifier_2 != flag:kokbori_intrigue
+			}
+			if = {
+				limit = { NOT = { exists = scope:selected_modifier_3 } }
+				save_scope_value_as = { name = selected_modifier_3 value = flag:kokbori_intrigue }
+			}
+		}
+		1 = {
+			trigger = {
+				has_variable = kokbori_learning
+				var:kokbori_learning < 6				
+				scope:selected_modifier_1 != flag:kokbori_learning
+				scope:selected_modifier_2 != flag:kokbori_learning
+			}
+			if = {
+				limit = { NOT = { exists = scope:selected_modifier_3 } }
+				save_scope_value_as = { name = selected_modifier_3 value = flag:kokbori_learning }
+			}
+		}
+		1 = {
+			trigger = {
+				has_variable = kokbori_prowess
+				var:kokbori_prowess < 6				
+				scope:selected_modifier_1 != flag:kokbori_prowess
+				scope:selected_modifier_2 != flag:kokbori_prowess
+			}
+			if = {
+				limit = { NOT = { exists = scope:selected_modifier_3 } }
+				save_scope_value_as = { name = selected_modifier_3 value = flag:kokbori_prowess }
+			}
+		}
+	}	
+	set_variable = { name = selected_modifier_1 value = scope:selected_modifier_1 }
+	set_variable = { name = selected_modifier_2 value = scope:selected_modifier_2 }
+	set_variable = { name = selected_modifier_3 value = scope:selected_modifier_3 }
+}
+
+dol_roguelike_buff_apply_effect = {
+	switch = {
+		trigger = scope:level_$NUMBER$
+		6 = { scope:artifact_target = { add_artifact_modifier = dol_$ARTIFACT$_$SKILL$_6_modifier } }
+		5 = { scope:artifact_target = { add_artifact_modifier = dol_$ARTIFACT$_$SKILL$_5_modifier } }
+		4 = { scope:artifact_target = { add_artifact_modifier = dol_$ARTIFACT$_$SKILL$_4_modifier } }
+		3 = { scope:artifact_target = { add_artifact_modifier = dol_$ARTIFACT$_$SKILL$_3_modifier } }
+		2 = { scope:artifact_target = { add_artifact_modifier = dol_$ARTIFACT$_$SKILL$_2_modifier } }
+		1 = { scope:artifact_target = { add_artifact_modifier = dol_$ARTIFACT$_$SKILL$_1_modifier } }
+	}
+	if = { 
+		limit = { exists = var:$ARTIFACT$_$SKILL$ } 
+		change_variable = { name = $ARTIFACT$_$SKILL$ add = 1 }
+	}
+	else = { set_variable = { name = $ARTIFACT$_$SKILL$ value = 1 } }
+}
+
+dol_roguelike_buff_get_level_effect = {
+	if = {
+		limit = { $SKILL$ ?= flag:kokbori_diplomacy }
+		save_scope_value_as = { 
+			name = level_$NUMBER$ 
+			value = { value = var:$ARTIFACT$_diplomacy add = 1 } 
+		} 
+	}
+	else_if = {
+		limit = { $SKILL$ ?= flag:kokbori_martial }
+		save_scope_value_as = { 
+			name = level_$NUMBER$ 
+			value = { value = var:$ARTIFACT$_martial add = 1 } 
+		} 
+	}
+	else_if = {
+		limit = { $SKILL$ ?= flag:kokbori_stewardship }
+		save_scope_value_as = { 
+			name = level_$NUMBER$ 
+			value = { value = var:$ARTIFACT$_stewardship add = 1 } 
+		} 
+	}
+	else_if = {
+		limit = { $SKILL$ ?= flag:kokbori_intrigue }
+		save_scope_value_as = { 
+			name = level_$NUMBER$ 
+			value = { value = var:$ARTIFACT$_intrigue add = 1 } 
+		} 
+	}
+	else_if = {
+		limit = { $SKILL$ ?= flag:kokbori_learning }
+		save_scope_value_as = { 
+			name = level_$NUMBER$ 
+			value = { value = var:$ARTIFACT$_learning add = 1 } 
+		} 
+	}
+	else_if = {
+		limit = { $SKILL$ ?= flag:kokbori_prowess }
+		save_scope_value_as = { 
+			name = level_$NUMBER$ 
+			value = { value = var:$ARTIFACT$_prowess add = 1 } 
+		} 
+	}
+	set_variable = { name = level_$NUMBER$ value = scope:level_$NUMBER$ }
+}
+
+dol_create_feat_of_war_story_title_effect = {
+	create_dynamic_title = {
+		tier = duchy
+		name = dol_feats_of_war_$NUMBER$
+		prefix = dol_kokbori_diplomacy_3_modifier_desc
+		article = dol_kokbori_diplomacy_3_modifier_desc
+	}
+	scope:new_title = {
+		set_can_be_named_after_dynasty = no
+		set_capital_county = title:c_suyab
+		set_can_use_nomadic_naming = yes
+		set_definitive_form = yes
+		set_landless_title = yes
+		set_coa = dol_feats_of_war_$NUMBER$
+	}
+	random_owned_story ?= {
+		type = $STORY$
+		add_to_variable_list = {
+			name = $LIST$
+			target = $TITLE$
+		}
+	}
+}
+
+dol_create_augment_effect = {
+	# Get the character the artifact is being made for.
+	$OWNER$ = { save_scope_as = owner }
+	# Grab no. of substats
+	set_variable = {
+		name = substat
+		value = { 
+			value = {
+				integer_range = { 
+					min = scope:owner.dol_min_number_of_substats 
+					max = scope:owner.dol_max_number_of_substats 
+				} 
+				if = {
+					limit = { has_variable = guaranteed_substats }
+					add = var:guaranteed_substats
+				}
+				if = {
+					limit = { flag:$SKILL$ ?= flag:special }
+					add = 2
+				}
+			}
+		}
+	}
+
+	if = {
+		limit = { has_variable = guaranteed_substats }
+		remove_variable = guaranteed_substats
+	}
+
+	# Not really used, but if we don't set the scopes we get errors in the feature selection
+	set_artifact_rarity_common = yes
+
+
+	# Create the artifact
+	create_artifact = {	
+		name = artifact_augment_$SKILL$
+		description = artifact_augment_$SKILL$_desc
+		type = dol_artifact_augment
+		visuals = artifact_augment_$SKILL$
+		wealth = scope:wealth
+		quality = scope:quality
+		rarity = common
+		template = dol_augment_$AUGTYPE$
+		history = {
+			type = created_before_history
+		}
+		modifier = dol_augment_$SKILL$_modifier
+		save_scope_as = newly_created_artifact
+		# decaying = no
+	}
+
+	scope:newly_created_artifact = {
+		set_variable = {
+			name = dol_augment
+			value = flag:$SKILL$
+		}
+		save_scope_as = this_artifact
+		if = {
+			limit = { scope:owner.var:substat >= 10 }
+			set_artifact_rarity = illustrious
+			set_artifact_name = artifact_augment_$SKILL$_illustrious
+			set_max_durability = 100
+		}
+		else_if = {
+			limit = { scope:owner.var:substat >= 6 }
+			set_artifact_rarity = famed
+			set_artifact_name = artifact_augment_$SKILL$_famed
+			set_max_durability = 40
+		}
+		else_if = {
+			limit = { scope:owner.var:substat >= 3 }
+			set_artifact_rarity = masterwork
+			set_artifact_name = artifact_augment_$SKILL$_masterwork
+			set_max_durability = 20
+		}
+		else = {
+			set_max_durability = 10
+		}
+		flag_as_trash_artifact = yes
+		# set_owner = scope:owner
+	}
+
+	if = {
+		limit = { var:substat > 0 }
+		scope:newly_created_artifact = {
+			set_variable = {
+				name = dol_substat_count
+				value = scope:owner.var:substat
+			}
+			set_artifact_description = artifact_augment_substats_desc
+			while = {
+				count = scope:owner.var:substat
+				hidden_effect = { 
+					# add_artifact_modifier = 00_dol_enhancement_tabulation_count
+					dol_add_$SKILL$_modifier_to_augment_effect = yes 
+				}
+			}
+		}
+	}	
+}
+
+dol_create_random_augment_effect = {
+	custom_tooltip = {
+		text = dol_create_random_augment_effect_tt
+		random_list = {
+			162 = { dol_create_augment_effect = { SKILL = diplomacy AUGTYPE = normal OWNER = this } }
+			162 = { dol_create_augment_effect = { SKILL = martial AUGTYPE = normal OWNER = this } }
+			162 = { dol_create_augment_effect = { SKILL = stewardship AUGTYPE = normal OWNER = this } }
+			162 = { dol_create_augment_effect = { SKILL = intrigue AUGTYPE = normal OWNER = this } }
+			162 = { dol_create_augment_effect = { SKILL = learning AUGTYPE = normal OWNER = this } }
+			162 = { dol_create_augment_effect = { SKILL = prowess AUGTYPE = normal OWNER = this } }
+			28 = { dol_create_augment_effect = { SKILL = special AUGTYPE = normal OWNER = this } }
+		}
+	}
+}
+
+dol_add_diplomacy_modifier_to_augment_effect = {
+	# custom_tooltip = { 
+		# text = dol_add_diplomacy_modifier_to_augment_effect_tt
+		random_list = {
+			#### LIST BEGINS HERE ####
+			20 = {
+				trigger = { scope:owner ?= { cdol_is_succubus_trigger = yes } }
+				dol_augment_give_random_succubus_modifier_effect = yes
+			}
+			20 = {
+				trigger = { scope:owner ?= { dol_ntls_is_fox_spirit_trigger = yes } }
+				dol_augment_give_random_fox_modifier_effect = yes
+			}
+			5 = {
+				random_list = {	
+					1 = { add_artifact_modifier = dol_augment_plains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_farmlands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_oasis_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_jungle_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_terraced_hills_travel_danger_modifier }
+				}
+			}
+			3 = { add_artifact_modifier = dol_augment_character_travel_safety_mult_modifier } 
+			3 = { add_artifact_modifier = dol_augment_travel_danger_modifier } 
+			3 = { add_artifact_modifier = dol_augment_epidemic_travel_danger_modifier } 
+			3 = { add_artifact_modifier = dol_augment_character_travel_speed_mult_modifier } 
+			3 = { add_artifact_modifier = dol_augment_years_of_fertility_modifier } 
+			3 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_enemy_political_scheme_phase_duration_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_owned_political_scheme_success_chance_growth_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_political_scheme_success_chance_max_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_political_scheme_success_chance_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_political_scheme_success_chance_growth_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_owned_political_scheme_success_chance_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_max_political_schemes_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_owned_political_scheme_success_chance_max_add_modifier }
+				}
+			}
+			5 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_enemy_personal_scheme_phase_duration_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_personal_scheme_phase_duration_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_owned_personal_scheme_success_chance_max_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_owned_personal_scheme_success_chance_growth_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_max_personal_schemes_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_personal_scheme_success_chance_max_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_personal_scheme_success_chance_growth_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_personal_scheme_success_chance_add_modifier }
+				}
+			}
+			4 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_enemy_contract_scheme_phase_duration_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_contract_scheme_success_chance_max_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_owned_contract_scheme_success_chance_max_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_owned_contract_scheme_success_chance_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_contract_scheme_success_chance_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_contract_scheme_success_chance_growth_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_owned_contract_scheme_success_chance_growth_add_modifier }
+				}
+			}
+			6 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_domicile_travel_speed_modifier }
+					1 = { add_artifact_modifier = dol_augment_max_contract_schemes_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_gold_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_gold_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_herd_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_build_speed_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_prestige_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_herd_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_piety_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_external_slots_capacity_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_prestige_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_influence_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_build_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_influence_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_piety_add_modifier }
+				}
+			}
+			5 = { add_artifact_modifier = dol_augment_knight_effectiveness_per_diplomacy_modifier }
+			5 = { add_artifact_modifier = dol_augment_diplomacy_scheme_resistance_modifier }
+			5 = { add_artifact_modifier = dol_augment_diplomacy_scheme_phase_duration_modifier }
+			3 = { add_artifact_modifier = dol_augment_political_scheme_phase_duration_add_modifier }
+			3 = { add_artifact_modifier = dol_augment_contract_scheme_phase_duration_add_modifier }
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_jungle_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_travel_danger_modifier }
+				}
+			}
+			10 = { add_artifact_modifier = dol_augment_fertility_modifier }
+			10 = { add_artifact_modifier = dol_augment_stress_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_stress_loss_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_character_travel_safety_modifier }
+			10 = { add_artifact_modifier = dol_augment_character_travel_speed_modifier }
+			10 = { add_artifact_modifier = dol_augment_winter_movement_speed_modifier }
+			10 = { add_artifact_modifier = dol_augment_winter_advantage_modifier }
+			25 = { add_artifact_modifier = dol_augment_monthly_diplomacy_lifestyle_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_monthly_lifestyle_xp_gain_mult_modifier }
+			5 = { add_artifact_modifier = dol_augment_lifestyle_prostitute_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_lifestyle_traveler_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_trait_track_cdol_matriarch_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_diplomacy_modifier }
+			10 = { add_artifact_modifier = dol_augment_diplomacy_per_prestige_level_modifier }
+			10 = { add_artifact_modifier = dol_augment_diplomacy_per_piety_level_modifier }
+			10 = {
+				trigger = { has_dlc_feature = all_under_heaven }
+				add_artifact_modifier = dol_augment_diplomacy_per_merit_level 
+			}
+			10 = { add_artifact_modifier = dol_augment_diplomacy_per_stress_level_modifier }
+			10 = { add_artifact_modifier = dol_augment_tax_slot_add_modifier }
+			10 = { add_artifact_modifier = dol_augment_life_expectancy_modifier }
+			10 = { add_artifact_modifier = dol_augment_title_creation_cost_mult_modifier }
+			20 = { add_artifact_modifier = dol_augment_lifestyle_reveler_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_dynasty_opinion_modifier }
+			10 = { add_artifact_modifier = dol_augment_child_opinion_modifier }
+			10 = { add_artifact_modifier = dol_augment_general_opinion_modifier }
+			10 = { add_artifact_modifier = dol_augment_vassal_opinion_modifier }
+			10 = { add_artifact_modifier = dol_augment_independent_ruler_opinion_modifier }
+			10 = { add_artifact_modifier = dol_augment_courtier_and_guest_opinion_modifier }
+			10 = { add_artifact_modifier = dol_augment_attraction_opinion_modifier }
+			10 = { add_artifact_modifier = dol_augment_same_faith_opinion_modifier }
+			10 = { add_artifact_modifier = dol_augment_clergy_opinion_modifier }
+			10 = { add_artifact_modifier = dol_augment_different_faith_opinion_modifier }
+			10 = { add_artifact_modifier = dol_augment_spouse_opinion_modifier }
+			10 = { add_artifact_modifier = dol_augment_different_culture_opinion_modifier }
+			10 = { add_artifact_modifier = dol_augment_opinion_of_different_culture_modifier }
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_courtly_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_glory_hound_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_minority_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_barons_and_minor_landholders_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_parochial_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_zealot_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_belligerent_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_powerful_vassal_opinion_modifier }
+				}		
+			}
+			10 = { add_artifact_modifier = dol_augment_monthly_influence_modifier }
+			10 = { add_artifact_modifier = dol_augment_court_grandeur_baseline_add_modifier }
+			10 = { add_artifact_modifier = dol_augment_monthly_court_grandeur_change_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_monthly_dynasty_prestige_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_monthly_dynasty_prestige_modifier }
+			10 = { add_artifact_modifier = dol_augment_monthly_prestige_gain_per_dread_add_modifier }
+			10 = { add_artifact_modifier = dol_augment_monthly_prestige_gain_per_knight_add_modifier }
+			10 = { add_artifact_modifier = dol_augment_monthly_prestige_gain_per_happy_powerful_vassal_add_modifier }
+			10 = { add_artifact_modifier = dol_augment_diplomatic_range_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_vassal_limit_modifier }
+			10 = { add_artifact_modifier = dol_augment_owned_personal_scheme_success_chance_add_modifier }
+			10 = { add_artifact_modifier = dol_augment_personal_scheme_phase_duration_add_modifier }
+			10 = { add_artifact_modifier = dol_augment_courting_scheme_phase_duration_add_modifier }
+			10 = { add_artifact_modifier = dol_augment_befriend_scheme_phase_duration_add_modifier }
+			10 = { add_artifact_modifier = dol_augment_tyranny_loss_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_tyranny_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_monthly_influence_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_monthly_prestige_modifier }
+			10 = { add_artifact_modifier = dol_augment_short_reign_duration_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_long_reign_bonus_mult_modifier }
+			5 = {
+				trigger = { has_dlc_feature = khans_of_the_steppe }
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_vassal_herd_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_happy_powerful_vassal_herd_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_cowed_vassal_herd_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_intimidated_vassal_herd_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_happy_powerful_vassal_herd_contribution_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_cowed_vassal_herd_contribution_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_intimidated_vassal_herd_contribution_mult_modifier }
+				}
+			}
+			4 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_courtly_different_faith_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_glory_hound_different_faith_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_parochial_different_faith_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_zealot_different_faith_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_minority_different_faith_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_barons_and_minor_landholders_different_faith_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_belligerent_different_faith_opinion_modifier }
+				}
+			}
+			4 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_courtly_same_faith_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_glory_hound_same_faith_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_parochial_same_faith_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_zealot_same_faith_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_minority_same_faith_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_barons_and_minor_landholders_same_faith_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_belligerent_same_faith_opinion_modifier }
+				}
+			}
+			4 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_courtly_different_culture_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_glory_hound_different_culture_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_parochial_different_culture_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_zealot_different_culture_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_minority_different_culture_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_barons_and_minor_landholders_different_culture_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_belligerent_different_culture_opinion_modifier }
+				}
+			}
+			4  = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_courtly_tax_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_glory_hound_tax_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_parochial_tax_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_zealot_tax_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_minority_tax_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_barons_and_minor_landholders_tax_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_belligerent_tax_contribution_add_modifier }
+				}
+			}
+			4  = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_courtly_levy_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_glory_hound_levy_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_parochial_levy_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_zealot_levy_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_minority_levy_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_barons_and_minor_landholders_levy_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_belligerent_levy_contribution_add_modifier }
+				}
+			}
+			4 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_courtly_same_culture_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_glory_hound_same_culture_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_parochial_same_culture_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_zealot_same_culture_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_minority_same_culture_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_barons_and_minor_landholders_same_culture_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_belligerent_same_culture_opinion_modifier }
+				}
+			}
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_dynasty_house_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_direct_vassal_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_fellow_tributary_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_opinion_of_same_culture_modifier }
+					1 = { add_artifact_modifier = dol_augment_prisoner_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_opinion_of_different_faith_liege_modifier }
+					1 = { add_artifact_modifier = dol_augment_religious_head_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_popular_opinion_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_twin_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_character_opinion_from_low_prowess_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_suzerain_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_councillor_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_guest_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_travel_companion_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_religious_vassal_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_opinion_of_tributary_modifier }
+					1 = { add_artifact_modifier = dol_augment_courtier_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_realm_priest_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_opinion_of_vassal_modifier }
+					1 = { add_artifact_modifier = dol_augment_child_except_player_heir_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_opinion_of_male_rulers_modifier }
+					1 = { add_artifact_modifier = dol_augment_fellow_confederation_member_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_fellow_vassal_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_opinion_of_female_rulers_modifier }
+					1 = { add_artifact_modifier = dol_augment_opinion_of_same_faith_modifier }
+					1 = { add_artifact_modifier = dol_augment_close_relative_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_different_faith_liege_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_player_heir_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_different_faith_suzerain_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_opinion_of_suzerain_modifier }
+					1 = { add_artifact_modifier = dol_augment_opinion_of_different_faith_modifier }
+					1 = { add_artifact_modifier = dol_augment_opinion_of_different_faith_suzerain_modifier }
+					1 = { add_artifact_modifier = dol_augment_eligible_child_except_player_heir_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_popular_opinion_add_even_if_baron_modifier }
+					1 = { add_artifact_modifier = dol_augment_eligible_child_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_opinion_of_liege_modifier }
+					1 = { add_artifact_modifier = dol_augment_character_opinion_from_high_prowess_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_same_culture_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_tributary_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_liege_opinion_modifier }
+				}
+			}
+		}
+	# }
+}
+
+dol_add_martial_modifier_to_augment_effect = {
+	# custom_tooltip = { 
+		# text = dol_add_martial_modifier_to_augment_effect_tt
+		random_list = {
+			#### LIST BEGINS HERE ####
+			20 = {
+				trigger = { scope:owner ?= { cdol_is_succubus_trigger = yes } }
+				dol_augment_give_random_succubus_modifier_effect = yes
+			}
+			20 = {
+				trigger = { scope:owner ?= { dol_ntls_is_fox_spirit_trigger = yes } }
+				dol_augment_give_random_fox_modifier_effect = yes
+			}
+			5 = {
+				random_list = {	
+					1 = { add_artifact_modifier = dol_augment_plains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_farmlands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_oasis_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_jungle_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_terraced_hills_travel_danger_modifier }
+				}
+			}
+			4 = { add_artifact_modifier = dol_augment_siege_phase_time_modifier }
+			1 = { add_artifact_modifier = dol_augment_capital_additional_fort_level_modifier }
+			5 = { add_artifact_modifier = dol_augment_max_loot_mult_modifier }
+			3 = { add_artifact_modifier = dol_augment_character_travel_safety_mult_modifier } 
+			3 = { add_artifact_modifier = dol_augment_travel_danger_modifier } 
+			3 = { add_artifact_modifier = dol_augment_epidemic_travel_danger_modifier } 
+			3 = { add_artifact_modifier = dol_augment_character_travel_speed_mult_modifier } 
+			3 = { add_artifact_modifier = dol_augment_years_of_fertility_modifier } 
+			4 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_enemy_contract_scheme_phase_duration_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_contract_scheme_success_chance_max_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_owned_contract_scheme_success_chance_max_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_owned_contract_scheme_success_chance_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_contract_scheme_success_chance_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_contract_scheme_success_chance_growth_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_owned_contract_scheme_success_chance_growth_add_modifier }
+				}
+			}
+			6 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_domicile_travel_speed_modifier }
+					1 = { add_artifact_modifier = dol_augment_max_contract_schemes_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_gold_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_gold_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_herd_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_build_speed_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_prestige_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_herd_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_piety_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_external_slots_capacity_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_prestige_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_influence_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_build_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_influence_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_piety_add_modifier }
+				}
+			}
+			5 = { add_artifact_modifier = dol_augment_knight_effectiveness_per_martial_modifier }
+			5 = { add_artifact_modifier = dol_augment_martial_scheme_resistance_modifier }
+			5 = { add_artifact_modifier = dol_augment_martial_scheme_phase_duration_modifier }
+			3 = { add_artifact_modifier = dol_augment_political_scheme_phase_duration_add_modifier }
+			3 = { add_artifact_modifier = dol_augment_contract_scheme_phase_duration_add_modifier }
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_jungle_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_travel_danger_modifier }
+				}
+			}
+			10 = { add_artifact_modifier = dol_augment_fertility_modifier }
+			10 = { add_artifact_modifier = dol_augment_stress_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_stress_loss_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_character_travel_safety_modifier }
+			10 = { add_artifact_modifier = dol_augment_character_travel_speed_modifier }
+			10 = { add_artifact_modifier = dol_augment_winter_movement_speed_modifier }
+			10 = { add_artifact_modifier = dol_augment_winter_advantage_modifier }
+			25 = { add_artifact_modifier = dol_augment_monthly_martial_lifestyle_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_monthly_lifestyle_xp_gain_mult_modifier }
+			5 = { add_artifact_modifier = dol_augment_lifestyle_prostitute_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_trait_track_hunter_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_lifestyle_traveler_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_trait_track_cdol_vanquisher_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_martial_modifier }
+			10 = { add_artifact_modifier = dol_augment_martial_per_prestige_level_modifier }
+			10 = { add_artifact_modifier = dol_augment_martial_per_piety_level_modifier }
+			10 = {
+				trigger = { has_dlc_feature = all_under_heaven }
+				add_artifact_modifier = dol_augment_martial_per_merit_level 
+			}
+			10 = { add_artifact_modifier = dol_augment_martial_per_stress_level_modifier }
+			10 = { add_artifact_modifier = dol_augment_led_by_owner_extra_advantage_add }
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_heavy_infantry_pursuit_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_pikemen_pursuit_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_archers_pursuit_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_light_cavalry_pursuit_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_heavy_cavalry_pursuit_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_archer_cavalry_pursuit_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_camel_cavalry_pursuit_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_elephant_cavalry_pursuit_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_skirmishers_pursuit_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_gunpowder_pursuit_add_modifier }
+				}
+			}
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_heavy_infantry_toughness_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_pikemen_toughness_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_archers_toughness_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_light_cavalry_toughness_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_heavy_cavalry_toughness_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_archer_cavalry_toughness_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_camel_cavalry_toughness_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_elephant_cavalry_toughness_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_skirmishers_toughness_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_gunpowder_toughness_add_modifier }
+				}
+			}
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_heavy_infantry_screen_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_pikemen_screen_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_archers_screen_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_light_cavalry_screen_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_heavy_cavalry_screen_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_archer_cavalry_screen_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_camel_cavalry_screen_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_elephant_cavalry_screen_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_skirmishers_screen_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_gunpowder_screen_add_modifier }
+				}
+			}
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_heavy_infantry_damage_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_pikemen_damage_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_archers_damage_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_light_cavalry_damage_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_heavy_cavalry_damage_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_archer_cavalry_damage_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_camel_cavalry_damage_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_elephant_cavalry_damage_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_skirmishers_damage_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_gunpowder_damage_add_modifier }
+				}
+			}
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_heavy_infantry_max_size_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_pikemen_max_size_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_archers_max_size_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_light_cavalry_max_size_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_heavy_cavalry_max_size_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_archer_cavalry_max_size_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_camel_cavalry_max_size_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_elephant_cavalry_max_size_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_skirmishers_max_size_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_gunpowder_max_size_add_modifier }
+				}
+			}
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_heavy_infantry_recruitment_cost_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_pikemen_recruitment_cost_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_archers_recruitment_cost_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_light_cavalry_recruitment_cost_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_heavy_cavalry_recruitment_cost_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_archer_cavalry_recruitment_cost_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_camel_cavalry_recruitment_cost_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_elephant_cavalry_recruitment_cost_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_skirmishers_recruitment_cost_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_gunpowder_recruitment_cost_mult_modifier }
+				}
+			}
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_heavy_infantry_pursuit_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_pikemen_pursuit_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_archers_pursuit_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_light_cavalry_pursuit_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_heavy_cavalry_pursuit_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_archer_cavalry_pursuit_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_camel_cavalry_pursuit_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_elephant_cavalry_pursuit_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_skirmishers_pursuit_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_gunpowder_pursuit_mult_modifier }
+				}
+			}
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_heavy_infantry_toughness_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_pikemen_toughness_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_archers_toughness_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_light_cavalry_toughness_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_heavy_cavalry_toughness_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_archer_cavalry_toughness_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_camel_cavalry_toughness_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_elephant_cavalry_toughness_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_skirmishers_toughness_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_gunpowder_toughness_mult_modifier }
+				}
+			}
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_heavy_infantry_screen_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_pikemen_screen_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_archers_screen_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_light_cavalry_screen_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_heavy_cavalry_screen_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_archer_cavalry_screen_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_camel_cavalry_screen_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_elephant_cavalry_screen_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_skirmishers_screen_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_gunpowder_screen_mult_modifier }
+				}
+			}
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_heavy_infantry_damage_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_pikemen_damage_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_archers_damage_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_light_cavalry_damage_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_heavy_cavalry_damage_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_archer_cavalry_damage_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_camel_cavalry_damage_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_elephant_cavalry_damage_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_skirmishers_damage_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_gunpowder_damage_mult_modifier }
+				}
+			}
+			5 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_maa_screen_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_maa_toughness_mult_modifier  }
+					1 = { add_artifact_modifier = dol_augment_maa_siege_value_mult_modifier  }
+					1 = { add_artifact_modifier = dol_augment_maa_damage_mult_modifier  }
+					1 = { add_artifact_modifier = dol_augment_maa_pursuit_mult_modifier  }
+					1 = { add_artifact_modifier = dol_augment_army_pursuit_mult_modifier  }
+				}
+			}
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_heavy_infantry_maintenance_cost_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_pikemen_maintenance_cost_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_archers_maintenance_cost_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_light_cavalry_maintenance_cost_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_heavy_cavalry_maintenance_cost_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_archer_cavalry_maintenance_cost_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_camel_cavalry_maintenance_cost_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_elephant_cavalry_maintenance_cost_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_skirmishers_maintenance_cost_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_gunpowder_maintenance_cost_mult_modifier }
+				}
+			}
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_maa_damage_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_maa_toughness_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_maa_pursuit_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_maa_screen_add_modifier }
+				}
+			}
+			20 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_siege_weapon_siege_value_add }
+					1 = { add_artifact_modifier = dol_augment_siege_weapon_siege_value_mult }
+					1 = { add_artifact_modifier = dol_augment_siege_weapon_max_size_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_siege_weapon_recruitment_cost_mult_modifier }
+				}
+			}
+			7 = { add_artifact_modifier = dol_augment_controlled_province_advantage_modifier }
+			7 = { add_artifact_modifier = dol_augment_raid_speed_modifier }
+			7 = { add_artifact_modifier = dol_augment_enemy_hard_casualty_modifier_modifier }
+			7 = { add_artifact_modifier = dol_augment_hard_casualty_modifier_modifier }
+			7 = { add_artifact_modifier = dol_augment_retreat_losses_modifier }
+			7 = { add_artifact_modifier = dol_augment_pursue_efficiency_modifier }
+			7 = { add_artifact_modifier = dol_augment_counter_efficiency_modifier }
+			7 = { add_artifact_modifier = dol_augment_mercenary_hire_cost_mult_modifier }
+			7 = {
+				random_list = {	
+					1 = { add_artifact_modifier = dol_augment_independent_primary_defender_advantage_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_advantage_modifier }
+					1 = { add_artifact_modifier = dol_augment_defender_advantage_modifier }
+					1 = { add_artifact_modifier = dol_augment_coastal_advantage_modifier }
+					1 = { add_artifact_modifier = dol_augment_advantage_against_coreligionists_modifier }
+					1 = { add_artifact_modifier = dol_augment_attacker_advantage_modifier }
+					1 = { add_artifact_modifier = dol_augment_independent_primary_attacker_advantage_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_defender_holding_advantage_modifier }
+					1 = { add_artifact_modifier = dol_augment_uncontrolled_province_advantage_modifier }
+					1 = { add_artifact_modifier = dol_augment_same_heritage_county_advantage_add_modifier }
+				}
+			}
+			15 = {
+				random_list = {
+					10 = { add_artifact_modifier = dol_augment_plains_advantage_modifier }
+					10 = { add_artifact_modifier = dol_augment_farmlands_advantage_modifier }
+					10 = { add_artifact_modifier = dol_augment_hills_advantage_modifier }
+					10 = { add_artifact_modifier = dol_augment_mountains_advantage_modifier }
+					10 = { add_artifact_modifier = dol_augment_desert_advantage_modifier }
+					10 = { add_artifact_modifier = dol_augment_desert_mountains_advantage_modifier }
+					10 = { add_artifact_modifier = dol_augment_oasis_advantage_modifier }
+					10 = { add_artifact_modifier = dol_augment_jungle_advantage_modifier }
+					10 = { add_artifact_modifier = dol_augment_forest_advantage_modifier }
+					10 = { add_artifact_modifier = dol_augment_taiga_advantage_modifier }
+					10 = { add_artifact_modifier = dol_augment_wetlands_advantage_modifier }
+					10 = { add_artifact_modifier = dol_augment_steppe_advantage_modifier }
+					10 = { add_artifact_modifier = dol_augment_floodplains_advantage_modifier }
+					10 = { add_artifact_modifier = dol_augment_drylands_advantage_modifier }
+					10 = { add_artifact_modifier = dol_augment_terraced_hills_advantage_modifier }
+				}
+			}
+			5 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_max_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_min_combat_roll_modifier }
+				}
+			}
+			10 = { add_artifact_modifier = dol_augment_naval_movement_speed_mult_modifier }
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_plains_attrition_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_plains_max_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_plains_supply_limit_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_plains_supply_limit_modifier }
+					1 = { add_artifact_modifier = dol_augment_plains_levy_size_modifier }
+					1 = { add_artifact_modifier = dol_augment_plains_min_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_farmlands_attrition_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_farmlands_max_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_farmlands_supply_limit_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_farmlands_supply_limit_modifier }
+					1 = { add_artifact_modifier = dol_augment_farmlands_levy_size_modifier }
+					1 = { add_artifact_modifier = dol_augment_farmlands_min_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_attrition_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_max_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_supply_limit_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_supply_limit_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_levy_size_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_min_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_attrition_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_max_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_supply_limit_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_supply_limit_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_levy_size_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_min_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_attrition_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_max_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_supply_limit_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_supply_limit_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_levy_size_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_min_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_attrition_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_max_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_supply_limit_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_supply_limit_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_levy_size_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_min_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_oasis_attrition_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_oasis_max_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_oasis_supply_limit_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_oasis_supply_limit_modifier }
+					1 = { add_artifact_modifier = dol_augment_oasis_levy_size_modifier }
+					1 = { add_artifact_modifier = dol_augment_oasis_min_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_jungle_attrition_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_jungle_max_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_jungle_supply_limit_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_jungle_supply_limit_modifier }
+					1 = { add_artifact_modifier = dol_augment_jungle_levy_size_modifier }
+					1 = { add_artifact_modifier = dol_augment_jungle_min_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_attrition_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_max_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_supply_limit_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_supply_limit_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_levy_size_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_min_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_attrition_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_max_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_supply_limit_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_supply_limit_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_levy_size_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_min_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_attrition_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_max_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_supply_limit_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_supply_limit_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_levy_size_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_min_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_attrition_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_max_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_supply_limit_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_supply_limit_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_levy_size_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_min_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_attrition_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_max_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_supply_limit_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_supply_limit_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_levy_size_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_min_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_attrition_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_max_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_supply_limit_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_supply_limit_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_levy_size_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_min_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_terraced_hills_attrition_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_terraced_hills_max_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_terraced_hills_supply_limit_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_terraced_hills_supply_limit_modifier }
+					1 = { add_artifact_modifier = dol_augment_terraced_hills_levy_size_modifier }
+					1 = { add_artifact_modifier = dol_augment_terraced_hills_min_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_levy_size_modifier }
+				}
+			}
+		}
+	# }
+}
+
+dol_add_stewardship_modifier_to_augment_effect = {
+	# custom_tooltip = { 
+		# text = dol_add_stewardship_modifier_to_augment_effect_tt
+		random_list = {
+			#### LIST BEGINS HERE ####
+			20 = {
+				trigger = { scope:owner ?= { cdol_is_succubus_trigger = yes } }
+				dol_augment_give_random_succubus_modifier_effect = yes
+			}
+			20 = {
+				trigger = { scope:owner ?= { dol_ntls_is_fox_spirit_trigger = yes } }
+				dol_augment_give_random_fox_modifier_effect = yes
+			}
+			5 = {
+				random_list = {	
+					1 = { add_artifact_modifier = dol_augment_plains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_farmlands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_oasis_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_jungle_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_terraced_hills_travel_danger_modifier }
+				}
+			}
+			3 = { add_artifact_modifier = dol_augment_character_travel_safety_mult_modifier } 
+			3 = { add_artifact_modifier = dol_augment_travel_danger_modifier } 
+			3 = { add_artifact_modifier = dol_augment_epidemic_travel_danger_modifier } 
+			3 = { add_artifact_modifier = dol_augment_character_travel_speed_mult_modifier } 
+			3 = { add_artifact_modifier = dol_augment_years_of_fertility_modifier } 
+			4 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_enemy_contract_scheme_phase_duration_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_contract_scheme_success_chance_max_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_owned_contract_scheme_success_chance_max_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_owned_contract_scheme_success_chance_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_contract_scheme_success_chance_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_contract_scheme_success_chance_growth_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_owned_contract_scheme_success_chance_growth_add_modifier }
+				}
+			}
+			6 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_domicile_travel_speed_modifier }
+					1 = { add_artifact_modifier = dol_augment_max_contract_schemes_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_gold_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_gold_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_herd_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_build_speed_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_prestige_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_herd_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_piety_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_external_slots_capacity_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_prestige_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_influence_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_build_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_influence_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_piety_add_modifier }
+				}
+			}
+			5 = { add_artifact_modifier = dol_augment_knight_effectiveness_per_stewardship_modifier }
+			5 = { add_artifact_modifier = dol_augment_stewardship_scheme_resistance_modifier }
+			5 = { add_artifact_modifier = dol_augment_stewardship_scheme_phase_duration_modifier }
+			3 = { add_artifact_modifier = dol_augment_political_scheme_phase_duration_add_modifier }
+			3 = { add_artifact_modifier = dol_augment_contract_scheme_phase_duration_add_modifier }
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_jungle_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_travel_danger_modifier }
+				}
+			}
+			10 = { add_artifact_modifier = dol_augment_fertility_modifier }
+			10 = { add_artifact_modifier = dol_augment_stress_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_stress_loss_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_character_travel_safety_modifier }
+			10 = { add_artifact_modifier = dol_augment_character_travel_speed_modifier }
+			10 = { add_artifact_modifier = dol_augment_winter_movement_speed_modifier }
+			10 = { add_artifact_modifier = dol_augment_winter_advantage_modifier }
+			25 = { add_artifact_modifier = dol_augment_monthly_stewardship_lifestyle_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_monthly_lifestyle_xp_gain_mult_modifier }
+			5 = { add_artifact_modifier = dol_augment_lifestyle_prostitute_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_lifestyle_traveler_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_trait_track_cdol_fautress_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_stewardship_modifier }
+			10 = { add_artifact_modifier = dol_augment_stewardship_per_prestige_level_modifier }
+			10 = { add_artifact_modifier = dol_augment_stewardship_per_piety_level_modifier }
+			10 = {
+				trigger = { has_dlc_feature = all_under_heaven }
+				add_artifact_modifier = dol_augment_stewardship_per_merit_level 
+			}
+			10 = { add_artifact_modifier = dol_augment_stewardship_per_stress_level_modifier }
+			20 = { add_artifact_modifier = dol_augment_supply_limit_mult_modifier }
+			20 = { add_artifact_modifier = dol_augment_supply_limit_modifier }
+			20 = { add_artifact_modifier = dol_augment_supply_duration_modifier }
+			20 = { add_artifact_modifier = dol_augment_monthly_income_per_stress_level_add_modifier }
+			20 = { add_artifact_modifier = dol_augment_monthly_income_per_stress_level_mult_modifier }
+			20 = { add_artifact_modifier = dol_augment_monthly_war_income_add_modifier }
+			20 = { add_artifact_modifier = dol_augment_monthly_war_income_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_governor_xp_gain_mult_modifier }
+			10 = {
+				trigger = { has_dlc_feature = khans_of_the_steppe }
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_herd_gain_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_herd_conversion_modifier }
+				}		
+			}
+			10 = { add_artifact_modifier = dol_augment_vassal_tax_contribution_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_happy_powerful_vassal_tax_contribution_mult_modifier }
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_courtly_tax_contribution_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_minority_tax_contribution_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_barons_and_minor_landholders_tax_contribution_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_glory_hound_tax_contribution_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_parochial_tax_contribution_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_zealot_tax_contribution_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_belligerent_tax_contribution_mult_modifier }
+				}		
+			}
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_courtly_levy_contribution_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_minority_levy_contribution_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_barons_and_minor_landholders_levy_contribution_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_glory_hound_levy_contribution_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_parochial_levy_contribution_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_zealot_levy_contribution_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_belligerent_levy_contribution_mult_modifier }
+				}		
+			}
+			10 = { add_artifact_modifier = dol_augment_men_at_arms_maintenance_modifier }
+			10 = { add_artifact_modifier = dol_augment_army_maintenance_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_tax_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_build_gold_cost_modifier }
+			10 = { add_artifact_modifier = dol_augment_build_speed_modifier }
+			10 = { add_artifact_modifier = dol_augment_monthly_income_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_domain_tax_same_faith_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_prosperity_growth_modifier }
+			10 = { add_artifact_modifier = dol_augment_city_holding_build_speed_modifier }
+			10 = { add_artifact_modifier = dol_augment_church_holding_build_speed_modifier }
+			10 = { add_artifact_modifier = dol_augment_castle_holding_build_speed_modifier }
+			10 = { add_artifact_modifier = dol_augment_tribal_holding_build_speed_modifier }
+			10 = { add_artifact_modifier = dol_augment_nomad_holding_build_speed_modifier }
+			10 = { add_artifact_modifier = dol_augment_herder_holding_build_speed_modifier }
+			10 = { add_artifact_modifier = dol_augment_temple_citadel_holding_build_speed_modifier }
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_county_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_plains_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_farmlands_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_oasis_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_jungle_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_terraced_hills_fertility_growth_mult_modifier }
+				}
+			}
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_plains_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_farmlands_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_oasis_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_jungle_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_terraced_hills_prosperity_growth_modifier }
+				}
+			}
+			2 = { add_artifact_modifier = dol_augment_domain_limit_modifier }
+			5 = {
+				trigger = { has_dlc_feature = khans_of_the_steppe }
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_vassal_herd_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_happy_powerful_vassal_herd_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_cowed_vassal_herd_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_intimidated_vassal_herd_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_happy_powerful_vassal_herd_contribution_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_cowed_vassal_herd_contribution_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_intimidated_vassal_herd_contribution_mult_modifier }
+				}
+			}
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_plains_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_plains_holding_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_plains_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_plains_holding_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_farmlands_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_farmlands_holding_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_farmlands_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_farmlands_holding_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_holding_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_holding_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_holding_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_holding_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_holding_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_holding_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_holding_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_holding_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_oasis_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_oasis_holding_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_oasis_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_oasis_holding_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_jungle_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_jungle_holding_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_jungle_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_jungle_holding_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_holding_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_holding_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_holding_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_holding_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_holding_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_holding_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_holding_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_holding_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_holding_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_holding_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_holding_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_holding_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_terraced_hills_construction_prestige_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_terraced_hills_holding_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_terraced_hills_construction_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_terraced_hills_holding_construction_prestige_cost_modifier }
+				}
+			}
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_plains_prosperity_growth_factor_modifier }
+					1 = { add_artifact_modifier = dol_augment_plains_provisions_use_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_plains_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_plains_tax_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_farmlands_prosperity_growth_factor_modifier }
+					1 = { add_artifact_modifier = dol_augment_farmlands_provisions_use_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_farmlands_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_farmlands_tax_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_prosperity_growth_factor_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_provisions_use_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_tax_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_prosperity_growth_factor_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_provisions_use_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_tax_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_prosperity_growth_factor_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_provisions_use_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_tax_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_prosperity_growth_factor_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_provisions_use_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_tax_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_oasis_prosperity_growth_factor_modifier }
+					1 = { add_artifact_modifier = dol_augment_oasis_provisions_use_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_oasis_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_oasis_tax_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_jungle_prosperity_growth_factor_modifier }
+					1 = { add_artifact_modifier = dol_augment_jungle_provisions_use_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_jungle_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_jungle_tax_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_prosperity_growth_factor_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_provisions_use_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_tax_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_prosperity_growth_factor_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_provisions_use_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_tax_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_prosperity_growth_factor_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_provisions_use_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_tax_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_prosperity_growth_factor_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_provisions_use_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_tax_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_prosperity_growth_factor_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_provisions_use_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_tax_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_prosperity_growth_factor_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_provisions_use_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_tax_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_terraced_hills_prosperity_growth_factor_modifier }
+					1 = { add_artifact_modifier = dol_augment_terraced_hills_provisions_use_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_terraced_hills_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_terraced_hills_tax_mult_modifier }
+					3 = { add_artifact_modifier = dol_augment_tax_mult_modifier }
+					3 = { add_artifact_modifier = dol_augment_provisions_use_mult_modifier }
+					4 = { add_artifact_modifier = dol_augment_supply_limit_modifier }
+				}
+			}
+		}
+	#}
+}
+
+dol_add_intrigue_modifier_to_augment_effect = {
+	# custom_tooltip = { 
+		# text = dol_add_intrigue_modifier_to_augment_effect_tt
+		random_list = {
+			#### LIST BEGINS HERE ####
+			20 = {
+				trigger = { scope:owner ?= { cdol_is_succubus_trigger = yes } }
+				dol_augment_give_random_succubus_modifier_effect = yes
+			}
+			20 = {
+				trigger = { scope:owner ?= { dol_ntls_is_fox_spirit_trigger = yes } }
+				dol_augment_give_random_fox_modifier_effect = yes
+			}
+			5 = {
+				random_list = {	
+					1 = { add_artifact_modifier = dol_augment_plains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_farmlands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_oasis_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_jungle_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_terraced_hills_travel_danger_modifier }
+				}
+			}
+			3 = { add_artifact_modifier = dol_augment_character_travel_safety_mult_modifier } 
+			3 = { add_artifact_modifier = dol_augment_travel_danger_modifier } 
+			3 = { add_artifact_modifier = dol_augment_epidemic_travel_danger_modifier } 
+			3 = { add_artifact_modifier = dol_augment_character_travel_speed_mult_modifier } 
+			3 = { add_artifact_modifier = dol_augment_years_of_fertility_modifier } 
+			3 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_enemy_political_scheme_phase_duration_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_owned_political_scheme_success_chance_growth_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_political_scheme_success_chance_max_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_political_scheme_success_chance_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_political_scheme_success_chance_growth_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_owned_political_scheme_success_chance_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_max_political_schemes_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_owned_political_scheme_success_chance_max_add_modifier }
+				}
+			}
+			4 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_enemy_contract_scheme_phase_duration_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_contract_scheme_success_chance_max_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_owned_contract_scheme_success_chance_max_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_owned_contract_scheme_success_chance_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_contract_scheme_success_chance_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_contract_scheme_success_chance_growth_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_owned_contract_scheme_success_chance_growth_add_modifier }
+				}
+			}
+			6 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_domicile_travel_speed_modifier }
+					1 = { add_artifact_modifier = dol_augment_max_contract_schemes_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_gold_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_gold_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_herd_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_build_speed_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_prestige_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_herd_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_piety_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_external_slots_capacity_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_prestige_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_influence_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_build_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_influence_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_piety_add_modifier }
+				}
+			}
+			5 = { add_artifact_modifier = dol_augment_knight_effectiveness_per_intrigue_modifier }
+			5 = { add_artifact_modifier = dol_augment_intrigue_scheme_resistance_modifier }
+			5 = { add_artifact_modifier = dol_augment_intrigue_scheme_phase_duration_modifier }
+			3 = { add_artifact_modifier = dol_augment_political_scheme_phase_duration_add_modifier }
+			3 = { add_artifact_modifier = dol_augment_contract_scheme_phase_duration_add_modifier }
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_jungle_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_travel_danger_modifier }
+				}
+			}
+			10 = { add_artifact_modifier = dol_augment_fertility_modifier }
+			10 = { add_artifact_modifier = dol_augment_stress_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_stress_loss_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_character_travel_safety_modifier }
+			10 = { add_artifact_modifier = dol_augment_character_travel_speed_modifier }
+			10 = { add_artifact_modifier = dol_augment_winter_movement_speed_modifier }
+			10 = { add_artifact_modifier = dol_augment_winter_advantage_modifier }
+			25 = { add_artifact_modifier = dol_augment_monthly_intrigue_lifestyle_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_monthly_lifestyle_xp_gain_mult_modifier }
+			5 = { add_artifact_modifier = dol_augment_lifestyle_prostitute_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_lifestyle_traveler_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_trait_track_cdol_temptress_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_intrigue_modifier }
+			10 = { add_artifact_modifier = dol_augment_intrigue_per_prestige_level_modifier }
+			10 = { add_artifact_modifier = dol_augment_intrigue_per_piety_level_modifier }
+			10 = {
+				trigger = { has_dlc_feature = all_under_heaven }
+				add_artifact_modifier = dol_augment_intrigue_per_merit_level 
+			}
+			10 = { add_artifact_modifier = dol_augment_intrigue_per_stress_level_modifier }
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_trait_track_seduction_xp_gain_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_trait_track_carnality_xp_gain_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_trait_track_romance_xp_gain_mult_modifier }
+				}		
+			}
+			20 = { add_artifact_modifier = dol_augment_owned_hostile_scheme_success_chance_add_modifier }
+			20 = { add_artifact_modifier = dol_augment_owned_scheme_secrecy_add_modifier }
+			20 = { add_artifact_modifier = dol_augment_hostile_scheme_phase_duration_add_modifier }
+			20 = { add_artifact_modifier = dol_augment_enemy_hostile_scheme_phase_duration_add_modifier }
+			20 = { add_artifact_modifier = dol_augment_seduce_scheme_phase_duration_add_modifier }
+			10 = { add_artifact_modifier = dol_augment_dread_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_dread_baseline_add_modifier }
+			10 = { add_artifact_modifier = dol_augment_dread_loss_mult_modifier }
+			5 = {
+				trigger = { has_dlc_feature = khans_of_the_steppe }
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_vassal_herd_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_happy_powerful_vassal_herd_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_cowed_vassal_herd_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_intimidated_vassal_herd_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_happy_powerful_vassal_herd_contribution_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_cowed_vassal_herd_contribution_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_intimidated_vassal_herd_contribution_mult_modifier }
+				}
+			}
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_owned_hostile_scheme_success_chance_max_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_owned_hostile_scheme_success_chance_growth_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_hostile_scheme_success_chance_max_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_hostile_scheme_success_chance_growth_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_hostile_scheme_success_chance_add_modifier }
+				}
+			}
+			1 = { add_artifact_modifier = dol_augment_max_hostile_schemes_add_modifier }
+		}
+	# }
+}
+
+dol_add_learning_modifier_to_augment_effect = {
+	# custom_tooltip = { 
+		# text = dol_add_learning_modifier_to_augment_effect_tt
+		random_list = {
+			#### LIST BEGINS HERE ####
+			20 = {
+				trigger = { scope:owner ?= { cdol_is_succubus_trigger = yes } }
+				dol_augment_give_random_succubus_modifier_effect = yes
+			}
+			20 = {
+				trigger = { scope:owner ?= { dol_ntls_is_fox_spirit_trigger = yes } }
+				dol_augment_give_random_fox_modifier_effect = yes
+			}
+			5 = {
+				random_list = {	
+					1 = { add_artifact_modifier = dol_augment_plains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_farmlands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_oasis_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_jungle_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_terraced_hills_travel_danger_modifier }
+				}
+			}
+			3 = { add_artifact_modifier = dol_augment_character_travel_safety_mult_modifier } 
+			3 = { add_artifact_modifier = dol_augment_travel_danger_modifier } 
+			3 = { add_artifact_modifier = dol_augment_epidemic_travel_danger_modifier } 
+			3 = { add_artifact_modifier = dol_augment_character_travel_speed_mult_modifier } 
+			3 = { add_artifact_modifier = dol_augment_years_of_fertility_modifier } 
+			4 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_enemy_contract_scheme_phase_duration_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_contract_scheme_success_chance_max_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_owned_contract_scheme_success_chance_max_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_owned_contract_scheme_success_chance_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_contract_scheme_success_chance_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_contract_scheme_success_chance_growth_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_owned_contract_scheme_success_chance_growth_add_modifier }
+				}
+			}
+			6 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_domicile_travel_speed_modifier }
+					1 = { add_artifact_modifier = dol_augment_max_contract_schemes_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_gold_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_gold_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_herd_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_build_speed_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_prestige_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_herd_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_piety_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_external_slots_capacity_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_prestige_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_influence_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_build_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_influence_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_piety_add_modifier }
+				}
+			}
+			5 = { add_artifact_modifier = dol_augment_knight_effectiveness_per_learning_modifier }
+			5 = { add_artifact_modifier = dol_augment_learning_scheme_resistance_modifier }
+			5 = { add_artifact_modifier = dol_augment_learning_scheme_phase_duration_modifier }
+			3 = { add_artifact_modifier = dol_augment_political_scheme_phase_duration_add_modifier }
+			3 = { add_artifact_modifier = dol_augment_contract_scheme_phase_duration_add_modifier }
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_jungle_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_travel_danger_modifier }
+				}
+			}
+			10 = { add_artifact_modifier = dol_augment_fertility_modifier }
+			10 = { add_artifact_modifier = dol_augment_stress_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_stress_loss_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_character_travel_safety_modifier }
+			10 = { add_artifact_modifier = dol_augment_character_travel_speed_modifier }
+			10 = { add_artifact_modifier = dol_augment_winter_movement_speed_modifier }
+			10 = { add_artifact_modifier = dol_augment_winter_advantage_modifier }
+			25 = { add_artifact_modifier = dol_augment_monthly_learning_lifestyle_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_monthly_lifestyle_xp_gain_mult_modifier }
+			5 = { add_artifact_modifier = dol_augment_lifestyle_prostitute_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_lifestyle_traveler_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_trait_track_cdol_sorceress_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_learning_modifier }
+			10 = { add_artifact_modifier = dol_augment_learning_per_prestige_level_modifier }
+			10 = { add_artifact_modifier = dol_augment_learning_per_piety_level_modifier }
+			10 = {
+				trigger = { has_dlc_feature = all_under_heaven }
+				add_artifact_modifier = dol_augment_learning_per_merit_level 
+			}
+			10 = { add_artifact_modifier = dol_augment_learning_per_stress_level_modifier }
+			20 = { add_artifact_modifier = dol_augment_supply_limit_mult_modifier }
+			20 = { add_artifact_modifier = dol_augment_supply_limit_modifier }
+			20 = { add_artifact_modifier = dol_augment_supply_duration_modifier }
+			25 = { add_artifact_modifier = dol_augment_lifestyle_physician_xp_gain_mult_modifier }
+			20 = { add_artifact_modifier = dol_augment_pilgrim_xp_gain_mult_modifier }
+			20 = { add_artifact_modifier = dol_augment_trait_track_lifestyle_poet_xp_gain_mult_modifier }
+			20 = { add_artifact_modifier = dol_augment_confucian_education_xp_gain_mult_modifier }
+			10 = {
+				trigger = { has_dlc_feature = khans_of_the_steppe }
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_herd_gain_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_herd_conversion_modifier }
+				}		
+			}
+			10 = { add_artifact_modifier = dol_augment_epidemic_resistance_modifier }
+			10 = { add_artifact_modifier = dol_augment_monthly_piety_gain_per_legitimacy_level_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_learn_language_scheme_phase_duration_add_modifier }
+			10 = { add_artifact_modifier = dol_augment_study_confucian_classics_scheme_phase_duration_add_modifier }
+			10 = {
+				trigger = { has_dlc_feature = all_under_heaven }
+				add_artifact_modifier = dol_augment_monthly_merit_mult_modifier 
+			}
+			10 = { add_artifact_modifier = dol_augment_tolerance_advantage_mod_modifier }
+			10 = { add_artifact_modifier = dol_augment_holy_order_hire_cost_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_health_modifier }
+			10 = { add_artifact_modifier = dol_augment_negate_health_penalty_add_modifier }
+			10 = { add_artifact_modifier = dol_augment_epidemic_resistance_modifier }
+			10 = { add_artifact_modifier = dol_augment_monthly_piety_gain_per_legitimacy_level_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_monthly_piety_modifier }
+			10 = { add_artifact_modifier = dol_augment_monthly_piety_gain_per_happy_powerful_vassal_add_modifier }
+			10 = { add_artifact_modifier = dol_augment_monthly_piety_gain_per_knight_add_modifier }
+			10 = { add_artifact_modifier = dol_augment_monthly_piety_gain_mult_modifier }
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_county_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_plains_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_farmlands_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_oasis_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_jungle_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_fertility_growth_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_terraced_hills_fertility_growth_mult_modifier }
+				}
+			}
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_plains_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_farmlands_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_oasis_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_jungle_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_prosperity_growth_modifier }
+					1 = { add_artifact_modifier = dol_augment_terraced_hills_prosperity_growth_modifier }
+				}
+			}
+			4 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_courtly_different_faith_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_glory_hound_different_faith_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_parochial_different_faith_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_zealot_different_faith_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_minority_different_faith_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_barons_and_minor_landholders_different_faith_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_belligerent_different_faith_opinion_modifier }
+				}
+			}
+			4 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_courtly_same_faith_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_glory_hound_same_faith_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_parochial_same_faith_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_zealot_same_faith_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_minority_same_faith_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_barons_and_minor_landholders_same_faith_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_belligerent_same_faith_opinion_modifier }
+				}
+			}
+			4 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_courtly_different_culture_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_glory_hound_different_culture_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_parochial_different_culture_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_zealot_different_culture_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_minority_different_culture_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_barons_and_minor_landholders_different_culture_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_belligerent_different_culture_opinion_modifier }
+				}
+			}
+			4  = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_courtly_tax_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_glory_hound_tax_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_parochial_tax_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_zealot_tax_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_minority_tax_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_barons_and_minor_landholders_tax_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_belligerent_tax_contribution_add_modifier }
+				}
+			}
+			4  = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_courtly_levy_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_glory_hound_levy_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_parochial_levy_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_zealot_levy_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_minority_levy_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_barons_and_minor_landholders_levy_contribution_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_belligerent_levy_contribution_add_modifier }
+				}
+			}
+			4 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_courtly_same_culture_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_glory_hound_same_culture_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_parochial_same_culture_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_zealot_same_culture_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_minority_same_culture_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_barons_and_minor_landholders_same_culture_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_belligerent_same_culture_opinion_modifier }
+				}
+			}
+			4 = { add_artifact_modifier = dol_augment_supply_limit_modifier }
+			4 = { add_artifact_modifier = dol_augment_siege_phase_time_modifier }
+		}
+	# }
+}
+
+# "Prowess", but more like Valour
+dol_add_prowess_modifier_to_augment_effect = {
+	# custom_tooltip = { 
+		# text = dol_add_prowess_modifier_to_augment_effect_tt
+		random_list = {
+			#### LIST BEGINS HERE ####
+			20 = {
+				trigger = { scope:owner ?= { cdol_is_succubus_trigger = yes } }
+				dol_augment_give_random_succubus_modifier_effect = yes
+			}
+			20 = {
+				trigger = { scope:owner ?= { dol_ntls_is_fox_spirit_trigger = yes } }
+				dol_augment_give_random_fox_modifier_effect = yes
+			}
+			5 = {
+				random_list = {	
+					1 = { add_artifact_modifier = dol_augment_plains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_farmlands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_oasis_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_jungle_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_terraced_hills_travel_danger_modifier }
+				}
+			}
+			3 = { add_artifact_modifier = dol_augment_character_travel_safety_mult_modifier } 
+			3 = { add_artifact_modifier = dol_augment_travel_danger_modifier } 
+			3 = { add_artifact_modifier = dol_augment_epidemic_travel_danger_modifier } 
+			3 = { add_artifact_modifier = dol_augment_character_travel_speed_mult_modifier } 
+			3 = { add_artifact_modifier = dol_augment_years_of_fertility_modifier } 
+			4 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_enemy_contract_scheme_phase_duration_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_contract_scheme_success_chance_max_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_owned_contract_scheme_success_chance_max_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_owned_contract_scheme_success_chance_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_contract_scheme_success_chance_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_enemy_contract_scheme_success_chance_growth_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_owned_contract_scheme_success_chance_growth_add_modifier }
+				}
+			}
+			6 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_domicile_travel_speed_modifier }
+					1 = { add_artifact_modifier = dol_augment_max_contract_schemes_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_gold_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_gold_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_herd_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_build_speed_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_prestige_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_herd_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_piety_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_external_slots_capacity_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_prestige_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_influence_mult_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_build_gold_cost_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_influence_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_domicile_monthly_piety_add_modifier }
+				}
+			}
+			5 = { add_artifact_modifier = dol_augment_knight_effectiveness_per_prowess_modifier }
+			5 = { add_artifact_modifier = dol_augment_prowess_scheme_resistance_modifier }
+			5 = { add_artifact_modifier = dol_augment_prowess_scheme_phase_duration_modifier }
+			3 = { add_artifact_modifier = dol_augment_political_scheme_phase_duration_add_modifier }
+			3 = { add_artifact_modifier = dol_augment_contract_scheme_phase_duration_add_modifier }
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_jungle_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_drylands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_desert_mountains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_wetlands_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_steppe_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_floodplains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_hills_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_mountains_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_forest_travel_danger_modifier }
+					1 = { add_artifact_modifier = dol_augment_taiga_travel_danger_modifier }
+				}
+			}
+			10 = { add_artifact_modifier = dol_augment_fertility_modifier }
+			10 = { add_artifact_modifier = dol_augment_stress_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_stress_loss_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_character_travel_safety_modifier }
+			10 = { add_artifact_modifier = dol_augment_character_travel_speed_modifier }
+			10 = { add_artifact_modifier = dol_augment_winter_movement_speed_modifier }
+			10 = { add_artifact_modifier = dol_augment_winter_advantage_modifier }
+			10 = { add_artifact_modifier = dol_augment_monthly_lifestyle_xp_gain_mult_modifier }
+			5 = { add_artifact_modifier = dol_augment_lifestyle_prostitute_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_lifestyle_traveler_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_trait_track_auterveltin_marauder_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_trait_track_auterveltin_commander_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_prowess_modifier }
+			10 = { add_artifact_modifier = dol_augment_prowess_per_prestige_level_modifier }
+			10 = { add_artifact_modifier = dol_augment_prowess_per_piety_level_modifier }
+			10 = {
+				trigger = { has_dlc_feature = all_under_heaven }
+				add_artifact_modifier = dol_augment_prowess_per_merit_level 
+			}
+			10 = { add_artifact_modifier = dol_augment_prowess_per_stress_level_modifier }
+			20 = { add_artifact_modifier = dol_augment_accolades_modifier }
+			20 = { add_artifact_modifier = dol_augment_accolade_glory_gain_mult_modifier }
+			20 = { add_artifact_modifier = dol_augment_knight_effectiveness_per_dread }
+			20 = { add_artifact_modifier = dol_augment_knight_effectiveness_per_tyranny }
+			20 = { add_artifact_modifier = dol_augment_knight_effectiveness_mult_modifier }
+			20 = { add_artifact_modifier = dol_augment_knight_limit_modifier }
+			20 = { add_artifact_modifier = dol_augment_led_by_owner_extra_advantage_add }
+			20 = { add_artifact_modifier = dol_augment_owned_legend_spread_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_lifestyle_blademaster_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_legitimacy_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_legitimacy_loss_mult_modifier }		
+			20 = { add_artifact_modifier = dol_augment_tourney_participant_xp_gain_mult_modifier }
+			10 = { add_artifact_modifier = dol_augment_naval_movement_speed_mult_modifier }
+			3 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_max_combat_roll_modifier }
+					1 = { add_artifact_modifier = dol_augment_min_combat_roll_modifier }
+				}
+			}
+			10 = {
+				random_list = {
+					1 = { add_artifact_modifier = dol_augment_dynasty_house_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_direct_vassal_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_fellow_tributary_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_opinion_of_same_culture_modifier }
+					1 = { add_artifact_modifier = dol_augment_prisoner_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_opinion_of_different_faith_liege_modifier }
+					1 = { add_artifact_modifier = dol_augment_religious_head_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_popular_opinion_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_twin_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_character_opinion_from_low_prowess_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_suzerain_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_councillor_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_guest_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_travel_companion_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_religious_vassal_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_opinion_of_tributary_modifier }
+					1 = { add_artifact_modifier = dol_augment_courtier_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_realm_priest_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_opinion_of_vassal_modifier }
+					1 = { add_artifact_modifier = dol_augment_child_except_player_heir_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_opinion_of_male_rulers_modifier }
+					1 = { add_artifact_modifier = dol_augment_fellow_confederation_member_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_fellow_vassal_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_opinion_of_female_rulers_modifier }
+					1 = { add_artifact_modifier = dol_augment_opinion_of_same_faith_modifier }
+					1 = { add_artifact_modifier = dol_augment_close_relative_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_different_faith_liege_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_player_heir_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_different_faith_suzerain_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_opinion_of_suzerain_modifier }
+					1 = { add_artifact_modifier = dol_augment_opinion_of_different_faith_modifier }
+					1 = { add_artifact_modifier = dol_augment_opinion_of_different_faith_suzerain_modifier }
+					1 = { add_artifact_modifier = dol_augment_eligible_child_except_player_heir_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_popular_opinion_add_even_if_baron_modifier }
+					1 = { add_artifact_modifier = dol_augment_eligible_child_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_opinion_of_liege_modifier }
+					1 = { add_artifact_modifier = dol_augment_character_opinion_from_high_prowess_add_modifier }
+					1 = { add_artifact_modifier = dol_augment_same_culture_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_tributary_opinion_modifier }
+					1 = { add_artifact_modifier = dol_augment_liege_opinion_modifier }
+				}
+			}
+		}
+	# }
+}
+
+dol_add_special_modifier_to_augment_effect = {
+	random_list = {
+		# Weighted		
+		10 = {
+			modifier = { add = scope:owner.diplomacy }
+			dol_add_diplomacy_modifier_to_augment_effect = yes 
+		}
+		# Weighted			
+		10 = {
+			modifier = { add = scope:owner.martial }
+			dol_add_martial_modifier_to_augment_effect = yes 
+		}
+		# Weighted			
+		10 = {
+			modifier = { add = scope:owner.stewardship }
+			dol_add_stewardship_modifier_to_augment_effect = yes 
+		}
+		# Weighted			
+		10 = {
+			modifier = { add = scope:owner.intrigue }
+			dol_add_intrigue_modifier_to_augment_effect = yes 
+		}
+		# Weighted			
+		10 = {
+			modifier = { add = scope:owner.learning }
+			dol_add_learning_modifier_to_augment_effect = yes 
+		}
+		# Weighted			
+		10 = {
+			modifier = { add = scope:owner.prowess }
+			dol_add_prowess_modifier_to_augment_effect = yes 
+		}
+	}
+}
+
+dol_augment_give_random_succubus_modifier_effect = {
+	random_list = {	
+		1 = {
+			add_artifact_modifier = dol_sexual_power_sexual_power_cap_mult_xp
+			set_variable = { name = sp_cap_percent value = 1 }
+		}
+		1 = {
+			add_artifact_modifier = dol_sexual_power_sexual_power_gain_mult_xp
+			set_variable = { name = sp_gain_percent value = 1 }
+		}
+		1 = {
+			add_artifact_modifier = dol_sexual_power_sexual_power_cap_xp
+			set_variable = { name = sp_cap_flat value = 1 }
+		}
+		1 = {
+			add_artifact_modifier = dol_sexual_power_sexual_power_gain_xp
+			set_variable = { name = sp_gain_flat value = 1 }
+		}
+	}
+}
+
+dol_augment_give_random_fox_modifier_effect = {
+	random_list = {
+		1 = {
+			add_artifact_modifier = dol_sexual_power_sexual_power_cap_2_mult_xp
+			set_variable = { name = essence_cap_percent value = 1 }
+		}
+		1 = {
+			add_artifact_modifier = dol_sexual_power_sexual_power_gain_2_mult_xp
+			set_variable = { name = essence_gain_percent value = 1 }
+		}
+		1 = {
+			add_artifact_modifier = dol_sexual_power_sexual_power_cap_2_xp
+			set_variable = { name = essence_cap_flat value = 1 }
+		}
+		1 = {
+			add_artifact_modifier = dol_sexual_power_sexual_power_gain_2_xp
+			set_variable = { name = essence_gain_flat value = 1 }
+		}
+	}
+}

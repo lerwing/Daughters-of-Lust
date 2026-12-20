@@ -1,0 +1,337 @@
+﻿
+dol_expedition_holding_type_check = {
+	scope = character
+	saved_scopes = {
+		holding_check
+	}	
+	is_shown = {
+		switch = {
+			trigger = scope:holding_check
+			flag:court = {
+				root.location = { var:dol_ruins_type ?= flag:court }
+			}			
+			flag:armory = {
+				root.location = { var:dol_ruins_type ?= flag:armory }
+			}
+			flag:urban = {
+				root.location = { var:dol_ruins_type ?= flag:urban }
+			}
+			flag:prison = {
+				root.location = { var:dol_ruins_type ?= flag:prison }
+			}
+			flag:archive = {
+				root.location = { var:dol_ruins_type ?= flag:archive }
+			}
+			flag:outpost = {
+				root.location = { var:dol_ruins_type ?= flag:outpost }
+			}
+			flag:generic = {
+				root.location = { var:dol_ruins_type ?= flag:generic }
+			}	
+		}
+	}
+	is_valid = {
+		switch = {
+			trigger = scope:holding_check
+			flag:none = {
+				root.location = { has_holding = no }
+			}			
+			flag:church_holding = {
+				root.location = { has_holding_type = church_holding }
+			}
+			flag:city_holding = {
+				root.location = { has_holding_type = city_holding }
+			}
+			flag:herder_holding = {
+				root.location = { has_holding_type = herder_holding }
+			}
+			flag:nomad_holding = {
+				root.location = { has_holding_type = nomad_holding }
+			}
+			flag:tribal_holding = {
+				root.location = { has_holding_type = tribal_holding }
+			}
+			flag:castle_holding = {
+				root.location = { has_holding_type = castle_holding }
+			}
+			flag:temple_citadel_holding = {
+				root.location = { has_holding_type = temple_citadel_holding }
+			}
+			flag:other = {
+				root.location = { 
+					has_holding = yes 
+					NOR = {
+						has_holding_type = church_holding
+						has_holding_type = city_holding
+						has_holding_type = herder_holding
+						has_holding_type = nomad_holding
+						has_holding_type = tribal_holding
+						has_holding_type = castle_holding
+						has_holding_type = temple_citadel_holding
+					}
+				}
+			}			
+		}
+	}
+}
+
+dol_expedition_culture_terrain_check = {
+	scope = character
+	saved_scopes = {
+		terrain_type
+	}	
+	is_valid = {
+		switch = {
+			trigger = scope:terrain_type
+			flag:drylands = {
+				root.culture = {  # Also Desert
+					OR = { 
+						has_cultural_parameter = resistant_to_desert_privation
+						has_cultural_parameter = drylands_hunt_success_chance
+						has_cultural_parameter = can_recruit_dry_specialist
+						has_cultural_parameter = dry_trait_bonuses
+					} 
+				}				
+			}
+			flag:floodplains = {
+				root.culture = {  # Also Desert
+					OR = { 
+						has_cultural_parameter = unlock_maa_archers_of_the_nile
+						# Agrarian doesn't have any "unique" params so I'd have to actually call the tradition
+						has_cultural_tradition = tradition_agrarian
+						# It's "wetlands" but it reduces Floodplains travel danger so passable
+						has_cultural_parameter = wetlands_hunt_success_chance
+					} 
+				}				
+			}
+			flag:forest = {
+				root.culture = {  # Also Taiga
+					OR = { # You only really need the first one for Forest in vanilla but thought I should futureproof
+						has_cultural_parameter = can_recruit_forest_specialist
+						has_cultural_parameter = forest_fighter_trait_more_common
+						has_cultural_parameter = forest_hunt_success_chance
+					} 
+				}				
+			}
+			flag:taiga = {
+				root.culture = {  # Also Forest
+					OR = { # You only really need the first one for Forest in vanilla but thought I should futureproof
+						has_cultural_parameter = can_recruit_forest_specialist
+						has_cultural_parameter = forest_fighter_trait_more_common
+						has_cultural_parameter = forest_hunt_success_chance
+					} 
+				}				
+			}
+			flag:steppe = {
+				root.culture = { 
+					OR = { 
+						has_cultural_parameter = unlock_horse_pastures_building
+						has_cultural_parameter = steppe_hunt_success_chance
+						has_cultural_parameter = unlock_maa_mangudai # The KotS DLC one
+						has_cultural_parameter = better_herders_pasturalists # Also Plains, but those aren't dangerous
+					} 
+				}				
+			}
+			flag:wetlands = {
+				root.culture = { # It's literally just one tradition.
+					has_cultural_parameter = wetlands_hunt_success_chance
+				}				
+			}
+			flag:hills = {
+				root.culture = { 
+					OR = { 
+						has_cultural_parameter = hill_trait_bonuses
+						has_cultural_parameter = can_recruit_hill_specialist
+						has_cultural_parameter = hills_nomadic_cultrad_stationing_bonus
+						has_cultural_parameter = hill_farms_building_bonuses
+						has_cultural_parameter = hills_hunt_success_chance
+						has_cultural_parameter = windmills_hill_farms_unlock
+					} 
+				}
+			}
+			flag:jungle = {
+				root.culture = {  # Also Desert
+					OR = { 
+						has_cultural_parameter = jungle_stalker_trait_more_common
+						has_cultural_parameter = jungle_trait_bonuses
+						has_cultural_parameter = can_recruit_jungle_specialist
+						has_cultural_parameter = jungle_hunt_success_chance
+						has_cultural_parameter = tribal_holding_fort_level_in_jungle_bonus
+						has_cultural_parameter = castle_holding_fort_level_in_jungle_bonus
+					} 
+				}
+			}
+			flag:desert = {
+				root.culture = {  # Also Desert
+					OR = { 
+						has_cultural_parameter = resistant_to_desert_privation
+						has_cultural_parameter = drylands_hunt_success_chance
+						has_cultural_parameter = can_recruit_dry_specialist
+						has_cultural_parameter = dry_trait_bonuses
+						has_cultural_parameter = desert_warrior_trait_more_common
+						has_cultural_parameter = desert_nomadic_cultrad_stationing_bonus	
+						has_cultural_parameter = desert_hunt_success_chance		
+						has_cultural_parameter = desert_warrior_trait_is_better						
+					} 
+				}
+			}
+			flag:desert_mountains = {
+				root.culture = {  
+					AND = {
+						OR = { 
+							has_cultural_parameter = resistant_to_desert_privation
+							has_cultural_parameter = drylands_hunt_success_chance
+							has_cultural_parameter = can_recruit_dry_specialist
+							has_cultural_parameter = dry_trait_bonuses
+							has_cultural_parameter = desert_warrior_trait_more_common
+							has_cultural_parameter = desert_nomadic_cultrad_stationing_bonus	
+							has_cultural_parameter = desert_hunt_success_chance		
+							has_cultural_parameter = desert_warrior_trait_is_better						
+						} 
+						OR = { 
+							has_cultural_parameter = mountain_trait_bonuses
+							has_cultural_parameter = can_recruit_mountain_specialist
+							has_cultural_parameter = resistant_to_mountain_privation
+							has_cultural_parameter = mountains_nomadic_cultrad_stationing_bonus
+							has_cultural_parameter = mountains_hunt_success_chance
+							has_cultural_parameter = mountain_trait_bonuses
+						} 							
+					}
+				}
+			}
+			flag:mountains = {
+				root.culture = {  # Also Desert
+					OR = { 
+						has_cultural_parameter = mountain_trait_bonuses
+						has_cultural_parameter = can_recruit_mountain_specialist
+						has_cultural_parameter = resistant_to_mountain_privation
+						has_cultural_parameter = mountains_nomadic_cultrad_stationing_bonus
+						has_cultural_parameter = mountains_hunt_success_chance
+						has_cultural_parameter = mountain_trait_bonuses
+					} 
+				}
+			}
+		}
+	}	
+}
+
+dol_expedition_culture_leylines_check = {
+	scope = culture
+	is_valid = {
+		OR = {
+			has_innovation = innovation_cdol_early_medieval_upgrade
+			has_innovation = innovation_cdol_high_medieval_upgrade
+			has_innovation = innovation_cdol_late_medieval_upgrade
+		}
+	}
+}
+
+dol_expedition_normal_zud_check = {
+	scope = character
+	is_valid = {
+		any_character_situation = {
+			OR = {
+				any_situation_sub_region = {
+					sub_region_current_phase = situation_steppe_white_zud_season
+					situation_sub_region_has_county = root.location.county
+				}
+				any_situation_sub_region = {
+					sub_region_current_phase = situation_steppe_cold_zud_season
+					situation_sub_region_has_county = root.location.county
+				}
+			}
+		}		
+	}
+}
+
+dol_expedition_havsarsan_zud_check = {
+	scope = character
+	is_valid = {
+		any_character_situation = {
+			any_situation_sub_region = {
+				sub_region_current_phase = situation_steppe_havsarsan_zud_season
+				situation_sub_region_has_county = root.location.county
+			}
+		}	
+	}
+}
+
+dol_expedition_siberian_permafrost_check = {
+	scope = character
+	is_valid = {
+		root.location.county = {
+			has_county_modifier = mpo_siberian_permafrost_modifier
+		}
+		root.culture ?= {
+			NOT = { has_cultural_tradition = tradition_mpo_northern_tribes }
+		}	
+	}
+}
+
+dol_expedition_siberian_permafrost_no_zud_check = {
+	scope = character
+	is_valid = {
+		NOT = { root = { has_zud_season_in_county_trigger = { COUNTY = root.location.county } } }
+		root.location.county = {
+			has_county_modifier = mpo_siberian_permafrost_modifier
+		}
+		root.culture ?= {
+			NOT = { has_cultural_tradition = tradition_mpo_northern_tribes }
+		}	
+	}
+}
+
+dol_expedition_good_steppe_weather_check = {
+	scope = character
+	is_valid = {
+		root.location.county = { 
+			# has_good_season_in_county_trigger = { COUNTY = root.location.county } 
+			has_good_season_in_county_trigger = yes 
+		}
+	}
+}
+
+dol_expedition_drought_check = {
+	scope = character
+	is_valid = {
+		root.location.county = {
+			any_county_situation_sub_region = {
+				sub_region_current_phase = situation_steppe_severe_drought_season
+				situation_sub_region_has_county = root.location.county
+			}
+		}
+	}
+}
+
+dol_expedition_saharan_corridors_check = {
+	scope = character
+	is_valid = {
+		root.location = {
+			has_province_modifier = world_africa_sahara_provisions_usage_multiplier_modifier
+		}
+		root.culture ?= {
+			NOT = { has_cultural_tradition = tradition_saharan_nomads }
+		}	
+	}
+}
+
+dol_expedition_low_control_check = {
+	scope = character
+	is_valid = {
+		root.location.county.county_control <= 80
+	}
+}
+
+dol_expedition_sites_gui_list = {
+	scope = character
+	#is_shown = {
+	#	carn_has_any_fetish_trigger = yes
+	#}
+	effect = {
+		every_province = {
+			limit = { has_province_modifier = dol_expedition_site_modifier }
+			save_scope_as = ruins_province
+			dol_expedition_sites_tooltip_effect = yes
+		}
+	}
+}

@@ -1,0 +1,4108 @@
+﻿cdol_reclaim_eden_decision = { # Todo: decision for it if in a TC.
+	ai_check_interval = 120
+	decision_group_type = cdol
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_tree.dds" 
+	}	
+
+	is_shown = {
+		cdol_is_succubus_trigger = yes
+		#Standard filter checks.
+		is_playable_character = yes
+		exists = dynasty
+		has_game_rule = cdol_game_setting_vanilla
+		title:k_jazira = { is_titular = no }
+		title:k_mesopotamia = { is_titular = no }
+		OR = {
+			# Carnalitas Dei
+			rite = { rite_has_doctrine = carnd_doctrine_lust_mystical } # Detenetized
+			rite = { rite_has_doctrine = carnd_doctrine_lust_exalted }
+			rite = { rite_has_doctrine = carnd_doctrine_lust_accepted }
+			# Vanilla doctrines
+			rite = { rite_has_tenet = tenet_hedonistic }
+			rite = { rite_has_tenet = tenet_carnal_exaltation }
+			rite = { dol_is_lilithist_faith_in_general = yes }
+			# Lilith introduced
+			rite = { trait_is_virtue_rite = cdol_succubus }
+		}
+		NOT = { faith = faith:cdol_lilithachakra } # Go proclaim Shambhala instead.
+		#Capital must be in the vague region.
+		capital_county.title_province = {
+			OR = {
+				geographical_region = cdol_eden_regions
+				geographical_region = world_mesopotamia
+				geographical_region = world_jazira
+			}
+		}
+		#Can't already be an empire.
+		highest_held_title_tier <= tier_kingdom
+		#Not repeatable.
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_cdol_reclaimed_eden
+			}
+		}
+	}
+
+	is_valid = {
+		#Must be independent.
+		is_independent_ruler = yes
+		#Should have a decent prestige level.
+		prestige_level >= max_prestige_level
+		custom_description = {
+			text = cdol_must_be_public_succubus
+			has_trait = cdol_succubus
+		}
+		calc_true_if = {
+			amount >= 3
+			has_trait_xp = {
+				trait = cdol_succubus
+				track = cdol_matriarch
+				value >= 100
+			}
+			has_trait_xp = {
+				trait = cdol_succubus
+				track = cdol_vanquisher
+				value >= 100
+			}
+			has_trait_xp = {
+				trait = cdol_succubus
+				track = cdol_fautress
+				value >= 100
+			}
+			has_trait_xp = {
+				trait = cdol_succubus
+				track = cdol_temptress
+				value >= 100
+			}
+			has_trait_xp = {
+				trait = cdol_succubus
+				track = cdol_sorceress
+				value >= 100
+			}					
+		}	
+		completely_controls_region = cdol_eden_regions
+		has_title = title:k_jazira
+		has_title = title:k_mesopotamia
+		title:k_jazira = { title_held_years >= 30 }
+		title:k_mesopotamia = { title_held_years >= 30 }
+		#Just confirm that becoming an empire will prevent you from achieving this one.
+		highest_held_title_tier < tier_empire
+		# Resolve the Iranian Intermezzo first, if applicable
+		trigger_if = {
+			limit = {
+				exists = struggle:persian_struggle
+			}
+			custom_description = {
+				text = cdol_reclaim_eden_resolve_iranian_intermezzo
+				always = no
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_alive = yes
+		not = { exists = involved_activity }
+		#Has to be around for the ceremony.
+		is_imprisoned = no
+		has_contagious_deadly_disease_trigger = no
+	}
+
+	effect = {
+		save_scope_as = founder
+		show_as_tooltip = { cdol_reclaim_eden_scripted_effect = yes }
+		gain_heroic_legend_seed_tooltip_effect = yes
+		custom_tooltip = cdol_eden_found_dilmun_effect
+		trigger_event = { id = cdol_major_decisions.0001 }
+		#Notify other players.
+		every_player = {
+			limit = {
+				capital_province = {
+					OR = {
+						geographical_region = world_asia_minor
+						geographical_region = world_middle_east
+						geographical_region = world_persian_empire
+					}
+				}
+				#Obviously, we exempt scope:founder themselves.
+				NOT = { this = scope:founder }
+			}
+			#Vassal players get a separate event.
+			if = {
+				limit = {
+					any_liege_or_above = { this = scope:founder }
+				}
+				trigger_event = cdol_major_decisions.0002
+			}
+			#Everyone else within range gets a less personal version.
+			else = { trigger_event = cdol_major_decisions.0003 }
+		}
+		hidden_effect = {
+			add_to_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_cdol_reclaimed_eden
+			}
+		}
+	}
+
+	cost = {
+		gold = 1000
+		prestige = 5000
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+cdol_proclaim_shambhala_decision = { # Todo: decision for it if in a TC.
+	ai_check_interval = 120
+	decision_group_type = cdol
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_shambhala.dds" 
+	}	
+
+	is_shown = {
+		cdol_is_succubus_trigger = yes
+		#Standard filter checks.
+		is_playable_character = yes
+		exists = dynasty
+		has_game_rule = cdol_game_setting_vanilla
+		OR = {
+			# Carnalitas Dei
+			rite = { rite_has_doctrine = carnd_doctrine_lust_mystical } # Detenetized
+			rite = { rite_has_doctrine = carnd_doctrine_lust_exalted }
+			rite = { rite_has_doctrine = carnd_doctrine_lust_accepted }
+			# Vanilla doctrines
+			rite = { rite_has_tenet = tenet_hedonistic }
+			rite = { rite_has_tenet = tenet_carnal_exaltation }
+			custom_tooltip = {
+				text = dol_is_liliyadharma_faith_or_offshoot
+				rite = { rite_has_doctrine = special_doctrine_cdol_is_dol_lilityadharma_faith } 
+			}
+		}
+		OR = {
+			# Lilithachakra
+			custom_tooltip = {
+				text = dol_is_liliyadharma_faith_or_offshoot
+				rite = { rite_has_doctrine = special_doctrine_cdol_is_dol_lilityadharma_faith } 
+			}
+			faith.religion = religion:hinduism_religion
+			faith.religion = religion:buddhism_religion
+			faith.religion = religion:jainism_religion
+			rite = { rite_has_tenet = tenet_eastern_syncretism }
+		}
+		#Capital must be in the vague region.
+		capital_county.title_province = {
+			geographical_region = cdol_tibet_shambhala
+		}
+		#Can't already be an empire.
+		highest_held_title_tier <= tier_kingdom
+		#Not repeatable.
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_cdol_proclaim_shambhala
+			}
+		}
+	}
+
+	is_valid = {
+		#Must be independent.
+		is_independent_ruler = yes
+		#Should have a decent prestige level.
+		prestige_level >= max_prestige_level
+		custom_description = {
+			text = cdol_must_be_public_succubus
+			has_trait = cdol_succubus
+		}
+		calc_true_if = {
+			amount >= 3
+			has_trait_xp = {
+				trait = cdol_succubus
+				track = cdol_matriarch
+				value >= 100
+			}
+			has_trait_xp = {
+				trait = cdol_succubus
+				track = cdol_vanquisher
+				value >= 100
+			}
+			has_trait_xp = {
+				trait = cdol_succubus
+				track = cdol_fautress
+				value >= 100
+			}
+			has_trait_xp = {
+				trait = cdol_succubus
+				track = cdol_temptress
+				value >= 100
+			}
+			has_trait_xp = {
+				trait = cdol_succubus
+				track = cdol_sorceress
+				value >= 100
+			}					
+		}	
+		# completely_controls_region = cdol_tibet_shambhala
+		custom_tooltip = {
+			text = cdol_control_shambhala_proportion
+			any_county_in_region = {
+				region = cdol_tibet_shambhala
+				percent >= 0.70
+				holder.top_liege = root
+			}
+		}
+		calc_true_if = {
+			amount >= 3
+			has_title = title:k_maryul
+			has_title = title:k_lhomon
+			#has_title = title:k_xia
+			has_title = title:k_guge
+			has_title = title:k_gyalrong
+			has_title = title:k_amdo
+			has_title = title:k_kham
+			has_title = title:k_tsang
+			has_title = title:k_u
+			has_title = title:k_hexi
+		}
+		calc_true_if = {
+			amount >= 3
+			title:k_maryul = { title_held_years >= 30 }
+			title:k_lhomon = { title_held_years >= 30 }
+			#title:k_xia = { title_held_years >= 30 }
+			title:k_guge = { title_held_years >= 30 }
+			title:k_gyalrong = { title_held_years >= 30 }
+			title:k_amdo = { title_held_years >= 30 }
+			title:k_kham = { title_held_years >= 30 }
+			title:k_tsang = { title_held_years >= 30 }
+			title:k_u = { title_held_years >= 30 }
+			title:k_hexi = { title_held_years >= 30 }
+		}
+		#Just confirm that becoming an empire will prevent you from achieving this one.
+		highest_held_title_tier < tier_empire
+	}
+
+	is_valid_showing_failures_only = {
+		is_alive = yes
+		not = { exists = involved_activity }
+		#Has to be around for the ceremony.
+		is_imprisoned = no
+		has_contagious_deadly_disease_trigger = no
+	}
+
+	effect = {
+		save_scope_as = founder
+		show_as_tooltip = {
+			cdol_proclaim_shambhala_scripted_effect = yes
+			# add_trait = chakravarti
+			# faith = {
+				# add_doctrine = divine_destiny_doctrine
+				# change_fervor = {
+					# value = major_fervor_gain
+					# desc = fervor_gain_chakravarti
+				# }
+			# }
+		}
+		gain_heroic_legend_seed_tooltip_effect = yes
+		trigger_event = { id = cdol_major_decisions.0011 }
+		#Notify other players.
+		every_player = {
+			limit = {
+				capital_province = {
+					OR = {
+						geographical_region = world_india
+						geographical_region = world_asia_china
+						geographical_region = world_burma
+						geographical_region = world_tibet
+						geographical_region = world_steppe
+						geographical_region = world_persian_empire
+					}
+				}
+				#Obviously, we exempt scope:founder themselves.
+				NOT = { this = scope:founder }
+			}
+			#Vassal players get a separate event.
+			if = {
+				limit = {
+					any_liege_or_above = { this = scope:founder }
+				}
+				trigger_event = cdol_major_decisions.0012
+			}
+			#Everyone else within range gets a less personal version.
+			else = { trigger_event = cdol_major_decisions.0013 }
+		}
+		hidden_effect = {
+			add_to_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_cdol_proclaim_shambhala
+			}
+		}
+	}
+
+	cost = {
+		gold = 1000
+		prestige = 5000
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+cdol_consecrate_shambhala_gate_belukha_decision = { 
+	ai_check_interval = 120
+	decision_group_type = cdol
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_shambhala.dds" 
+	}
+
+	is_shown = {
+		#cdol_is_succubus_trigger = yes
+		#Standard filter checks.
+		is_playable_character = yes
+		exists = dynasty
+		has_game_rule = cdol_game_setting_vanilla
+		custom_tooltip = {
+			text = dol_is_liliyadharma_faith_or_offshoot
+			rite = { rite_has_doctrine = special_doctrine_cdol_is_dol_lilityadharma_faith } 
+		}
+		#Not repeatable.
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_cdol_consecrated_belukha
+			}
+		}
+	}
+
+	is_valid = {
+		#Must be independent.
+		#is_independent_ruler = yes
+		#Should have a decent piety level
+		piety_level >= max_piety_level
+		OR = {	
+			has_title = title:e_cdol_shambhala
+			top_liege = { 
+				has_title = title:e_cdol_shambhala 
+				custom_tooltip = {
+					text = dol_is_liliyadharma_faith_or_offshoot
+					rite = { rite_has_doctrine = special_doctrine_cdol_is_dol_lilityadharma_faith } 
+				}
+			}
+		}
+		# Controls specific title
+		completely_controls = title:c_terektai
+	}
+
+	is_valid_showing_failures_only = {
+		is_alive = yes
+		not = { exists = involved_activity }
+		#Has to be around for the ceremony.
+		is_imprisoned = no
+		has_contagious_deadly_disease_trigger = no
+	}
+
+	effect = {
+		faith:cdol_lilithachakra.religion = {
+			every_faith = {
+				limit = { has_doctrine = special_doctrine_cdol_is_dol_lilityadharma_faith }
+				add_holy_site = holy_site:belukha
+				change_fervor = {
+					value = 15
+					desc = cdol_lilithachakra_shambhala_gate_consecrated
+				}
+			} 
+		}
+		add_prestige = 500
+		hidden_effect = {
+			add_to_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_cdol_consecrated_belukha
+			}
+		}
+		if = {
+			limit = {
+				any_owned_story = { type = dol_shambhala_hegemony_story }
+			}
+			if = {
+				limit = { has_variable = dol_shambhala_hegemony_war_progress }
+				change_variable = {
+					name = dol_shambhala_hegemony_war_progress
+					add = 100
+				}
+			}
+			if = {
+				limit = { has_variable = dol_shambhala_hegemony_inward_progress }
+				change_variable = {
+					name = dol_shambhala_hegemony_inward_progress
+					add = 100
+				}
+			}
+		}
+	}
+
+	cost = {
+		gold = 500
+		piety = 2000
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 100
+	}	
+}
+
+cdol_consecrate_shambhala_gate_gilgit_decision = { 
+	ai_check_interval = 120
+	decision_group_type = cdol
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_shambhala.dds" 
+	}
+
+	is_shown = {
+		#cdol_is_succubus_trigger = yes
+		#Standard filter checks.
+		is_playable_character = yes
+		exists = dynasty
+		has_game_rule = cdol_game_setting_vanilla
+		custom_tooltip = {
+			text = dol_is_liliyadharma_faith_or_offshoot
+			rite = { rite_has_doctrine = special_doctrine_cdol_is_dol_lilityadharma_faith } 
+		}
+		#Not repeatable.
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_cdol_consecrated_gilgit
+			}
+		}
+	}
+
+	is_valid = {
+		#Must be independent.
+		#is_independent_ruler = yes
+		#Should have a decent piety level
+		piety_level >= max_piety_level
+		OR = {	
+			has_title = title:e_cdol_shambhala
+			top_liege = { 
+				has_title = title:e_cdol_shambhala 
+				custom_tooltip = {
+					text = dol_is_liliyadharma_faith_or_offshoot
+					rite = { rite_has_doctrine = special_doctrine_cdol_is_dol_lilityadharma_faith } 
+				}
+			}
+		}
+		# Controls specific title
+		completely_controls = title:c_gilgit
+	}
+
+	is_valid_showing_failures_only = {
+		is_alive = yes
+		not = { exists = involved_activity }
+		#Has to be around for the ceremony.
+		is_imprisoned = no
+		has_contagious_deadly_disease_trigger = no
+	}
+
+	effect = {
+		faith:cdol_lilithachakra.religion = {
+			every_faith = {
+				limit = { has_doctrine = special_doctrine_cdol_is_dol_lilityadharma_faith }
+				add_holy_site = holy_site:cdol_gilgit
+				change_fervor = {
+					value = 15
+					desc = cdol_lilithachakra_shambhala_gate_consecrated
+				}
+			} 
+		}
+		add_prestige = 500
+		hidden_effect = {
+			add_to_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_cdol_consecrated_gilgit
+			}
+		}
+		if = {
+			limit = {
+				any_owned_story = { type = dol_shambhala_hegemony_story }
+			}
+			if = {
+				limit = { has_variable = dol_shambhala_hegemony_war_progress }
+				change_variable = {
+					name = dol_shambhala_hegemony_war_progress
+					add = 100
+				}
+			}
+			if = {
+				limit = { has_variable = dol_shambhala_hegemony_inward_progress }
+				change_variable = {
+					name = dol_shambhala_hegemony_inward_progress
+					add = 100
+				}
+			}
+		}
+	}
+
+	cost = {
+		gold = 500
+		piety = 2000
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 100
+	}	
+}
+
+cdol_return_lilitya_to_babylonia_decision = { 
+	ai_check_interval = 120
+	decision_group_type = cdol
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_babylon.dds" 
+	}
+
+	is_shown = {
+		#cdol_is_succubus_trigger = yes
+		#Standard filter checks.
+		is_playable_character = yes
+		exists = dynasty
+		has_game_rule = cdol_game_setting_vanilla
+		rite = { dol_is_lilithist_faith_in_general = yes }
+		trigger_if = {
+			limit = { faith = faith:cdol_tengri_umayism }
+			# You shouldn't be "returning Lilitya to Babylonia" as Umayist if you haven't introduced Lilith into faith.
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_cdol_introduced_lilith_to_umayism
+			}		
+		}
+		NOT = { has_character_flag = flag_cdol_returned_lilith }
+		# Must be in the vague region
+		any_held_title = {
+			tier = tier_county
+			title_province = { geographical_region = cdol_eden_expanded_area }
+		}
+
+		NOT = {
+			faith = {
+				is_target_in_global_variable_list = {
+					name = faiths_already_consecrated_babylonia
+					target = this
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		#Must be independent.
+		#is_independent_ruler = yes
+		#Should have a decent piety level
+		piety_level >= max_piety_level
+		OR = {	
+			is_independent_ruler = yes
+			top_liege = { 
+				rite = { dol_is_lilithist_faith_in_general = yes }
+			}
+		}
+		highest_held_title_tier >= tier_duchy
+		# Controls specific title
+		completely_controls = title:c_kufa
+	}
+
+	is_valid_showing_failures_only = {
+		is_alive = yes
+		not = { exists = involved_activity }
+		#Has to be around for the ceremony.
+		is_imprisoned = no
+		has_contagious_deadly_disease_trigger = no
+	}
+
+	effect = {
+		# add_character_flag = flag_cdol_returned_lilith
+		if = {
+			limit = { 
+				faith = {
+					is_target_in_global_variable_list = {
+						name = dol_faiths_with_babylon_holy_site
+						target = this
+					}
+				}
+				#Not repeatable.
+				# NOT = {
+					# is_target_in_global_variable_list = {
+						# name = unavailable_unique_decisions
+						# target = flag:flag_cdol_consecrated_babylonia
+					# }
+				# }
+			}
+			# switch = {
+				# trigger = faith
+				# faith:carnd_lilith_redrose = { faith = { add_holy_site = holy_site:cdol_babylonia } } # _redrose
+				# faith:carnd_lilith_ebonrose = { faith = { add_holy_site = holy_site:cdol_babylonia } } # _ebonrose
+				# faith:cdol_eosphoros = { faith = { add_holy_site = holy_site:cdol_babylonia } } # _eosphoros
+				# faith:cdol_serpentine = { faith = { add_holy_site = holy_site:cdol_babylonia } } # _serpentine
+				# faith:cdol_khadimiyya = { faith = { add_holy_site = holy_site:cdol_babylonia } } # _khadimiyya
+				# faith:carnd_madeleinist = { faith = { add_holy_site = holy_site:cdol_babylonia } } # _madeleinist
+				# faith:dol_maromil = { faith = { add_holy_site = holy_site:cdol_babylonia } } # _maromil
+				# faith:cdol_hermaphrodite = { faith = { add_holy_site = holy_site:cdol_babylonia } } # _hermaphrodite
+				# faith:cdol_lilithachakra = { faith = { add_holy_site = holy_site:cdol_babylonia } }
+				# faith:dol_valfreya = { faith = { add_holy_site = holy_site:cdol_babylonia } } # _valfreya
+			# }
+			faith = {
+				add_holy_site = holy_site:cdol_babylonia
+				change_fervor = {
+					value = 20
+					desc = cdol_lilithachakra_returned_to_babylon
+				}
+				remove_from_list = dol_faiths_with_babylon_holy_site
+			}
+			# hidden_effect = {
+				# add_to_global_variable_list = {
+					# name = unavailable_unique_decisions
+					# target = flag:flag_cdol_consecrated_babylonia
+				# }
+			# }
+		}
+		add_prestige = 500
+		dynasty = { add_dynasty_prestige = 1000 }
+		if = {
+			limit = { 
+				#Not repeatable.
+				NOT = {
+					is_target_in_global_variable_list = {
+						name = unavailable_unique_decisions
+						target = flag:flag_cdol_consecrated_babylonia_first
+					}
+				}
+			}
+			title:b_al-hila.title_province = { 
+				set_holding_type = castle_holding
+				add_province_modifier = extra_building_slot
+				add_province_modifier = extra_building_slot
+			}
+			
+			title:c_kufa = {
+				change_prosperity_level = 2
+				set_title_name = b_babylonia
+				set_coa = b_babylon
+				#add_county_modifier = { 
+				#	modifier = house_of_lilith_modifier 
+				#}
+			}
+			title:b_al-hila = { 
+				set_capital_barony = yes # Bugs it majorly, god fucking knows why.
+				set_title_name = b_babylonia
+				set_coa = b_babylon
+			}
+			hidden_effect = {
+				add_to_global_variable_list = {
+					name = unavailable_unique_decisions
+					target = flag:flag_cdol_consecrated_babylonia_first
+				}
+			}
+		}
+		faith = {
+			add_to_global_variable_list = {
+				name = faiths_already_consecrated_babylonia
+				target = this
+			}
+		}
+		get_title = title:b_al-hila
+	}
+
+	cost = {
+		gold = 500
+		piety = 2000
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 100
+	}	
+}
+
+# Tree
+
+cdol_clear_ground_for_eden_tree_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_tree.dds"
+	}
+	decision_group_type = cdol
+	sort_order = 100
+
+	is_shown = {
+		OR = {
+			has_title = title:e_cdol_eden
+			has_character_flag = cdol_has_imitation_tree_seed # Replace with arifact later?
+		}
+		has_game_rule = cdol_game_setting_vanilla
+		is_landed = yes
+		NOT = { has_character_flag = cdol_cleared_ground_for_eden_tree }
+	}
+
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = cdol_clear_ground_for_eden_tree_fail_tt
+			any_held_title = {
+				tier = tier_barony
+				title_province = { has_special_district_slot = no }
+				# is_capital_barony = yes
+				holder = root
+				is_leased_out = no
+			}
+		}
+	}
+
+	widget = {
+		gui = "decision_view_widget_option_list_generic"
+		controller = decision_option_list_controller
+		decision_to_second_step_button = "CDOL_SELECT"
+		show_from_start = yes
+
+		item = { # Actual tree (for Eden holder)
+			value = clear_ground_eden_tree
+			is_valid = {
+				custom_tooltip = { 
+					text = cdol_ruler_of_eden_tt
+					has_title = title:e_cdol_eden
+				}
+				custom_tooltip = { 
+					text = cdol_eden_tree_already_cleared_tt
+					NOT = {
+						is_target_in_global_variable_list = {
+							name = unavailable_unique_decisions
+							target = flag:cdol_eden_tree_already_cleared
+						}
+					}
+				}
+				cdol_has_sexual_power_trigger = {
+					VALUE = 100
+				}
+			}
+			current_description = clear_ground_eden_tree_desc
+			localization = clear_ground_eden_tree
+			icon = "gfx/interface/icons/building_types/cdol_tree_of_knowledge.dds"
+			flat = yes
+			ai_chance = { value = 10 }
+		}
+		item = { # Imitation tree
+			value = clear_ground_eden_tree_imitation
+			is_valid = {
+				custom_tooltip = { 
+					text = cdol_eden_tree_not_cleared_tt
+					#NOT = {
+					is_target_in_global_variable_list = {
+						name = unavailable_unique_decisions
+						target = flag:cdol_eden_tree_already_cleared
+					}
+					#}
+				}
+			}
+			current_description = clear_ground_eden_tree_imitation_desc
+			localization = clear_ground_eden_tree_imitation
+			icon = "gfx/interface/icons/building_types/cdol_tree_of_knowledge.dds"
+			flat = yes
+			ai_chance = { value = 10 }
+		}
+	}
+
+	effect = {
+		custom_tooltip = clear_ground_eden_tree_custom_tt
+        switch = {
+            trigger = yes
+            scope:clear_ground_eden_tree = {
+                set_variable = {
+                    name = clear_ground
+                    value = flag:eden_tree
+                }
+            }
+            scope:clear_ground_eden_tree_imitation = {
+                set_variable = {
+                    name = clear_ground
+                    value = flag:eden_tree_imitation
+                }
+            }
+        }
+        open_view_data = {
+            view = decision_detail
+            data = decision:cdol_clear_barony_for_eden_tree_decision
+            player = root
+        }
+    }
+    ai_check_interval = 36
+    ai_potential = {
+        is_at_war = no
+        ai_greed < medium_positive_ai_value
+        short_term_gold > ai_war_chest_desired_gold_value
+        war_chest_gold >= halved_ai_war_chest_gold_maximum
+    }
+	cost = {
+		gold = 300
+	}
+    ai_will_do = {
+        base = 100 #AI should always reap rewards
+    }
+}
+
+cdol_clear_barony_for_eden_tree_decision = {
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_tree.dds" 
+	}
+	decision_group_type = cdol
+    ai_goal = yes
+    is_invisible = yes
+    widget = {
+        controller = create_holy_order
+        title_valid = {
+            trigger_if = {
+                limit = { exists = this }
+				title_province = { has_special_district_slot = no }
+				# is_capital_barony = yes
+				holder = scope:ruler
+				is_leased_out = no
+            }
+        }
+    }
+    is_valid_showing_failures_only = { # Error suppressing
+		has_variable = clear_ground
+    }
+    cost = {
+    }
+    effect = {
+        send_interface_toast = {
+            type = event_toast_effect_good
+            title = clear_ground_for_legendary_building.toast
+            switch = {
+                trigger = root.var:clear_ground
+                flag:eden_tree = {
+                    scope:barony.title_province ?= {
+                        add_special_district_slot = cdol_tree_of_knowledge_01_district
+                    }
+					add_to_global_variable_list = {
+						name = unavailable_unique_decisions
+						target = flag:cdol_eden_tree_already_cleared
+					}
+					add_character_flag = cdol_real_eden_tree_already_cleared
+                }
+                flag:eden_tree_imitation = {
+                    scope:barony.title_province ?= {
+                        add_special_district_slot = cdol_fake_tree_of_knowledge_01_district
+                    }
+               	}
+            }
+        }
+        add_character_flag = cdol_cleared_ground_for_eden_tree
+        hidden_effect = {
+            remove_variable = clear_ground
+        }
+    }
+    
+    ai_potential = {
+        is_playable_character = yes
+    }
+    ai_will_do = {
+        base = 200
+    }
+}
+
+# Integrate Lilith into Faith
+integrate_lilith_into_faith_visitor_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/fp3/fp3_decision_foundation.dds"
+	}
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 
+					faith = faith:cdol_tengri_umayism
+					faith:cdol_tengri_umayism = { has_doctrine_parameter = unreformed }
+				}
+				desc = umayist_proclaim_lilith_as_high_goddess_decision
+			}
+			desc = integrate_lilith_into_faith_visitor_decision
+		}
+	}
+	sort_order = 200
+	decision_group_type = cdol_pantheon
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 
+					faith = faith:cdol_tengri_umayism
+					faith:cdol_tengri_umayism = { has_doctrine_parameter = unreformed }
+				}
+				desc = umayist_proclaim_lilith_as_high_goddess_decision_desc
+			}
+			desc = integrate_lilith_into_faith_visitor_decision_desc
+		}
+		#triggered_desc = {
+			#trigger = { debug_only = yes }
+			desc = integrate_lilith_into_faith_visitor_decision_desc_debug
+		#}
+	}
+	selection_tooltip = integrate_lilith_into_faith_visitor_decision_desc_tooltip
+
+	is_shown = {
+		# has_game_rule = cdol_game_setting_vanilla
+		highest_held_title_tier >= 2 # No one cares about you if you aren't at least *somebody*
+		NOT = {
+			has_character_flag = integrate_lilith_into_faith_visitor_decision
+		}
+		NOT = { rite = { rite_has_parameter = cdol_succubus_accepted_in_faith } }
+		#is_female = yes
+	}
+
+	is_valid = {
+		OR = {
+			is_female = yes
+			AND = { # Restrictive, though not impossible, reqs for male enacters
+				is_male = yes
+				custom_tooltip = {
+					text = cdol_culture_or_faith_allows_female_rights_tooltip
+					OR = {
+						culture = { 
+							OR = {
+								has_cultural_parameter = gender_equal_inheritance
+								has_cultural_parameter = female_preference_inheritance
+								has_cultural_parameter = female_only_inheritance
+								has_cultural_parameter = martial_custom_female_only_combatant
+								has_cultural_parameter = martial_custom_equal_combatant
+							}
+						}
+						faith = {
+							OR = {
+								has_doctrine_parameter = gender_equal_law
+								has_doctrine_parameter = female_dominated_law
+							}
+						}
+					}
+				}
+			}
+		}
+		piety_level >= 5
+		piety >= 5000
+		faith = { holy_sites_controlled >= 2 }
+		custom_tooltip = {
+			text = dol_faith_accepts_witches
+			rite = { rite_has_parameter = witchcraft_accepted }
+		}		
+		custom_tooltip = {
+			text = cdol_holy_site_tracker_not_enough_poi
+			has_variable = cdol_holy_sites_visited
+			var:cdol_holy_sites_visited >= 15 
+		}
+		calc_true_if = {
+			amount >= 5
+			custom_tooltip = {
+				text = cdol_holy_site_tracker_not_enough_poi_advanced
+				has_variable = cdol_holy_sites_visited
+				var:cdol_holy_sites_visited >= 30
+			}
+			piety_level >= 5
+			faith = { holy_sites_controlled >= 4 }
+			custom_tooltip = {
+				text = cdol_introduce_lilith_control_two_holy_sites
+				faith = {
+					any_holy_site = {
+						count >= 2
+						holy_site_county = {
+							OR = {
+								county.holder = root
+								county.holder.top_liege = { this = root }
+							}
+						}
+					}
+				}				
+			}
+			has_trait = theologian
+			learning >= monumentally_high_skill_rating
+			custom_tooltip = {
+				text = cdol_introduce_lilith_has_high_learning_court_chaplain
+				AND = {
+					exists = cp:councillor_court_chaplain
+					cp:councillor_court_chaplain = { learning > monumentally_high_skill_rating }
+				}
+			}
+			dynasty ?= { has_dynasty_perk = cdol_lustborn_divinity_2 }
+		}
+		OR = {
+			rite = { rite_has_doctrine = unreformed_faith_doctrine } # unreformed
+			rite = { rite_has_parameter = no_head_of_faith } # no HoF
+			custom_tooltip = {
+				text = cdol_faith_has_hof_doctrine_but_does_not_have_hof
+				NOR = {
+					exists = faith.religious_head # HoF does not currently exist
+					rite = { rite_has_parameter = no_head_of_faith } # has HoF doctrine
+				}
+			}
+			trigger_if = { #if one exists
+				limit = {
+					exists = faith.religious_head
+				}
+				OR = {
+					custom_tooltip = {
+						text = cdol_is_hof_of_own_faith 
+						root = root.faith.religious_head  # Temporal, and you are the HoF
+					}
+					AND = {
+						faith.religious_head = { # the HoF likes you
+							opinion = {
+								target = root
+								value >= 100
+							}
+						}
+						OR = {
+							has_strong_usable_hook = faith.religious_head # You have a strong hook on the HoF
+							# 0.16.1 - HoF being a succubus should also work.
+							faith.religious_head = { cdol_is_succubus_trigger = yes }
+						}
+					}
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		NOT = {
+			has_trait = incapable
+		}
+	}
+
+	cost = {
+		piety = {
+			value = 3000
+			# 0.15 - Bogomilists get to do this for less piety cost (req still remains)
+			if = {
+				limit = {
+					faith = faith:bogomilist
+				}
+				multiply = 0.5
+			}
+		}
+		gold = 300
+	}
+
+	effect = {
+		root.faith = {
+			if = {
+				limit = { this = faith:cdol_tengri_umayism }
+				add_doctrine = cdol_succubus_opinion_steppe
+			}
+			else = {
+				add_doctrine = cdol_succubus_opinion_doctrine_good
+			}
+		}
+		custom_tooltip = {
+			text = integrate_lilith_into_faith_visitor_decision_reward_desc
+		}
+		if = { 
+			limit = { faith = faith:cdol_tengri_umayism }
+			custom_tooltip = {
+				text = cdol_tengri_umayism_proclaimed_lilith
+				title:d_umay = { set_title_name = d_lilit_name }
+				add_to_global_variable_list = {
+					name = unavailable_unique_decisions
+					target = flag:flag_cdol_introduced_lilith_to_umayism
+				}		
+			}
+		}
+	}
+
+	ai_check_interval = 240 # The AI shouldn't track this often, if at all.
+	
+	ai_potential = {
+		always = yes
+	}
+	
+	ai_will_do = {
+		base = 100
+	}
+}
+
+cdol_reaffirm_fortress_of_shadows = {
+	ai_check_interval = 120
+	decision_group_type = cdol
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_skye.dds" 
+	}	
+
+	is_shown = {
+		cdol_is_succubus_trigger = yes
+		#Standard filter checks.
+		is_playable_character = yes
+		exists = dynasty
+		has_game_rule = cdol_game_setting_vanilla
+		OR = {
+			# Carnalitas Dei
+			rite = { rite_has_doctrine = carnd_doctrine_lust_mystical } # Detenetized
+			rite = { rite_has_doctrine = carnd_doctrine_lust_exalted }
+			rite = { rite_has_doctrine = carnd_doctrine_lust_accepted }
+			# Vanilla doctrines
+			rite = { rite_has_tenet = tenet_hedonistic }
+			rite = { rite_has_tenet = tenet_carnal_exaltation }
+			# Lilithist faiths
+			rite = { dol_is_lilithist_faith_in_general = yes }
+			# Insular Celtic
+			rite = rite:insular_celtic
+		}
+		NOT = { faith = faith:cdol_lilithachakra } # Go proclaim Shambhala instead.
+		NOT = { faith = faith:cdol_tengri_umayism }
+		#Capital must be in the vague region.
+		capital_county.title_province = {
+			OR = {
+				geographical_region = custom_ireland
+				geographical_region = custom_scotland
+			}
+		}
+		#Can't already be a kingdom.
+		highest_held_title_tier <= tier_duchy
+		#Not repeatable.
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_cdol_dun_scaith
+			}
+		}
+	}
+
+	is_valid = {
+		#Must be independent.
+		is_independent_ruler = yes
+		#Should have a decent prestige level.
+		prestige_level >= max_prestige_level
+		OR = {
+			AND = {
+				custom_description = {
+					text = cdol_must_be_public_succubus
+					has_trait = cdol_succubus
+				}
+				calc_true_if = {
+					amount >= 3
+					has_trait_xp = {
+						trait = cdol_succubus
+						track = cdol_matriarch
+						value >= 40
+					}
+					has_trait_xp = {
+						trait = cdol_succubus
+						track = cdol_vanquisher
+						value >= 40
+					}
+					has_trait_xp = {
+						trait = cdol_succubus
+						track = cdol_fautress
+						value >= 40
+					}
+					has_trait_xp = {
+						trait = cdol_succubus
+						track = cdol_temptress
+						value >= 40
+					}
+					has_trait_xp = {
+						trait = cdol_succubus
+						track = cdol_sorceress
+						value >= 40
+					}					
+				}
+			}
+			# This is specifically for Deirdre. Otherwise you're SOL
+			has_character_modifier = cdol_aspiration_form_stronghold
+		}	
+		# Vaguely Irish
+		OR = {
+			culture = { has_cultural_pillar = heritage_goidelic }
+			culture = { has_cultural_pillar = language_goidelic }
+		}
+
+		# has_title = title:c_outer_hebrides
+		has_title = title:d_western_isles
+
+		#Just confirm that becoming a kingdom will prevent you from achieving this one.
+		highest_held_title_tier < tier_kingdom
+	}
+
+	is_valid_showing_failures_only = {
+		is_alive = yes
+		not = { exists = involved_activity }
+		#Has to be around for the ceremony.
+		is_imprisoned = no
+		has_contagious_deadly_disease_trigger = no
+	}
+
+	effect = {
+		save_scope_as = founder
+		show_as_tooltip = { cdol_reaffirm_fortress_of_shadows_scripted_effect = yes }
+		gain_heroic_legend_seed_tooltip_effect = yes
+		# custom_tooltip = cdol_eden_found_dilmun_effect
+		trigger_event = { id = cdol_major_decisions.0021 }
+		#Notify other players.
+		every_player = {
+			limit = {
+				capital_province = {
+					geographical_region = world_europe_west_britannia
+				}
+				#Obviously, we exempt scope:founder themselves.
+				NOT = { this = scope:founder }
+			}
+			#Vassal players get a separate event.
+			if = {
+				limit = {
+					any_liege_or_above = { this = scope:founder }
+				}
+				trigger_event = cdol_major_decisions.0022
+			}
+			#Everyone else within range gets a less personal version.
+			else = { trigger_event = cdol_major_decisions.0023 }
+		}
+		hidden_effect = {
+			add_to_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_cdol_dun_scaith
+			}
+		}
+	}
+
+	cost = {
+		gold = 200
+		prestige = 2000
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+# Determine Egyptian Outlook (Cleo)
+cleopatra_determine_egypt_outlook_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/fp3/fp3_decision_foundation.dds"
+	}
+	title = cleopatra_determine_egypt_outlook_decision
+	sort_order = 200
+	decision_group_type = major
+	desc = cleopatra_determine_egypt_outlook_desc
+	selection_tooltip = cleopatra_determine_egypt_outlook_tooltip
+
+	is_shown = {
+		dynasty = {
+			has_dynasty_modifier = cdol_ptolemaic_claims_dynn
+		}
+		has_title = title:k_egypt
+		NAND = {
+			has_character_flag = cdol_choose_culture
+			has_character_flag = cdol_choose_faith
+			has_character_flag = cdol_choose_outsider_stance
+		}
+	}
+
+	is_valid = {
+		legitimacy_level >= 5
+	}
+
+	widget = {
+		gui = "decision_view_widget_generic_multichoice_with_effects"
+		controller = decision_option_list_controller
+		decision_to_second_step_button = "CDOL_SELECT"
+		show_from_start = yes
+		
+		### Culture
+		item = {
+			value = cdol_choose_culture
+			is_shown = {
+				NOT = { has_character_flag = cdol_choose_culture }
+			}
+			is_valid = {
+				prestige >= 2000
+				prestige_level >= 5
+			}
+			current_description = cdol_choose_culture_desc
+			localization = cdol_choose_culture_name
+			icon = "gfx/interface/icons/building_types/icon_structure_the_pyramids.dds"
+			ai_chance = {
+				value = 20
+			}
+		}
+
+		item = {
+			value = cdol_choose_faith
+			is_shown = {
+				NOT = { has_character_flag = cdol_choose_faith }
+			}
+			is_valid = {
+				piety >= 2000
+				piety_level >= 5			
+			}
+			current_description = cdol_choose_culture_desc
+			localization = cdol_choose_faith_name
+			icon = "gfx/interface/icons/building_types/icon_structure_the_pyramids.dds"
+			ai_chance = {
+				value = 20
+			}
+		}
+
+		item = {
+			value = cdol_choose_outsider_stance
+			is_shown = {
+				NOT = { has_character_flag = cdol_choose_outsider_stance }
+			}
+			is_valid = {
+				gold >= 2000		
+			}
+			current_description = cdol_choose_culture_desc
+			localization = cdol_choose_stance_name
+			icon = "gfx/interface/icons/building_types/icon_structure_the_pyramids.dds"
+			ai_chance = {
+				value = 20
+			}
+		}
+	}	
+
+	effect = {
+        switch = {
+            trigger = yes
+            scope:cdol_choose_culture = {
+				add_character_flag = cdol_choose_culture
+				trigger_event = cdol_start_scenario.1121
+            }
+            scope:cdol_choose_faith = {
+				add_character_flag = cdol_choose_faith
+				trigger_event = cdol_start_scenario.1122
+            }
+            scope:cdol_choose_outsider_stance = {
+				add_character_flag = cdol_choose_outsider_stance
+				trigger_event = cdol_start_scenario.1123
+            }
+        }		
+	}
+}
+
+cleopatra_egypt_expansionist_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/fp3/fp3_decision_foundation.dds"
+	}
+	title = cleopatra_egypt_expansionist_decision
+	sort_order = 200
+	decision_group_type = major
+	desc = cleopatra_egypt_expansionist_decision_desc
+	selection_tooltip = cleopatra_egypt_expansionist_decision_tooltip
+
+	is_shown = {
+		dynasty = {
+			has_dynasty_modifier = cdol_ptolemaic_claims_dynn
+		}
+		has_title = title:k_egypt
+		has_character_flag = cdol_egypt_expansionist_focus
+	}
+
+	is_valid = {
+		legitimacy_level >= 5
+	}
+
+	widget = {
+		gui = "decision_view_widget_generic_multichoice_with_effects"
+		controller = decision_option_list_controller
+		decision_to_second_step_button = "CDOL_SELECT"
+		show_from_start = yes
+		
+		### Culture
+		item = {
+			value = cdol_claim_nubia
+			is_shown = {
+				NOT = { has_character_flag = cdol_claim_nubia_done }
+			}
+			is_valid = {
+				AND = {
+					completely_controls = title:d_nobatia
+					completely_controls = title:d_makuria
+					completely_controls = title:d_shamir
+					completely_controls = title:d_naqis
+					completely_controls = title:d_bazin
+				}
+			}
+			current_description = cdol_claim_nubia_desc
+			localization = cdol_claim_nubia_name
+			icon = "gfx/interface/icons/building_types/icon_structure_the_pyramids.dds"
+			ai_chance = {
+				value = 20
+			}
+		}
+
+		item = {
+			value = cdol_claim_palestine
+			is_shown = {
+				NOT = { has_character_flag = cdol_claim_palestine_done }
+			}
+			is_valid = {
+				AND = {
+					completely_controls = title:d_oultrejourdain
+					completely_controls = title:d_palestine
+					completely_controls = title:d_urdunn
+				}		
+			}
+			current_description = cdol_claim_palestine_desc
+			localization = cdol_claim_palestine_name
+			icon = "gfx/interface/icons/building_types/icon_structure_the_pyramids.dds"
+			ai_chance = {
+				value = 20
+			}
+		}
+
+		item = {
+			value = cdol_claim_syria
+			is_shown = {
+				NOT = { has_character_flag = cdol_claim_syria_done }
+			}
+			is_valid = {
+				completely_controls = title:d_damascus
+				completely_controls = title:d_aleppo
+				completely_controls = title:d_antioch
+				completely_controls = title:d_edessa
+				completely_controls = title:d_homs
+				completely_controls = title:d_lebanon
+				completely_controls = title:d_palmyra	
+			}
+			current_description = cdol_claim_syria_desc
+			localization = cdol_claim_syria_name
+			icon = "gfx/interface/icons/building_types/icon_structure_the_pyramids.dds"
+			ai_chance = {
+				value = 20
+			}
+		}
+	}	
+
+	effect = {
+        switch = {
+            trigger = yes
+            scope:cdol_claim_nubia = {
+				add_character_flag = cdol_claim_nubia_done
+				custom_tooltip = cdol_egyptian_empire_will_add_nubia
+				create_dynamic_title = {
+					tier = kingdom
+					name = k_cdol_kush
+					adj = k_cdol_kush_adj
+				}
+				create_title_and_vassal_change = {
+					type = created
+					save_scope_as = change
+					add_claim_on_loss = no
+				}
+				scope:new_title = {
+					change_title_holder = {
+						holder = root
+						change = scope:change
+					}
+					set_coa = d_makuria
+					set_color_from_title = title:d_makuria
+					set_capital_county = title:c_meroe
+				}
+				resolve_title_and_vassal_change = scope:change
+				custom_tooltip = {
+					text = cdol_kush_egypt_created
+					scope:new_title = { set_de_jure_liege_title = title:d_nobatia.de_jure_liege.de_jure_liege}
+					title:d_nobatia = { set_de_jure_liege_title = scope:new_title }
+					title:d_makuria = { set_de_jure_liege_title = scope:new_title }
+					title:d_shamir = { set_de_jure_liege_title = scope:new_title }
+					title:d_naqis = { set_de_jure_liege_title = scope:new_title }
+					title:d_bazin = { set_de_jure_liege_title = scope:new_title }
+				}
+            }
+            scope:cdol_claim_palestine = {
+				add_character_flag = cdol_claim_palestine_done
+				custom_tooltip = cdol_egyptian_empire_will_add_palestine
+            }
+            scope:cdol_claim_syria = {
+				add_character_flag = cdol_claim_syria_done
+				custom_tooltip = cdol_egyptian_empire_will_add_syria
+            }
+        }		
+        trigger_event = cdol_start_scenario.1124
+    }
+}
+
+cdol_reclaim_gaul_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_destiny_goal.dds"
+	}
+	decision_group_type = major
+
+	ai_check_interval = 120
+
+	desc = cdol_reclaim_gaul_decision_desc
+
+	is_shown = {
+		OR = {
+			culture = { has_cultural_pillar = heritage_goidelic }
+			culture = { has_cultural_pillar = heritage_brythonic }
+		}
+
+		is_landed_or_landless_administrative = yes
+		any_sub_realm_county = {
+			title_province = {  geographical_region = world_europe_west_francia }
+			NOR = {
+				culture = { has_cultural_pillar = heritage_goidelic }
+				culture = { has_cultural_pillar = heritage_brythonic }
+			}
+		}
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:reclaim_gaul_decision
+			}
+		}
+	}
+
+	is_valid = {
+		completely_controls_region = world_europe_west_francia
+
+		# You can have no more than 1 powerful vassal with the "wrong" culture
+		custom_description = {
+			text = reclaim_britannia_custom_decision # We can reuse this thank fuck 
+			
+			trigger_if = {
+				limit = {
+					any_vassal = {
+						is_powerful_vassal = yes
+						NOR = {
+							culture = { has_cultural_pillar = heritage_goidelic }
+							culture = { has_cultural_pillar = heritage_brythonic }
+						}
+					}
+				}
+				any_vassal = {
+					count <= 1
+					is_powerful_vassal = yes
+					NOR = {
+						culture = { has_cultural_pillar = heritage_goidelic }
+						culture = { has_cultural_pillar = heritage_brythonic }
+					}
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_available_adult = yes
+		is_at_war = no
+	}
+
+	effect = {
+		gain_heroic_legend_seed_tooltip_effect = yes
+		add_to_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:reclaim_gaul_decision
+		}
+		save_scope_as = reclaimer
+		show_as_tooltip = {
+			reclaim_gaul_decision_effect = yes
+		}
+		trigger_event = cdol_start_scenario.1029
+		# Send event to other players
+		every_player = {
+			limit = {
+				NOT = { this = root }
+				OR = {
+					culture = { has_cultural_pillar = heritage_west_germanic }
+					culture = { has_cultural_pillar = heritage_goidelic }
+					culture = { has_cultural_pillar = heritage_brythonic }
+					has_culture = culture:norman
+				}
+			}
+			trigger_event = cdol_start_scenario.1030
+		}
+	}
+	
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+cdol_reform_garden_of_hesperides = {
+	ai_check_interval = 120
+	decision_group_type = cdol
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_hesperides.dds" 
+	}	
+
+	is_shown = {
+		cdol_is_succubus_trigger = yes
+		#Standard filter checks.
+		is_playable_character = yes
+		exists = dynasty
+		has_game_rule = cdol_game_setting_vanilla
+		OR = {
+			# Carnalitas Dei
+			rite = { rite_has_doctrine = carnd_doctrine_lust_mystical } # Detenetized
+			rite = { rite_has_doctrine = carnd_doctrine_lust_exalted }
+			rite = { rite_has_doctrine = carnd_doctrine_lust_accepted }
+			# Vanilla doctrines
+			rite = { rite_has_tenet = tenet_hedonistic }
+			rite = { rite_has_tenet = tenet_carnal_exaltation }
+			# Lilithist faiths
+			faith = faith:cdol_hermaphrodite
+			faith = faith:cdol_eosphoros
+			faith = faith:cdol_serpentine
+		}
+		#Capital must be in the vague region.
+		capital_province = {
+			OR = {
+				geographical_region = world_europe_west_iberia
+				geographical_region = custom_roman_mauretania
+			}
+		}
+		#Can't already be a kingdom.
+		highest_held_title_tier <= tier_duchy
+		#Not repeatable.
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_cdol_hesperides
+			}
+		}
+	}
+
+	is_valid = {
+		#Must be independent.
+		is_independent_ruler = yes
+		#Should have a decent prestige level.
+		prestige_level >= max_prestige_level
+		AND = {
+			custom_description = {
+				text = cdol_must_be_public_succubus
+				has_trait = cdol_succubus
+			}
+			calc_true_if = {
+				amount >= 3
+				has_trait_xp = {
+					trait = cdol_succubus
+					track = cdol_matriarch
+					value >= 40
+				}
+				has_trait_xp = {
+					trait = cdol_succubus
+					track = cdol_vanquisher
+					value >= 40
+				}
+				has_trait_xp = {
+					trait = cdol_succubus
+					track = cdol_fautress
+					value >= 40
+				}
+				has_trait_xp = {
+					trait = cdol_succubus
+					track = cdol_temptress
+					value >= 40
+				}
+				has_trait_xp = {
+					trait = cdol_succubus
+					track = cdol_sorceress
+					value >= 40
+				}					
+			}
+		}
+		# Vaguely Hellenic
+		OR = {
+			culture = { has_cultural_pillar = heritage_byzantine }
+			culture = { has_cultural_pillar = language_greek }
+			culture = { has_cultural_pillar = heritage_ancient_greek }
+			culture = { has_cultural_pillar = language_ancient_greek }			
+		}
+
+		has_title = title:d_rif
+		has_title = title:c_gharb
+
+		#Just confirm that becoming a kingdom will prevent you from achieving this one.
+		highest_held_title_tier < tier_kingdom
+	}
+
+	is_valid_showing_failures_only = {
+		is_alive = yes
+		not = { exists = involved_activity }
+		#Has to be around for the ceremony.
+		is_imprisoned = no
+		has_contagious_deadly_disease_trigger = no
+	}
+
+	effect = {
+		save_scope_as = founder
+		show_as_tooltip = { cdol_reform_garden_of_hesperides_scripted_effect = yes }
+		gain_heroic_legend_seed_tooltip_effect = yes
+		trigger_event = { id = cdol_major_decisions.0031 }
+		#Notify other players.
+		every_player = {
+			limit = {
+				capital_province = {
+					OR = {
+						geographical_region = world_europe_west_iberia
+						geographical_region = custom_roman_mauretania
+					}
+				}
+				#Obviously, we exempt scope:founder themselves.
+				NOT = { this = scope:founder }
+			}
+			#Vassal players get a separate event.
+			if = {
+				limit = {
+					any_liege_or_above = { this = scope:founder }
+				}
+				trigger_event = cdol_major_decisions.0032
+			}
+			#Everyone else within range gets a less personal version.
+			else = { trigger_event = cdol_major_decisions.0033 }
+		}
+		hidden_effect = {
+			add_to_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_cdol_hesperides
+			}
+		}
+	}
+
+	cost = {
+		gold = 200
+		prestige = 2000
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+cdol_found_oponskoye = {
+	ai_check_interval = 120
+	decision_group_type = cdol
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_oponskoye.dds" 
+	}	
+
+	is_shown = {
+		cdol_is_succubus_trigger = yes
+		#Standard filter checks.
+		is_playable_character = yes
+		exists = dynasty
+		has_game_rule = cdol_game_setting_vanilla
+		OR = {
+			# Carnalitas Dei
+			rite = { rite_has_doctrine = carnd_doctrine_lust_mystical } # Detenetized
+			rite = { rite_has_doctrine = carnd_doctrine_lust_exalted }
+			rite = { rite_has_doctrine = carnd_doctrine_lust_accepted }
+			# Vanilla doctrines
+			rite = { rite_has_tenet = tenet_hedonistic }
+			rite = { rite_has_tenet = tenet_carnal_exaltation }
+			# Lilithist faiths
+			rite = { dol_is_lilithist_faith_in_general = yes }
+		}
+		#Capital must be in the vague region.
+		capital_county.title_province = {
+			OR = {
+				geographical_region = ghw_region_finland_&_estonia
+				geographical_region = ghw_region_russia
+			}
+		}
+		#Can't already be a kingdom.
+		highest_held_title_tier <= tier_duchy
+		#Not repeatable.
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_cdol_oponskoye
+			}
+		}
+	}
+
+	is_valid = {
+		#Must be independent.
+		is_independent_ruler = yes
+		#Should have a decent prestige level.
+		prestige_level >= max_prestige_level
+		OR = {
+			AND = {
+				custom_description = {
+					text = cdol_must_be_public_succubus
+					has_trait = cdol_succubus
+				}
+				calc_true_if = {
+					amount >= 3
+					has_trait_xp = {
+						trait = cdol_succubus
+						track = cdol_matriarch
+						value >= 40
+					}
+					has_trait_xp = {
+						trait = cdol_succubus
+						track = cdol_vanquisher
+						value >= 40
+					}
+					has_trait_xp = {
+						trait = cdol_succubus
+						track = cdol_fautress
+						value >= 40
+					}
+					has_trait_xp = {
+						trait = cdol_succubus
+						track = cdol_temptress
+						value >= 40
+					}
+					has_trait_xp = {
+						trait = cdol_succubus
+						track = cdol_sorceress
+						value >= 40
+					}					
+				}
+			}
+			# This is specifically for Deirdre. Otherwise you're SOL
+			#has_character_modifier = cdol_aspiration_form_stronghold
+		}	
+		# Vaguely Russian or Finnic
+		OR = {
+			culture = { has_cultural_pillar = heritage_east_slavic }
+			culture = { has_cultural_pillar = language_east_slavic }
+			culture = { has_cultural_pillar = heritage_balto_finnic }
+			culture = { has_cultural_pillar = language_finnic }			
+			culture = { has_cultural_pillar = heritage_ugro_permian }
+			culture = { has_cultural_pillar = language_ugro_permian }				
+		}
+
+		has_title = title:d_chudia
+		#custom_tooltip = 
+		custom_tooltip = {
+			text = form_oponskoye_kingdom_decision_trigger_stretch_goals_tt
+			any_duchy = {
+				count >= 2
+				holder = root
+				OR = {
+					this.de_jure_liege = title:k_novgorod
+					this.de_jure_liege = title:k_bjarmaland
+					this.de_jure_liege = title:k_opolye
+				}
+				NOT = { this = title:d_chudia } 
+				root = { completely_controls = prev }
+			}
+		}			
+		#Just confirm that becoming a kingdom will prevent you from achieving this one.
+		highest_held_title_tier < tier_kingdom
+	}
+
+	is_valid_showing_failures_only = {
+		is_alive = yes
+		not = { exists = involved_activity }
+		#Has to be around for the ceremony.
+		is_imprisoned = no
+		has_contagious_deadly_disease_trigger = no
+	}
+
+	effect = {
+		save_scope_as = founder
+		show_as_tooltip = { cdol_found_oponskoye_scripted_effect = yes }
+		gain_heroic_legend_seed_tooltip_effect = yes
+		trigger_event = { id = cdol_major_decisions.0041 }
+		#Notify other players.
+		every_player = {
+			limit = {
+				capital_province = {
+					OR = {
+						geographical_region = ghw_region_finland_&_estonia
+						geographical_region = ghw_region_russia
+					}
+				}
+				#Obviously, we exempt scope:founder themselves.
+				NOT = { this = scope:founder }
+			}
+			#Vassal players get a separate event.
+			if = {
+				limit = {
+					any_liege_or_above = { this = scope:founder }
+				}
+				trigger_event = cdol_major_decisions.0042
+			}
+			#Everyone else within range gets a less personal version.
+			else = { trigger_event = cdol_major_decisions.0043 }
+		}
+		hidden_effect = {
+			add_to_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_cdol_oponskoye
+			}
+		}
+	}
+
+	cost = {
+		gold = 200
+		prestige = 2000
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+cdol_found_lust_dominion = {
+	ai_check_interval = 240
+	decision_group_type = cdol
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_oponskoye.dds" 
+	}	
+
+	is_shown = {
+		cdol_is_succubus_trigger = yes
+		#Standard filter checks.
+		is_playable_character = yes
+		exists = dynasty
+		# 0.15.1 - remove vanilla req since this decision is map agnostic
+		#has_game_rule = cdol_game_setting_vanilla
+		# 0.15.1 end
+		OR = {
+			# Carnalitas Dei
+			rite = { rite_has_doctrine = carnd_doctrine_lust_mystical } # Detenetized
+			rite = { rite_has_doctrine = carnd_doctrine_lust_exalted }
+			rite = { rite_has_doctrine = carnd_doctrine_lust_accepted }
+			# Lilithist faiths
+			rite = { dol_is_lilithist_faith_in_general = yes }
+			rite = { trait_is_virtue_rite = cdol_succubus }
+		}
+		highest_held_title_tier >= tier_duchy
+		#Not repeatable.
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_cdol_lust_dominion
+			}
+		}
+		highest_held_title_tier >= tier_duchy
+	}
+
+	is_valid = {
+		#Must be independent.
+		is_independent_ruler = yes
+		#Should have a decent prestige level.
+		prestige_level >= max_prestige_level
+		piety_level >= max_piety_level
+		custom_description = {
+			text = cdol_must_be_public_succubus
+			has_trait = cdol_succubus
+		}	
+		cdol_has_succubus_mastery_trigger = {
+			VALUE = 200
+		}				
+		legitimacy_level >= 5
+		any_vassal = {
+			count >= 5
+			cdol_is_succubus_trigger = yes
+		}
+
+		trigger_if = {
+			limit = { government_has_flag = government_has_powerful_families }
+			any_powerful_family = {
+				count >= 3
+				house_head ?= {
+					cdol_is_succubus_trigger = yes
+					OR = {
+						this = root
+						opinion = {
+							target = root
+							value >= high_positive_opinion
+						}
+					}
+				}
+			}
+		}
+		trigger_else_if = {
+			limit = { government_has_flag = government_is_mandala }
+			any_tributary = {
+				count >= 3
+				highest_held_title_tier >= root.highest_held_title_tier
+				cdol_is_succubus_trigger = yes
+				opinion = {
+					target = root
+					value >= high_positive_opinion
+				}
+			}
+		}
+		trigger_else = {
+			any_vassal = {
+				count >= 3
+				is_powerful_vassal = yes
+				cdol_is_succubus_trigger = yes
+				opinion = {
+					target = root
+					value >= high_positive_opinion
+				}
+			}
+		}
+	
+
+		trigger_if = {
+			limit = { government_has_flag = government_is_nomadic }
+			has_realm_law = nomadic_authority_5
+			any_councillor = {
+				count >= 3
+				is_kurultai_trigger = yes
+				cdol_is_succubus_trigger = yes
+				is_obedient_to = prev
+			}			
+		}
+		trigger_else_if = {
+			limit = { government_has_flag = government_is_tribal }
+			has_realm_law = tribal_authority_3
+		}
+		trigger_else_if = {	
+			limit = { realm_law_use_imperial_bureaucracy = yes }
+			has_realm_law = imperial_bureaucracy_3
+		}
+		trigger_else_if = {	
+			limit = { realm_law_use_crown_authority = yes }
+			has_realm_law = crown_authority_3
+		}
+		trigger_else_if = {	
+			limit = { realm_law_use_celestial_bureaucracy = yes }
+			has_realm_law = celestial_bureaucracy_3
+		}
+		trigger_else_if = {	
+			limit = { realm_law_use_meritocratic_bureaucracy = yes }
+			has_realm_law = meritocratic_bureaucracy_3
+		}
+		trigger_else_if = {	
+			limit = { realm_law_use_japanese_bureaucracy = yes }
+			has_realm_law = japanese_bureaucracy_3
+		}
+
+		# Max authority level for your current government
+		trigger_else = { 
+			custom_tooltip = {
+				text = dol_dominion_of_lust_max_authority
+				has_realm_law_flag = max_authority_level 
+			}
+		}
+		#dol_succubus_realm_revolt_assertion_trigger = yes
+	}
+
+	is_valid_showing_failures_only = {
+		is_alive = yes
+		not = { exists = involved_activity }
+		#Has to be around for the ceremony.
+		is_imprisoned = no
+		has_contagious_deadly_disease_trigger = no
+	}
+
+	effect = {
+		play_music_cue = mx_cue_the_khans_glory
+		save_scope_as = founder
+		show_as_tooltip = { cdol_lust_dominion_scripted_effect = yes }
+		gain_legitimizing_legend_seed_tooltip_effect = yes
+		trigger_event = { id = cdol_major_decisions.0051 }
+		#Notify other players.
+		every_player = {
+			limit = {
+				#Obviously, we exempt scope:founder themselves.
+				NOT = { this = scope:founder }
+			}
+			#Vassal players get a separate event.
+			if = {
+				limit = {
+					any_liege_or_above = { this = scope:founder }
+				}
+				trigger_event = cdol_major_decisions.0052
+			}
+			#Everyone else within range gets a less personal version.
+			else = { trigger_event = cdol_major_decisions.0053 }
+		}
+		hidden_effect = {
+			add_to_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_cdol_lust_dominion
+			}
+		}
+	}
+
+	cost = {
+		gold = 2000
+		prestige = 10000
+		piety = 10000
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+### Abandon Realm to Become Adventurer (for old succs/high sus)
+
+dol_become_landless_adventurer_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/ep3_decision_laamp_neutral_mountain.dds"
+	}
+	sort_order = 82
+	ai_check_interval = 120
+
+	desc = {
+		first_valid = {
+			triggered_desc = { 
+				trigger = { 
+					exists = var:cdol_succubus_suspicion
+					var:cdol_succubus_suspicion >= { value = cdol_succubus_suspicion_threshold_severe }
+				}
+				desc = dol_become_landless_adventurer_decision_desc_sus 
+			}
+			triggered_desc = { 
+				trigger = { 
+					age >= 90
+				}
+				desc = dol_become_landless_adventurer_decision_desc_old
+			}
+			desc = dol_become_landless_adventurer_decision_desc
+		}
+	}
+	selection_tooltip = dol_become_landless_adventurer_decision_tooltip
+
+	is_shown = {
+		#DLC check.
+		has_ep3_dlc_trigger = yes
+		OR = {
+			ai_can_valid_to_create_laamp_trigger = yes
+			is_ai = no
+		}
+		#Standard filter checks.
+		is_landed = yes
+		# Must be succubus - obviously
+		cdol_is_succubus_trigger = yes
+		# But not a public one
+		NOT = { has_trait = cdol_succubus }
+		# Relevant cultures/faiths
+		OR = {
+			age >= 90 # Really old
+			trigger_if = { # Suspicion condition has no reason to apply unless your suspicion actually active
+				limit = { NOT = { has_game_rule = cdol_suspicion_never } }
+				## You have no reason to pack up shop unless the heat is really starting to boil up
+				custom_tooltip = {
+					text = dol_suspicion_camp_high_sus
+					var:cdol_succubus_suspicion >= { value = cdol_succubus_suspicion_threshold_severe }
+				}
+			}
+		}
+		save_temporary_scope_as = potential_laamp_temp
+	}
+
+	is_valid = {
+		is_valid_for_laampdom = yes
+		# Is not HOF
+		## also, being HOF doesn't work with landless adventurers, even if temporal
+		custom_tooltip = {
+			text = become_landless_adventurer_decision_hof_tt
+			NOT = { faith.religious_head_title.holder = root }
+		}
+		# Relevant cultures/faiths
+		OR = {
+			age >= 90 # Really old
+			trigger_if = { # Suspicion condition has no reason to apply unless your suspicion actually active
+				limit = { NOT = { has_game_rule = cdol_suspicion_never } }
+				## You have no reason to pack up shop unless the heat is really starting to boil up
+				custom_tooltip = {
+					text = dol_suspicion_camp_high_sus
+					var:cdol_succubus_suspicion >= { value = cdol_succubus_suspicion_threshold_severe }
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_at_war = no
+		is_alive = yes
+		is_available_adult = yes
+		has_contagious_deadly_disease_trigger = no
+	}
+
+	effect = {
+		save_scope_as = adventurer
+		capital_county = { save_scope_as = old_title }
+		if = {
+			limit = {
+				player_heir ?= {
+					NOT = { this = root }
+					is_adult = yes
+				}
+			}
+			player_heir = {
+				save_scope_as = laamp_heir
+				save_scope_as = laamp_inheritor
+				custom_tooltip = become_landless_adventurer_decision_title_scope_tt
+			}
+		}
+		else_if = {
+			limit = { is_independent_ruler = no }
+			liege = {
+				save_scope_as = laamp_liege
+				save_scope_as = laamp_inheritor
+				custom_tooltip = become_landless_adventurer_decision_title_scope_tt
+			}
+		}
+		else = {
+			custom_tooltip = become_landless_adventurer_decision_title_created_tt
+			if = {
+				limit = {
+					NOT = { exists = scope:laamp_inheritor }
+				}
+				hidden_effect_new_object = {
+					create_character = {
+						template = laamp_inheritor_template
+						culture = root.capital_county.culture
+						faith = root.capital_county.faith
+						dynasty = generate
+						location = root.capital_province
+						after_creation = {
+							save_scope_as = laamp_inheritor
+							add_character_flag = new_laamp_inheritor
+						}
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			text = dol_become_landless_adventurer_reset_suspicion
+			set_variable = {
+				name = cdol_succubus_suspicion
+				value = 0
+			}
+			set_variable = {
+				name = dol_true_age_deficit
+				value = root.age
+			}
+			set_age = { 18 21 }
+			change_variable = {
+				name = dol_true_age_deficit
+				subtract = root.age
+			}			
+		}
+		create_landless_adventurer_title_tooltip_effect = yes
+		show_as_tooltip = {
+			add_prestige = medium_prestige_gain
+			add_character_modifier = {
+				modifier = ep3_voluntary_laamp_character_modifier
+				years = 5
+			}
+		}
+		trigger_event = { id = ep3_laamps.0030 }
+		# Rename yourself
+		## Why can't you fucking compare names, PDS?
+		save_scope_as = child
+		trigger_event = { id = cdol_pregnancy.0010 }
+		# Spawns in a fake you to replace relations with 
+		# Debug tracking
+		if = {
+			limit = {
+				is_ai = yes
+				debug_only = yes
+			}
+			if = {
+				limit = { exists = global_var:ai_voluntary_laamp_count }
+				change_global_variable = {
+					name = ai_voluntary_laamp_count
+					add = 1
+				}
+			}
+			else = {
+				set_global_variable = {
+					name = ai_voluntary_laamp_count
+					value = 1
+				}
+			}
+			debug_log = "AI became adventurer voluntarily"
+			debug_log_scopes = yes
+		}
+		stress_impact = {
+			craven = minor_stress_impact_gain
+			content = minor_stress_impact_gain
+			lazy = minor_stress_impact_gain
+		}
+	}
+
+	ai_potential = {
+		is_valid_for_laampdom = yes
+		trigger_if = { # Temujun stays, he needs to become Genghis Khan after all!
+			limit = {
+				exists = character:125501
+			}
+			NOT = { this = character:125501 }
+		}
+	}
+
+	ai_will_do = {
+		base = -75
+		modifier = { add = ep3_laamp_chance_score_value }
+		modifier = { # If we don't have this, everyone will leave your realm constantly
+			add = -45
+			culture = { has_cultural_parameter = much_more_likely_to_be_laamps }
+		}
+		modifier = { # If we don't have this, everyone will leave your realm constantly
+			add = -20
+			culture = { has_cultural_parameter = more_likely_to_be_laamps }
+		}
+		modifier = {
+			factor = 0
+			OR = {
+				#Stahp it, John de Courcy
+				this = character:214000
+				#No adventurer should want to be one again... right?
+				has_variable = adventurer_creation_reason
+			}
+		}
+	}
+}
+
+faith_accept_witchcraft_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/fp3/fp3_decision_foundation.dds"
+	}
+	title = faith_accept_witchcraft_decision
+	sort_order = 200
+	decision_group_type = cdol_pantheon
+	desc = faith_accept_witchcraft_decision_desc
+	selection_tooltip = faith_accept_witchcraft_decision_tooltip
+
+	is_shown = {
+		# has_game_rule = cdol_game_setting_vanilla
+		highest_held_title_tier >= 2 # No one cares about you if you aren't at least *somebody*
+		faith = {
+			NOT = { has_doctrine_parameter = witchcraft_accepted }
+		}
+		#is_female = yes
+	}
+
+	is_valid = {
+		OR = {
+			# 0.14.3 - changed witch triggers to DOL's custom desc for display
+			custom_description = {
+				text = cdol_is_witch_trigger
+				OR = {
+					has_trait = witch
+					any_secret = { secret_type = secret_witch }
+				}
+			}
+			# 0.14.3 END
+			has_trait = lifestyle_herbalist
+			has_trait = lifestyle_gardener
+		}
+		NOT = { has_trait = excommunicated }
+		piety >= 2000
+		piety_level >= 4
+		faith = { holy_sites_controlled >= 3 }
+		has_perk = prophet_perk
+		OR = {
+			has_trait = theologian
+			has_trait = erudite
+			has_trait = lifestyle_scholar
+		}
+		OR = {
+			learning >= monumentally_high_skill_rating
+			dynasty ?= { has_dynasty_perk = cdol_lustborn_divinity_2 }
+		}
+	
+		OR = {
+			faith = { has_doctrine = unreformed_faith_doctrine } # unreformed
+			faith = { has_doctrine_parameter = no_head_of_faith } # no HoF
+			custom_tooltip = {
+				text = cdol_faith_has_hof_doctrine_but_does_not_have_hof
+				NOR = {
+					exists = faith.religious_head # HoF does not currently exist
+					faith = { has_doctrine_parameter = no_head_of_faith } # has HoF doctrine
+				}
+			}
+			trigger_if = { #if one exists
+				limit = {
+					exists = faith.religious_head
+				}
+				OR = {
+					custom_tooltip = {
+						text = cdol_is_hof_of_own_faith 
+						root = root.faith.religious_head  # Temporal, and you are the HoF
+					}
+					AND = {
+						faith.religious_head = { # the HoF likes you
+							opinion = {
+								target = root
+								value >= 100
+							}
+						}
+						has_strong_usable_hook = faith.religious_head # You have a strong hook on the HoF
+					}
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		NOT = {
+			has_trait = incapable
+		}
+	}
+
+	cost = {
+		piety = 1500
+		gold = 300
+	}
+
+	effect = {
+		root.faith ?= {
+			remove_doctrine = doctrine_witchcraft_crime
+			remove_doctrine = doctrine_witchcraft_shunned		
+			add_doctrine = doctrine_witchcraft_accepted
+		}
+		root.rite ?= {
+			remove_rite_doctrine = doctrine_witchcraft_crime
+			remove_rite_doctrine = doctrine_witchcraft_shunned		
+			add_rite_doctrine = doctrine_witchcraft_accepted
+		}
+	}
+
+	ai_check_interval = 120 # The AI shouldn't track this often, if at all.
+	
+	ai_potential = {
+		always = yes
+	}
+	
+	ai_will_do = {
+		base = 20
+	}
+}
+
+#####################################################################################################
+# 0.18
+# Unlike the other formables, this is a more genericised one - it's just going to be easier for Asena.
+# Also probably the most pure-history one, considering this is literally just the historical Gokturks.
+## unlike GoK, you get empire (obvs) but also you're doing an additional thing to get hegemony
+## If you don't complete that and form the hegemony, Genghis still spawns.
+### Also some conditions are rewired so that they don't apply if you don't have KotS.
+#####################################################################################################
+
+dol_gokturk_restoration_decision = { 
+	# ai_check_interval = 120
+	decision_group_type = major
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/mpo_decision_great_khan.dds"
+	}	
+
+	cooldown = {
+		years = 5
+	}
+	
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					this = character:dol_ashina_asena
+				}
+				desc = dol_gokturk_restoration_decision_asena_desc
+			}
+			triggered_desc = {
+				trigger = {
+					this.dynasty = dynasty:12269
+				}
+				desc = dol_gokturk_restoration_decision_ashina_dynasty_desc
+			}
+			desc = dol_gokturk_restoration_decision_desc
+		}
+		# triggered_desc = {
+			# trigger = {
+				# NOR = {
+					# #Playing as Genghis
+					# this = character:125501
+					# #He came and went without becoming Genghis
+					# exists = global_var:genghis_died
+					# has_game_rule = never_mongol_invasion
+				# }
+			# }
+			# desc = mpo_become_greatest_of_khans_decision_genghis_warning
+		# }
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 60
+		hegemony = 60
+	}
+	sort_order = 500
+
+	is_shown = {
+		#cdol_is_succubus_trigger = yes
+		#Standard filter checks.
+		is_playable_character = yes
+		exists = dynasty
+		has_game_rule = cdol_game_setting_vanilla
+		trigger_if = {
+			limit = { has_dlc_feature = khans_of_the_steppe }	
+			government_has_flag = government_is_nomadic
+			exists = situation:the_great_steppe
+			any_character_situation = {
+				this = situation:the_great_steppe
+			}
+		}
+		# of course, you have to be some manner of Turkic 
+		culture = {
+			trigger_if = {
+				limit = { prev = character:dol_ashina_asena }
+				OR = {
+					has_cultural_pillar = heritage_turkic
+					has_cultural_pillar = language_turkic
+					has_cultural_pillar = language_oghur
+				}
+			}
+			trigger_else = {
+				has_cultural_pillar = heritage_turkic
+			}
+		}
+		NOR = {
+			has_trait = greatest_of_khans
+			any_owned_story = {
+				story_type = story_greatest_of_khans
+			}
+		}
+		#Not repeatable.
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_cdol_began_gokturk_restoration
+			}
+		}
+	}
+
+	is_valid = {
+		#Must be independent.
+		is_independent_ruler = yes
+		#Should have a decent prestige level.
+		trigger_if = {
+			limit = { is_ai = no }
+			prestige_level >= max_prestige_level
+		}
+		# AI cheating
+		trigger_else = {
+			prestige_level >= very_high_prestige_level
+		}
+		is_at_war = no
+		trigger_if = {
+			limit = { has_dlc_feature = khans_of_the_steppe }	
+			has_realm_law = nomadic_authority_5
+		}
+		trigger_else = {
+			custom_tooltip = {
+				text = dol_dominion_of_lust_max_authority
+				has_realm_law_flag = max_authority_level 
+			}
+		}
+		trigger_if = {
+			limit = {
+				always = yes
+			}
+			OR = {
+				sub_realm_size >= dol_gokturk_western_county_reqs
+				save_temporary_scope_value_as = {
+					name = temp_gok_tributaries
+					value = sub_realm_with_tributaries_size
+				}
+				
+				custom_tooltip = {
+					text = dol_greatest_of_khans_tributary_req
+					sub_realm_with_tributaries_size >= dol_gokturk_western_county_reqs_tributary
+				}
+			}
+			custom_tooltip = {
+				text = greatest_of_khans_vassal_culture_req_tt
+				OR = {
+					any_vassal = {
+						highest_held_title_tier >= tier_duchy
+						trigger_if = {
+							limit = { has_dlc_feature = khans_of_the_steppe }
+							government_has_flag = government_is_nomadic
+						}
+						culture = {
+							save_temporary_scope_as = culture_1
+						}
+					}
+					any_tributary = {
+						highest_held_title_tier >= tier_duchy
+						trigger_if = {
+							limit = { has_dlc_feature = khans_of_the_steppe }
+							government_has_flag = government_is_nomadic
+						}
+						culture = {
+							save_temporary_scope_as = culture_1
+						}
+					}
+				}
+				OR = {
+					any_vassal = {
+						highest_held_title_tier >= tier_duchy
+						trigger_if = {
+							limit = { has_dlc_feature = khans_of_the_steppe }
+							government_has_flag = government_is_nomadic
+						}
+						NOT = {
+							culture = scope:culture_1
+						}
+						culture = {
+							save_temporary_scope_as = culture_2
+						}
+					}
+					any_tributary = {
+						highest_held_title_tier >= tier_duchy
+						government_has_flag = government_is_nomadic
+						NOT = {
+							culture = scope:culture_1
+						}
+						culture = {
+							save_temporary_scope_as = culture_2
+						}
+					}
+				}
+				OR = {
+					any_vassal = {
+						highest_held_title_tier >= tier_duchy
+						trigger_if = {
+							limit = { has_dlc_feature = khans_of_the_steppe }
+							government_has_flag = government_is_nomadic
+						}
+						NOR = {
+							culture = scope:culture_1
+							culture = scope:culture_2
+						}
+						culture = {
+							save_temporary_scope_as = culture_3
+						}
+					}
+					any_tributary = {
+						highest_held_title_tier >= tier_duchy
+						trigger_if = {
+							limit = { has_dlc_feature = khans_of_the_steppe }
+							government_has_flag = government_is_nomadic
+						}
+						NOR = {
+							culture = scope:culture_1
+							culture = scope:culture_2
+						}
+						culture = {
+							save_temporary_scope_as = culture_3
+						}
+					}
+				}
+				trigger_if = {
+					limit = {
+						NOT = { this = character:dol_ashina_asena }
+					}
+					OR = {
+						any_vassal = {
+							highest_held_title_tier >= tier_duchy
+							trigger_if = {
+								limit = { has_dlc_feature = khans_of_the_steppe }
+								government_has_flag = government_is_nomadic
+							}
+							NOR = {
+								culture = scope:culture_1
+								culture = scope:culture_2
+								culture = scope:culture_3
+							}
+							culture = {
+								save_temporary_scope_as = culture_4
+							}
+						}
+						any_tributary = {
+							highest_held_title_tier >= tier_duchy
+							trigger_if = {
+								limit = { has_dlc_feature = khans_of_the_steppe }
+								government_has_flag = government_is_nomadic
+							}
+							NOR = {
+								culture = scope:culture_1
+								culture = scope:culture_2
+								culture = scope:culture_3
+							}
+							culture = {
+								save_temporary_scope_as = culture_4
+							}
+						}
+					}
+					OR = {
+						any_vassal = {
+							highest_held_title_tier >= tier_duchy
+							trigger_if = {
+								limit = { has_dlc_feature = khans_of_the_steppe }
+								government_has_flag = government_is_nomadic
+							}
+							NOR = {
+								culture = scope:culture_1
+								culture = scope:culture_2
+								culture = scope:culture_3
+								culture = scope:culture_4
+							}
+							culture = {
+								save_temporary_scope_as = culture_5
+							}
+						}
+						any_tributary = {
+							highest_held_title_tier >= tier_duchy
+							trigger_if = {
+								limit = { has_dlc_feature = khans_of_the_steppe }
+								government_has_flag = government_is_nomadic
+							}
+							NOR = {
+								culture = scope:culture_1
+								culture = scope:culture_2
+								culture = scope:culture_3
+								culture = scope:culture_4
+							}
+							culture = {
+								save_temporary_scope_as = culture_5
+							}
+						}
+					}
+				}
+			}
+		}
+		OR = {
+			has_title = title:e_caspian-pontic_steppe
+			has_title = title:e_tartaria
+			has_title = title:e_turan
+			has_title = title:e_kara_khitai
+			any_held_title = {
+				count >= 4
+				tier = tier_kingdom
+				OR = {
+					empire = title:e_caspian-pontic_steppe
+					empire = title:e_tartaria
+					empire = title:e_turan
+					empire = title:e_kara_khitai
+				}
+			}
+		}
+		highest_held_title_tier <= tier_empire
+	}
+
+	is_valid_showing_failures_only = {
+		is_alive = yes
+		not = { exists = involved_activity }
+		#Has to be around for the ceremony.
+		is_imprisoned = no
+		has_contagious_deadly_disease_trigger = no
+	}
+
+	effect = {
+		save_scope_as = founder
+		custom_description_no_bullet = { text = mpo_gok_war_of_submission_will_happen_tt }
+		custom_tooltip = mpo_gok_cravens_wont_fight_tt
+		custom_tooltip = mpo_gok_obedient_vassals_join_war_tt
+		custom_tooltip = dol_mpo_gok_accepted_turks_wont_fight_tt
+		add_character_modifier = {
+			modifier = aspiring_great_khan_modifier
+			years = 5
+		}
+
+		custom_description_no_bullet = { text = mpo_gok_war_of_submission_victory_tt }
+		#custom_tooltip = greatest_of_khans_will_disable_warning_tt
+		show_as_tooltip = {
+			add_trait = greatest_of_khans
+		}
+		# Actually, not yet - You'll have to assert the Turkic Khaganate as a hegemony first, just to mess with you.
+		#custom_tooltip = greatest_of_khans_prevents_mongol_invasion_tt
+		custom_tooltip = mpo_gok_war_of_submission_vassals_tt
+		custom_tooltip = mpo_gok_war_of_submission_truces_tt
+		gain_heroic_legend_seed_tooltip_effect = yes
+
+		show_as_tooltip = {
+			custom_tooltip = greatest_of_khans_nickname_tt
+			add_prestige = monumental_prestige_gain
+			add_legitimacy = monumental_legitimacy_gain
+
+			custom_tooltip = become_greatest_of_khans_decision_enable_gok_invasion_cb
+			if = {
+				limit = { has_dlc_feature = khans_of_the_steppe }
+				custom_tooltip = become_greatest_of_khans_decision_gok_armies_tt
+			}
+			else = {
+				spawn_army = {
+					uses_supply = no
+					inheritable = no
+					name = onoq_khaganate_event_troops
+					levies = {
+						value = 2000
+					}
+					men_at_arms = {
+						type = horse_archers
+						stacks = 20
+					}
+					men_at_arms = {
+						type = light_horsemen
+						stacks = 20
+					}
+					men_at_arms = {
+						type = light_horsemen
+						stacks = 10
+					}
+					men_at_arms = {
+						type = armored_horsemen
+						stacks = 10
+					}
+					men_at_arms = {
+						type = trebuchet
+						stacks = 10
+					}
+					location = capital_province
+					origin = capital_province
+				}
+			}
+			
+			if = {
+				limit = {
+					NOT = {
+						has_realm_law = single_heir_succession_kurultai_law
+					}
+					has_dlc_feature = khans_of_the_steppe
+				}
+				add_realm_law_skip_effects = single_heir_succession_kurultai_law
+			}
+			# custom_tooltip = gain_gok_dynasty_modifier_tt
+		}
+
+		custom_description_no_bullet = { text = mpo_gok_war_of_submission_defeat_tt }
+		custom_tooltip = mpo_gok_war_of_submission_defeat_imprisonment_tt
+		custom_tooltip = mpo_gok_war_of_submission_defeat_lose_titles_tt
+		custom_tooltip = mpo_gok_war_of_submission_defeat_lose_herd_tt
+		show_as_tooltip = {
+			add_legitimacy = monumental_legitimacy_loss
+			if = {
+				limit = {
+					government_has_flag = government_is_nomadic
+					has_realm_law = nomadic_authority_2
+					NOT = {
+						has_realm_law = nomadic_authority_1
+					}
+				}
+				add_realm_law = nomadic_authority_1
+			}
+			else_if = {
+				limit = {
+					government_has_flag = government_is_nomadic
+					NOT = {
+						has_realm_law = nomadic_authority_1
+					}
+				}
+				add_realm_law = nomadic_authority_2
+			}
+			add_prestige_level = -1
+		}
+
+		save_scope_as = turkic_unifier
+
+		hidden_effect = {
+			#Make list of rulers who are willing to fight
+			#All valid nomads in same steppes
+			situation:the_great_steppe ?= {
+				every_situation_sub_region = {
+					limit = {
+						any_situation_sub_region_participant = {
+							this = root
+						}
+					}
+					every_situation_sub_region_participant = {
+						limit = {
+							mpo_gok_coalition_member_trigger = yes
+						}
+						add_to_list = anti_gok_coalition_members
+					}
+				}
+				#Add neighbors one region over if in just one region
+				if = {
+					limit = {
+						any_situation_sub_region = {
+							count <= 1
+							any_situation_sub_region_participant = {
+								this = root
+							}
+						}
+					}
+					root = {
+						every_land_neighboring_realm_with_tributaries_owner = {
+							limit = {
+								trigger_if = {
+									limit = { has_dlc_feature = khans_of_the_steppe }
+									government_has_flag = government_is_nomadic
+								}
+								mpo_gok_coalition_member_trigger = yes
+							}
+							if = {
+								limit = {
+									trigger_if = {
+										limit = { has_dlc_feature = khans_of_the_steppe }
+										government_has_flag = government_is_nomadic
+									}
+								}
+								add_to_list = anti_gok_coalition_members
+							}
+							if = {
+								limit = {
+									is_tributary = yes
+									top_suzerain = {
+										trigger_if = {
+											limit = { has_dlc_feature = khans_of_the_steppe }
+											government_has_flag = government_is_nomadic
+										}
+									}
+								}
+								top_suzerain = {
+									add_to_list = anti_gok_coalition_members
+								}
+							}
+							if = {
+								limit = {
+									is_tributary = yes
+									suzerain = {
+										trigger_if = {
+											limit = { has_dlc_feature = khans_of_the_steppe }
+											government_has_flag = government_is_nomadic
+										}
+									}
+								}
+								suzerain = {
+									add_to_list = anti_gok_coalition_members
+								}
+							}
+							
+						}
+					}
+				}
+
+			}
+			#Find the most powerful ruler in your vicinity
+			mpo_find_powerful_opponent_for_gurkhan_effect = yes
+			
+			#People who hate you too, why not
+			every_relation = {
+				type = rival
+				limit = {
+					NOT = {
+						is_in_list = anti_gok_coalition_members
+					}
+					is_ruler = yes
+					mpo_gok_coalition_member_trigger = yes
+				}
+				add_to_list = anti_gok_coalition_members
+			}
+
+			#Make list of neighbors that will submit
+			every_land_neighboring_realm_with_tributaries_owner = {
+				limit = {
+					mpo_gok_submitting_coward_trigger = yes
+				}
+				add_to_list = gok_submitters
+				if = {
+					limit = {
+						is_in_list = anti_gok_coalition_members
+					}
+					remove_from_list = anti_gok_coalition_members
+				}
+			}
+		}
+
+		#add obedient vassals as war allies
+		hidden_effect = {
+			
+			#Make list of obedient vassals that will join you
+			every_vassal = {
+				limit = {
+					is_obedient = yes
+					government_has_flag = government_is_nomadic
+					is_ai = yes
+				}
+				add_to_list = obedient_nomad_vassals
+			}
+		}
+
+		#Choose strongest coalition member
+		if = {
+			limit = {
+				any_in_list = {
+					list = anti_gok_coalition_members
+					current_military_strength > 0
+					NOT = {
+						this = root
+					}
+					is_landed = yes
+					sub_realm_size >= 20
+					government_has_flag = government_is_nomadic
+					is_independent_ruler = yes
+				}
+			}
+			ordered_in_list = {
+				list = anti_gok_coalition_members
+				order_by = current_military_strength
+				limit = {
+					NOT = {
+						this = root
+					}
+					is_landed = yes
+					sub_realm_size >= 20
+					government_has_flag = government_is_nomadic
+					is_independent_ruler = yes
+				}
+				save_scope_as = primary_coalition_defender
+			}
+		}
+		else_if = {
+			limit = {
+				any_in_list = {
+					list = anti_gok_coalition_members
+					current_military_strength > 0
+					is_landed = yes
+					sub_realm_size >= 12
+					NOT = {
+						this = root
+					}
+					government_has_flag = government_is_nomadic
+					is_independent_ruler = yes
+				}
+			}
+			ordered_in_list = {
+				list = anti_gok_coalition_members
+				order_by = current_military_strength
+				limit = {
+					is_landed = yes
+					NOT = {
+						this = root
+					}
+					sub_realm_size >= 12
+					government_has_flag = government_is_nomadic
+					is_independent_ruler = yes
+				}
+				save_scope_as = primary_coalition_defender
+			}
+		}
+		else = {
+			ordered_in_list = {
+				list = anti_gok_coalition_members
+				order_by = sub_realm_size
+				limit = {
+					highest_held_title_tier >= tier_duchy
+					NOT = {
+						this = root
+					}
+					is_independent_ruler = yes
+				}
+				save_scope_as = primary_coalition_defender
+			}
+		}
+		#It's possible no one is in list... need to find someone worthy
+		#In the WHOLE steppe
+		if = {
+			limit = {
+				NOT = {
+					exists = scope:primary_coalition_defender
+				}
+			}
+			situation:the_great_steppe ?= {
+				ordered_situation_participant = {
+					order_by = current_military_strength
+					limit = {
+						is_ai = yes
+						NOR = {
+							this = root
+							top_liege = root
+						}
+						highest_held_title_tier >= tier_duchy
+						is_independent_ruler = yes
+					}
+					save_scope_as = primary_coalition_defender
+					add_to_list = anti_gok_coalition_members
+				}
+			}
+		}
+		#And... root's strongest vassal, I guess
+		if = {
+			limit = {
+				NOT = {
+					exists = scope:primary_coalition_defender
+				}
+			}
+			ordered_vassal = {
+				order_by = current_military_strength
+				limit = {
+					is_ai = yes
+					NOT = { is_obedient_to = root }
+					NOR = {
+						government_has_flag = government_is_herder
+						is_imprisoned_by = root
+					}
+					is_allied_to = root
+					NOT = {
+						this = root
+					}
+				}
+				save_scope_as = primary_coalition_defender
+			}
+		}
+		#This great khan has been very thorough already
+		#Adding all members of all steppe regions
+		if = {
+			limit = {
+				NOT = {
+					any_in_list = {
+						count >= 4
+						list = anti_gok_coalition_members
+						NOT = {
+							this = scope:primary_coalition_defender
+						}
+					}
+				}
+			}
+			situation:the_great_steppe ?= {
+				every_situation_participant = {
+					limit = {
+						is_ai = yes
+						NOT = {
+							government_has_flag = government_is_herder
+						}
+						NOR = {
+							is_allied_to = root
+							this = root
+							top_liege = root
+							has_relation_friend = root
+							has_relation_blood_brother = root
+							is_imprisoned_by = root
+						}
+					}
+					add_to_list = anti_gok_coalition_members
+				}
+			}
+		}
+		#Adding all non-loyal vassals
+		if = {
+			limit = {
+				NOT = {
+					any_in_list = {
+						count >= 4
+						list = anti_gok_coalition_members
+						NOT = {
+							this = scope:primary_coalition_defender
+						}
+					}
+				}
+			}
+			every_vassal = {
+				limit = {
+					is_ai = yes
+					NOT = { is_obedient_to = root }
+					NOR = {
+						government_has_flag = government_is_herder
+						is_imprisoned_by = root
+						is_allied_to = root
+					}
+					NOT = {
+						this = root
+					}
+				}
+				add_to_list = anti_gok_coalition_members
+			}
+		}
+
+		scope:founder.culture = { save_scope_as = turkic_khaganate_founder_culture }
+
+		# Any Turkic culture with high enough acceptance with the founder will not participate in the war
+		## Easier req for Asena, because of course.
+		every_culture_global = {
+			limit = {
+				has_cultural_pillar = heritage_turkic
+				this != scope:turkic_khaganate_founder_culture
+				trigger_if = {
+					limit = { root = character:dol_ashina_asena }
+					cultural_acceptance = {
+						target = scope:turkic_khaganate_founder_culture
+						value >= 70
+					}
+				}
+				trigger_else = {
+					cultural_acceptance = {
+						target = scope:turkic_khaganate_founder_culture
+						value >= 90
+					}
+				}
+			}
+			add_to_list = anti_gok_exempt_cultures
+		}
+		every_in_list = {
+			list = anti_gok_coalition_members
+			limit = {
+				culture = { is_in_list = anti_gok_exempt_cultures }
+				NOT = { this = scope:primary_coalition_defender }
+			}
+			remove_from_list = anti_gok_coalition_members
+			add_to_list = gok_submitters
+		}
+		#Ok... hopefully now there DEFINITELY is a leader for root's enemies and at least a couple enemies to fight
+
+		#hidden setup event
+		trigger_event = cdol_major_decisions.0100
+		#Notify other players.
+		# every_player = {
+			# limit = {
+				# capital_province = {
+					# OR = {
+						# geographical_region = world_asia_china
+						# geographical_region = world_steppe
+						# geographical_region = world_europe_east
+						# geographical_region = world_middle_east
+					# }
+				# }
+				# #Obviously, we exempt scope:founder themselves.
+				# NOT = { this = scope:founder }
+			# }
+			# #Vassal players get a separate event.
+			# if = {
+				# limit = {
+					# any_liege_or_above = { this = scope:founder }
+				# }
+				# trigger_event = cdol_major_decisions.0002
+			# }
+			# #Everyone else within range gets a less personal version.
+			# else = { trigger_event = cdol_major_decisions.0003 }
+		# }
+		hidden_effect = {
+			add_to_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_cdol_began_gokturk_restoration
+			}
+		}
+	}
+
+	cost = {
+		gold = 1000
+		prestige = {
+			value = 5000
+			divide = primary_title.tier
+		}
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+dol_gokturk_restoration_hegemony_decision = { 
+	# ai_check_interval = 120
+	decision_group_type = major
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/mpo_decision_great_khan.dds"
+	}	
+	sort_order = 500
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 36
+		hegemony = 36
+	}
+	is_shown = {
+		has_title = title:e_dol_gokturk
+		NOT = { has_title = title:h_dol_gokturk }
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:dol_gokturk_hegemony
+			}
+		}
+	}
+
+	is_valid = {
+		NOT = {
+			current_year >= global_var:gok_empire_crumble_date
+		}
+		dynasty = global_var:first_gok.dynasty
+		global_var:greatest_of_khans_title = {
+			holder = root
+		}
+		is_independent_ruler = yes
+		trigger_if = {
+			limit = {
+				has_dlc_feature = legends
+				is_ai = no
+			}
+			legitimacy_level >= 5
+		}
+		trigger_else_if = {
+			limit = {
+				NOT = { has_dlc_feature = legends }
+				is_ai = yes
+			}
+			legitimacy_level >= 3
+		}
+		trigger_else = {
+			legitimacy_level >= 4
+		}
+
+		highest_held_title_tier = tier_empire
+
+		number_of_tributaries >= 30
+		any_tributary = {
+			count >= 5
+			highest_held_title_tier >= tier_kingdom
+		}
+
+		custom_tooltip = {
+			text = dol_gokturk_hegemony_in_region_west_gokturk
+			any_county_in_region = {
+				count = all
+	    		region = dol_west_gokturk
+        		OR = {
+        			holder.top_liege.top_suzerain ?= root
+    				holder.top_suzerain ?= root
+					holder.top_liege ?= root
+    			}
+			}
+		}
+
+		custom_tooltip = {
+			text = dol_gokturk_hegemony_in_region_mongolia_gokturk_req
+			any_county_in_region = {
+				count = all
+	    		region = dol_mongolia_gokturk_req
+        		OR = {
+        			holder.top_liege.top_suzerain ?= root
+    				holder.top_suzerain ?= root
+					holder.top_liege ?= root
+    			}
+			}
+		}
+
+		custom_tooltip = {
+			text = dol_gokturk_hegemony_in_region_fanyang_gokturk_req
+			any_county_in_region = {
+				count = all
+	    		region = dol_fanyang_gokturk_req
+        		OR = {
+        			holder.top_liege.top_suzerain ?= root
+    				holder.top_suzerain ?= root
+					holder.top_liege ?= root
+    			}
+			}
+		}
+
+		custom_tooltip = {
+			text = dol_gokturk_hegemony_in_region_ganzhou_gokturk_req
+			any_county_in_region = {
+				count = all
+	    		region = dol_ganzhou_gokturk_req
+        		OR = {
+        			holder.top_liege.top_suzerain ?= root
+    				holder.top_suzerain ?= root
+					holder.top_liege ?= root
+    			}
+			}
+		}
+
+		custom_tooltip = {
+			text = dol_gokturk_hegemony_in_region_volga_gokturk_req
+			any_county_in_region = {
+				count = all
+	    		region = dol_volga_gokturk_req
+        		OR = {
+        			holder.top_liege.top_suzerain ?= root
+    				holder.top_suzerain ?= root
+					holder.top_liege ?= root
+    			}
+			}
+		}
+
+		custom_tooltip = {
+			text = dol_gokturk_hegemony_turkic_acceptance_req			
+			trigger_if = { # For performance
+				limit = {
+					any_realm_county = {
+						count >= 7
+						culture = {
+							THIS != ROOT.culture
+							has_cultural_pillar = heritage_turkic
+							cultural_acceptance = {
+								target = ROOT.culture
+								value >= 70
+							}
+						}
+					}
+				}
+				any_culture_global = {
+					count >= 7
+					has_cultural_pillar = heritage_turkic
+					cultural_acceptance = {
+						target = ROOT.culture
+						value >= 70
+					}
+					any_culture_county = { holder.top_liege = ROOT }
+				}
+			}
+			trigger_else = { always = no }
+		}
+
+		custom_tooltip = {
+			text = dol_gokturk_hegemony_mongolic_acceptance_req
+			trigger_if = { # For performance
+				limit = {
+					any_realm_county = {
+						count >= 2
+						culture = {
+							THIS != ROOT.culture
+							has_cultural_pillar = heritage_mongolic
+							cultural_acceptance = {
+								target = ROOT.culture
+								value >= 50
+							}
+						}
+					}
+				}
+				any_culture_global = {
+					count >= 2
+					has_cultural_pillar = heritage_mongolic
+					cultural_acceptance = {
+						target = ROOT.culture
+						value >= 50
+					}
+					any_culture_county = { holder.top_liege = ROOT }
+				}
+			}
+			trigger_else = { always = no }
+		}
+		dread >= 90
+		OR = {
+			any_held_title = {
+				count >= 2
+				tier = tier_empire
+			}
+			any_held_title = {
+				count >= 6
+				tier = tier_kingdom
+			}
+		}
+		trigger_if = {
+			limit = { 
+				is_ai = no
+			}
+			custom_description = {
+				text = faith_is_reformed
+				subject = root
+				faith = { NOT = { has_doctrine_parameter = unreformed } }
+			}
+			capital_province.county = {
+				prosperity_level >= 12
+			}
+		}
+	}
+
+	cost = {
+		prestige = {
+			value = 5000
+		}
+		gold = {
+			value = 5000
+			if = {
+				limit = { is_ai = no }
+				#Realm size
+				if = {
+					limit = { root.realm_size >= 3000 }
+					multiply = 3
+				}
+				else_if = {
+					limit = { root.realm_size >= 2500 }
+					multiply = 2.5
+				}
+				else_if = {
+					limit = { root.realm_size >= 2000 }
+					multiply = 2
+				}
+				else_if = {
+					limit = { root.realm_size >= 1500 }
+					multiply = 1.5
+				}
+			}
+		}
+	}
+
+	effect = {
+		save_scope_value_as = {
+			name = gok_empire_crumble_date
+			value = global_var:gok_empire_crumble_date
+		}
+		save_scope_as = actor
+		save_scope_as = gok
+		custom_tooltip = gok_reform_never_available_again_tt
+		custom_tooltip = dol_mpo_prevent_crumble_on_success
+		if = {
+			limit = { has_dlc_feature = khans_of_the_steppe }
+			custom_tooltip = gok_reform_invalides_gok_stuff_tt
+			custom_tooltip = gok_lose_succession_protection_tt
+			custom_tooltip = gok_avoid_timing_out_tt
+		}
+		set_global_variable = gokturk_hegemony_success
+		every_owned_story = {
+			limit = { story_type = dol_gokturk_hegemony_story }
+			end_story = yes
+		}
+		# show_as_tooltip = { dol_gokturk_form_the_greatest_khan_empire_effect = yes }
+		show_as_tooltip = {
+			get_title = title:h_dol_gokturk
+			custom_tooltip = dol_gokturk_hegemony_de_jure
+			custom_tooltip = dol_gokturk_hegemony_government
+			if = {
+				limit = {
+					exists = dynasty
+				}
+				dynasty = {
+					add_dynasty_prestige = monumental_dynasty_prestige_gain
+				}
+			}
+		
+			if = {
+				limit = {
+					has_education_martial_trigger = yes
+					NOT = {
+						has_trait = education_martial_5
+					}
+				}
+				remove_trait = education_martial_1
+				remove_trait = education_martial_2
+				remove_trait = education_martial_3
+				remove_trait = education_martial_4
+				custom_tooltip = {
+					text = gain_5th_lvl_education_martial_tt
+					add_trait = education_martial_5
+				}
+
+			}
+			else_if = {
+				limit = {
+					has_education_diplomacy_trigger = yes
+					NOT = {
+						has_trait = education_diplomacy_5
+					}
+				}
+				remove_trait = education_diplomacy_1
+				remove_trait = education_diplomacy_2
+				remove_trait = education_diplomacy_3
+				remove_trait = education_diplomacy_4
+				custom_tooltip = {
+					text = gain_5th_lvl_education_diplomacy_tt
+					add_trait = education_diplomacy_5
+				}
+			}
+			else_if = {
+				limit = {
+					has_education_stewardship_trigger = yes
+					NOT = {
+						has_trait = education_stewardship_5
+					}
+				}
+				remove_trait = education_stewardship_1
+				remove_trait = education_stewardship_2
+				remove_trait = education_stewardship_3
+				remove_trait = education_stewardship_4
+				custom_tooltip = {
+					text = gain_5th_lvl_education_stewardship_tt
+					add_trait = education_stewardship_5
+				}
+			}
+			else_if = {
+				limit = {
+					has_education_intrigue_trigger = yes
+					NOT = {
+						has_trait = education_intrigue_5
+					}
+				}
+				remove_trait = education_intrigue_1
+				remove_trait = education_intrigue_2
+				remove_trait = education_intrigue_3
+				remove_trait = education_intrigue_4
+				custom_tooltip = {
+					text = gain_5th_lvl_education_intrigue_tt
+					add_trait = education_intrigue_5
+				}
+			}
+			else_if = {
+				limit = {
+					has_education_learning_trigger = yes
+					NOT = {
+						has_trait = education_learning_5
+					}
+				}
+				remove_trait = education_learning_1
+				remove_trait = education_learning_2
+				remove_trait = education_learning_3
+				remove_trait = education_learning_4
+				custom_tooltip = {
+					text = gain_5th_lvl_education_learning_tt
+					add_trait = education_learning_5
+				}
+			}
+			else = {
+				add_trait = shrewd
+			}
+		}
+		custom_tooltip = dol_gokturk_form_choose_capital_tt
+
+		add_to_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:dol_gokturk_hegemony
+		}
+
+		if = {
+			limit = {
+				this = character:dol_ashina_asena
+				has_character_modifier = cdol_aspiration_restore_gokturk_khanate
+			}
+			trigger_event = {
+				id = cdol_start_scenario.1371
+			}
+		}
+	}
+}
+
+dol_valfreya_claim_miklagardur = { 
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 120
+		empire = 60
+		# realistically, there would never be AI mandala hegemonies.
+		hegemony = 240
+	}
+
+	decision_group_type = cdol_pantheon
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/fp1_decision_raise_runestone.dds" 
+	}
+
+	is_shown = {
+		#cdol_is_succubus_trigger = yes
+		#Standard filter checks.
+		is_playable_character = yes
+		exists = dynasty
+		has_game_rule = cdol_game_setting_vanilla
+		rite = { rite_has_doctrine = special_doctrine_cdol_is_valfreya_faith }
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:dol_valfreya_claimed_miklagardur
+			}
+		}
+	}
+
+	is_valid = {
+		#Must be independent.
+		#is_independent_ruler = yes
+		#Should have a decent piety level
+		piety_level >= max_piety_level	
+		is_independent_ruler = yes
+		custom_tooltip = {
+			text = dol_valfreya_religious_req_tt
+			OR = {
+				rite = { rite_has_doctrine = special_doctrine_cdol_is_valfreya_faith }
+				faith = faith:dol_valfreya
+			}
+		}
+		highest_held_title_tier >= tier_duchy
+		# Controls specific title
+		completely_controls = title:c_byzantion
+	}
+
+	is_valid_showing_failures_only = {
+		is_alive = yes
+		not = { exists = involved_activity }
+		#Has to be around for the ceremony.
+		is_imprisoned = no
+		has_contagious_deadly_disease_trigger = no
+	}
+
+	effect = {		
+		faith:dol_valfreya.religion = {
+			every_faith = {
+				limit = { has_doctrine = special_doctrine_cdol_is_valfreya_faith }
+				add_holy_site = holy_site:valfreya_constantinople
+				change_fervor = {
+					value = 20
+					desc = dol_valfreya_claimed_miklagardur
+				}
+			} 
+		}
+		add_prestige = 1000
+		dynasty = { add_dynasty_prestige = 1000 }
+		hidden_effect = {
+			add_to_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:dol_valfreya_claimed_miklagardur
+			}
+		}
+	}
+
+	cost = {
+		piety = 1500
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 10
+	}	
+}
+
+dol_valfreya_claim_romaborg = { 
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 120
+		empire = 60
+		# realistically, there would never be AI mandala hegemonies.
+		hegemony = 240
+	}
+
+	decision_group_type = cdol_pantheon
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/fp1_decision_raise_runestone.dds" 
+	}
+
+	is_shown = {
+		#cdol_is_succubus_trigger = yes
+		#Standard filter checks.
+		is_playable_character = yes
+		exists = dynasty
+		has_game_rule = cdol_game_setting_vanilla
+		rite = { rite_has_doctrine = special_doctrine_cdol_is_valfreya_faith }
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:dol_valfreya_claimed_romaborg
+			}
+		}
+	}
+
+	is_valid = {
+		#Must be independent.
+		#is_independent_ruler = yes
+		#Should have a decent piety level
+		piety_level >= max_piety_level	
+		is_independent_ruler = yes
+		custom_tooltip = {
+			text = dol_valfreya_religious_req_tt
+			OR = {
+				rite = { rite_has_doctrine = special_doctrine_cdol_is_valfreya_faith }
+				faith = faith:dol_valfreya
+			}
+		}
+		highest_held_title_tier >= tier_duchy
+		# Controls specific title
+		completely_controls = title:c_roma
+	}
+
+	is_valid_showing_failures_only = {
+		is_alive = yes
+		not = { exists = involved_activity }
+		#Has to be around for the ceremony.
+		is_imprisoned = no
+		has_contagious_deadly_disease_trigger = no
+	}
+
+	effect = {
+		faith:dol_valfreya.religion = {
+			every_faith = {
+				limit = { has_doctrine = special_doctrine_cdol_is_valfreya_faith }
+				add_holy_site = holy_site:rome
+				change_fervor = {
+					value = 20
+					desc = dol_valfreya_claimed_romaborg
+				}
+			} 
+		}
+		add_prestige = 1000
+		dynasty = { add_dynasty_prestige = 1000 }
+		hidden_effect = {
+			add_to_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:dol_valfreya_claimed_romaborg
+			}
+		}
+	}
+
+	cost = {
+		piety = 1500
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 10
+	}	
+}
+
+dol_valfreya_unite_freyja_and_lilith_decision = { 
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 120
+		empire = 60
+		# realistically, there would never be AI hegemonies outside of China, and it is irrelevant to our needs.
+		hegemony = 240
+	}
+
+	decision_group_type = cdol_pantheon
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/fp1_decision_raise_runestone.dds" 
+	}
+
+	is_shown = {
+		#cdol_is_succubus_trigger = yes
+		#Standard filter checks.
+		is_playable_character = yes
+		exists = dynasty
+		has_game_rule = cdol_game_setting_vanilla
+		rite = { rite_has_doctrine = special_doctrine_cdol_is_valfreya_faith }
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:dol_valfreya_united_lilith
+			}
+		}
+		# NOT = { has_global_variable = dol_valfreyja_united_freyja_and_lilith }
+	}
+
+	is_valid = {
+		#Must be independent.
+		#is_independent_ruler = yes
+		#Should have a decent piety level
+		is_independent_ruler = yes
+		custom_tooltip = {
+			text = dol_valfreya_religious_req_tt
+			OR = {
+				rite = { rite_has_doctrine = special_doctrine_cdol_is_valfreya_faith }
+				faith = faith:dol_valfreya
+			}
+		}
+		piety_level >= max_piety_level	
+		highest_held_title_tier >= tier_kingdom
+		any_county_in_region = {
+			region = dlc_fp1_region_core_mainland_scandinavia
+			percent = 0.8
+			faith = prev.faith
+		}
+		faith = { holy_sites_controlled >= 3 }
+		custom_tooltip = {
+			text = cdol_introduce_lilith_control_two_holy_sites
+			faith = {
+				any_holy_site = {
+					count >= 2
+					holy_site_county = {
+						OR = {
+							county.holder = root
+							county.holder.top_liege = { this = root }
+						}
+					}
+				}
+			}				
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_alive = yes
+		not = { exists = involved_activity }
+		#Has to be around for the ceremony.
+		is_imprisoned = no
+		has_contagious_deadly_disease_trigger = no
+	}
+
+	effect = {
+		
+		faith = {
+			#add_holy_site = holy_site:cdol_babylonia
+			change_fervor = {
+				value = 25
+				desc = dol_valfreya_united_lilith
+			}
+		}
+		dynasty = { add_dynasty_prestige = 1000 }
+		custom_tooltip = {
+			text = dol_valfreya_unite_freyja_and_lilith_decision_result_tt
+			every_living_character = {
+				limit = {
+					rite = {
+						rite_has_doctrine = special_doctrine_cdol_is_valfreya_faith
+						NOT = { this = root.rite }
+					}
+					OR = {
+						location = { geographical_region = dlc_fp1_region_core_mainland_scandinavia }
+						capital_province ?= { geographical_region = dlc_fp1_region_core_mainland_scandinavia }
+					}
+				}
+				grab_spouses_and_family_to_convert_effect = yes
+				convert_family_to_faith_effect = {
+					FALSE_CONVERSION = no
+					FORCED = no
+				}
+				add_opinion = {
+					target = root
+					modifier = united_valfreyan_theology
+				}
+			}
+		}
+		hidden_effect = {
+			add_to_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:dol_valfreya_united_lilith
+			}
+		}
+	}
+
+	cost = {
+		piety = 2500
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 10
+	}	
+}
+
+# Valfreya is folded into the Norse religion group i/g so this is no longer necessary.
+# select_personal_deity_germanic_decision = {
+	# picture = {
+		# reference = "gfx/interface/illustrations/decisions/fp1_decisons_hold_bolt.dds"
+	# }
+	# title = select_personal_deity_germanic_decision
+	# desc = select_personal_deity_germanic_decision_desc
+	# selection_tooltip = select_personal_deity_germanic_decision_tooltip
+	# confirm_text = select_personal_deity_germanic_decision_confirm
+	# is_shown = {
+		# # DLC check.
+		# has_fp1_dlc_trigger = yes
+		# # Following a valid religion & faith.
+		# rite = { rite_has_doctrine = special_doctrine_cdol_is_valfreya_faith }
+		# rite = { rite_has_parameter = select_personal_god_active }
+	# }
+# 
+	# is_valid = {
+	# }
+# 
+	# is_valid_showing_failures_only = {
+		# # Have to at _least_ not be in piety debt.
+		# piety >= 0
+	# }
+# 
+	# cooldown = { years = 2 }
+# 
+	# effect = {
+		# # Show the possible options.
+		# show_as_tooltip = {
+			# random_list = {
+				# desc = select_personal_deity_germanic_decision_tt
+				# 100 = {
+					# show_chance = no
+					# desc = select_personal_deity_germanic_decision.select_odin
+					# add_character_modifier = bhakti_germanic_generic_odin
+				# }
+				# 100 = {
+					# trigger = { is_vaguely_danish_bhakti_trigger = no }
+					# show_chance = no
+					# desc = select_personal_deity_germanic_decision.select_ullr
+					# add_character_modifier = bhakti_germanic_not_danish_ullr
+				# }
+				# 100 = {
+					# trigger = { is_vaguely_danish_bhakti_trigger = yes }
+					# show_chance = no
+					# desc = select_personal_deity_germanic_decision.select_tyr
+					# add_character_modifier = bhakti_germanic_danish_tyr
+				# }
+				# 100 = {
+					# show_chance = no
+					# desc = select_personal_deity_germanic_decision.select_thor
+					# add_character_modifier = bhakti_germanic_generic_thor
+				# }
+				# 100 = {
+					# show_chance = no
+					# desc = select_personal_deity_germanic_decision.select_freyr
+					# add_character_modifier = bhakti_germanic_generic_freyr
+				# }
+			# }
+		# }
+		# # And the actual effect.
+		# trigger_event = religious_decision.0102
+	# }
+# 
+	# ai_check_interval_by_tier = {
+		# barony = 0
+		# county = 96
+		# duchy = 96
+		# kingdom = 96
+		# empire = 96
+		# hegemony = 96
+	# }
+# 
+	# ai_potential = {
+		# piety >= minor_piety_value
+		# NOR = {
+			# has_character_modifier = bhakti_germanic_generic_odin
+			# has_character_modifier = bhakti_germanic_not_danish_ullr
+			# has_character_modifier = bhakti_germanic_danish_tyr
+			# has_character_modifier = bhakti_germanic_generic_thor
+			# has_character_modifier = bhakti_germanic_generic_freyr
+		# }
+	# }
+# 
+	# ai_will_do = {
+		# base = 100
+	# }
+# }

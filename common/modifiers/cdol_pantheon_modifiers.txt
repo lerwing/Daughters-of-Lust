@@ -1,0 +1,4432 @@
+﻿cdol_pantheon_blessing_danu = {
+	icon = gaelic_positive
+	fertility = 0.1
+}
+
+cdol_pantheon_blessing_balor = {
+	icon = gaelic_positive
+	dread_baseline_add = 5
+}
+
+cdol_pantheon_blessing_eriu = {
+	icon = gaelic_positive
+	prosperity_growth_factor = 0.05
+}
+
+cdol_pantheon_blessing_nuada = {
+	icon = gaelic_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_brigid = { # Mostly because there is conflation btwn Brigid and the saint
+	icon = gaelic_positive
+	different_faith_opinion = 10
+}
+
+cdol_pantheon_blessing_morrigan = {
+	icon = gaelic_positive
+	max_combat_roll = 4
+	min_combat_roll = 4
+}
+
+cdol_pantheon_blessing_lugh = {
+	icon = gaelic_positive
+	martial = 1
+}
+
+cdol_pantheon_blessing_goibniu = {
+	icon = gaelic_positive
+	counter_efficiency = 0.05
+}
+
+cdol_pantheon_blessing_dian_cecht = {
+	icon = gaelic_positive
+	health = 0.25
+}
+
+cdol_pantheon_blessing_dagda = {
+	icon = gaelic_positive
+	monthly_control_change_when_below_baseline_add = 0.3
+}
+
+cdol_pantheon_blessing_aine = {
+	icon = gaelic_positive
+	monthly_control_change_mult = 0.1
+}
+
+cdol_pantheon_blessing_ogma = {
+	icon = gaelic_positive
+	learning = 1
+}
+
+cdol_pantheon_blessing_mannannan = {
+	icon = gaelic_positive
+	naval_movement_speed_mult = 0.15
+}
+
+cdol_pantheon_blessing_oengus = {
+	icon = gaelic_positive
+	years_of_fertility = 3
+}
+
+cdol_pantheon_blessing_cliodhna = {
+	icon = gaelic_positive
+	intrigue = 1
+}
+
+cdol_pantheon_blessing_lir = {
+	icon = gaelic_positive
+	embarkation_cost_mult = -0.15
+}
+
+cdol_pantheon_blessing_cicolluis = {
+	icon = gallic_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_taranis = {
+	icon = gallic_positive
+	monthly_dread = 0.1
+}
+
+cdol_pantheon_blessing_belinos = {
+	icon = gallic_positive
+	negate_health_penalty_add = 0.25
+}
+
+cdol_pantheon_blessing_belesama = {
+	icon = gallic_positive
+	cultural_head_fascination_mult = 0.05
+}
+
+cdol_pantheon_blessing_cernunnos = {
+	icon = gallic_positive
+	popular_opinion_add = 10
+}
+
+cdol_pantheon_blessing_nantosuelta = {
+	icon = gallic_positive
+	maa_damage_mult = 0.025
+}
+
+cdol_pantheon_blessing_artio = {
+	icon = gallic_positive
+	all_tax_mult = 0.05
+}
+
+cdol_pantheon_blessing_icovellauna = {
+	icon = gallic_positive
+	levy_reinforcement_rate_same_faith = 0.1
+}
+
+cdol_pantheon_blessing_epona = {
+	icon = gallic_positive
+	light_cavalry_damage_mult = 0.05
+	archer_cavalry_damage_mult = 0.05
+	heavy_cavalry_damage_mult = 0.05
+}
+
+cdol_pantheon_blessing_cathubodua = {
+	icon = gallic_positive
+	martial = 1
+}
+
+cdol_pantheon_blessing_litaui = {
+	icon = gallic_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_rosmerta = {
+	icon = gallic_positive
+	levy_screen = 5
+}
+
+cdol_pantheon_blessing_glanis = {
+	icon = gallic_positive
+	stress_loss_mult = 0.1
+}
+
+cdol_pantheon_blessing_arduinna = {
+	icon = gallic_positive
+	forest_prosperity_growth_factor = 0.1
+}
+
+cdol_pantheon_blessing_andraste = {
+	icon = prittanian_positive
+	maa_toughness_add = 6
+}
+
+cdol_pantheon_blessing_coventina = {
+	icon = prittanian_positive
+	direct_vassal_opinion = 8
+}
+
+cdol_pantheon_blessing_belatucadrus = {
+	icon = prittanian_positive
+	levy_siege = 0.05 # onagers is 0.2 already # honestly i don't even know if this does anything tbh
+}
+
+cdol_pantheon_blessing_sulis = {
+	icon = prittanian_positive
+	monthly_learning_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_camulus = {
+	icon = treverian_positive
+	levy_reinforcement_rate_different_faith = 0.05
+}
+
+cdol_pantheon_blessing_lenos = {
+	icon = treverian_positive
+	enemy_hostile_scheme_success_chance_add = -8
+}
+
+cdol_pantheon_blessing_intarabus = {
+	icon = treverian_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_ancamna = {
+	icon = treverian_positive
+	popular_opinion_add = 5
+	minority_opinion = 5
+}
+
+cdol_pantheon_blessing_nemetona = {
+	icon = treverian_positive
+	monthly_piety_gain_per_happy_powerful_vassal_mult = 0.02
+}
+
+cdol_pantheon_blessing_sirona = {
+	icon = treverian_positive
+	life_expectancy = 5
+}
+
+cdol_pantheon_blessing_vosego = {
+	icon = treverian_positive
+	forest_supply_limit_mult = 0.1
+}
+
+cdol_pantheon_blessing_xulsigiae = {
+	icon = treverian_positive
+	courtier_and_guest_opinion = 5
+}
+
+cdol_pantheon_blessing_nehalennia = {
+	icon = treverian_positive
+	coastal_advantage = 5
+}
+
+cdol_pantheon_blessing_berobreo = {
+	icon = celtiberian_positive
+	dread_decay_mult = -0.1
+}
+
+cdol_pantheon_blessing_bandua = {
+	icon = celtiberian_positive
+	hills_supply_limit_mult = 0.15
+}
+
+cdol_pantheon_blessing_endovelicus = {
+	icon = celtiberian_positive
+	enemy_hostile_scheme_phase_duration_add = minor_scheme_phase_duration_malus_value
+}
+
+cdol_pantheon_blessing_navia = {
+	icon = celtiberian_positive
+	hills_prosperity_growth = 0.1
+}
+
+cdol_pantheon_blessing_efnysien = {
+	icon = brythonic_positive
+	dread_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_arawn = {
+	icon = brythonic_positive
+	forest_advantage = 5
+}
+
+cdol_pantheon_blessing_pryderi = {
+	icon = brythonic_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_pwyll = {
+	icon = brythonic_positive
+	legitimacy_gain_mult = 0.06
+}
+
+cdol_pantheon_blessing_branwen = {
+	icon = brythonic_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_blodeuwedd = {
+	icon = brythonic_positive
+	hostile_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value
+}
+
+cdol_pantheon_blessing_condatis = {
+	icon = brythonic_positive
+	character_travel_speed = 5
+}
+
+cdol_pantheon_blessing_rhiannon = {
+	icon = brythonic_positive
+	light_cavalry_toughness_mult = 0.05
+	archer_cavalry_toughness_mult = 0.05
+	heavy_cavalry_toughness_mult = 0.05
+}
+
+cdol_pantheon_blessing_dylan_ail_don = {
+	icon = brythonic_positive
+	naval_movement_speed_mult = 0.1
+	embarkation_cost_mult = -0.05
+}
+
+cdol_pantheon_blessing_amaethon = {
+	icon = brythonic_positive
+	prosperity_decline_factor = -0.1
+}
+
+cdol_pantheon_blessing_gwydion = {
+	icon = brythonic_positive
+	knight_effectiveness_mult = 0.1
+}
+
+cdol_pantheon_blessing_arianrhod = {
+	icon = brythonic_positive
+	monthly_intrigue_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_lleu_llaw_gyffes = {
+	icon = brythonic_positive
+	martial = 1
+}
+
+cdol_pantheon_blessing_lugus = {
+	icon = gallic_positive
+	martial = 1
+}
+
+cdol_pantheon_blessing_nodens = { # Nodens, unlike Nudd and Nuada, seems to have been some manner of healing god.
+	icon = prittanian_positive
+	negate_health_penalty_add = 0.25
+}
+
+cdol_pantheon_blessing_nudd = {
+	icon = brythonic_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_upkeep = {
+	icon = piety_mixed
+	stacking = yes
+	monthly_piety_gain_mult = -0.015
+	monthly_income_mult = -0.015
+}
+
+cdol_pantheon_blessing_eros = {
+	icon = hellenic_positive
+	attraction_opinion = 10
+}
+
+cdol_pantheon_blessing_gaia = {
+	icon = hellenic_positive
+	prosperity_growth_factor = 0.05
+}
+
+cdol_pantheon_blessing_nyx = {
+	icon = hellenic_positive
+	intrigue = 1
+}
+
+cdol_pantheon_blessing_aphrodite = {
+	icon = hellenic_positive
+	seduce_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value
+}
+
+cdol_pantheon_blessing_apollo = {
+	icon = hellenic_positive
+	learning = 1 # idk man, prophecies?
+}
+
+cdol_pantheon_blessing_ares = {
+	icon = hellenic_positive
+	monthly_martial_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_artemis = {
+	icon = hellenic_positive
+	forest_prosperity_growth = 0.10
+}
+
+cdol_pantheon_blessing_athena = {
+	icon = hellenic_positive
+	monthly_prestige_gain_mult = 0.075 
+}
+
+cdol_pantheon_blessing_demeter = {
+	icon = hellenic_positive
+	farmlands_prosperity_growth = 0.10
+}
+
+cdol_pantheon_blessing_dionysus = {
+	icon = hellenic_positive
+	popular_opinion_add = 10
+}
+
+cdol_pantheon_blessing_hephaestus = {
+	icon = hellenic_positive
+	knight_limit = 1
+}
+
+cdol_pantheon_blessing_hera = {
+	icon = hellenic_positive
+	spouse_opinion = 20 # It's like for four persons max I think this can afford to be high
+}
+
+cdol_pantheon_blessing_hermes = {
+	icon = hellenic_positive
+	movement_speed = 0.1
+}
+
+cdol_pantheon_blessing_hestia = {
+	icon = hellenic_positive
+	parochial_opinion = 10
+}
+
+cdol_pantheon_blessing_poseidon = {
+	icon = hellenic_positive
+	naval_movement_speed_mult = 0.15
+}
+
+cdol_pantheon_blessing_zeus = {
+	icon = hellenic_positive
+	close_relative_opinion = 8 # Only really OP if you shag a lot and have a shite ton of children
+}
+
+cdol_pantheon_blessing_hades = {
+	icon = hellenic_positive
+	stewardship = 1
+}
+
+cdol_pantheon_blessing_persephone = {
+	icon = hellenic_positive
+	floodplains_prosperity_growth_factor = 0.1
+}
+
+cdol_pantheon_blessing_hecate = {
+	icon = hellenic_positive
+	monthly_intrigue_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_asclepius = {
+	icon = hellenic_positive
+	health = 0.25
+}
+
+cdol_pantheon_blessing_circe = {
+	icon = hellenic_positive
+	hostile_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value
+}
+
+cdol_pantheon_blessing_cybele = {
+	icon = hellenic_positive
+	different_culture_opinion = 10
+}
+
+cdol_pantheon_blessing_eos = {
+	icon = hellenic_positive
+	seduce_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value
+}
+
+cdol_pantheon_blessing_enyo = {
+	icon = hellenic_positive
+	men_at_arms_maintenance = -0.05
+}
+
+cdol_pantheon_blessing_eris = {
+	icon = hellenic_positive
+	men_at_arms_recruitment_cost = -0.1
+}
+
+cdol_pantheon_blessing_helios = {	
+	icon = hellenic_positive
+	zealot_opinion = 10
+}
+
+cdol_pantheon_blessing_heracles = {
+	icon = hellenic_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_nike = {
+	icon = hellenic_positive
+	max_combat_roll = 4
+	min_combat_roll = 4	
+}
+
+cdol_pantheon_blessing_priapus = {
+	icon = hellenic_positive
+	fertility = 0.3
+	attraction_opinion = -10
+}
+
+cdol_pantheon_blessing_rhea = {
+	icon = hellenic_positive
+	dynasty_house_opinion = 8
+}
+
+cdol_pantheon_blessing_selene = {
+	icon = hellenic_positive
+	diplomacy = 1 # There's fuckall worship of Selene so it's hard to say what she's specced in
+}
+
+cdol_pantheon_blessing_thanatos = {
+	icon = hellenic_positive
+	intrigue = 1
+}
+
+cdol_pantheon_blessing_themis = {
+	icon = hellenic_positive
+	monthly_diplomacy_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_triton = {
+	icon = hellenic_positive
+	embarkation_cost_mult = -0.1
+}
+
+cdol_pantheon_blessing_zephyrus = {
+	icon = hellenic_positive
+	attraction_opinion = 10
+}
+
+cdol_pantheon_blessing_kronos = {
+	icon = hellenic_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_dioskouroi = {
+	icon = hellenic_positive
+	coastal_sea_travel_danger = -14
+}
+
+cdol_pantheon_blessing_psykhe = {
+	icon = hellenic_positive
+	stress_gain_mult = -0.1
+}
+
+cdol_pantheon_blessing_harmonia = {
+	icon = hellenic_positive
+	stress_loss_mult = 0.1
+}
+
+cdol_pantheon_blessing_hel_nemesis = {
+	icon = hellenic_positive
+	dread_baseline_add = 5
+}
+
+cdol_pantheon_blessing_moirai = {
+	icon = hellenic_positive
+	life_expectancy = 5
+}
+
+cdol_pantheon_blessing_alexander_the_great = {
+	icon = hellenic_positive
+	glory_hound_opinion = 5
+	heavy_cavalry_damage_mult = 0.05
+}
+
+cdol_pantheon_blessing_jupiter = {
+	icon = roman_positive
+	close_relative_opinion = 8
+}
+
+cdol_pantheon_blessing_juno = {
+	icon = roman_positive
+	spouse_opinion = 20
+}
+
+cdol_pantheon_blessing_neptune = {
+	icon = roman_positive
+	naval_movement_speed_mult = 0.15
+}
+
+cdol_pantheon_blessing_minerva = {
+	icon = roman_positive
+	monthly_prestige_gain_mult = 0.075 
+}
+
+cdol_pantheon_blessing_venus = {
+	icon = roman_positive
+	seduce_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value
+}
+
+cdol_pantheon_blessing_mars = {
+	icon = roman_positive
+	monthly_martial_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_diana = {
+	icon = roman_positive
+	forest_prosperity_growth = 0.10
+}
+
+cdol_pantheon_blessing_vulcan = {
+	icon = roman_positive
+	knight_limit = 1
+}
+
+cdol_pantheon_blessing_vesta = {
+	icon = roman_positive
+	parochial_opinion = 10
+}
+
+cdol_pantheon_blessing_mercury = {
+	icon = roman_positive
+	movement_speed = 0.1
+}
+
+cdol_pantheon_blessing_ceres = {
+	icon = roman_positive
+	farmlands_prosperity_growth = 0.10
+}
+
+cdol_pantheon_blessing_liber_pater = {
+	icon = roman_positive
+	popular_opinion_add = 10
+}
+
+cdol_pantheon_blessing_proserpina = {
+	icon = roman_positive
+	farmlands_advantage = 5
+}
+
+cdol_pantheon_blessing_cupid = {
+	icon = roman_positive
+	attraction_opinion = 10
+}
+
+cdol_pantheon_blessing_terra = {
+	icon = roman_positive
+	prosperity_growth_factor = 0.05
+}
+
+cdol_pantheon_blessing_dis_pater = {
+	icon = roman_positive
+	stewardship = 1
+}
+
+cdol_pantheon_blessing_carmenta = {
+	icon = roman_positive
+	monthly_learning_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_aurora = {
+	icon = roman_positive
+	seduce_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value
+}
+
+cdol_pantheon_blessing_bellona = {
+	icon = roman_positive
+	men_at_arms_maintenance = -0.05
+}
+
+cdol_pantheon_blessing_concordia = {
+	icon = roman_positive
+	stress_loss_mult = 0.1
+}
+
+cdol_pantheon_blessing_discordia = {
+	icon = roman_positive
+	men_at_arms_recruitment_cost = -0.1
+}
+
+cdol_pantheon_blessing_sol = {
+	icon = roman_positive
+	zealot_opinion = 10
+}
+
+cdol_pantheon_blessing_hercules = {
+	icon = roman_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_victoria = {
+	icon = roman_positive
+	legitimacy_gain_mult = 0.06
+}
+
+cdol_pantheon_blessing_ops = {
+	icon = roman_positive
+	dynasty_house_opinion = 8
+}
+
+cdol_pantheon_blessing_luna = {
+	icon = roman_positive
+	diplomacy = 1 # There's fuckall worship of Luna so it's hard to say what she's specced in
+}
+
+cdol_pantheon_blessing_mors = {
+	icon = roman_positive
+	intrigue = 1
+}
+
+cdol_pantheon_blessing_saturn = {
+	icon = roman_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_quirinus = {
+	icon = roman_positive
+	monthly_diplomacy_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_janus = {
+	icon = roman_positive
+	courtly_opinion = 10
+}
+
+cdol_pantheon_blessing_divus_iulius = {
+	icon = roman_positive
+	max_combat_roll = 8
+}
+
+cdol_pantheon_blessing_flora = {
+	icon = roman_positive
+	stewardship = 1
+}
+
+cdol_pantheon_blessing_volturnus = {
+	icon = roman_positive
+	same_culture_opinion = 10
+}
+
+# Norse
+## It's weaker, but you can also grab the damn thing from vanilla, so.
+cdol_pantheon_blessing_odin = {
+	icon = norse_positive
+	monthly_piety_gain_per_dread_add = 0.015
+}
+
+cdol_pantheon_blessing_frigg = {
+	icon = norse_positive
+	child_opinion = 10
+}
+
+cdol_pantheon_blessing_ymir = {
+	icon = norse_positive
+	direct_vassal_opinion = 8
+}
+
+cdol_pantheon_blessing_freyja = {
+	icon = norse_positive
+	attraction_opinion = 10
+}
+
+cdol_pantheon_blessing_freyr = {
+	icon = norse_positive
+	legitimacy_gain_mult = 0.06
+}
+
+cdol_pantheon_blessing_njordr = {
+	icon = norse_positive
+	naval_movement_speed_mult = 0.05
+	embarkation_cost_mult = -0.1
+}
+
+cdol_pantheon_blessing_gullveig = {
+	icon = norse_positive
+	owned_personal_scheme_success_chance_add = 10
+}
+
+cdol_pantheon_blessing_skadi = {
+	icon = norse_positive
+	winter_advantage = 8
+}
+
+cdol_pantheon_blessing_heimdallr = {
+	icon = norse_positive
+	defender_advantage = 8
+}
+
+cdol_pantheon_blessing_thor = {
+	icon = norse_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_sif = {
+	icon = norse_positive
+	prosperity_growth_factor = 0.05
+}
+
+cdol_pantheon_blessing_ullr = { # Sane with Odin
+	icon = norse_positive
+	winter_movement_speed = 0.25
+}
+
+cdol_pantheon_blessing_magni_modi = {
+	icon = norse_positive
+	martial = 1
+}
+
+cdol_pantheon_blessing_vidarr = {
+	icon = norse_positive
+	dread_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_baldr = {
+	icon = norse_positive
+	attacker_advantage = 8
+}
+
+cdol_pantheon_blessing_vali = {
+	icon = norse_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_hodr = {
+	icon = norse_positive
+	monthly_martial_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_loki = {
+	icon = norse_positive
+	owned_hostile_scheme_success_chance_add = 10
+}
+
+cdol_pantheon_blessing_bragi = {
+	icon = norse_positive
+	learning = 1
+}
+
+cdol_pantheon_blessing_idunn = {
+	icon = norse_positive
+	health = 0.25
+}
+
+cdol_pantheon_blessing_forseti = {
+	icon = norse_positive
+	tyranny_loss_mult = 0.10
+}
+
+cdol_pantheon_blessing_tyr = {
+	icon = norse_positive
+	martial = 1
+}
+
+cdol_pantheon_blessing_hel = {
+	icon = norse_positive
+	stewardship = 1
+}
+
+cdol_pantheon_blessing_mani = {
+	icon = norse_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_sol_norse = {
+	icon = norse_positive
+	general_opinion = 5
+}
+
+cdol_pantheon_blessing_nornir = {
+	icon = norse_positive
+	build_speed = -0.075
+}
+
+cdol_pantheon_blessing_snotra = {
+	icon = norse_positive
+	monthly_learning_lifestyle_xp_gain_mult = 0.10
+}
+
+cdol_pantheon_blessing_yngvi = {
+	icon = norse_positive
+	monthly_prestige_gain_per_legitimacy_level_mult = 0.1
+}
+
+cdol_pantheon_blessing_kvasir = {
+	icon = norse_positive
+	learning = 2
+	intrigue = -1
+}
+
+cdol_pantheon_blessing_ger_saga = {
+	icon = norse_positive
+	stress_gain_mult = -0.1
+}
+
+cdol_pantheon_blessing_aegir = {
+	icon = norse_positive
+	diplomatic_range_mult = 0.1
+}
+
+cdol_pantheon_blessing_thrud = {
+	icon = norse_positive
+	negate_prowess_penalty_add = 2
+}
+
+cdol_pantheon_blessing_eir = {
+	icon = norse_positive
+	negate_health_penalty_add = 0.25
+}
+
+cdol_pantheon_blessing_brynhildr = {
+	icon = norse_positive
+	knight_limit = 1
+}
+
+cdol_pantheon_blessing_hildr = {
+	icon = norse_positive
+	army_maintenance_mult = -0.1
+}
+
+cdol_pantheon_blessing_surtr = {
+	icon = norse_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_perun = {
+	icon = slavic_common_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_veles = {
+	icon = slavic_common_positive
+	owned_hostile_scheme_success_chance_add = 10
+}
+
+cdol_pantheon_blessing_dazhbog = {
+	icon = slavic_common_positive
+	zealot_opinion = 10
+}
+
+cdol_pantheon_blessing_svarozhits = {
+	icon = slavic_common_positive
+	knight_effectiveness_mult = 0.1
+}
+
+cdol_pantheon_blessing_zorya = {
+	icon = slavic_common_positive
+	general_opinion = 5
+}
+
+cdol_pantheon_blessing_rod = {
+	icon = slavic_common_positive
+	direct_vassal_opinion = 8
+}
+
+cdol_pantheon_blessing_rozhanitsa = {
+	icon = slavic_common_positive
+	monthly_piety_gain_per_dread_add = 0.02
+}
+
+cdol_pantheon_blessing_dennitsa = {
+	icon = slavic_common_positive
+	seduce_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value
+}
+
+cdol_pantheon_blessing_mat_zemlya = {
+	icon = slavic_common_positive
+	farmlands_prosperity_growth = 0.10
+}
+
+cdol_pantheon_blessing_vila = {
+	icon = slavic_common_positive
+	intrigue = 2
+	diplomacy = -1
+}
+
+cdol_pantheon_blessing_moryana = {
+	icon = slavic_common_positive
+	naval_movement_speed_mult = 0.15
+}
+
+cdol_pantheon_blessing_marzanna = {
+	icon = slavic_common_positive
+	winter_advantage = 8
+}
+
+cdol_pantheon_blessing_svetovit = {
+	icon = slavic_west_positive
+	prosperity_growth_factor = 0.05
+}
+
+cdol_pantheon_blessing_devana = {
+	icon = slavic_west_positive
+	forest_prosperity_growth = 0.10
+}
+
+cdol_pantheon_blessing_podaga = {
+	icon = slavic_west_positive
+	martial = 1
+}
+
+cdol_pantheon_blessing_triglav = {
+	icon = slavic_west_positive
+	minority_opinion = 10
+}
+
+cdol_pantheon_blessing_radogost = {
+	icon = slavic_west_positive
+	knight_effectiveness_mult = 0.1
+}
+
+cdol_pantheon_blessing_niya = {
+	icon = slavic_west_positive
+	monthly_intrigue_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_zhiva = {
+	icon = slavic_west_positive
+	different_culture_opinion = 10
+}
+
+cdol_pantheon_blessing_yarovit = {
+	icon = slavic_west_positive
+	maa_toughness_mult = 0.05
+}
+
+cdol_pantheon_blessing_yarilo = {
+	icon = slavic_east_positive
+	courtier_and_guest_opinion = 5
+}
+# Effectively a 5% boost since upkeep
+cdol_pantheon_blessing_stribog = {
+	icon = slavic_east_positive
+	monthly_income_mult = 0.1
+}
+
+cdol_pantheon_blessing_khors = {
+	icon = slavic_east_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_mokosh = {
+	icon = slavic_east_positive
+	monthly_control_change_mult = 0.1
+}
+
+cdol_pantheon_blessing_svarog = {
+	icon = slavic_east_positive
+	knight_limit = 1
+}
+
+cdol_pantheon_blessing_simargl = {
+	icon = slavic_east_positive
+	stewardship = 1
+}
+
+# Baltic (mostly Lithuanian and Latvian)
+cdol_pantheon_blessing_perkunas = {
+	icon = baltic_positive
+	prowess = 1	
+}
+
+cdol_pantheon_blessing_velnias = {
+	icon = baltic_positive
+	owned_hostile_scheme_success_chance_add = 10
+}
+
+cdol_pantheon_blessing_dievas = {
+	icon = baltic_positive
+	close_relative_opinion = 8
+}
+
+cdol_pantheon_blessing_saule = {
+	icon = baltic_positive
+	general_opinion = 5
+}
+
+cdol_pantheon_blessing_usins = {
+	icon = baltic_positive
+	forest_prosperity_growth = 0.10
+}
+
+cdol_pantheon_blessing_auseklis = {
+	icon = baltic_positive
+	forest_supply_limit_mult = 0.1
+}
+
+cdol_pantheon_blessing_laima = {
+	icon = baltic_positive
+	life_expectancy = 5
+}
+
+cdol_pantheon_blessing_lauma = {
+	icon = baltic_positive
+	forest_advantage = 8
+}
+
+cdol_pantheon_blessing_mara = {
+	icon = baltic_positive
+	opinion_of_female_rulers = 10
+}
+
+cdol_pantheon_blessing_jumis = {
+	icon = baltic_positive
+	all_tax_mult = 0.05
+}
+
+cdol_pantheon_blessing_gabija = {
+	icon = baltic_positive
+	close_relative_opinion = 8
+}
+
+cdol_pantheon_blessing_zemyna = {
+	icon = baltic_positive
+	prosperity_growth_factor = 0.05
+}
+
+cdol_pantheon_blessing_medeina = {
+	icon = baltic_positive
+	forest_construction_gold_cost = -0.1
+}
+
+cdol_pantheon_blessing_ausrine = {
+	icon = baltic_positive
+	seduce_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value
+}
+
+# Tengri
+cdol_pantheon_blessing_tengri = {
+	icon = tengri_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_kayra = {
+	icon = tengri_positive
+	steppe_supply_limit_mult = 0.1
+}
+
+cdol_pantheon_blessing_ulgen = {
+	icon = tengri_positive
+	clergy_opinion = 10
+}
+
+cdol_pantheon_blessing_erlik = {
+	icon = tengri_positive
+	dread_baseline_add = 5
+}
+
+cdol_pantheon_blessing_umay = {
+	icon = tengri_positive
+	steppe_prosperity_growth = 0.10
+}
+
+cdol_pantheon_blessing_bai_baianai = {
+	icon = tengri_positive
+	forest_prosperity_growth = 0.10
+}
+
+cdol_pantheon_blessing_ak_ana = {
+	icon = tengri_positive
+	naval_movement_speed_mult = 0.15
+}
+
+cdol_pantheon_blessing_mergen = {
+	icon = tengri_positive
+	learning = 1
+}
+
+cdol_pantheon_blessing_ukko = {
+	icon = finnic_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_akras = {
+	icon = finnic_positive
+	taiga_supply_limit_mult = 0.1
+}
+
+cdol_pantheon_blessing_ahti = {
+	icon = finnic_positive
+	coastal_advantage = 5
+}
+
+cdol_pantheon_blessing_tapio = {
+	icon = finnic_positive
+	trait_track_hunter_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_antero_vipunen = {
+	icon = finnic_positive
+	learning = 1
+}
+
+cdol_pantheon_blessing_mielikki = {
+	icon = finnic_positive
+	monthly_control_change_when_below_baseline_add = 0.3
+}
+
+cdol_pantheon_blessing_kuutar = {
+	icon = finnic_positive
+	attraction_opinion = 10
+}
+
+cdol_pantheon_blessing_lempo = {
+	icon = finnic_positive
+	owned_personal_scheme_success_chance_add = 10
+}
+
+cdol_pantheon_blessing_vainamoinen = {
+	icon = finnic_positive
+	learning_per_piety_level = 1
+}
+
+cdol_pantheon_blessing_ilmarinen = {
+	icon = finnic_positive
+	knight_limit = 1
+}
+
+cdol_pantheon_blessing_kaleva = {
+	icon = finnic_positive
+	legitimacy_gain_mult = 0.06
+}
+
+cdol_pantheon_blessing_rahko = {
+	icon = finnic_positive
+	scheme_discovery_chance_mult = 0.2
+}
+
+cdol_pantheon_blessing_liekkio = {
+	icon = finnic_positive
+	child_opinion = 10
+}
+
+cdol_pantheon_blessing_tursas = {
+	icon = finnic_positive
+	martial = 1
+}
+
+cdol_pantheon_blessing_vedenemo = {
+	icon = finnic_positive
+	character_capital_county_monthly_prosperity_growth_add = 0.1
+}
+
+cdol_pantheon_blessing_tonttu = {
+	icon = finnic_positive
+	dynasty_house_opinion = 8
+}
+
+cdol_pantheon_blessing_kalevanpojat = {
+	icon = finnic_positive
+	prowess = 2
+	diplomacy = -1
+}
+
+cdol_pantheon_blessing_runkateira = {
+	icon = finnic_positive
+	plains_prosperity_growth_factor = 0.1
+}
+
+cdol_pantheon_blessing_kekri = {
+	icon = finnic_positive
+	all_tax_mult = 0.05
+}
+
+cdol_pantheon_blessing_pekko = {
+	icon = finnic_positive
+	lifestyle_reveler_xp_gain_mult = 0.2
+}
+
+cdol_pantheon_blessing_nyyrikki = {
+	icon = finnic_positive
+	taiga_attrition_mult = -0.25
+}
+
+cdol_pantheon_blessing_paivatar = {
+	icon = finnic_positive
+	zealot_opinion = 10
+}
+
+cdol_pantheon_blessing_pellervo = {
+	icon = finnic_positive
+	taiga_tax_mult = 0.15
+}
+
+cdol_pantheon_blessing_tuoni = {
+	icon = finnic_positive
+	stewardship = 1
+}
+
+cdol_pantheon_blessing_tuulikki = {
+	icon = finnic_positive
+	direct_vassal_opinion = 8
+}
+
+cdol_pantheon_blessing_vellamo = {
+	icon = finnic_positive
+	embarkation_cost_mult = -0.15
+}
+
+cdol_pantheon_blessing_ilmatar = {
+	icon = finnic_positive
+	health = 0.25
+}
+
+cdol_pantheon_blessing_loviatar = {
+	icon = finnic_positive
+	monthly_dread = 0.2
+}
+
+cdol_pantheon_blessing_otso = {
+	icon = finnic_positive
+	prowess_per_prestige_level = 1
+}
+
+cdol_pantheon_blessing_nakki = {
+	icon = finnic_positive
+	fertility = 0.1
+}
+
+# Catholic saints
+cdol_pantheon_blessing_apostle_peter = {
+	icon = christianity_positive
+	monthly_piety_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_apostle_andrew = {
+	icon = christianity_positive
+	epidemic_resistance = 5
+}
+
+cdol_pantheon_blessing_apostle_james_zebedee = { # Among other things, patron saint of equestrians.
+	icon = christianity_positive
+	light_cavalry_damage_mult = 0.05
+	archer_cavalry_damage_mult = 0.05
+	heavy_cavalry_damage_mult = 0.05
+}
+
+cdol_pantheon_blessing_apostle_john_zebedee = {
+	icon = christianity_positive
+	life_expectancy = 5
+}
+
+cdol_pantheon_blessing_saint_mark = {
+	icon = christianity_positive
+	embarkation_cost_mult = -0.15 # hehe venice
+}
+
+cdol_pantheon_blessing_saint_luke = {
+	icon = christianity_positive
+	learning = 1
+}
+
+cdol_pantheon_blessing_apostle_philip = {
+	icon = christianity_positive
+	negate_health_penalty_add = 0.25
+}
+
+cdol_pantheon_blessing_apostle_bartholomew = {
+	icon = christianity_positive
+	armenian_opinion = 5
+	travel_danger = -5
+}
+
+cdol_pantheon_blessing_apostle_thomas = {
+	icon = christianity_positive 
+	build_speed = -0.05 # Patron saint of architects
+	build_gold_cost = -0.05
+}
+
+cdol_pantheon_blessing_apostle_matthew = {
+	icon = christianity_positive
+	all_tax_mult = 0.05 # Was a tax collector, and is also patron saint of accountants, tax collectors and etc.
+}
+
+cdol_pantheon_blessing_apostle_james_alpheus = {
+	icon = christianity_positive
+	city_holding_build_speed = -0.125
+}
+
+cdol_pantheon_blessing_apostle_thaddeus = {
+	icon = christianity_positive
+	health = 0.25
+}
+
+cdol_pantheon_blessing_apostle_simon_caananite = {
+	icon = christianity_positive
+	zealot_opinion = 10
+}
+
+cdol_pantheon_blessing_apostle_matthias = {
+	icon = christianity_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_barnabas = {
+	icon = christianity_positive
+	naval_movement_speed_mult = 0.15
+}
+
+cdol_pantheon_blessing_james_jesus_brother = {
+	icon = christianity_positive
+	close_relative_opinion = 8
+}
+
+cdol_pantheon_blessing_apostle_paul = {
+	icon = christianity_positive
+	clergy_opinion = 10
+}
+
+cdol_pantheon_blessing_saint_stephen = {
+	icon = christianity_positive
+	zealot_opinion = 15
+	glory_hound_opinion = -5
+}
+
+cdol_pantheon_blessing_virgin_mary = {
+	icon = christianity_positive
+	general_opinion = 5
+}
+
+cdol_pantheon_blessing_mary_magdelene = {
+	icon = christianity_positive
+	attraction_opinion = 10
+}
+
+cdol_pantheon_blessing_mary_bethany = {
+	icon = christianity_positive
+	parochial_opinion = 10
+}
+
+cdol_pantheon_blessing_lazarus_bethany = {
+	icon = christianity_positive
+	hard_casualty_modifier = -0.06
+}
+
+cdol_pantheon_blessing_martha_bethany = {
+	icon = christianity_positive
+	courtier_and_guest_opinion = 5
+}
+
+cdol_pantheon_blessing_nicodemus = {
+	icon = christianity_positive
+	learning = 1
+}
+
+cdol_pantheon_blessing_pope_linus = {
+	icon = christianity_positive
+	parochial_opinion = 5
+	zealot_opinion = 5
+}
+
+cdol_pantheon_blessing_pope_clement = {
+	icon = christianity_positive
+	coastal_sea_travel_danger = -7 # Patron saint of mariners
+	sea_travel_danger = -7 
+}
+
+cdol_pantheon_blessing_polycarp = {
+	icon = christianity_positive
+	learning = 1
+}
+
+cdol_pantheon_blessing_ambrose_of_milan = {
+	icon = christianity_positive
+	stewardship = 1
+}
+
+cdol_pantheon_blessing_elizabeth_john_baptist = {
+	icon = christianity_positive
+	child_opinion = 10
+}
+
+cdol_pantheon_blessing_saint_marinus = {
+	icon = christianity_positive
+	city_holding_build_gold_cost = -0.05
+	church_holding_build_gold_cost = -0.05
+}
+
+cdol_pantheon_blessing_john_baptist = {
+	icon = christianity_positive
+	minority_opinion = 5
+	parochial_opinion = 5
+}
+
+cdol_pantheon_blessing_saint_timothy = {
+	icon = christianity_positive
+	health = 0.25
+}
+
+cdol_pantheon_blessing_saint_alban = {
+	icon = christianity_positive
+	english_opinion = 5
+	anglo_saxon_opinion = 5
+}
+
+cdol_pantheon_blessing_saint_george = {
+	icon = christianity_positive
+	knight_effectiveness_mult = 0.1
+}
+
+cdol_pantheon_blessing_saint_augustine = {
+	icon = christianity_positive
+	cultural_head_fascination_mult = 0.05
+}
+
+cdol_pantheon_blessing_pope_gregory = {
+	icon = christianity_positive
+	anglo_saxon_opinion = 5
+	monthly_learning_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_moses_egyptian = {
+	icon = christianity_positive
+	intrigue = 1 # Formerly a robber and criminal
+}
+
+cdol_pantheon_blessing_saint_cyprian = {
+	icon = christianity_positive
+	minority_opinion = 10
+}
+
+cdol_pantheon_blessing_archangel_michael_a = { # There's a `archangel_michael_a` loc key in vanilla that just breaks things when applied
+	icon = christianity_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_archangel_gabriel = {
+	icon = christianity_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_archangel_raphael = {
+	icon = christianity_positive
+	monthly_diplomacy_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_archangel_uriel = {
+	icon = christianity_positive
+	learning = 1
+}
+
+cdol_pantheon_blessing_judaism_abraham = {
+	icon = judaism_positive
+	dynasty_opinion = 5
+}
+
+cdol_pantheon_blessing_judaism_isaac = {
+	icon = judaism_positive
+	dynasty_house_opinion = 8
+}
+
+cdol_pantheon_blessing_judaism_jacob = {
+	icon = judaism_positive
+	close_relative_opinion = 8
+}
+
+cdol_pantheon_blessing_judaism_moses = {
+	icon = judaism_positive
+	travel_danger = -10
+}
+
+cdol_pantheon_blessing_judaism_aaron = {
+	icon = judaism_positive
+	learn_language_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value
+}
+
+cdol_pantheon_blessing_judaism_joshua = {
+	icon = judaism_positive
+	martial = 1
+}
+
+cdol_pantheon_blessing_judaism_phinehas = {
+	icon = judaism_positive
+	zealot_opinion = 10
+}
+
+cdol_pantheon_blessing_judaism_eli = {
+	icon = judaism_positive
+	monthly_learning_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_judaism_samuel = {
+	icon = judaism_positive
+	monthly_prestige_gain_per_legitimacy_level_mult = 0.1
+}
+
+cdol_pantheon_blessing_judaism_natan = {
+	icon = judaism_positive
+	courtly_opinion = 10
+}
+
+cdol_pantheon_blessing_judaism_david = {
+	icon = judaism_positive
+	legitimacy_gain_mult = 0.06
+}
+
+cdol_pantheon_blessing_judaism_solomon = {
+	icon = judaism_positive
+	vassal_limit = 5
+}
+
+cdol_pantheon_blessing_judaism_jehu = {
+	icon = judaism_positive
+	learning = 1
+}
+
+cdol_pantheon_blessing_judaism_azariah = {
+	icon = judaism_positive
+	clergy_opinion = 10
+}
+
+cdol_pantheon_blessing_judaism_jahaziel = {
+	icon = judaism_positive
+	martial = 1
+}
+
+cdol_pantheon_blessing_judaism_elijah = {
+	icon = judaism_positive
+	liege_opinion = -10
+	same_faith_opinion = 20
+}
+
+cdol_pantheon_blessing_judaism_elisha = {
+	icon = judaism_positive
+	same_culture_opinion = 10
+}
+
+cdol_pantheon_blessing_judaism_micaiah = {
+	icon = judaism_positive
+	levy_reinforcement_rate_same_faith = 0.1
+}
+
+cdol_pantheon_blessing_judaism_jonah = {
+	icon = judaism_positive
+	coastal_sea_travel_danger = -7 # Heh, irony
+	sea_travel_danger = -7
+}
+
+cdol_pantheon_blessing_judaism_isaiah = {
+	icon = judaism_positive
+	learning = 1
+}
+
+cdol_pantheon_blessing_judaism_micah = {
+	icon = judaism_positive
+	different_faith_opinion = -5
+	parochial_opinion = 15
+}
+
+cdol_pantheon_blessing_judaism_joel = {
+	icon = judaism_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_judaism_nahum = {
+	icon = judaism_positive
+	same_culture_opinion = 5
+	monthly_piety_gain_mult = 0.05
+}
+
+cdol_pantheon_blessing_judaism_habakkuk = {
+	icon = judaism_positive
+	minority_opinion = 10
+}
+
+cdol_pantheon_blessing_judaism_jeremiah = {
+	icon = judaism_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_judaism_ezekiel = {
+	icon = judaism_positive
+	monthly_learning_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_judaism_daniel = {
+	icon = judaism_positive
+	different_faith_opinion = 10
+}
+
+cdol_pantheon_blessing_judaism_haggai = {
+	icon = judaism_positive
+	church_holding_holding_build_gold_cost = -0.1
+}
+
+cdol_pantheon_blessing_judaism_zechariah = {
+	icon = judaism_positive
+	church_holding_holding_build_speed = -0.1
+}
+
+cdol_pantheon_blessing_judaism_mordechai = {
+	icon = judaism_positive
+	liege_opinion = 10
+}
+
+cdol_pantheon_blessing_judaism_malachi = {
+	icon = judaism_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_judaism_ezra = {
+	icon = judaism_positive
+	same_faith_opinion = 10
+}
+
+cdol_pantheon_blessing_judaism_miriam = {
+	icon = judaism_positive
+	general_opinion = 5
+}
+
+cdol_pantheon_blessing_judaism_deborah = {
+	icon = judaism_positive
+	martial = 1
+}
+
+cdol_pantheon_blessing_judaism_huldah = {
+	icon = judaism_positive
+	monthly_prestige_gain_mult = 0.075
+}
+
+cdol_pantheon_blessing_judaism_esther = {
+	icon = judaism_positive
+	minority_opinion = 10
+}
+
+cdol_pantheon_blessing_yzt_ahura_mazda = {
+	icon = zoroastrian_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_yzt_vohu_manah = {
+	icon = zoroastrian_positive
+	hills_prosperity_growth_factor = 0.05
+	mountains_prosperity_growth_factor = 0.05
+}
+
+cdol_pantheon_blessing_yzt_asha_vahishta = {
+	icon = zoroastrian_positive
+	general_opinion = 5
+}
+
+cdol_pantheon_blessing_yzt_kshathra_vairya = {
+	icon = zoroastrian_positive
+	maa_damage_mult = 0.025
+}
+
+cdol_pantheon_blessing_yzt_spenta_armaiti = {
+	icon = zoroastrian_positive
+	levy_size = 0.075
+}
+
+cdol_pantheon_blessing_yzt_haurvatat = {
+	icon = zoroastrian_positive
+	health = 0.25
+}
+
+cdol_pantheon_blessing_yzt_ameretat = {
+	icon = zoroastrian_positive
+	stewardship = 1
+}
+
+cdol_pantheon_blessing_yzt_akhshti = {
+	icon = zoroastrian_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_yzt_anahita = {
+	icon = zoroastrian_positive
+	naval_movement_speed_mult = 0.15
+}
+
+cdol_pantheon_blessing_yzt_apam_natat = {
+	icon = zoroastrian_positive
+	embarkation_cost_mult = -0.15
+}
+
+cdol_pantheon_blessing_yzt_asman = {
+	icon = zoroastrian_positive
+	travel_danger = -10
+}
+
+cdol_pantheon_blessing_yzt_atar = {
+	icon = zoroastrian_positive
+	zealot_opinion = 10
+}
+
+cdol_pantheon_blessing_yzt_ashi = {
+	icon = zoroastrian_positive
+	all_tax_mult = 0.05
+}
+
+cdol_pantheon_blessing_yzt_arshtat = {
+	icon = zoroastrian_positive
+	legitimacy_gain_mult = 0.06
+}
+
+cdol_pantheon_blessing_yzt_chisti = {
+	icon = zoroastrian_positive
+	learning = 1
+}
+
+cdol_pantheon_blessing_yzt_daena = {
+	icon = zoroastrian_positive
+	monthly_learning_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_yzt_dahman_afrin = {
+	icon = zoroastrian_positive
+	parochial_opinion = 10
+}
+
+cdol_pantheon_blessing_yzt_drvaspa = {
+	icon = zoroastrian_positive
+	light_cavalry_damage_mult = 0.05
+	archer_cavalry_damage_mult = 0.05
+	heavy_cavalry_damage_mult = 0.05
+}
+
+cdol_pantheon_blessing_yzt_fravashi = {
+	icon = zoroastrian_positive
+	intrigue = 1
+}
+
+cdol_pantheon_blessing_yzt_haoma = {
+	icon = zoroastrian_positive
+	stewardship = 1
+}
+
+cdol_pantheon_blessing_yzt_hvare_khshaeta = {
+	icon = zoroastrian_positive
+	hills_advantage = 5
+}
+
+cdol_pantheon_blessing_yzt_khwarenah = {
+	icon = zoroastrian_positive
+	monthly_dynasty_prestige = 0.025
+}
+
+cdol_pantheon_blessing_yzt_manthra_spenta = {
+	icon = zoroastrian_positive
+	parochial_opinion = 5
+	zealot_opinion = 5
+}
+
+cdol_pantheon_blessing_yzt_maonghah = {
+	icon = zoroastrian_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_yzt_nairyosangha = {
+	icon = zoroastrian_positive
+	movement_speed = 0.1
+}
+
+cdol_pantheon_blessing_yzt_mithra = {
+	icon = zoroastrian_positive
+	martial = 1
+}
+
+cdol_pantheon_blessing_yzt_rashnu = {
+	icon = zoroastrian_positive
+	monthly_piety_gain_per_legitimacy_level_mult = 0.025
+}
+
+cdol_pantheon_blessing_yzt_sraosha = {
+	icon = zoroastrian_positive
+	courtly_opinion = 10
+}
+
+cdol_pantheon_blessing_yzt_tishtrya = {
+	icon = zoroastrian_positive
+	all_tax_mult = 0.05
+}
+
+cdol_pantheon_blessing_yzt_vayu = {
+	icon = zoroastrian_positive
+	intrigue = 1
+}
+
+cdol_pantheon_blessing_yzt_verethraghna = {
+	icon = zoroastrian_positive
+	martial = 1
+}
+
+cdol_pantheon_blessing_yzt_zamyad = {
+	icon = zoroastrian_positive
+	prosperity_growth_factor = 0.05
+}
+
+# Jain
+
+cdol_pantheon_blessing_jain_rishabhanatha = {
+	icon = jain_positive
+	dynasty_opinion = 5
+}
+
+cdol_pantheon_blessing_jain_ajitanatha = {
+	icon = jain_positive
+	zealot_opinion = 10
+}
+
+cdol_pantheon_blessing_jain_sambhavanatha = {
+	icon = jain_positive
+	learning = 1
+}
+
+cdol_pantheon_blessing_jain_abhinandananatha = {
+	icon = jain_positive
+	stewardship = 1
+}
+
+cdol_pantheon_blessing_jain_sumatinatha = {
+	icon = jain_positive
+	monthly_learning_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_jain_padmaprabha = {
+	icon = jain_positive
+	monthly_piety_gain_per_legitimacy_level_mult = 0.025
+}
+
+cdol_pantheon_blessing_jain_suparshvanatha = {
+	icon = jain_positive
+	popular_opinion_add = 10
+}
+
+cdol_pantheon_blessing_jain_chandraprabha = {
+	icon = jain_positive
+	minority_opinion = 10
+}
+
+cdol_pantheon_blessing_jain_pushpadanta = {
+	icon = jain_positive
+	monthly_prestige_gain_mult = 0.075
+}
+
+cdol_pantheon_blessing_jain_shitalanatha = {
+	icon = jain_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_jain_shreyanasanatha = {
+	icon = jain_positive
+	learning = 1
+}
+
+cdol_pantheon_blessing_jain_vasupujya = {
+	icon = jain_positive
+	clergy_opinion = 10
+}
+
+cdol_pantheon_blessing_jain_vimalanatha = {
+	icon = jain_positive
+	owned_personal_scheme_success_chance_add = 10
+}
+
+cdol_pantheon_blessing_jain_anantanatha = {
+	icon = jain_positive
+	monthly_prestige_gain_per_legitimacy_level_mult = 0.1
+}
+
+cdol_pantheon_blessing_jain_dharmanatha = {
+	icon = jain_positive
+	diplomatic_range_mult = 0.1
+}
+
+cdol_pantheon_blessing_jain_shantinatha = {
+	icon = jain_positive
+	martial = 1 # Chakravartin
+}
+
+cdol_pantheon_blessing_jain_kunthunatha = {
+	icon = jain_positive
+	attacker_advantage = 8 # Also a Chakravartin
+}
+
+cdol_pantheon_blessing_jain_aranatha = {
+	icon = jain_positive
+	defender_advantage = 8 # Also a Chakravartin
+}
+
+cdol_pantheon_blessing_jain_mallinatha = {
+	icon = jain_positive
+	spouse_opinion = 10
+}
+
+cdol_pantheon_blessing_jain_munisuvrata = {
+	icon = jain_positive
+	parochial_opinion = 10
+}
+
+cdol_pantheon_blessing_jain_naminatha = {
+	icon = jain_positive
+	tolerance_advantage_mod = 8
+}
+
+cdol_pantheon_blessing_jain_neminatha = {
+	icon = jain_positive
+	prosperity_growth_factor = 0.05
+}
+
+cdol_pantheon_blessing_jain_parshvanatha = {
+	icon = jain_positive
+	learning = 1
+}
+
+cdol_pantheon_blessing_jain_mahavira = {
+	icon = jain_positive
+	monthly_learning_lifestyle_xp_gain_mult = 0.1
+}
+
+# Hindu
+
+cdol_pantheon_blessing_hindu_brahma = {
+	icon = hinduism_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_hindu_vishnu = {
+	icon = hinduism_positive
+	health = 0.25
+}
+
+cdol_pantheon_blessing_hindu_shiva = {
+	icon = hinduism_positive
+	dynasty_opinion = 5
+}
+
+cdol_pantheon_blessing_hindu_prajapati = {
+	icon = hinduism_positive
+	monthly_diplomacy_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_hindu_agni = {
+	icon = hinduism_positive
+	knight_limit = 1
+}
+
+cdol_pantheon_blessing_hindu_ashvins = {
+	icon = hinduism_positive
+	negate_health_penalty_add = 0.25
+}
+
+cdol_pantheon_blessing_hindu_chandra = {
+	icon = hinduism_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_hindu_dattatreya = {
+	icon = hinduism_positive
+	clergy_opinion = 10
+}
+
+cdol_pantheon_blessing_hindu_ganesha = {
+	icon = hinduism_positive
+	learning = 1
+}
+
+cdol_pantheon_blessing_hindu_hanuman = {
+	icon = hinduism_positive
+	same_culture_opinion = 10
+}
+
+cdol_pantheon_blessing_hindu_indra = {
+	icon = hinduism_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_hindu_kama = {
+	icon = hinduism_positive
+	attraction_opinion = 10
+}
+
+cdol_pantheon_blessing_hindu_kartikeya = {
+	icon = hinduism_positive
+	monthly_martial_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_hindu_krishna = {
+	icon = hinduism_positive
+	monthly_piety_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_hindu_kubera = {
+	icon = hinduism_positive
+	stewardship = 1
+}
+
+cdol_pantheon_blessing_hindu_rama = {
+	icon = hinduism_positive
+	martial = 1
+}
+
+cdol_pantheon_blessing_hindu_shasta = {
+	icon = hinduism_positive
+	close_relative_opinion = 8
+}
+
+cdol_pantheon_blessing_hindu_surya = {
+	icon = hinduism_positive
+	zealot_opinion = 10
+}
+
+cdol_pantheon_blessing_hindu_varuna = {
+	icon = hinduism_positive
+	naval_movement_speed_mult = 0.15
+}
+
+cdol_pantheon_blessing_hindu_vayu = {
+	icon = hinduism_positive
+	movement_speed = 0.1
+}
+
+cdol_pantheon_blessing_hindu_vishvakarma = {
+	icon = hinduism_positive
+	build_speed = -0.05
+	build_gold_cost = -0.05
+}
+
+cdol_pantheon_blessing_hindu_yama = {
+	icon = hinduism_positive
+	direct_vassal_opinion = 8
+}
+
+cdol_pantheon_blessing_hindu_daksha = {
+	icon = hinduism_positive
+	monthly_diplomacy_lifestyle_xp_gain_mult = 0.05
+	monthly_learning_lifestyle_xp_gain_mult = 0.05
+}
+
+cdol_pantheon_blessing_hindu_shani = {
+	icon = hinduism_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_hindu_mangala = {
+	icon = hinduism_positive
+	monthly_martial_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_hindu_budha = {
+	icon = hinduism_positive
+	movement_speed = 0.05
+	parochial_opinion = 5
+}
+
+cdol_pantheon_blessing_hindu_brihaspati = {
+	icon = hinduism_positive
+	knight_effectiveness_mult = 0.1
+}
+
+cdol_pantheon_blessing_hindu_shukra = {
+	icon = hinduism_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_hindu_saraswati = {
+	icon = hinduism_positive
+	monthly_prestige_gain_mult = 0.075
+}
+
+cdol_pantheon_blessing_hindu_lakshmi = {
+	icon = hinduism_positive
+	monthly_stewardship_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_hindu_parvati = {
+	icon = hinduism_positive
+	attraction_opinion = 10
+}
+
+cdol_pantheon_blessing_hindu_aditi = {
+	icon = hinduism_positive
+	dynasty_opinion = 5
+}
+
+cdol_pantheon_blessing_hindu_anumati = {
+	icon = hinduism_positive
+	barons_and_minor_landholders_opinion = 10
+}
+
+cdol_pantheon_blessing_hindu_bhumi = {
+	icon = hinduism_positive
+	prosperity_growth_factor = 0.05
+}
+
+cdol_pantheon_blessing_hindu_chhaya = {
+	icon = hinduism_positive
+	spouse_opinion = 20
+}
+
+cdol_pantheon_blessing_hindu_durga = {
+	icon = hinduism_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_hindu_ganga = {
+	icon = hinduism_positive
+	stress_gain_mult = -0.1
+}
+
+cdol_pantheon_blessing_hindu_indrani = {
+	icon = hinduism_positive
+	attraction_opinion = 5
+	monthly_lifestyle_xp_gain_mult = 0.025
+}
+
+cdol_pantheon_blessing_hindu_kali = {
+	icon = hinduism_positive
+	tolerance_advantage_mod = 8
+}
+
+cdol_pantheon_blessing_hindu_mara = {
+	icon = hinduism_positive
+	intrigue = 1
+}
+
+cdol_pantheon_blessing_hindu_mahadevi = {
+	icon = hinduism_positive
+	legitimacy_gain_mult = 0.06
+}
+
+cdol_pantheon_blessing_hindu_matrikas = {
+	icon = hinduism_positive
+	child_opinion = 10
+}
+
+cdol_pantheon_blessing_hindu_mohini = {
+	icon = hinduism_positive
+	seduce_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value
+}
+
+cdol_pantheon_blessing_hindu_radha = {
+	icon = hinduism_positive
+	attraction_opinion = 5
+	clergy_opinion = 5
+}
+
+cdol_pantheon_blessing_hindu_rati = {
+	icon = hinduism_positive
+	attraction_opinion = 10
+}
+
+cdol_pantheon_blessing_hindu_rohini = {
+	icon = hinduism_positive
+	fertility = 0.1
+}
+
+cdol_pantheon_blessing_hindu_rukmini = {
+	icon = hinduism_positive
+	monthly_diplomacy_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_hindu_sanjna = {
+	icon = hinduism_positive
+	courtly_opinion = 10
+}
+
+cdol_pantheon_blessing_hindu_sati = {
+	icon = hinduism_positive
+	life_expectancy = 5
+}
+
+cdol_pantheon_blessing_hindu_shakti = {
+	icon = hinduism_positive
+	intrigue = 1
+}
+
+cdol_pantheon_blessing_hindu_shashthi = {
+	icon = hinduism_positive
+	child_opinion = 5
+	fertility = 0.1
+}
+
+cdol_pantheon_blessing_hindu_sita = {
+	icon = hinduism_positive
+	spouse_opinion = 20
+}
+
+cdol_pantheon_blessing_hindu_devi_kumari = {
+	icon = hinduism_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_hindu_samudradeva = {
+	icon = hinduism_positive
+	naval_movement_speed_mult = 0.15
+}
+
+cdol_pantheon_blessing_hindu_garuda = {
+	icon = hinduism_positive
+	character_travel_safety = 5
+	character_travel_speed = 5
+}
+
+cdol_pantheon_blessing_hindu_dakshinamurti = {
+	icon = hinduism_positive
+	monthly_lifestyle_xp_gain_mult = 0.025
+}
+
+cdol_pantheon_blessing_hindu_munishwarar = {
+	icon = hinduism_positive
+	close_relative_opinion = 8
+}
+
+cdol_pantheon_blessing_hindu_jagganath = {
+	icon = hinduism_positive
+	controlled_province_advantage = 8
+}
+
+cdol_pantheon_blessing_hindu_ushas = {
+	icon = hinduism_positive
+	general_opinion = 5
+}
+
+cdol_pantheon_blessing_hindu_ratri = {
+	icon = hinduism_positive
+	fellow_vassal_opinion = 10
+}
+
+
+# Theravada
+## A lot of these guys have similar lore so I effectively have to make up shit for variety
+cdol_pantheon_blessing_theravada_tanhankara = {
+	icon = theravada_positive
+	life_expectancy = 5
+}
+
+cdol_pantheon_blessing_theravada_medhankara = {
+	icon = theravada_positive
+	legitimacy_gain_mult = 0.06
+}
+
+cdol_pantheon_blessing_theravada_saranankara = {
+	icon = theravada_positive
+	fellow_vassal_opinion = 10
+}
+
+cdol_pantheon_blessing_theravada_dipamkara = {
+	icon = theravada_positive
+	all_tax_mult = 0.05
+}
+
+cdol_pantheon_blessing_theravada_kondanna = {
+	icon = theravada_positive
+	monthly_learning_lifestyle_xp_gain_mult = 0.10
+}
+
+cdol_pantheon_blessing_theravada_mangala = {
+	icon = theravada_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_theravada_sumana = {
+	icon = theravada_positive
+	monthly_diplomacy_lifestyle_xp_gain_mult = 0.10
+}
+
+cdol_pantheon_blessing_theravada_revata = {
+	icon = theravada_positive
+	barons_and_minor_landholders_opinion = 10
+}
+
+cdol_pantheon_blessing_theravada_sobhita = {
+	icon = theravada_positive
+	dynasty_opinion = 5
+}
+
+cdol_pantheon_blessing_theravada_anomadassi = {
+	icon = theravada_positive
+	naval_movement_speed_mult = 0.15
+}
+
+cdol_pantheon_blessing_theravada_paduma = {
+	icon = theravada_positive
+	parochial_opinion = 10
+}
+
+cdol_pantheon_blessing_theravada_narada = {
+	icon = theravada_positive
+	parochial_opinion = 5
+	zealot_opinion = 5
+}
+
+cdol_pantheon_blessing_theravada_padumuttara = {
+	icon = theravada_positive
+	stewardship = 1
+}
+
+cdol_pantheon_blessing_theravada_sumedha = {
+	icon = theravada_positive
+	monthly_stewardship_lifestyle_xp_gain_mult = 0.10
+}
+
+cdol_pantheon_blessing_theravada_sujata = {
+	icon = theravada_positive
+	martial = 1 # Mostly because the historical Buddha was (supposedly) a Chakravartin during this incarnation
+}
+
+cdol_pantheon_blessing_theravada_piyadassi = {
+	icon = theravada_positive
+	monthly_prestige_gain_per_legitimacy_level_mult = 0.1
+}
+
+cdol_pantheon_blessing_theravada_atthadassi = {
+	icon = theravada_positive
+	monthly_piety_gain_per_legitimacy_level_mult = 0.03
+}
+
+cdol_pantheon_blessing_theravada_dhammadassi = {
+	icon = theravada_positive
+	travel_danger = -10
+}
+
+cdol_pantheon_blessing_theravada_siddhattha = {
+	icon = theravada_positive
+	vassal_opinion = 10
+}
+
+cdol_pantheon_blessing_theravada_tissa = {
+	icon = theravada_positive
+	monthly_prestige_gain_mult = 0.075
+}
+
+cdol_pantheon_blessing_theravada_phussa = {
+	icon = theravada_positive
+	title_creation_cost_mult = -0.15
+}
+
+cdol_pantheon_blessing_theravada_vipassi = {
+	icon = theravada_positive
+	men_at_arms_maintenance = -0.05
+}
+
+cdol_pantheon_blessing_theravada_sikhi = {
+	icon = theravada_positive
+	learning = 1
+}
+
+cdol_pantheon_blessing_theravada_vessabhu = {
+	icon = theravada_positive
+	vassal_tax_contribution_mult = 0.075
+}
+
+cdol_pantheon_blessing_theravada_kakusandha = {
+	icon = theravada_positive
+	character_travel_speed = 5
+}
+
+cdol_pantheon_blessing_theravada_konagamana = {
+	icon = theravada_positive
+	courtly_opinion = 10
+}
+
+cdol_pantheon_blessing_theravada_kassapa = {
+	icon = theravada_positive
+	parochial_opinion = 10
+}
+
+cdol_pantheon_blessing_theravada_gotama = {
+	icon = theravada_positive
+	monthly_learning_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_theravada_metteyya = {
+	icon = theravada_positive
+	learning = 1
+}
+
+# Mahayana
+
+cdol_pantheon_blessing_mahayana_gautama = { # Same as theravada_gotama
+	icon = mahayana_positive
+	monthly_learning_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_mahayana_ratnasambhava = {
+	icon = mahayana_positive
+	minority_opinion = 10
+}
+
+cdol_pantheon_blessing_mahayana_amitabha = {
+	icon = mahayana_positive
+	prosperity_growth_factor = 0.05
+}
+
+cdol_pantheon_blessing_mahayana_vairocana = {
+	icon = mahayana_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_mahayana_akshobhya = {
+	icon = mahayana_positive
+	monthly_diplomacy_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_mahayana_amoghasiddhi = {
+	icon = mahayana_positive
+	monthly_stewardship_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_mahayana_bhaisajyaguru = {
+	icon = mahayana_positive
+	health = 0.25
+}
+
+cdol_pantheon_blessing_mahayana_prabhutaratna = {
+	icon = mahayana_positive
+	stewardship = 1
+}
+
+cdol_pantheon_blessing_mahayana_samantabhadra = {
+	icon = mahayana_positive
+	stress_loss_per_piety_level = 0.03
+}
+
+cdol_pantheon_blessing_mahayana_lokesvararaja = {
+	icon = mahayana_positive
+	liege_opinion = 10 # Taught the dharma to his liege who eventually became Amitabha Buddha
+}
+
+cdol_pantheon_blessing_mahayana_nagarjuna = {
+	icon = mahayana_positive
+	learning = 1
+}
+
+cdol_pantheon_blessing_mahayana_bhaisajyaraja = {
+	icon = mahayana_positive
+	negate_health_penalty_add = 0.25
+}
+
+cdol_pantheon_blessing_mahayana_candraprabha = {
+	icon = mahayana_positive
+	stress_loss_mult = 0.1
+}
+
+cdol_pantheon_blessing_mahayana_nio = {
+	icon = mahayana_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_mahayana_supratisthitacaritra = {
+	icon = mahayana_positive
+	stress_gain_mult = -0.1
+}
+
+cdol_pantheon_blessing_mahayana_supuspacandra = {
+	icon = mahayana_positive
+	liege_opinion = -5
+	same_faith_opinion = 15
+}
+
+cdol_pantheon_blessing_mahayana_suryaprabha = {
+	icon = mahayana_positive
+	zealot_opinion = 10
+}
+
+cdol_pantheon_blessing_mahayana_vasudhara = {
+	icon = mahayana_positive
+	mountains_prosperity_growth_factor = 0.1
+}
+
+cdol_pantheon_blessing_mahayana_visistacaritra = {
+	icon = mahayana_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_mahayana_visuddhacaritra = {
+	icon = mahayana_positive
+	clergy_opinion = 10
+}
+
+cdol_pantheon_blessing_mahayana_vimalakirti = {
+	icon = mahayana_positive
+	parochial_opinion = 10
+}
+
+cdol_pantheon_blessing_mahayana_vajdrapani = {
+	icon = mahayana_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_mahayana_avalokitesvara = {
+	icon = mahayana_positive
+	health = 0.125
+	monthly_piety_gain_mult = 0.05
+}
+
+cdol_pantheon_blessing_mahayana_manjusri = {
+	icon = mahayana_positive
+	prosperity_growth_factor = 0.05
+}
+
+cdol_pantheon_blessing_mahayana_ksitigarbha = {
+	icon = mahayana_positive
+	prosperity_growth_factor = 0.05
+}
+
+cdol_pantheon_blessing_mahayana_maitreya = { # Same as theravada_metteyya
+	icon = mahayana_positive
+	learning = 1
+}
+
+cdol_pantheon_blessing_mahayana_mahasthamaprapta = {
+	icon = mahayana_positive
+	monthly_stewardship_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_mahayana_akasagarbha = {
+	icon = mahayana_positive
+	intrigue = 1 # what fucking buff am I giving "the literal void" bro
+}
+
+cdol_pantheon_blessing_mahayana_skanda = { # Also known as Weituo
+	icon = mahayana_positive
+	martial = 1
+}
+
+cdol_pantheon_blessing_mahayana_sangharama = { # While a general term for guardian deities - going with the Chinese Buddhism belief that this is literally just Guan Yu
+	icon = mahayana_positive
+	prowess = 2
+	stewardship = -1
+}
+
+# Vajrayana 
+cdol_pantheon_blessing_vajrayana_padmasambhava = {
+	icon = vajrayana_positive
+	church_holding_holding_build_gold_cost = -0.1
+}
+
+cdol_pantheon_blessing_vajrayana_mandarava = {
+	icon = vajrayana_positive
+	legitimacy_gain_mult = 0.06
+}
+
+cdol_pantheon_blessing_vajrayana_vajrasattva = {
+	icon = vajrayana_positive
+	stress_loss_per_piety_level = 0.03
+}
+
+cdol_pantheon_blessing_vajrayana_sitatapatra = {
+	icon = vajrayana_positive
+	travel_danger = -10
+}
+
+cdol_pantheon_blessing_vajrayana_cundi = {
+	icon = vajrayana_positive
+	stress_gain_mult = -0.1
+}
+
+cdol_pantheon_blessing_vajrayana_mamaki = {
+	icon = vajrayana_positive
+	embarkation_cost_mult = -0.15
+}
+
+cdol_pantheon_blessing_vajrayana_pandaravasini = {
+	icon = vajrayana_positive
+	monthly_piety_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_vajrayana_akasadhatvisvari = {
+	icon = vajrayana_positive
+	stewardship = 1
+}
+
+cdol_pantheon_blessing_vajrayana_locana = {
+	icon = vajrayana_positive
+	popular_opinion_add = 10
+}
+
+cdol_pantheon_blessing_vajrayana_tara = {
+	icon = vajrayana_positive
+	general_opinion = 5
+}
+
+# Kushite
+cdol_pantheon_blessing_kushite_arensnuphis = {
+	icon = kushite_positive
+	trait_track_hunter_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_kushite_anhur = { # AE Onuris
+	icon = kushite_positive
+	monthly_martial_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_kushite_wusa = { # AE Isis, also in Greek/Roman pantheons, technically
+	icon = kushite_positive
+	floodplains_prosperity_growth = 0.05
+	seduce_scheme_phase_duration_add = minor_scheme_phase_duration_bonus_value
+}
+
+cdol_pantheon_blessing_kushite_bes = { # Also extant in AE under same name
+	icon = kushite_positive
+	close_relative_opinion = 8
+}
+
+cdol_pantheon_blessing_kushite_dedun = { # Dedwen,
+	icon = kushite_positive
+	stewardship = 1
+}
+
+cdol_pantheon_blessing_kushite_merul = {
+	icon = kushite_positive
+	zealot_opinion = 10
+}
+
+cdol_pantheon_blessing_kushite_re = { # aka Ra
+	icon = kushite_positive
+	zealot_opinion = 5
+	parochial_opinion = 5
+}
+
+cdol_pantheon_blessing_kushite_sabomakal = { # Sebiumekal
+	icon = kushite_positive
+	years_of_fertility = 3
+}
+
+cdol_pantheon_blessing_kushite_atari = { # 'Hathor' and 'Atari' are more or less the same
+	icon = kushite_positive
+	legitimacy_gain_mult = 0.06
+}
+
+cdol_pantheon_blessing_kushite_bastet = { # Also in AE
+	icon = kushite_positive
+	popular_opinion_add = 10
+}
+
+cdol_pantheon_blessing_kushite_mehit = { # Also in AE
+	icon = kushite_positive
+	monthly_piety_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_kushite_menhit = { # Also in AE
+	icon = kushite_positive
+	martial = 1
+}
+
+cdol_pantheon_blessing_kushite_aman = { # Also in AE, as Amun
+	icon = kushite_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_kushite_amesemi = {
+	icon = kushite_positive
+	monthly_diplomacy_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_kushite_apedemak = {
+	icon = kushite_positive
+	prowess = 1
+}
+
+# Yoruba / Orisa
+
+cdol_pantheon_blessing_yoruba_oduduwa = {
+	icon = yoruba_positive
+	prosperity_growth_factor = 0.05
+}
+
+cdol_pantheon_blessing_yoruba_obatala = {
+	icon = yoruba_positive
+	monthly_prestige_gain_per_legitimacy_level_mult = 0.1
+}
+
+cdol_pantheon_blessing_yoruba_aganju = {
+	icon = yoruba_positive
+	martial = 1
+}
+
+cdol_pantheon_blessing_yoruba_agemo = {
+	icon = yoruba_positive
+	character_travel_speed = 10
+}
+
+cdol_pantheon_blessing_yoruba_ajaka = {
+	icon = yoruba_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_yoruba_ibeji = {
+	icon = yoruba_positive
+	close_relative_opinion = 8
+}
+
+cdol_pantheon_blessing_yoruba_ayangalu = {
+	icon = yoruba_positive
+	general_opinion = 5
+}
+
+cdol_pantheon_blessing_yoruba_ayelala = {
+	icon = yoruba_positive
+	direct_vassal_opinion = 8
+}
+
+cdol_pantheon_blessing_yoruba_babalu_aye = {
+	icon = yoruba_positive
+	negate_health_penalty_add = 0.25
+}
+
+cdol_pantheon_blessing_yoruba_elegua = {
+	icon = yoruba_positive
+	monthly_lifestyle_xp_gain_mult = 0.025
+}
+
+cdol_pantheon_blessing_yoruba_erinle = {
+	icon = yoruba_positive
+	drylands_prosperity_growth = 0.1
+}
+
+cdol_pantheon_blessing_yoruba_esu = {
+	icon = yoruba_positive
+	tyranny_gain_mult = -0.2
+}
+
+cdol_pantheon_blessing_yoruba_iya_nla = {
+	icon = yoruba_positive
+	prosperity_growth_factor = 0.05
+}
+
+cdol_pantheon_blessing_yoruba_ogun = {
+	icon = yoruba_positive
+	knight_limit = 1
+}
+
+cdol_pantheon_blessing_yoruba_olokun = {
+	icon = yoruba_positive
+	naval_movement_speed_mult = 0.15
+}
+
+cdol_pantheon_blessing_yoruba_ori = {
+	icon = yoruba_positive
+	stress_gain_mult = -0.1
+}
+
+cdol_pantheon_blessing_yoruba_oko = {
+	icon = yoruba_positive
+	trait_track_hunter_xp_gain_mult = 0.1
+	trait_track_falconer_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_yoruba_osumare = {
+	icon = yoruba_positive
+	stress_loss_per_piety_level = 0.03
+}
+
+cdol_pantheon_blessing_yoruba_oba = {
+	icon = yoruba_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_yoruba_orunmila = {
+	icon = yoruba_positive
+	stress_loss_mult = 0.1
+}
+
+cdol_pantheon_blessing_yoruba_osanyin = {
+	icon = yoruba_positive
+	learning = 1
+}
+
+cdol_pantheon_blessing_yoruba_osoosi = {
+	icon = yoruba_positive
+	forest_prosperity_growth = 0.05
+	jungle_prosperity_growth = 0.05
+}
+
+cdol_pantheon_blessing_yoruba_osun = {
+	icon = yoruba_positive
+	seduce_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value
+}
+
+cdol_pantheon_blessing_yoruba_oya = {
+	icon = yoruba_positive
+	coastal_sea_travel_danger = -14
+}
+
+cdol_pantheon_blessing_yoruba_shango = {
+	icon = yoruba_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_yoruba_yemoja = {
+	icon = yoruba_positive
+	levy_reinforcement_rate_same_faith = 0.1
+}
+
+
+# Egypt
+
+cdol_pantheon_blessing_egypt_nu = {
+	icon = egypt_positive
+	dynasty_opinion = 5
+}
+
+cdol_pantheon_blessing_egypt_amun = {
+	icon = egypt_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_egypt_heh = {
+	icon = egypt_positive
+	life_expectancy = 5
+}
+
+cdol_pantheon_blessing_egypt_kek = {
+	icon = egypt_positive
+	intrigue = 1
+}
+
+cdol_pantheon_blessing_egypt_atum = {
+	icon = egypt_positive
+	close_relative_opinion = 8
+}
+
+cdol_pantheon_blessing_egypt_shu = {
+	icon = egypt_positive
+	attraction_opinion = 10
+}
+
+cdol_pantheon_blessing_egypt_tefnut = {
+	icon = egypt_positive
+	stress_loss_mult = 0.1
+}
+
+cdol_pantheon_blessing_egypt_geb = {
+	icon = egypt_positive
+	prosperity_growth_factor = 0.05
+}
+
+cdol_pantheon_blessing_egypt_nut = {
+	icon = egypt_positive
+	floodplains_supply_limit_mult = 0.1
+}
+
+cdol_pantheon_blessing_egypt_osiris = {
+	icon = egypt_positive
+	floodplains_prosperity_growth_factor = 0.1
+}
+
+cdol_pantheon_blessing_egypt_isis = {
+	icon = egypt_positive
+	child_opinion = 10
+}
+
+cdol_pantheon_blessing_egypt_set = {
+	icon = egypt_positive
+	monthly_dread = 0.1
+}
+
+cdol_pantheon_blessing_egypt_nephthys = {
+	icon = egypt_positive
+	monthly_piety_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_egypt_ra = {
+	icon = egypt_positive
+	zealot_opinion = 5
+	parochial_opinion = 5
+}
+
+cdol_pantheon_blessing_egypt_mut = {
+	icon = egypt_positive
+	stress_gain_mult = -0.1
+}
+
+cdol_pantheon_blessing_egypt_khonsu = {
+	icon = egypt_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_egypt_khnum = {
+	icon = egypt_positive
+	stewardship = 1
+}
+
+cdol_pantheon_blessing_egypt_satis = {
+	icon = egypt_positive
+	fort_level = 1
+}
+
+cdol_pantheon_blessing_egypt_anuket = {
+	icon = egypt_positive
+	parochial_opinion = 10
+}
+
+cdol_pantheon_blessing_egypt_ptah = {
+	icon = egypt_positive
+	build_speed = -0.05
+	build_gold_cost = -0.05
+}
+
+cdol_pantheon_blessing_egypt_horus = {
+	icon = egypt_positive
+	legitimacy_gain_mult = 0.06
+}
+
+cdol_pantheon_blessing_egypt_anubis = {
+	icon = egypt_positive
+	epidemic_resistance = 5
+}
+
+cdol_pantheon_blessing_egypt_bennu = {
+	icon = egypt_positive
+	monthly_diplomacy_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_egypt_bes = {
+	icon = egypt_positive
+	child_opinion = 10
+}
+
+cdol_pantheon_blessing_egypt_thoth = {
+	icon = egypt_positive
+	learning = 2
+	martial = -1
+}
+
+cdol_pantheon_blessing_egypt_shai = {
+	icon = egypt_positive
+	life_expectancy = 5
+}
+
+cdol_pantheon_blessing_egypt_sekhmet = {
+	icon = egypt_positive
+	dread_decay_mult = -0.1
+}
+
+cdol_pantheon_blessing_egypt_bastet = {
+	icon = egypt_positive
+	popular_opinion_add = 10
+}
+
+cdol_pantheon_blessing_egypt_hathor = {
+	icon = egypt_positive
+	legitimacy_gain_mult = 0.06
+}
+
+cdol_pantheon_blessing_egypt_mafdet = {
+	icon = egypt_positive
+	travel_danger = -10
+}
+
+cdol_pantheon_blessing_egypt_khepri = {
+	icon = egypt_positive
+	parochial_opinion = 10
+}
+
+cdol_pantheon_blessing_egypt_min = {
+	icon = egypt_positive
+	fertility = 0.3
+	attraction_opinion = -10
+}
+
+cdol_pantheon_blessing_egypt_montu = {
+	icon = egypt_positive
+	martial = 1
+}
+
+cdol_pantheon_blessing_egypt_onuris = {
+	icon = egypt_positive
+	monthly_martial_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_egypt_sobek = {
+	icon = egypt_positive
+	travel_danger = -10
+}
+
+cdol_pantheon_blessing_egypt_heqet = {
+	icon = egypt_positive
+	fertility = 0.1
+}
+
+cdol_pantheon_blessing_egypt_maat = {
+	icon = egypt_positive
+	monthly_lifestyle_xp_gain_mult = 0.025
+}
+
+cdol_pantheon_blessing_egypt_neith = {
+	icon = egypt_positive
+	attacker_advantage = 8
+}
+
+cdol_pantheon_blessing_egypt_nekhbet = {
+	icon = egypt_positive
+	defender_advantage = 8
+}
+
+cdol_pantheon_blessing_egypt_pakhet = {
+	icon = egypt_positive
+	desert_advantage = 8
+}
+
+cdol_pantheon_blessing_egypt_renenutet = {
+	icon = egypt_positive
+	all_tax_mult = 0.05
+}
+
+cdol_pantheon_blessing_egypt_serket = {
+	icon = egypt_positive
+	negate_health_penalty_add = 0.25
+}
+
+cdol_pantheon_blessing_egypt_wadjet = {
+	icon = egypt_positive
+	floodplains_advantage = 8
+}
+
+cdol_pantheon_blessing_egypt_wosret = {
+	icon = egypt_positive
+	stress_gain_mult = -0.05
+	stress_loss_mult = 0.05
+}
+
+cdol_pantheon_blessing_egypt_sepdet = {
+	icon = egypt_positive
+	monthly_stewardship_lifestyle_xp_gain_mult = 0.10
+}
+
+cdol_pantheon_blessing_egypt_hapi = {
+	icon = egypt_positive
+	stewardship = 1
+}
+
+cdol_pantheon_blessing_egypt_werethekau = {
+	icon = egypt_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_egypt_heka = {
+	icon = egypt_positive
+	monthly_intrigue_lifestyle_xp_gain_mult = 0.10
+}
+
+cdol_pantheon_blessing_egypt_hemen = {
+	icon = egypt_positive
+	glory_hound_opinion = 10
+}
+
+cdol_pantheon_blessing_egypt_wepwawet = {
+	icon = egypt_positive
+	knight_effectiveness_mult = 0.1
+}
+
+cdol_pantheon_blessing_egypt_mehetweret = {
+	icon = egypt_positive
+	levy_reinforcement_rate_same_faith = 0.1
+}
+
+cdol_pantheon_blessing_egypt_hedjhotep = {
+	icon = egypt_positive
+	monthly_prestige_gain_mult = 0.075 
+}
+
+cdol_pantheon_blessing_egypt_imhotep = {
+	icon = egypt_positive
+	build_speed = -0.05
+	health = 0.15
+}
+
+cdol_pantheon_blessing_egypt_amenhotep = {
+	icon = egypt_positive
+	build_gold_cost = -0.05
+	negate_health_penalty_add = 0.15
+}
+
+# The Greco-Egyptian ones (thanks, Ptolemies)
+cdol_pantheon_blessing_egypt_hermanubis = {
+	icon = egypt_positive
+	epidemic_travel_danger = -10
+}
+
+cdol_pantheon_blessing_egypt_hermes_trismegistus = {
+	icon = egypt_positive
+	learning = 2
+	prowess = -1
+}
+
+cdol_pantheon_blessing_egypt_harpokrates = {
+	icon = egypt_positive
+	intrigue = 1
+}
+
+cdol_pantheon_blessing_egypt_serapis = {
+	icon = egypt_positive
+	popular_opinion_add = 10
+}
+
+# Trad. Chinese
+cdol_pantheon_blessing_cn_shangdi = {
+	icon = chinese_positive
+	popular_opinion_add = 10	
+}
+
+cdol_pantheon_blessing_cn_taiyi = { # the North Star is use for navigation, even if it's strictly not Polaris yet.
+	icon = chinese_positive
+	coastal_sea_travel_danger = -14
+}
+
+cdol_pantheon_blessing_cn_fuxi = {
+	icon = chinese_positive
+	prosperity_growth_factor = 0.05
+}
+
+cdol_pantheon_blessing_cn_nuwa = {
+	icon = chinese_positive
+	farmlands_prosperity_growth = 0.10
+}
+
+cdol_pantheon_blessing_cn_shennong = {
+	icon = chinese_positive
+	health = 0.25
+}
+
+cdol_pantheon_blessing_cn_huangdi = {
+	icon = chinese_positive
+	legitimacy_gain_mult = 0.06	
+}
+
+cdol_pantheon_blessing_cn_cangdi = {
+	icon = chinese_positive
+	forest_prosperity_growth_factor = 0.1
+}
+
+cdol_pantheon_blessing_cn_heidi = {
+	icon = chinese_positive
+	winter_advantage = 8
+}
+
+cdol_pantheon_blessing_cn_chidi = {
+	icon = chinese_positive
+	monthly_martial_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_cn_baidi = {
+	icon = chinese_positive
+	knight_limit = 1
+}
+
+cdol_pantheon_blessing_cn_tianguan = {
+	icon = chinese_positive
+	popular_opinion_add = 10
+}
+
+cdol_pantheon_blessing_cn_diguan = {
+	icon = chinese_positive
+	monthly_piety_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_cn_shuiguan = {
+	icon = chinese_positive
+	embarkation_cost_mult = -0.1
+}
+
+cdol_pantheon_blessing_cn_yuanshi_tianzun = {
+	icon = chinese_positive
+	monthly_lifestyle_xp_gain_mult = 0.025
+}
+
+cdol_pantheon_blessing_cn_daode_tianzun = {
+	icon = chinese_positive
+	monthly_learning_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_cn_lingbao_tianzun = {
+	icon = chinese_positive
+	monthly_stewardship_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_cn_wenchang_wang = {
+	icon = chinese_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_cn_guan_gong = {
+	icon = chinese_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_cn_jiutian_xuannu = {
+	icon = chinese_positive
+	owned_personal_scheme_success_chance_add = 10
+}
+
+cdol_pantheon_blessing_cn_sunu = {
+	icon = chinese_positive
+	seduce_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value
+}
+
+cdol_pantheon_blessing_cn_yuhuang = {
+	icon = chinese_positive
+	legitimacy_gain_mult = 0.06
+}
+
+cdol_pantheon_blessing_cn_doumu = {
+	icon = chinese_positive
+	fertility = 0.1
+}
+
+cdol_pantheon_blessing_cn_pangu = {
+	icon = chinese_positive
+	direct_vassal_opinion = 8
+}
+
+cdol_pantheon_blessing_cn_xiwangmu = {
+	icon = chinese_positive
+	dread_baseline_add = 5
+}
+
+cdol_pantheon_blessing_cn_dongwanggong = {
+	icon = chinese_positive
+	life_expectancy = 5
+}
+
+cdol_pantheon_blessing_cn_hou_yi = {
+	icon = chinese_positive
+	archers_damage_mult = 0.1
+}
+
+cdol_pantheon_blessing_cn_chang_e = {
+	icon = chinese_positive
+	monthly_diplomacy_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_cn_yanluo_wang = {
+	icon = chinese_positive
+	tyranny_loss_mult = 0.10
+}
+
+cdol_pantheon_blessing_cn_yinyanggong = {
+	icon = chinese_positive
+	stress_loss_mult = 0.1
+}
+
+cdol_pantheon_blessing_cn_houtu = {
+	icon = chinese_positive
+	all_tax_mult = 0.05
+}
+
+cdol_pantheon_blessing_cn_wufang_longwang = {
+	icon = chinese_positive
+	vassal_levy_contribution_mult = 0.1
+}
+
+cdol_pantheon_blessing_cn_sihai_longwang = {
+	icon = chinese_positive
+	naval_movement_speed_mult = 0.15
+}
+
+cdol_pantheon_blessing_cn_leishen = {
+	icon = chinese_positive
+	dread_decay_mult = -0.1
+}
+
+cdol_pantheon_blessing_cn_dianmu = {
+	icon = chinese_positive
+	tyranny_gain_mult = -0.2
+}
+
+cdol_pantheon_blessing_cn_xihe = {
+	icon = chinese_positive
+	child_opinion = 10
+}
+
+cdol_pantheon_blessing_cn_changxi = {
+	icon = chinese_positive
+	close_relative_opinion = 8
+}
+
+cdol_pantheon_blessing_cn_dijun = {
+	icon = chinese_positive
+	character_capital_county_monthly_prosperity_growth_add = 0.2
+}
+
+cdol_pantheon_blessing_cn_fengbo = {
+	icon = chinese_positive
+	character_travel_speed = 5
+}
+
+cdol_pantheon_blessing_cn_hebo = {
+	icon = chinese_positive
+	monthly_stewardship_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_cn_canshen = {
+	icon = chinese_positive
+	monthly_influence = 0.1
+}
+
+cdol_pantheon_blessing_cn_caishen = {
+	icon = chinese_positive
+	stewardship = 1
+}
+
+cdol_pantheon_blessing_cn_yanshen = {
+	icon = chinese_positive
+	monthly_income_mult = 0.1
+}
+
+cdol_pantheon_blessing_cn_cangjie = {
+	icon = chinese_positive
+	learn_language_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value
+}
+
+cdol_pantheon_blessing_cn_chen_jinggu = {
+	icon = chinese_positive
+	fertility = 0.1
+}
+
+cdol_pantheon_blessing_cn_erlang_shen = {
+	icon = chinese_positive
+	martial = 1
+}
+
+cdol_pantheon_blessing_cn_guanyin = {
+	icon = chinese_positive
+	health = 0.125
+	monthly_piety_gain_mult = 0.05
+}
+
+cdol_pantheon_blessing_cn_yidi = {
+	icon = chinese_positive
+	general_opinion = 5
+}
+
+cdol_pantheon_blessing_cn_longmu = {
+	icon = chinese_positive
+	child_opinion = 10
+}
+
+cdol_pantheon_blessing_cn_lu_ban = {
+	icon = chinese_positive
+	build_speed = -0.05
+	build_gold_cost = -0.05
+}
+
+cdol_pantheon_blessing_cn_mazu = {
+	icon = chinese_positive
+	coastal_sea_travel_danger = -7 
+	sea_travel_danger = -7 
+}
+
+cdol_pantheon_blessing_cn_tuotali_tianwang = {
+	icon = chinese_positive
+	martial = 1
+}
+
+cdol_pantheon_blessing_cn_muzha = {
+	icon = chinese_positive
+	army_toughness_mult = 0.05
+}
+
+cdol_pantheon_blessing_cn_jinzha = {
+	icon = chinese_positive
+	garrison_size = 0.2
+}
+
+cdol_pantheon_blessing_cn_nezha = {
+	icon = chinese_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_cn_yuexia_laoren = {
+	icon = chinese_positive
+	attraction_opinion = 10
+}
+
+cdol_pantheon_blessing_cn_zaoshen = {
+	icon = chinese_positive
+	dynasty_house_opinion = 8
+}
+
+cdol_pantheon_blessing_cn_zhong_kui = {
+	icon = chinese_positive
+	enemy_hostile_scheme_success_chance_add = -8
+}
+
+cdol_pantheon_blessing_cn_fu_lu_sho = {
+	icon = chinese_positive
+	stewardship = 1
+}
+
+cdol_pantheon_blessing_cn_huxian = {
+	icon = chinese_positive
+	intrigue = 1
+}
+
+cdol_pantheon_blessing_jp_izanagi = {
+	icon = japanese_positive
+	dynasty_opinion = 5
+}
+
+cdol_pantheon_blessing_jp_izanami = {
+	icon = japanese_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_jp_kuninotokotachi = {
+	icon = japanese_positive
+	fertility = 0.1
+}
+
+cdol_pantheon_blessing_jp_amaterasu = {
+	icon = japanese_positive
+	legitimacy_gain_mult = 0.06
+}
+
+cdol_pantheon_blessing_jp_amenouzume = {
+	icon = japanese_positive
+	attraction_opinion = 10
+}
+
+cdol_pantheon_blessing_jp_fujin = {
+	icon = japanese_positive
+	character_travel_speed = 5
+}
+
+cdol_pantheon_blessing_jp_hachiman = {
+	icon = japanese_positive
+	martial = 1
+}
+
+cdol_pantheon_blessing_jp_inari = {
+	icon = japanese_positive
+	dread_baseline_add = 5
+}
+
+cdol_pantheon_blessing_jp_niniginomikoto = {
+	icon = japanese_positive
+	parochial_opinion = 10
+}
+
+cdol_pantheon_blessing_jp_okuninushi = {
+	icon = japanese_positive
+	learning = 1
+}
+
+cdol_pantheon_blessing_jp_omoikane = {
+	icon = japanese_positive
+	monthly_learning_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_jp_omononushi = {
+	icon = japanese_positive
+	prosperity_growth_factor = 0.05
+}
+
+cdol_pantheon_blessing_jp_raijin = {
+	icon = japanese_positive
+	travel_danger = -10
+}
+
+cdol_pantheon_blessing_jp_ryujin = {
+	icon = japanese_positive
+	embarkation_cost_mult = -0.15
+}
+
+cdol_pantheon_blessing_jp_suijin = {
+	icon = japanese_positive
+	child_opinion = 10
+}
+
+cdol_pantheon_blessing_jp_susanoonomikoto = {
+	icon = japanese_positive
+	coastal_sea_travel_danger = -7 
+	sea_travel_danger = -7 
+}
+
+cdol_pantheon_blessing_jp_takemikazuchi = {
+	icon = japanese_positive
+	maa_damage_mult = 0.025
+}
+
+cdol_pantheon_blessing_jp_takeminakata = {
+	icon = japanese_positive
+	forest_prosperity_growth_factor = 0.05
+	plains_prosperity_growth_factor = 0.05
+}
+
+cdol_pantheon_blessing_jp_toyotamahime = {
+	icon = japanese_positive
+	stress_loss_mult = 0.1
+}
+
+cdol_pantheon_blessing_jp_tsukuyominomikoto = {
+	icon = japanese_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_jp_yatagarasu = {
+	icon = japanese_positive
+	movement_speed = 0.1
+}
+
+cdol_pantheon_blessing_jp_amenominakanushi = {
+	icon = japanese_positive
+	direct_vassal_opinion = 8
+}
+
+cdol_pantheon_blessing_jp_takamimusubi = {
+	icon = japanese_positive
+	vassal_limit = 5
+}
+
+cdol_pantheon_blessing_jp_kamimusubi = {
+	icon = japanese_positive
+	monthly_prestige_gain_per_legitimacy_level_mult = 0.1
+}
+
+cdol_pantheon_blessing_jp_amenokoyane = {
+	icon = japanese_positive
+	monthly_lifestyle_xp_gain_mult = 0.025
+}
+
+cdol_pantheon_blessing_jp_amenotajikarao = {
+	icon = japanese_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_jp_kuebiko = {
+	icon = japanese_positive
+	monthly_diplomacy_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_jp_kojin = {
+	icon = japanese_positive
+	parochial_opinion = 10
+}
+
+cdol_pantheon_blessing_jp_hoderi = {
+	icon = japanese_positive
+	naval_movement_speed_mult = 0.15
+}
+
+cdol_pantheon_blessing_jp_amenohoakari = {
+	icon = japanese_positive
+	all_tax_mult = 0.05
+}
+
+cdol_pantheon_blessing_jp_amatsumikaboshi = {
+	icon = japanese_positive
+	barons_and_minor_landholders_opinion = 10
+}
+
+cdol_pantheon_blessing_jp_amatsumara = {
+	icon = japanese_positive
+	knight_limit = 1
+}
+
+cdol_pantheon_blessing_jp_kukurihime = {
+	icon = japanese_positive
+	monthly_piety_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_jp_kuraokami = {
+	icon = japanese_positive
+	monthly_dread = 0.1
+}
+
+cdol_pantheon_blessing_jp_kuzuryu = {
+	icon = japanese_positive
+	courtier_and_guest_opinion = 5
+}
+
+cdol_pantheon_blessing_jp_sarutahiko = {
+	icon = japanese_positive
+	popular_opinion_add = 10
+}
+
+cdol_pantheon_blessing_jp_wakahirume = {
+	icon = japanese_positive
+	levy_reinforcement_rate_same_faith = 0.1
+}
+
+cdol_pantheon_blessing_jp_konohanasakuyahime = {
+	icon = japanese_positive
+	hills_prosperity_growth = 0.05
+	mountains_prosperity_growth = 0.05
+}
+
+cdol_pantheon_blessing_jp_oyamatsumi = {
+	icon = japanese_positive
+	hills_supply_limit_mult = 0.05
+	mountains_supply_limit_mult = 0.05
+}
+
+cdol_pantheon_blessing_jp_myoken = {
+	icon = japanese_positive
+	coastal_sea_travel_danger = -14
+}
+
+cdol_pantheon_blessing_jp_aizen = {
+	icon = japanese_positive
+	stress_gain_mult = -0.1
+}
+
+cdol_pantheon_blessing_jp_amida = {
+	icon = japanese_positive
+	prosperity_growth_factor = 0.05
+}
+
+cdol_pantheon_blessing_jp_daruma = {
+	icon = japanese_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_jp_kannon = {
+	icon = japanese_positive
+	health = 0.25
+}
+
+cdol_pantheon_blessing_jp_jizo = {
+	icon = japanese_positive
+	character_travel_speed = -5
+	travel_danger = -15
+}
+
+cdol_pantheon_blessing_jp_yakushi = {
+	icon = japanese_positive
+	negate_health_penalty_add = 0.25
+}
+
+cdol_pantheon_blessing_jp_benzaiten = {
+	icon = japanese_positive
+	monthly_prestige_gain_mult = 0.075
+}
+
+cdol_pantheon_blessing_jp_bishamonten = {
+	icon = japanese_positive
+	knight_effectiveness_mult = 0.1
+}
+
+cdol_pantheon_blessing_jp_daikokuten = {
+	icon = japanese_positive
+	monthly_income_mult = 0.1
+}
+
+cdol_pantheon_blessing_jp_ebisu = {
+	icon = japanese_positive
+	sea_travel_danger = -7
+	monthly_influence = 0.05
+}
+
+cdol_pantheon_blessing_jp_fukurokuju = {
+	icon = japanese_positive
+	life_expectancy = 5
+}
+
+cdol_pantheon_blessing_jp_kichijoten = {
+	icon = japanese_positive
+	seduce_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value
+}
+
+# Arabic
+## Obstensively this should have been split to north and south but would have been too much work to maintain
+## Also, since most of these would be greatly diminished if not entirely wiped out due to the rise of Islam
+cdol_pantheon_blessing_arabic_al_ilah = {
+	icon = arabic_pagan_positive
+	legitimacy_gain_mult = 0.06
+}
+
+cdol_pantheon_blessing_arabic_al_uzza = {
+	icon = arabic_pagan_positive
+	martial = 1
+}
+
+cdol_pantheon_blessing_arabic_al_lat = {
+	icon = arabic_pagan_positive
+	monthly_prestige_gain_mult = 0.075 
+}
+
+cdol_pantheon_blessing_arabic_manat = {
+	icon = arabic_pagan_positive
+	life_expectancy = 5
+}
+
+cdol_pantheon_blessing_arabic_dushara = {
+	icon = arabic_pagan_positive
+	tyranny_gain_mult = -0.2
+}
+
+cdol_pantheon_blessing_arabic_manaf = {
+	icon = arabic_pagan_positive
+	zealot_opinion = 10
+}
+
+cdol_pantheon_blessing_arabic_nuha = {
+	icon = arabic_pagan_positive
+	learning = 1
+}
+
+cdol_pantheon_blessing_arabic_al_kutbay = {
+	icon = arabic_pagan_positive
+	stewardship = 1
+}
+
+cdol_pantheon_blessing_arabic_asira = {
+	icon = arabic_pagan_positive
+	parochial_opinion = 10
+}
+
+cdol_pantheon_blessing_arabic_awal = {
+	icon = arabic_pagan_positive
+	enemy_hostile_scheme_phase_duration_add = minor_scheme_phase_duration_malus_value
+}
+
+cdol_pantheon_blessing_arabic_azizos = {
+	icon = arabic_pagan_positive
+	monthly_martial_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_arabic_quzah = {
+	icon = arabic_pagan_positive
+	uncontrolled_province_advantage = 8
+}
+
+cdol_pantheon_blessing_arabic_ara = {
+	icon = arabic_pagan_positive
+	fertility = 0.1
+}
+
+cdol_pantheon_blessing_arabic_abgal = {
+	icon = arabic_pagan_positive
+	travel_danger = -10
+}
+
+cdol_pantheon_blessing_arabic_aglibol = {
+	icon = arabic_pagan_positive
+	zealot_opinion = 5
+	parochial_opinion = 5
+}
+
+cdol_pantheon_blessing_arabic_al_qaum = {
+	icon = arabic_pagan_positive
+	prowess = 1
+}
+
+cdol_pantheon_blessing_arabic_atarsamain = {
+	icon = arabic_pagan_positive
+	same_faith_opinion = 10
+}
+
+cdol_pantheon_blessing_arabic_baalshamin = {
+	icon = arabic_pagan_positive
+	monthly_piety_gain_per_dread_add = 0.015
+}
+
+cdol_pantheon_blessing_arabic_bel = {
+	icon = arabic_pagan_positive
+	dread_baseline_add = 5
+}
+
+cdol_pantheon_blessing_arabic_hubal = {
+	icon = arabic_pagan_positive
+	stress_loss_per_piety_level = 0.03
+}
+
+cdol_pantheon_blessing_arabic_suwa = {
+	icon = arabic_pagan_positive
+	opinion_of_female_rulers = 10
+}
+
+cdol_pantheon_blessing_arabic_theandrios = {
+	icon = arabic_pagan_positive
+	drylands_prosperity_growth_factor = 0.1
+}
+
+cdol_pantheon_blessing_arabic_wadd = {
+	icon = arabic_pagan_positive
+	independent_ruler_opinion = 10
+}
+
+cdol_pantheon_blessing_arabic_malakbel = {
+	icon = arabic_pagan_positive
+	tyranny_loss_mult = 0.1
+}
+
+cdol_pantheon_blessing_arabic_orotalt = {
+	icon = arabic_pagan_positive
+	popular_opinion_add = 10
+}
+
+cdol_pantheon_blessing_arabic_ruda = {
+	icon = arabic_pagan_positive
+	defender_advantage = 8
+}
+
+cdol_pantheon_blessing_arabic_sad = {
+	icon = arabic_pagan_positive
+	character_capital_county_monthly_prosperity_growth_add = 0.2
+}
+
+cdol_pantheon_blessing_arabic_yarhibol = {
+	icon = arabic_pagan_positive
+	health = 0.25
+}
+
+cdol_pantheon_blessing_arabic_isaf_naila = {
+	icon = arabic_pagan_positive
+	attraction_opinion = 10
+}
+
+cdol_pantheon_blessing_arabic_kahl = {
+	icon = arabic_pagan_positive
+	controlled_province_advantage = 8
+}
+
+cdol_pantheon_blessing_arabic_almaqah = {
+	icon = arabic_pagan_positive
+	desert_prosperity_growth_factor = 0.1
+}
+
+cdol_pantheon_blessing_arabic_amm = {
+	icon = arabic_pagan_positive
+	controlled_province_advantage = 8
+}
+
+cdol_pantheon_blessing_arabic_anbay = {
+	icon = arabic_pagan_positive
+	monthly_tyranny = -0.15
+}
+
+cdol_pantheon_blessing_arabic_athtar = {
+	icon = arabic_pagan_positive
+	monthly_income_mult = 0.1
+}
+
+cdol_pantheon_blessing_arabic_dhat_badan = {
+	icon = arabic_pagan_positive
+	vassal_opinion = 10
+}
+
+cdol_pantheon_blessing_arabic_haubas = {
+	icon = arabic_pagan_positive
+	monthly_lifestyle_xp_gain_mult = 0.025
+}
+
+cdol_pantheon_blessing_arabic_talab = {
+	icon = arabic_pagan_positive
+	all_tax_mult = 0.05
+}
+
+cdol_pantheon_blessing_arabic_qaynan = {
+	icon = arabic_pagan_positive
+	knight_limit = 1
+}
+
+cdol_pantheon_blessing_arabic_basamum = {
+	icon = arabic_pagan_positive
+	negate_health_penalty_add = 0.25
+}
+
+cdol_pantheon_blessing_arabic_dhul_khalasa = {
+	icon = arabic_pagan_positive
+	stewardship = 1
+}
+
+cdol_pantheon_blessing_arabic_haukim = {
+	icon = arabic_pagan_positive
+	scheme_discovery_chance_mult = 0.2
+}
+
+cdol_pantheon_blessing_arabic_nasr = {
+	icon = arabic_pagan_positive
+	monthly_control_change_when_below_baseline_add = 0.3
+}
+
+cdol_pantheon_blessing_arabic_sin = {
+	icon = arabic_pagan_positive
+	naval_movement_speed_mult = 0.15
+}
+
+cdol_pantheon_blessing_arabic_yauq = {
+	icon = arabic_pagan_positive
+	knight_effectiveness_mult = 0.1
+}
+
+cdol_pantheon_blessing_arabic_yaghuth = {
+	icon = arabic_pagan_positive
+	maa_damage_mult = 0.025
+}
+
+cdol_pantheon_blessing_arabic_yatha = {
+	icon = arabic_pagan_positive
+	intrigue = 1
+}
+
+cdol_pantheon_blessing_arabic_shams = {
+	icon = arabic_pagan_positive
+	max_combat_roll = 4
+	min_combat_roll = 4
+}
+
+cdol_pantheon_blessing_arabic_dhu_samui = {
+	icon = arabic_pagan_positive
+	character_travel_speed = 5
+}
+
+cdol_pantheon_blessing_koreanic_haneunim = {
+	icon = koreanic_positive	
+	prowess = 1
+}
+
+cdol_pantheon_blessing_koreanic_hwanung = {
+	icon = koreanic_positive	
+	prosperity_growth_factor = 0.05
+}
+
+cdol_pantheon_blessing_koreanic_dangun = {
+	icon = koreanic_positive	
+	legitimacy_gain_mult = 0.06
+}
+
+cdol_pantheon_blessing_koreanic_jumong = {
+	icon = koreanic_positive	
+	monthly_piety_gain_per_legitimacy_level_mult = 0.025
+}
+
+cdol_pantheon_blessing_koreanic_magohalmi = {
+	icon = koreanic_positive	
+	monthly_control_change_mult = 0.1
+}
+
+cdol_pantheon_blessing_koreanic_barigongju = {
+	icon = koreanic_positive	
+	close_relative_opinion = 8
+}
+
+cdol_pantheon_blessing_koreanic_gangnim = {
+	icon = koreanic_positive	
+	same_faith_opinion = 10
+}
+
+cdol_pantheon_blessing_koreanic_pungbaek = {
+	icon = koreanic_positive	
+	stewardship = 1 
+}
+
+cdol_pantheon_blessing_koreanic_yeongdeung_halmang = {
+	icon = koreanic_positive	
+	naval_movement_speed_mult = 0.15
+}
+
+cdol_pantheon_blessing_koreanic_jacheongbi = {
+	icon = koreanic_positive	
+	# the two terrains in Jeju
+	plains_prosperity_growth_factor = 0.075
+	forest_prosperity_growth_factor = 0.075
+}
+
+cdol_pantheon_blessing_koreanic_onari = {
+	icon = koreanic_positive	
+	monthly_lifestyle_xp_gain_mult = 0.025
+}
+
+cdol_pantheon_blessing_koreanic_duduri = {
+	icon = koreanic_positive	
+	martial = 1
+}
+
+cdol_pantheon_blessing_koreanic_gameunjang_ari = {
+	icon = koreanic_positive	
+	parochial_opinion = 10
+}
+
+cdol_pantheon_blessing_koreanic_gunung = {
+	icon = koreanic_positive	
+	prowess = 1
+}
+
+cdol_pantheon_blessing_koreanic_golmaegi = {
+	icon = koreanic_positive	
+	popular_opinion_add = 10
+}
+
+cdol_pantheon_blessing_koreanic_gamang = {
+	icon = koreanic_positive	
+	tolerance_advantage_mod = 8
+}
+
+cdol_pantheon_blessing_koreanic_hogubyeolseong = {
+	icon = koreanic_positive	
+	epidemic_resistance = 5
+}
+
+cdol_pantheon_blessing_koreanic_geollipsin = {
+	icon = koreanic_positive	
+	all_tax_mult = 0.05
+}
+
+cdol_pantheon_blessing_koreanic_jeseok = {
+	icon = koreanic_positive	
+	child_opinion = 10
+}
+
+cdol_pantheon_blessing_koreanic_yeonma = {
+	icon = koreanic_positive	
+	dread_decay_mult = -0.1
+}
+
+cdol_pantheon_blessing_koreanic_dokkaebi = {
+	icon = koreanic_positive	
+	intrigue = 1
+}
+
+cdol_pantheon_blessing_koreanic_yeongdeung = {
+	icon = koreanic_positive	
+	close_relative_opinion = 8	
+}
+
+cdol_pantheon_blessing_koreanic_mireuk = {
+	icon = koreanic_positive	
+	learning = 1
+}
+
+cdol_pantheon_blessing_koreanic_sejon = {
+	icon = koreanic_positive	
+	negate_health_penalty_add = 0.25
+}
+
+cdol_pantheon_blessing_koreanic_sansin = {
+	icon = koreanic_positive	
+	mountains_advantage = 8
+}
+
+cdol_pantheon_blessing_koreanic_seonang = {
+	icon = koreanic_positive	
+	general_opinion = 5
+}
+
+cdol_pantheon_blessing_koreanic_sugumaegi = {
+	icon = koreanic_positive	
+	coastal_sea_travel_danger = -7 
+	sea_travel_danger = -7 
+}
+
+cdol_pantheon_blessing_koreanic_baeseonang = {
+	icon = koreanic_positive	
+	coastal_advantage = 5
+}
+
+cdol_pantheon_blessing_koreanic_bonhyang = {
+	icon = koreanic_positive	
+	monthly_dynasty_prestige = 0.025
+}
+
+cdol_pantheon_blessing_koreanic_bugun = {
+	icon = koreanic_positive	
+	monthly_merit_mult = 0.075
+}
+
+cdol_pantheon_blessing_koreanic_bulsahalmeoni = {
+	icon = koreanic_positive	
+	monthly_intrigue_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_koreanic_changbussi = {
+	icon = koreanic_positive	
+	stress_loss_mult = 0.1
+}
+
+cdol_pantheon_blessing_koreanic_seolmundaehalmang = {
+	icon = koreanic_positive	
+	defender_advantage = 8
+}
+
+cdol_pantheon_blessing_koreanic_seongju = {
+	icon = koreanic_positive	
+	build_speed = -0.05 
+	build_gold_cost = -0.05
+}
+
+cdol_pantheon_blessing_koreanic_teoju = {
+	icon = koreanic_positive	
+	stress_gain_mult = -0.1
+}
+
+cdol_pantheon_blessing_koreanic_jowang = {
+	icon = koreanic_positive	
+	knight_limit = 1
+}
+
+cdol_pantheon_blessing_koreanic_samsin = {
+	icon = koreanic_positive	
+	health = 0.25
+}
+
+cdol_pantheon_blessing_koreanic_daegam = {
+	icon = koreanic_positive	
+	stewardship_per_stress_level = 1
+}
+
+cdol_pantheon_blessing_koreanic_chilseong = {
+	icon = koreanic_positive	
+	life_expectancy = 5
+}
+
+cdol_pantheon_blessing_koreanic_eop = {
+	icon = koreanic_positive	
+	all_tax_mult = 0.05
+}
+
+cdol_pantheon_blessing_koreanic_yongwang = {
+	icon = koreanic_positive	
+	embarkation_cost_mult = -0.15
+}
+
+cdol_pantheon_blessing_koreanic_umasin = {
+	icon = koreanic_positive	
+	hills_prosperity_growth_factor = 0.075
+	mountains_prosperity_growth_factor = 0.075	
+}
+
+cdol_pantheon_blessing_koreanic_munsin = {
+	icon = koreanic_positive	
+	monthly_stewardship_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_koreanic_cheuksin = {
+	icon = koreanic_positive	
+	epidemic_travel_danger = -10
+}
+
+cdol_pantheon_blessing_koreanic_cheollyung = {
+	icon = koreanic_positive	
+	monthly_income_mult = 0.05
+	all_tax_mult = 0.025
+}
+
+cdol_pantheon_blessing_koreanic_josang = {
+	icon = koreanic_positive	
+	dynasty_opinion = 5
+}
+
+# Special
+cdol_pantheon_blessing_lilith = {
+	icon = lustmark_positive
+	intrigue_mult = 0.1
+}
+
+cdol_pantheon_blessing_naamah = {
+	icon = lustmark_positive
+	seduce_scheme_phase_duration_add = major_scheme_phase_duration_bonus_value	
+}
+
+cdol_pantheon_blessing_argat_bat_mahlat = {
+	icon = lustmark_positive
+	hostile_scheme_phase_duration_add = major_scheme_phase_duration_bonus_value
+}
+
+cdol_pantheon_blessing_eisheth_zenunim = {
+	icon = lustmark_positive
+	lifestyle_prostitute_xp_gain_mult = 0.2 # This is honestly functionally useless.
+	monthly_influence = 0.05
+}
+
+cdol_pantheon_blessing_tanin_iver = {
+	icon = lustmark_positive
+	archer_cavalry_max_size_add = 1
+	light_cavalry_max_size_add = 1
+	heavy_cavalry_max_size_add = 1
+}
+
+# I have reasons. Bad reasons, but you can blame early rabbis for it.
+cdol_pantheon_blessing_lustful_eve = {
+	icon = lustmark_positive
+	fertility = 0.3 # it's fucking fertility lol it can be overtuned I don't think anyone minds
+}
+
+cdol_pantheon_blessing_cheri = {
+	icon = lustmark_positive
+	tourney_participant_xp_gain_mult = 0.1
+	attraction_opinion = 5
+}
+
+cdol_pantheon_blessing_lady_lyske = { # hey that's me!
+	icon = lustmark_positive
+	# I guess technically I'm the architect of the Autervelt so this technically counts?
+	build_speed = -0.05
+	build_gold_cost = -0.05
+}
+
+# "Synergy" blessings achieved by specific combinations of pantheon worship
+
+cdol_pantheon_blessing_lustborne_synergy = {
+	icon = lustmark_positive
+	diplomacy = 1
+	martial = 1
+	stewardship = 1
+	intrigue = 1
+	learning = 1
+	prowess_no_portrait = 1
+}
+
+cdol_pantheon_blessing_gaelic_synergy = {
+	icon = gaelic_positive
+	character_capital_county_monthly_prosperity_growth_add = 0.2
+}
+
+cdol_pantheon_blessing_pangallic_synergy = {
+	icon = gallic_positive
+	plains_prosperity_growth_factor = 0.1
+}
+
+cdol_pantheon_blessing_brythonic_synergy = {
+	icon = brythonic_positive
+	knight_effectiveness_mult = 0.1
+}
+
+cdol_pantheon_blessing_hellenic_synergy = {
+	icon = hellenic_positive
+	mountains_construction_gold_cost = -0.05
+	hills_construction_gold_cost = -0.05
+}
+
+cdol_pantheon_blessing_roman_synergy = {
+	icon = roman_positive
+	popular_opinion_add = 10
+}
+
+cdol_pantheon_blessing_norse2_synergy = {
+	icon = norse_positive
+	attacker_advantage = 8
+}
+
+cdol_pantheon_blessing_norse_synergy = {
+	icon = norse_positive
+	raid_speed = 0.15
+}
+
+cdol_pantheon_blessing_finnic_synergy = {
+	icon = finnic_positive
+	winter_movement_speed = 0.15
+	winter_advantage = 5
+}
+
+cdol_pantheon_blessing_slavic_synergy = {
+	icon = slavic_common_positive
+	supply_limit_mult = 0.05
+}
+
+cdol_pantheon_blessing_baltic_synergy = {
+	icon = baltic_positive
+	forest_advantage = 8
+}
+
+cdol_pantheon_blessing_tengri_synergy = {
+	icon = tengri_positive
+	light_cavalry_damage_mult = 0.05
+	archer_cavalry_damage_mult = 0.05
+	heavy_cavalry_damage_mult = 0.05
+}
+
+cdol_pantheon_blessing_christianity_synergy = {
+	icon = christianity_positive
+	levy_reinforcement_rate_same_faith = 0.1
+}
+
+cdol_pantheon_blessing_four_evangelists_synergy = {
+	icon = christianity_positive
+	learning = 1
+}
+
+cdol_pantheon_blessing_judaism_synergy = {
+	icon = judaism_positive
+	monthly_learning_lifestyle_xp_gain_mult = 0.1
+}
+
+cdol_pantheon_blessing_zoroastrian_synergy = {
+	icon = zoroastrian_positive
+	desert_mountains_prosperity_growth_factor = 0.04
+	desert_prosperity_growth_factor = 0.04
+	drylands_prosperity_growth_factor = 0.04
+}
+
+cdol_pantheon_blessing_jain_synergy = {
+	icon = jain_positive
+	learning = 1
+}
+
+cdol_pantheon_blessing_hinduism_synergy = {
+	icon = hinduism_positive
+	tolerance_advantage_mod = 8
+}
+
+cdol_pantheon_blessing_theravada_synergy = {
+	icon = theravada_positive
+	same_faith_opinion = 10
+}
+
+cdol_pantheon_blessing_mahayana_synergy = {
+	icon = mahayana_positive
+	different_faith_opinion = 10
+}
+
+cdol_pantheon_blessing_kushite_synergy = {
+	icon = kushite_positive
+	drylands_advantage = 8
+}
+
+cdol_pantheon_blessing_yoruba_synergy = {
+	icon = yoruba_positive
+	levy_reinforcement_rate_same_faith = 0.1
+}
+
+cdol_pantheon_blessing_egypt_synergy = {
+	icon = egypt_positive
+	legitimacy_gain_mult = 0.06
+}
+
+cdol_pantheon_blessing_khemenyu_synergy = {
+	icon = egypt_positive
+	stewardship = 1
+}
+
+cdol_pantheon_blessing_pesedjet_synergy = {
+	icon = egypt_positive
+	diplomacy = 1
+}
+
+cdol_pantheon_blessing_ptolemy_synergy = {
+	icon = egypt_positive
+	vassal_limit = 5
+}
+
+cdol_pantheon_blessing_cn_bedchamber_arts = {
+	icon = chinese_positive
+	max_personal_schemes_add = 1
+	max_seduce_schemes_add = 1
+}
+
+cdol_pantheon_blessing_cn_synergy = {
+	icon = chinese_positive
+	stress_loss_mult = 0.05
+	stress_gain_mult = -0.05
+}
+
+cdol_pantheon_blessing_jp_synergy = {
+	icon = japanese_positive
+	buddhism_religion_opinion = 5
+	shintoism_religion_opinion = 5
+}
+
+cdol_pantheon_blessing_arabic_synergy = {
+	icon = arabic_pagan_positive
+	same_faith_opinion = 5
+	tolerance_advantage_mod = 5
+}
+
+cdol_pantheon_blessing_koreanic_synergy = {
+	# General Koreanic 
+	icon = koreanic_positive	
+	same_faith_opinion = 10
+}
+
+# The Gasin
+cdol_pantheon_blessing_koreanic_synergy_2 = {
+	icon = koreanic_positive	
+	stewardship = 1
+}
+
+cdol_pantheon_blessing_syncretic_synergy = {
+	icon = wildcard_positive
+	general_opinion = 5
+}

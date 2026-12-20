@@ -1,0 +1,157 @@
+﻿# Picks out the event for a participant in a default feast
+cdol_feast_new_event_selection = {
+	random_on_action = {
+		3 = cdol_slimmed_feast_default_event_selection
+		3 = feast_default_host_event_selection
+	}
+}
+
+cdol_slimmed_feast_default_event_selection = { # Trimmed down feast events for the short socializing bit
+	random_events = {
+		# Intent Events
+		100 = feast_default.2002 #You are the target of someone elses seduce scheme
+		200 = feast_events_ewan.0801	# A Pleasing Atmosphere - Sit back and enjoy the vibes.
+		#Self-triggered events
+		100 = feast_default.2003 #I or they are a befriend target and we share traits
+		100 = legend_spread_events.8150 # How did you get those scars?
+		50 = feast_default.2006 #I am targeted by someone elses befriend or seduce intent
+		10 = feast_default.1001 #A guest is impressed with your high learning
+		10 = feast_default.1002 #You get grumpy because the food is late
+		10 = feast_default.1003 #Someone is "impressed" with your high learning
+		10 = feast_default.1004 #You enjoy the magnificent food
+		10 = feast_default.1005 #Shy: You're having a hard time socializing
+		30 = feast_default.1006 #Reveler is in their element
+		1 = feast_default.1008 #You reveal a secret about yourself
+		1 = feast_default.1009 #You reveal a secret about someone else
+		5 = feast_default.1010 #Promise someone a favor
+		5 = feast_default.1016 #Steal a trinket, maybe get a witness
+		5 = feast_default.1020 #Dislike host, deface a displayed Court Artifact
+		10 = feast_default.1030 #Minstrel performs a song about your acclaimed knights
+		20 = feast_default.6501 #Someone says something with a lewd double-meaning
+		#Target-triggered events
+		40 = feast_default.2002 #Someone sends you a secret love letter
+		10 = feast_default.2003 #Bond with someone you have traits in common with
+		20 = feast_default.2006 #Someone has a befriend/seduce scheme against you
+		40 = feast_default.2007 #Two lovers are exposed
+		20 = feast_default.2008 #Lustful secret homosexual discovered with a servant
+		1 = feast_default.2009 #Learn a secret about someone else
+		1 = feast_default.2010 #Learn a secret about someone else from a third party
+		5 = feast_default.2011 #Someone makes grand promises to you
+		40 = feast_default.2013 #Guest tries butter up to shared liege
+		20 = feast_default.6111 #A guest rambles on and on
+		20 = feast_default.6101 #Guest is having a hard time socializing
+		#Relation events
+		20 = feast_default.3001 #Have a good time with a friend
+		20 = feast_default.3002 #A chance to exchange "kisses" with a Lover
+		5 = feast_default.3096 #Soiree with another attendee
+		#Host-triggered events
+		20 = feast_default.5001 #Host's high Dread causes you Stress
+		20 = feast_default.5002 #Host is lunatic
+		20 = feast_default.5003 #Host is sadistic
+		20 = feast_default.5004 #Host is a reveler
+		#Admin gov events
+		50 = ep3_powerful_families.8080
+		50 = ep3_powerful_families.8090
+		50 = ep3_powerful_families.8100
+	}
+}
+
+cdol_slimmed_feast_default_host_event_selection = { #Picks out the event for the host of a default feast
+	trigger = {
+		exists = scope:activity
+	}
+	random_events = {
+		#General events also applicable to the Host
+		10 = feast_default.1001 #A guest is impressed with your high learning
+		10 = feast_default.1003 #Someone is "impressed" with your high learning
+		20 = feast_default.1005 #You're having a hard time socializing
+		30 = feast_default.1006 #Reveler is in their element
+		1 = feast_default.1008 #You reveal a secret about yourself
+		1 = feast_default.1009 #You reveal a secret about someone else
+		5 = feast_default.1010 #Promise someone a favor
+		1 = feast_default.1011 #You get drunk and kill someone
+		10 = feast_default.1030 #Minstrel performs a song about your acclaimed knights
+		10 = feast_default.2002 #Someone sends you a secret love letter
+		10 = feast_default.2003 #Bond with someone you have traits in common with
+		10 = feast_default.2005 #Someone throws up on you
+		20 = feast_default.2006 #Someone has a befriend scheme against you
+		20 = feast_default.2007 #Two lovers are exposed
+		5 = feast_default.2008 #Lustful secret homosexual discovered with a servant
+		5 = feast_default.2009 #Learn a secret about someone else
+		5 = feast_default.2010 #Learn a secret about someone else from a third party
+		5 = feast_default.2011 #Someone makes grand promises to you
+		20 = feast_default.3001 #Have a good time with a friend
+		20 = feast_default.3002 #A chance to exchange "kisses" with a Lover
+		5 = feast_default.3096 #Soiree with an attendee
+		20 = feast_default.6101 #Guest is having a hard time socializing
+		50 = feast_default.6111 #A guest rambles on and on
+		20 = feast_default.6251 #Chance to become friend or rival
+		20 = feast_default.6501 #Someone says something with a lewd double-meaning
+	}
+}
+
+# Masked orgy - from Intimate Encounters by Siudhne
+ie_orgy_event_selection = {
+	trigger = {
+		exists = scope:activity
+	}
+	random_events = {
+		200 = cdol_grand_debauch_masked.2000 # Random orgy event
+		100 = cdol_grand_debauch_masked.2001 # Revelation
+	}
+}
+
+# Regular ass orgy - from Carnalitas Damnatio by Dagalus
+## (We don't need the startup on_actions)
+dag_cdo_orgy_event_selection = {
+	trigger = {
+		exists = scope:activity
+	}
+	random_events = {
+		100 = cdol_grand_debauch_regular.1001	# Sleep with someone (regular)
+		100 = cdol_grand_debauch_regular.1002	# Sleep with someone (spouse/lover -> soulmate)
+		100 = cdol_grand_debauch_regular.1003	# Sleep with someone (soulmate)
+		100 = cdol_grand_debauch_regular.1004	# Sleep with someone (new guest)
+
+		100 = cdol_grand_debauch_regular.1006	# Threesome (regular)
+
+		100 = cdol_grand_debauch_regular.2001 	# Blowjob Competition
+		100 = cdol_grand_debauch_regular.2002	# A Disobedient Slave
+		100 = cdol_grand_debauch_regular.2008	# Demanding Service
+		100 = cdol_grand_debauch_regular.2009	# Three is a crowd
+		100 = cdol_grand_debauch_regular.2010	# Marital Troubles
+		
+		100 = cdol_grand_debauch_regular.3000	# AI guest wants to fuck the player
+
+		#From now on, let's stop putting any fucking test events in this file so we don't keep uploading the mod pointing to events that do not exist.
+	}
+	#fallback = dag_cdo_orgy_fallback
+}
+
+#~Sub Events
+dag_cdo_orgy_event_3000_event_selection = {
+	random_events = {
+		#delay = { days = { 1 7 } }
+		100 = cdol_grand_debauch_regular.3001	# Reverse Sleep with someone (regular)
+		100 = cdol_grand_debauch_regular.3002	# Reverse Sleep with someone (anal)
+		100 = cdol_grand_debauch_regular.3006	# Reverse Sleep with someone (watersports)
+	}
+}
+
+# dag_cdo_orgy_fallback = {
+	# events = {
+		# dag_cdo_orgy.9999
+	# }
+# }
+
+#~Call after creating any new character inside an orgy event
+dag_cdo_orgy_character_initialization_pulse = {
+	effect = {
+		# dag_cdo_orgy_attire_effect = yes
+		root = { add_to_activity = scope:activity }
+		# scope:activity = {
+			# invite_character_to_activity = root
+			# accept_invitation_for_character = root
+		# }
+	}
+}

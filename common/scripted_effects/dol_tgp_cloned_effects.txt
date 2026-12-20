@@ -1,0 +1,24 @@
+﻿# OVERRIDE
+
+dol_tgp_create_house_bloc_effect = {
+	save_scope_as = bloc_creator
+	save_scope_value_as = {
+		name = type
+		value = flag:$TYPE$
+	}
+	custom_description = {
+		text = create_house_bloc_effect
+		subject = scope:bloc_creator.house_head
+		house_head = {
+			create_confederation = {
+				name = CONFEDERATION_HOUSE_NAME
+				type = confederation_type:house_bloc_$TYPE$
+				leader = house
+			}
+		}
+		house_confederation ?= {
+			save_scope_as = bloc
+			set_coa = scope:bloc_creator
+		}
+	}
+}

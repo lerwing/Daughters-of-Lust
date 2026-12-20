@@ -1,0 +1,49 @@
+﻿cdol_no_cambion_under_command = {
+	first = cdol_no_cambion_under_command
+}
+
+cdol_gui_sexual_power_tooltip = {
+	global = cdol_gui_sexual_power_tooltip
+}
+
+dol_shambhala_hegemony_war_on_success = {
+	global = dol_shambhala_hegemony_war_on_success
+	first = dol_shambhala_hegemony_war_on_success
+	third = dol_shambhala_hegemony_war_on_success
+}
+
+dol_shambhala_hegemony_war_on_failure = {
+	global = dol_shambhala_hegemony_war_on_failure
+	first = dol_shambhala_hegemony_war_on_failure
+	third = dol_shambhala_hegemony_war_on_failure
+}
+
+dol_colonization_change_progress_in_colony_effect = {
+	first_past = COLONY_GAINED_PROGRESS_EFFECT
+	first_past_neg = COLONY_LOST_PROGRESS_EFFECT
+	third_past = COLONY_GAINED_PROGRESS_EFFECT
+	third_past_neg = COLONY_LOST_PROGRESS_EFFECT
+	global_past = COLONY_GAINED_PROGRESS_EFFECT
+	global_past_neg = COLONY_LOST_PROGRESS_EFFECT
+	first = COLONY_GAIN_PROGRESS_EFFECT
+	first_neg = COLONY_LOSE_PROGRESS_EFFECT
+	third = COLONY_GAIN_PROGRESS_EFFECT
+	third_neg = COLONY_LOSE_PROGRESS_EFFECT
+	global = COLONY_GAIN_PROGRESS_EFFECT
+	global_neg = COLONY_LOSE_PROGRESS_EFFECT
+}
+
+dol_colonization_change_monthly_progress_in_colony_effect = {
+	first_past = COLONY_GAINED_MONTHLY_PROGRESS_EFFECT
+	first_past_neg = COLONY_LOST_MONTHLY_PROGRESS_EFFECT
+	third_past = COLONY_GAINED_MONTHLY_PROGRESS_EFFECT
+	third_past_neg = COLONY_LOST_MONTHLY_PROGRESS_EFFECT
+	global_past = COLONY_GAINED_MONTHLY_PROGRESS_EFFECT
+	global_past_neg = COLONY_LOST_MONTHLY_PROGRESS_EFFECT
+	first = COLONY_GAIN_MONTHLY_PROGRESS_EFFECT
+	first_neg = COLONY_LOSE_MONTHLY_PROGRESS_EFFECT
+	third = COLONY_GAIN_MONTHLY_PROGRESS_EFFECT
+	third_neg = COLONY_LOSE_MONTHLY_PROGRESS_EFFECT
+	global = COLONY_GAIN_MONTHLY_PROGRESS_EFFECT
+	global_neg = COLONY_LOSE_MONTHLY_PROGRESS_EFFECT
+}

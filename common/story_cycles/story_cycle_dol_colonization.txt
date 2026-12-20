@@ -1,0 +1,416 @@
+﻿story_cycle_dol_colonization = { # Colonization story cycle
+	visible = yes
+	icon = {
+		reference = "gfx/interface/icons/court_position_task_types/antiquarian_court_position_task_scout_for_artifacts.dds"
+	}
+
+	background = {
+		reference = "gfx/interface/illustrations/event_story/dol_ntls_fox_revelation.dds"
+	}
+
+	visualization = {
+		custom_string_key = "DOL_COLONIZATION_CUSTOM"
+		traits = {
+		}
+		modifiers = {
+		}
+		decisions = {
+		}
+		tug_of_war_counter = {
+			label = "DOL_COLONIZATION_PROGRESS"
+			variable_name = "colonization_progress"
+			tooltip = DOL_COLONIZATION_PROGRESS_COUNTER_TOOLTIP
+			min_label = DOL_COLONIZATION_PROGRESS_MIN_LABEL
+			max_label = DOL_COLONIZATION_PROGRESS_MAX_LABEL
+			min = -10
+			max = 100
+		}
+	}
+	on_setup = {
+		set_variable = {
+			name = colonization_progress
+			value = 0
+		}
+		set_variable = {
+			name = date_start
+			value = current_date
+		}
+		set_variable = {
+			name = year_start
+			value = current_year
+		}
+		set_variable = {
+			name = month_start
+			value = current_month
+		}
+		set_variable = {
+			name = day_start
+			value = current_day
+		}
+		set_variable = {
+			name = county_being_colonized
+			value = story_owner.var:colonization_target
+		}
+		if = {
+			limit = { exists = story_owner.var:provisions_conversion }
+			change_variable = {
+				name = colonization_progress
+				add = {
+					value = story_owner.var:provisions_conversion
+					divide = 100
+					max = 50
+				}
+			}
+			story_owner = { remove_variable = provisions_conversion }
+		}
+
+		story_owner = {
+			var:colonization_target = {
+				set_variable = {
+					name = colonization_story
+					value = root
+				}
+			}
+			remove_variable = colonization_target
+		}
+	}
+
+	on_end = {
+		var:county_being_colonized ?= { remove_variable = colonization_story }
+	}
+
+	on_owner_death = {
+
+	}
+
+	effect_group = { # Update story ownership
+		days = 30
+
+		trigger = { var:county_being_colonized.holder = { NOT = { this = scope:story.story_owner } } }
+
+		first_valid = {
+			triggered_effect = { # Colony has been lost to another playable character
+				trigger = { always = yes }
+				effect = {
+					story_owner = { save_scope_as = old_holder }
+					var:county_being_colonized = {
+						save_scope_as = target
+						holder = { save_scope_as = new_holder }
+					}
+					if = { # Lost to a vassal
+						limit = { scope:new_holder = { is_vassal_of = scope:story.story_owner } }
+						story_owner = {
+							send_interface_toast = {
+								title = dol_abandon_colony_lost_vassal_title
+								left_icon = scope:target
+								right_icon = scope:new_holder
+								custom_tooltip = dol_abandon_colony_lost_vassal_tt
+							}
+						}
+					}
+					else = { # Lost to another ruler
+						story_owner = {
+							send_interface_toast = {
+								title = dol_abandon_colony_lost_title
+								left_icon = scope:target
+								right_icon = scope:new_holder
+								custom_tooltip = dol_abandon_colony_lost_tt
+							}
+						}
+					}
+					scope:new_holder = {
+						send_interface_toast = {
+							title = dol_abandon_colony_gained_title
+							left_icon = scope:target
+							right_icon = scope:old_holder
+							custom_tooltip = dol_abandon_colony_gained_tt
+						}
+						scope:story = { make_story_owner = prev }
+					}
+				}
+			}
+		}
+	}
+
+	effect_group = { # Colonization progress
+		days = 30
+
+		trigger = { always = yes }
+
+		first_valid = {
+			triggered_effect = { # Calculate colonization progress
+				trigger = { always = yes }
+				effect = {
+					if = {
+					 limit = { scope:story.var:county_being_colonized.title_province = { NOT = { has_holding_type = tribal_holding } } }
+					 scope:story.var:county_being_colonized = {
+					 	title_province = { set_holding_type = tribal_holding }
+						every_county_province ?= {
+							limit = {
+								has_holding = yes
+								is_county_capital = no
+							}
+							remove_holding = yes
+						}
+					 }
+					 # refund the gold for feudalising
+					 scope:story_owner = { add_gold = 200 }
+					}
+					if = { # Instant Colonization cheat
+						limit = { story_owner = { has_character_flag = instant_colony_cheat } }
+						change_variable = {
+							name = colonization_progress
+							add = 1000
+						}
+					}
+					else = {
+						change_variable = {
+							name = colonization_progress
+							add = var:county_being_colonized.dol_monthly_colonization_progress_value
+						}
+						if = {
+							limit = { var:colonization_progress <= -100 }
+							set_variable = {
+								name = colonization_progress
+								value = -100
+							}
+						}
+					}
+					if = { # End colonization
+						limit = { var:colonization_progress >= 100 }
+						var:county_being_colonized = { save_scope_as = target }
+						story_owner = {
+							send_interface_toast = {
+								title = dol_colonization_completed_title
+								left_icon = scope:target
+								scope:story.var:county_being_colonized = {
+									add_county_modifier = {
+										modifier = dol_wasteland_successful_colony_modifier
+										years = 20
+									}
+									random_list = {
+										50 = {
+											modifier = {
+												has_county_modifier = dol_wasteland_afterquake_level_2_modifier
+												add = -5
+											}
+											modifier = {
+												has_county_modifier = dol_wasteland_afterquake_level_3_modifier
+												add = -5
+											}
+											modifier = {
+												has_county_modifier = dol_wasteland_epicenter_modifier
+												add = -5
+											}
+										}
+										50 = {
+											modifier = {
+												has_county_modifier = dol_wasteland_afterquake_level_2_modifier
+												add = 5
+											}
+											modifier = {
+												has_county_modifier = dol_wasteland_afterquake_level_3_modifier
+												add = 5
+											}
+											modifier = {
+												has_county_modifier = dol_wasteland_epicenter_modifier
+												add = 5
+											}
+											random_list = {
+												60 = { add_county_modifier = dol_wasteland_lust_embers }
+												25 = { add_county_modifier = dol_wasteland_lust_embers_2 }
+												10 = { add_county_modifier = dol_wasteland_lust_embers_percent }
+												5 = { add_county_modifier = dol_wasteland_lust_embers_percent_2 }
+											}
+										}
+									}
+									change_prosperity_progress_with_overflow = scope:story.var:county_being_colonized.dol_colony_completion_dev_gain
+									change_county_control = scope:story.var:county_being_colonized.dol_colony_completion_control_gain
+									hidden_effect = {
+										remove_county_modifier = dol_wasteland_county_modifier
+										remove_county_modifier = dol_wasteland_afterquake_level_1_modifier
+										remove_county_modifier = dol_wasteland_afterquake_level_2_modifier
+										remove_county_modifier = dol_wasteland_afterquake_level_3_modifier
+										remove_county_modifier = dol_wasteland_epicenter_modifier
+										remove_county_modifier = dol_wasteland_colony_in_progress_modifier
+
+										# Nuke the ten million temp variables we set up
+										remove_variable = former_culture
+										remove_variable = former_faith
+										remove_variable = former_development
+										remove_variable = dol_colonization_0002_control
+										remove_variable = dol_colonization_0002_expel
+										remove_variable = slaughtered_former_inhabitants
+										remove_variable = autonomy_granted
+										remove_variable = former_pops_integrated
+										remove_variable = slaughtered_former_inhabitants
+									}
+									title_province = { set_holding_type = castle_holding }
+								}
+							}
+						}
+						end_story = yes
+					}
+					else_if = { # The colony has recovered
+						limit = {
+							var:colonization_progress >= 0
+							exists = var:failing_colony
+						}
+						remove_variable = failing_colony
+						scope:story.var:county_being_colonized = { 
+							remove_county_modifier = dol_wasteland_failed_colony_modifier
+						}
+						if = {
+							limit = { exists = var:grace_period }
+							remove_variable = grace_period
+						}
+					}
+					else_if = { # The colony has failed
+						limit = {
+							var:colonization_progress < 0
+							exists = var:failing_colony
+							NOT = { exists = var:grace_period }
+						}
+						var:county_being_colonized = { 
+							save_scope_as = target 
+							add_county_modifier = dol_wasteland_failed_colony_modifier
+							remove_county_modifier = dol_wasteland_colony_in_progress_modifier
+						}
+						# spawn_ruin = { COUNTY = scope:target }
+						story_owner = {
+							send_interface_toast = {
+								title = dol_abandon_colony_failed_title
+								left_icon = scope:target
+								# custom_tooltip = dol_abandon_colony_failed_tt
+								scope:target = { 
+									show_as_tooltip = { add_county_modifier = dol_wasteland_failed_colony_modifier } 
+								}
+								# Maybe trim down a bit, but essentially what it is 
+								# dol_spawn_ruin = { COUNTY = scope:target }
+								hidden_effect = {
+									if = {
+										limit = {
+											any_living_character = {
+												is_ai = yes
+												highest_held_title_tier < tier_county
+												has_variable = wasteland_ruler
+												current_location.kingdom = scope:target.kingdom
+											}
+										}
+										random_living_character = {
+											limit = {
+												is_ai = yes
+												highest_held_title_tier < tier_county
+												has_variable = wasteland_ruler
+												current_location.kingdom = scope:target.kingdom
+											}
+											save_scope_as = ruin
+										}
+									}
+									else = {
+										create_character = {
+											template = dol_ruin_template
+											location = scope:story.var:county_being_colonized.title_province
+											save_scope_as = ruin
+											dynasty_house = house:dol_wasteland
+										}
+										scope:ruin = { set_variable = wasteland_ruler }
+									}
+									if = {
+										limit = { NOT = { exists = scope:story.var:county_being_colonized.kingdom.var:kingdom_wasteland_title.holder } }
+										scope:ruin = { 
+											get_title = global_var:wasteland_utility_empire
+											get_title = scope:target
+											destroy_title = global_var:wasteland_utility_empire
+											every_ruler ?= {
+												limit = {
+													in_diplomatic_range = prev 
+													NOT = { has_truce = prev }
+													this != prev
+												}
+												add_to_list = diplo_range_rulers
+											}
+											every_in_list = {
+												list = diplo_range_rulers
+												add_truce_both_ways = {
+													character = scope:ruin
+													years = 999
+													name = wasteland_truce
+												}
+											}
+											set_variable = wasteland_ruler
+											every_courtier_or_guest = {
+												limit = { is_diarch = no }
+												silent_disappearance_effect = yes
+											}
+											scope:ruin ?= { change_government = tribal_government }
+											get_title = scope:story.var:county_being_colonized.kingdom.var:kingdom_wasteland_title 
+											create_title_and_vassal_change = {
+												type = independency
+												save_scope_as = change
+											}
+											change_liege_or_become_independent = {
+												CHANGE = scope:change
+												VASSAL = this
+											}
+											resolve_title_and_vassal_change = scope:change
+										}
+									}
+									else = { scope:target.kingdom.var:kingdom_wasteland_title.holder = { get_title = scope:target } }
+								}
+							}
+						}
+						end_story = yes
+					}
+					else_if = { # The colony is at the risk of failure
+						limit = {
+							var:colonization_progress < 0
+							NOT = { exists = var:failing_colony }
+						}
+						var:county_being_colonized = { 
+							save_scope_as = target 
+						}
+						set_variable = failing_colony
+						set_variable = {
+							name = grace_period
+							days = 720
+						}
+						story_owner = {
+							send_interface_toast = {
+								title = dol_colony_risks_failing
+								left_icon = scope:target
+								custom_tooltip = dol_colony_risks_failing_tt
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	effect_group = { # Random ongoing events
+		days = { 365 720 }
+
+		trigger = { var:county_being_colonized = { NOT = { has_variable = colonization_cooldown } } }
+
+		first_valid = {
+			triggered_effect = {
+				trigger = { always = yes }
+				effect = {
+					var:county_being_colonized = {
+						save_scope_as = colony
+						set_variable = {
+							name = colonization_cooldown
+							years = 2
+						}
+						title_province = { save_scope_as = background_wilderness_scope }
+					}
+					story_owner = { 
+						save_scope_as = colony_owner
+						trigger_event = { on_action = dol_colonization_random_pool_on_action } 
+					}
+				}
+			}
+		}
+	}
+}

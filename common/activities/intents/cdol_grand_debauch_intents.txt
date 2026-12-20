@@ -1,0 +1,38 @@
+﻿cdol_revel_intent = {
+	icon = romance_intent
+
+	auto_complete = yes
+
+	on_invalidated = { trigger_event = activity_system.0090 }
+
+	ai_will_do = {
+		value = stress
+	}
+
+	scripted_animation = {
+		animation = flirtation
+	}
+}
+
+# Doesn't fundamentally do anything different - out for now
+# cdol_harvest_intent = {
+	# icon = worship_devil_intent
+# 	
+	# auto_complete = yes
+	# is_valid = {
+		# cdol_is_succubus_trigger = yes
+	# }
+# 	
+	# is_shown = {
+		# cdol_is_succubus_trigger = yes
+	# }	
+	# on_invalidated = { trigger_event = activity_system.0090 }
+# 
+	# ai_will_do = {
+		# value = 100
+	# }
+# 
+	# scripted_animation = {
+		# animation = scheme
+	# }
+# }

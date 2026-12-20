@@ -1,0 +1,264 @@
+﻿dol_pod_tails = {
+	interface_position = 7
+	usage = both
+	fallback = POD_no_tail_accessory
+
+	POD_no_tail_accessory = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = DOL_POD_tail_accessory
+				template = default_tail
+				value = 1.0
+			}
+		}
+		weight = {
+			base = 1
+		}
+	}
+
+	POD_fox_tail_accessory = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = DOL_POD_tail_accessory
+				template = foxtail
+				value = 0.05
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 9000
+				dol_ntls_is_fox_spirit_trigger = yes
+				OR = {
+					has_trait = dol_ntls_fox_spirit
+					has_character_flag = cdol_show_succubus_revealed_portrait
+				}
+				NOT = { has_character_flag = fox_features_suppressed }
+				var:dol_ntls_fox_tails_unlocked ?= 1
+			}
+		}
+	}
+
+	POD_fox_tail_2_accessory = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = DOL_POD_tail_accessory
+				template = foxtail
+				value = 0.15
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 9000
+				dol_ntls_is_fox_spirit_trigger = yes
+				OR = {
+					has_trait = dol_ntls_fox_spirit
+					has_character_flag = cdol_show_succubus_revealed_portrait
+				}
+				NOT = { has_character_flag = fox_features_suppressed }
+				var:dol_ntls_fox_tails_unlocked ?= 2
+			}
+		}
+	}
+
+	POD_fox_tail_3_accessory = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = DOL_POD_tail_accessory
+				template = foxtail
+				value = 0.25
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 9000
+				dol_ntls_is_fox_spirit_trigger = yes
+				OR = {
+					has_trait = dol_ntls_fox_spirit
+					has_character_flag = cdol_show_succubus_revealed_portrait
+				}
+				NOT = { has_character_flag = fox_features_suppressed }
+				var:dol_ntls_fox_tails_unlocked ?= 3
+			}
+		}
+	}
+
+	POD_fox_tail_4_accessory = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = DOL_POD_tail_accessory
+				template = foxtail
+				value = 0.35
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 9000
+				dol_ntls_is_fox_spirit_trigger = yes
+				OR = {
+					has_trait = dol_ntls_fox_spirit
+					has_character_flag = cdol_show_succubus_revealed_portrait
+				}
+				NOT = { has_character_flag = fox_features_suppressed }
+				var:dol_ntls_fox_tails_unlocked ?= 4
+			}
+		}
+	}
+	
+	POD_fox_tail_5_accessory = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = DOL_POD_tail_accessory
+				template = foxtail
+				value = 0.45
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 9000
+				dol_ntls_is_fox_spirit_trigger = yes
+				OR = {
+					has_trait = dol_ntls_fox_spirit
+					has_character_flag = cdol_show_succubus_revealed_portrait
+				}
+				NOT = { has_character_flag = fox_features_suppressed }
+				var:dol_ntls_fox_tails_unlocked ?= 5
+			}
+		}
+	}
+
+	POD_fox_tail_6_accessory = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = DOL_POD_tail_accessory
+				template = foxtail
+				value = 0.60
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 9000
+				dol_ntls_is_fox_spirit_trigger = yes
+				OR = {
+					has_trait = dol_ntls_fox_spirit
+					has_character_flag = cdol_show_succubus_revealed_portrait
+				}
+				NOT = { has_character_flag = fox_features_suppressed }
+				var:dol_ntls_fox_tails_unlocked ?= 6
+			}
+		}
+	}
+
+	POD_fox_tail_7_accessory = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = DOL_POD_tail_accessory
+				template = foxtail
+				value = 0.75
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 9000
+				dol_ntls_is_fox_spirit_trigger = yes
+				OR = {
+					has_trait = dol_ntls_fox_spirit
+					has_character_flag = cdol_show_succubus_revealed_portrait
+				}
+				NOT = { has_character_flag = fox_features_suppressed }
+				var:dol_ntls_fox_tails_unlocked ?= 7
+			}
+		}
+	}
+
+	POD_fox_tail_8_accessory = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = DOL_POD_tail_accessory
+				template = foxtail
+				value = 0.85
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 9000
+				dol_ntls_is_fox_spirit_trigger = yes
+				OR = {
+					has_trait = dol_ntls_fox_spirit
+					has_character_flag = cdol_show_succubus_revealed_portrait
+				}
+				NOT = { has_character_flag = fox_features_suppressed }
+				var:dol_ntls_fox_tails_unlocked ?= 8
+			}
+		}
+	}
+
+	POD_fox_tail_9_accessory = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = DOL_POD_tail_accessory
+				template = foxtail
+				value = 1.0
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 9000
+				dol_ntls_is_fox_spirit_trigger = yes
+				OR = {
+					has_trait = dol_ntls_fox_spirit
+					has_character_flag = cdol_show_succubus_revealed_portrait
+				}
+				NOT = { has_character_flag = fox_features_suppressed }
+				var:dol_ntls_fox_tails_unlocked ?= 9
+			}
+		}
+	}
+
+	# Strictly speaking, this one is from Warcraft.
+	succubus_tail_accessory = {
+		dna_modifiers = {		
+			accessory = {
+				mode = add		
+				gene = DOL_POD_tail_accessory
+				template = succubus_tail
+				value = 1.0
+			}
+		}
+		
+		weight = {
+			base = 0
+			
+			modifier = {
+				add = 200
+				cdol_show_succubus_revealed_portrait_trigger = yes
+				is_ai = yes
+			}
+
+			modifier = { 
+				add = 200
+				has_character_flag = cdol_tails_equipped
+				cdol_is_succubus_trigger = yes
+			}
+			
+		}
+	}
+}

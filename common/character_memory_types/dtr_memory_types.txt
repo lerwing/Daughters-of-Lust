@@ -1,0 +1,28 @@
+﻿dtr_transitioned_memory = {
+	categories = { negative }
+	icon = "_default.dds"
+
+	description = {
+		random_valid = {
+			desc = dtr_transitioned_memory_desc
+		}
+	}
+
+	second_perspective_description = {
+		random_valid = {
+			desc = dtr_transitioned_memory_desc_second_perspective
+		}
+	}
+
+	third_perspective_description = {
+		random_valid = {
+			desc = dtr_transitioned_memory_desc_third_perspective
+		}
+	}
+
+	participants = { succubus }
+
+	duration = {
+		years = memory_default_duration
+	}
+}

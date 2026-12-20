@@ -1,0 +1,176 @@
+﻿# these are checked in order
+
+cdol_succubus_name_succubus_trigger = {
+	OR = {
+		faith = { religion_tag = christianity_religion }
+		faith = { religion_tag = judaism_religion }
+		AND = {	# Lilityadharma and Leananic are all in their separate religion now.
+			faith = { religion_tag = carnd_lilith_religion } 
+			# Khadimists use the Arabic 'qarinah' instead
+			NOT = { faith = faith:cdol_khadimiyya }
+			# NOT = { faith = faith:cdol_lilithachakra }
+			# NOT = { faith = faith:cdol_leananic }
+		}
+		culture_has_central_european_heritage_pillar_trigger = yes
+		culture_has_south_european_heritage_pillar_trigger = yes
+	}
+}
+
+cdol_succubus_name_yakshi_trigger = {
+	OR = {
+		faith = { religion_tag = hinduism_religion }
+		faith = { religion_tag = buddhism_religion }
+		faith = { religion_tag = jainism_religion }
+		faith = faith:cdol_lilithachakra
+		culture = { has_cultural_pillar = heritage_dravidian }
+		culture = { has_cultural_pillar = heritage_indo_aryan }
+	}
+}
+
+cdol_succubus_name_qarinah_trigger = {
+	OR = {
+		faith = { religion_tag = islam_religion }
+		faith = faith:cdol_khadimiyya
+		culture = { has_cultural_pillar = heritage_arabic }
+		culture = { has_cultural_pillar = heritage_iranian }
+	}
+}
+
+cdol_succubus_name_leannan_sidhe_trigger = {
+	OR = {
+		culture = { has_cultural_pillar = heritage_brythonic }
+		culture = { has_cultural_pillar = heritage_goidelic }
+		faith = faith:cdol_leananic
+	}
+}
+
+cdol_succubus_name_liderc_trigger = {
+	culture = { has_cultural_pillar = heritage_magyar }
+}
+
+cdol_succubus_name_baobhan_sith_trigger = {
+	OR = {
+		culture = culture:pictish	
+		culture = culture:gaelic
+		culture = culture:scottish
+	}
+	OR = { # Scottish highlands
+		capital_county = {
+			OR = {
+				title:d_moray = {
+					is_de_jure_liege_or_above_target = prev
+				}
+				title:d_western_isles = {
+					is_de_jure_liege_or_above_target = prev
+				}							
+			}
+		}
+		has_primary_title = title:d_moray
+		has_primary_title = title:d_western_isles
+	}
+}
+
+cdol_succubus_name_huldra_trigger = {
+	culture = { has_cultural_pillar = heritage_north_germanic }
+}
+
+cdol_succubus_name_ulda_trigger = {
+	culture = { 
+		OR = {
+			has_cultural_pillar = heritage_north_germanic
+			has_cultural_pillar = heritage_balto_finnic
+		}
+		has_cultural_pillar = language_sami 	
+	}
+}
+
+cdol_succubus_positive_description_angel_trigger = {
+	OR = {
+		faith.religion = { is_in_family = rf_abrahamic }
+		AND = {	
+			faith = { religion_tag = carnd_lilith_religion } 
+			NOT = { faith = faith:cdol_lilithachakra }
+			NOT = { faith = faith:cdol_leananic }
+		}		
+		faith = { religion_tag = zoroastrianism_religion }
+	}
+}
+
+cdol_cambion_name_nephilim_trigger = {
+	OR = {
+		faith = { religion_tag = judaism_religion }
+		culture = { has_cultural_pillar = heritage_israelite }
+	}
+	has_trait = giant
+}
+
+cdol_cambion_name_wisselkind_trigger = { # For Dutch specifically
+	culture = { has_cultural_pillar = language_dutch }
+}
+
+cdol_cambion_name_wechselkind_trigger = { 
+	culture = { has_cultural_pillar = heritage_central_germanic }
+}
+
+cdol_cambion_name_dhampir_trigger = { # Albanian
+	culture = culture:albanian
+	OR = {
+		capital_county = {
+			title:d_dyrrachion = {
+				is_de_jure_liege_or_above_target = prev
+			}
+		}
+		has_primary_title = title:d_dyrrachion
+	}
+}
+
+cdol_cambion_name_xanin_trigger = { # Asturian
+	culture = culture:asturleonese
+	OR = {
+		capital_county = {
+			title:d_asturias = {
+				is_de_jure_liege_or_above_target = prev
+			}
+		}
+		has_primary_title = title:d_asturias
+	}
+}
+
+
+cdol_succubus_positive_description_bodhisattva_trigger = {
+	OR = {	
+		faith = { religion_tag = buddhism_religion }
+		faith = faith:cdol_lilithachakra
+	}
+}
+
+cdol_succubus_positive_description_kubera_emissary_trigger = {
+	OR = {
+		faith = { religion_tag = hinduism_religion }
+		faith = { religion_tag = jainism_religion }
+		culture = { has_cultural_pillar = heritage_dravidian }
+		culture = { has_cultural_pillar = heritage_indo_aryan }
+		faith = faith:cdol_lilitya_shaktism
+	}
+}
+
+cdol_succubus_positive_description_fairy_trigger = {
+	OR = {
+		culture = { has_cultural_pillar = heritage_brythonic }
+		culture = { has_cultural_pillar = heritage_goidelic }
+		culture = { has_cultural_pillar = heritage_west_germanic }
+		faith = faith:cdol_leananic
+	}
+}
+
+cdol_succubus_positive_description_wild_maiden_trigger = {
+	OR = {
+		culture = { has_cultural_pillar = heritage_volga_finnic }
+		culture = { has_cultural_pillar = heritage_east_slavic }
+		culture = { has_cultural_pillar = heritage_baltic }
+		culture = { has_cultural_pillar = heritage_ugro_permian }
+		culture = { has_cultural_pillar = heritage_north_germanic }
+		culture = { has_cultural_pillar = heritage_balto_finnic }
+		culture = { has_cultural_pillar = heritage_south_slavic }
+	}
+}

@@ -1,0 +1,183 @@
+﻿dol_wasteland_religion = {
+	religion_details = { family = rf_pagan }
+
+	custom_faith_icons = { # Icons from existing faiths do not show up on the list
+	}
+
+	doctrine = unreformed_faith_doctrine
+
+	localization = {
+		#HighGod
+		HighGodName = shaktism_good_god_kali
+		HighGodName2 = shaktism_good_god_kali_2
+		HighGodNamePossessive = shaktism_good_god_kali_possessive
+		HighGodNameSheHe = CHARACTER_SHEHE_SHE
+		HighGodHerselfHimself = CHARACTER_HERSELF
+		HighGodHerHis = CHARACTER_HERHIS_HER
+		HighGodNameAlternate = hinduism_high_god_name_alternate
+		HighGodNameAlternatePossessive = hinduism_high_god_name_alternate_possessive
+
+		#Creator
+		CreatorName = hinduism_creator_god_name
+		CreatorNamePossessive = hinduism_creator_god_name_possessive
+		CreatorSheHe = CHARACTER_SHEHE_HE
+		CreatorHerHis = CHARACTER_HERHIS_HIS
+		CreatorHerHim = CHARACTER_HERHIM_HIM
+
+		#HealthGod
+		HealthGodName = hinduism_health_god_name
+		HealthGodNamePossessive = hinduism_health_god_name_possessive
+		HealthGodSheHe = CHARACTER_SHEHE_SHE
+		HealthGodHerHis = CHARACTER_HERHIS_HER
+		HealthGodHerHim = CHARACTER_HERHIM_HER
+		
+		#FertilityGod
+		FertilityGodName = hinduism_fertility_god_name
+		FertilityGodNamePossessive = hinduism_fertility_god_name_possessive
+		FertilityGodSheHe = CHARACTER_SHEHE_SHE
+		FertilityGodHerHis = CHARACTER_HERHIS_HER
+		FertilityGodHerHim = CHARACTER_HERHIM_HER
+
+		#WealthGod
+		WealthGodName = hinduism_wealth_god_name
+		WealthGodNamePossessive = hinduism_wealth_god_name_possessive
+		WealthGodSheHe = CHARACTER_SHEHE_HE
+		WealthGodHerHis = CHARACTER_HERHIS_HIS
+		WealthGodHerHim = CHARACTER_HERHIM_HIM
+
+		#HouseholdGod
+		HouseholdGodName = hinduism_household_god_name
+		HouseholdGodNamePossessive = hinduism_household_god_name_possessive
+		HouseholdGodSheHe = CHARACTER_SHEHE_SHE
+		HouseholdGodHerHis = CHARACTER_HERHIS_HER
+		HouseholdGodHerHim = CHARACTER_HERHIM_HER
+
+		#FateGod
+		FateGodName = hinduism_fate_god_name
+		FateGodNamePossessive = hinduism_fate_god_name_possessive
+		FateGodSheHe = CHARACTER_SHEHE_IT
+		FateGodHerHis = CHARACTER_HERHIS_ITS
+		FateGodHerHim = CHARACTER_HERHIM_IT
+
+		#KnowledgeGod
+		KnowledgeGodName = hinduism_knowledge_god_name
+		KnowledgeGodNamePossessive = hinduism_knowledge_god_name_possessive
+		KnowledgeGodSheHe = CHARACTER_SHEHE_SHE
+		KnowledgeGodHerHis = CHARACTER_HERHIS_HER
+		KnowledgeGodHerHim = CHARACTER_HERHIM_HER
+
+		#WarGod
+		WarGodName = hinduism_war_god_name
+		WarGodNamePossessive = hinduism_war_god_name_possessive
+		WarGodSheHe = CHARACTER_SHEHE_SHE
+		WarGodHerHis = CHARACTER_HERHIS_HER
+		WarGodHerHim = CHARACTER_HERHIM_HER
+
+		#TricksterGod
+		TricksterGodName = hinduism_trickster_god_name
+		TricksterGodNamePossessive = hinduism_trickster_god_name_possessive
+		TricksterGodSheHe = CHARACTER_SHEHE_HE
+		TricksterGodHerHis = CHARACTER_HERHIS_HIS
+		TricksterGodHerHim = CHARACTER_HERHIM_HIM
+
+		#NightGod
+		NightGodName = hinduism_night_god_name
+		NightGodNamePossessive = hinduism_night_god_name_possessive
+		NightGodSheHe = CHARACTER_SHEHE_SHE
+		NightGodHerHis = CHARACTER_HERHIS_HER
+		NightGodHerHim = CHARACTER_HERHIM_HER
+
+		#WaterGod
+		WaterGodName = hinduism_water_god_name
+		WaterGodNamePossessive = hinduism_water_god_name_possessive
+		WaterGodSheHe = CHARACTER_SHEHE_SHE
+		WaterGodHerHis = CHARACTER_HERHIS_HER
+		WaterGodHerHim = CHARACTER_HERHIM_HER
+
+
+		PantheonTerm = religion_the_gods
+		PantheonTerm2 = religion_the_gods_2
+		PantheonTerm3 = religion_the_gods_3
+		PantheonTermHasHave = pantheon_term_have
+		GoodGodNames = {
+			hinduism_high_god_name
+			hinduism_high_god_name_alternate
+			hinduism_good_god_brahma
+			hinduism_good_god_vishnu
+			hinduism_good_god_shiva
+			hinduism_good_god_ganesh
+			hinduism_good_god_surya
+			shaktism_good_god_devi
+			shaktism_good_god_kali
+			shaktism_good_god_chandi
+			shaktism_good_god_sundari
+			shaktism_good_god_parvati
+			shaktism_good_god_rati
+		}
+		DevilName = hinduism_devil_name
+		DevilNamePossessive = hinduism_devil_name_possessive
+		DevilSheHe = CHARACTER_SHEHE_THEY
+		DevilHerHis = CHARACTER_HERHIS_THEIR
+		DevilHerselfHimself = hinduism_devil_herselfhimself
+		EvilGodNames = {
+			hinduism_devil_name
+			hinduism_evil_god_pishachas
+			hinduism_evil_god_krodha
+		}
+		HouseOfWorship = hinduism_house_of_worship
+		HouseOfWorship2 = hinduism_house_of_worship_2
+		HouseOfWorship3 = hinduism_house_of_worship_3
+		HouseOfWorshipPlural = hinduism_house_of_worship_plural
+		ReligiousSymbol = hinduism_religious_symbol
+		ReligiousSymbol2 = hinduism_religious_symbol_2
+		ReligiousSymbol3 = hinduism_religious_symbol_3
+		ReligiousText = hinduism_religious_text
+		ReligiousText2 = hinduism_religious_text_2
+		ReligiousText3 = hinduism_religious_text_3
+		ReligiousHeadName = hinduism_religious_head_title
+		ReligiousHeadTitleName = hinduism_religious_head_title_name
+		DevoteeMale = hinduism_devotee_male
+		DevoteeMalePlural = hinduism_devotee_male_plural
+		DevoteeFemale = hinduism_devotee_female
+		DevoteeFemalePlural = hinduism_devotee_female_plural
+		DevoteeNeuter = hinduism_devotee_neuter
+		DevoteeNeuterPlural = hinduism_devotee_neuter_plural
+		PriestMale = hinduism_priest
+		PriestMalePlural = hinduism_priest_plural
+		PriestFemale = hinduism_priest
+		PriestFemalePlural = hinduism_priest_plural
+		PriestNeuter = hinduism_priest
+		PriestNeuterPlural = hinduism_priest_plural
+		AltPriestTermPlural = hinduism_priest_term_plural
+		BishopMale = hinduism_bishop
+		BishopMalePlural = hinduism_bishop_plural
+		BishopFemale = hinduism_bishop
+		BishopFemalePlural = hinduism_bishop_plural
+		BishopNeuter = hinduism_bishop
+		BishopNeuterPlural = hinduism_bishop_plural
+		DivineRealm = hinduism_divine_realm
+		DivineRealm2 = hinduism_divine_realm_2
+		DivineRealm3 = hinduism_divine_realm_3
+		PositiveAfterLife = hinduism_positive_afterlife
+		PositiveAfterLife2 = hinduism_positive_afterlife_2
+		PositiveAfterLife3 = hinduism_positive_afterlife_3
+		NegativeAfterLife = hinduism_negative_afterlife
+		NegativeAfterLife2 = hinduism_negative_afterlife_2
+		NegativeAfterLife3 = hinduism_negative_afterlife_3
+		DeathDeityName = hinduism_death_name
+		DeathDeityNamePossessive = hinduism_death_name_possessive
+		DeathDeitySheHe = CHARACTER_SHEHE_HE
+		DeathDeityHerHis = CHARACTER_HERHIS_HIS
+		DeathDeityHerHim = CHARACTER_HERHIM_HIM
+		WitchGodName = shaktism_good_god_kali
+		WitchGodNamePossessive = shaktism_good_god_kali_possessive
+		WitchGodHerHis = CHARACTER_HERHIS_HER
+		WitchGodSheHe = CHARACTER_SHEHE_SHE
+		WitchGodHerHim = CHARACTER_HERHIM_HER
+		WitchGodMistressMaster = mistress
+		WitchGodMotherFather = mother
+
+		GHWName = ghw_purification
+		GHWNamePlural = ghw_purifications
+	}
+}

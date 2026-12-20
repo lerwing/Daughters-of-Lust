@@ -1,0 +1,118 @@
+﻿cdol_lilithachakra = { # It's called Lilityadharma in game, I'm scared things would break if I change name in code so here we are
+	name = cdol_lilithachakra
+	desc = cdol_lilithachakra
+	faith = cdol_lilithachakra
+	color = { 2 102 251 }
+	icon = cdol_lilithachakra
+	
+	tenets = {
+		tenet_warmonger
+		# 0.18 - this can now be replaced now that we're moving Lilityadharma to its own family
+		tenet_unrelenting_faith
+		#doctrine = tenet_eastern_syncretism
+		tenet_esotericism
+	}
+	doctrines = {
+		eastern_hostility_doctrine
+		doctrine_polygamy
+		doctrine_divorce_allowed
+		doctrine_bastardry_none
+		doctrine_homosexuality_accepted
+		doctrine_deviancy_shunned
+		doctrine_adultery_men_shunned
+		doctrine_adultery_women_shunned
+		doctrine_kinslaying_close_kin_crime
+		doctrine_witchcraft_accepted
+		doctrine_gender_equal
+		doctrine_consanguinity_restricted
+		doctrine_pluralism_fundamentalist
+		doctrine_theocracy_temporal
+		doctrine_no_head
+		doctrine_clerical_function_taxation
+		doctrine_clerical_gender_either
+		doctrine_clerical_marriage_allowed
+		doctrine_clerical_succession_temporal_appointment
+		doctrine_pilgrimage_encouraged
+		doctrine_funeral_sky_burial
+		doctrine_no_anointment
+		doctrine_polytheist
+		special_doctrine_is_eastern_faith
+		special_doctrine_immaterial_harmony
+		carn_doctrine_same_slavery_crime
+		carn_doctrine_other_slavery_accepted
+		carn_doctrine_prostitution_shunned
+		carnd_doctrine_lust_exalted
+		carnd_doctrine_futa_shunned
+		carnd_doctrine_endowments_neutral
+		cdol_succubus_opinion_doctrine_good
+		mz_doctrine_lesbian_divinity
+	}
+}
+
+# Lilitya Shaktism / Lilityasampradāya
+cdol_lilitya_shaktism = {
+	name = cdol_lilitya_shaktism
+	desc = cdol_lilitya_shaktism_desc
+	faith = cdol_lilitya_shaktism
+	color = { 32 122 225 }
+	icon = cdol_lilitya_shaktism
+
+	tenets = {
+		tenet_reincarnation
+		tenet_polyamory
+		tenet_esotericism
+	}
+
+	doctrines = {
+		eastern_hostility_doctrine
+		doctrine_polygamy
+		doctrine_divorce_allowed
+		doctrine_bastardry_none
+		doctrine_homosexuality_accepted
+		doctrine_deviancy_shunned
+		doctrine_adultery_men_shunned
+		doctrine_adultery_women_shunned
+		doctrine_kinslaying_close_kin_crime
+		doctrine_witchcraft_accepted
+		doctrine_gender_equal
+		doctrine_consanguinity_restricted
+		doctrine_pluralism_pluralistic
+		doctrine_theocracy_temporal
+		doctrine_no_head
+		doctrine_clerical_gender_either
+		doctrine_clerical_marriage_allowed
+		doctrine_clerical_succession_temporal_appointment
+		doctrine_pilgrimage_encouraged
+		doctrine_funeral_cremation
+		doctrine_no_anointment
+		doctrine_polytheist
+		special_doctrine_is_eastern_faith
+		carn_doctrine_same_slavery_crime
+		carn_doctrine_other_slavery_accepted
+		carn_doctrine_prostitution_shunned
+		carnd_doctrine_lust_exalted
+		carnd_doctrine_futa_shunned
+		carnd_doctrine_endowments_neutral
+		cdol_succubus_opinion_doctrine_good
+		mz_doctrine_lesbian_divinity
+		doctrine_clerical_function_prostitution
+	}
+	localization = {
+		HighGodName = cdol_lilithachakra_religion_high_god_name
+		HighGodName2 = cdol_lilithachakra_religion_high_god_name
+		HighGodNamePossessive = cdol_lilithachakra_religion_high_god_name_possessive
+		HighGodNameSheHe = CHARACTER_SHEHE_SHE
+		HighGodHerselfHimself = CHARACTER_HERSELF
+		HighGodHerHis = CHARACTER_HERHIS_HER
+		GoodGodNames = {
+			cdol_lilithachakra_religion_high_god_name
+			shaktism_good_god_rati
+			shaktism_good_god_kali
+			shaktism_good_god_chandi
+			shaktism_good_god_sundari
+			shaktism_good_god_devi
+			shaktism_good_god_parvati
+			gbm_kamadeva
+		}
+	}
+}

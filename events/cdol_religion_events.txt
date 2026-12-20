@@ -1,0 +1,1669 @@
+﻿namespace = cdol_religion_events
+
+#####
+# Ideally these should only be vanilla only - most of these don't make sense in a TC setting
+#####
+
+## 0001 -  - Travel events to convert to rites
+### Strictly speaking these are "travel" events but they're religion themed
+### 0001 - Bulgaria - Maromil
+cdol_religion_events.0001 = {
+	type = character_event
+	title = cdol_religion_events.0001.t
+	desc = cdol_religion_events.0001.desc
+	theme = faith
+	content_source = dlc_CDOL
+	override_background = { reference = bp1_bonfire }
+	override_effect_2d = {
+		reference = smoke	
+	}
+
+	cooldown = { years = 50 }
+
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+
+	right_portrait = {
+		character = scope:heresiarch
+		animation = personality_zealous
+	}
+
+	trigger = {
+		# Didn't hard reject an event once 
+		NOT = { has_character_flag = cdol_religion_event_hard_rejected }
+		OR = {
+			NOT = { exists = secret_faith }
+			AND = {
+				exists = secret_faith
+				NOT = { secret_faith = faith:carnd_madeleinist }
+				NOT = { secret_faith = faith:dol_maromil }
+			}
+		}
+		OR = { # Is Chrsitian
+			rite.religion = religion:christianity_religion
+			AND = { # ...or other rites with this hostility doctrine, but not the Madeleinists.
+				rite = { rite_has_doctrine = special_doctrine_is_christian_faith }
+				NOR = {
+					rite = rite:carnd_madeleinist
+					rite = rite:dol_maromil
+				}
+			}
+		}
+		OR = { # d_bulgaria
+			location = province:501
+			location = province:3661
+			location = province:3662
+			location = province:3663
+			location = province:3658
+			location = province:3657
+			location = province:3659
+			location = province:3660
+			location = province:3656
+			location = province:3654
+			location = province:3655
+			location = province:3653
+			location = province:3652
+			location = province:3650
+			location = province:3648
+			location = province:3649
+			location = province:3651
+			location = province:3643
+			location = province:3642
+			location = province:3644
+			location = province:3645
+			location = province:3646
+			location = province:3647
+			location = province:471
+			location = province:3638
+			location = province:3639
+			location = province:3640
+			location = province:3641
+		}
+	}
+
+	immediate = {
+		root.location = { save_scope_as = location }
+		create_character = {
+			template = religious_leader_character
+			location = scope:location
+			culture = location.culture
+			rite = rite:dol_maromil
+			gender_female_chance = 100
+			save_scope_as = heresiarch
+		}
+	}
+
+	option = { # Wholeheartedly adopt the rite
+		name = cdol_religion_events.0001.a
+		ai_chance = { base = 5 }
+		random = {
+			chance = 20
+			add_heresiarch_trait_effect = yes
+		}
+		add_internal_flag = danger
+		set_character_rite = rite:dol_maromil
+		domicile ?= { set_domicile_faith = faith:dol_maromil }
+		hidden_effect = {
+			# Family at court also convert
+			every_close_family_member = {
+				limit = {
+					is_courtier_of = root
+					rite != rite:dol_maromil
+				}
+				set_character_rite = rite:dol_maromil
+			}
+		}
+		add_piety = monumental_piety_loss
+		add_stress = medium_stress_gain
+		add_piety_level = -1
+	}
+
+	option = { # Wholeheartedly adopt the rite
+		name = cdol_religion_events.0001.a.bogomil
+		ai_chance = { base = 5 }
+		random = {
+			chance = 20
+			add_heresiarch_trait_effect = yes
+		}
+		add_internal_flag = danger
+		set_character_rite = rite:bogomilist_rite
+		domicile ?= { set_domicile_faith = faith:bogomilist }
+		hidden_effect = {
+			# Family at court also convert
+			every_close_family_member = {
+				limit = {
+					is_courtier_of = root
+					rite != rite:bogomilist_rite
+				}
+				set_character_rite = rite:bogomilist_rite
+			}
+		}
+		add_piety = massive_piety_loss
+		add_stress = minor_stress_gain
+		add_piety_level = -1
+	}
+
+	option = { # Cryptoreligionist
+		ai_chance = { base = 10 }
+		name = cdol_religion_events.0001.b
+		make_character_crypto_religionist_effect = { CRYPTO_RELIGION = faith:dol_maromil }
+		hidden_effect = {
+			every_close_family_member = {
+				limit = {
+					is_courtier_of = root
+					rite != rite:bogomilist_rite
+				}
+				make_character_crypto_religionist_effect = { CRYPTO_RELIGION = faith:dol_maromil }
+			}
+		}
+	}
+
+	option = { # Deny
+		ai_chance = { base = 85 }
+		name = cdol_religion_events.0001.c
+	}
+
+	option = { # Fry that heretic!
+		name = cdol_religion_events.0001.d
+		ai_chance = { base = 0 }
+		trigger = {
+			has_strong_religious_conviction_trigger = yes
+		}
+		add_character_flag = cdol_religion_event_hard_rejected
+		add_dread = medium_dread_gain
+		add_character_modifier = {
+			modifier = feast_display_of_ruthlessness_modifier
+			years = 10
+		}
+	}
+}
+### 0002 - Vezelay (and southern France, in general) - Madeleinist
+cdol_religion_events.0002 = {
+	type = character_event
+	title = cdol_religion_events.0002.t
+	desc = cdol_religion_events.0002.desc
+	theme = faith
+	content_source = dlc_CDOL
+	override_background = { reference = bp1_bonfire }
+	override_effect_2d = {
+		reference = smoke	
+	}
+
+	cooldown = { years = 50 }
+
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+
+	right_portrait = {
+		character = scope:heresiarch
+		animation = personality_zealous
+	}
+
+	trigger = {
+		# Didn't hard reject an event once 
+		NOT = { has_character_flag = cdol_religion_event_hard_rejected }
+		OR = {
+			NOT = { exists = secret_faith }
+			AND = {
+				exists = secret_faith
+				NOT = { secret_faith = faith:carnd_madeleinist }
+				NOT = { secret_faith = faith:dol_maromil }
+			}
+		}
+		OR = { # Is Chrsitian
+			rite.religion = religion:christianity_religion
+			AND = { # ...or other rites with this hostility doctrine, but not the Madeleinists.
+				rite = { rite_has_doctrine = special_doctrine_is_christian_faith }
+				NOR = {
+					rite = rite:carnd_madeleinist
+					rite = rite:dol_maromil
+				}
+			}
+		}
+		OR = { # d_burgundy, near Vezelay
+			location = province:2380
+			location = province:2382
+			location = province:2381
+			location = province:2348
+			location = province:2377
+			location = province:2376
+			location = province:2347
+			location = province:2346
+			location = province:2345
+			location = province:2350
+			location = province:2351
+			location = province:2379
+			location = province:2349
+			location = province:2378
+			location = province:2302
+			location = province:2304
+			location = province:2303
+			location = province:2343
+			location = province:2307
+			location = province:2344
+			location = province:2374
+			location = province:2386
+			location = province:2385
+		}
+	}
+
+	immediate = {
+		root.location = { save_scope_as = location }
+		create_character = {
+			template = religious_leader_character
+			location = scope:location
+			culture = location.culture
+			rite = rite:carnd_madeleinist
+			gender_female_chance = 100
+			save_scope_as = heresiarch
+		}
+	}
+
+	option = { # Wholeheartedly adopt the rite
+		name = cdol_religion_events.0002.a
+		ai_chance = { base = 5 }
+		random = {
+			chance = 20
+			add_heresiarch_trait_effect = yes
+		}
+		domicile ?= { set_domicile_faith = faith:carnd_madeleinist }
+		add_internal_flag = danger
+		set_character_rite = rite:carnd_madeleinist
+		hidden_effect = {
+			# Family at court also convert
+			every_close_family_member = {
+				limit = {
+					is_courtier_of = root
+					rite != rite:carnd_madeleinist
+				}
+				set_character_rite = rite:carnd_madeleinist
+			}
+		}
+		add_piety = monumental_piety_loss
+		add_stress = medium_stress_gain
+		add_piety_level = -1
+	}
+
+	option = { # Wholeheartedly adopt the rite
+		name = cdol_religion_events.0002.a.cathar
+		ai_chance = { base = 5 }
+		random = {
+			chance = 20
+			add_heresiarch_trait_effect = yes
+		}
+		add_internal_flag = danger
+		# Catharism spawns late
+		trigger = { current_date >= 1100.01.01 }
+		set_character_rite = rite:cathar_rite
+		domicile ?= { set_domicile_faith = faith:cathar }
+		hidden_effect = {
+			# Family at court also convert
+			every_close_family_member = {
+				limit = {
+					is_courtier_of = root
+					rite != rite:cathar_rite
+				}
+				set_character_rite = rite:cathar_rite
+			}
+		}
+		add_piety = massive_piety_loss
+		add_stress = minor_stress_gain
+		add_piety_level = -1
+	}
+
+	option = { # Cryptoreligionist
+		ai_chance = { base = 10 }
+		name = cdol_religion_events.0002.b
+		make_character_crypto_religionist_effect = { CRYPTO_RELIGION = faith:carnd_madeleinist }
+		hidden_effect = {
+			every_close_family_member = {
+				limit = {
+					is_courtier_of = root
+					rite != rite:cathar_rite
+				}
+				make_character_crypto_religionist_effect = { CRYPTO_RELIGION = faith:carnd_madeleinist }
+			}
+		}
+	}
+
+	option = { # Deny
+		ai_chance = { base = 85 }
+		name = cdol_religion_events.0002.c
+	}
+
+	option = { # Fry that heretic!
+		ai_chance = { base = 0 }
+		name = cdol_religion_events.0002.d
+		trigger = {
+			has_strong_religious_conviction_trigger = yes
+		}
+		add_character_flag = cdol_religion_event_hard_rejected
+		add_dread = medium_dread_gain
+		add_character_modifier = {
+			modifier = feast_display_of_ruthlessness_modifier
+			years = 10
+		}
+	}
+}
+### 0003 - Medina (and western+southern Arabia in general) - al-Khadimiyya
+cdol_religion_events.0003 = {
+	type = character_event
+	title = cdol_religion_events.0003.t
+	desc = cdol_religion_events.0003.desc
+	theme = faith
+	content_source = dlc_CDOL
+	override_background = { reference = bp1_bonfire }
+	override_effect_2d = {
+		reference = smoke	
+	}
+
+	cooldown = { years = 50 }
+
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+
+	right_portrait = {
+		character = scope:heresiarch
+		animation = personality_zealous
+	}
+
+	trigger = { 
+		# Didn't hard reject an event once 
+		NOT = { has_character_flag = cdol_religion_event_hard_rejected }
+		OR = {
+			NOT = { exists = secret_faith }
+			AND = {
+				exists = secret_faith
+				NOT = { secret_faith = faith:cdol_khadimiyya }
+			}
+		}
+		# Is Muslim
+		rite.religion = religion:islam_religion
+		OR = { # From Medina to Yemen
+			location = province:6212
+			location = province:6211
+			location = province:6213
+			location = province:6219
+			location = province:6197
+			location = province:6194
+			location = province:6195
+			location = province:6196
+			location = province:6207
+			location = province:6199
+			location = province:6200
+			location = province:6201
+			location = province:6208
+			location = province:6209
+			location = province:6210
+			location = province:6198
+			location = province:6218
+			location = province:6216
+			location = province:6217
+			location = province:6227
+			location = province:6223
+			location = province:6220
+			location = province:6221
+			location = province:6222
+			location = province:6226
+			location = province:6225
+			location = province:6233
+			location = province:6234
+			location = province:6224
+			location = province:6238
+			location = province:6239
+			location = province:6235
+			location = province:6236
+			location = province:6237
+			location = province:6276
+			location = province:6272
+			location = province:6273
+			location = province:6274
+			location = province:6275
+			location = province:6240
+			location = province:6241
+			location = province:6270
+			location = province:6271
+			location = province:6243
+			location = province:6242
+			location = province:6280
+			location = province:6278
+			location = province:6279
+			location = province:6281
+			location = province:6299
+			location = province:6296
+			location = province:6297
+			location = province:6298
+			location = province:6300
+			location = province:6301
+			location = province:6284
+			location = province:6285
+			location = province:6286
+			location = province:6287
+			location = province:6288
+			location = province:6282
+			location = province:6283
+			location = province:6289
+			location = province:6290
+			location = province:6291
+			location = province:6292
+			location = province:6294
+			location = province:6295
+		}
+	}
+
+	immediate = {
+		root.location = { save_scope_as = location }
+		create_character = {
+			template = religious_leader_character
+			location = scope:location
+			culture = location.culture
+			rite = rite:cdol_khadimiyya
+			gender_female_chance = 100
+			save_scope_as = heresiarch
+		}
+	}
+
+	option = { # Wholeheartedly adopt the rite
+		name = cdol_religion_events.0003.a
+		ai_chance = { base = 5 }
+		random = {
+			chance = 20
+			add_heresiarch_trait_effect = yes
+		}
+		add_internal_flag = danger
+		set_character_rite = rite:cdol_khadimiyya
+		domicile ?= { set_domicile_faith = faith:cdol_khadimiyya }
+		hidden_effect = {
+			# Family at court also convert
+			every_close_family_member = {
+				limit = {
+					is_courtier_of = root
+					rite != rite:cdol_khadimiyya
+				}
+				set_character_rite = rite:cdol_khadimiyya
+			}
+		}
+		add_piety = monumental_piety_loss
+		add_stress = medium_stress_gain
+		add_piety_level = -1
+	}
+
+	option = { # Cryptoreligionist
+		name = cdol_religion_events.0003.b
+		ai_chance = { base = 10 }
+		make_character_crypto_religionist_effect = { CRYPTO_RELIGION = faith:cdol_khadimiyya }
+		hidden_effect = {
+			every_close_family_member = {
+				limit = {
+					is_courtier_of = root
+					rite != rite:cdol_khadimiyya
+				}
+				make_character_crypto_religionist_effect = { CRYPTO_RELIGION = faith:cdol_khadimiyya }
+			}
+		}
+	}
+
+	option = { # Deny
+		name = cdol_religion_events.0003.c
+		ai_chance = { base = 85 }
+	}
+
+	option = { # Fry that heretic!
+		name = cdol_religion_events.0003.d
+		ai_chance = { base = 0 }
+		trigger = {
+			has_strong_religious_conviction_trigger = yes
+		}
+		add_character_flag = cdol_religion_event_hard_rejected
+		add_dread = medium_dread_gain
+		add_character_modifier = {
+			modifier = feast_display_of_ruthlessness_modifier
+			years = 10
+		}
+	}
+}
+
+### 0004 - Steppe - Umayist
+cdol_religion_events.0004 = {
+	type = character_event
+	title = cdol_religion_events.0004.t
+	desc = cdol_religion_events.0004.desc
+	theme = faith
+	content_source = dlc_CDOL
+	override_background = { reference = bp1_bonfire }
+	override_effect_2d = {
+		reference = smoke	
+	}
+
+	cooldown = { years = 50 }
+
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+
+	right_portrait = {
+		character = scope:heresiarch
+		animation = personality_zealous
+	}
+
+	trigger = { 
+		# Didn't hard reject an event once 
+		NOT = { has_character_flag = cdol_religion_event_hard_rejected }
+		OR = {
+			NOT = { exists = secret_faith }
+			AND = {
+				exists = secret_faith
+				NOT = { secret_faith = faith:cdol_tengri_umayism }
+			}
+		}
+		# Is some manner of steppe religion
+		OR = {
+			religion = religion:tengrism_religion
+			religion = religion:magyar_religion # Yes, Taltosism also counts, fight me.
+			religion = religion:islam_religion
+			root = character:dol_ashina_asena
+		}
+		NOT = { rite = rite:cdol_tengri_umayism }
+		# The steppes. Yeah, this will be a long one.
+		# I gave up trying to track individual baronies because there's over a thousand of them.
+		location = { 
+			geographical_region = world_steppe 
+		}
+	}
+
+	immediate = {
+		root.location = { save_scope_as = location }
+		create_character = {
+			template = religious_leader_character
+			location = scope:location
+			culture = location.culture
+			rite = rite:cdol_tengri_umayism
+			gender_female_chance = 100
+			save_scope_as = heresiarch
+		}
+	}
+
+	option = { # Wholeheartedly adopt the rite
+		name = cdol_religion_events.0004.a
+		ai_chance = { 
+			base = 5 
+			modifier = {
+				root = character:dol_ashina_asena
+				add = 3000
+			}
+		}
+		random = {
+			chance = 20
+			add_heresiarch_trait_effect = yes
+		}
+		add_internal_flag = danger
+		set_character_rite = rite:cdol_tengri_umayism
+		domicile ?= { set_domicile_faith = faith:cdol_tengri_umayism }
+		hidden_effect = {
+			# Family at court also convert
+			every_close_family_member = {
+				limit = {
+					is_courtier_of = root
+					rite != rite:cdol_tengri_umayism
+				}
+				set_character_rite = rite:cdol_tengri_umayism
+			}
+		}
+		add_piety = monumental_piety_loss
+		add_stress = medium_stress_gain
+		add_piety_level = -1
+	}
+
+	option = { # Cryptoreligionist
+		name = cdol_religion_events.0004.b
+		ai_chance = { base = 10 }
+		hidden_effect = {
+			every_close_family_member = {
+				limit = {
+					is_courtier_of = root
+					rite != rite:cdol_tengri_umayism
+				}
+				make_character_crypto_religionist_effect = { CRYPTO_RELIGION = faith:cdol_tengri_umayism }
+			}
+		}
+		make_character_crypto_religionist_effect = { CRYPTO_RELIGION = faith:cdol_tengri_umayism }
+	}
+
+	option = { # Deny
+		name = cdol_religion_events.0004.c
+		ai_chance = { base = 85 }
+	}
+
+	option = { # Fry that heretic!
+		name = cdol_religion_events.0004.d
+		ai_chance = { base = 0 }
+		trigger = {
+			has_strong_religious_conviction_trigger = yes
+		}
+		add_character_flag = cdol_religion_event_hard_rejected
+		add_dread = medium_dread_gain
+		add_character_modifier = {
+			modifier = feast_display_of_ruthlessness_modifier
+			years = 10
+		}
+	}
+}
+
+### 0005 - Lilityadharma - Shambhala area (Tibet + environs)
+cdol_religion_events.0005 = {
+	type = character_event
+	title = cdol_religion_events.0005.t
+	desc = cdol_religion_events.0005.desc
+	theme = faith
+	content_source = dlc_CDOL
+	override_background = { reference = bp1_bonfire }
+	override_effect_2d = {
+		reference = smoke	
+	}
+
+	cooldown = { years = 50 }
+
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+
+	right_portrait = {
+		character = scope:heresiarch
+		animation = personality_zealous
+	}
+
+	trigger = { 
+		# Didn't hard reject an event once 
+		NOT = { has_character_flag = cdol_religion_event_hard_rejected }
+		OR = {
+			NOT = { exists = secret_faith }
+			AND = {
+				exists = secret_faith
+				NOT = { secret_faith = faith:cdol_lilithachakra }
+			}
+		}
+		NOT = { rite = rite:cdol_lilithachakra }
+
+		location = { 
+			geographical_region = cdol_tibet_shambhala 
+		}
+	}
+
+	immediate = {
+		root.location = { save_scope_as = location }
+		create_character = {
+			template = religious_leader_character
+			location = scope:location
+			culture = location.culture
+			rite = rite:cdol_lilithachakra
+			gender_female_chance = 100
+			save_scope_as = heresiarch
+		}
+	}
+
+	option = { # Wholeheartedly adopt the rite
+		name = cdol_religion_events.0005.a
+		ai_chance = { base = 5 }
+		random = {
+			chance = 20
+			add_heresiarch_trait_effect = yes
+		}
+		add_internal_flag = danger
+		set_character_rite = rite:cdol_lilithachakra
+		domicile ?= { set_domicile_faith = faith:cdol_lilithachakra }
+		hidden_effect = {
+			# Family at court also convert
+			every_close_family_member = {
+				limit = {
+					is_courtier_of = root
+					rite != rite:cdol_lilithachakra
+				}
+				set_character_rite = rite:cdol_lilithachakra
+			}
+		}
+		add_piety = monumental_piety_loss
+		add_stress = medium_stress_gain
+		add_piety_level = -1
+	}
+
+	option = { # Cryptoreligionist
+		name = cdol_religion_events.0005.b
+		ai_chance = { base = 10 }
+		make_character_crypto_religionist_effect = { CRYPTO_RELIGION = faith:cdol_lilithachakra }
+		hidden_effect = {
+			every_close_family_member = {
+				limit = {
+					is_courtier_of = root
+					rite != rite:cdol_lilithachakra
+				}
+				make_character_crypto_religionist_effect = { CRYPTO_RELIGION = faith:cdol_lilithachakra }
+			}
+		}
+	}
+
+	option = { # Deny
+		name = cdol_religion_events.0005.c
+		ai_chance = { base = 85 }
+	}
+
+	option = { # Fry that heretic!
+		name = cdol_religion_events.0005.d
+		ai_chance = { base = 0 }
+		trigger = {
+			has_strong_religious_conviction_trigger = yes
+		}
+		add_character_flag = cdol_religion_event_hard_rejected
+		add_dread = medium_dread_gain
+		add_character_modifier = {
+			modifier = feast_display_of_ruthlessness_modifier
+			years = 10
+		}
+	}
+}
+
+## Mend schism - from vanilla, but it's here to make it possible for the two fake christianity to do it
+
+# cdol_religion_events.0100 = {
+	# type = character_event
+	# title = cdol_religion_events.0100.t
+	# desc = {
+		# desc = cdol_religion_events.0100.desc.intro
+		# first_valid = {
+			# # As an Orthodox
+			# triggered_desc = {
+				# trigger = {
+					# rite = rite:orthodox
+				# }
+				# desc = cdol_religion_events.0100.desc.orthodox
+			# }
+			# # As a Catholic
+			# triggered_desc = {
+				# trigger = {
+					# rite = rite:catholic
+				# }
+				# desc = cdol_religion_events.0100.desc.catholic
+			# }
+			# # And Everybody else
+			# triggered_desc = {
+				# trigger = {
+					# NOR = {
+						# rite = rite:catholic
+						# rite = rite:orthodox
+					# }
+				# }
+				# desc = cdol_religion_events.0100.desc.generic
+			# }
+		# }
+	# }
+	# theme = realm
+	# content_source = dlc_CDOL
+	# left_portrait = {
+		# character = scope:scoped_emperor
+		# animation = personality_zealous
+	# }
+# 
+	# immediate = {
+		# play_music_cue = "mx_cue_rite_conversion"
+		# save_scope_as = scoped_emperor
+		# rite = { save_scope_as = mending_faith }
+		# dol_special_bogomil_mend_great_schism_scripted_effect = yes
+		# if = {
+			# limit = {
+				# scope:mending_faith = rite:orthodox
+			# }
+			# rite:catholic = {
+				# save_scope_as = loser_rite
+			# }
+		# }
+		# else_if = {
+			# limit = {
+				# scope:mending_faith = rite:catholic
+			# }
+			# rite:orthodox = {
+				# save_scope_as = loser_rite
+			# }
+		# }
+		# else = {
+			# religion:christianity_religion = {
+				# random_rite = {
+					# limit = {
+						# exists = religious_head
+						# NOT = {
+							# this = scope:mending_faith
+						# }
+					# }
+					# save_scope_as = loser_rite
+				# }
+			# }
+		# }
+		# legend_seed_great_deed_rite_effect = {
+			# ANTAGONIST = scope:loser_rite.religious_head
+			# OLD_rite = scope:loser_rite
+		# }
+	# }
+# 
+	# option = {
+		# name = cdol_religion_events.0100.a
+	# }
+# }
+# 
+# # Ecumenical followers get chance to convert.
+# cdol_religion_events.0101 = {
+	# type = character_event
+	# title = cdol_religion_events.0100.t
+	# desc = {
+		# desc = cdol_religion_events.0101.desc.intro
+		# first_valid = {
+			# # As an Orthodox
+			# triggered_desc = {
+				# trigger = {
+					# scope:mending_faith = rite:orthodox
+				# }
+				# desc = cdol_religion_events.0101.desc.orthodox
+			# }
+			# # As a Catholic
+			# triggered_desc = {
+				# trigger = {
+					# scope:mending_faith = rite:catholic
+				# }
+				# desc = cdol_religion_events.0101.desc.catholic
+			# }
+			# # And Everybody else
+			# triggered_desc = {
+				# trigger = {
+					# NOR = {
+						# scope:mending_faith = rite:catholic
+						# scope:mending_faith = rite:orthodox
+					# }
+				# }
+				# desc = cdol_religion_events.0101.desc.generic
+			# }
+		# }
+	# }
+	# theme = realm
+	# content_source = dlc_CDOL
+	# left_portrait = {
+		# character = scope:scoped_emperor
+		# animation = personality_zealous
+	# }
+# 
+	# immediate = {
+		# play_music_cue = "mx_cue_rite_conversion"
+		# rite = { save_scope_as = old_rite }
+	# }
+# 
+	# option = {
+		# name = cdol_religion_events.0101.a
+		# trigger = {
+			# OR = {
+				# is_ai = no
+				# NOT = { has_trait = zealous } # Never!
+			# }
+		# }
+		# set_character_rite = scope:mending_faith
+		# every_held_title = {
+			# limit = { tier = tier_county }
+			# set_county_rite = scope:mending_faith
+		# }
+		# ai_chance = {
+			# base = 80
+			# modifier = { # Where the wind blows, I sail.
+				# add = 20
+				# has_trait = cynical
+			# }
+		# }
+	# }
+	# option = {
+		# name = cdol_religion_events.0101.b
+		# ai_chance = {
+			# base = 20
+			# ai_value_modifier = {
+				# ai_zeal = 1.0
+			# }
+			# modifier = {
+				# add = 20
+				# has_trait = zealous
+			# }
+			# modifier = {
+				# add = 10
+				# OR = {
+					# has_title = title:e_byzantium
+					# has_title = title:e_hre
+				# }
+			# }
+		# }
+	# }
+# }
+# 
+# # Heretics and Heathens are only notified.
+# cdol_religion_events.0102 = {
+	# type = character_event
+	# title = cdol_religion_events.0100.t
+	# desc = {
+		# desc = cdol_religion_events.0101.desc.intro
+		# first_valid = {
+			# # As an Orthodox
+			# triggered_desc = {
+				# trigger = {
+					# scope:mending_faith = rite:orthodox
+				# }
+				# desc = cdol_religion_events.0101.desc.orthodox
+			# }
+			# # As a Catholic
+			# triggered_desc = {
+				# trigger = {
+					# scope:mending_faith = rite:catholic
+				# }
+				# desc = cdol_religion_events.0101.desc.catholic
+			# }
+			# # And Everybody else
+			# triggered_desc = {
+				# trigger = {
+					# NOR = {
+						# scope:mending_faith = rite:catholic
+						# scope:mending_faith = rite:orthodox
+					# }
+				# }
+				# desc = cdol_religion_events.0101.desc.generic
+			# }
+		# }
+	# }
+	# theme = realm
+	# content_source = dlc_CDOL
+	# left_portrait = {
+		# character = scope:scoped_emperor
+		# animation = personality_zealous
+	# }
+# 
+	# immediate = {
+		# #Even if you're not converting, it's still all rather momentous.
+		# play_music_cue = "mx_cue_rite_conversion"
+	# }
+# 
+	# option = {
+		# name = cdol_religion_events.0102.a
+	# }
+# }
+# 
+# # riteful players notified.
+# cdol_religion_events.0103 = {
+	# type = character_event
+	# title = cdol_religion_events.0100.t
+	# desc = {
+		# desc = cdol_religion_events.0100.desc.intro
+		# first_valid = {
+			# # As an Orthodox
+			# triggered_desc = {
+				# trigger = {
+					# scope:mending_faith = rite:orthodox
+				# }
+				# desc = cdol_religion_events.0100.desc.orthodox
+			# }
+			# # As a Catholic
+			# triggered_desc = {
+				# trigger = {
+					# scope:mending_faith = rite:catholic
+				# }
+				# desc = cdol_religion_events.0100.desc.catholic
+			# }
+			# # And Everybody else
+			# triggered_desc = {
+				# trigger = {
+					# NOR = {
+						# scope:mending_faith = rite:catholic
+						# scope:mending_faith = rite:orthodox
+					# }
+				# }
+				# desc = cdol_religion_events.0100.desc.generic
+			# }
+		# }
+	# }
+	# theme = realm
+	# content_source = dlc_CDOL
+	# left_portrait = {
+		# character = scope:scoped_emperor
+		# animation = personality_zealous
+	# }
+# 
+	# immediate = {
+		# #Even if you're not converting, it's still all rather momentous.
+		# play_music_cue = "mx_cue_rite_conversion"
+	# }
+# 
+	# option = {
+		# name = cdol_religion_events.0100.a
+	# }
+# }
+
+# Clone of vanilla heresy events to include Lilithist rites
+# Disabled with BGA
+# 
+# scripted_trigger nearby_county_of_rite = {
+	# any_in_list = {
+		# list = neaby_same_religion_counties
+		# rite = prev
+	# }
+# }
+# 
+# cdol_religion_events.1001 = {
+	# hidden = yes
+	# scope = rite
+# 
+	# trigger = {
+		# NOT = { has_doctrine = eastern_hostility_doctrine }
+	# }
+# 
+	# immediate = {
+		# #Look for a valid Duke of this rite to be our heresiarch.
+		# random_rite_ruler = {
+			# #Prefer Dukes with only 1 or 2 Duchies.
+			# limit = {
+				# is_valid_heresiarch = yes
+				# highest_held_title_tier = tier_duchy
+				# is_female = yes # Preferably female
+				# any_held_title = {
+					# tier = tier_duchy
+					# count < 3 #Limit the influence of Mega-Dukes
+					# is_landless_type_title = no
+					# is_noble_family_title = no
+				# }
+			# }
+			# #Prefer Dukes with only 1 or 2 Duchies.
+			# alternative_limit = {
+				# is_valid_heresiarch = yes
+				# highest_held_title_tier = tier_duchy
+				# any_held_title = {
+					# tier = tier_duchy
+					# count < 3 #Limit the influence of Mega-Dukes
+					# is_landless_type_title = no
+					# is_noble_family_title = no
+				# }
+			# }
+			# #Then accept any valid Duke.
+			# alternative_limit = {
+				# is_valid_heresiarch = yes
+				# highest_held_title_tier = tier_duchy
+			# }
+			# #If no Dukes exist, accept a Count.
+			# alternative_limit = {
+				# is_valid_heresiarch = yes		
+			# }
+# 
+			# weight = {
+				# base = 100
+# 
+				# modifier = {
+					# add = 100
+					# is_powerful_vassal = yes
+				# }
+				# modifier = {
+					# add = 75
+					# is_independent_ruler = yes
+				# }
+				# modifier = {
+					# add = 50
+					# is_a_faction_member = yes
+				# }
+# 
+				# modifier = {
+					# factor = 10
+					# has_game_rule = strict_regional_heresy
+					# trigger_if = {
+						# limit = {
+							# rite = rite:catholic
+						# }
+						# capital_county = {
+							# title_province = {
+								# OR = { # Madeleinism
+									# geographical_region = world_europe_west_britannia # Lollard
+									# geographical_region = world_europe_west_francia # Cathar
+									# geographical_region = world_europe_south_italy # Walddensian
+								# }
+							# }
+						# }
+					# }
+					# trigger_if = {
+						# limit = {
+							# rite = rite:orthodox
+						# }
+						# capital_county = {
+							# title_province = {
+								# OR = { # Maromil
+									# geographical_region = world_asia_minor # Paulician
+									# geographical_region = custom_k_thessalonika # Iconoclast
+									# geographical_region = world_europe_south_east # Bogomils
+								# }
+							# }
+						# }
+					# }
+				# }
+			# }
+# 
+			# save_scope_as = heretic_ruler
+			# primary_title = {
+				# save_scope_as = heretic_title
+			# }
+			# capital_county = {
+				# save_scope_as = heretic_capital
+			# }
+		# }
+# 
+# 
+		# #Once we have a heresiarch, look for a valid heretical rite to them to convert to.
+		# if = {
+			# limit = {
+				# exists = scope:heretic_ruler
+			# }
+# 
+			# #Save a list of provinces in our religion group (we will be reusing this a lot for distance checks).
+			# every_province = {
+				# limit = {
+					# is_county_capital = yes
+					# rite.religion = root.religion
+					# squared_distance = {
+						# target = scope:heretic_capital
+						# value < squared_distance_medium
+					# }
+				# }
+				# add_to_list = neaby_same_religion_counties
+			# }
+# 
+			# # Compile a list of possible heresies to convert to.
+			# religion = {
+				# #random_list = {
+					# #1 = {
+						# #modifier = {
+					# #		subtract = 1
+					# #		root = { has_variable = recent_lilithist_heresy }
+					# #	}
+					# #}
+					# #2 = {
+						# every_rite = {
+							# limit = {
+								# NOT = { invalid_for_heresy_events = yes }
+							# }
+							# add_to_list = potential_heresies
+						# }
+					# #}
+				# #}
+				# if = {
+					# limit = {
+						# is_in_family = rf_abrahamic
+					# }
+					# if = {
+						# limit = {
+							# this = religion:christianity_religion
+						# }
+						# rite:dol_maromil = {
+							# add_to_list = potential_heresies
+						# }
+						# rite:carnd_madeleinist = {
+							# add_to_list = potential_heresies
+						# }
+						# rite:carnd_lilith_redrose = {
+							# add_to_list = potential_heresies
+						# }
+						# rite:carnd_lilith_ebonrose = {
+							# add_to_list = potential_heresies
+						# }
+						# rite:mandeaism = {
+							# add_to_list = potential_heresies
+						# }
+						# rite:priscillianism = {
+							# add_to_list = potential_heresies
+						# }
+						# rite:cainitism = {
+							# add_to_list = potential_heresies
+						# }
+					# }
+					# else_if = {
+						# limit = {
+							# this = religion:islam_religion
+						# }
+						# rite:cdol_khadimiyya = {
+							# add_to_list = potential_heresies
+						# }
+						# rite:cdol_siddiqa = {
+							# add_to_list = potential_heresies
+						# }
+						# rite:manichean = {
+							# add_to_list = potential_heresies
+						# }
+						# rite:sabianism = {
+							# add_to_list = potential_heresies
+						# }
+						# rite:valentinianism = {
+							# add_to_list = potential_heresies
+						# }
+					# }
+					# else_if = {
+						# limit = {
+							# this = religion:judaism_religion
+						# }
+						# rite:carnd_lilith_redrose = {
+							# add_to_list = potential_heresies
+						# }
+						# rite:carnd_lilith_ebonrose = {
+							# add_to_list = potential_heresies
+						# }
+						# rite:conversos = {
+							# add_to_list = potential_heresies
+						# }
+						# rite:sethianism = {
+							# add_to_list = potential_heresies
+						# }
+					# }
+				# }
+			# }
+# 
+			# #We want to pick certain rites to be our heresy over others, assuming they are valid.
+			# random_in_list = {
+				# list = potential_heresies
+# 
+				# #Priority 0: Any nearby player-created rite.
+				# limit = {
+					# has_variable = player_created_rite
+					# num_county_followers > 0
+					# is_valid_heresy = {
+						# ORIGIN_rite = root
+						# HERETICAL_rite = this
+					# }
+					# nearby_county_of_rite = yes
+				# }
+				# #Priority 1: Lilithist rites.
+				# #alternative_limit = {
+				# #	religion = religion:carnd_lilith_religion
+				# #	#is_valid_heresy = {
+				# #		#ORIGIN_rite = root
+				# #		#HERETICAL_rite = this
+				# #	#}
+				# #	#nearby_county_of_rite = yes
+				# #	NOT = { has_variable = recent_lilithist_heresy }
+				# #}
+				# # Priority 2: Any nearby 'preferred heresy' rite. (or Lilithist)
+				# alternative_limit = {
+					# OR = {
+						# AND = {
+							# num_county_followers > 0
+							# is_preferred_heresy = {
+								# ORIGIN_rite = root
+								# HERETICAL_rite = this
+							# }
+							# nearby_county_of_rite = yes
+						# }
+						# AND = {
+							# religion = religion:carnd_lilith_religion
+							# # Root rite must have not had a Lilithist heresy in X years (according to game rules)
+							# root = { NOT = { has_variable = recent_lilithist_heresy } }
+						# }
+					# }
+				# }
+				# # Priority 2.5: For the 'strict' game rule, only use preferred heresies.
+				# alternative_limit = {
+					# has_game_rule = strict_regional_heresy
+					# is_preferred_heresy = {
+						# ORIGIN_rite = root
+						# HERETICAL_rite = this
+					# }
+				# }
+				# # Priority 3: Any valid rite.
+				# alternative_limit = {
+					# is_valid_heresy = {
+						# ORIGIN_rite = root
+						# HERETICAL_rite = this
+					# }
+				# }
+				# # Priority 4: Any rite.
+				# alternative_limit = {
+					# always = yes
+				# }
+# 
+				# weight = {
+					# base = 50
+# 
+					# # Preferred heresies get another bonus.
+					# modifier = {
+						# factor = 5			
+						# is_preferred_heresy = {
+							# ORIGIN_rite = root
+							# HERETICAL_rite = this
+						# }
+					# }
+					# # More likely to pick rites that don't currently exist.
+					# modifier = {
+						# factor = 3
+						# num_county_followers = 0
+					# }
+					# # Slightly deprioritize Lilithist rites
+					# modifier = {
+						# factor = 0.75
+						# this.religion = religion:carnd_lilith_religion
+					# }
+					# modifier = {
+						# has_game_rule = strict_regional_heresy
+						# NOT = {
+							# is_preferred_heresy = {
+								# ORIGIN_rite = root
+								# HERETICAL_rite = this
+							# }
+						# }
+						# factor = 0
+					# }
+# 
+					# # Certain rites should be much more rare in general.
+					# # Uncommon rites
+					# modifier = {
+						# factor = 0.5
+						# OR = {
+							# #Dualist
+							# this = rite:mandeaism
+							# this = rite:sabianism
+						# }
+					# }
+					# #Rare rites
+					# modifier = {
+						# factor = 0.1
+						# OR = {
+							# this = rite:sethianism
+							# this = rite:priscillianism
+							# this = rite:cainitism
+						# }
+					# }
+# 
+					# # Lollards more likely in England.
+					# modifier = {
+						# factor = regional_heresy_factor
+						# this = rite:lollard
+						# scope:heretic_capital = {
+							# title_province = {
+								# OR = {
+									# geographical_region = custom_netherlands
+									# geographical_region = world_europe_west_britannia
+								# }
+							# }
+						# }
+					# }
+					# # Cathars more likely in France
+					# modifier = {
+						# factor = regional_heresy_factor
+						# this = rite:cathar_rite
+						# scope:heretic_capital = {
+							# title_province = {
+								# OR = {
+									# geographical_region = world_europe_west_francia
+								# }
+							# }
+						# }
+					# }
+					# # Madeleinist
+					# modifier = {
+						# factor = regional_heresy_factor
+						# this = rite:carnd_madeleinist
+						# scope:heretic_capital = {
+							# title_province = {
+								# OR = {
+									# geographical_region = world_europe_west_francia
+								# }
+							# }
+						# }
+					# }
+					# # Waldensians more likely in Italy/South Germany
+					# modifier = {
+						# factor = regional_heresy_factor
+						# this = rite:waldensian
+						# scope:heretic_capital = {
+							# title_province = {
+								# OR = {
+									# geographical_region = world_europe_south_italy
+									# geographical_region = custom_germany
+									# geographical_region = custom_bavaria
+								# }
+							# }
+						# }
+					# }
+# 
+					# # Paulicians more likely in Anatolia
+					# modifier = {
+						# factor = regional_heresy_factor
+						# this = rite:paulician
+						# scope:heretic_capital = {
+							# title_province = {
+								# geographical_region = world_asia_minor
+							# }
+						# }
+					# }
+					# # Iconoclasts more likely in Constantinople
+					# modifier = {
+						# factor = regional_heresy_factor
+						# this = rite:iconoclast
+						# scope:heretic_capital = {
+							# title_province = {
+								# geographical_region = custom_k_thessalonika
+							# }
+						# }
+					# }
+					# # Bogomils more likely in West ERE
+					# modifier = {
+						# factor = regional_heresy_factor
+						# this = rite:bogomilist_rite
+						# scope:heretic_capital = {
+							# title_province = {
+								# geographical_region = world_europe_south_east
+							# }
+						# }
+					# }
+					# # Maromils more likely in West ERE
+					# modifier = {
+						# factor = regional_heresy_factor
+						# this = rite:dol_maromil
+						# scope:heretic_capital = {
+							# title_province = {
+								# geographical_region = world_europe_south_east
+							# }
+						# }
+					# }
+					# # Khadimiyya more likely in middle east
+					# modifier = {
+						# factor = regional_heresy_factor
+						# this = rite:cdol_khadimiyya
+						# scope:heretic_capital = {
+							# title_province = {
+								# geographical_region = world_middle_east
+							# }
+						# }
+					# }
+					# # Nestorian more likely in the East
+					# modifier = {
+						# factor = regional_heresy_factor
+						# this = rite:nestorian
+						# scope:heretic_capital = {
+							# title_province = {
+								# OR = {
+									# geographical_region = world_india
+									# geographical_region = world_middle_east
+# 
+								# }
+							# }
+						# }
+					# }
+					# # Priscillianism more likely in Egypt or Iberia
+					# modifier = {
+						# factor = regional_heresy_factor
+						# this = rite:priscillianism
+						# scope:heretic_capital = {
+							# title_province = {						
+								# OR = {
+									# geographical_region = world_africa_north_east
+									# geographical_region = world_europe_west_iberia
+								# }
+							# }
+						# }
+					# }
+# 
+					# # FP3 - Khurramism more likely in Iran
+					# modifier = {
+						# factor = regional_heresy_factor
+						# this = rite:khurramism
+						# scope:heretic_capital = {
+							# title_province = {						
+								# geographical_region = world_middle_east_persia									
+							# }
+						# }
+					# }
+					# # FP3 - Behafaridism more likely in Iran
+					# modifier = {
+						# factor = regional_heresy_factor
+						# this = rite:zurvanism #Behafaridism
+						# scope:heretic_capital = {
+							# title_province = {						
+								# geographical_region = world_middle_east_persia
+							# }
+						# }
+					# }
+					# # FP3 - The "arch heresy", aka Mazdakism more likely in Iran
+					# modifier = {
+						# factor = regional_heresy_factor
+						# this = rite:mazdakism
+						# scope:heretic_capital = {
+							# title_province = {						
+								# geographical_region = world_middle_east_persia
+							# }
+						# }
+					# }
+					# # FP3 - Manicheanism more likely in Iran
+					# modifier = {
+						# factor = regional_heresy_factor
+						# this = rite:manichean
+						# scope:heretic_capital = {
+							# title_province = {						
+								# geographical_region = world_middle_east_persia
+							# }
+						# }
+					# }
+				# }
+# 
+				# save_scope_as = heretic_rite
+			# }
+# 
+			# #Trigger the heresy event for all rulers of the same rite.
+			# if = {
+				# limit = {
+					# exists = scope:heretic_rite
+				# }
+# 
+				# save_scope_as = origin_rite
+# 
+				# #Determine roughly how many Counties we expext to flip to the heretical rite.
+				# random_list = {
+					# 20 = {
+						# modifier = {
+							# add = 20
+							# fervor > 30
+						# }
+						# set_variable = {
+							# name = heresy_power
+							# value = 10
+						# }
+					# }
+					# 55 = {
+						# set_variable = {
+							# name = heresy_power
+							# value = 15
+						# }
+					# }
+					# 20 = {
+						# modifier = {
+							# add = 30
+							# fervor <= 20
+						# }
+						# set_variable = {
+							# name = heresy_power
+							# value = 20
+						# }
+					# }
+					# 5 = {
+						# modifier = {
+							# add = 45
+							# fervor <= 10
+						# }
+# 
+						# set_variable = {
+							# name = heresy_power
+							# value = 25
+						# }
+					# }
+				# }
+# 
+				# # Modify heresy power for pluralist/fundamentalist
+				# if = {
+					# limit = {
+						# has_doctrine_parameter = pluralism_pluralistic_resistant_to_heresy
+					# }
+					# change_variable = {
+						# name = heresy_power
+						# multiply = hostility_multiplier_pluralism
+					# }
+				# }
+				# else_if = {
+					# limit = {
+						# has_doctrine_parameter = pluralism_fundamentalist_vulnerable_to_heresy
+					# }
+					# change_variable = {
+						# name = heresy_power
+						# multiply = hostility_multiplier_fundamentalist
+					# }
+				# }
+# 
+				# # Changes to another religion have reduced heresy power
+				# if = {
+					# limit = {
+						# NOT = { scope:origin_rite.religion = scope:heretic_rite.religion }
+					# }
+					# change_variable = {
+						# name = heresy_power
+						# multiply = 0.5
+					# }
+				# }
+# 
+				# if = {
+					# limit = {
+						# scope:heretic_rite.religion = religion:carnd_lilith_religion
+					# }
+					# change_variable = { # Make Lilithist heresies slightly more stronger, but not as much as normal intrareligion heresies
+						# name = heresy_power
+						# multiply = 1.5
+					# }
+					# set_variable = {
+						# name = recent_lilithist_heresy
+						# value = yes
+						# days = recent_lilithist_heresy_days
+					# }
+					# debug_log = "new Lilithist heresy appeared"
+				# }
+# 
+				# #Flag the heretic rite as the parent rite's active heresy for the next 10 years.
+				# set_variable = {
+					# name = current_heresy
+					# value = scope:heretic_rite
+					# days = 3650
+				# }
+# 
+				# #Trigger the heresy outbreak event.
+				# scope:heretic_ruler = {
+					# trigger_event = {
+						# id = heresy.0010
+						# days = 3
+					# }
+				# }
+			# }
+		# }	
+	# }
+# }

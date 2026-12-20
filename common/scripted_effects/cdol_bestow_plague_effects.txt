@@ -1,0 +1,111 @@
+﻿# ===== Bestow Plague ability =====
+
+# Spawns the plague chosen in cdol_ability.0600 (var:cdol_bestow_plague_type on scope:actor) in the
+# CURRENT province scope, at the literal INTENSITY token (minor|major|apocalyptic). Holy Fire / ergotism
+# is deliberately not offered (it is not person-to-person contagious).
+cdol_bestow_plague_spawn_by_type_effect = {
+	if = {
+		limit = { scope:actor = { var:cdol_bestow_plague_type = flag:smallpox } }
+		create_epidemic_outbreak = { type = smallpox intensity = $INTENSITY$ }
+	}
+	else_if = {
+		limit = { scope:actor = { var:cdol_bestow_plague_type = flag:bubonic_plague } }
+		create_epidemic_outbreak = { type = bubonic_plague intensity = $INTENSITY$ }
+	}
+	else_if = {
+		limit = { scope:actor = { var:cdol_bestow_plague_type = flag:typhus } }
+		create_epidemic_outbreak = { type = typhus intensity = $INTENSITY$ }
+	}
+	else_if = {
+		limit = { scope:actor = { var:cdol_bestow_plague_type = flag:consumption } }
+		create_epidemic_outbreak = { type = consumption intensity = $INTENSITY$ }
+	}
+	else_if = {
+		limit = { scope:actor = { var:cdol_bestow_plague_type = flag:measles } }
+		create_epidemic_outbreak = { type = measles intensity = $INTENSITY$ }
+	}
+	else_if = {
+		limit = { scope:actor = { var:cdol_bestow_plague_type = flag:dysentery } }
+		create_epidemic_outbreak = { type = dysentery intensity = $INTENSITY$ }
+	}
+}
+
+# Full confirm, called at root = scope:actor inside a cdol_ability.0601 option.
+#   INTENSITY          = deliberate tier inflicted on the target realm (minor|major|apocalyptic)
+#   BLOWBACK_INTENSITY = the (usually lower) tier that may erupt back home (minor|major)
+#   BLOWBACK_BASE      = base % blow-back chance for this intensity (script value)
+#   SUSPICION          = succubus suspicion gained from working such overt malice (script value)
+cdol_bestow_plague_outbreak_effect = {
+	# Suspicion: an open act of supernatural cruelty draws eyes. (No-op once already revealed.)
+	hidden_effect = {
+		cdol_suspicion_counter_effect = { VALUE = $SUSPICION$ }
+	}
+
+	# Cooldowns are stamped HERE - in the actual cast - so backing out of the menus costs nothing.
+	# Global (the succubus herself) + per-target (the struck realm gets a longer respite).
+	hidden_effect = {
+		add_character_flag = { flag = cdol_bestow_plague_recent years = cdol_bestow_plague_cooldown_years }
+		scope:recipient = {
+			add_character_flag = { flag = cdol_realm_recently_plagued years = cdol_bestow_plague_recipient_cooldown_years }
+		}
+	}
+
+	# Defence: if the target's realm has been Purified (cdol_purify_realm_decision), the contagion finds
+	# no purchase. create_epidemic_outbreak cannot be blocked natively, so the ward flag is enforced here.
+	if = {
+		limit = { scope:recipient.top_liege = { NOT = { has_character_flag = cdol_realm_purified } } }
+
+		# 1) The deliberate outbreak in the target's home realm (their capital province).
+		send_interface_message = {
+			type = cdol_plague
+			title = cdol_bestow_plague_title
+			scope:recipient.capital_province = {
+				cdol_bestow_plague_spawn_by_type_effect = { INTENSITY = $INTENSITY$ }
+			}
+		}
+
+
+		# 2) Blow-back roll into the actor's own realm. Province-to-province spread is engine-driven and not
+		#    scriptable, so we model the risk ourselves: chance rises with the outbreak's intensity and the
+		#    closer the two capitals lie. On a hit, a (usually milder) outbreak erupts in the actor's capital.
+		hidden_effect = {
+			random = {
+				chance = {
+					value = $BLOWBACK_BASE$
+					if = {
+						limit = { scope:actor.capital_province = { squared_distance = { target = scope:recipient.capital_province value <= squared_distance_small } } }
+						add = 40
+					}
+					else_if = {
+						limit = { scope:actor.capital_province = { squared_distance = { target = scope:recipient.capital_province value <= squared_distance_medium } } }
+						add = 25
+					}
+					else_if = {
+						limit = { scope:actor.capital_province = { squared_distance = { target = scope:recipient.capital_province value <= squared_distance_large } } }
+						add = 10
+					}
+					else_if = {
+						limit = { scope:actor.capital_province = { squared_distance = { target = scope:recipient.capital_province value <= squared_distance_huge } } }
+						add = 3
+					}
+				}
+				send_interface_message = {
+					type = cdol_plague_bad
+					title = cdol_bestow_plague_blowback
+					scope:actor.capital_province = {
+						cdol_bestow_plague_spawn_by_type_effect = { INTENSITY = $BLOWBACK_INTENSITY$ }
+					}
+				}
+			}
+		}
+	}
+	else = {
+		# The realm is purified - tell the caster (root here = scope:actor).
+		send_interface_toast = {
+			title = cdol_bestow_plague_warded_off
+			left_icon = scope:recipient
+		}
+	}
+
+	remove_variable = cdol_bestow_plague_type
+}

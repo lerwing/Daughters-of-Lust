@@ -1,0 +1,89 @@
+﻿@never_primary_score = -1000
+
+d_deirdres_second_life = {
+	color = { 100 100 100 }
+	capital = c_oriel # Armagh, old capital of Ulster in the Ulster Cycle
+
+	definite_form = yes
+	landless = yes
+	require_landless = yes
+	ruler_uses_title_name = no
+	no_automatic_claims = yes
+	destroy_if_invalid_heir = yes
+
+	ai_primary_priority = { add = @never_primary_score }
+}
+
+d_ptolemaic_host = {
+	color = { 200 100 200 }
+	capital = c_alexandria
+
+	definite_form = yes
+	landless = yes
+	require_landless = yes
+	ruler_uses_title_name = no
+	no_automatic_claims = yes
+	destroy_if_invalid_heir = yes
+
+	ai_primary_priority = { add = @never_primary_score }
+}
+
+d_libuses_second_life = {
+	color = { 199 114 15 }
+	capital = c_praha
+
+	definite_form = yes
+	landless = yes
+	require_landless = yes
+	ruler_uses_title_name = no
+	no_automatic_claims = yes
+	destroy_if_invalid_heir = yes
+
+	ai_primary_priority = { add = @never_primary_score }
+}
+
+d_asena_celestial_wolves = {
+	color = { 199 114 15 }
+	# Suyab/Ordukent - western capital of the First Turkic khaganate
+	# Otuken is also like somewhere in Mongolia so
+	capital = c_suyab
+
+	definite_form = yes
+	landless = yes
+	require_landless = yes
+	ruler_uses_title_name = no
+	no_automatic_claims = yes
+	destroy_if_invalid_heir = yes
+
+	ai_primary_priority = { add = @never_primary_score }
+}
+
+
+# Silly dummy holdings so that the thing stops acting up.
+c_suyab_holdings = {
+    color = { 100 100 100 }
+    capital = c_suyab
+
+    definite_form = yes
+    landless = yes
+    ruler_uses_title_name = no
+    always_follows_primary_heir = yes
+    no_automatic_claims = yes
+    destroy_if_invalid_heir = yes
+
+    ai_primary_priority = { add = @never_primary_score }
+}
+
+c_vysehrad_holdings = {
+    color = { 100 100 100 }
+    capital = c_praha
+
+    definite_form = yes
+    landless = yes
+    ruler_uses_title_name = no
+    always_follows_primary_heir = yes
+    no_automatic_claims = yes
+    destroy_if_invalid_heir = yes
+
+    ai_primary_priority = { add = @never_primary_score }
+}

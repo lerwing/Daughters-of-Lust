@@ -1,0 +1,83 @@
+﻿dol_tits_big_bad = {
+	category = health
+	icon = tits_big_bad_3.dds
+	name = dol_tits_big_bad_name
+
+	flag = illness
+	shown_in_ruler_designer = no
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = dol_tits_big_bad_desc
+			}
+			desc = dol_tits_big_bad_character_desc
+		}
+	}
+}
+
+dol_tits_small_bad = {
+	category = health
+	icon = tits_small_bad_3.dds
+	name = dol_tits_small_bad_name
+
+	flag = illness
+	shown_in_ruler_designer = no
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = dol_tits_small_bad_desc
+			}
+			desc = dol_tits_small_bad_character_desc
+		}
+	}
+}
+
+dol_dick_big_bad = {
+	category = health
+	icon = dick_big_bad_3.dds
+	name = dol_dick_big_bad_name
+
+	flag = illness
+	shown_in_ruler_designer = no
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = dol_dick_big_bad_desc
+			}
+			desc = dol_dick_big_bad_character_desc
+		}
+	}
+}
+
+dol_dick_small_bad = {
+	category = health
+	icon = dick_small_bad_3.dds
+	name = dol_dick_small_bad_name
+
+	flag = illness
+	shown_in_ruler_designer = no
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = dol_dick_small_bad_desc
+			}
+			desc = dol_dick_small_bad_character_desc
+		}
+	}
+}

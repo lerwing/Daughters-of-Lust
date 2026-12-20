@@ -1,0 +1,359 @@
+﻿cdol_alter_self_decision = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = decision
+}
+
+cdol_alter_sexuality_interaction = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = decision
+}
+
+cdol_awaken_succubus_ancestry_decision = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = decision
+}
+
+cdol_become_succubus_decision = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = decision
+}
+
+cdol_drain_life_interaction = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = interaction
+}
+
+cdol_fascinate_interaction = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = interaction
+}
+
+cdol_mesmerize_interaction = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = interaction
+}
+
+cdol_regenerate_decision = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = decision
+}
+
+cdol_sexual_power = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	alias = { cdol_sexual_power_i }
+}
+
+cdol_succubus = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	alias = { cdol_succubi cdol_yakshi cdol_qarinah cdol_leannan_sidhe cdol_demoness cdol_liderc cdol_baobhan_sith cdol_huldra cdol_ulda }
+}
+
+cdol_succubus_conversion_interaction = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = interaction
+}
+
+cdol_alter_personality_interaction = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = interaction
+}
+
+cdol_succubus_mastery = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	alias = { cdol_succubus_mastery_level }
+}
+
+cdol_suspicion = {
+	alias = { cdol_suspicious }
+}
+
+cdol_torment_interaction = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = interaction
+}
+
+cdol_inspire_interaction = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = interaction
+}
+
+cdol_incite_rivalry_interaction = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = interaction
+}
+
+cdol_incite_lust_interaction = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = interaction
+}
+
+cdol_sense_secrets_interaction = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = interaction
+}
+
+cdol_hypnotize_interaction = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = interaction
+}
+
+cdol_mindbreak_interaction = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = interaction
+}
+
+cdol_unsoul_interaction = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = interaction
+}
+
+cdol_drain_prisoner_interaction = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = interaction
+}
+
+cdol_turn_into_lover_interaction = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = interaction
+}
+
+cdol_succubus_breastfeeding_interaction = {
+	texture = "gfx/interface/icons/character_interactions/cdol_succubus_breastfeeding_interaction.dds"
+	parent = interaction
+}
+
+cdol_depose_succubus_war = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = war
+}
+
+cdol_succubus_adventurers = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = war
+}
+
+cdol_escalating_suspicion = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = legitimacy
+}
+
+cdol_cambion = {
+	texture = "gfx/interface/icons/traits/cdol_cambion.dds"
+	parent = trait
+	alias = { cdol_nephilim cdol_wisselkind cdol_wechselkind cdol_dhampir cdol_siofra cdol_xanin cdol_demon_child }
+}
+
+cdol_miracle_birth = {
+	texture = "gfx/interface/icons/traits/cdol_succubus_child.dds"
+	parent = trait
+}
+
+cdol_demonology = {
+	texture = "gfx/interface/icons/traits/cdol_demon_generic.dds"
+	parent = scheme
+}
+
+cdol_grand_debauch = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = activity
+	alias = { grand_debauch orgy masked_orgy }
+}
+
+cdol_pantheon = {
+	texture = "gfx/interface/icons/dol_pantheon_icon.dds"
+	parent = faith
+	alias = { religious_pantheon venerated }
+}
+
+cdol_aspiration = {
+	texture = "gfx/interface/icons/modifiers/cdol_aspiration.dds"
+	alias = { cdol_goals cdol_mission }
+}
+
+cdol_outerworld = {
+	texture = "gfx/interface/icons/faith/cdol_lustmark_clean.dds"
+	alias = { outerworld autervelt cdol_autervelt }
+}
+
+cdol_outerworld_regent = {
+	texture = "gfx/interface/icons/faith/cdol_lustmark_clean.dds"
+	alias = { outerworld_regent autervelt_regent }
+}
+
+cdol_lustborne_commander_modifier = {
+	texture = "gfx/interface/icons/modifiers/cdol_succubus_legacy_commander.dds"
+	alias = { succubus_legacy_commander }
+}
+
+# 0.14
+
+dol_outerworld_grace = {
+	texture = "gfx/interface/icons/grace_symbol.dds"
+	alias = { dol_grace_i }
+}
+
+dol_reliquary = {
+	texture = "gfx/interface/icons/artifact/artifact_chest_unique.dds"
+	alias = { dol_reliquaries dol_reliquary_i }
+}
+
+dol_expedition = {
+	texture = "gfx/interface/icons/artifact_fancy.dds"
+	alias = { dol_expeditions dol_expedition_i }
+}
+
+dol_expedition_risk = {
+	texture = "gfx/interface/icons/dice.dds"
+	alias = { dol_expedition_risk_i }
+}
+
+dol_expedition_turn = {
+	texture = "gfx/interface/icons/shoe.dds"
+	alias = { dol_expedition_turn_i dol_expedition_move dol_expedition_move_i dol_expedition_turns dol_expedition_moves }
+}
+
+cdol_forcefem_interaction = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = interaction
+}
+
+# 0.17
+
+cdol_pantheon_synergy_bonus = {
+	texture = "gfx/interface/icons/dol_pantheon_icon.dds"
+	parent = faith
+	alias = { pantheon_bonus }
+}
+## Shouldn't be showing up in regular play please do not attempt to look it up.
+#dol_greatreward_i = {
+	##texture = "gfx/interface/icons/GPP.dds"
+#}
+
+# 0.18
+dol_ntls_fox_spirit = {
+	texture = "gfx/interface/icons/traits/dol_tont_fox_spirit.dds"
+	alias = { kitsune hulijing gumiho kyubi jiuweihu yeowoo }
+}
+
+dol_ntls_essence = {
+	texture = "gfx/interface/icons/dol_ntls_essence.dds"
+	alias = { dol_ntls_essence_i }
+}
+
+dol_ntls_lifestyle = {
+	texture = "gfx/interface/icons/traits/dol_tont_fox_spirit.dds"
+}
+
+# Ninetails skills
+dol_ntls_charm_interaction = {
+	texture = "gfx/interface/icons/traits/dol_tont_fox_spirit.dds"
+	parent = dol_ntls_fox_spirit
+}
+
+dol_ntls_shapeshift_decision = {
+	texture = "gfx/interface/icons/traits/dol_tont_fox_spirit.dds"
+	parent = dol_ntls_fox_spirit
+}
+
+dol_ntls_splitting_image = {
+	texture = "gfx/interface/icons/traits/dol_tont_fox_spirit.dds"
+	parent = dol_ntls_fox_spirit
+}
+
+dol_ntls_fox_fire = {
+	texture = "gfx/interface/icons/traits/dol_tont_fox_spirit.dds"
+	parent = dol_ntls_fox_spirit
+}
+
+dol_ntls_possession_secret_interaction = {
+	texture = "gfx/interface/icons/traits/dol_tont_fox_spirit.dds"
+	parent = dol_ntls_fox_spirit
+}
+
+dol_ntls_bestow_plague = {
+	texture = "gfx/interface/icons/traits/dol_tont_fox_spirit.dds"
+	parent = dol_ntls_fox_spirit
+}
+
+dol_ntls_imbibitor_animae_interaction = {
+	texture = "gfx/interface/icons/traits/dol_tont_fox_spirit.dds"
+	parent = dol_ntls_fox_spirit
+}
+
+dol_ntls_devour_prisoner_interaction = {
+	texture = "gfx/interface/icons/traits/dol_tont_fox_spirit.dds"
+	parent = dol_ntls_fox_spirit
+}
+
+dol_ntls_devour_lover_interaction = {
+	texture = "gfx/interface/icons/traits/dol_tont_fox_spirit.dds"
+	parent = dol_ntls_fox_spirit
+}
+
+# 0.18.6
+dol_kokbori_upgrades = {
+	texture = "gfx/interface/icons/traits/asena_steppe_wolf_trait.dds"
+}
+
+dol_augment = {
+	texture = "gfx/interface/icons/dol_artificer_ring.dds"
+	alias = { dol_augments dol_augment_i }
+}
+
+dol_augment_refactoring = {
+	texture = "gfx/interface/icons/dol_artificer_ring.dds"
+}
+
+dol_augment_enhancements = {
+	texture = "gfx/interface/icons/dol_artificer_ring.dds"
+	alias = { dol_augment_enhancement }
+}
+
+# 0.19.4
+# cre. Talski
+cdol_bestow_plague_interaction = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = interaction
+}
+ 
+cdol_cleanse_court_decision = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = decision
+}
+
+cdol_purify_realm_decision = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	parent = decision
+}
+
+# 0.20?
+dol_colonization = {
+	texture = "gfx/interface/icons/bloc_cohesion.dds"
+	alias = { dol_colonization_i }
+}
+
+dol_colonization_progress = {
+	texture = "gfx/interface/icons/bloc_cohesion.dds"
+}
+
+dol_colonization_success = {
+	texture = "gfx/interface/icons/bloc_cohesion.dds"
+}
+
+dol_colonization_failure = {
+	texture = "gfx/interface/icons/map_icons/attrition_icon.dds"
+}
+
+dol_spatioquake = {
+	texture = "gfx/interface/icons/dol_spatioquake.dds"
+	alias = { dol_spatioquake_i dol_spatioquakes }
+}
+
+dol_spatioquake_embers = {
+	texture = "gfx/interface/icons/dol_spatioquake.dds"
+}
+
+cdol_major_revealed_succubus = {
+	texture = "gfx/interface/icons/traits/cdol_succubus.dds"
+	alias = { cdol_major_revealed_succubi }
+}

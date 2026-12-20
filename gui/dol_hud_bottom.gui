@@ -1,0 +1,164 @@
+﻿widget = {
+	name = "dol_hud_bottom"
+
+	size = { 100% 100% }
+	visible = "[IsDefaultGUIMode]"
+	layer = bottom_bottom
+
+	######################################################
+	###################### MAPMODE TEXT ##################
+	######################################################
+
+	widget = { # 0.14.3 - Add more conditoins so that this does not fog up other mapmode labels if not Expedition 
+		visible = "[And( And( Not(IsGameViewOpen('barbershop')), And( Not( IsMapMode( 'realms' ) ), And( Not( IsGameViewOpen( 'struggle' ) ), Not( IsAnySituationViewOpen ) ) ) ), Or(Or(IsMapMode('cdol_mapmode'), IsMapMode('cdol_expeditions_mapmode')),IsMapMode('cdol_expeditions_ruintype_mapmode')))]"
+		parentanchor = bottom|hcenter
+		size = { 100% 100 }
+		allow_outside = yes
+
+		state = {
+			name = _show
+			using = Animation_FadeIn_Quick
+		}
+
+		state = {
+			name = _hide
+			using = Animation_FadeOut_Standard
+		}
+
+		background = {
+			mirror = vertical
+			color = { 0.2 0.2 0.2 1 }
+			texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
+		}
+
+		background = {
+			spriteType = Corneredtiled
+			color = { 0.6 0.7 0.65 0.2 }
+			texture ="gfx/interface/component_masks/patterns/mask_pattern_02.dds"
+
+			modify_texture = {
+				mirror = vertical
+				blend_mode = alphamultiply
+				texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
+			}
+		}
+
+		flowcontainer = {
+			name = "DOL_map_mode_header"
+
+			parentanchor = center
+			position = { 0 10 }
+			direction = vertical
+			ignoreinvisible = yes
+			margin = { 15 10 }
+			margin_top = 5
+
+			text_label_center = {
+				visible = "[IsMapMode('cdol_mapmode')]"
+				text = "SUCCUBUS_MAPMODE_HEADER"
+				fontsize = 25
+				margin = { 30 0 }
+				align = nobaseline
+			}
+
+		
+		}
+		flowcontainer = {
+			name = "DOL_map_mode_header_2"
+
+			parentanchor = center
+			position = { 0 10 }
+			direction = vertical
+			ignoreinvisible = yes
+			margin = { 15 10 }
+			margin_top = 5
+
+
+			flowcontainer = {
+				text_label_center = {
+					visible = "[IsMapMode('cdol_expeditions_mapmode')]"
+					text = "EXPEDITIONS_MAPMODE_HEADER"
+					fontsize = 25
+					margin = { 30 0 }
+					align = nobaseline
+				}
+
+				button_round = {
+					name = "EXPEDITIONS_MAPMODE_INDICATOR"
+					visible = "[IsMapMode('cdol_expeditions_mapmode')]"
+					parentanchor = vcenter|left
+					highlight_icon = {
+						parentanchor = center
+						position = { 0 0 }
+						size = { 30 30 }
+						texture = "gfx/interface/icons/GPP.dds"
+						scale = 1.0
+						glow = {
+							color = { 0.9 0.7 0.2 1 }
+							glow_radius = 2
+							using = Glow_Standard
+						}
+					}
+					onclick = "[GetScriptedGui('cdol_expedition_manifest_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[GetVariableSystem.Toggle('cdol_expedition_list')]"
+					button_ignore = none
+					onrightclick = "[SetMapMode('cdol_expeditions_ruintype_mapmode')]"
+					onrightclick = "[GetScriptedGui('cdol_expeditions_ruintype_mapmode').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[And(GetVariableSystem.Exists('cdol_expedition_list'),IsMapMode('cdol_expeditions_mapmode'))]"
+					size = { 30 30 }
+					using = tooltip_above
+					tooltip = "DOL_EXPEDITIONS_MAPMODE_INDICATOR_TT"
+				}					
+			}
+		}
+
+		flowcontainer = {
+			name = "DOL_map_mode_header_3"
+
+			parentanchor = center
+			position = { 0 10 }
+			direction = vertical
+			ignoreinvisible = yes
+			margin = { 15 10 }
+			margin_top = 5
+
+			flowcontainer = {
+
+				text_label_center = {
+					visible = "[IsMapMode('cdol_expeditions_ruintype_mapmode')]"
+					text = "EXPEDITIONS_RUINTYPE_MAPMODE_HEADER"
+					fontsize = 25
+					margin = { 30 0 }
+					align = nobaseline
+				}
+
+				button_round = {
+					name = "EXPEDITIONS_MAPMODE_INDICATOR"
+					visible = "[IsMapMode('cdol_expeditions_ruintype_mapmode')]"
+					parentanchor = vcenter|left
+					highlight_icon = {
+						parentanchor = center
+						position = { 0 0 }
+						size = { 30 30 }
+						texture = "gfx/interface/icons/GPP.dds"
+						scale = 1.0
+						glow = {
+							color = { 0.9 0.7 0.2 1 }
+							glow_radius = 2
+							using = Glow_Standard
+						}
+					}
+					onclick = "[GetScriptedGui('cdol_expedition_manifest_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[GetVariableSystem.Toggle('cdol_expedition_list')]"
+					button_ignore = none
+					onrightclick = "[SetMapMode('cdol_expeditions_mapmode')]"
+					onrightclick = "[GetScriptedGui('cdol_expeditions_mapmode').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[And(GetVariableSystem.Exists('cdol_expedition_list'),IsMapMode('cdol_expeditions_mapmode'))]"
+					size = { 30 30 }
+					using = tooltip_above
+					tooltip = "DOL_EXPEDITIONS_MAPMODE_INDICATOR_TT"
+				}					
+			}
+		}
+	}
+}

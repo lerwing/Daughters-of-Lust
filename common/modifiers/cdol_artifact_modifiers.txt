@@ -1,0 +1,333 @@
+﻿succubus_ivory_instrument_modifier = {
+	courtly_opinion = 10
+	courtier_opinion = 10
+	court_grandeur_baseline_add = 5
+	fertility = 0.1
+	attraction_opinion = 5
+}
+
+sensual_memoir_modifier = { # Document old sex
+	attraction_opinion = 5
+	seduce_scheme_phase_duration_add = miniscule_scheme_phase_duration_bonus_value
+}
+
+sensual_memoir_finished_modifier = { # Document old sex
+	attraction_opinion = 5
+	seduce_scheme_phase_duration_add = miniscule_scheme_phase_duration_bonus_value
+}
+
+cdol_artifact_learning_lifestyle_xp_1_modifier = { learning_lifestyle_xp_gain_mult = 0.02 }
+cdol_artifact_learning_lifestyle_xp_2_modifier = { learning_lifestyle_xp_gain_mult = 0.05 }
+cdol_artifact_learning_lifestyle_xp_3_modifier = { learning_lifestyle_xp_gain_mult = 0.10 }
+
+auterveltin_heart_modifier = {
+	court_grandeur_baseline_add = 5
+	monthly_dynasty_prestige = 0.1
+	monthly_prestige = 0.5
+	direct_vassal_opinion = 10
+	intrigue = 1
+}
+
+arcenciel_modifier = {
+	court_grandeur_baseline_add = 3
+	monthly_prestige = 1
+	knight_limit = 1
+	prowess_no_portrait = 12
+	monthly_dynasty_prestige_mult = 0.05
+	knight_effectiveness_mult = 0.1
+	attraction_opinion = 15
+	defender_advantage = 3
+}
+
+nordljoss_modifier = {
+	monthly_prestige = 0.5
+	martial = 2
+	prowess_no_portrait = 12
+	monthly_dynasty_prestige_mult = 0.05
+	knight_effectiveness_mult = 0.1
+	attacker_advantage = 6
+}
+
+serpent_venom_modifier = {
+	icon = prestige_positive
+	diplomacy = 1
+	monthly_prestige = 0.05
+	monthly_dynasty_prestige = 0.1
+	tyranny_gain_mult = -0.1
+	owned_hostile_scheme_success_chance_add = 5
+}
+
+sheba_crown_artifact_modifier = {
+	icon = grandeur_positive
+	vassal_opinion = 5
+	short_reign_duration_mult = -0.3
+	monthly_prestige = 1
+	zealot_opinion = 10	
+}
+
+dol_first_teardrop_modifier = {
+	court_grandeur_baseline_add = 6
+	monthly_dynasty_prestige_mult = 0.1
+	attraction_opinion = 15
+	general_opinion = 5
+	monthly_prestige = 1
+}
+
+taniniver_fang_modifier = {
+	monthly_prestige = 4
+	martial = 2
+	prowess_no_portrait = 4
+	monthly_dynasty_prestige_mult = 0.1
+	knight_effectiveness_mult = 0.25
+	dread_baseline_add = 10
+}
+
+dol_crystallised_spatioquake_modifier = {
+	dread_baseline_add = 10
+	general_opinion = -20
+	monthly_prestige = 2
+	learning = 1
+}
+
+# Kokbori
+dol_kokbori_diplomacy_1_modifier = {
+	icon = diplomacy_positive
+	diplomacy = 1
+}
+
+dol_kokbori_diplomacy_2_modifier = {
+	icon = diplomacy_positive
+	vassal_limit = 25
+	direct_vassal_opinion = 10
+}
+
+dol_kokbori_diplomacy_3_modifier = {
+	icon = diplomacy_positive
+	diplomacy = 1
+	cowed_vassal_tax_contribution_mult = 0.1   
+	cowed_vassal_herd_contribution_mult = 0.2
+}
+
+dol_kokbori_diplomacy_4_modifier = {
+	icon = diplomacy_positive
+	diplomacy = 1
+	intimidated_vassal_tax_contribution_mult = 0.1   
+	intimidated_vassal_herd_contribution_mult = 0.2
+}
+
+dol_kokbori_diplomacy_5_modifier = {
+	icon = diplomacy_positive
+	vassal_limit = 75
+	monthly_dynasty_prestige_mult = 0.05
+}
+
+dol_kokbori_diplomacy_6_modifier = {
+	icon = diplomacy_positive
+	ignore_negative_opinion_of_culture = yes
+	ignore_opinion_of_different_faith = yes
+}
+
+dol_kokbori_martial_1_modifier = {
+	icon = martial_positive
+	martial = 1
+}
+
+dol_kokbori_martial_2_modifier = {
+	icon = martial_positive
+	archer_cavalry_damage_mult = 0.05
+	light_cavalry_damage_mult = 0.05
+	heavy_cavalry_damage_mult = 0.05
+}
+
+dol_kokbori_martial_3_modifier = {
+	icon = martial_positive
+	archer_cavalry_max_size_add = 1
+	light_cavalry_max_size_add = 1
+	heavy_cavalry_max_size_add = 1
+}
+
+dol_kokbori_martial_4_modifier = {
+	icon = martial_positive
+	martial = 2
+	attacker_advantage = 10
+}
+
+dol_kokbori_martial_5_modifier = {
+	icon = martial_positive
+	archer_cavalry_siege_value_add = 0.1
+	# archer_cavalry_damage_mult = 0.15
+	light_cavalry_siege_value_add = 0.1
+	# light_cavalry_damage_mult = 0.15
+	heavy_cavalry_siege_value_add = 0.1
+	# heavy_cavalry_damage_mult = 0.15
+}
+
+dol_kokbori_martial_6_modifier = {
+	icon = martial_positive
+	men_at_arms_cap = 1
+	maa_toughness_mult = 0.1
+	maa_damage_mult = 0.1
+}
+
+dol_kokbori_stewardship_1_modifier = {
+	icon = stewardship_positive
+	stewardship = 1
+}
+
+dol_kokbori_stewardship_2_modifier = {
+	icon = stewardship_positive
+	prosperity_growth_factor = 0.05
+	herd_gain_mult = 0.1
+}
+
+dol_kokbori_stewardship_3_modifier = {
+	icon = stewardship_positive
+	stewardship = 1
+	army_maintenance_mult = -0.2
+}
+
+dol_kokbori_stewardship_4_modifier = {
+	icon = stewardship_positive
+	all_tax_mult = 0.1
+	prosperity_growth_factor = 0.1
+}
+
+dol_kokbori_stewardship_5_modifier = {
+	icon = stewardship_positive
+	stewardship = 2
+	build_gold_cost = -0.1
+}
+
+dol_kokbori_stewardship_6_modifier = {
+	icon = stewardship_positive
+	domain_limit = 1
+	monthly_income_mult = 0.1
+}
+
+dol_kokbori_intrigue_1_modifier = {
+	icon = intrigue_positive
+	intrigue = 1
+}
+
+dol_kokbori_intrigue_2_modifier = {
+	icon = intrigue_positive
+	enemy_hostile_scheme_success_chance_add = -10
+	enemy_hostile_scheme_phase_duration_add = 40
+}
+
+dol_kokbori_intrigue_3_modifier = {
+	icon = intrigue_positive
+	dread_gain_mult = 0.2
+	dread_baseline_add = 15
+}
+
+dol_kokbori_intrigue_4_modifier = {
+	icon = intrigue_positive
+	intrigue = 1
+	owned_hostile_scheme_success_chance_add = 20
+	hostile_scheme_phase_duration_add = -40
+}
+
+dol_kokbori_intrigue_5_modifier = {
+	icon = intrigue_positive
+	intrigue = 1
+	# dread_gain_mult = 0.3
+	tyranny_gain_mult = -0.2
+	dread_loss_mult = -0.2
+}
+
+dol_kokbori_intrigue_6_modifier = {
+	icon = intrigue_positive
+	max_hostile_schemes_add = 2
+}
+
+dol_kokbori_learning_1_modifier = {
+	icon = learning_positive
+	learning = 1
+}
+
+dol_kokbori_learning_2_modifier = {
+	icon = learning_positive
+	county_fertility_decline_mult = -0.2
+	herd_capacity_mult = 0.2
+}
+
+dol_kokbori_learning_3_modifier = {
+	icon = learning_positive
+	learning = 1
+	opinion_of_different_faith = 20
+}
+
+dol_kokbori_learning_4_modifier = {
+	icon = learning_positive
+	supply_duration = 1
+	movement_speed = 0.35
+}
+
+dol_kokbori_learning_5_modifier = {
+	icon = learning_positive
+	learning = 1
+	siege_phase_time = -0.4
+}
+
+dol_kokbori_learning_6_modifier = {
+	icon = learning_positive
+	learning = 1
+	siege_weapon_siege_value_mult = 0.4
+}
+
+dol_kokbori_prowess_1_modifier = {
+	icon = prowess_positive
+	prowess_no_portrait = 1
+}
+
+dol_kokbori_prowess_2_modifier = {
+	icon = prowess_positive
+	knight_limit = 2
+	knight_effectiveness_mult = 0.2
+}
+
+dol_kokbori_prowess_3_modifier = {
+	icon = prowess_positive
+	prowess_no_portrait = 1
+	accolades = 1 
+	accolade_glory_gain_mult = 0.2
+}
+
+dol_kokbori_prowess_4_modifier = {
+	icon = prowess_positive
+	prowess_no_portrait = 1
+	knight_effectiveness_mult = 0.4
+}
+
+dol_kokbori_prowess_5_modifier = {
+	icon = prowess_positive
+	prowess_no_portrait = 2
+	knight_effectiveness_mult = 0.4
+}
+
+dol_kokbori_prowess_6_modifier = {
+	icon = prowess_positive
+	raid_speed = 0.35
+	max_loot_mult = 0.5
+}
+# 
+# dol_kokbori_full_lv_1_modifier = {
+	# monthly_lifestyle_xp_gain_mult = 0.05
+# }
+# 
+# dol_kokbori_full_lv_2_modifier = {
+# 
+# }
+# 
+# dol_kokbori_full_lv_3_modifier = {
+# 
+# }
+# 
+# dol_kokbori_full_lv_4_modifier = {
+# 
+# }
+# 
+# dol_kokbori_full_lv_5_modifier = {
+# 
+# }

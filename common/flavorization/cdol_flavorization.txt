@@ -1,0 +1,263 @@
+﻿cdol_eden_garden_title = {
+	type = title
+	tier = empire
+	priority = 170
+	flavourization_rules = {
+		top_liege = no
+	}
+	titles = { e_cdol_eden }
+}
+
+cdol_hesperides_garden_title = {
+	type = title
+	tier = kingdom
+	priority = 170
+	flavourization_rules = {
+		top_liege = no
+	}
+	titles = { k_cdol_hesperides }
+}
+
+cdol_shambhala_spiritual_kingdom_title = {
+	type = title
+	tier = empire
+	priority = 170
+	flavourization_rules = {
+		top_liege = no
+	}
+	titles = { e_cdol_shambhala }
+}
+
+cdol_shambhala_spiritual_kingdom_hegemony_title = {
+	type = title
+	tier = hegemony
+	priority = 170
+	flavourization_rules = {
+		top_liege = no
+	}
+	titles = { h_cdol_shambhala }
+}
+
+cdol_shambhala_emperor_title = {
+	type = character
+	# gender = male
+	special = holder
+	tier = empire
+	priority = 170
+	# governments = { feudal_government administrative_government }
+	# name_lists = { name_list_greek }
+	flavourization_rules = {
+		top_liege = no
+	}
+	titles = { e_cdol_shambhala }
+	religions = { buddhism_religion hinduism_religion jainism_religion }
+	faiths = { cdol_lilithachakra }
+}
+
+cdol_shambhala_hegemon_title = {
+	type = character
+	# gender = male
+	special = holder
+	tier = empire
+	priority = 170
+	# governments = { feudal_government administrative_government }
+	# name_lists = { name_list_greek }
+	flavourization_rules = {
+		top_liege = no
+	}
+	titles = { h_cdol_shambhala }
+	religions = { buddhism_religion hinduism_religion jainism_religion }
+	faiths = { cdol_lilithachakra }
+}
+
+cdol_shambhala_emperor_tibet_title = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 171
+	# governments = { feudal_government administrative_government }
+	# name_lists = { name_list_greek }
+	flavourization_rules = {
+		top_liege = no
+	}
+	heritages = { heritage_tibetan heritage_qiangic }
+	titles = { e_cdol_shambhala }
+	religions = { bon_religion }
+	faiths = { vajrayana_faith cdol_lilithachakra }
+}
+
+cdol_shambhala_emperor_tibet_female_title = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 171
+	# governments = { feudal_government administrative_government }
+	# name_lists = { name_list_greek }
+	flavourization_rules = {
+		top_liege = no
+	}
+	heritages = { heritage_tibetan heritage_qiangic }
+	titles = { e_cdol_shambhala }
+	religions = { bon_religion }
+	faiths = { vajrayana_faith cdol_lilithachakra }
+}
+
+cdol_shadow_isles_kingdom_title = {
+	type = title
+	tier = kingdom
+	priority = 170
+	flavourization_rules = {
+		top_liege = no
+	}
+	titles = { k_cdol_shadow_isles }
+}
+
+cdol_thearch_title = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 500
+	governments = { feudal_government administrative_government }
+	religions = { carnd_lilith_religion }
+	flag = uses_custom_cdol_thearch_title
+
+	flavourization_rules = {
+		spouse_takes_title = no
+	}
+}
+
+cdol_thearchy_title = {
+	type = title
+	tier = duchy
+	priority = 500
+	governments = { feudal_government administrative_government theocracy_government republic_government }
+	religions = { carnd_lilith_religion }
+	flavourization_rules = {
+		top_liege = no
+	}	
+	flag = uses_custom_cdol_thearch_title
+}
+
+cdol_august_thearchy_title = {
+	type = title
+	tier = kingdom
+	priority = 500
+	governments = { feudal_government administrative_government theocracy_government republic_government }
+	religions = { carnd_lilith_religion }
+	flavourization_rules = {
+		top_liege = no
+	}	
+	flag = uses_custom_cdol_thearch_title
+}
+
+cdol_most_august_thearchy_title = {
+	type = title
+	tier = empire
+	priority = 500
+	governments = { feudal_government administrative_government theocracy_government republic_government }
+	religions = { carnd_lilith_religion }
+	flavourization_rules = {
+		top_liege = no
+	}	
+	flag = uses_custom_cdol_thearch_title
+}
+
+cdol_outerworld_commander_title = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 500
+	#governments = { feudal_government administrative_government }
+	#religions = { carnd_lilith_religion }
+	flag = outerworld_warhost_flag
+
+	flavourization_rules = {
+		spouse_takes_title = no
+	}
+}
+
+cdol_wandering_oracle_title = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 500
+	faiths = { cdol_hermaphrodite }
+	flag = cdol_lysandra_char
+
+	flavourization_rules = {
+		spouse_takes_title = no
+	}
+}
+
+# pordox why 
+hegemon_female_gok_mongolic = {
+	type = character
+	gender = female
+	special = holder
+	tier = hegemony
+	priority = 108
+	governments = { nomad_government steppe_admin_government feudal_government clan_government tribal_government meritocratic_government }
+	heritages = { heritage_mongolic }
+}
+hegemon_female_gok_turkic = {
+	type = character
+	gender = female
+	special = holder
+	tier = hegemony
+	priority = 108
+	governments = { nomad_government steppe_admin_government feudal_government clan_government tribal_government meritocratic_government }
+	heritages = { heritage_turkic }
+}
+
+cdol_wasteland_title = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 500
+	# flag = wasteland_ruler
+	heritages = { heritage_dol_wasteland }
+
+	flavourization_rules = {
+		# spouse_takes_title = no
+		top_liege = no
+	}
+}
+
+cdol_wastelandy_title = {
+	type = title
+	tier = kingdom
+	priority = 500
+	flavourization_rules = {
+		top_liege = no
+	}	
+	# flag = wasteland_ruler
+	heritages = { heritage_dol_wasteland }
+}
+
+barony_wasteland = {
+	type = title
+	tier = barony
+	flavourization_rules = {
+		top_liege = no
+	}
+	priority = 500
+	# flag = wasteland_ruler
+	heritages = { heritage_dol_wasteland }
+}
+
+county_wasteland = {
+	type = title
+	tier = county
+	priority = 500
+	# flag = wasteland_ruler
+	heritages = { heritage_dol_wasteland }
+	flavourization_rules = {
+		ignore_top_liege_government = yes
+	}
+}

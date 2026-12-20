@@ -1,0 +1,229 @@
+﻿
+cdol_raise_outerworld_regiments_decision = {
+	ai_check_interval = 60
+	decision_group_type = cdol
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/fp2_decision_struggle_hostility.dds"
+	}
+	desc = { 
+		first_valid = {
+			triggered_desc = {
+				trigger = { 
+    				AND = {
+						has_character_modifier = outerworld_tributary_price
+						has_character_modifier = outerworld_wedding    			
+    				}
+				}
+				desc = cdol_raise_outerworld_regiments_decision_both_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_modifier = outerworld_tributary_price  			
+				}
+				desc = cdol_raise_outerworld_regiments_decision_tributary_desc
+			}
+			triggered_desc = {
+				trigger = { 
+					has_character_modifier = outerworld_wedding  			
+				}
+				desc = cdol_raise_outerworld_regiments_decision_wedding_desc
+			}						
+			desc = cdol_raise_outerworld_regiments_decision_desc
+		}
+	}
+
+	selection_tooltip = cdol_raise_outerworld_regiments_decision_tooltip
+	cooldown = { years = 5 }
+	is_shown = {
+		is_adult = yes
+		cdol_has_succubus_powers_trigger = yes
+		has_game_rule = cdol_outerworld_enabled
+		OR = {
+			has_character_modifier = outerworld_tributary_price
+			has_character_modifier = outerworld_wedding
+		}
+	}
+
+    is_valid = {
+    	trigger_if = {
+    		limit = {
+    			has_character_modifier = outerworld_tributary_price
+    		}
+    		custom_tooltip = {
+    			text = raise_outerworld_regiments_defensive_req
+				any_character_war = {
+					save_temporary_scope_as = war
+					primary_defender = root
+					attacker_war_score <= 30
+					war_days <= 365
+				}
+			}
+    	}
+    	trigger_if = {
+    		limit = {
+    			has_character_modifier = outerworld_wedding
+    		}
+    		custom_tooltip = {
+    			text = raise_outerworld_regiments_general_req
+				any_character_war = {
+					save_temporary_scope_as = war
+					OR = {
+						primary_attacker = root
+						primary_defender = root
+					}
+					war_days <= 365
+				}
+			}
+    	}
+    	trigger_if = {
+    		limit = {
+    			AND = {
+					has_character_modifier = outerworld_tributary_price
+					has_character_modifier = outerworld_wedding    			
+    			}
+    		}
+    		custom_tooltip = {
+    			text = raise_outerworld_regiments_general_req
+				any_character_war = {
+					save_temporary_scope_as = war
+					OR = {
+						primary_attacker = root
+						primary_defender = root
+					}
+					war_days <= 365
+				}
+			}   		
+    	}
+    }
+	
+	effect = {
+    	if = {
+    		limit = {
+    			has_character_modifier = outerworld_tributary_price
+    		}
+			random_character_war = {
+				limit = {
+					primary_defender = root
+					attacker_war_score <= 30
+					war_days <= 365
+				}
+				save_scope_as = war
+			}
+    	}
+    	if = {
+    		limit = {
+    			has_character_modifier = outerworld_wedding
+    		}
+			random_character_war = {
+				limit = {
+					OR = {
+						primary_attacker = root
+						primary_defender = root
+					}
+					war_days <= 365
+				}
+				save_scope_as = war
+			}
+    	}
+    	if = {
+    		limit = {
+    			AND = {
+					has_character_modifier = outerworld_tributary_price
+					has_character_modifier = outerworld_wedding    			
+    			}
+    		}
+			random_character_war = {
+				limit = {
+					OR = {
+						primary_attacker = root
+						primary_defender = root
+					}
+					war_days <= 365
+				}
+				save_scope_as = war
+			}
+    	}
+		custom_tooltip = {
+			text = raise_outerworld_regiments_outcome
+			random_list = {
+				100 = { 
+					spawn_army = {
+						men_at_arms = {
+							type = cdol_common_lilin
+							stacks = outerworld_regiment_tributary_troop_count
+						}	
+						location = root.location
+						uses_supply = no
+						inheritable = no
+						war = scope:war
+						name = outerworld_reinforcement_retinue
+					}
+				}					
+				100 = { 
+					spawn_army = {
+						men_at_arms = {
+							type = cdol_greater_lilin
+							stacks = outerworld_regiment_tributary_troop_count
+						}	
+						location = root.location
+						uses_supply = no
+						inheritable = no
+						war = scope:war
+						name = outerworld_reinforcement_retinue
+					}
+				}					
+				100 = { 
+					spawn_army = {
+						men_at_arms = {
+							type = cdol_ardat_lili
+							stacks = outerworld_regiment_tributary_troop_count
+						}	
+						location = root.location
+						uses_supply = no
+						inheritable = no
+						war = scope:war
+						name = outerworld_reinforcement_retinue
+					}
+				}					
+				10 = { 
+					spawn_army = {
+						men_at_arms = {
+							type = cdol_wild_huntress
+							stacks = outerworld_regiment_tributary_troop_count
+						}	
+						location = root.location
+						uses_supply = no
+						inheritable = no
+						war = scope:war
+						name = outerworld_reinforcement_retinue
+					}
+				}					
+				100 = { 
+					spawn_army = {
+						men_at_arms = {
+							type = cdol_common_yakshi
+							stacks = outerworld_regiment_tributary_troop_count
+						}				
+						location = root.location
+						uses_supply = no
+						inheritable = no
+						war = scope:war
+						name = outerworld_reinforcement_retinue
+					}
+				}					
+			}	
+		}	
+	}
+
+	cost = {
+		prestige = { value = major_prestige_value }
+	}
+	
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 20
+	}
+}

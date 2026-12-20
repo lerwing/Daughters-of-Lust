@@ -1,0 +1,196 @@
+﻿ep3_cdol_missionary_effect = {
+	# Same religion or unreformed or Hasan, convert to the preacher's faith
+	if = {
+		limit = {
+			OR = {
+				$LOCATION$.religion = $PREACHER$.religion
+				$LOCATION$.faith = { has_doctrine_parameter = unreformed }
+				character:41702 ?= $PREACHER$
+				character:cdol_deirdre ?= $PREACHER$
+				character:dol_ashina_asena ?= $PREACHER$
+			}
+		}
+		$LOCATION$ = {
+			set_county_faith = $PREACHER$.faith
+		}
+	}
+	# Otherwise, reduce popular opinion
+	else = {
+		$LOCATION$ = {
+			add_county_modifier = {
+				modifier = ep3_religious_doubts
+				years = 15
+			}
+		}
+	}
+}
+
+# Religion scope - scatter some provinces out there
+# The error log hates the scoping nonsense I do here but trust me it works
+# If you try to fix it to appease the error log it will not work
+# The error log is an unreasonable brat
+dol_religion_scatter_lilithism_effect = {
+	# every_rite = {
+		save_scope_as = scoped_rite
+		save_scope_value_as = {
+			name = random_province_count_var
+			value = { 
+				add = { integer_range = { min = 2 max = 4 } }
+				if = {
+					limit = { current_year < 1000 }
+					add = { integer_range = { min = 1 max = 2 } }
+				}
+				if = {
+					limit = { current_year < 700 }
+					add = { integer_range = { min = 1 max = 2 } }
+				}
+			}
+		}
+		faith ?= {
+			random_holy_site_barony ?= {
+				limit = { 
+					is_holy_site_of = prev 
+					county ?= { 
+						rite != scope:scoped_rite 
+						rite ?= { dol_is_lilithist_faith_in_general = no }
+						# Maromil - don't swallow the Bogomils
+						trigger_if = {
+							limit = { scope:scoped_rite = rite:dol_maromil }
+							OR = { # unless it's Mount Babuna, their holy site.
+								faith != faith:bogomilist
+								this = title:c_skopje
+							}
+						}
+						# Dodge certain choice sites
+						NOR = {
+							this = title:c_byzantion
+							this = title:c_roma
+							this = title:c_jerusalem
+							this = title:c_mecca
+							this = title:c_alexandria
+							this = title:c_angkor
+							this = title:c_JAV_mataram
+							# Avoid Jorvik for Freyukjorinn - we want it to scatter mostly in Scandiavia
+							this = title:c_north_riding
+							this = title:c_paderborn
+						}
+					}
+				}
+				county ?= { 
+					save_scope_as = nexus 
+					set_county_rite = scope:scoped_rite
+					random_neighboring_county ?= {
+						limit = {
+							rite != scope:scoped_rite
+							rite ?= { dol_is_lilithist_faith_in_general = no }
+							# Maromil - don't swallow the Bogomils
+							trigger_if = {
+								limit = { scope:scoped_rite = rite:dol_maromil }
+								OR = { # unless it's Mount Babuna, their holy site.
+									faith != faith:bogomilist
+									this = title:c_skopje
+								}
+							}
+							this != prev
+							NOT = { 
+								any_county_province = { 
+									barony = { is_holy_site = yes }
+								} 
+							}
+							# Dodge certain choice sites
+							NOR = {
+								this = title:c_byzantion
+								this = title:c_roma
+								this = title:c_jerusalem
+								this = title:c_mecca
+								this = title:c_alexandria
+								this = title:c_angkor
+								this = title:c_JAV_mataram
+								# Avoid Jorvik for Freyukjorinn - we want it to scatter mostly in Scandiavia
+								this = title:c_north_riding						
+								this = title:c_paderborn
+							}
+						}
+						set_county_rite = scope:scoped_rite
+					}
+					while = {
+						count = scope:random_province_count_var
+						random_county ?= {
+							limit = {
+								title_province ?= {
+									squared_distance = {
+										target = scope:nexus.title_province
+										value <= 62500 # small is 22500 - 150 map pixels
+									}
+								}
+								rite != scope:scoped_rite
+								rite ?= { dol_is_lilithist_faith_in_general = no }
+								# Maromil - don't swallow the Bogomils
+								trigger_if = {
+									limit = { scope:scoped_rite ?= rite:dol_maromil }
+									OR = { # unless it's Mount Babuna, their holy site.
+										faith != faith:bogomilist
+										this = title:c_skopje
+									}
+								}
+								this != prev
+								NOT = { 
+									any_county_province = { 
+										barony = { is_holy_site = yes }
+									} 
+								}
+								# Dodge certain choice sites
+								NOR = {
+									this = title:c_byzantion
+									this = title:c_roma
+									this = title:c_jerusalem
+									this = title:c_mecca
+									this = title:c_alexandria
+									this = title:c_angkor
+									this = title:c_JAV_mataram
+									# Avoid Jorvik for Freyukjorinn - we want it to scatter mostly in Scandiavia
+									this = title:c_north_riding
+									this = title:c_paderborn
+								}
+							}
+							set_county_rite = scope:scoped_rite
+						}
+					}
+				}
+			}
+		}
+		random_ruler ?= {
+			limit = { 
+				any_sub_realm_county = { rite = scope:scoped_rite } 
+				highest_held_title_tier <= tier_duchy
+				rite = { dol_is_lilithist_faith_in_general = no }
+			}
+			set_character_rite_with_conversion = scope:scoped_rite
+			add_character_flag = ai_will_not_convert
+		}
+	# }
+}
+
+# Disables Babylonia
+dol_disables_babylon_holy_site_effect = {
+	every_faith = {
+		limit = {
+			# dol_is_lilithist_faith_in_general = yes
+			any_holy_site_barony = { county = title:c_kufa }
+		}
+		remove_holy_site = holy_site:cdol_babylonia
+		# remove_holy_site = holy_site:cdol_babylonia_redrose
+		# remove_holy_site = holy_site:cdol_babylonia_ebonrose
+		# remove_holy_site = holy_site:cdol_babylonia_eosphoros
+		# remove_holy_site = holy_site:cdol_babylonia_serpentine
+		# remove_holy_site = holy_site:cdol_babylonia_khadimiyya
+		# remove_holy_site = holy_site:cdol_babylonia_madeleinist
+		# remove_holy_site = holy_site:cdol_babylonia_maromil
+		# remove_holy_site = holy_site:cdol_babylonia_hermaphrodite		
+		# remove_holy_site = holy_site:cdol_babylonia_valfreya		
+		add_to_global_variable_list = {
+			name = dol_faiths_with_babylon_holy_site
+			target = this
+		}
+	}
+}

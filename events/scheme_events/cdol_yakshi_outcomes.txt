@@ -1,0 +1,1870 @@
+﻿namespace = yakshi_outcome
+# Prep event
+yakshi_outcome.0001 = {
+	hidden = yes
+
+	immediate = {
+		add_character_flag = { #Only resolve one abduction in the same day
+			flag = is_in_event_yakshi_outcome_0001
+			days = 1
+		}
+		trigger_event = yakshi_outcome.1000
+	}	
+}
+
+# Outcome - Ready or not?
+yakshi_outcome.1000 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = yakshi_outcome.1000.title
+	desc = yakshi_outcome.1000.desc
+	left_portrait = {
+		character = scope:target
+		animation = personality_zealous
+	}
+	theme = cdol_demonology
+
+	widget = {
+		gui = "event_window_widget_scheme"
+		container = "custom_widgets_container"
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	option = {
+		name = yakshi_outcome.1000.a
+		remove_short_term_gold = minor_gold_value
+		yakshi_outcome_roll_effect = yes
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = {
+		name = yakshi_outcome.1000.b
+		custom_tooltip = do_not_execute_yakshi_summon_tooltip
+
+		scope:scheme = {
+			reset_failed_scheme_effect = yes
+		}
+
+		ai_chance = {
+			base = 0
+		}
+		stress_impact = {
+			impatient = medium_stress_impact_gain
+			stubborn = medium_stress_impact_gain
+		}
+	}
+}
+
+# Successful conjuration
+yakshi_outcome.1001 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = yakshi_outcome.1001.title
+	desc = yakshi_outcome.1001.desc
+
+	left_portrait = {
+		character = scope:target
+		animation = personality_zealous
+	}
+	right_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+	theme = cdol_demonology
+
+	immediate = {
+		scope:target = {
+			save_scope_as = demon_possessed
+			add_trait = cdol_yakshi
+			custom_tooltip = {
+				text = cdol_yakshi_summon_will_summon_random_yakshi
+				random_list = {
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_hariti } }
+						add_character_flag = cdol_possessed_yakshi_hariti
+						set_global_variable = {
+							name = cdol_possessed_yakshi_hariti
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_alika } }
+						add_character_flag = cdol_possessed_yakshi_alika
+						set_global_variable = {
+							name = cdol_possessed_yakshi_alika
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_venda } }
+						add_character_flag = cdol_possessed_yakshi_venda
+						set_global_variable = {
+							name = cdol_possessed_yakshi_venda
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_anopama } }
+						add_character_flag = cdol_possessed_yakshi_anopama
+						set_global_variable = {
+							name = cdol_possessed_yakshi_anopama
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_vimalaprabha } }
+						add_character_flag = cdol_possessed_yakshi_vimalaprabha
+						set_global_variable = {
+							name = cdol_possessed_yakshi_vimalaprabha
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_sri } }
+						add_character_flag = cdol_possessed_yakshi_sri
+						set_global_variable = {
+							name = cdol_possessed_yakshi_sri
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_sankhini } }
+						add_character_flag = cdol_possessed_yakshi_sankhini
+						set_global_variable = {
+							name = cdol_possessed_yakshi_sankhini
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_megha } }
+						add_character_flag = cdol_possessed_yakshi_megha
+						set_global_variable = {
+							name = cdol_possessed_yakshi_megha
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_timisika } }
+						add_character_flag = cdol_possessed_yakshi_timisika
+						set_global_variable = {
+							name = cdol_possessed_yakshi_timisika
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_prabhavati } }
+						add_character_flag = cdol_possessed_yakshi_prabhavati
+						set_global_variable = {
+							name = cdol_possessed_yakshi_prabhavati
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_bhima } }
+						add_character_flag = cdol_possessed_yakshi_bhima
+						set_global_variable = {
+							name = cdol_possessed_yakshi_bhima
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_harita } }
+						add_character_flag = cdol_possessed_yakshi_harita
+						set_global_variable = {
+							name = cdol_possessed_yakshi_harita
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_mahadevi } }
+						add_character_flag = cdol_possessed_yakshi_mahadevi
+						set_global_variable = {
+							name = cdol_possessed_yakshi_mahadevi
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_nali } }
+						add_character_flag = cdol_possessed_yakshi_nali
+						set_global_variable = {
+							name = cdol_possessed_yakshi_nali
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_udarya } }
+						add_character_flag = cdol_possessed_yakshi_udarya
+						set_global_variable = {
+							name = cdol_possessed_yakshi_udarya
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_kunti } }
+						add_character_flag = cdol_possessed_yakshi_kunti
+						set_global_variable = {
+							name = cdol_possessed_yakshi_kunti
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_sulocana } }
+						add_character_flag = cdol_possessed_yakshi_sulocana
+						set_global_variable = {
+							name = cdol_possessed_yakshi_sulocana
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_subhru } }
+						add_character_flag = cdol_possessed_yakshi_subhru
+						set_global_variable = {
+							name = cdol_possessed_yakshi_subhru
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_susvara } }
+						add_character_flag = cdol_possessed_yakshi_susvara
+						set_global_variable = {
+							name = cdol_possessed_yakshi_susvara
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_sumati } }
+						add_character_flag = cdol_possessed_yakshi_sumati
+						set_global_variable = {
+							name = cdol_possessed_yakshi_sumati
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_vasumati } }
+						add_character_flag = cdol_possessed_yakshi_vasumati
+						set_global_variable = {
+							name = cdol_possessed_yakshi_vasumati
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_citraksi } }
+						add_character_flag = cdol_possessed_yakshi_citraksi
+						set_global_variable = {
+							name = cdol_possessed_yakshi_citraksi
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_purnasnisa } }
+						add_character_flag = cdol_possessed_yakshi_purnasnisa
+						set_global_variable = {
+							name = cdol_possessed_yakshi_purnasnisa
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_guhyka } }
+						add_character_flag = cdol_possessed_yakshi_guhyka
+						set_global_variable = {
+							name = cdol_possessed_yakshi_guhyka
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_suguhyaka } }
+						add_character_flag = cdol_possessed_yakshi_suguhyaka
+						set_global_variable = {
+							name = cdol_possessed_yakshi_suguhyaka
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_mekhala } }
+						add_character_flag = cdol_possessed_yakshi_mekhala
+						set_global_variable = {
+							name = cdol_possessed_yakshi_mekhala
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_sumekhala } }
+						add_character_flag = cdol_possessed_yakshi_sumekhala
+						set_global_variable = {
+							name = cdol_possessed_yakshi_sumekhala
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_padmoccha } }
+						add_character_flag = cdol_possessed_yakshi_padmoccha
+						set_global_variable = {
+							name = cdol_possessed_yakshi_padmoccha
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_abhaya } }
+						add_character_flag = cdol_possessed_yakshi_abhaya
+						set_global_variable = {
+							name = cdol_possessed_yakshi_abhaya
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_jaya } }
+						add_character_flag = cdol_possessed_yakshi_jaya
+						set_global_variable = {
+							name = cdol_possessed_yakshi_jaya
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_vijaya } }
+						add_character_flag = cdol_possessed_yakshi_vijaya
+						set_global_variable = {
+							name = cdol_possessed_yakshi_vijaya
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_revatika } }
+						add_character_flag = cdol_possessed_yakshi_revatika
+						set_global_variable = {
+							name = cdol_possessed_yakshi_revatika
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_kesini } }
+						add_character_flag = cdol_possessed_yakshi_kesini
+						set_global_variable = {
+							name = cdol_possessed_yakshi_kesini
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_kesanta } }
+						add_character_flag = cdol_possessed_yakshi_kesanta
+						set_global_variable = {
+							name = cdol_possessed_yakshi_kesanta
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_anila } }
+						add_character_flag = cdol_possessed_yakshi_anila
+						set_global_variable = {
+							name = cdol_possessed_yakshi_anila
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_manohara } }
+						add_character_flag = cdol_possessed_yakshi_manohara
+						set_global_variable = {
+							name = cdol_possessed_yakshi_manohara
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_manovati } }
+						add_character_flag = cdol_possessed_yakshi_manovati
+						set_global_variable = {
+							name = cdol_possessed_yakshi_manovati
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_kusumavati } }
+						add_character_flag = cdol_possessed_yakshi_kusumavati
+						set_global_variable = {
+							name = cdol_possessed_yakshi_kusumavati
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_kusumapuravasini } }
+						add_character_flag = cdol_possessed_yakshi_kusumapuravasini
+						set_global_variable = {
+							name = cdol_possessed_yakshi_kusumapuravasini
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_pingala } }
+						add_character_flag = cdol_possessed_yakshi_pingala
+						set_global_variable = {
+							name = cdol_possessed_yakshi_pingala
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_viramati } }
+						add_character_flag = cdol_possessed_yakshi_viramati
+						set_global_variable = {
+							name = cdol_possessed_yakshi_viramati
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_vira } }
+						add_character_flag = cdol_possessed_yakshi_vira
+						set_global_variable = {
+							name = cdol_possessed_yakshi_vira
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_suvira } }
+						add_character_flag = cdol_possessed_yakshi_suvira
+						set_global_variable = {
+							name = cdol_possessed_yakshi_suvira
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_sughora } }
+						add_character_flag = cdol_possessed_yakshi_sughora
+						set_global_variable = {
+							name = cdol_possessed_yakshi_sughora
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_ghora } }
+						add_character_flag = cdol_possessed_yakshi_ghora
+						set_global_variable = {
+							name = cdol_possessed_yakshi_ghora
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_ghoravati } }
+						add_character_flag = cdol_possessed_yakshi_ghoravati
+						set_global_variable = {
+							name = cdol_possessed_yakshi_ghoravati
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_surasundari } }
+						add_character_flag = cdol_possessed_yakshi_surasundari
+						set_global_variable = {
+							name = cdol_possessed_yakshi_surasundari
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_surasa } }
+						add_character_flag = cdol_possessed_yakshi_surasa
+						set_global_variable = {
+							name = cdol_possessed_yakshi_surasa
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_guhyottamari } }
+						add_character_flag = cdol_possessed_yakshi_guhyottamari
+						set_global_variable = {
+							name = cdol_possessed_yakshi_guhyottamari
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_vatavasini } }
+						add_character_flag = cdol_possessed_yakshi_vatavasini
+						set_global_variable = {
+							name = cdol_possessed_yakshi_vatavasini
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_asoka } }
+						add_character_flag = cdol_possessed_yakshi_asoka
+						set_global_variable = {
+							name = cdol_possessed_yakshi_asoka
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_andharasunari } }
+						add_character_flag = cdol_possessed_yakshi_andharasunari
+						set_global_variable = {
+							name = cdol_possessed_yakshi_andharasunari
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_alokasunari } }
+						add_character_flag = cdol_possessed_yakshi_alokasunari
+						set_global_variable = {
+							name = cdol_possessed_yakshi_alokasunari
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_prabhavati } }
+						add_character_flag = cdol_possessed_yakshi_prabhavati
+						set_global_variable = {
+							name = cdol_possessed_yakshi_prabhavati
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_atisayavati } }
+						add_character_flag = cdol_possessed_yakshi_atisayavati
+						set_global_variable = {
+							name = cdol_possessed_yakshi_atisayavati
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_rupavati } }
+						add_character_flag = cdol_possessed_yakshi_rupavati
+						set_global_variable = {
+							name = cdol_possessed_yakshi_rupavati
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_surupa } }
+						add_character_flag = cdol_possessed_yakshi_surupa
+						set_global_variable = {
+							name = cdol_possessed_yakshi_surupa
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_asita } }
+						add_character_flag = cdol_possessed_yakshi_asita
+						set_global_variable = {
+							name = cdol_possessed_yakshi_asita
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_saumya } }
+						add_character_flag = cdol_possessed_yakshi_saumya
+						set_global_variable = {
+							name = cdol_possessed_yakshi_saumya
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_kana } }
+						add_character_flag = cdol_possessed_yakshi_kana
+						set_global_variable = {
+							name = cdol_possessed_yakshi_kana
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_mena } }
+						add_character_flag = cdol_possessed_yakshi_mena
+						set_global_variable = {
+							name = cdol_possessed_yakshi_mena
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_nandini } }
+						add_character_flag = cdol_possessed_yakshi_nandini
+						set_global_variable = {
+							name = cdol_possessed_yakshi_nandini
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_upanandini } }
+						add_character_flag = cdol_possessed_yakshi_upanandini
+						set_global_variable = {
+							name = cdol_possessed_yakshi_upanandini
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_lokantara } }
+						add_character_flag = cdol_possessed_yakshi_lokantara
+						set_global_variable = {
+							name = cdol_possessed_yakshi_lokantara
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_kuvanna } }
+						add_character_flag = cdol_possessed_yakshi_kuvanna
+						set_global_variable = {
+							name = cdol_possessed_yakshi_kuvanna
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_cetiya } }
+						add_character_flag = cdol_possessed_yakshi_cetiya
+						set_global_variable = {
+							name = cdol_possessed_yakshi_cetiya
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_piyankaramata } }
+						add_character_flag = cdol_possessed_yakshi_piyankaramata
+						set_global_variable = {
+							name = cdol_possessed_yakshi_piyankaramata
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_punabbasumata } }
+						add_character_flag = cdol_possessed_yakshi_punabbasumata
+						set_global_variable = {
+							name = cdol_possessed_yakshi_punabbasumata
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_bhesakala } }
+						add_character_flag = cdol_possessed_yakshi_bhesakala
+						set_global_variable = {
+							name = cdol_possessed_yakshi_bhesakala
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_kuveni } }
+						add_character_flag = cdol_possessed_yakshi_kuveni
+						set_global_variable = {
+							name = cdol_possessed_yakshi_kuveni
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_tataka } }
+						add_character_flag = cdol_possessed_yakshi_tataka
+						set_global_variable = {
+							name = cdol_possessed_yakshi_tataka
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_cakresvari } }
+						add_character_flag = cdol_possessed_yakshi_cakresvari
+						set_global_variable = {
+							name = cdol_possessed_yakshi_cakresvari
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_ajita } }
+						add_character_flag = cdol_possessed_yakshi_ajita
+						set_global_variable = {
+							name = cdol_possessed_yakshi_ajita
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_duritari } }
+						add_character_flag = cdol_possessed_yakshi_duritari
+						set_global_variable = {
+							name = cdol_possessed_yakshi_duritari
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_kalika } }
+						add_character_flag = cdol_possessed_yakshi_kalika
+						set_global_variable = {
+							name = cdol_possessed_yakshi_kalika
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_mahakali } }
+						add_character_flag = cdol_possessed_yakshi_mahakali
+						set_global_variable = {
+							name = cdol_possessed_yakshi_mahakali
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_acyuta } }
+						add_character_flag = cdol_possessed_yakshi_acyuta
+						set_global_variable = {
+							name = cdol_possessed_yakshi_acyuta
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_santa } }
+						add_character_flag = cdol_possessed_yakshi_santa
+						set_global_variable = {
+							name = cdol_possessed_yakshi_santa
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_bhrkuti } }
+						add_character_flag = cdol_possessed_yakshi_bhrkuti
+						set_global_variable = {
+							name = cdol_possessed_yakshi_bhrkuti
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_sutara } }
+						add_character_flag = cdol_possessed_yakshi_sutara
+						set_global_variable = {
+							name = cdol_possessed_yakshi_sutara
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_asoka } }
+						add_character_flag = cdol_possessed_yakshi_asoka
+						set_global_variable = {
+							name = cdol_possessed_yakshi_asoka
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_manavi } }
+						add_character_flag = cdol_possessed_yakshi_manavi
+						set_global_variable = {
+							name = cdol_possessed_yakshi_manavi
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_candra } }
+						add_character_flag = cdol_possessed_yakshi_candra
+						set_global_variable = {
+							name = cdol_possessed_yakshi_candra
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_vidita } }
+						add_character_flag = cdol_possessed_yakshi_vidita
+						set_global_variable = {
+							name = cdol_possessed_yakshi_vidita
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_ankusa } }
+						add_character_flag = cdol_possessed_yakshi_ankusa
+						set_global_variable = {
+							name = cdol_possessed_yakshi_ankusa
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_kandarpa } }
+						add_character_flag = cdol_possessed_yakshi_kandarpa
+						set_global_variable = {
+							name = cdol_possessed_yakshi_kandarpa
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_nirvani } }
+						add_character_flag = cdol_possessed_yakshi_nirvani
+						set_global_variable = {
+							name = cdol_possessed_yakshi_nirvani
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_bala } }
+						add_character_flag = cdol_possessed_yakshi_bala
+						set_global_variable = {
+							name = cdol_possessed_yakshi_bala
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_dharini } }
+						add_character_flag = cdol_possessed_yakshi_dharini
+						set_global_variable = {
+							name = cdol_possessed_yakshi_dharini
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_vairotya } }
+						add_character_flag = cdol_possessed_yakshi_vairotya
+						set_global_variable = {
+							name = cdol_possessed_yakshi_vairotya
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_naradatta } }
+						add_character_flag = cdol_possessed_yakshi_naradatta
+						set_global_variable = {
+							name = cdol_possessed_yakshi_naradatta
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_gandhari } }
+						add_character_flag = cdol_possessed_yakshi_gandhari
+						set_global_variable = {
+							name = cdol_possessed_yakshi_gandhari
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_ambika } }
+						add_character_flag = cdol_possessed_yakshi_ambika
+						set_global_variable = {
+							name = cdol_possessed_yakshi_ambika
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_padmavati } }
+						add_character_flag = cdol_possessed_yakshi_padmavati
+						set_global_variable = {
+							name = cdol_possessed_yakshi_padmavati
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_siddhayika } }
+						add_character_flag = cdol_possessed_yakshi_siddhayika
+						set_global_variable = {
+							name = cdol_possessed_yakshi_siddhayika
+							value = scope:target
+						}
+					}
+					50 = {
+						trigger = { NOT = { has_character_flag = cdol_possessed_yakshi_vaisravana } }
+						add_character_flag = cdol_possessed_yakshi_vaisravana
+						set_global_variable = {
+							name = cdol_possessed_yakshi_vaisravana
+							value = scope:target
+						}
+					}
+				}
+				random_list = {
+					100 = {	}
+					80 = {
+						add_trait_xp = {
+							trait = cdol_yakshi
+							value = 20
+						}
+					}
+					60 = {
+						add_trait_xp = {
+							trait = cdol_yakshi
+							value = 40
+						}
+					}
+					40 = {
+						add_trait_xp = {
+							trait = cdol_yakshi
+							value = 60
+						}
+					}
+					20 = {
+						add_trait_xp = {
+							trait = cdol_yakshi
+							value = 80
+						}
+					}
+					5 = {
+						add_trait_xp = {
+							trait = cdol_yakshi
+							value = 100
+						}
+					}
+				}
+				add_character_modifier = ignores_gender_army_rules
+			}
+		}	
+		hidden_effect = { # Add xp for sorceress track
+			if = {
+				limit = { has_trait = cdol_succubus }
+				random_list = {
+					5 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 6
+						} 
+					}
+					65 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 4
+						} 
+					}
+					30 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 2
+						} 
+					}
+				}
+			}
+			if = { 
+				limit = { any_secret = { secret_type = cdol_secret_succubus } }
+				change_variable = { # Count, to increment track xp when trait is finally revealed
+					name = cdol_sorceress_count
+					add = 1
+				}
+			}
+		}	
+	}
+
+	option = {
+		name = yakshi_outcome.1001.a
+		root = { add_courtier = scope:target }
+		# Reused the vanilla effect since it does the job.
+		successful_abduct_outcome_event_option_effect = yes 
+		set_global_variable = {
+			name = num_yakshi_summoned
+			value = {
+				value = global_var:num_yakshi_summoned
+				add = 1
+			}
+		}
+	}
+
+	after = {
+		trigger_event = { # The demon demands sacrifice. # Just reuse the one from Goetia since it's essentially the same thing
+			id = yakshi_outcome.2100
+			years = 1
+			delayed = yes
+		}
+	}
+}
+
+# Failed conjuration
+yakshi_outcome.1002 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = yakshi_outcome.1002.title
+	desc = yakshi_outcome.1002.desc
+
+	left_portrait = {
+		character = scope:target
+		animation = worry
+	}
+	right_portrait = {
+		character = root
+		animation = anger
+	}
+	theme = cdol_demonology
+
+
+	option = { # Abandon scheme
+		name = yakshi_outcome.1002.a
+		scope:scheme = {
+			end_scheme = yes
+		}
+		stress_impact = {
+			stubborn = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = { # Try again!
+		name = yakshi_outcome.1002.b
+		play_music_cue = "mx_cue_stress"
+		custom_tooltip = restart_scheme_tt
+
+		scope:scheme = {
+			reset_failed_scheme_effect = yes
+		}
+
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 200
+				has_trait = stubborn
+			}
+		}
+	}	
+}
+
+yakshi_outcome.2000 = {
+	hidden = yes
+
+	trigger = {
+		has_trait = cdol_yakshi
+	}
+	
+	immediate = {
+		send_interface_message = {
+			type = cdol_ars_goetia_demonic_paralysis
+			right_icon = this
+			add_stress = {
+				value = minor_stress_impact_loss 	
+				multiply = -1
+				if = {
+					limit = {
+						has_trait_xp = {
+							trait = cdol_yakshi
+							value >= 20
+						}
+					}
+					multiply = 2
+				}
+				if = {
+					limit = {
+						has_trait_xp = {
+							trait = cdol_yakshi
+							value >= 40
+						}
+					}
+					multiply = 1.6
+				}
+				if = {
+					limit = {
+						has_trait_xp = {
+							trait = cdol_yakshi
+							value >= 60
+						}
+					}
+					multiply = 1.2
+				}
+				if = {
+					limit = {
+						has_trait_xp = {
+							trait = cdol_yakshi
+							value >= 80
+						}
+					}
+					multiply = 0.8
+				}
+				if = {
+					limit = {
+						has_trait_xp = {
+							trait = cdol_yakshi
+							value >= 100
+						}
+					}
+					multiply = 0.4
+				}
+			}
+		}
+	}	
+}
+
+# Demon connection is tenuous and demands sacrifice or it will fuck with the host - direct follow-up from summon ver
+yakshi_outcome.2100 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = yakshi_outcome.2100.title
+	desc = yakshi_outcome.2100.desc
+
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	lower_center_portrait = scope:sacrifice
+	right_portrait = {
+		character = scope:demon_possessed
+		animation = personality_zealous
+	}	
+	theme = cdol_demonology
+
+	trigger = {
+		OR = {
+			any_vassal = {
+				has_trait = cdol_yakshi
+				NOT = { has_character_flag = recently_appeased_demon }
+			}
+			any_courtier = {
+				has_trait = cdol_yakshi
+				NOT = { has_character_flag = recently_appeased_demon }
+			}
+			any_knight = {
+				has_trait = cdol_yakshi
+				NOT = { has_character_flag = recently_appeased_demon }
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { exists = scope:demon_possessed }
+			}
+			every_vassal = {
+				limit = { has_trait = cdol_yakshi }
+				add_to_list = demon_list
+			}
+			every_courtier = {
+				limit = { has_trait = cdol_yakshi }
+				add_to_list = demon_list
+			}
+			every_knight = {
+				limit = { has_trait = cdol_yakshi }
+				add_to_list = demon_list
+			}
+			random_in_list = {
+				list = demon_list
+				save_scope_as = demon_possessed
+			}			
+		}
+		if = {
+			limit = {
+				any_courtier = { 
+					is_female = yes
+					sexyele_is_virgin_trigger = yes 
+					is_adult = yes
+				}
+			}
+			random_courtier = {
+				limit = {
+					is_female = yes
+					sexyele_is_virgin_trigger = yes 					
+					is_adult = yes
+				}
+				save_scope_as = sacrifice
+			}
+		}
+	}
+
+	option = { # Perform an animal sacrifice (by paying money)
+		name = ars_goetia_outcome.2100.a
+		trigger = { gold >= major_gold_value }
+		remove_short_term_gold = major_gold_value
+		scope:demon_possessed = {
+			add_character_flag = {
+				flag = recently_appeased_demon
+				years = 5
+			}
+		}
+	}
+
+	option = { # Sacrifice a virgin (if there is one)
+		name = ars_goetia_outcome.2100.b
+		trigger = { exists = scope:sacrifice }
+		scope:sacrifice = {
+			death = natural
+		}
+		scope:demon_possessed = {
+			add_character_flag = {
+				flag = recently_appeased_demon
+				years = 5
+			}
+		}
+	}
+
+	option = { # Infuse Sexual Power
+		name = ars_goetia_outcome.2100.c
+		trigger = { 
+			cdol_is_succubus_trigger = yes 
+            has_variable = cdol_sexual_power
+			var:cdol_sexual_power > 30
+		}
+		cdol_lose_sexual_power_effect = {
+            VALUE = cdol_inspire_sexual_power_cost
+        }
+        scope:demon_possessed = {
+        	add_character_flag = {
+        		flag = recently_appeased_demon
+        		years = 5
+        	}
+        }
+	}
+
+	option = { # Conduct a Goetic Ritual (lump sum of piety)
+		name = ars_goetia_outcome.2100.d
+		trigger = { piety >= 250 }
+		add_piety = major_piety_loss
+		scope:demon_possessed = {
+			add_character_flag = {
+				flag = recently_appeased_demon
+				years = 5
+			}
+		}
+	}	
+
+	option = { # Hecc no (may have random bad effects on host)
+		name = ars_goetia_outcome.2100.e
+		scope:demon_possessed = {
+			custom_tooltip = {
+				text = yakshi_possessed_reprecussions
+				random_list = {
+					# Diseases
+					15 = {
+						contract_disease_effect = { DISEASE = great_pox TREATMENT_EVENT = no }
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:great_pox
+						}
+					}
+					15 = {
+						contract_disease_effect = { DISEASE = leper TREATMENT_EVENT = no }
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:leper
+						}
+					}
+					15 = {
+						contract_disease_effect = { DISEASE = bubonic_plague TREATMENT_EVENT = no }
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:bubonic_plague
+						}
+					}
+					# lol
+					15 = {
+						add_trait = infertile
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:infertile
+						}
+					}
+					# lmao, even
+					5 = {
+						scope:demon_possessed.location = {
+							create_epidemic_outbreak = { type = bubonic_plague intensity = minor }
+						}
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:bubonic_outbreak
+						}
+					}
+					5 = {
+						trigger = {
+							NOT = {
+								has_trait = dick_small_bad_3
+								has_trait = dick_small_good_3
+							}
+						}
+						carn_decrease_dick_size_one_step_effect = yes
+						carn_decrease_dick_size_one_step_effect = yes
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:dick_down
+						}
+					}		
+					5 = {
+						trigger = {
+							NOT = {
+								has_trait = tits_small_bad_3
+								has_trait = tits_small_good_3
+							}
+						}
+						carn_decrease_tits_size_one_step_effect = yes
+						carn_decrease_tits_size_one_step_effect = yes
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:tits_down
+						}
+					}		
+					3 = { 
+						trigger = {
+							NOT = {
+								has_trait = beauty_bad_3
+							}
+						}
+						carn_decrease_beauty_one_step_effect = yes
+						carn_decrease_beauty_one_step_effect = yes
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:beauty_down
+						}
+					}
+					3 = { 
+						trigger = {
+							NOT = {
+								has_trait = intellect_bad_3
+							}
+						}
+						carn_decrease_intellect_one_step_effect = yes
+						carn_decrease_intellect_one_step_effect = yes
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:intellect_down
+						}
+					}
+					3 = { 
+						trigger = {
+							NOT = {
+								has_trait = physique_bad_3
+							}
+						}
+						carn_decrease_physique_one_step_effect = yes
+						carn_decrease_physique_one_step_effect = yes
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:physique_down
+						}
+					}
+					5 = { # Kill after event so that we don't accidentally yeet the variable
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:death
+						}
+					}
+					3 = { # Demon leaves.
+						remove_trait = cdol_yakshi
+						set_global_variable = {
+							name = num_yakshi_summoned
+							value = {
+								value = global_var:num_yakshi_summoned
+								subtract = 1
+							}
+						}	
+						add_trait = possessed_1
+						if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_hariti } 
+							remove_character_flag = cdol_possessed_yakshi_hariti
+							remove_global_variable = cdol_possessed_yakshi_hariti
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_alika } 
+							remove_character_flag = cdol_possessed_yakshi_alika
+							remove_global_variable = cdol_possessed_yakshi_alika
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_venda } 
+							remove_character_flag = cdol_possessed_yakshi_venda
+							remove_global_variable = cdol_possessed_yakshi_venda
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_anopama } 
+							remove_character_flag = cdol_possessed_yakshi_anopama
+							remove_global_variable = cdol_possessed_yakshi_anopama
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_vimalaprabha } 
+							remove_character_flag = cdol_possessed_yakshi_vimalaprabha
+							remove_global_variable = cdol_possessed_yakshi_vimalaprabha
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_sri } 
+							remove_character_flag = cdol_possessed_yakshi_sri
+							remove_global_variable = cdol_possessed_yakshi_sri
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_sankhini } 
+							remove_character_flag = cdol_possessed_yakshi_sankhini
+							remove_global_variable = cdol_possessed_yakshi_sankhini
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_megha } 
+							remove_character_flag = cdol_possessed_yakshi_megha
+							remove_global_variable = cdol_possessed_yakshi_megha
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_timisika } 
+							remove_character_flag = cdol_possessed_yakshi_timisika
+							remove_global_variable = cdol_possessed_yakshi_timisika
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_prabhavati } 
+							remove_character_flag = cdol_possessed_yakshi_prabhavati
+							remove_global_variable = cdol_possessed_yakshi_prabhavati
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_bhima } 
+							remove_character_flag = cdol_possessed_yakshi_bhima
+							remove_global_variable = cdol_possessed_yakshi_bhima
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_harita } 
+							remove_character_flag = cdol_possessed_yakshi_harita
+							remove_global_variable = cdol_possessed_yakshi_harita
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_mahadevi } 
+							remove_character_flag = cdol_possessed_yakshi_mahadevi
+							remove_global_variable = cdol_possessed_yakshi_mahadevi
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_nali } 
+							remove_character_flag = cdol_possessed_yakshi_nali
+							remove_global_variable = cdol_possessed_yakshi_nali
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_udarya } 
+							remove_character_flag = cdol_possessed_yakshi_udarya
+							remove_global_variable = cdol_possessed_yakshi_udarya
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_kunti } 
+							remove_character_flag = cdol_possessed_yakshi_kunti
+							remove_global_variable = cdol_possessed_yakshi_kunti
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_sulocana } 
+							remove_character_flag = cdol_possessed_yakshi_sulocana
+							remove_global_variable = cdol_possessed_yakshi_sulocana
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_subhru } 
+							remove_character_flag = cdol_possessed_yakshi_subhru
+							remove_global_variable = cdol_possessed_yakshi_subhru
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_susvara } 
+							remove_character_flag = cdol_possessed_yakshi_susvara
+							remove_global_variable = cdol_possessed_yakshi_susvara
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_sumati } 
+							remove_character_flag = cdol_possessed_yakshi_sumati
+							remove_global_variable = cdol_possessed_yakshi_sumati
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_vasumati } 
+							remove_character_flag = cdol_possessed_yakshi_vasumati
+							remove_global_variable = cdol_possessed_yakshi_vasumati
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_citraksi } 
+							remove_character_flag = cdol_possessed_yakshi_citraksi
+							remove_global_variable = cdol_possessed_yakshi_citraksi
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_purnasnisa } 
+							remove_character_flag = cdol_possessed_yakshi_purnasnisa
+							remove_global_variable = cdol_possessed_yakshi_purnasnisa
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_guhyka } 
+							remove_character_flag = cdol_possessed_yakshi_guhyka
+							remove_global_variable = cdol_possessed_yakshi_guhyka
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_suguhyaka } 
+							remove_character_flag = cdol_possessed_yakshi_suguhyaka
+							remove_global_variable = cdol_possessed_yakshi_suguhyaka
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_mekhala } 
+							remove_character_flag = cdol_possessed_yakshi_mekhala
+							remove_global_variable = cdol_possessed_yakshi_mekhala
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_sumekhala } 
+							remove_character_flag = cdol_possessed_yakshi_sumekhala
+							remove_global_variable = cdol_possessed_yakshi_sumekhala
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_padmoccha } 
+							remove_character_flag = cdol_possessed_yakshi_padmoccha
+							remove_global_variable = cdol_possessed_yakshi_padmoccha
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_abhaya } 
+							remove_character_flag = cdol_possessed_yakshi_abhaya
+							remove_global_variable = cdol_possessed_yakshi_abhaya
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_jaya } 
+							remove_character_flag = cdol_possessed_yakshi_jaya
+							remove_global_variable = cdol_possessed_yakshi_jaya
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_vijaya } 
+							remove_character_flag = cdol_possessed_yakshi_vijaya
+							remove_global_variable = cdol_possessed_yakshi_vijaya
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_revatika } 
+							remove_character_flag = cdol_possessed_yakshi_revatika
+							remove_global_variable = cdol_possessed_yakshi_revatika
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_kesini } 
+							remove_character_flag = cdol_possessed_yakshi_kesini
+							remove_global_variable = cdol_possessed_yakshi_kesini
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_kesanta } 
+							remove_character_flag = cdol_possessed_yakshi_kesanta
+							remove_global_variable = cdol_possessed_yakshi_kesanta
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_anila } 
+							remove_character_flag = cdol_possessed_yakshi_anila
+							remove_global_variable = cdol_possessed_yakshi_anila
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_manohara } 
+							remove_character_flag = cdol_possessed_yakshi_manohara
+							remove_global_variable = cdol_possessed_yakshi_manohara
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_manovati } 
+							remove_character_flag = cdol_possessed_yakshi_manovati
+							remove_global_variable = cdol_possessed_yakshi_manovati
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_kusumavati } 
+							remove_character_flag = cdol_possessed_yakshi_kusumavati
+							remove_global_variable = cdol_possessed_yakshi_kusumavati
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_kusumapuravasini } 
+							remove_character_flag = cdol_possessed_yakshi_kusumapuravasini
+							remove_global_variable = cdol_possessed_yakshi_kusumapuravasini
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_pingala } 
+							remove_character_flag = cdol_possessed_yakshi_pingala
+							remove_global_variable = cdol_possessed_yakshi_pingala
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_viramati } 
+							remove_character_flag = cdol_possessed_yakshi_viramati
+							remove_global_variable = cdol_possessed_yakshi_viramati
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_vira } 
+							remove_character_flag = cdol_possessed_yakshi_vira
+							remove_global_variable = cdol_possessed_yakshi_vira
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_suvira } 
+							remove_character_flag = cdol_possessed_yakshi_suvira
+							remove_global_variable = cdol_possessed_yakshi_suvira
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_sughora } 
+							remove_character_flag = cdol_possessed_yakshi_sughora
+							remove_global_variable = cdol_possessed_yakshi_sughora
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_ghora } 
+							remove_character_flag = cdol_possessed_yakshi_ghora
+							remove_global_variable = cdol_possessed_yakshi_ghora
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_ghoravati } 
+							remove_character_flag = cdol_possessed_yakshi_ghoravati
+							remove_global_variable = cdol_possessed_yakshi_ghoravati
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_surasundari } 
+							remove_character_flag = cdol_possessed_yakshi_surasundari
+							remove_global_variable = cdol_possessed_yakshi_surasundari
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_surasa } 
+							remove_character_flag = cdol_possessed_yakshi_surasa
+							remove_global_variable = cdol_possessed_yakshi_surasa
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_guhyottamari } 
+							remove_character_flag = cdol_possessed_yakshi_guhyottamari
+							remove_global_variable = cdol_possessed_yakshi_guhyottamari
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_vatavasini } 
+							remove_character_flag = cdol_possessed_yakshi_vatavasini
+							remove_global_variable = cdol_possessed_yakshi_vatavasini
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_asoka } 
+							remove_character_flag = cdol_possessed_yakshi_asoka
+							remove_global_variable = cdol_possessed_yakshi_asoka
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_andharasunari } 
+							remove_character_flag = cdol_possessed_yakshi_andharasunari
+							remove_global_variable = cdol_possessed_yakshi_andharasunari
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_alokasunari } 
+							remove_character_flag = cdol_possessed_yakshi_alokasunari
+							remove_global_variable = cdol_possessed_yakshi_alokasunari
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_prabhavati } 
+							remove_character_flag = cdol_possessed_yakshi_prabhavati
+							remove_global_variable = cdol_possessed_yakshi_prabhavati
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_atisayavati } 
+							remove_character_flag = cdol_possessed_yakshi_atisayavati
+							remove_global_variable = cdol_possessed_yakshi_atisayavati
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_rupavati } 
+							remove_character_flag = cdol_possessed_yakshi_rupavati
+							remove_global_variable = cdol_possessed_yakshi_rupavati
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_surupa } 
+							remove_character_flag = cdol_possessed_yakshi_surupa
+							remove_global_variable = cdol_possessed_yakshi_surupa
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_asita } 
+							remove_character_flag = cdol_possessed_yakshi_asita
+							remove_global_variable = cdol_possessed_yakshi_asita
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_saumya } 
+							remove_character_flag = cdol_possessed_yakshi_saumya
+							remove_global_variable = cdol_possessed_yakshi_saumya
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_kana } 
+							remove_character_flag = cdol_possessed_yakshi_kana
+							remove_global_variable = cdol_possessed_yakshi_kana
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_mena } 
+							remove_character_flag = cdol_possessed_yakshi_mena
+							remove_global_variable = cdol_possessed_yakshi_mena
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_nandini } 
+							remove_character_flag = cdol_possessed_yakshi_nandini
+							remove_global_variable = cdol_possessed_yakshi_nandini
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_upanandini } 
+							remove_character_flag = cdol_possessed_yakshi_upanandini
+							remove_global_variable = cdol_possessed_yakshi_upanandini
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_lokantara } 
+							remove_character_flag = cdol_possessed_yakshi_lokantara
+							remove_global_variable = cdol_possessed_yakshi_lokantara
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_kuvanna } 
+							remove_character_flag = cdol_possessed_yakshi_kuvanna
+							remove_global_variable = cdol_possessed_yakshi_kuvanna
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_cetiya } 
+							remove_character_flag = cdol_possessed_yakshi_cetiya
+							remove_global_variable = cdol_possessed_yakshi_cetiya
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_piyankaramata } 
+							remove_character_flag = cdol_possessed_yakshi_piyankaramata
+							remove_global_variable = cdol_possessed_yakshi_piyankaramata
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_punabbasumata } 
+							remove_character_flag = cdol_possessed_yakshi_punabbasumata
+							remove_global_variable = cdol_possessed_yakshi_punabbasumata
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_bhesakala } 
+							remove_character_flag = cdol_possessed_yakshi_bhesakala
+							remove_global_variable = cdol_possessed_yakshi_bhesakala
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_kuveni } 
+							remove_character_flag = cdol_possessed_yakshi_kuveni
+							remove_global_variable = cdol_possessed_yakshi_kuveni
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_tataka } 
+							remove_character_flag = cdol_possessed_yakshi_tataka
+							remove_global_variable = cdol_possessed_yakshi_tataka
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_cakresvari } 
+							remove_character_flag = cdol_possessed_yakshi_cakresvari
+							remove_global_variable = cdol_possessed_yakshi_cakresvari
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_ajita } 
+							remove_character_flag = cdol_possessed_yakshi_ajita
+							remove_global_variable = cdol_possessed_yakshi_ajita
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_duritari } 
+							remove_character_flag = cdol_possessed_yakshi_duritari
+							remove_global_variable = cdol_possessed_yakshi_duritari
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_kalika } 
+							remove_character_flag = cdol_possessed_yakshi_kalika
+							remove_global_variable = cdol_possessed_yakshi_kalika
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_mahakali } 
+							remove_character_flag = cdol_possessed_yakshi_mahakali
+							remove_global_variable = cdol_possessed_yakshi_mahakali
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_acyuta } 
+							remove_character_flag = cdol_possessed_yakshi_acyuta
+							remove_global_variable = cdol_possessed_yakshi_acyuta
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_santa } 
+							remove_character_flag = cdol_possessed_yakshi_santa
+							remove_global_variable = cdol_possessed_yakshi_santa
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_bhrkuti } 
+							remove_character_flag = cdol_possessed_yakshi_bhrkuti
+							remove_global_variable = cdol_possessed_yakshi_bhrkuti
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_sutara } 
+							remove_character_flag = cdol_possessed_yakshi_sutara
+							remove_global_variable = cdol_possessed_yakshi_sutara
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_asoka } 
+							remove_character_flag = cdol_possessed_yakshi_asoka
+							remove_global_variable = cdol_possessed_yakshi_asoka
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_manavi } 
+							remove_character_flag = cdol_possessed_yakshi_manavi
+							remove_global_variable = cdol_possessed_yakshi_manavi
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_candra } 
+							remove_character_flag = cdol_possessed_yakshi_candra
+							remove_global_variable = cdol_possessed_yakshi_candra
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_vidita } 
+							remove_character_flag = cdol_possessed_yakshi_vidita
+							remove_global_variable = cdol_possessed_yakshi_vidita
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_ankusa } 
+							remove_character_flag = cdol_possessed_yakshi_ankusa
+							remove_global_variable = cdol_possessed_yakshi_ankusa
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_kandarpa } 
+							remove_character_flag = cdol_possessed_yakshi_kandarpa
+							remove_global_variable = cdol_possessed_yakshi_kandarpa
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_nirvani } 
+							remove_character_flag = cdol_possessed_yakshi_nirvani
+							remove_global_variable = cdol_possessed_yakshi_nirvani
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_bala } 
+							remove_character_flag = cdol_possessed_yakshi_bala
+							remove_global_variable = cdol_possessed_yakshi_bala
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_dharini } 
+							remove_character_flag = cdol_possessed_yakshi_dharini
+							remove_global_variable = cdol_possessed_yakshi_dharini
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_vairotya } 
+							remove_character_flag = cdol_possessed_yakshi_vairotya
+							remove_global_variable = cdol_possessed_yakshi_vairotya
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_naradatta } 
+							remove_character_flag = cdol_possessed_yakshi_naradatta
+							remove_global_variable = cdol_possessed_yakshi_naradatta
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_gandhari } 
+							remove_character_flag = cdol_possessed_yakshi_gandhari
+							remove_global_variable = cdol_possessed_yakshi_gandhari
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_ambika } 
+							remove_character_flag = cdol_possessed_yakshi_ambika
+							remove_global_variable = cdol_possessed_yakshi_ambika
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_padmavati } 
+							remove_character_flag = cdol_possessed_yakshi_padmavati
+							remove_global_variable = cdol_possessed_yakshi_padmavati
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_siddhayika } 
+							remove_character_flag = cdol_possessed_yakshi_siddhayika
+							remove_global_variable = cdol_possessed_yakshi_siddhayika
+						}
+						else_if = { 
+							limit = { has_character_flag = cdol_possessed_yakshi_vaisravana } 
+							remove_character_flag = cdol_possessed_yakshi_vaisravana
+							remove_global_variable = cdol_possessed_yakshi_vaisravana
+						}
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:expelled_demon
+						}
+					}
+					5 = { # nothing, you're lucky. or the dawg in you are powerful enough. or lilith is there for you.
+						modifier = { 
+							add = 10
+							has_trait_xp = {
+								trait = cdol_yakshi
+								value >= 20
+							}
+						}	
+						modifier = { 
+							add = 10
+							has_trait_xp = {
+								trait = cdol_yakshi
+								value >= 40
+							}
+						}	
+						modifier = { 
+							add = 10
+							has_trait_xp = {
+								trait = cdol_yakshi
+								value >= 60
+							}
+						}	
+						modifier = { 
+							add = 15
+							has_trait_xp = {
+								trait = cdol_yakshi
+								value >= 80
+							}
+						}	
+						modifier = { 
+							add = 15
+							has_trait_xp = {
+								trait = cdol_yakshi
+								value >= 100
+							}
+						}
+						modifier = {
+							add = 9999
+							is_female = yes
+							has_character_flag = cdol_possessed_demon_lilith
+						}						
+					}			
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					scope:demon_possessed = { has_variable = possessed_reprecussions }
+				}
+				trigger_event = { # Uses the same thing from AG since not loc dependant
+					id = ars_goetia_outcome.2101
+					days = 7 
+					delayed = yes
+				}
+			}
+		}
+	}
+}

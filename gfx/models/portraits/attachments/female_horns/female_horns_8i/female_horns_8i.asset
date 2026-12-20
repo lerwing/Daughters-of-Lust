@@ -1,0 +1,20 @@
+﻿pdxmesh = {
+	name = "female_horns_8i_mesh"
+	file = "female_horns_8.mesh"
+
+	meshsettings = {
+		name = "female_horns_8Shape"
+		index = 0
+		texture_diffuse = "lilith_mask_inverted_main_diffuse.dds"
+		texture_normal = "undead_necromancer_main_normal.dds"
+		texture_specular = "undead_necromancer_main_orm.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "female_horns_8i_entity"
+	pdxmesh = "female_horns_8i_mesh"
+
+}

@@ -1,0 +1,12 @@
+﻿carnal_exaltation_personal_tenet_scheme_reward_effect = {
+	if = {
+		limit = {
+			OR = {
+				has_personal_tenet_flag = tenet_carnal_exaltation_seduction_fulfillment
+				rite ?= { rite_has_parameter = tenet_carnal_exaltation_seduction_fulfillment }
+			}
+		}
+		add_stress = minor_stress_loss
+		change_spiritual_fulfillment = miniscule_spiritual_fulfillment_value
+	}
+}

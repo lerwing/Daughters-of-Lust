@@ -1,0 +1,13 @@
+﻿# Opinion carry-over
+dtr_remembers_him_opinion = {
+	opinion = 0
+	years = 5
+	decaying = yes
+}
+
+# offsets short reign based on previous male counterpart's reign
+dtr_continuous_reign_opinion = {
+	opinion = 0
+	years = 10
+	decaying = yes
+}

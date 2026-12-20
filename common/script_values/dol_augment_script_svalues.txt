@@ -1,0 +1,129 @@
+﻿dol_min_number_of_substats = {
+	value = 0
+	if = {
+		limit = { has_trait = dol_artificer }
+		add = 1
+	}
+	if = {
+		limit = {
+			culture ?= {
+				OR = {
+					has_cultural_tradition = tradition_sorcerous_metallurgy
+					has_cultural_tradition = tradition_tgp_esoteric_power
+				}
+			}
+		}
+		add = 1
+	}
+}
+
+dol_max_number_of_substats = {
+	value = dol_min_number_of_substats
+	add = 2
+	if = {
+		limit = { employs_court_position = antiquarian_court_position }
+		add = {
+			value = court_position:antiquarian_court_position.aptitude:antiquarian_court_position
+			add = 1
+			divide = 2
+			floor = yes
+		}
+	}
+}
+
+dol_artifact_augment_times = {
+	value = 0
+	if = {
+		limit = { rarity = famed }
+		add = 3
+	}
+	else_if = {
+		limit = { rarity = illustrious }
+		add = 6
+	}
+	if = {
+		limit = { 
+			is_unique = yes
+		}
+		add = 2
+	}
+}
+
+dol_artifact_augment_times_remaining = {
+	value = dol_artifact_augment_times
+	if = {
+		limit = { has_variable = num_augments }
+		subtract = var:num_augments
+	}
+}
+
+dol_refactoring_guaranteed_enhancements = {
+	value = 0
+	if = {
+		limit = { rarity = masterwork }
+		add = 1
+	}
+	if = {
+		limit = { rarity = famed }
+		add = 1
+	}
+	if = {
+		limit = { artifact_owner = { has_trait = dol_artificer } }
+		add = 1 
+	}
+}
+
+## Artifact scope
+dol_num_augments = {
+	value = 0
+	if = {
+		limit = { has_variable = num_augments }
+		add = var:num_augments
+	}
+}
+
+
+dol_infinite_series_addition_for_total_fails = {
+	value = 0
+	if = {
+		limit = { has_variable = num_augments }
+		# [n(n+1)]/2
+		# Starting at a minimum of 3
+		add = {
+			value = var:num_augments
+			add = 3 
+		}
+		multiply = {
+			value = var:num_augments
+			add = 3 
+		}
+		add = {
+			value = var:num_augments
+			add = 3 
+		}
+		divide = 2
+	}
+	else = { # 1+2+3
+		add = 6
+	}
+	add = 2
+}
+
+# Artifact scope
+
+dol_crit_fails_odds = {
+	value = 2
+	if = {
+		limit = { has_variable = num_augments }
+		switch = {
+			trigger = var:num_augments
+			1 = { add = 1 }
+			2 = { add = 3 }
+			3 = { add = 5 }
+			4 = { add = 7 }
+			5 = { add = 9 }
+			6 = { add = 11 }
+			7 = { add = 14 }
+		}
+	}
+}

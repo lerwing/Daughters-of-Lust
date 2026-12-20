@@ -1,0 +1,25 @@
+﻿#################################################################################################
+#as per 'root_attraction_based_female_chance' but for scope:who (scope:actor causes issues)
+dag_cdo_who_attraction_based_female_chance = {
+	if = {
+		limit = {
+			scope:who = {
+				is_attracted_to_women = yes
+				is_attracted_to_men = no
+			}
+		}
+		add = 100
+	}
+	else_if = {
+		limit = {
+			scope:who = {
+				is_attracted_to_women = yes
+				is_attracted_to_men = yes
+			}
+		}
+		add = 50
+	}
+	else = {
+		add = 0
+	}
+}

@@ -1,0 +1,302 @@
+﻿namespace = dol_spatioquake
+
+# Informing event for all succubi that a spacequake is hitting
+dol_spatioquake.0001 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = dol_spatioquake.0001.t 
+	desc = {
+		desc = dol_spatioquake.0001.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { any_sub_realm_county = { is_target_in_global_variable_list = { name = spatioquake_counties target = this } } }
+				desc = dol_spatioquake.0001.desc.affected
+			}
+			desc = dol_spatioquake.0001.desc.unaffected
+		}
+		desc = board_games.0001.desc.no_counters
+		desc = dol_spatioquake.0001.desc.end
+	}
+	theme = dol_spatioquake
+	
+	immediate = {
+		play_music_cue = "mx_cue_murder"
+		set_variable = {
+			name = dol_spatioquake_days
+			# value = global_var:dol_spatioquake_days
+			days = dol_spatioquake_days_svalue
+		}
+	}
+
+	option = {
+		name = dol_spatioquake.0001.a
+	}
+}
+
+# Impact
+## If it is averted anyhow, you don't get a follow-up event to inform you.
+dol_spatioquake.0009 = {
+	scope = none
+	hidden = yes
+
+	trigger = {
+	}
+
+	immediate = {
+		# Ping inform
+	    every_ruler ?= {
+		    limit = { 
+			    OR = {
+					cdol_is_succubus_trigger = yes 
+					dol_ntls_is_fox_spirit_trigger = yes
+					# is_target_in_variable_list = { name = affected_rulers target = this }
+					any_sub_realm_county = { is_target_in_global_variable_list = { name = spatioquake_counties target = this } }
+					AND = {
+						has_domicile = yes
+						domicile ?= { domicile_location.county = { is_target_in_global_variable_list = { name = spatioquake_counties target = this } } }
+					}
+				}
+		    }
+		    add_to_list = informed_rulers
+	    }
+
+		# Build list of affected people for extra loc
+	    every_ruler ?= {
+		    limit = { 
+			    OR = {
+					any_sub_realm_county = { is_target_in_global_variable_list = { name = spatioquake_counties target = this } }
+					AND = {
+						has_domicile = yes
+						domicile ?= { domicile_location.county = { is_target_in_global_variable_list = { name = spatioquake_counties target = this } } }
+					}
+				}
+		    }
+		    add_character_flag = {
+				flag = affected_by_spatioquake
+				days = 2
+			}
+	    }
+
+		# The actual spatioquake
+		trigger_event = {
+			id = dol_spatioquake.0010
+			delayed = yes
+		}
+
+		# Cleanup (we fire this later so that if no spatioquake happens, it will still clean up)
+		trigger_event = {
+			id = dol_spatioquake.0012
+			days = 2
+		}
+	}
+}
+dol_spatioquake.0010 = {
+	scope = none
+	hidden = yes
+
+	trigger = {
+	}
+
+	immediate = {
+	    # Render unto the quake
+	    # scope:centrepoint = {
+		    switch = {
+			    trigger = global_var:dol_spatioquake_intensity
+			    1 = {
+				    dol_spawn_ruin = { COUNTY = scope:spatioquake_epicenter SEVERITY = 0 }
+				    every_in_global_list = {
+					    variable = spatioquake_counties
+					    save_scope_as = next_county
+					    dol_spawn_ruin = { COUNTY = scope:next_county SEVERITY = 1 }
+				    }
+			    }
+			    2 = {
+				    dol_spawn_ruin = { COUNTY = scope:spatioquake_epicenter SEVERITY = 2 }
+				    every_in_global_list = {
+					    variable = spatioquake_counties_l1
+					    save_scope_as = next_county
+					    dol_spawn_ruin = { COUNTY = scope:next_county SEVERITY = 2 }
+				    }
+				    every_in_global_list = {
+					    variable = spatioquake_counties_l2
+					    save_scope_as = next_county
+					    dol_spawn_ruin = { COUNTY = scope:next_county SEVERITY = 1 }
+				    }
+			    }
+			    3 = {
+				    dol_spawn_ruin = { COUNTY = scope:spatioquake_epicenter SEVERITY = 3 }
+				    every_in_global_list = {
+					    variable = spatioquake_counties_l1
+					    save_scope_as = next_county
+					    dol_spawn_ruin = { COUNTY = scope:next_county SEVERITY = 3 }
+				    }
+				    every_in_global_list = {
+					    variable = spatioquake_counties_l2
+					    save_scope_as = next_county
+					    dol_spawn_ruin = { COUNTY = scope:next_county SEVERITY = 1 }
+				    }		
+				    every_in_global_list = {
+					    variable = spatioquake_counties_l3
+					    save_scope_as = next_county
+					    dol_spawn_ruin = { COUNTY = scope:next_county SEVERITY = 1 }
+				    }
+			    }
+			    4 = {
+				    dol_spawn_ruin = { COUNTY = scope:spatioquake_epicenter SEVERITY = 4 }
+				    every_in_global_list = {
+					    variable = spatioquake_counties_l1
+					    save_scope_as = next_county
+					    dol_spawn_ruin = { COUNTY = scope:next_county SEVERITY = 4 }
+				    }
+				    every_in_global_list = {
+					    variable = spatioquake_counties_l2
+					    save_scope_as = next_county
+					    dol_spawn_ruin = { COUNTY = scope:next_county SEVERITY = 3 }
+				    }		
+				    every_in_global_list = {
+					    variable = spatioquake_counties_l3
+					    save_scope_as = next_county
+					    dol_spawn_ruin = { COUNTY = scope:next_county SEVERITY = 2 }
+				    }
+				    every_in_global_list = {
+					    variable = spatioquake_counties_l4
+					    save_scope_as = next_county
+					    dol_spawn_ruin = { COUNTY = scope:next_county SEVERITY = 1 }
+				    }
+			    }
+		    }
+	    # }
+
+		every_in_list = {
+			list = informed_rulers
+			trigger_event = dol_spatioquake.0011
+		}
+	}
+}
+
+# impact inform
+dol_spatioquake.0011 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = dol_spatioquake.0011.t
+	right_portrait = {
+		character = scope:scope_ruler
+		animation = grief
+	}
+	desc = {
+		desc = dol_spatioquake.0011.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_character_flag = affected_by_spatioquake }
+				desc = dol_spatioquake.0011.desc.affected
+			}
+			desc = dol_spatioquake.0011.desc.unaffected
+		}
+	}
+	theme = dol_spatioquake
+	
+	immediate = {
+		save_scope_as = scope_ruler
+		play_music_cue = "mx_cue_murder"
+	}
+
+	option = {
+		name = dol_spatioquake.0011.a
+	}
+}
+
+# Janitor event
+dol_spatioquake.0012 = {
+	scope = none
+	hidden = yes
+
+	trigger = {
+	}
+
+	immediate = {
+	    # Clean up the mess we've made
+	    every_in_global_list = {
+		    variable = spatioquake_counties
+		    save_temporary_scope_as = next_county
+			remove_list_global_variable = {
+				name = spatioquake_counties
+				target = scope:next_county
+			}
+	    }
+	    every_in_global_list = {
+		    variable = spatioquake_counties_l1
+		    save_temporary_scope_as = next_county
+			remove_list_global_variable = {
+				name = spatioquake_counties_l1
+				target = scope:next_county
+			}
+	    }
+	    every_in_global_list = {
+		    variable = spatioquake_counties_l2
+		    save_temporary_scope_as = next_county
+			remove_list_global_variable = {
+				name = spatioquake_counties_l2
+				target = scope:next_county
+			}
+	    }		
+	    every_in_global_list = {
+		    variable = spatioquake_counties_l3
+		    save_temporary_scope_as = next_county
+			remove_list_global_variable = {
+				name = spatioquake_counties_l3
+				target = scope:next_county
+			}
+	    }
+	    every_in_global_list = {
+		    variable = spatioquake_counties_l4
+		    save_temporary_scope_as = next_county
+			remove_list_global_variable = {
+				name = spatioquake_counties_l4
+				target = scope:next_county
+			}
+	    }
+	    remove_global_variable = dol_spatioquake_intensity
+        remove_global_variable = spatioquake_epicenter
+		remove_global_variable = dampened_counties_num
+		if = {
+			limit = { has_global_variable = dol_spatioquake_days }
+			remove_global_variable = dol_spatioquake_days
+		}
+	}
+}
+# Discover spatioquakes
+dol_spatioquake.0101 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = dol_spatioquake.0101.t 
+	desc = dol_spatioquake.0101.desc
+	theme = dol_spatioquake
+	override_background = { reference = ep2_hunt_forest_cave }
+	right_portrait = {
+		character = root
+		animation = personality_honorable
+		camera = camera_event_center_pointing_slighty_left
+	}
+
+	artifact = {
+		target = scope:newly_created_artifact
+		position = lower_left_portrait
+	}
+	override_effect_2d = {
+		reference = fog
+	}
+	immediate = {
+		create_artifact_crystallised_spatioquake_effect = { OWNER = root }
+	}
+
+	option = {
+		name = dol_spatioquake.0101.a
+		custom_tooltip = dol_spatioquake.0101.a.tt # Inform enablement of spatioquakes
+		set_global_variable = dol_spatioquakes_enabled
+		destroy_artifact = scope:newly_created_artifact
+	}
+
+	option = {
+		name = dol_spatioquake.0101.b # Nah (you get a fancy rock instead)
+	}
+}

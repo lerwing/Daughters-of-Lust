@@ -1,0 +1,51 @@
+﻿@always_primary_score = 1000
+
+d_lilityadharma_sangha = {
+	color = { 2 102 251 }
+	definite_form = yes
+	ruler_uses_title_name = no
+	landless = yes
+	ai_primary_priority = {
+		add = @always_primary_score
+	}
+	capital = c_lhasa
+
+	no_automatic_claims = yes
+	always_follows_primary_heir = yes
+	destroy_if_invalid_heir = yes
+}
+
+d_eosphoros_cult = {
+	color = { 165 125 25 }
+	definite_form = yes
+	ruler_uses_title_name = no
+	landless = yes
+	ai_primary_priority = {
+		add = @always_primary_score
+	}
+	capital = c_kufa # Babylon, Ishtar, etc. I tried to find something linked to Venus, since Eosphoros
+
+	no_automatic_claims = yes
+	always_follows_primary_heir = yes
+	destroy_if_invalid_heir = yes
+}
+
+d_serpentine_order = {
+	color = { 102 2 60 }
+	definite_form = yes
+	ruler_uses_title_name = no
+	landless = yes
+	ai_primary_priority = {
+		add = @always_primary_score
+	}
+	capital = c_lesbos
+
+	no_automatic_claims = yes
+	always_follows_primary_heir = yes
+	destroy_if_invalid_heir = yes
+}
+
+d_umay = { # Dummy for nonsense gaming
+	color = { 116 13 140 }
+	can_create = { always = no }
+}

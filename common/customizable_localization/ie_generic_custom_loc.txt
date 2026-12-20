@@ -1,0 +1,68 @@
+﻿CulturalGiant = {
+	type = character
+
+	text = { # Jewish
+		trigger = {
+			OR = {
+				faith = { religion_tag = judaism_religion }
+				culture = { has_cultural_pillar = heritage_israelite }
+			}
+		}
+		localization_key = ie_cultural_giant_nephilim
+	}
+
+	text = { # Arabic
+		trigger = { culture = { has_cultural_pillar = heritage_arabic } }
+		localization_key = ie_cultural_giant_jabbar
+	}
+
+	text = { # Brythonic
+		trigger = { culture = { has_cultural_pillar = heritage_brythonic } }
+		localization_key = ie_cultural_giant_cawr
+	}
+
+	text = { # Goidelic
+		trigger = { culture = { has_cultural_pillar = heritage_goidelic } }
+		localization_key = ie_cultural_giant_fomorian
+	}
+	
+	text = { # Iberian
+		trigger = { culture = { has_cultural_pillar = heritage_iberian } }
+		localization_key = ie_cultural_giant_jentil
+	}
+
+	text = { # South Slavic
+		trigger = { culture = { has_cultural_pillar = heritage_south_slavic } }
+		localization_key = ie_cultural_giant_ispolin
+	}
+
+	text = { # Byzantine
+		trigger = { culture = { has_cultural_pillar = heritage_byzantine } }
+		localization_key = ie_cultural_giant_gigant
+	}
+
+	text = { # Indo-Aryan
+		trigger = { culture = { has_cultural_pillar = heritage_indo_aryan } }
+		localization_key = ie_cultural_giant_daitya
+	}
+
+	text = { # North Germanic / Scandinavian
+		trigger = { culture = { has_cultural_pillar = heritage_north_germanic } }
+		localization_key = ie_cultural_giant_jotunn
+	}
+
+	text = { # Dutch
+		trigger = {
+			OR = {
+				culture = culture:frisian
+				culture = culture:dutch
+			}
+		}
+		localization_key = ie_cultural_giant_reus
+	}
+
+	text = { # Generic
+		localization_key = ie_cultural_giant_giant
+		fallback = yes
+	}
+}

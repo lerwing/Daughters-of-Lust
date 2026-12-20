@@ -1,0 +1,192 @@
+﻿cdol_forcefem_interaction = {
+	icon = cdol_forcefem_interaction
+	interface_priority = 70
+	category = interaction_category_hostile
+
+	send_name = START_SCHEME
+
+	scheme = cdol_forcefem
+	ignores_pending_interaction_block = yes
+	
+	is_shown = {
+        scope:actor = {
+		    cdol_has_succubus_powers_trigger = yes
+            cdol_has_succubus_mastery_trigger = {
+                VALUE = cdol_forcefem_succubus_mastery_level # Should be higher than 100.
+            }
+            NOT = { has_character_flag = concealing_succubus_identity }
+        }
+		scope:recipient = {
+			is_male = yes
+			is_adult = yes
+			cdol_has_succubus_powers_trigger = no
+		}
+	}
+
+	#is_valid_showing_failures_only = {
+	#	scope:actor = {
+	#		can_start_scheme = {
+	#			type = cdol_forcefem
+	#			target = scope:recipient
+	#		}
+	#	}
+	#	scope:recipient = { cdol_has_succubus_powers_trigger = yes }
+	#}
+
+	desc = {
+		triggered_desc = {
+			trigger = {
+				scope:actor = {
+					can_start_scheme = {
+						type = cdol_forcefem
+						target_character = scope:recipient
+					}
+				}
+			}
+			desc = cdol_forcefem_interaction_desc
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			stress_impact = {
+				zealous = medium_stress_impact_gain
+				chaste = minor_stress_impact_gain
+				lustful = minor_stress_impact_loss
+				cynical = minor_stress_impact_loss
+				callous = minor_stress_impact_loss
+			}
+		}
+		hidden_effect = {
+			scope:actor = {
+				send_interface_toast = {
+					title = start_cdol_forcefem_title
+
+					left_icon = scope:actor					
+					right_icon = scope:recipient
+
+					# Make up new agent types later
+					begin_scheme_with_agents_effect = {
+						SCHEME_TYPE = cdol_forcefem
+						TARGET_TYPE = target_character
+						TARGET_SCOPE = scope:recipient
+						# Success.
+						AGENT_1 = agent_cdol_acolyte
+						AGENT_2 = agent_cdol_ritualist
+						AGENT_3 = agent_cdol_cantor
+						AGENT_4 = agent_decoy
+						AGENT_5 = agent_decoy
+					}
+
+					show_as_tooltip = {
+						stress_impact = {
+							zealous = medium_stress_impact_gain
+							chaste = minor_stress_impact_gain
+							lustful = medium_stress_impact_loss
+							cynical = minor_stress_impact_loss
+							callous = minor_stress_impact_loss
+						}
+					}
+				}
+            	cdol_suspicion_counter_effect = {
+                	VALUE = cdol_succubus_conversion_succubus_suspicion
+            	}
+			}
+		}
+	}
+	
+	auto_accept = yes
+
+	is_available = {
+		cdol_has_succubus_powers_trigger = yes
+        cdol_has_succubus_mastery_trigger = {
+            VALUE = cdol_forcefem_succubus_mastery_level
+        }
+	}
+	
+	ai_target_quick_trigger = {
+		adult = yes
+	}
+
+	ai_targets = {
+		ai_recipients = family
+		max = 5
+	}
+	ai_targets = {
+		ai_recipients = guests
+		ai_recipients = courtiers
+		ai_recipients = liege
+		ai_recipients = vassals
+		ai_recipients = scripted_relations
+		chance = 0.2
+	}
+	
+	ai_frequency = 72
+
+
+	ai_will_do = {
+		base = -50
+		
+		# Do I hate the recipient
+		opinion_modifier = {
+			who = scope:actor
+			opinion_target = scope:recipient
+			multiplier = -0.5
+		}
+		compatibility_modifier = {
+			who = scope:actor
+			compatibility_target = scope:recipient
+			multiplier = -0.2
+		}
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = -0.5
+		}
+		ai_value_modifier = {
+			who = scope:recipient
+			ai_honor = 0.2
+			ai_compassion = 0.1
+			ai_rationality = 0.2
+			ai_greed = 0.2
+			ai_sociability = 0.1
+		}
+
+		# Are they important (to me)
+		modifier = {
+			add = {
+				value = scope:recipient.highest_held_title_tier
+				add = scope:actor.highest_held_title_tier
+				multiply = -10
+			}
+		}
+		modifier = {
+			OR = {
+				is_close_family_of = scope:recipient
+				is_consort_of = scope:recipient
+				has_relation_lover = scope:recipient
+				has_relation_friend = scope:recipient
+			}
+			add = -60
+		}
+		modifier = {
+			OR = {
+				has_relation_best_friend = scope:recipient
+				has_relation_soulmate = scope:recipient
+			}
+			add = -100
+		}
+		modifier = {
+			exists = house
+			exists = scope:recipient.house
+			house = scope:recipient.house
+			add = -20
+		}
+
+		ai_value_modifier = {
+			ai_compassion = -0.2
+			ai_boldness = 0.8
+			min = -20
+		}
+	}
+}

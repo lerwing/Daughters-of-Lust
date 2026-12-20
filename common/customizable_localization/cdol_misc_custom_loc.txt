@@ -1,0 +1,328 @@
+﻿CdolSexualPowerMaximumDescription = {
+	type = character
+	text = {
+		localization_key = cdol_sexual_power_maximum_description
+		fallback = yes
+	}
+}
+
+CdolGodGoddess = {
+	type = character
+
+	text = {
+		trigger = { is_female = yes }
+		localization_key = cdolgodgoddess_goddess
+	}
+
+	text = {
+		trigger = {
+			NOT = { is_female = yes }
+		}
+		localization_key = cdolgodgoddess_god
+		fallback = yes
+	}
+}
+
+CdolProphetGender = {
+	type = character
+
+	text = {
+		trigger = { is_female = yes }
+		localization_key = cdolprophetgender_prophetess
+	}
+
+	text = {
+		trigger = {
+			NOT = { is_female = yes }
+		}
+		localization_key = cdolprophetgender_prophet
+		fallback = yes
+	}
+}
+
+DOLArtifactPrefixGenericAfterCreation = {
+	type = character
+
+	random_valid = yes
+
+	text = {
+		localization_key = artifact_name_prefix_artifact_scope_owner_name_dol
+	}
+	text = {
+		localization_key = artifact_name_prefix_artifact_scope_owner_culture_dol
+	}
+	text = {
+		trigger = {
+			exists = scope:owner.dynasty
+		}
+		localization_key = artifact_name_prefix_artifact_scope_owner_dynasty_dol
+	}
+	text = {
+		trigger = {
+			exists = var:quality
+			var:quality >= 70
+		}
+		localization_key = artifact_name_prefix_descriptor_high_quality
+	}
+	text = {
+		trigger = {
+			exists = var:quality
+			var:quality < 70
+			var:quality >= 40
+			trigger_if = { #It does not make sense to refer to these artifacts as "sturdy"
+				limit = {
+					exists = scope:newly_created_artifact
+				}
+				NOR = {
+					scope:newly_created_artifact = { artifact_type = regalia }
+					scope:newly_created_artifact = { artifact_type = brooch }
+					scope:newly_created_artifact = { artifact_type = brooch_pedestal }
+					scope:newly_created_artifact = { artifact_type = necklace }
+					scope:newly_created_artifact = { artifact_type = necklace_pedestal }
+					scope:newly_created_artifact = { artifact_type = wall_big }
+					scope:newly_created_artifact = { artifact_type = wall_small }
+					scope:newly_created_artifact = { artifact_type = book }
+					scope:newly_created_artifact = { artifact_type = elixir }
+				}
+			}
+		}
+		localization_key = artifact_name_prefix_descriptor_medium_quality
+		fallback = yes
+	}
+	text = {
+		trigger = {
+			exists = var:quality
+			var:quality < 70
+			var:quality >= 40
+			trigger_if = { #Version for non-"sturdy" artifacts
+				limit = {
+					exists = scope:newly_created_artifact
+				}
+				OR = {
+					scope:newly_created_artifact = { artifact_type = regalia }
+					scope:newly_created_artifact = { artifact_type = brooch }
+					scope:newly_created_artifact = { artifact_type = brooch_pedestal }
+					scope:newly_created_artifact = { artifact_type = necklace }
+					scope:newly_created_artifact = { artifact_type = wall_big }
+					scope:newly_created_artifact = { artifact_type = wall_small }
+					scope:newly_created_artifact = { artifact_type = book }
+					scope:newly_created_artifact = { artifact_type = elixir }
+				}
+			}
+		}
+		localization_key = artifact_name_prefix_descriptor_medium_alt_version_quality
+	}
+	text = {
+		trigger = {
+			exists = var:quality
+			var:quality < 40
+		}
+		localization_key = artifact_name_prefix_descriptor_low_quality
+	}
+}
+
+# 0.;18
+DOL_NTLS_EssenceMaximumDescription = {
+	type = character
+	text = {
+		localization_key = dol_ntls_essence_maximum_description
+		fallback = yes
+	}
+}
+
+DOL_finder_sort_type = {
+	type = character
+
+	text = {
+		trigger = {
+			global_var:cdol_finder_sort_by ?= 1
+		}
+		localization_key = DOL_finder_sort_type_1
+	}
+	text = {
+		trigger = {
+			global_var:cdol_finder_sort_by ?= 2
+		}
+		localization_key = DOL_finder_sort_type_2
+	}
+	text = {
+		trigger = {
+			global_var:cdol_finder_sort_by ?= 3
+		}
+		localization_key = DOL_finder_sort_type_3
+	}
+	text = {
+		trigger = {
+			global_var:cdol_finder_sort_by ?= 4
+		}
+		localization_key = DOL_finder_sort_type_4
+	}
+	text = {
+		trigger = {
+			global_var:cdol_finder_sort_by ?= 5
+		}
+		localization_key = DOL_finder_sort_type_5
+	}
+	text = {
+		trigger = {
+			global_var:cdol_finder_sort_by ?= 6
+		}
+		localization_key = DOL_finder_sort_type_6
+	}
+	text = {
+		trigger = {
+			global_var:cdol_finder_sort_by ?= 7
+		}
+		localization_key = DOL_finder_sort_type_7
+	}
+	text = {
+		trigger = {
+			global_var:cdol_finder_sort_by ?= 8
+		}
+		localization_key = DOL_finder_sort_type_8
+	}
+	text = {
+		trigger = {
+			global_var:cdol_finder_sort_by ?= 9
+		}
+		localization_key = DOL_finder_sort_type_9
+	}
+	text = {
+		trigger = {
+			global_var:cdol_finder_sort_by ?= 10
+		}
+		localization_key = DOL_finder_sort_type_10
+	}
+	text = {
+		trigger = {
+			global_var:cdol_finder_sort_by ?= 11
+		}
+		localization_key = DOL_finder_sort_type_11
+	}
+	text = {
+		trigger = {
+			global_var:cdol_finder_sort_by ?= 12
+		}
+		localization_key = DOL_finder_sort_type_12
+	}
+	text = {
+		trigger = {
+			global_var:cdol_finder_sort_by ?= 13
+		}
+		localization_key = DOL_finder_sort_type_13
+	}
+	text = {
+		trigger = {
+			global_var:cdol_finder_sort_by ?= 14
+		}
+		localization_key = DOL_finder_sort_type_14
+	}
+	text = {
+		localization_key = DOL_finder_sort_none
+		fallback = yes
+	}
+}
+
+OrdinalIndicatorRuins = { # the 'nd' in 2nd, 'rd' in 3rd, etc
+	# type = province
+
+	text = {
+		trigger = {
+			OR = {
+				var:day_start = 1 
+				var:day_start = 21 
+				var:day_start = 31 
+			}
+		}
+		localization_key = OrdinalIndicatorRuinsST
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				var:day_start = 2
+				var:day_start = 22 
+			}
+		}
+		localization_key = OrdinalIndicatorRuinsND
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				var:day_start = 3
+				var:day_start = 23 
+			}
+		}
+		localization_key = OrdinalIndicatorRuinsRD
+	}
+
+	text = {
+		trigger = { always = yes }
+		localization_key = OrdinalIndicatorRuinsFallback
+	}
+}
+
+MonthBattleRuins = { # January, February, etc
+	# type = province
+
+	text = {
+		trigger = { var:month_start = 1 }
+		localization_key = MonthBattlePoIJanuary
+	}
+
+	text = {
+		trigger = { var:month_start = 2 }
+		localization_key = MonthBattlePoIFebruary
+	}
+
+	text = {
+		trigger = { var:month_start = 3 }
+		localization_key = MonthBattlePoIMarch
+	}
+
+	text = {
+		trigger = { var:month_start = 4 }
+		localization_key = MonthBattlePoIApril
+	}
+
+	text = {
+		trigger = { var:month_start = 5 }
+		localization_key = MonthBattlePoIMay
+	}
+
+	text = {
+		trigger = { var:month_start = 6 }
+		localization_key = MonthBattlePoIJune
+	}
+
+	text = {
+		trigger = { var:month_start = 7 }
+		localization_key = MonthBattlePoIJuly
+	}
+
+	text = {
+		trigger = { var:month_start = 8 }
+		localization_key = MonthBattlePoIAugust
+	}
+
+	text = {
+		trigger = { var:month_start = 9 }
+		localization_key = MonthBattlePoISeptember
+	}
+
+	text = {
+		trigger = { var:month_start = 10 }
+		localization_key = MonthBattlePoIOctober
+	}
+
+	text = {
+		trigger = { var:month_start = 11 }
+		localization_key = MonthBattlePoINovember
+	}
+
+	text = {
+		trigger = { var:month_start = 12 }
+		localization_key = MonthBattlePoIDecember
+	}
+}

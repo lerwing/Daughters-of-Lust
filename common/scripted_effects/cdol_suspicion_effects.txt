@@ -1,0 +1,115 @@
+﻿# cdol_add_suspicion_effect = {
+	# # nothing for now
+# }
+# 
+# cdol_add_heavy_suspicion_effect = {
+	# # nothing for now
+# }
+# 
+# cdol_remove_suspicion_effect = {
+	# # nothing for now
+# }
+
+cdol_suspicion_counter_effect = {
+    if = {
+        limit = {  # 0.15 - Suspicion shouldn't tick if you're already revealed.
+        	NOT = { has_variable = cdol_succubus_suspicion }
+        	any_secret = { secret_type = cdol_secret_succubus }
+        }
+        set_variable = { name = cdol_succubus_suspicion value = $VALUE$ }
+    }
+    else = { 
+    	set_variable = {
+  			name = cdol_succubus_suspicion
+  			value = {
+    			value = var:cdol_succubus_suspicion
+    			add = $VALUE$
+  			}
+		}
+	}
+}
+
+cdol_add_suspicion_or_critfail_effect = { # For suspicion events.
+	if = {
+		limit = {
+			# 0.15 - Suspicion shouldn't tick if you're already revealed.
+			any_secret = { secret_type = cdol_secret_succubus }
+			has_variable = cdol_succubus_suspicion
+		}
+		if = {
+			limit = { var:cdol_succubus_suspicion < { value = cdol_succubus_suspicion_threshold_doomsday } }
+			custom_tooltip = {
+				text = "suspicion_will_increase"
+    			set_variable = {
+  					name = cdol_succubus_suspicion
+  					value = {
+    					value = var:cdol_succubus_suspicion
+    					add = $VALUE$
+  					}
+				}		
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_variable = cdol_succubus_suspicion_critfails } }
+			custom_tooltip = {
+				text = "escalating_suspicion_will_increase"
+				set_variable = { name = cdol_succubus_suspicion_critfails value = 1 }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = "escalating_suspicion_will_increase"
+    			set_variable = {
+  					name = cdol_succubus_suspicion_critfails
+  					value = {
+    					value = var:cdol_succubus_suspicion_critfails
+    					add = 1
+  					}
+				}
+			}
+			if = {
+				limit = { var:cdol_succubus_suspicion_critfails = 2 }
+				custom_tooltip = {
+					text = "cdol_will_be_exposed_escalated"
+				}
+			}
+		}
+		if = {
+			limit = { var:cdol_succubus_suspicion_critfails > 2 }
+			random_vassal = {
+				limit = {
+					is_adult = yes
+					cdol_is_succubus_trigger = no
+				}
+				save_scope_as = exposer
+			}
+			add_character_flag = cdol_revealed_true_colors
+			add_character_flag = cdol_succubus_revelation_exposed
+			# add_character_flag = is_major_revealed_succubus
+			random_secret = {
+				limit = { secret_type = cdol_secret_succubus }
+				expose_secret = scope:exposer
+			}		
+		}
+	}
+}
+
+cdol_remove_suspicion_effect = { # For suspicion event locs.
+	if = {
+		limit = {
+			var:cdol_succubus_suspicion < { value = cdol_succubus_suspicion_threshold_doomsday } 
+			# 0.15 - Suspicion shouldn't tick if you're already revealed.
+			any_secret = { secret_type = cdol_secret_succubus }
+		}
+		custom_tooltip = {
+			text = "suspicion_will_decrease"
+    		set_variable = {
+  				name = cdol_succubus_suspicion
+  				value = {
+    				value = var:cdol_succubus_suspicion
+    				add = $VALUE$
+  				}
+			}		
+		}
+	}
+}

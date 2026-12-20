@@ -1,0 +1,644 @@
+﻿texticon = {
+	icon = cdol_icon
+	iconsize = {
+		texture = "gfx/interface/icons/cdol_icon.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}
+
+texticon = {
+	icon = health_green_icon
+	iconsize = {
+		texture = "gfx/interface/icons/health_green_icon.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}
+
+texticon = {
+	icon = demonology_icon
+	iconsize = {
+		texture = "gfx/interface/icons/cdol_pentagram.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}
+
+texticon = {
+	icon = gaelic_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/cdol_triqueta_green.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = gallic_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/cdol_triskelion_gaul.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = prittanian_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/cdol_triqueta_brown.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = treverian_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/cdol_boar_pink.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = celtiberian_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/cdol_celtiberian_fibula.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = brythonic_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/cdol_daffodil.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = roman_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/cdol_purple_laurel.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = hellenic_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/cdol_parthenon.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = norse_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/cdol_norse_eagle.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+
+texticon = {
+	icon = lustmark_clean_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/cdol_lustmark_clean.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = slavic_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/cdol_gromoviti_znaci_common.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = east_slavic_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/cdol_gromoviti_znaci_eastsouth.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+
+texticon = {
+	icon = west_slavic_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/cdol_gromoviti_znaci_west.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = outerworld_grace_icon
+	iconsize = {
+		texture = "gfx/interface/icons/grace_symbol.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = baltic_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/cdol_baltic_world_tree.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = tengri_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/cdol_tengri_shangrak.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = finnic_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/cdol_finnic_elk.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = christianity_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/custom_faith_chi_rho.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = judaism_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/dol_custom_menorah.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = zoroastrian_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/zoroastrian_icon.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = jain_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/dol_jain_icon.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = hindu_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/dol_hinduism_om.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = theravada_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/cdol_theravada.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = mahayana_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/cdol_mahayana.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = vajrayana_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/cdol_vajrayana.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = kushite_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/cdol_kushitism_dog.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = yoruba_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/cdol_yoruba.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = egypt_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/cdol_ankh.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = chinese_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/cdol_chinese.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = japanese_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/dol_shinto.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = pagan_arabic_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/dol_arabic_pagan.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = koreanic_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/faith/cdol_samtaegeuk.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = rainbow_pantheon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/modifiers/wildcard_positive.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = reliquary_icon
+	iconsize = {
+		texture = "gfx/interface/icons/artifact/artifact_chest_unique.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = expedition_activity_icon
+	iconsize = {
+		texture = "gfx/interface/icons/artifact_fancy.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}	
+}
+
+texticon = {
+	icon = expedition_risk_icon
+	iconsize = {
+		texture = "gfx/interface/icons/dice.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = expedition_moves_icon
+	iconsize = {
+		texture = "gfx/interface/icons/shoe.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = expedition_great_reward
+	iconsize = {
+		texture = "gfx/interface/icons/GPP.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}	
+}
+
+### Icons
+
+texticon = {
+	icon = expedition_church_holding
+	iconsize = {
+		texture = "gfx/interface/icons/holding_types_tab/church_holding.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = expedition_city_holding
+	iconsize = {
+		texture = "gfx/interface/icons/holding_types_tab/city_holding.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = expedition_herder_holding
+	iconsize = {
+		texture = "gfx/interface/icons/holding_types_tab/herder_holding.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = expedition_nomad_holding
+	iconsize = {
+		texture = "gfx/interface/icons/holding_types_tab/nomad_holding.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = expedition_tribal_holding
+	iconsize = {
+		texture = "gfx/interface/icons/holding_types_tab/tribal_holding.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = expedition_castle_holding
+	iconsize = {
+		texture = "gfx/interface/icons/holding_types_tab/castle_holding.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = winter_mild
+	iconsize = {
+		texture = "gfx/interface/icons/terrain_types/winter_mild.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = winter_normal
+	iconsize = {
+		texture = "gfx/interface/icons/terrain_types/winter_normal.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = winter_harsh
+	iconsize = {
+		texture = "gfx/interface/icons/terrain_types/winter_harsh.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+
+# texticon = {
+	# icon = tabby_tab
+	# iconsize = {
+		# texture = "gfx/interface/icons/tabby_texture.dds"
+		# size = { 400 25 }
+		# offset = { 0 0 }
+		# fontsize = 20
+	# }
+# }
+
+texticon = {
+	icon = dol_ntls_essence
+	iconsize = {
+		texture = "gfx/interface/icons/dol_ntls_essence.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = dol_augment
+	iconsize = {
+		texture = "gfx/interface/icons/dol_artificer_ring.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = { 
+	icon = dol_augment_martial
+	iconsize = {
+		texture = "gfx/interface/icons/dol_augment_martial.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = { 
+	icon = dol_augment_prowess
+	iconsize = {
+		texture = "gfx/interface/icons/dol_augment_prowess.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = { 
+	icon = dol_augment_stewardship
+	iconsize = {
+		texture = "gfx/interface/icons/dol_augment_stewardship.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = { 
+	icon = dol_augment_diplomacy
+	iconsize = {
+		texture = "gfx/interface/icons/dol_augment_diplomacy.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = { 
+	icon = dol_augment_generic
+	iconsize = {
+		texture = "gfx/interface/icons/dol_augment_generic.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = { 
+	icon = dol_augment_intrigue
+	iconsize = {
+		texture = "gfx/interface/icons/dol_augment_intrigue.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = { 
+	icon = dol_augment_learning
+	iconsize = {
+		texture = "gfx/interface/icons/dol_augment_learning.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = { 
+	icon = dol_augment_special
+	iconsize = {
+		texture = "gfx/interface/icons/dol_augment_special.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = cdol_sexual_power
+	iconsize = {
+		texture = "gfx/interface/icons/sexual_power.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = dol_colonization
+	iconsize = {
+		texture = "gfx/interface/icons/bloc_cohesion.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}
+
+texticon = {
+	icon = dol_spatioquake
+	iconsize = {
+		texture = "gfx/interface/icons/dol_spatioquake.dds"
+		size = { 30 30 }
+		offset = { 0 6 }
+		fontsize = 20
+	}
+}

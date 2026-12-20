@@ -1,0 +1,103 @@
+﻿# cdol_sexual_power_show_tooltip = {
+	# scope = character 
+	# effect = { 
+		# custom_tooltip = {
+			# text = cdol_gui_sexual_power_tooltip
+		# }
+	# }
+# }
+
+cdol_uses_sexual_power_trigger = {
+	scope = character 
+	is_shown = { cdol_is_succubus_trigger = yes }
+	is_valid = { cdol_is_succubus_trigger = yes }
+}
+
+cdol_sexual_power_open_panel = {
+	scope = character 
+	effect = { 
+        open_view_data = {
+            view = decision_detail
+            data = decision:cdol_check_succubus_stats_decision
+            player = root
+        }
+	}
+}
+
+cdol_lactation_show_tooltip = {
+	scope = character 
+	effect = { 
+		custom_tooltip = {
+			text = cdol_carn_lactation_gui_tooltip
+		}
+	}
+}
+
+cdol_fetishes_show_tooltip = {
+	scope = character 
+	effect = {
+		custom_tooltip = {
+			text = carn_fetish_gui_title
+		}
+		every_in_list = {
+			variable = carn_active_fetishes
+			carn_fetish_tooltip_effect = {
+				FETISH = this
+			}
+		}
+	}
+}
+
+cdol_sexual_power_text_effect = {
+	effect = { 
+		custom_tooltip = {
+			text = cdol_carn_lactation_gui_tooltip
+		}
+	}	
+}
+
+cdol_proclaimed_divinity_check_gui = {
+	scope = character
+	is_valid = {
+		rite = { exists = var:proclaimed_divinity_person }
+	}
+}
+
+cdol_umayism_lilith_check_gui = {
+	scope = character 
+	is_valid = {
+		rite = {
+			OR = {
+				rite_has_doctrine = cdol_succubus_opinion_doctrine_good
+				rite_has_doctrine = cdol_succubus_opinion_leanan_sidhe
+				rite_has_doctrine = cdol_succubus_opinion_hermaphrodite
+				rite_has_doctrine = cdol_succubus_opinion_steppe
+			}
+		}
+	}
+}
+
+# 0.15
+dol_historical_bloodline_comp_check = {
+	is_valid = {
+		has_global_variable = Historical_Bloodline_is_loaded
+	}
+}
+
+# 0.19
+dol_valfreyja_lilith_check = {
+	is_valid = {
+		# has_global_variable = dol_valfreyja_united_freyja_and_lilith
+		is_target_in_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:dol_valfreya_united_lilith
+		}
+	}
+}
+
+# 0.19.4
+dol_carnal_tribute_popup_check = {
+	is_valid = {
+		has_global_variable = dol_carnal_tribute_msg_feed
+	}
+}

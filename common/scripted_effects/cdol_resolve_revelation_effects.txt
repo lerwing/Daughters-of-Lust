@@ -1,0 +1,157 @@
+﻿cdol_resolve_revelation_effect = { # Condense trait xp ticker and major succubus ticker into a single effect 
+    # if = { # Major Succubus Count ticker
+        # limit = { 
+            # NOT = { has_global_variable = major_succubus_count } 
+            # #is_ai = no
+        # }
+        # set_global_variable = {
+            # name = major_succubus_count
+            # value = 1
+        # }
+    # }
+    # else = {
+        # set_global_variable = {
+            # name = major_succubus_count
+            # value = {
+             # value = global_var:major_succubus_count
+             # add = 1
+            # }
+        # }
+    # }	
+    custom_tooltip = {
+    	text = cdol_will_gain_track_xp_after_revealing
+		add_trait_xp = { # Matriarch track
+			trait = cdol_succubus 
+			track = cdol_matriarch 
+			value = { # Rebalancing, since there are more ways for you to get XP now.
+				value = var:cdol_matriarch_count 
+				multiply = 1
+			}
+		} 
+		# Seductress track
+		every_relation = {
+			type = lover
+			add_to_temporary_list = cdol_seductress_lovers
+		}	
+		every_relation = {
+			type = soulmate
+			add_to_temporary_list = cdol_seductress_lovers
+		}					
+		every_in_list = {
+			list = cdol_seductress_lovers
+			scope:cdol_succubus_public = {
+				change_variable = { # Count, to increment track xp when trait is finally revealed
+					name = cdol_seductress_count
+					add = 1
+				}						
+			}
+		}
+		add_trait_xp = { # 0.17 - nerfed because I think I actually found a way to hook on actions into scheme endings now
+			trait = cdol_succubus 
+			track = cdol_temptress
+			value = { 
+				value = var:cdol_seductress_count 
+				multiply = 2
+			}
+		} 
+		# Sorceress track
+		add_trait_xp = { 
+			trait = cdol_succubus 
+			track = cdol_sorceress 
+			value = { 
+				value = var:cdol_sorceress_count 
+				multiply = 4
+			}
+		}
+		# Conqueress track
+		every_held_title = { # Completely controlled kingdoms
+			limit = {
+				OR = {
+					AND = {
+						tier = tier_kingdom
+						scope:cdol_succubus_public = { completely_controls = prev }
+					}
+					tier = tier_empire
+				}
+			}
+			scope:cdol_succubus_public = {
+				change_variable = { # Count, to increment track xp when trait is finally revealed
+					name = cdol_vanquisher_count
+					add = 2
+				}	
+			}
+		}
+		every_held_title = { # non-completely controlled kingdoms
+			limit = {
+				tier = tier_kingdom
+				NOT = { scope:cdol_succubus_public = { completely_controls = prev } }
+			}
+			scope:cdol_succubus_public = {
+				change_variable = { # Count, to increment track xp when trait is finally revealed
+					name = cdol_vanquisher_count
+					add = 1
+				}	
+			}
+		}
+		add_trait_xp = { 
+			trait = cdol_succubus 
+			track = cdol_vanquisher
+			value = var:cdol_vanquisher_count
+		} 
+		# Benefactress track
+		every_held_title = { # Number of held holdings 
+			limit = {
+				tier = tier_barony
+			}
+			scope:cdol_succubus_public = {
+				change_variable = { # Count, to increment track xp when trait is finally revealed
+					name = cdol_benefactress_count
+					add = 1
+				}	
+			}
+		}
+		add_trait_xp = { 
+			trait = cdol_succubus 
+			track = cdol_fautress
+			value = var:cdol_benefactress_count 
+		} 
+	}
+	hidden_effect = {
+		if = {
+			limit = { any_secret ?= { secret_type = cdol_secret_succubus } }
+			random_secret = {
+				limit = { secret_type = cdol_secret_succubus }
+				remove_secret = yes
+			}
+		}
+	}
+	# remove elderly traits - with how Paradox changed things in 1.19 
+	if = {
+		limit = { has_trait = withering_mind }
+		remove_trait = withering_mind
+	}
+	if = {
+		limit = { has_trait = clouded_eyes }
+		remove_trait = clouded_eyes
+	}
+	if = {
+		limit = { has_trait = faltering_heart }
+		remove_trait = faltering_heart
+	}
+	if = {
+		limit = { has_trait = fragile_bones }
+		remove_trait = fragile_bones
+	}
+	if = {
+		limit = { has_trait = incapable }
+		remove_trait = incapable
+	}
+	# Clean up variables - we are done with it.
+	remove_variable = cdol_matriarch_count 
+	remove_variable = cdol_seductress_count 
+	remove_variable = cdol_sorceress_count 
+	remove_variable = cdol_vanquisher_count 
+	remove_variable = cdol_benefactress_count 
+	# Clean up Suspicion
+	remove_variable = cdol_succubus_suspicion
+}

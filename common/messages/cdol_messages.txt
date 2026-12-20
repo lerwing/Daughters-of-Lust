@@ -1,0 +1,98 @@
+﻿@msg_good_soundeffect = "event:/SFX/UI/Notifications/Messages/sfx_ui_message_theme_positive"
+@msg_bad_soundeffect = "event:/SFX/UI/Notifications/Messages/sfx_ui_message_theme_negative"
+
+cdol_succubus_event_good = {
+	icon = "cdol_succubus"
+	title = event_message_title
+	desc = event_message_effect
+	style = good
+	soundeffect = @msg_good_soundeffect
+}
+
+cdol_human_army = {
+	icon = "cdol_succubus"
+	title = cdol_spawn_human_army_cb_effect.notification
+	desc = cdol_spawn_human_army_cb_effect.desc
+	style = good
+	soundeffect = @msg_good_soundeffect
+}
+
+cdol_suspicion_none = {
+	icon = "stress_loss"
+	title = cdol_suspicion_none
+	desc = cdol_suspicion_none_desc
+	style = good
+	soundeffect = @msg_good_soundeffect
+}
+
+cdol_suspicion_light = {
+	icon = "icon_stress_gain"
+	title = cdol_suspicion_light
+	desc = cdol_suspicion_light_desc
+	style = bad
+	soundeffect = @msg_bad_soundeffect
+}
+
+cdol_suspicion_medium = {
+	icon = "icon_stress_gain"
+	title = cdol_suspicion_medium
+	desc = cdol_suspicion_medium_desc
+	style = bad
+	soundeffect = @msg_bad_soundeffect
+}
+
+cdol_suspicion_severe = {
+	icon = "icon_stress_gain"
+	title = cdol_suspicion_severe
+	desc = cdol_suspicion_severe_desc
+	style = bad
+	soundeffect = @msg_bad_soundeffect
+}
+
+cdol_suspicion_doomsday = {
+	icon = "icon_stress_gain"
+	title = cdol_suspicion_doomsday
+	desc = cdol_suspicion_doomsday_desc
+	style = bad
+	soundeffect = @msg_bad_soundeffect
+}
+
+cdol_apple_of_knowledge_01 = {
+	icon = "stress_loss"
+	title = event_message_title
+	desc = event_message_text_and_effect
+	style = good
+	soundeffect = @msg_good_soundeffect
+}
+
+cdol_artificing = {
+	icon = "dol_artificer_ring"
+	title = event_message_title
+	desc = event_message_effect
+	style = good
+	soundeffect = @msg_good_soundeffect
+}
+
+cdol_artificing_bad = {
+	icon = "dol_artificer_ring"
+	title = event_message_title
+	desc = event_message_effect
+	style = bad
+	soundeffect = @msg_bad_soundeffect
+}
+
+cdol_plague = {
+	icon = "plague"
+	title = event_message_title
+	desc = event_message_effect
+	style = good
+	soundeffect = @msg_good_soundeffect
+}
+
+cdol_plague_bad = {
+	icon = "plague"
+	title = event_message_title
+	desc = event_message_effect
+	style = bad
+	soundeffect = @msg_bad_soundeffect
+}

@@ -1,0 +1,558 @@
+﻿cdol_establish_lustborne_dynasty = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_lustborne_dynasty.dds" }
+	sort_order = 500
+	decision_group_type = cdol
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 
+					cdol_no_male_rulers_in_dynasty = yes 
+					cdol_has_succubus_ruler = yes
+				}
+				desc = cdol_establish_lustborne_dynasty_desc_0
+			}
+			triggered_desc = {
+				trigger = { 
+					cdol_no_male_rulers_in_dynasty = no
+					cdol_has_small_dynasty = yes
+					cdol_has_succubus_ruler = yes
+				}
+				desc = cdol_establish_lustborne_dynasty_desc_3
+			}
+			triggered_desc = {
+				trigger = { 
+					cdol_no_male_rulers_in_dynasty = no
+					cdol_has_large_dynasty = yes
+					cdol_has_large_succubus_dynasty = yes
+				}
+				desc = cdol_establish_lustborne_dynasty_desc_1
+			}
+			desc = cdol_establish_lustborne_dynasty_desc_2
+		}
+	}
+
+	ai_check_interval = 120
+	ai_potential = {
+		NOT = {
+			has_trait = content
+		}
+		NAND = {
+			faith = { has_doctrine_parameter = male_dominated_law }
+			has_trait = zealous
+		}
+	}
+	ai_will_do = {
+		base = 100
+		modifier = { # AI will not do if any non-AI in dynasty
+			factor = 0
+			dynasty = {
+				any_dynasty_member = { is_ai = no }
+			}
+		}
+	}
+
+	is_shown = {
+		is_lowborn = no
+		is_female = yes
+		exists = dynasty
+		dynasty = { dynasty_prestige_level >= 1 } # Not unknown dynasty
+		NOT = {
+			dynasty = { has_dynasty_modifier = cdol_succubus_dynasty }
+		}
+		cdol_is_succubus_trigger = yes
+	}
+
+	is_valid = {
+		is_dynast = yes
+		cdol_has_succubus_ruler = yes
+		cdol_has_succubus_mastery_trigger = {
+    		VALUE = 100
+		}
+		custom_tooltip = {
+			text = cdol_is_succubus_trigger_currently_not_concealing_aura 
+			NOT = { has_character_flag = concealing_succubus_identity }
+		}	
+		NOR = {
+			has_realm_law = crown_authority_0
+			has_realm_law = tribal_authority_0
+			has_realm_law = imperial_bureaucracy_0
+		}
+		trigger_if = { # Easy if no male dynastic rulers (barons don't count)
+			limit = { 
+				cdol_no_male_rulers_in_dynasty = yes 
+				cdol_has_succubus_ruler = yes
+			}
+			highest_held_title_tier >= tier_county
+			prestige_level >= 2
+		}
+		trigger_else_if = { # Very slightly harder if small amount of rulers, but at least one male ruler
+			limit = { 
+				cdol_no_male_rulers_in_dynasty = no 
+				cdol_has_small_dynasty = yes
+				cdol_has_succubus_ruler = yes
+			}
+			highest_held_title_tier >= tier_duchy
+			prestige_level >= 3
+		}
+		trigger_else_if = { # Harder if large dynasty with at least one male ruler (barons don't count)
+			limit = {
+				cdol_no_male_rulers_in_dynasty = no
+				cdol_has_large_dynasty = yes
+				cdol_has_large_succubus_dynasty = yes
+			}
+			highest_held_title_tier >= tier_kingdom
+			prestige_level >= 4
+			dynasty = {
+				any_dynasty_member = {
+					count >= 10
+					is_female = yes
+					highest_held_title_tier >= tier_county
+				}
+			}
+		}
+		trigger_else = { # Else, if at least one male ruler but only a modest number of rulers, default requirements (barons don't count)
+			highest_held_title_tier >= tier_duchy
+			prestige_level >= 3
+			dynasty = {
+				any_dynasty_member = {
+					count >= 5
+					is_female = yes
+					highest_held_title_tier >= tier_county
+				}
+			}
+			cdol_has_succubus_ruler = yes
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_adult = yes
+		is_imprisoned = no
+		is_at_war = no
+	}
+
+	cost = { prestige = change_succession_law_prestige_cost } # Cost to change succession law
+
+	effect = {
+		save_scope_as = succubus_dynast
+		if = {
+			limit = {
+				NOR = {
+					has_realm_law = female_preference_law
+					has_realm_law = female_only_law
+					AND = {
+						is_independent_ruler = no
+						government_has_flag = government_is_administrative
+					}
+				}				
+			}
+			show_as_tooltip = { add_realm_law_skip_effects = female_preference_law }
+		}
+		show_as_tooltip = {
+			dynasty = {
+				add_dynasty_modifier = { modifier = cdol_succubus_dynasty }
+				add_dynasty_prestige = 400
+				hidden_effect = {
+					every_dynasty_member = {
+						limit = {
+							is_female = yes
+							highest_held_title_tier = tier_empire
+							cdol_is_succubus_trigger = yes
+						}
+						custom = cdol_for_every_empress
+						add_character_flag = succubus_trigger_tier_empire
+						prev = { add_dynasty_prestige = 300 }
+					}
+					every_dynasty_member = {
+						limit = {
+							is_female = yes
+							highest_held_title_tier = tier_kingdom
+							cdol_is_succubus_trigger = yes
+						}
+						custom = cdol_for_every_queen
+						add_character_flag = succubus_trigger_tier_kingdom
+						prev = { add_dynasty_prestige = 150 }
+					}
+					every_dynasty_member = {
+						limit = {
+							is_female = yes
+							highest_held_title_tier = tier_duchy
+							cdol_is_succubus_trigger = yes
+						}
+						custom = cdol_for_every_duchess
+						add_character_flag = succubus_trigger_tier_duchy
+						prev = { add_dynasty_prestige = 80 }
+					}
+					every_dynasty_member = {
+						limit = {
+							is_female = yes
+							highest_held_title_tier = tier_county
+							cdol_is_succubus_trigger = yes
+						}
+						custom = cdol_for_every_countess
+						add_character_flag = succubus_trigger_tier_county
+						prev = { add_dynasty_prestige = 20 }
+					}
+					every_dynasty_member = {
+						limit = {
+							is_female = yes
+							highest_held_title_tier = tier_barony
+						}
+						custom = cdol_for_every_baroness
+						add_character_flag = succubus_trigger_tier_barony
+						prev = { add_dynasty_prestige = 2 }
+					}
+				}
+				every_dynasty_member = {
+					limit = {
+						OR = {
+							is_female = no
+							OR = {
+								NOT = { faith = { trait_is_virtue = cdol_succubus } }
+								NOT = { faith = { has_doctrine_parameter = witchcraft_accepted } }
+							}
+						} 
+					}
+					custom = cdol_male_dynasty_opinion_loss
+					add_opinion = {
+						modifier = angry_opinion
+						target = root
+						opinion = -100
+					}
+				}
+			}
+			save_scope_value_as = {
+				name = succubus_mastery_stacks_count
+				value = {
+					value = scope:succubus_dynast.cdol_succubus_mastery_level_script_value
+					divide = 10
+					floor = yes
+					max = 20
+				}
+			}
+			hidden_effect = {
+				while = {
+					# custom = dynast_stack_count_max_20
+					count = scope:succubus_mastery_stacks_count
+					dynasty = { add_dynasty_prestige = 50 }
+				}		
+			}
+			custom_tooltip = dynast_stack_count_max_20
+		}
+		custom_tooltip = cdol_dynasty_renown_gain_effect_desc
+		if = {
+			limit = {
+				any_vassal = {
+					is_powerful_vassal = yes
+					opposes_law_change_trigger = yes
+				}
+			}
+			custom_tooltip = cdol_dynasty_matriarchy_tyranny_gain_effect_desc
+			add_tyranny = major_tyranny_gain
+		}
+
+		trigger_event = cdol_transformation.0006
+		if = {
+			limit = { 
+				exists = global_var:cdol_outerworld_phase
+			}
+			outerworld_increase_grace_effect = { 
+				VALUE = 2000 
+			}
+		}
+		every_player = {
+			limit = {
+				NOT = { this = root }
+				dynasty = root.dynasty
+			}
+			send_interface_toast = {
+				title = cdol_establish_lustborne_dynasty
+				show_as_tooltip = {
+					dynasty = {
+						add_dynasty_modifier = { modifier = cdol_succubus_dynasty }
+						add_dynasty_prestige = 400
+						custom_tooltip = dynast_stack_count_max_20
+						hidden_effect = {
+							every_dynasty_member = {
+								limit = {
+									is_female = yes
+									highest_held_title_tier = tier_hegemony
+									cdol_is_succubus_trigger = yes
+								}
+								custom = cdol_for_every_hegemoness
+								add_character_flag = succubus_trigger_tier_hegemony
+								prev = { add_dynasty_prestige = 500 }
+							}
+							every_dynasty_member = {
+								limit = {
+									is_female = yes
+									highest_held_title_tier = tier_empire
+									cdol_is_succubus_trigger = yes
+								}
+								custom = cdol_for_every_empress
+								add_character_flag = succubus_trigger_tier_empire
+								prev = { add_dynasty_prestige = 300 }
+							}
+							every_dynasty_member = {
+								limit = {
+									is_female = yes
+									highest_held_title_tier = tier_kingdom
+									cdol_is_succubus_trigger = yes
+								}
+								custom = cdol_for_every_queen
+								add_character_flag = succubus_trigger_tier_kingdom
+								prev = { add_dynasty_prestige = 150 }
+							}
+							every_dynasty_member = {
+								limit = {
+									is_female = yes
+									highest_held_title_tier = tier_duchy
+									cdol_is_succubus_trigger = yes
+								}
+								custom = cdol_for_every_duchess
+								add_character_flag = succubus_trigger_tier_duchy
+								prev = { add_dynasty_prestige = 80 }
+							}
+							every_dynasty_member = {
+								limit = {
+									is_female = yes
+									highest_held_title_tier = tier_county
+									cdol_is_succubus_trigger = yes
+								}
+								custom = cdol_for_every_countess
+								add_character_flag = succubus_trigger_tier_county
+								prev = { add_dynasty_prestige = 20 }
+							}
+							every_dynasty_member = {
+								limit = {
+									is_female = yes
+									highest_held_title_tier = tier_barony
+								}
+								custom = cdol_for_every_baroness
+								add_character_flag = succubus_trigger_tier_barony
+								prev = { add_dynasty_prestige = 2 }
+							}
+						}
+						every_dynasty_member = {
+							limit = {
+								OR = {
+									is_female = no
+									NOR = {
+										faith = { trait_is_virtue = cdol_succubus }
+										faith = { has_doctrine_parameter = witchcraft_accepted }
+									}
+								} 
+							}
+							custom = cdol_male_dynasty_opinion_loss
+							add_opinion = {
+								modifier = angry_opinion
+								target = root
+								opinion = -100
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+cdol_reassert_personal_destiny = { # Decision to refresh unique decisions
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_lustborne_dynasty.dds" }
+	sort_order = 450
+	decision_group_type = cdol
+
+	cooldown = { years = 20 }
+
+	desc = cdol_reassert_personal_destiny_desc
+
+	ai_check_interval = 300
+	ai_potential = {
+		NOT = {
+			has_trait = content
+		}
+		OR = {
+			has_personality_dominant_trigger = yes
+			ai_has_warlike_personality = yes
+		}
+	}
+	ai_will_do = {
+		base = 100
+		modifier = { # AI will not do if any non-AI in dynasty
+			factor = 0
+			dynasty = {
+				any_dynasty_member = { is_ai = no }
+			}
+		}
+	}
+
+	is_shown = {
+		is_ai = no # I'm not letting the AI do this.
+		is_lowborn = no
+		# is_female = yes
+		exists = dynasty
+		dynasty = { dynasty_prestige_level >= 2 } # Not unknown dynasty
+		cdol_is_succubus_trigger = yes
+		highest_held_title_tier >= tier_duchy
+		OR = {
+			has_character_flag = used_lifetime_invasion
+			has_character_flag = converted_culture_this_lifetime
+			has_character_flag = used_lifetime_subjugation
+			has_variable = has_created_a_faith
+			has_variable = has_edited_a_rite
+			has_character_flag = declared_major_religious_war_flag
+		}
+		# Hides once you have done all resets 
+		NAND = {
+			has_character_flag = dol_used_lifetime_invasion_reset
+			has_character_flag = dol_converted_culture_this_lifetime_reset
+			has_character_flag = dol_used_lifetime_subjugation_reset
+			has_character_flag = dol_has_created_a_faith_reset
+			has_character_flag = dol_has_edited_a_rite_reset
+			has_character_flag = dol_declared_major_religious_war_flag_reset
+		}
+	}
+
+	is_valid = {
+		is_dynast = yes
+		cdol_has_succubus_ruler = yes
+		cdol_has_succubus_mastery_trigger = {
+    		VALUE = dol_reassert_destiny_req
+		}
+		cdol_has_sexual_power_trigger = {
+    		VALUE = cdol_sexual_power_maximum
+ 		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_adult = yes
+		is_imprisoned = no
+		is_at_war = no
+	}
+
+	cost = { prestige = change_succession_law_prestige_cost } # Cost to change succession law
+
+	widget = {
+		gui = "decision_view_widget_option_list_generic"
+		controller = decision_option_list_controller
+		decision_to_second_step_button = "SELECT_ACTION"
+		show_from_start = yes
+		item = { 
+			value = dol_used_lifetime_invasion_reset
+			is_shown = {
+			}
+			is_valid = { 
+				has_character_flag = used_lifetime_invasion
+				NOT = { has_character_flag = dol_used_lifetime_invasion_reset }
+			}
+			current_description = dol_used_lifetime_invasion_reset
+			localization = dol_used_lifetime_invasion_reset
+			icon = "gfx/interface/icons/casus_bellis/invasion.dds"
+			ai_chance = { value = 100 }
+		}
+		item = { 
+			value = dol_converted_culture_this_lifetime_reset
+			is_shown = {
+			}
+			is_valid = { 
+				has_character_flag = converted_culture_this_lifetime
+				NOT = { has_character_flag = dol_converted_culture_this_lifetime_reset }
+			}
+			current_description = dol_converted_culture_this_lifetime_reset
+			localization = dol_converted_culture_this_lifetime_reset
+			icon = "gfx/interface/icons/message_feed/culture.dds"
+			ai_chance = { value = 100 }
+		}
+		item = { 
+			value = dol_used_lifetime_subjugation_reset
+			is_shown = {
+			}
+			is_valid = { 
+				has_character_flag = used_lifetime_subjugation
+				NOT = { has_character_flag = dol_used_lifetime_subjugation_reset }
+			}
+			current_description = dol_used_lifetime_subjugation_reset
+			localization = dol_used_lifetime_subjugation_reset
+			icon = "gfx/interface/icons/casus_bellis/vassalization.dds"
+			ai_chance = { value = 100 }
+		}
+		item = { 
+			value = dol_has_created_a_faith_reset
+			is_shown = {
+			}
+			is_valid = { 
+				has_variable = has_created_a_faith
+				NOT = { has_variable = dol_has_created_a_faith_reset }
+			}
+			current_description = dol_has_created_a_faith_reset
+			localization = dol_has_created_a_faith_reset
+			icon = "gfx/interface/icons/vassal_directives/convert_faith.dds"
+			ai_chance = { value = 100 }
+		}
+		item = { 
+			value = dol_has_edited_a_rite_reset
+			is_shown = {
+			}
+			is_valid = { 
+				has_variable = has_edited_a_rite
+				NOT = { has_variable = dol_has_edited_a_rite_reset }
+			}
+			current_description = dol_has_edited_a_rite_reset
+			localization = dol_has_edited_a_rite_reset
+			icon = "gfx/interface/icons/vassal_directives/convert_faith.dds"
+			ai_chance = { value = 100 }
+		}
+		item = { 
+			value = dol_declared_major_religious_war_flag_reset
+			is_shown = {
+			}
+			is_valid = { 
+				has_character_flag = declared_major_religious_war_flag
+				NOT = { has_character_flag = dol_declared_major_religious_war_flag_reset }
+			}
+			current_description = dol_declared_major_religious_war_flag_reset
+			localization = dol_declared_major_religious_war_flag_reset
+			icon = "gfx/interface/icons/casus_bellis/great_holy_war.dds"
+			ai_chance = { value = 100 }
+		}
+	}
+
+	effect = {
+		switch = {
+			trigger = yes
+			scope:dol_used_lifetime_invasion_reset = {
+				add_character_flag = dol_used_lifetime_invasion_reset
+				remove_character_flag = used_lifetime_invasion
+				custom_tooltip = dol_used_lifetime_invasion_reset_tooltip
+			}
+			scope:dol_converted_culture_this_lifetime_reset = {
+				add_character_flag = dol_converted_culture_this_lifetime_reset
+				remove_character_flag = converted_culture_this_lifetime
+				custom_tooltip = dol_converted_culture_this_lifetime_reset_tooltip
+			}
+			scope:dol_used_lifetime_subjugation_reset = {
+				add_character_flag = dol_used_lifetime_subjugation_reset
+				remove_character_flag = used_lifetime_subjugation
+				custom_tooltip = dol_used_lifetime_subjugation_reset_tooltip
+			}
+			scope:dol_has_created_a_faith_reset = {
+				set_variable = dol_has_created_a_faith_reset
+				remove_variable = has_created_a_faith
+				custom_tooltip = dol_has_created_a_faith_reset_tooltip
+			}
+			scope:dol_has_edited_a_rite_reset = {
+				set_variable = dol_has_edited_a_rite_reset
+				remove_variable = has_edited_a_rite
+				custom_tooltip = dol_has_edited_a_rite_reset_tooltip
+			}
+			scope:dol_declared_major_religious_war_flag_reset = {
+				add_character_flag = dol_declared_major_religious_war_flag_reset
+				remove_character_flag = declared_major_religious_war_flag
+				custom_tooltip = dol_declared_major_religious_war_flag_reset_tooltip
+			}
+		}
+		cdol_lose_sexual_power_effect = {
+    		VALUE = cdol_sexual_power_maximum
+ 		}
+	}
+}

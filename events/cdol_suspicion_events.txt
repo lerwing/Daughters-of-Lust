@@ -1,0 +1,5761 @@
+﻿namespace = cdol_suspicion
+
+# Ignore the fact that the file name says "global" suspicion - this is very much local.
+# Original code for suspicion milestones from Carnalitas' passive arousal tick.
+# 0000-0099: Suspicion milestones
+# 0100-0999: Mid-suspicion event
+# 1000-9999: Events
+
+cdol_suspicion.0001 = {
+	hidden = yes
+
+	trigger = {
+		#is_ai = no
+		cdol_has_succubus_powers_trigger = yes
+		NOT = { has_trait = cdol_succubus }
+		#is_adult = yes
+		has_variable = cdol_succubus_suspicion
+		var:cdol_succubus_suspicion >= { value = cdol_succubus_suspicion_threshold_light }
+		var:cdol_succubus_suspicion < { value = cdol_succubus_suspicion_threshold_medium }
+		#NOT = { exists = var:global_suspicion_light }
+		NOT = { has_character_flag = global_suspicion_light }
+	}
+	
+	immediate = {
+		send_interface_message = {
+			type = cdol_suspicion_light
+			right_icon = this
+			add_stress = {
+				value = minor_stress_impact_loss 	
+				multiply = -1
+				if = {
+					limit = {
+						cdol_has_succubus_powers_trigger = yes
+					}
+					multiply = 2
+				}
+			}
+		}
+		add_character_flag = global_suspicion_light		
+		remove_character_flag = global_suspicion_medium
+		remove_character_flag = global_suspicion_severe
+		remove_character_flag = global_suspicion_doomsday
+		remove_character_flag = global_suspicion_none
+	}
+}
+
+cdol_suspicion.0002 = {
+	hidden = yes
+
+	trigger = {
+		#is_ai = no
+		cdol_has_succubus_powers_trigger = yes
+		#is_adult = yes
+		has_variable = cdol_succubus_suspicion
+		var:cdol_succubus_suspicion >= { value = cdol_succubus_suspicion_threshold_medium }
+		var:cdol_succubus_suspicion < { value = cdol_succubus_suspicion_threshold_severe }
+		#NOT = { exists = var:global_suspicion_medium }
+		NOT = { has_character_flag = global_suspicion_medium }
+	}
+	
+	immediate = {
+		send_interface_message = {
+			type = cdol_suspicion_medium
+			right_icon = this
+			add_stress = {
+				value = minor_stress_impact_loss 	
+				multiply = -1.5
+				if = {
+					limit = {
+						cdol_has_succubus_powers_trigger = yes
+					}
+					multiply = 2
+				}
+			}
+		}
+		add_character_flag = global_suspicion_medium
+		remove_character_flag = global_suspicion_light
+		remove_character_flag = global_suspicion_severe
+		remove_character_flag = global_suspicion_doomsday
+		remove_character_flag = global_suspicion_none
+	}
+}
+
+cdol_suspicion.0003 = {
+	hidden = yes
+
+	trigger = {
+		#is_ai = no
+		cdol_has_succubus_powers_trigger = yes
+		#is_adult = yes
+		has_variable = cdol_succubus_suspicion
+		var:cdol_succubus_suspicion >= { value = cdol_succubus_suspicion_threshold_severe }
+		var:cdol_succubus_suspicion < { value = cdol_succubus_suspicion_threshold_doomsday }
+		#NOT = { exists = var:global_suspicion_severe }
+		NOT = { has_character_flag = global_suspicion_severe }
+	}
+	
+	immediate = {
+		send_interface_message = {
+			type = cdol_suspicion_severe
+			right_icon = this
+			add_stress = {
+				value = minor_stress_impact_loss 	
+				multiply = -2
+				if = {
+					limit = {
+						cdol_has_succubus_powers_trigger = yes
+					}
+					multiply = 2
+				}
+			}
+		}
+		add_character_flag = global_suspicion_severe	
+		remove_character_flag = global_suspicion_medium
+		remove_character_flag = global_suspicion_light
+		remove_character_flag = global_suspicion_doomsday
+		remove_character_flag = global_suspicion_none
+	}
+}
+
+cdol_suspicion.0004 = {
+	hidden = yes
+
+	trigger = {
+		#is_ai = no
+		cdol_has_succubus_powers_trigger = yes
+		#is_adult = yes
+		has_variable = cdol_succubus_suspicion
+		var:cdol_succubus_suspicion >= { value = cdol_succubus_suspicion_threshold_doomsday }
+		#NOT = { exists = var:global_suspicion_light }
+		NOT = { has_character_flag = global_suspicion_doomsday }
+	}
+	
+	immediate = {
+		send_interface_message = {
+			type = cdol_suspicion_doomsday
+			right_icon = this
+			add_stress = {
+				value = minor_stress_impact_loss 	
+				multiply = -2.5
+				if = {
+					limit = {
+						cdol_has_succubus_powers_trigger = yes
+					}
+					multiply = 2
+				}
+			}
+		}
+		add_character_flag = global_suspicion_doomsday
+		remove_character_flag = global_suspicion_medium
+		remove_character_flag = global_suspicion_severe
+		remove_character_flag = global_suspicion_light
+		remove_character_flag = global_suspicion_none
+	}
+}
+
+cdol_suspicion.0005 = {
+	hidden = yes
+
+	trigger = {
+		NOT = { has_character_flag = global_suspicion_doomsday }
+	}
+
+	immediate = {
+    	set_variable = {
+  			name = cdol_succubus_suspicion
+  			value = {
+    			value = var:cdol_succubus_suspicion
+    			add = -1
+  			}
+		}
+		if = {
+			limit = { root.var:cdol_succubus_suspicion < 0 }
+    		set_variable = {
+  				name = cdol_succubus_suspicion
+  				value = 0
+			}			
+		}	
+	}
+}
+
+cdol_suspicion.0006 = {
+	hidden = yes
+
+	trigger = {
+		#is_ai = no
+		cdol_has_succubus_powers_trigger = yes
+		#is_adult = yes
+		has_variable = cdol_succubus_suspicion
+		var:cdol_succubus_suspicion < { value = cdol_succubus_suspicion_threshold_light }
+		#NOT = { exists = var:global_suspicion_light }
+		NOT = { has_character_flag = global_suspicion_none }
+	}
+	
+	immediate = {
+		send_interface_message = {
+			type = cdol_suspicion_none
+			right_icon = this
+			add_stress = {
+				value = minor_stress_impact_loss 	
+				multiply = 1
+				if = {
+					limit = {
+						cdol_has_succubus_powers_trigger = yes
+					}
+					multiply = -2
+				}
+			}
+		}
+		add_character_flag = global_suspicion_none
+		remove_character_flag = global_suspicion_light		
+		remove_character_flag = global_suspicion_medium
+		remove_character_flag = global_suspicion_severe
+		remove_character_flag = global_suspicion_doomsday
+	}
+}
+
+
+cdol_suspicion.0007 = {
+	hidden = yes
+
+	trigger = {
+		NOT = { has_character_flag = global_suspicion_doomsday }
+		has_game_rule = cdol_passive_age_sus_tick_enabled
+		age > 75
+	}
+
+	immediate = {
+    	set_variable = {
+  			name = cdol_succubus_suspicion
+  			value = {
+    			value = var:cdol_succubus_suspicion
+    			add = 1
+  			}
+		}
+		if = {
+			limit = { age > 100 }
+    		set_variable = {
+  				name = cdol_succubus_suspicion
+  				value = {
+    				value = var:cdol_succubus_suspicion
+    				add = 1
+  				}
+			}			
+		}	
+		if = {
+			limit = { root.var:cdol_succubus_suspicion > 200 }
+    		set_variable = {
+  				name = cdol_succubus_suspicion
+  				value = 200
+			}			
+		}	
+	}
+}
+# Suspicion Events
+# 0100 - 0400: Light
+
+# 0101 - Lover questions if you are hiding anything
+cdol_suspicion.0101 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_suspicion.0101.t
+	desc = cdol_suspicion.0101.desc
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = flirtation_left
+	}
+	right_portrait = {
+		character = scope:lover
+		animation = flirtation
+	}
+
+	immediate = {
+		every_relation = {
+			type = lover
+			add_to_temporary_list = potential_sus_lovers
+		}
+		every_relation = {
+			type = soulmate
+			add_to_temporary_list = potential_sus_lovers
+		}
+		random_in_list = {
+			list = potential_sus_lovers
+			limit = {
+				NOR = {
+					cdol_is_succubus_trigger = yes
+					has_trait = witch
+					any_secret = { secret_type = secret_witch }
+					has_trait = lifestyle_herbalist
+					has_trait = lifestyle_gardener
+					has_character_flag = outerworld_origin_courtier
+					cdol_demonology_is_demon_trigger = yes
+				}
+			}
+			save_scope_as = lover
+		}
+	}
+
+	cooldown = { months = 30 }
+	trigger = {
+		cdol_has_succubus_powers_trigger = yes
+		is_available_adult = yes
+		any_relation = {
+			type = lover
+			NOR = {
+				cdol_is_succubus_trigger = yes
+				has_trait = witch
+				any_secret = { secret_type = secret_witch }
+				has_trait = lifestyle_herbalist
+				has_trait = lifestyle_gardener
+				has_character_flag = outerworld_origin_courtier
+				cdol_demonology_is_demon_trigger = yes
+			}
+		}
+	}
+
+
+	option = { # Of course not...!
+		name = cdol_suspicion.0101.a
+		cdol_add_suspicion_or_critfail_effect = {
+			VALUE = 3
+		}
+		ai_chance = {
+			base = 200
+			ai_value_modifier = {
+				ai_honor = 1
+			}
+		}
+		scope:lover = {
+        	add_opinion = {
+				modifier = hurt_opinion
+				opinion = -15
+				target = root
+			}
+		}
+	}
+
+	option = { # Maybe I've just been really good lately...
+		name = cdol_suspicion.0101.b
+		trigger = { has_trait = seducer }
+		cdol_add_suspicion_or_critfail_effect = {
+			VALUE = 0
+		}
+		ai_chance = {
+			base = 200
+			ai_value_modifier = {
+				ai_honor = 1
+			}
+		}
+		scope:lover = {
+			add_opinion = {
+				target = root
+				modifier = pleased_opinion
+				opinion = 20
+			}
+		}
+	}
+
+	option = { # Come clean
+		name = cdol_suspicion.0101.c
+		trigger = {
+			OR = {
+				has_trait = honest
+				has_trait = trusting
+			}
+		}
+		ai_chance = {
+			base = 5
+			ai_value_modifier = {
+				ai_honor = 1
+			}
+			modifier = {
+				has_trait = honest
+				add = 100
+			}
+			modifier = {
+				has_trait = trusting
+				add = 100
+			}
+		}
+		scope:lover = {
+			add_opinion = {
+				target = root
+				modifier = pleased_opinion
+				opinion = 20
+			}
+		}
+		if = {
+            limit = {
+                root = {
+                   	any_secret = { 
+                   		not = { is_known_by = scope:lover }
+                   		secret_type = cdol_secret_succubus
+                   	}
+                }
+            }
+            scope:lover = {
+                root = {
+                    random_secret = {
+                        limit = {
+                            NOT = { is_known_by = scope:lover }
+                            secret_type = cdol_secret_succubus
+                        }
+                        reveal_to = scope:lover
+                    }
+                }
+            }
+        }
+        custom_tooltip = {
+        	text = "cdol_may_break_up_over_being_succ"
+        	random_list = {
+        		50 = {
+					opinion_modifier = {
+						who = scope:lover
+						opinion_target = root
+						min = -50
+						max = 50
+						multiplier = 0.5
+					}
+					modifier = {
+						trigger = {
+							has_trait = lustful
+						}
+						add = 20
+					}
+					modifier = {
+						trigger = {
+							has_trait = deviant
+						}
+						add = 20
+					}
+					modifier = {
+						trigger = {
+							cdol_is_succubus_trigger = yes
+						}
+						add = 20
+					}
+        			trigger_event = {
+        				id = cdol_suspicion.0103
+        				days = { 30 60 }
+        			}
+        		}
+        		30 = {}
+        		20 = { # breaks up
+					modifier = {
+						trigger = {
+							has_trait = paranoid
+						}
+						add = 20
+					}
+					modifier = {
+						trigger = {
+							has_trait = fickle
+						}
+						add = 10
+					}
+					modifier = {
+						trigger = {
+							has_trait = arbitrary
+						}
+						add = 20
+					}
+        			trigger_event = {
+        				id = cdol_suspicion.0102
+        				days = { 30 60 }
+        			}
+        		}
+        		1 = { # Can I be a succ too?
+        			trigger = { scope:lover = { is_female = yes } }
+					modifier = {
+						trigger = {
+							has_trait = lustful
+						}
+						add = 5
+					}
+					modifier = {
+						trigger = {
+							has_trait = deviant
+						}
+						add = 5
+					}
+        			trigger_event = {
+        				id = cdol_suspicion.0104
+        				days = { 30 60 }
+        			}
+        		}
+        	}
+        }
+	}
+
+	option = { # How could you question me?
+		name = cdol_suspicion.0101.d
+		
+		cdol_add_suspicion_or_critfail_effect = {
+			VALUE = 5
+		}	
+		ai_chance = {
+			base = 10
+			ai_value_modifier = {
+				ai_honor = 1
+			}
+			modifier = {
+				has_trait = deceitful
+				add = 100
+			}
+			modifier = {
+				has_trait = cynical
+				add = 100
+			}
+		}
+		random_list = {
+			75 = {}
+			25 = {
+				scope:lover = {
+					remove_relation_lover = root
+        			add_opinion = {
+						modifier = hurt_opinion
+						opinion = -30
+						target = root
+					}
+				}
+			}
+		}
+	}			
+}
+# Lover breaks up over you being a succ
+cdol_suspicion.0102 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_suspicion.0102.t
+	desc = cdol_suspicion.0102.desc
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = flirtation_left
+	}
+	right_portrait = {
+		character = scope:lover
+		animation = disbelief
+	}
+
+	option = { # but why...?
+		name = cdol_suspicion.0102.a
+
+		ai_chance = {
+			base = 10
+			ai_value_modifier = {
+				ai_honor = 1
+			}
+			modifier = {
+				has_trait = deceitful
+				add = 100
+			}
+			modifier = {
+				has_trait = cynical
+				add = 100
+			}
+		}
+		scope:lover = {
+			remove_relation_lover = root
+        	add_opinion = {
+				modifier = hurt_opinion
+				opinion = -30
+				target = root
+			}
+		}
+	}		
+}
+
+# Lover is kinda into you being a succ
+cdol_suspicion.0103 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_suspicion.0103.t
+	desc = cdol_suspicion.0103.desc
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = flirtation_left
+	}
+	right_portrait = {
+		character = scope:lover
+		animation = flirtation
+	}
+
+	option = { # hell yeah
+		name = cdol_suspicion.0103.a
+
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_honor = 1
+			}
+		}
+		scope:lover = {
+        	add_opinion = {
+				modifier = happy_opinion
+				opinion = 30
+				target = root
+			}
+		}
+        carn_sex_scene_effect_v2 = {
+        	PARTNER = scope:lover
+        }
+	}		
+}
+
+# 0104 - Lover also wants to be succubus (rare)
+cdol_suspicion.0104 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_suspicion.0104.t
+	desc = cdol_suspicion.0104.desc
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = flirtation_left
+	}
+	right_portrait = {
+		character = scope:lover
+		animation = flirtation
+	}
+
+	option = {
+		name = cdol_suspicion.0104.b
+
+		ai_chance = {
+			base = 100
+		}	
+	}
+
+	option = {
+		name = cdol_suspicion.0104.a
+
+		ai_chance = {
+			base = 10
+		}	
+		begin_scheme_basic_effect = {
+			SCHEME_TYPE = succubus_conversion
+			TARGET_TYPE = target_character
+			TARGET_SCOPE = scope:lover
+		}
+	}
+	#depreciated after scheme system update
+	#after = { 
+		#hidden_effect = {
+			#random_scheme = {
+				#limit = {
+					#scheme_type = succubus_conversion
+					#scheme_target = scope:lover
+				#}
+				#add_scheme_progress = 3
+			#}
+		#}
+	#}
+}
+
+# 0106 - Random courtier suspicious after unsouled (not actually fired from on_action due to scope limitations) # Doesn't work yet
+#cdol_suspicion.0106 = {
+#	type = character_event
+#	content_source = dlc_CDOL
+#	title = cdol_suspicion.0106.t
+#	desc = {
+#		desc = cdol_suspicion.0106.desc.intro
+#		first_valid = {
+#			triggered_desc = {
+#				trigger = { 
+#					has_character_flag = unsoul_incapable_performed 
+#				}
+#				desc = cdol_suspicion.0106.desc.incapable
+#			}			
+#			triggered_desc = {
+#				trigger = { 
+#					has_character_flag = unsoul_death_performed 
+#				}
+#				desc = cdol_suspicion.0106.desc.death
+#			}
+#			desc = cdol_suspicion.0106.desc.incapable
+#		}
+#		desc = cdol_suspicion.0106.desc.ending
+#	}
+#	theme = cdol_succubus
+#	left_portrait = {
+#		character = root
+#		animation = flirtation_left
+#	}
+#	right_portrait = {
+#		character = scope:unsoul_susser
+#		animation = angry
+#	}
+#	lower_center_portrait = {
+#		character = scope:unsoul_victim
+#		animation = dead
+#	}
+#
+#	option = { # Nonsense!
+#		name = cdol_suspicion.0106.a
+#		cdol_add_suspicion_or_critfail_effect = {
+#			VALUE = 10
+#		}
+#		ai_chance = {
+#			base = 200
+#			ai_value_modifier = {
+#				ai_honor = 1
+#			}
+#		}
+#		scope:unsoul_susser = {
+#        	add_opinion = {
+#				modifier = hurt_opinion
+#				opinion = -15
+#				target = root
+#			}
+#		}
+#	}
+#
+#	option = { # Maybe he just suddenly be like that
+#		name = cdol_suspicion.0106.b
+#		trigger = { 
+#			OR = { 
+#				has_trait =  
+#				has_trait = 
+#			}
+#		}
+#		cdol_remove_suspicion_effect = {
+#			VALUE = -5
+#		}
+#		ai_chance = {
+#			base = 200
+#			ai_value_modifier = {
+#				ai_honor = 1
+#			}
+#		}
+#		scope:unsoul_susser = {
+#			add_opinion = {
+#				target = root
+#				modifier = pleased_opinion
+#				opinion = 20
+#			}
+#		}
+#	}
+#
+#	option = { # Come clean - but why would you do it?
+#		name = cdol_suspicion.0106.c
+#		trigger = {
+#			OR = {
+#				has_trait = honest
+#				has_trait = trusting
+#			}
+#		}
+#		ai_chance = {
+#			base = 5
+#			ai_value_modifier = {
+#				ai_honor = 1
+#			}
+#			modifier = {
+#				has_trait = honest
+#				add = 100
+#			}
+#			modifier = {
+#				has_trait = trusting
+#				add = 100
+#			}
+#		}
+#		if = {
+#            limit = {
+#                root = {
+#                   	any_secret = { 
+#                   		not = { is_known_by = scope:actor }
+#                   		secret_type = cdol_secret_succubus
+#                   	}
+#                }
+#            }
+#        }
+#	}
+#
+#	option = { # Are you trying to deflect blame on me? Maybe it was you!
+#		name = cdol_suspicion.0106.d
+#		trigger = {
+#			OR = {
+#				has_trait = deceitful
+#				has_trait = cynical
+#				has_trait = schemer
+#			}
+#		}		
+#		cdol_add_suspicion_or_critfail_effect = { VALUE = 5 }	
+#		ai_chance = {
+#			base = 10
+#			ai_value_modifier = {
+#				ai_honor = 1
+#			}
+#			modifier = {
+#				has_trait = deceitful
+#				add = 100
+#			}
+#			modifier = {
+#				has_trait = cynical
+#				add = 100
+#			}
+#		}
+#		scope:unsoul_susser = {
+#        	add_opinion = {
+#				modifier = insulted_opinion
+#				opinion = -30
+#				target = root
+#			}
+#		}
+#	}			
+#}
+# from vanilla so whatever 
+scripted_trigger cdol_sutiably_evil_person = {
+	is_available_ai = yes
+	OR = {
+		AND = { # Either another child
+			age >= 13
+			age > root.age
+			is_adult = no
+		}
+		AND = { # Or an 'untouchable' noble adult
+			is_adult = yes
+			exists = dynasty
+			dynasty = {
+				any_dynasty_member = {
+					count >= 2
+				}
+			}
+		}
+	}
+	NOR = {
+		ai_compassion >= 0
+		ai_honor >= 0
+		has_relation_friend = root
+		has_relation_potential_friend = root
+	}
+	OR = {
+		has_trait = sadistic
+		has_trait = callous
+		has_personality_malicious_trigger = yes
+	}
+}
+# 0107 - A malicious vassal heard of the rumor of you being a sex demon and demand you sleep with them to stop them from spreading it
+cdol_suspicion.0107 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_suspicion.0107.t
+	desc = cdol_suspicion.0107.desc
+	theme = cdol_succubus
+
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:evil_vassal
+		animation = personality_callous
+	}
+
+	immediate = {
+		# scoping
+		save_scope_as = actor
+
+		random_vassal = {
+			limit = {
+				is_adult = yes
+				cdol_sutiably_evil_person = yes 
+				NOR = {
+					cdol_is_succubus_trigger = yes
+					has_trait = witch
+					any_secret = { secret_type = secret_witch }
+					has_trait = lifestyle_herbalist
+					cdol_demonology_is_demon_trigger = yes
+					has_trait = lifestyle_gardener
+					has_character_flag = outerworld_origin_courtier
+				}
+			}
+			save_scope_as = evil_vassal
+		}
+	}
+
+	cooldown = { months = 30 }
+	trigger = {
+		NOT = { has_game_rule = carn_content_consent_always } # Qualifies as dubcon.
+		cdol_has_succubus_powers_trigger = yes
+		is_available_adult = yes
+		any_vassal = { 
+			is_adult = yes
+			cdol_sutiably_evil_person = yes 
+			NOR = {
+				cdol_is_succubus_trigger = yes
+				has_trait = witch
+				any_secret = { secret_type = secret_witch }
+				has_trait = lifestyle_herbalist
+				cdol_demonology_is_demon_trigger = yes
+				has_trait = lifestyle_gardener
+				has_character_flag = outerworld_origin_courtier
+			}
+		}
+	}
+
+	option = { # If I must... (unlocks opportunity to silent said vassal)
+		name = cdol_suspicion.0107.a	
+		custom_tooltip = cdol_suspicion.0107.a.sex
+		hidden_effect = { # Carn by itself can't give out anything outside of consensual scenes - use pharaox's Carn Love Reimagined.
+			carn_sex_scene_is_dubcon_effect = yes
+			carn_sex_scene_character_is_sub_player_effect = yes
+			carn_sex_scene_character_is_giving_player_effect = yes
+			random_list = {
+				60 = {
+					carn_sex_scene_is_vaginal_effect = yes
+					carn_sex_scene_is_cum_inside_effect = yes
+				}
+				20 = {
+					carn_sex_scene_is_vaginal_effect = yes
+					carn_sex_scene_is_cum_outside_effect = yes
+				}
+				10 = {
+					carn_sex_scene_is_anal_effect = yes
+				}
+				10 = {
+					carn_sex_scene_is_oral_effect = yes
+				}
+			}
+			carn_sex_scene_effect_v2 = {
+				PARTNER = scope:evil_vassal
+			}
+		}
+
+
+		trigger_event = { 
+			id = cdol_suspicion.0108
+			delayed = yes
+		}
+	}
+
+	option = { # Fuck no
+		name = cdol_suspicion.0107.b
+		cdol_add_suspicion_or_critfail_effect = {
+			VALUE = 5
+		}	
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_honor = 2
+			}
+		}
+		scope:evil_vassal = {
+        	add_opinion = {
+				modifier = insulted_opinion
+				opinion = -30
+				target = root
+			}
+		}
+	}
+
+	option = { # Guards! There's an intruder in my chambers!
+		name = cdol_suspicion.0107.c
+		cdol_add_suspicion_or_critfail_effect = {
+			VALUE = 10
+		}	
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_honor = 1
+			}
+		}
+		scope:evil_vassal = {
+        	add_opinion = {
+				modifier = insulted_opinion
+				opinion = -100
+				target = root
+			}
+		}
+		hidden_effect = {
+			scope:evil_vassal = {
+				begin_scheme_with_agents_effect = {
+					SCHEME_TYPE = murder
+					TARGET_TYPE = target_character
+					TARGET_SCOPE = root
+					# Success.
+					AGENT_1 = agent_assassin
+					AGENT_2 = agent_assassin
+					AGENT_3 = agent_thug
+					# Speed.
+					AGENT_4 = agent_infiltrator
+					# Secrecy.
+					AGENT_5 = agent_alibi
+				}
+			}
+		}
+	}
+}
+# 0108 - Do you want to silent this pesky freak?
+cdol_suspicion.0108 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_suspicion.0108.t
+	desc = cdol_suspicion.0108.desc
+	theme = cdol_succubus
+
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:evil_vassal
+		animation = personality_callous
+	}
+
+	option = { # Unsoul (requires adequate sexual power) - Make Incapable
+		name = cdol_suspicion.0108.a
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_honor = 2
+			}
+		}
+		trigger = {
+            cdol_has_succubus_mastery_trigger = {
+                VALUE = cdol_unsoul_succubus_mastery_level
+            }
+            cdol_has_sexual_power_trigger = {
+                VALUE = cdol_unsoul_sexual_power_cost
+            }
+		}
+        cdol_lose_sexual_power_effect = {
+            VALUE = cdol_unsoul_sexual_power_cost
+        }
+        add_character_modifier = {
+            modifier = cdol_unsoul_backfire_light
+            years = 10
+        }
+        add_character_flag = { 
+            flag = unsoul_incapable_performed
+            years = 10
+        }
+        cdol_suspicion_counter_effect = {
+            VALUE = cdol_unsoul_light_succubus_suspicion
+        }
+        scope:evil_vassal = {
+            add_trait = incapable
+        }
+        cdol_on_ability_milk_production_effect = yes
+	}
+
+	option = { # Unsoul (requires adequate sexual power) - Murder 
+		name = cdol_suspicion.0108.b
+		trigger = {
+            cdol_has_succubus_mastery_trigger = {
+                VALUE = cdol_unsoul_succubus_mastery_level
+            }
+            cdol_has_sexual_power_trigger = {
+                VALUE = cdol_unsoul_sexual_power_cost
+            }
+		}
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_honor = 2
+			}
+		}
+        cdol_lose_sexual_power_effect = {
+            VALUE = cdol_unsoul_sexual_power_cost
+        }
+        add_character_modifier = {
+            modifier = cdol_unsoul_backfire_heavy
+            years = 10
+        }
+        add_character_flag = { 
+            flag = unsoul_death_performed
+            years = 10
+        }
+        add_secret = {
+            type = secret_murder
+            target = scope:evil_vassal
+        }
+        cdol_suspicion_counter_effect = {
+            VALUE = cdol_unsoul_succubus_suspicion
+        }    
+        scope:evil_vassal = {
+            death = { death_reason = death_unsoul }
+        }          
+        cdol_on_ability_milk_production_effect = yes
+	}
+
+	option = { # Good old fashioned (expedited) murder scheme
+		name = cdol_suspicion.0108.c
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_honor = 1
+			}
+			modifier = {
+				has_trait = patient
+				add = 100
+			}
+			modifier = {
+				has_trait = schemer
+				add = 50
+			}
+		}
+		begin_scheme_with_agents_effect = {
+			SCHEME_TYPE = murder
+			TARGET_TYPE = target_character
+			TARGET_SCOPE = scope:evil_vassal
+			# Success.
+			AGENT_1 = agent_assassin
+			AGENT_2 = agent_assassin
+			AGENT_3 = agent_thug
+			# Speed.
+			AGENT_4 = agent_infiltrator
+			# Secrecy.
+			AGENT_5 = agent_alibi
+		}
+	}
+
+	option = { # Not an opportune time
+		name = cdol_suspicion.0108.d
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_honor = 1
+			}
+			modifier = {
+				has_trait = craven
+				add = 100
+			}
+			modifier = {
+				has_trait = shy
+				add = 100
+			}
+		}
+	}
+
+	after = { # Depreciated after scheme system update
+		# hidden_effect = {
+			# random_scheme = {
+				# limit = {
+					# scheme_type = murder
+					# scheme_target = scope:evil_vassal
+				# }
+				# add_scheme_progress = 3
+			# }
+		# }
+	}
+}
+
+# 0109 - Your presence in the room scares a child
+cdol_suspicion.0109 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_suspicion.0109.t
+	desc = cdol_suspicion.0109.desc
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+	right_portrait = {
+		character = scope:child
+		animation = fear
+	}
+
+	cooldown = { years = 2 }
+	trigger = {
+		cdol_has_succubus_powers_trigger = yes
+		is_available_adult = yes
+		OR = {
+			any_courtier_or_guest = { 
+				age <= 6
+			}
+			any_pool_character = {
+				province = root.location
+				age <= 6
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_courtier_or_guest = { age <= 6 }
+			}
+			random_courtier_or_guest = {
+				limit = {
+					age <= 6
+				}
+				save_scope_as = child
+			}
+		}
+	}
+
+	option = { # The child is just imagining things
+		name = cdol_suspicion.0109.a
+		stress_impact = {
+			wrathful = minor_stress_impact_gain
+			vengeful = minor_stress_impact_gain
+			arbitrary = minor_stress_impact_gain
+			paranoid = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = { # Go back to your room, child.
+		name = cdol_suspicion.0109.b
+		cdol_add_suspicion_or_critfail_effect = {
+			VALUE = 5
+		}
+		stress_impact = {
+			calm = medium_stress_impact_gain
+			forgiving = medium_stress_impact_gain
+			just = medium_stress_impact_gain
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_honor = 1
+				ai_energy = 1
+			}
+		}
+		scope:child = {
+        	add_opinion = {
+				modifier = hurt_opinion
+				opinion = -25
+				target = root
+			}
+		}
+	}
+
+	option = { # Expend power to make the child shut up
+		name = cdol_suspicion.0109.c
+		trigger = {
+            cdol_has_succubus_mastery_trigger = {
+                VALUE = 10
+            }
+            cdol_has_sexual_power_trigger = {
+                VALUE = 30
+            }
+		}
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_honor = 2
+			}
+		}
+        cdol_lose_sexual_power_effect = {
+            VALUE = 30
+        }
+		cdol_remove_suspicion_effect = {
+			VALUE = -5
+		}	
+		scope:child = {
+        	add_opinion = {
+				modifier = pleased_opinion
+				opinion = 20
+				target = root
+			}
+		}			
+	}
+}
+
+# 0251 - 0300
+cdol_suspicion.0251 = { # rumor that you held a large orgy with many
+	hidden = yes
+
+	trigger = {
+		#is_ai = no
+		cdol_has_succubus_powers_trigger = yes
+		#is_adult = yes
+		var:cdol_succubus_suspicion >= { value = cdol_succubus_suspicion_threshold_light }
+	}
+	
+	immediate = {
+		send_interface_message = {
+			type = cdol_suspicion_pulse
+			title = cdol_suspicion_pulse
+			desc = cdol_suspicion_0251
+			right_icon = this
+			ROOT = {
+				add_prestige = -75
+				cdol_add_suspicion_or_critfail_effect = {
+					VALUE = 1
+				}
+			}
+		}
+	}
+}
+
+cdol_suspicion.0252 = { # rumor that you were consorting demons, or whatever.
+	hidden = yes
+
+	trigger = {
+		#is_ai = no
+		cdol_has_succubus_powers_trigger = yes
+		#is_adult = yes
+		var:cdol_succubus_suspicion >= { value = cdol_succubus_suspicion_threshold_light }
+	}
+	
+	immediate = {
+		send_interface_message = {
+			type = cdol_suspicion_pulse
+			title = cdol_suspicion_pulse
+			desc = cdol_suspicion_0252
+			right_icon = this
+			ROOT = {
+				add_prestige = -75
+				cdol_add_suspicion_or_critfail_effect = {
+					VALUE = 1
+				}
+			}
+		}
+	}
+}
+
+cdol_suspicion.0253 = { # someone that looks like you is engaging in paid services, leading to rumors that you are doing it
+	hidden = yes
+
+	trigger = {
+		#is_ai = no
+		cdol_has_succubus_powers_trigger = yes
+		#is_adult = yes
+		var:cdol_succubus_suspicion >= { value = cdol_succubus_suspicion_threshold_light }
+	}
+	
+	immediate = {
+		send_interface_message = {
+			type = cdol_suspicion_pulse
+			title = cdol_suspicion_pulse
+			desc = cdol_suspicion_0253
+			right_icon = this
+			ROOT = {
+				add_prestige = -100
+				cdol_add_suspicion_or_critfail_effect = {
+					VALUE = 2
+				}
+			}
+		}
+	}
+}
+
+cdol_suspicion.0254 = { # witchcraft accusations. because of course
+	hidden = yes
+
+	trigger = {
+		#is_ai = no
+		cdol_has_succubus_powers_trigger = yes
+		#is_adult = yes
+		var:cdol_succubus_suspicion >= { value = cdol_succubus_suspicion_threshold_light }
+		NOT = { has_trait = witch }
+	}
+	
+	immediate = {
+		send_interface_message = {
+			type = cdol_suspicion_pulse
+			title = cdol_suspicion_pulse
+			desc = cdol_suspicion_0254
+			right_icon = this
+			ROOT = {
+				add_prestige = -75
+				cdol_add_suspicion_or_critfail_effect = {
+					VALUE = 2
+				}
+			}
+		}
+	}
+}
+
+cdol_suspicion.0255 = { # word of people not coming back out after they visit your castles
+	hidden = yes
+
+	trigger = {
+		#is_ai = no
+		cdol_has_succubus_powers_trigger = yes
+		#is_adult = yes
+		var:cdol_succubus_suspicion >= { value = cdol_succubus_suspicion_threshold_light }
+	}
+	
+	immediate = {
+		send_interface_message = {
+			type = cdol_suspicion_pulse
+			title = cdol_suspicion_pulse
+			desc = cdol_suspicion_0255
+			right_icon = this
+			ROOT = {
+				cdol_add_suspicion_or_critfail_effect = {
+					VALUE = 3
+				}
+			}
+		}
+	}
+}
+
+# 0301 - 0400: Light - investigate succubus story cycle - Disabled for now.
+# cdol_suspicion.0301 = {
+	# type = character_event
+	# content_source = dlc_CDOL
+	# title = cdol_suspicion.0301.t
+	# desc = cdol_suspicion.0301.desc
+	# theme = cdol_succubus
+	# override_background = market
+	# left_portrait = {
+		# character = root
+		# animation = personality_rational
+	# }
+	# right_portrait = {
+		# character = scope:suspected_succubus
+		# animation = personality_zealous
+	# }
+# 
+	# trigger = {
+		# is_valid_for_narrow_yearly_events_adult = yes
+		# exists = house
+		# NOT = { has_character_flag = had_event_cdol_suspicion_0301 }
+		# any_ruler = {
+			# in_diplomatic_range = root 
+			# highest_held_title_tier >= tier_county # you should really only care about succubi with any modicum of influence
+			# cdol_is_succubus_trigger = yes
+			# var:cdol_succubus_suspicion >= { value = cdol_succubus_suspicion_threshold_light } 
+		# }
+	# }
+# 
+	# weight_multiplier = {
+		# base = 1
+		# modifier = {
+			# factor = 2
+			# has_trait = zealous
+		# }
+		# modifier = {
+			# factor = 2
+			# has_trait = ambitious
+		# }
+	# }
+# 
+	# immediate = {
+		# random_ruler = {
+			# limit = { 
+				# in_diplomatic_range = root 
+				# highest_held_title_tier >= tier_county # Less clutter, please.
+				# # cdol_is_succubus_trigger = yes
+				# is_female = yes
+			# }
+			# save_scope_as = suspected_succubus
+		# }
+	# }
+# 
+	# option = { # I must investigate woman posthaste!
+		# trigger = { is_landed = yes }
+		# name = cdol_suspicion.0301.a
+		# # Set up follow-up
+		# custom_tooltip = cdol_suspicion.0301.a.tt
+		# # Set up follow-up
+		# hidden_effect = {
+			# set_variable = {
+				# name = suspected_succubus_target
+				# value = scope:suspected_succubus
+			# }
+		# }
+		# create_story = story_succubus_investigation
+		# random_owned_story = {
+			# limit = {
+				# story_type = story_succubus_investigation
+			# }
+			# set_variable = {
+				# name = suspected_succubus
+				# value = scope:suspected_succubus
+			# }
+		# }
+		# stress_impact = {
+			# brave = medium_stress_impact_loss
+			# paranoid = medium_stress_impact_loss
+			# eccentric = medium_stress_impact_loss
+		# }
+		# add_prestige = medium_prestige_loss
+		# ai_chance = {
+			# base = 10
+		# }
+	# }
+	# option = { # Ridiculous. I'm not staking my reputation for this bollocks.
+		# name = cdol_suspicion.0301.b
+		# custom_tooltip = cdol_suspicion.0301.b.tt
+		# ai_chance = {
+			# base = 50
+		# }
+	# }
+	# after = {
+		# add_character_flag = had_event_cdol_suspicion_0301
+	# }
+# }
+# 
+# # 0302 - Spread slander in the lands of the suspected succubus
+# cdol_suspicion.0302 = {
+	# type = character_event
+	# content_source = dlc_CDOL
+	# title = cdol_suspicion.0302.t
+	# desc = cdol_suspicion.0302.desc
+	# theme = cdol_succubus
+	# override_background = market
+	# left_portrait = {
+		# character = root
+		# animation = personality_rational
+	# }
+	# right_portrait = {
+		# character = scope:suspected_succubus
+		# animation = personality_zealous
+	# }
+	# cooldown = { years = 5 }
+	# trigger = {
+		# is_valid_for_narrow_yearly_events_adult = yes
+		# any_ruler = {
+			# in_diplomatic_range = root 
+			# highest_held_title_tier >= tier_county # you should really only care about succubi with any modicum of influence
+			# cdol_is_succubus_trigger = yes
+		# }
+		# exists = var:suspected_succubus_target
+		# var:suspected_succubus_target = { is_available_ai_adult = yes }
+		# NOR = {
+			# has_relation_friend = var:suspected_succubus_target
+			# has_relation_lover = var:suspected_succubus_target
+			# has_relation_soulmate = var:suspected_succubus_target
+		# }
+		# NOT = {
+			# has_character_flag = had_event_cdol_suspicion_0302
+		# }
+	# }
+	# immediate = {
+		# var:suspected_succubus_target = { save_scope_as = suspected_succubus }
+	# }
+# 
+	# option = { # Do it.
+		# name = cdol_suspicion.0302.a
+		# add_prestige = major_prestige_loss
+		# scope:suspected_succubus = {
+			# add_character_modifier = hold_court_7000_unworthy_ruler
+			# if = {
+				# limit = { var:cdol_succubus_suspicion < { value = cdol_succubus_suspicion_threshold_doomsday } }
+				# custom_tooltip = {
+					# text = "suspicion_will_increase"
+    				# set_variable = {
+  						# name = cdol_succubus_suspicion
+  						# value = {
+    						# value = var:cdol_succubus_suspicion
+    						# add = 10
+  						# }
+					# }		
+				# }
+			# }
+			# else_if = {
+				# limit = { NOT = { has_variable = cdol_succubus_suspicion_critfails } }
+				# custom_tooltip = {
+					# text = "escalating_suspicion_will_increase"
+					# set_variable = { name = cdol_succubus_suspicion_critfails value = 1 }
+				# }
+			# }
+			# else = {
+				# custom_tooltip = {
+					# text = "escalating_suspicion_will_increase"
+    				# set_variable = {
+  						# name = cdol_succubus_suspicion_critfails
+  						# value = {
+    						# value = var:cdol_succubus_suspicion_critfails
+    						# add = 1
+  						# }
+					# }
+				# }
+				# if = {
+					# limit = { var:cdol_succubus_suspicion_critfails = 2 }
+					# custom_tooltip = {
+						# text = "cdol_will_be_exposed_escalated"
+					# }
+				# }
+			# }
+			# if = {
+				# limit = { var:cdol_succubus_suspicion_critfails > 2 }
+				# random_vassal = {
+					# limit = {
+						# is_adult = yes
+						# cdol_is_succubus_trigger = no
+					# }
+					# save_scope_as = exposer
+				# }
+				# add_character_flag = cdol_revealed_true_colors
+				# add_character_flag = cdol_succubus_revelation_exposed
+				# add_character_flag = is_major_revealed_succubus
+				# random_secret = {
+					# limit = { secret_type = cdol_secret_succubus }
+					# expose_secret = scope:exposer
+				# }		
+			# }
+		# }
+		# ai_chance = {
+			# base = 40
+		# }
+	# }
+# 
+	# option = { # Ridiculous. I'm not staking my reputation for this bollocks.
+		# name = cdol_suspicion.0302.b
+		# ai_chance = {
+			# base = 40
+		# }
+	# }		
+# 
+	# after = { add_character_flag = had_event_cdol_suspicion_0302 }
+# }
+# 
+# # 0303 - Pay some random bozo to dig up rumours about succubus' alleged demonic or lustful behavior
+# cdol_suspicion.0303 = {
+	# type = character_event
+	# content_source = dlc_CDOL
+	# title = cdol_suspicion.0303.t
+	# desc = cdol_suspicion.0303.desc
+	# theme = cdol_succubus
+	# override_background = market
+# 
+	# left_portrait = {
+		# character = root
+		# animation = personality_rational
+	# }
+	# right_portrait = {
+		# character = scope:suspected_succubus
+		# animation = personality_zealous
+	# }
+	# cooldown = { years = 5 }
+	# trigger = {
+		# is_valid_for_narrow_yearly_events_adult = yes
+		# any_ruler = {
+			# in_diplomatic_range = root 
+			# highest_held_title_tier >= tier_county # you should really only care about succubi with any modicum of influence
+			# cdol_is_succubus_trigger = yes
+		# }
+		# exists = var:suspected_succubus_target
+		# var:suspected_succubus_target = { is_available_ai_adult = yes }
+		# NOR = {
+			# has_relation_friend = var:suspected_succubus_target
+			# has_relation_lover = var:suspected_succubus_target
+			# has_relation_soulmate = var:suspected_succubus_target
+		# }
+		# #NOT = { This should be repeatable.
+		# #	has_character_flag = had_event_cdol_suspicion_0302
+		# #}
+	# }
+	# immediate = {
+		# var:suspected_succubus_target = { save_scope_as = suspected_succubus }
+		# scope:suspected_succubus = {
+			# random_courtier_or_guest = {
+				# limit = {
+					# is_adult = yes
+					# OR = {
+						# has_trait = disloyal
+						# has_trait = craven
+						# has_trait = deceitful
+						# has_trait = vengeful
+						# has_trait = arbitrary
+						# has_trait = fickle
+					# }
+				# }
+				# save_scope_as = snitch
+			# }
+		# }
+	# }
+# 
+	# option = { # Pay them off and see what they get back
+		# name = cdol_suspicion.0303.a
+		# pay_short_term_gold = {
+			# gold = major_gold_value
+			# target = scope:snitch
+		# }
+		# hidden_effect = { # TODO
+			# random_list = {}
+# 				
+		# }
+		# ai_chance = {
+			# base = 100
+		# }
+	# }
+# 
+	# option = { # Ridiculous
+		# name = cdol_suspicion.0303.b
+		# ai_chance = {
+			# base = 100
+		# }
+	# }		
+# }
+# 0401 - 0700: Medium
+
+# 0401 - Witch comes to seek shelter
+cdol_suspicion.0401 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_suspicion.0401.t
+	desc = cdol_suspicion.0401.desc
+	theme = cdol_succubus
+	override_background = {
+		reference = market
+	}
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+	right_portrait = {
+		character = scope:witch
+		animation = fear
+	}
+
+	cooldown = { years = 5 }
+	trigger = {
+		cdol_has_succubus_powers_trigger = yes
+		is_available_adult = yes
+		OR = {
+			any_courtier_or_guest = { is_witch_trigger = yes }
+			any_pool_character = {
+				province = root.location
+				is_witch_trigger = yes
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_courtier_or_guest = { is_witch_trigger = yes }
+			}
+			random_courtier_or_guest = {
+				limit = {
+					is_witch_trigger = yes
+				}
+				save_scope_as = witch
+			}
+		}
+	}
+
+	option = { # Sure 
+		name = cdol_suspicion.0401.a
+		add_courtier = scope:witch
+		cdol_add_suspicion_or_critfail_effect = {
+			VALUE = 5
+		}
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_honor = 1
+				ai_energy = 1
+			}
+		}
+		scope:witch = {
+        	add_opinion = {
+				modifier = grateful_opinion
+				opinion = 15
+				target = root
+			}
+			add_character_flag = sacrificial_lamb
+		}
+	}
+
+
+	option = { # I cannot 
+		name = cdol_suspicion.0401.b
+		cdol_remove_suspicion_effect = {
+			VALUE = -3
+		}
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_honor = 1
+				ai_energy = 1
+			}
+		}
+		scope:witch = {
+        	add_opinion = {
+				modifier = hurt_opinion
+				opinion = -15
+				target = root
+			}
+		}
+	}	
+
+	option = { # Doktah
+		name = cdol_suspicion.0401.c
+		trigger = {
+			scope:witch = {
+				OR = {
+					has_trait = lifestyle_herbalist
+					has_trait = lifestyle_mystic
+				}
+			}
+			can_employ_court_position_type = court_physician_court_position
+		}
+		cdol_add_suspicion_or_critfail_effect = {
+			VALUE = 8
+		}
+		scope:witch = {
+        	add_opinion = {
+				modifier = grateful_opinion
+				opinion = 30
+				target = root
+			}
+			add_character_flag = sacrificial_lamb
+		}
+		ai_chance = {
+			base = 25
+			ai_value_modifier = {
+				ai_honor = 1
+				ai_energy = 1
+			}
+		}
+	}
+
+	option = { # Rat him out to save your own butt
+		name = cdol_suspicion.0401.d
+		trigger = {
+			OR = { # has trait that can theoretically compel you to be a fuckass
+				has_trait = ambitious
+				has_trait = cynical
+				has_trait = deceitful
+				has_trait = arbitrary
+				has_trait = callous
+				has_trait = wrathful
+				has_trait = paranoid
+			}			
+		}
+		cdol_remove_suspicion_effect = {
+			VALUE = -10
+		}
+		scope:witch = {
+        	add_opinion = {
+				modifier = hurt_opinion
+				opinion = -30
+				target = root
+			}
+		}
+		imprison = {
+			target = scope:witch
+			type = house_arrest
+		}
+		ai_chance = {
+			base = 25
+			ai_value_modifier = {
+				ai_honor = 1
+				ai_energy = 1
+			}
+		}
+
+	}
+}
+# 0701 - 0900: Severe
+# 0701 - The people hear that you may be a demon and are pissed
+cdol_suspicion.0701 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_suspicion.0701.t
+	desc = cdol_suspicion.0701.desc
+	theme = cdol_succubus
+	override_background = { reference = corridor_day }
+	cooldown = { years = 2 }
+	right_portrait = {
+		character = root
+		triggered_animation = {
+			trigger = {
+				ai_boldness >= medium_positive_boldness
+			}
+			animation = anger
+		}
+		animation = fear
+	}
+	lower_left_portrait = {
+		character = scope:scapegoat
+		animation = fear
+	}
+	trigger = {
+		is_ruler = yes
+		is_available_adult = yes
+		is_landed = yes
+		capital_county.popular_opinion <= -20
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_courtier_or_guest = { 
+					OR = { 
+						has_trait = witch
+						any_secret = {
+							secret_type = secret_witch
+							is_known_by = root
+						}
+					}
+				}
+			}
+			random_courtier_or_guest = {
+				limit = {
+					OR = { 
+						has_trait = witch
+						any_secret = {
+							secret_type = secret_witch
+							is_known_by = root
+						}
+					}
+				}
+				save_scope_as = scapegoat
+			}
+		}		
+	}
+
+	option = { # Disperse the crowd
+		name = cdol_suspicion.0701.a
+		cdol_add_suspicion_or_critfail_effect = {
+			VALUE = 3
+		}
+		add_character_modifier = hunt_witch_suspicion_modifier
+	}
+
+	option = { # Give alms to the peasants to sate them
+		name = cdol_suspicion.0701.b
+		add_character_modifier = extreme_tax_rebates_modifier
+		root.capital_province = { add_province_modifier = stewardship_tax_exemption_modifier }
+		cdol_remove_suspicion_effect = {
+			VALUE = -3
+		}
+	}
+
+	option = { # Make arrests
+		name = cdol_suspicion.0701.c
+		trigger = { 
+			OR = {
+				dread = high_dread 
+				has_trait = wrathful
+				has_trait = vengeful
+			}
+		}
+		add_character_modifier = hunt_witch_suspicion_modifier
+		add_character_modifier = cdol_unjust_conduct_modifier
+		cdol_add_suspicion_or_critfail_effect = {
+			VALUE = 8
+		}
+	}
+
+	option = { # Sacrifice a witch scapegoat
+		name = cdol_suspicion.0701.d
+		trigger = {
+			any_courtier_or_guest = { 
+				OR = { 
+					has_trait = witch
+					any_secret = {
+						secret_type = secret_witch
+						is_known_by = root
+					}
+				}
+			}
+		}
+		cdol_remove_suspicion_effect = {
+			VALUE = -10
+		}
+		scope:scapegoat = {
+			death = { death_reason = death_burned_by_mob }
+		}
+	}
+
+	option = { # Flee from the city (for especially cowardly types)
+		name = cdol_suspicion.0701.e
+		add_character_modifier = hunt_witch_suspicion_modifier
+		cdol_add_suspicion_or_critfail_effect = {
+			VALUE = 5
+		}
+	}
+}
+
+# 0702 - The people hear that you may be a demon and are pissed - Worse
+cdol_suspicion.0702 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_suspicion.0702.t
+	desc = cdol_suspicion.0702.desc
+	theme = cdol_succubus
+	override_background = { reference = corridor_day }
+	cooldown = { years = 2 }
+	right_portrait = {
+		character = root
+		triggered_animation = {
+			trigger = {
+				ai_boldness >= medium_positive_boldness
+			}
+			animation = anger
+		}
+		animation = fear
+	}
+	lower_left_portrait = {
+		character = scope:scapegoat
+		animation = fear
+	}
+	trigger = {
+		is_ruler = yes
+		is_available_adult = yes
+		is_landed = yes
+		capital_county.popular_opinion <= -50
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_courtier_or_guest = { 
+					OR = { 
+						has_trait = witch
+						any_secret = {
+							secret_type = secret_witch
+							is_known_by = root
+						}
+					}
+				}
+			}
+			random_courtier_or_guest = {
+				limit = {
+					OR = { 
+						has_trait = witch
+						any_secret = {
+							secret_type = secret_witch
+							is_known_by = root
+						}
+					}
+				}
+				save_scope_as = scapegoat
+			}
+		}		
+	}
+
+	option = { # Disperse the crowd
+		name = cdol_suspicion.0702.a
+		cdol_add_suspicion_or_critfail_effect = {
+			VALUE = 5
+		}
+		add_character_modifier = hunt_witch_suspicion_modifier
+	}
+
+	option = { # Give alms to the peasants to sate them
+		name = cdol_suspicion.0702.b
+		add_character_modifier = extreme_tax_rebates_modifier
+		root.capital_province = { add_province_modifier = stewardship_tax_exemption_modifier }
+		cdol_remove_suspicion_effect = {
+			VALUE = -4
+		}
+	}
+
+	option = { # Make arrests
+		name = cdol_suspicion.0702.c
+		trigger = { 
+			OR = {
+				dread = high_dread 
+				has_trait = wrathful
+				has_trait = vengeful
+			}
+		}
+		add_character_modifier = hunt_witch_suspicion_modifier
+		add_character_modifier = cdol_unjust_conduct_modifier
+		cdol_add_suspicion_or_critfail_effect = {
+			VALUE = 12
+		}
+	}
+
+	option = { # Sacrifice a witch scapegoat
+		name = cdol_suspicion.0702.d
+		trigger = {
+			any_courtier_or_guest = { 
+				OR = { 
+					has_trait = witch
+					any_secret = {
+						secret_type = secret_witch
+						is_known_by = root
+					}
+				}
+			}
+		}
+		cdol_remove_suspicion_effect = {
+			VALUE = -8
+		}
+		scope:scapegoat = {
+			death = { death_reason = death_burned_by_mob }
+		}
+	}
+
+	option = { # Flee from the city (for especially cowardly types)
+		name = cdol_suspicion.0702.e
+		add_character_modifier = hunt_witch_suspicion_modifier
+		cdol_add_suspicion_or_critfail_effect = {
+			VALUE = 10
+		}
+	}
+}
+# 0901 - 0999: Apocalyptic
+scripted_trigger cdol_valid_zealot_trigger = {
+	ai_boldness >= medium_positive_boldness
+	ai_zeal >= low_positive_boldness
+	learning >= medium_skill_rating
+}
+# 0901: a zealot accuses you of "wickedness"
+cdol_suspicion.0901 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_suspicion.0901.t
+	desc = cdol_suspicion.0901.desc
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		triggered_animation = {
+			trigger = {
+				ai_boldness >= medium_positive_boldness
+			}
+			animation = anger
+		}
+		animation = fear
+	}
+	right_portrait = {
+		character = scope:accuser
+		animation = rage
+	}
+
+	cooldown = { years = 5 }
+	trigger = {
+		cdol_has_succubus_powers_trigger = yes
+		is_available_adult = yes
+		OR = {
+			any_courtier_or_guest = { 
+				cdol_valid_zealot_trigger = yes 
+				NOR = {
+					cdol_is_succubus_trigger = yes
+					has_trait = witch
+					any_secret = { secret_type = secret_witch }
+					has_trait = lifestyle_herbalist
+					has_trait = lifestyle_gardener
+					has_character_flag = outerworld_origin_courtier
+					cdol_demonology_is_demon_trigger = yes
+				}
+			}
+			any_pool_character = {
+				province = root.location
+				cdol_valid_zealot_trigger = yes
+				NOR = {
+					cdol_is_succubus_trigger = yes
+					has_trait = witch
+					any_secret = { secret_type = secret_witch }
+					has_trait = lifestyle_herbalist
+					has_trait = lifestyle_gardener
+					has_character_flag = outerworld_origin_courtier
+					cdol_demonology_is_demon_trigger = yes
+				}
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_courtier_or_guest = { 
+					cdol_valid_zealot_trigger = yes 
+					NOR = {
+						cdol_is_succubus_trigger = yes
+						has_trait = witch
+						any_secret = { secret_type = secret_witch }
+						has_trait = lifestyle_herbalist
+						has_trait = lifestyle_gardener
+						has_character_flag = outerworld_origin_courtier
+						cdol_demonology_is_demon_trigger = yes
+					}
+				}
+			}
+			random_courtier_or_guest = {
+				limit = {
+					cdol_valid_zealot_trigger = yes
+					NOR = {
+						cdol_is_succubus_trigger = yes
+						has_trait = witch
+						any_secret = { secret_type = secret_witch }
+						has_trait = lifestyle_herbalist
+						has_trait = lifestyle_gardener
+						has_character_flag = outerworld_origin_courtier
+						cdol_demonology_is_demon_trigger = yes
+					}
+				}
+				save_scope_as = accuser
+			}
+		}
+	}
+
+	option = { # I'm not a succubus, what are you talking about?
+		name = cdol_suspicion.0901.a
+		duel = {
+			skill = diplomacy
+			target = scope:accuser
+			# Success.
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.5
+					min = -49
+				}
+				send_interface_toast = {
+					title = cdol_suspicion.0901.a.win
+					left_icon = root
+					right_icon = scope:accuser
+					add_piety = medium_prestige_gain
+				}
+				scope:accuser = {
+        			add_opinion = {
+						modifier = hurt_opinion
+						opinion = -15
+						target = root
+					}
+				}
+			}
+			# Failure.
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -3.5
+					min = -49
+				}
+				send_interface_toast = {
+					title = cdol_suspicion.0901.a.lose
+					left_icon = root
+					right_icon = scope:accuser
+					add_stress = minor_stress_gain
+				}
+				add_character_modifier = cdol_unjust_conduct_modifier
+				cdol_add_suspicion_or_critfail_effect = {
+					VALUE = 10
+				}
+			}
+		}
+		stress_impact = {
+			craven = medium_stress_impact_gain
+			honest = minor_stress_impact_gain
+			shy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_honor = 1
+				ai_energy = 1
+			}
+		}
+	}
+
+	option = { # Threaten him to silent
+		name = cdol_suspicion.0901.b
+		duel = {
+			skill = intrigue
+			target = scope:accuser
+			# Success.
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.5
+					min = -49
+				}
+				send_interface_toast = {
+					title = cdol_suspicion.0901.b.win
+					left_icon = root
+					right_icon = scope:accuser
+					add_piety = medium_piety_gain
+				}
+				scope:accuser = {
+        			add_opinion = {
+						modifier = hurt_opinion
+						opinion = -15
+						target = root
+					}
+				}			
+			}
+			# Failure.
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -3.5
+					min = -49
+				}
+				send_interface_toast = {
+					title = cdol_suspicion.0901.b.lose
+					left_icon = root
+					right_icon = scope:accuser
+					add_stress = minor_stress_gain
+				}
+				add_character_modifier = cdol_unjust_conduct_modifier
+				cdol_add_suspicion_or_critfail_effect = {
+					VALUE = 10
+				}
+			}
+		}
+		stress_impact = {
+			just = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_honor = 1
+				ai_energy = 1
+			}
+		}
+	}
+
+	option = { # Debate theological points
+		name = cdol_suspicion.0901.c
+		duel = {
+			skill = learning
+			target = scope:accuser
+			# Success.
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.5
+					min = -49
+				}
+				send_interface_toast = {
+					title = cdol_suspicion.0901.c.win
+					left_icon = root
+					right_icon = scope:accuser
+					add_piety = medium_piety_gain
+				}
+				scope:accuser = {
+        			add_opinion = {
+						modifier = hurt_opinion
+						opinion = -15
+						target = root
+					}
+				}
+			}
+			# Failure.
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -3.5
+					min = -49
+				}
+				send_interface_toast = {
+					title = cdol_suspicion.0901.c.lose
+					left_icon = root
+					right_icon = scope:accuser
+					add_stress = minor_stress_gain
+				}
+				add_character_modifier = cdol_unjust_conduct_modifier
+				cdol_add_suspicion_or_critfail_effect = {
+					VALUE = 10
+				}
+			}
+		}
+		stress_impact = {
+			just = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_honor = 1
+				ai_energy = 1
+			}
+		}
+	}
+
+	option = { # To the gallows!
+		name = cdol_suspicion.0901.d
+		trigger = { dread = high_dread }
+		add_character_modifier = cdol_unjust_conduct_modifier
+		cdol_add_suspicion_or_critfail_effect = {
+			VALUE = 5
+		}	
+		scope:accuser = {
+        	add_opinion = {
+				modifier = hurt_opinion
+				opinion = -50
+				target = root
+			}
+		}			
+		stress_impact = {
+			just = medium_stress_impact_gain
+		}
+		imprison = {
+			target = scope:accuser
+		}
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_honor = 0.5
+				ai_energy = 0.5
+			}
+		}
+	}
+
+	option = { # I concede...
+		name = cdol_suspicion.0901.e
+		cdol_add_suspicion_or_critfail_effect = {
+			VALUE = 10
+		}		
+		stress_impact = {
+			just = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 1
+			ai_value_modifier = {
+				ai_honor = 0.5
+				ai_energy = 0.5
+			}
+		}
+	}
+}
+
+# 1000-1020 - Demon Huntress chain (I'll get back to this one day I promise)
+## 1000 - Feminine Charm
+cdol_suspicion.1000 = { # Pick random female noble as 'hunter'
+	type = character_event
+	title = cdol_suspicion.1000.t
+	desc = cdol_suspicion.1000.desc
+	theme = cdol_succubus
+	#trigger = {
+	#	has_global_variable = great_demon_hunt_unlocked
+	#	has_global_variable = has_demon_huntress
+	#}
+	trigger = {
+		is_ai = no # For testing.
+		has_global_variable = great_demon_hunt_unlocked
+		NOT = { has_global_variable = has_demon_huntress }
+	}
+
+	left_portrait = {
+		character = scope:demon_huntress
+		animation = personality_bold
+	}
+
+	immediate = {
+	    create_character = {
+			template = demon_huntress_character
+			location = root.location
+			faith = root.faith
+			culture = root.culture
+			dynasty = generate
+			save_scope_as = demon_huntress
+		}
+		scope:demon_huntress = { visit_court_of = root }
+		scope:demon_huntress = {
+			add_character_flag = wear_armor
+			add_character_flag = cdol_demon_huntress
+		}
+		set_global_variable = { 
+			name = has_demon_huntress 
+			days = 3650
+		}
+	}
+
+	option = {
+		trigger = {
+			cdol_has_succubus_powers_trigger = no
+		}
+		name = cdol_suspicion.1000.a
+	}
+
+	option = {
+		trigger = {
+			cdol_has_succubus_powers_trigger = yes
+		}
+		name = cdol_suspicion.1000.b
+	}
+
+	option = {
+		trigger = {
+			cdol_has_succubus_powers_trigger = yes
+			has_trait = lustful
+			OR = {
+				has_sexuality = homosexual
+				has_sexuality = bisexual
+			}
+		}
+		name = cdol_suspicion.1000.c
+	}
+}
+
+# 1021-1029 - Zealot vs suspected nearby succubus
+cdol_suspicion.1021 = { # 
+	type = character_event
+	title = cdol_suspicion.1021.t
+	desc = cdol_suspicion.1021.desc
+	theme = cdol_succubus
+
+	cooldown = { years = 20 }
+
+	left_portrait = {
+		character = scope:suspected_succ
+		animation = personality_bold
+	}
+
+	right_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+
+	trigger = {
+		#is_ai = no # For testing.
+		OR = {
+			has_trait = zealous
+			has_trait = holy_warrior
+			has_trait = faith_warrior
+			has_trait = crusader_king
+			has_trait = order_member
+			has_trait = devoted		
+			has_trait = theologian	
+		}
+		cdol_faith_has_negative_attitude_towards_succubi_trigger = yes
+		faith = {
+			NOR = {
+				trait_is_virtue = cdol_succubus
+				has_doctrine_parameter = witchcraft_accepted
+			}
+		}
+		any_ruler = {
+			in_diplomatic_range = root
+			OR = {
+				highest_held_title_tier >= tier_duchy # Counts are too inconsequential.
+				AND = {
+					highest_held_title_tier >= tier_county
+					is_ai = no
+				}
+			}
+			is_female = yes
+			NOT = { has_character_modifier = accused_of_harlotry }
+			NOT = { this = root }
+			NOT = { has_trait = cdol_succubus }
+			OR = {
+				AND = {
+					cdol_is_succubus_trigger = yes
+					NOT = { has_trait = cdol_succubus }
+					OR = {
+						AND = {
+							NOT = { has_game_rule = cdol_suspicion_never }
+							exists = var:cdol_succubus_suspicion
+							var:cdol_succubus_suspicion >= { value = cdol_succubus_suspicion_threshold_light }
+						}
+						AND = {
+							exists = var:cdol_succubus_mastery_level
+							var:cdol_succubus_mastery_level >= 20
+						}							
+					}
+				}
+				AND = {
+					OR = {
+						has_trait = lustful
+						has_trait = rakish
+						has_trait = lifestyle_prostitute
+						has_trait = lovers_pox
+					}
+					num_of_relation_lover >= 2					
+				}
+			}
+		}
+		NOR = {
+			cdol_is_succubus_trigger = yes
+			has_trait = witch
+			any_secret = { secret_type = secret_witch }
+			has_trait = lifestyle_herbalist
+			has_trait = lifestyle_gardener
+			has_character_flag = outerworld_origin_courtier
+		}
+	}
+
+	immediate = {
+		debug_log = "cdol_suspicion.1021 fired"
+		random_ruler = {
+			limit = {
+				in_diplomatic_range = root
+				OR = {
+					highest_held_title_tier >= tier_duchy # Counts are too inconsequential.
+					AND = {
+						highest_held_title_tier >= tier_county
+						is_ai = no
+					}
+				}
+				is_female = yes
+				NOT = { has_character_modifier = accused_of_harlotry }
+				NOT = { this = root }
+				NOT = { has_trait = cdol_succubus }
+				OR = {
+					AND = {
+						cdol_is_succubus_trigger = yes
+						OR = {
+							AND = {
+								NOT = { has_game_rule = cdol_suspicion_never }
+								exists = var:cdol_succubus_suspicion
+								var:cdol_succubus_suspicion >= { value = cdol_succubus_suspicion_threshold_light }
+							}
+							AND = {
+								exists = var:cdol_succubus_mastery_level
+								var:cdol_succubus_mastery_level >= 20
+							}							
+						}
+					}
+					AND = {
+						OR = {
+							has_trait = lustful
+							has_trait = rakish
+							has_trait = lifestyle_prostitute
+							has_trait = lovers_pox
+						}
+						num_of_relation_lover >= 2					
+					}
+				}
+			}
+			save_scope_as = suspected_succ
+		}
+		scope:suspected_succ.location = { save_scope_as = location }
+	}
+
+	option = {
+		name = {
+			trigger = { cdol_has_succubus_powers_trigger = no }
+			text = cdol_suspicion.1021.a
+		}
+		name = {
+			trigger = { 
+				cdol_has_succubus_powers_trigger = yes
+				NOT = { has_trait = cdol_succubus } 
+			}
+			text = cdol_suspicion.1021.a.succ
+		}	
+		name = {
+			trigger = {
+				cdol_has_succubus_powers_trigger = yes
+				OR = {
+					has_trait = ambitious
+					has_trait = cynical
+					has_trait = arrogant
+					has_trait = deceitful
+					has_trait = disloyal
+				}
+			}
+			text = cdol_suspicion.1021.a.evilsucc
+		}	
+		duel = {
+			skills = { diplomacy intrigue learning }		
+			target = scope:suspected_succ
+			50 = {		
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.5
+					min = -49
+				}
+				desc = cdol_suspicion.1021.a.success.tt
+				scope:suspected_succ = { 
+					add_character_modifier = {
+						modifier = accused_of_harlotry 
+						years = 10
+					}
+					if = {
+						limit = { cdol_is_succubus_trigger = yes }
+						cdol_add_suspicion_or_critfail_effect = { VALUE = 20 }
+					}
+					add_prestige = major_prestige_loss
+				}						
+				add_prestige = major_prestige_value
+			}
+			50 = {		
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -4.5
+					min = -49
+				}
+				add_prestige = major_prestige_loss
+				desc = cdol_suspicion.1021.a.failure.tt
+			}
+		}
+		scope:suspected_succ = {
+			add_opinion = {
+				target = root
+				modifier = accused_of_harlotry_opinion
+			}						
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = {
+		name = cdol_suspicion.1021.b
+		trigger = {
+			cdol_has_succubus_powers_trigger = yes
+			any_secret = { secret_type = cdol_secret_succubus }
+			scope:suspected_succ = { any_secret = { secret_type = cdol_secret_succubus } }
+		}
+		scope:suspected_succ = {
+			add_opinion = {
+				target = root
+				modifier = succubus_rapport_opinion
+			}			
+			random_secret = {
+				limit = {
+					NOT = { is_known_by = root }
+					secret_type = cdol_secret_succubus
+				}
+				reveal_to = root
+			}			
+		}
+		add_opinion = {
+			target = scope:suspected_succ
+			modifier = succubus_rapport_opinion
+		}	
+		random_secret = {
+			limit = {
+				NOT = { is_known_by = scope:suspected_succ }
+				secret_type = cdol_secret_succubus
+			}
+			reveal_to = scope:suspected_succ
+		}					
+		ai_chance = {
+			base = 40
+		}		
+	}
+
+	option = {
+		name = cdol_suspicion.1021.c
+		ai_chance = {
+			base = 40
+		}		
+	}
+}
+
+# 1100 - 1110 - Nature & Nurture
+# Nature & Nurture
+scripted_trigger cdol_suspicion_1100_ward_target = {
+	is_available_ai_child = yes 
+	is_female = yes
+	age < 14 
+	OR = {
+		has_sexuality = homosexual
+		has_sexuality = bisexual
+	}
+	has_relation_ward = root 
+	NOT = {
+		root = { has_strong_hook = prev } # prev = scope:ward
+	}
+	faith = root.faith
+}
+
+#scripted_trigger cdol_suspicion_1100_guardian_target = {
+#	OR = { # Basically all the "special" kind of people
+#		cdol_has_succubus_powers_trigger = yes
+#		has_character_flag = cdol_demon_huntress
+#	}
+#	age > 20
+#	OR = {
+#		has_sexuality = homosexual
+#		has_sexuality = bisexual
+#	}
+#}
+
+#cdol_suspicion.1100 = {
+#	hidden = yes
+#
+#	trigger = {
+#		is_ai = no # For testing.
+#		has_global_variable = great_demon_hunt_unlocked
+#		scope:root = {
+#			cdol_suspicion_1100_guardian_target = yes
+#		}
+#	}
+#
+#	immediate = {
+#		every_courtier = {
+#			limit = { cdol_suspicion_1100_ward_target = yes }
+#			add_to_list = cdol_suspicion_1100_ward_target
+#		}		
+#		random_in_list = { # from vanilla court event
+#			list = cdol_suspicion_1100_ward_target
+#			weight = {
+#				base = 1
+#				# Shares education focus of root
+#				modifier = {
+#					add = 10
+#					root = { save_temporary_scope_as = compare_character }
+#					has_ward_guardian_education_match_compare_character_trigger = yes # same education interest
+#				}
+#				# Has no guardian
+#				modifier = {
+#					add = 2
+#					num_of_relation_guardian = 0
+#				}
+#				# Related to root
+#				modifier = {
+#					add = 100
+#					is_close_or_extended_family_of = root
+#				}
+#				# In root court
+#				modifier = {
+#					add = 25
+#					employer = root
+#				}
+#				# Slight 'favourtism'
+#				modifier = {
+#					add = 25
+#					has_sexuality = homosexual
+#				}
+#			}
+#		}
+#		save_scope_as = ward_target
+#		root = { save_scope_as = guardian_target }
+#	}
+#
+#	trigger_event = cdol_suspicion.1101 
+#
+#}
+#
+## Test event to test character scope
+#cdol_suspicion.1101 = {
+#	type = character_event
+#	title = cdol_suspicion.1101.t
+#	desc = cdol_suspicion.1101.desc
+#	theme = cdol_succubus
+#
+#	trigger = {
+#		is_ai = no # For testing.
+#		has_global_variable = great_demon_hunt_unlocked
+#		NOT = { has_global_variable = nature_and_nurture_event }
+#	}	
+#
+#	left_portrait = {
+#		character = scope:guardian_target
+#		animation = personality_bold
+#	}
+#
+#	right_portrait = {
+#		character = scope:ward_target
+#		animation = personality_bold
+#	}		
+#
+#	immediate = {
+#		debug_log = "Characters found!"
+#	}
+#
+#	option = {
+#		name = cdol_suspicion.1101.a
+#	}
+#
+#}
+
+# I lied, there is no global suspicion after this point. It's just for other events.
+## 2500 - Succubus gives lock of hair to lover
+scripted_effect succubus_hair_gift_effect = {
+	add_to_variable_list = {
+		name = tournament_favor_offers
+		target = scope:succubus
+	}
+	if = {
+		limit = {
+			is_scheming_against = { target = scope:lover }
+		}
+		random_scheme = {
+			limit = { scheme_target_character = scope:lover }
+			save_scope_as = favor_scheme
+		}
+	}
+	custom_tooltip = cdol_suspicion.2500.favor_tt
+	custom_tooltip = cdol_suspicion.2501.favor_tt
+	show_as_tooltip = {
+		random_list = {
+			10 = {
+				show_chance = no
+				desc = tournament_favor_accepted_desc
+				custom_tooltip = tournament_events_equip_favor_tt
+				if = {
+					limit = { is_ai = yes }
+					add_opinion = {
+						target = scope:succubus
+						modifier = tournament_received_favor_opinion
+						opinion = 10
+					}
+				}
+				if = {
+					limit = { exists = scope:favor_scheme }
+					scope:favor_scheme = {
+						add_scheme_modifier = { type = tournament_favor_scheme_modifier }
+					}
+				}
+			}
+			10 = {
+				show_chance = no
+				desc = tournament_favor_rejected_desc
+				custom_tooltip = tournament_events_destroy_favor_tt
+				if = {
+					limit = { exists = scope:favor_scheme }
+					scope:favor_scheme = {
+						add_scheme_modifier = { type = tournament_favor_rejected_scheme_modifier }
+					}
+				}
+			}
+		}
+	}
+	trigger_event = {
+		id = cdol_suspicion.2501
+		days = { 3 5 }
+	}
+}
+
+cdol_suspicion.2500 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_suspicion.2500.t
+	desc = cdol_suspicion.2500.desc
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = flirtation_left
+	}
+	right_portrait = {
+		character = scope:lover
+		animation = flirtation
+	}
+
+	immediate = {
+		save_scope_as = succubus
+		every_relation = {
+			type = lover
+			add_to_temporary_list = potential_lovers
+		}
+		every_relation = {
+			type = soulmate
+			add_to_temporary_list = potential_lovers
+		}
+		random_in_list = {
+			list = potential_lovers
+			save_scope_as = lover
+		}
+	}
+
+	cooldown = { months = 120 } # Fire once in a while. It gets spammy fast.
+	trigger = {
+		cdol_has_succubus_powers_trigger = yes
+		is_available_adult = yes
+		any_relation = {
+			type = lover
+		}
+		NOT = { has_variable = recently_has_cdol_suspicion_2500 }
+	}
+
+	option = { # 1st
+		name = cdol_suspicion.2500.a
+		trigger = {
+			exists = scope:lover
+			NOT = { root = scope:lover }
+		}
+		set_variable = {
+			name = recently_has_cdol_suspicion_2500
+			years = 20
+		}
+		scope:lover = { succubus_hair_gift_effect = yes }
+		if = {
+			limit = {
+				scope:lover = {
+					is_acclaimed = yes
+				}
+				scope:lover = { is_acclaimed = yes }
+			}
+			if = {
+				limit = {
+					highest_held_title_tier >= tier_kingdom
+				}
+				scope:lover_1.accolade = {
+					add_glory = major_glory_gain
+				}
+			}
+			else_if = {
+				limit = {
+					highest_held_title_tier >= tier_county
+				}
+				scope:lover_1.accolade = {
+					add_glory = medium_glory_gain
+				}
+			}
+			else_if = {
+				limit = {
+					highest_held_title_tier >= tier_county
+				}
+				scope:lover_1.accolade = {
+					add_glory = minimal_glory_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 1.5
+				scope:lover = { is_ai = no }
+			}
+			opinion_modifier = {
+				opinion_target = scope:lover
+				multiplier = 1
+			}
+		}
+	}
+
+	option = { # Nah
+		name = cdol_suspicion.2500.b
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+cdol_suspicion.2501 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_suspicion.2501.t
+	desc = cdol_suspicion.2501.desc
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = flirtation_left
+	}
+	right_portrait = {
+		character = scope:succubus
+		animation = flirtation
+	}
+	artifact = {
+		target = scope:newly_created_artifact
+		position = lower_right_portrait
+	}
+	trigger = {
+		#DLC check.
+		#has_ep2_dlc_trigger = yes
+		
+		#Standard checks.
+		exists = scope:succubus
+		exists = scope:lover
+	}
+	override_background = {
+		reference = throne_room
+	}
+	immediate = {
+		hidden_effect = {
+			cdol_create_lock_of_hair_effect = {
+				OWNER = scope:succubus
+				RECIPIENT = scope:lover
+			}
+		}
+	}
+
+	option = { # Thank you
+		name = {
+			text = cdol_suspicion.2501.a
+		}
+		custom_tooltip = cdol_suspicion.2501.favor_tt
+		scope:succubus = {
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = tournament_favor_accepted_title
+				left_icon = scope:lover
+				right_icon = scope:newly_created_artifact
+				if = {
+					limit = {
+						scope:lover = { is_ai = yes }
+					}
+					scope:lover = {
+						add_opinion = {
+							target = scope:succubus
+							modifier = tournament_received_favor_opinion
+							opinion = 10
+						}
+					}
+				}
+				hidden_effect = {
+					if = {
+						limit = { exists = scope:favor_scheme }
+						scope:favor_scheme = { add_scheme_modifier = { type = tournament_favor_scheme_modifier } }
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			scope:newly_created_artifact = { equip_artifact_to_owner_replace = yes }
+		}
+	}	
+
+	option = { # Ew
+		name = cdol_suspicion.2501.b
+		scope:succubus = {
+			send_interface_toast = {
+				type = event_toast_effect_bad
+				title = tournament_favor_rejected_title
+				left_icon = scope:lover
+				scope:lover = { destroy_artifact = scope:newly_created_artifact }
+				hidden_effect = {
+					if = {
+						limit = { exists = scope:favor_scheme }
+						scope:favor_scheme = {
+							add_scheme_modifier = { type = tournament_favor_rejected_scheme_modifier }
+						}
+					}
+				}
+			}
+		}
+		reverse_add_opinion = {
+			target = scope:succubus
+			modifier = tournament_spurned_favor_opinion
+			opinion = -10
+		}
+	}
+}
+
+cdol_suspicion.2502 = {
+	type = character_event
+	title = cdol_suspicion.2502.t
+	desc = cdol_suspicion.2502.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = ecstasy
+
+	}
+	artifact = {
+		target = scope:succubus_cheese_artifact
+		position = lower_right_portrait
+	}
+	override_background = {
+		reference = throne_room
+	}
+	trigger = {
+		any_character_artifact = {
+			has_variable = has_succubus_cheese_artifact
+		}
+	}
+
+	immediate = {
+		random_character_artifact = {
+			limit = {
+				has_variable = has_succubus_cheese_artifact
+			}
+			save_scope_as = succubus_cheese_artifact
+		}
+	}
+
+	option = {
+		name = cdol_suspicion.2502.a
+		add_stress = scope:succubus_cheese_artifact.cdol_cheese_artifact_strength
+
+		destroy_artifact = scope:succubus_cheese_artifact
+		#if = {
+		#	limit = { cdol_is_succubus_trigger = yes }
+		#	caf_add_arousal = { VALUE = 60 }
+		#}
+		# else = {
+			# caf_add_arousal = { VALUE = 120 }
+		# }
+		hidden_effect = {
+			random_list = {
+				60 = {
+					modifier = {
+						add = scope:succubus_cheese_artifact.cdol_cheese_artifact_strength
+					}				
+				}
+				10 = {
+					add_intrigue_skill = 1
+				}
+				5 = {
+					add_intrigue_skill = 2
+				}
+			}
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = {
+		name = cdol_suspicion.2502.b
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+cdol_suspicion.2503 = {
+	type = character_event
+	title = cdol_suspicion.2503.t
+	desc = cdol_suspicion.2503.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = ecstasy
+	}
+	trigger = {
+		NOT = { has_character_flag = cdol_enriched_cheese_unlocked }
+	}
+	override_background = {
+		reference = throne_room
+	}
+	immediate = {
+		add_character_flag = cdol_enriched_cheese_unlocked
+		if = {
+			limit = { is_landed = yes }
+		 	capital_province = { add_province_modifier = cdol_famous_caseiculture_center } 
+		}
+		else = {
+			custom_tooltip = cdol_suspicion.2503.landless
+			add_character_flag = cdol_landless_enriched_cheese # So that you can establish it 
+		}
+	}
+
+	option = {
+		name = cdol_suspicion.2503.a
+		custom_tooltip = cdol_suspicion.2503.tt
+	}
+}
+
+# For the better cheese
+cdol_suspicion.2504 = {
+	type = character_event
+	title = cdol_suspicion.2502.t
+	desc = cdol_suspicion.2502.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = ecstasy
+
+	}
+	override_background = {
+		reference = throne_room
+	}
+	artifact = {
+		target = scope:succubus_cheese_artifact
+		position = lower_right_portrait
+	}
+	trigger = {
+		any_artifact = {
+			has_variable = has_enriched_succubus_cheese_artifact
+		}
+	}
+
+	immediate = {
+		random_character_artifact = {
+			limit = {
+				has_variable = has_enriched_succubus_cheese_artifact
+			}
+			save_scope_as = succubus_cheese_artifact
+		}
+	}
+
+	option = {
+		name = cdol_suspicion.2502.a
+		add_stress = scope:succubus_cheese_artifact.cdol_cheese_artifact_strength
+
+		destroy_artifact = scope:succubus_cheese_artifact
+		# Arousal Framework: higher arousal if you aren't succubus because you're not good enough to resist it
+		if = {
+			limit = { cdol_is_succubus_trigger = yes }
+			caf_add_arousal = { VALUE = 100 }
+        	cdol_gain_sexual_power_effect = {
+            	VALUE = cdol_enriched_cheese_sexual_power_regen
+        	}
+		}
+		if = {
+			limit = { cdol_is_succubus_trigger = no }
+			caf_add_arousal = { VALUE = 200 }
+		}
+
+
+		hidden_effect = {
+			random_list = {
+				60 = {
+					modifier = {
+						add = scope:succubus_cheese_artifact.cdol_cheese_artifact_strength
+					}				
+				}
+				10 = {
+					add_intrigue_skill = 2
+				}
+				7 = {
+					add_intrigue_skill = 3
+				}
+				4 = {
+					add_intrigue_skill = 4
+				}
+			}
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = {
+		name = cdol_suspicion.2502.b
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+cdol_suspicion.2505 = {
+	type = character_event
+	title = cdol_suspicion.2505.t
+	desc = cdol_suspicion.2505.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = ecstasy
+	}
+
+	artifact = {
+		target = scope:newly_created_artifact
+		position = lower_right_portrait
+	}
+
+	override_background = {
+		reference = throne_room
+	}
+
+	immediate = {
+		cdol_create_artifact_bone_throne_effect = { OWNER = root }
+		if = {
+			limit = { is_ai = no }
+			set_global_variable = cdol_achievements_11 # Cheevo tracking
+		}
+		remove_short_term_gold = 1000
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+	}
+
+	option = { # Magnifico
+		name = cdol_suspicion.2505.a
+	}
+}
+
+cdol_suspicion.2506 = {
+	type = character_event
+	title = cdol_suspicion.2506.t
+	desc = cdol_suspicion.2506.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = ecstasy
+	}
+	artifact = {
+		target = scope:used_horns
+		position = lower_right_portrait
+	}
+	override_background = {
+		reference = throne_room
+	}
+
+	immediate = {
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}	
+	}
+	option = {
+		name = cdol_suspicion.2506.a
+		destroy_artifact = scope:used_horns
+
+		cdol_create_artifact_horn_powder_effect = { OWNER = root }
+		cdol_create_artifact_horn_powder_effect = { OWNER = root }
+	}
+
+	option = {
+		name = cdol_suspicion.2506.b
+	}
+}
+
+cdol_suspicion.2507 = {
+	type = character_event
+	title = cdol_suspicion.2507.t
+	desc = cdol_suspicion.2507.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = ecstasy
+	}
+	artifact = {
+		target = scope:used_horns
+		position = lower_right_portrait
+	}
+	override_background = {
+		reference = throne_room
+	}
+
+	immediate = {
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}	
+	}
+	option = {
+		name = cdol_suspicion.2507.a
+		create_artifact_succubus_ivory_instrument_effect = { OWNER = root }
+		remove_short_term_gold = 100
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}
+		destroy_artifact = scope:used_horns
+	}
+
+	option = {
+		name = cdol_suspicion.2507.b
+	}
+}
+
+cdol_suspicion.2508 = {
+	type = character_event
+	title = cdol_suspicion.2508.t
+	desc = cdol_suspicion.2508.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = ecstasy
+	}
+	artifact = {
+		target = scope:used_horns
+		position = lower_right_portrait
+	}
+	override_background = {
+		reference = throne_room
+	}
+
+	immediate = {
+		random_character_artifact = {
+			limit = { artifact_type = cdol_succubus_horns }
+			save_scope_as = used_horns
+		}	
+	}
+	option = {
+		name = cdol_suspicion.2508.a
+		destroy_artifact = scope:used_horns
+		remove_short_term_gold = 100
+		cdol_create_dildo_effect = { OWNER = root }
+	}
+
+	option = {
+		name = cdol_suspicion.2508.b
+	}
+}
+
+cdol_suspicion.2509 = {
+	type = character_event
+	title = cdol_suspicion.2509.t
+	desc = cdol_suspicion.2509.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = ecstasy
+
+	}
+	artifact = {
+		target = scope:succubus_cheese_artifact
+		position = lower_right_portrait
+	}
+	override_background = {
+		reference = throne_room
+	}
+	trigger = {
+		any_character_artifact = {
+			has_variable = has_succubus_yogurt_artifact
+		}
+	}
+
+	immediate = {
+		random_character_artifact = {
+			limit = {
+				has_variable = has_succubus_yogurt_artifact
+			}
+			save_scope_as = succubus_cheese_artifact
+		}
+	}
+
+	option = {
+		name = cdol_suspicion.2509.a
+		add_stress = scope:succubus_cheese_artifact.cdol_cheese_artifact_strength
+
+		destroy_artifact = scope:succubus_cheese_artifact
+		#if = {
+		#	limit = { cdol_is_succubus_trigger = yes }
+		#	caf_add_arousal = { VALUE = 60 }
+		#}
+		# else = {
+			# caf_add_arousal = { VALUE = 120 }
+		# }
+		hidden_effect = {
+			random_list = {
+				60 = {
+					modifier = {
+						add = scope:succubus_cheese_artifact.cdol_cheese_artifact_strength
+					}				
+				}
+				5 = {
+					add_intrigue_skill = 1
+				}
+				1 = {
+					add_intrigue_skill = 2
+				}
+			}
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = {
+		name = cdol_suspicion.2509.b
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+cdol_suspicion.2510 = {
+	type = character_event
+	title = cdol_suspicion.2510.t
+	desc = cdol_suspicion.2510.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = ecstasy
+
+	}
+	artifact = {
+		target = scope:succubus_cheese_artifact
+		position = lower_right_portrait
+	}
+	override_background = {
+		reference = throne_room
+	}
+	trigger = {
+		any_character_artifact = {
+			has_variable = has_succubus_icecream_artifact
+		}
+	}
+
+	immediate = {
+		random_character_artifact = {
+			limit = {
+				has_variable = has_succubus_icecream_artifact
+			}
+			save_scope_as = succubus_cheese_artifact
+		}
+	}
+
+	option = {
+		name = cdol_suspicion.2510.a
+		add_stress = scope:succubus_cheese_artifact.cdol_cheese_artifact_strength
+
+		destroy_artifact = scope:succubus_cheese_artifact
+		#if = {
+		#	limit = { cdol_is_succubus_trigger = yes }
+		#	caf_add_arousal = { VALUE = 60 }
+		#}
+		# else = {
+			# caf_add_arousal = { VALUE = 120 }
+		# }
+		hidden_effect = {
+			random_list = {
+				60 = {
+					modifier = {
+						add = scope:succubus_cheese_artifact.cdol_cheese_artifact_strength
+					}				
+				}
+				5 = {
+					add_intrigue_skill = 1
+				}
+				1 = {
+					add_intrigue_skill = 2
+				}
+			}
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = {
+		name = cdol_suspicion.2510.b
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+cdol_suspicion.2511 = {
+	type = character_event
+	title = cdol_suspicion.2511.t
+	desc = cdol_suspicion.2511.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = ecstasy
+
+	}
+	artifact = {
+		target = scope:succubus_cheese_artifact
+		position = lower_right_portrait
+	}
+	override_background = {
+		reference = throne_room
+	}
+	trigger = {
+		any_character_artifact = {
+			has_variable = has_succubus_kumis_artifact
+		}
+	}
+
+	immediate = {
+		random_character_artifact = {
+			limit = {
+				has_variable = has_succubus_kumis_artifact
+			}
+			save_scope_as = succubus_cheese_artifact
+		}
+	}
+
+	option = {
+		name = cdol_suspicion.2511.a
+		add_stress = scope:succubus_cheese_artifact.cdol_cheese_artifact_strength
+
+		destroy_artifact = scope:succubus_cheese_artifact
+		#if = {
+		#	limit = { cdol_is_succubus_trigger = yes }
+		#	caf_add_arousal = { VALUE = 60 }
+		#}
+		# else = {
+			# caf_add_arousal = { VALUE = 120 }
+		# }
+		hidden_effect = {
+			random_list = {
+				60 = {
+					modifier = {
+						add = scope:succubus_cheese_artifact.cdol_cheese_artifact_strength
+					}				
+				}
+				5 = {
+					add_intrigue_skill = 1
+				}
+				1 = {
+					add_intrigue_skill = 2
+				}
+			}
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = {
+		name = cdol_suspicion.2511.b
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+
+# 2600- Reprecussions of owning a succubus artifact for non-succubi
+# 2600 - Become lustful
+cdol_suspicion.2600 = {
+	type = character_event
+	title = cdol_suspicion.2600.t
+	desc = cdol_suspicion.2600.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = {
+		NOT = { has_trait = lustful }
+	}
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_trait = lustful }
+			}
+			carn_create_personality_replacement_effect = { NEW_TRAIT = lustful }
+			carn_resolve_personality_replacement_effect = yes
+		}
+	}
+	option = {
+		name = cdol_suspicion.2600.a
+	}	
+}
+
+# 2601: Stress/Arousal
+cdol_suspicion.2601 = {
+	type = character_event
+	title = cdol_suspicion.2601.t
+	desc = cdol_suspicion.2601.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	immediate = {
+		add_stress = {
+			value = minor_stress_impact_loss 	
+			multiply = -1
+			if = {
+				limit = { has_trait = chaste }
+				multiply = 0.5
+			}
+		}
+		caf_add_arousal = { VALUE = 40 }
+	}	
+
+	option = {
+		name = cdol_suspicion.2601.a
+	}	
+}
+
+# 2602 - Rare chance of being so corrupted it turns you into a succubus.
+cdol_suspicion.2602 = {
+	type = character_event
+	title = cdol_suspicion.2602.t
+	desc = cdol_suspicion.2602.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = { 
+		is_female = yes 
+		trigger_if = {
+			limit = { has_game_rule = dol_ntls_succubus_exclusivity_enabled }
+			dol_ntls_is_fox_spirit_trigger = no
+		}
+	}
+	immediate = {
+		trigger_event = { # Just to initialise the numbers so that the AI can start stacking mastery too.
+			id = cdol_start_scenario.9999
+		}
+		add_character_flag = cdol_has_succubus_ancestry
+		trigger_event = cdol_transformation.0001
+	}	
+
+	option = {
+		name = cdol_suspicion.2602.a
+	}	
+}
+
+# 2603 - Hallucination of having sex with a succubus
+cdol_suspicion.2603 = {
+	type = character_event
+	title = cdol_suspicion.2603.t
+	desc = cdol_suspicion.2603.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = { 
+		is_female = yes 
+		any_artifact = {
+			artifact_type = cdol_dildo
+		}
+	}
+	immediate = {
+		if = {
+			limit = { NOT = { exists = var:futa_succubus_sex_count } }
+    		set_variable = { # Keep track of number of times human woman had sex with futa succubus
+  				name = futa_succubus_sex_count
+  				value = 1
+			}
+		}
+		else = {
+    		set_variable = { # Keep track of number of times human woman had sex with futa succubus
+  				name = futa_succubus_sex_count
+  				value = {
+    				value = var:futa_succubus_sex_count
+    				add = 1
+  				}
+			}
+		}
+		random_list = {
+			10 = {
+				trigger = {
+					var:futa_succubus_sex_count >= 5
+					cdol_is_succubus_trigger = no
+					is_ai = yes
+					trigger_if = {
+						limit = { has_game_rule = dol_ntls_succubus_exclusivity_enabled }
+						dol_ntls_is_fox_spirit_trigger = no
+					}
+				}
+				custom_tooltip = cdol_suspicion_2603_transform.tt
+				trigger_event = cdol_transformation.0001
+				trigger_event = { # Just to initialise the numbers so that the AI can start stacking mastery too.
+					id = cdol_start_scenario.9999
+				}
+				remove_variable = futa_succubus_sex_count
+			}
+			50 = {}
+		}
+	}	
+
+	option = {
+		name = cdol_suspicion.2603.a
+		add_stress = {
+			value = minor_stress_impact_loss 	
+			if = {
+				limit = { has_trait = chaste }
+				multiply = -1
+			}
+		}
+	}	
+}
+
+# 2604 - Deviant
+cdol_suspicion.2604 = {
+	type = character_event
+	title = cdol_suspicion.2604.t
+	desc = cdol_suspicion.2604.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	immediate = {
+		if = {
+			limit = { NOT = { has_trait = deviant } }
+			add_trait = deviant
+		}
+		carn_add_random_fetish_effect = yes
+	}	
+
+	option = {
+		name = cdol_suspicion.2604.a
+	}	
+}
+
+# 2605 - Lactation
+cdol_suspicion.2605 = {
+	type = character_event
+	title = cdol_suspicion.2605.t
+	desc = cdol_suspicion.2605.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = { 
+		is_female = yes 
+		carn_can_lactate_trigger = yes
+	}
+	immediate = {
+		carn_create_milk_production_change_effect = yes
+		carn_change_milk_production_effect = {
+			VALUE = 200
+		}
+		carn_resolve_milk_production_change_effect = {
+			SEND_NOTIFICATION = yes
+		}
+	}	
+
+	option = {
+		name = cdol_suspicion.2605.a
+	}	
+}
+
+# 2606 - Rakish
+cdol_suspicion.2606 = {
+	type = character_event
+	title = cdol_suspicion.2606.t
+	desc = cdol_suspicion.2606.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = { NOT = { has_trait = rakish } }
+	immediate = {
+		add_trait = rakish
+		rakish_brothel_night_effect = yes # Stress reduction is included in this effect.
+	}	
+
+	option = {
+		name = cdol_suspicion.2606.a
+	}	
+}
+
+# 2607 - Possessed by the ghost of intrusive thoughts
+cdol_suspicion.2607 = {
+	type = character_event
+	title = cdol_suspicion.2607.t
+	desc = cdol_suspicion.2607.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	cooldown = { years = 10 }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = { NOT = { has_character_flag = possessed_by_succubus_artifact } }
+	immediate = {
+		add_trait = possessed_1
+		add_character_flag = possessed_by_succubus_artifact
+	}	
+
+	option = {
+		custom_tooltip = cdol_suspicion_2607_possessed.tt
+		name = cdol_suspicion.2607.a
+	}	
+}
+
+# 2608 - Courtier behaves inappropriately with one of the relics
+cdol_suspicion.2608 = {
+	type = character_event
+	title = cdol_suspicion.2608.t
+	desc = cdol_suspicion.2608.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	cooldown = { years = 5 }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:offending_courtier
+		animation = ecstasy	
+	}
+	artifact = {
+		target = scope:offended_artifact
+		position = lower_center_portrait
+	}
+	trigger = {
+		any_courtier_or_guest = { 
+			is_adult = yes
+			NOT = { has_trait = chaste }
+			NOT = { has_trait = devoted }
+		}
+		any_character_artifact = {
+			#limit = {
+				OR = {
+					artifact_type = cdol_succubus_horns
+					artifact_type = cdol_succubus_lock_hair
+					artifact_type = cdol_succubus_horn_throne
+					artifact_type = cdol_miscellaneous
+					artifact_type = cdol_dildo
+					# artifact_type = cdol_succubus_genealogy_book
+				}
+			#}
+		}
+	}
+
+	immediate = {
+		random_courtier_or_guest = { 
+			limit = {
+				is_adult = yes 
+				NOT = { has_trait = chaste }
+				NOT = { has_trait = devoted }
+			}
+			save_scope_as = offending_courtier
+		}
+		random_character_artifact = {
+			limit = {
+				OR = {
+					artifact_type = cdol_succubus_horns
+					artifact_type = cdol_succubus_lock_hair
+					artifact_type = cdol_succubus_horn_throne
+					artifact_type = cdol_miscellaneous
+					artifact_type = cdol_dildo
+					# artifact_type = cdol_succubus_genealogy_book
+				}
+			}
+			save_scope_as = offended_artifact
+		}
+	}	
+
+	option = { # Tell them off
+		name = cdol_suspicion.2608.a
+		scope:offending_courtier = {
+        	add_opinion = {
+				modifier = hurt_opinion
+				opinion = -20
+				target = root
+			}
+		}
+		ai_chance = {
+			base = 100
+		}
+	}	
+
+	option = { # Let them have their way with the thing. Gross.
+		name = cdol_suspicion.2608.b
+		scope:offended_artifact = { add_durability = -15 }
+		scope:offending_courtier = {
+        	add_opinion = {
+				modifier = grateful_opinion
+				opinion = 15
+				target = root
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}	
+}
+
+# 2609 - Courtier tries to steal one of the wacko things
+cdol_suspicion.2609 = {
+	type = character_event
+	title = cdol_suspicion.2609.t
+	desc = cdol_suspicion.2609.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	cooldown = { years = 5 }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:offending_courtier
+		animation = ecstasy	
+	}
+	artifact = {
+		target = scope:offended_artifact
+		position = lower_center_portrait
+	}
+	trigger = {
+		any_courtier_or_guest = { 
+			is_adult = yes
+			NOT = { has_trait = honest }
+		}
+		any_character_artifact = {
+			#limit = {
+				OR = {
+					artifact_type = cdol_succubus_horns
+					artifact_type = cdol_succubus_lock_hair
+					artifact_type = cdol_succubus_horn_throne
+					artifact_type = cdol_miscellaneous
+					artifact_type = cdol_dildo
+					# artifact_type = cdol_succubus_genealogy_book
+				}
+			#}
+		}
+	}
+
+	immediate = {
+		random_courtier_or_guest = { 
+			limit = {
+				is_adult = yes 
+				NOT = { has_trait = honest }
+			}
+			save_scope_as = offending_courtier
+		}
+		random_character_artifact = {
+			limit = {
+				OR = {
+					artifact_type = cdol_succubus_horns
+					artifact_type = cdol_succubus_lock_hair
+					artifact_type = cdol_succubus_horn_throne
+					artifact_type = cdol_miscellaneous
+					artifact_type = cdol_dildo
+					# artifact_type = cdol_succubus_genealogy_book
+				}
+			}
+			save_scope_as = offended_artifact
+		}
+	}	
+
+	option = { # Begone, thief!
+		name = cdol_suspicion.2609.a
+		scope:offending_courtier = {
+        	add_opinion = {
+				modifier = hurt_opinion
+				opinion = -50
+				target = root
+			}
+		}
+		ai_chance = {
+			base = 100
+		}
+	}	
+
+	option = { # You may have the artifact.
+		name = cdol_suspicion.2609.b
+		scope:offended_artifact = { 
+			add_durability = -10
+			set_owner = scope:offending_courtier
+		}
+		scope:offending_courtier = {
+        	add_opinion = {
+				modifier = grateful_opinion
+				opinion = 25
+				target = root
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}	
+
+	option = {
+		name = cdol_suspicion.2609.c
+		trigger = {
+			OR = {
+				has_trait = wrathful
+				has_trait = sadistic
+				has_trait = torturer
+			}
+		}
+		scope:offending_courtier = {
+        	add_opinion = {
+				modifier = hurt_opinion
+				opinion = -70
+				target = root
+			}
+		}
+		imprison = {
+			target = scope:offending_courtier
+			type = house_arrest
+		}
+		ai_chance = {
+			base = 500
+		}
+	}
+}
+
+# 2610 - Intrusive thoughts calling for possessed 
+cdol_suspicion.2610 = {
+	type = character_event
+	title = cdol_suspicion.2610.t
+	desc = cdol_suspicion.2610.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	cooldown = { years = 5 }
+	trigger = { has_character_flag = possessed_by_succubus_artifact }
+	immediate = {
+
+	}	
+
+	option = { # Fight your demons
+		duel = {
+			skills = { diplomacy intrigue }
+			value = high_skill_rating
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.5
+					min = -49
+				}
+
+				modifier = {
+					factor = 1.5
+					has_trait = chaste
+				}
+				min = 10
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = cdol_suspicion_possessed_good.tt
+					left_icon = root
+					add_stress = minor_stress_gain
+				}
+			}
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -3.5
+					min = -49
+				}
+				modifier = {
+					factor = 1.25
+					has_trait = eccentric
+				}
+				modifier = {
+					factor = 1.25
+					has_trait = lustful
+				}
+				min = 10
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = cdol_suspicion_possessed_bad.tt
+					left_icon = root
+					add_prestige = -150
+					add_piety = minor_piety_loss
+				}
+			}
+		}
+		name = cdol_suspicion.2610.a
+		ai_chance = {
+			base = 100
+		}
+	}	
+
+	option = { # Succumb to intrusive thoughts
+		send_interface_toast = {
+			type = event_toast_effect_bad
+			title = cdol_suspicion_possessed_bad.tt
+			left_icon = root
+			add_prestige = -75
+			add_piety = minor_piety_loss
+			add_stress = minor_stress_loss
+		}
+		name = cdol_suspicion.2610.b
+		ai_chance = {
+			base = 100
+		}
+	}	
+}
+
+cdol_suspicion.2611 = {
+	type = character_event
+	title = cdol_suspicion.2610.t
+	desc = cdol_suspicion.2611.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	cooldown = { years = 5 }
+	trigger = { has_character_flag = possessed_by_succubus_artifact }
+	immediate = {
+
+	}	
+
+	option = { # Fight your demons
+		duel = {
+			skills = { diplomacy intrigue }
+			value = high_skill_rating
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.5
+					min = -49
+				}
+				modifier = {
+					factor = 1.5
+					has_trait = chaste
+				}
+				min = 10
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = cdol_suspicion_possessed_good.tt
+					left_icon = root
+					add_stress = minor_stress_gain
+				}
+			}
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -3.5
+					min = -49
+				}
+				modifier = {
+					factor = 1.25
+					has_trait = eccentric
+				}
+				modifier = {
+					factor = 1.25
+					has_trait = lustful
+				}
+				min = 10
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = cdol_suspicion_possessed_bad.tt
+					left_icon = root
+					add_prestige = -300
+					add_piety = minor_piety_loss
+				}
+			}
+		}
+		name = cdol_suspicion.2610.a
+		ai_chance = {
+			base = 100
+		}
+	}	
+
+	option = { # Succumb to intrusive thoughts
+		send_interface_toast = {
+			type = event_toast_effect_bad
+			title = cdol_suspicion_possessed_bad.tt
+			left_icon = root
+			add_prestige = -150
+			add_piety = minor_piety_loss
+			add_stress = minor_stress_loss
+		}
+		name = cdol_suspicion.2610.b
+		ai_chance = {
+			base = 100
+		}
+	}	
+}
+
+cdol_suspicion.2612 = {
+	type = character_event
+	title = cdol_suspicion.2610.t
+	desc = cdol_suspicion.2612.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	cooldown = { years = 8 }
+	trigger = { has_character_flag = possessed_by_succubus_artifact }
+	immediate = {
+
+	}	
+
+	option = { # Fight your demons
+		duel = {
+			skills = { stewardship intrigue }
+			value = high_skill_rating
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.5
+					min = -49
+				}
+				modifier = {
+					add = {
+						subtract = scope:location.county.popular_opinion
+					}
+				}
+				modifier = {
+					factor = 1.5
+					has_trait = chaste
+				}
+				min = 10
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = cdol_suspicion_possessed_good.tt
+					left_icon = root
+					add_stress = minor_stress_gain
+				}
+			}
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -3.5
+					min = -49
+				}
+				modifier = {
+					factor = 1.25
+					has_trait = eccentric
+				}
+				modifier = {
+					factor = 1.25
+					has_trait = lustful
+				}
+				min = 10
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = cdol_suspicion_possessed_bad.tt
+					left_icon = root
+					add_prestige = -300
+					add_piety = minor_piety_loss
+				}
+			}
+		}
+		name = cdol_suspicion.2610.a
+		ai_chance = {
+			base = 100
+		}
+	}	
+
+	option = { # Succumb to intrusive thoughts
+		send_interface_toast = {
+			type = event_toast_effect_bad
+			title = cdol_suspicion_possessed_bad.tt
+			left_icon = root
+			add_prestige = -150
+			add_piety = minor_piety_loss
+			add_stress = minor_stress_loss
+		}
+		name = cdol_suspicion.2610.b
+		ai_chance = {
+			base = 100
+		}
+	}	
+}
+
+# 2613 - sniff the powder
+cdol_suspicion.2613 = {
+	type = character_event
+	title = cdol_suspicion.2613.t
+	desc = {
+		desc = cdol_suspicion.2613.desc
+		triggered_desc = {
+			trigger = { has_trait = cdol_dust_affliction }
+			desc = cdol_suspicion.2613.afflicted
+		}
+	}
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	cooldown = { years = 3 }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	artifact = {
+		target = scope:powder
+		position = lower_center_portrait
+	}
+	trigger = {
+		any_character_artifact = {
+			#limit = {
+				artifact_type = cdol_horn_powder
+			#}
+		}
+	}
+
+	immediate = {
+		random_character_artifact = {
+			limit = {
+				artifact_type = cdol_horn_powder
+			}
+			save_scope_as = powder
+		}
+	}	
+
+	option = { # god no
+		name = cdol_suspicion.2613.a
+
+		ai_chance = {
+			base = 100
+		}
+	}	
+
+	option = { # *sniff*
+		name = cdol_suspicion.2613.b
+		scope:powder = { add_durability = -10 }
+		custom_tooltip = cdol_dust_affliction_risk.tt
+		if = {
+			limit = { has_trait = cdol_dust_affliction }
+			add_trait_xp = {
+				trait = cdol_dust_affliction
+				value = 25
+			} 
+		}
+		hidden_effect = {
+			random_list = {
+				80 = {}
+				20 = {
+					trigger = { NOT = { has_trait = cdol_dust_affliction } }
+					add_trait = cdol_dust_affliction
+					add_trait_xp = {
+						trait = cdol_dust_affliction
+						value = 100
+					} 
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}	
+
+	option = { # consume conservatively
+		name = cdol_suspicion.2613.c
+		scope:powder = { add_durability = -5 }
+		custom_tooltip = cdol_dust_affliction_risk.tt
+		if = {
+			limit = { has_trait = cdol_dust_affliction }
+			add_trait_xp = {
+				trait = cdol_dust_affliction
+				value = 10
+			} 
+		}
+		hidden_effect = {
+			random_list = {
+				90 = {}
+				10 = {
+					trigger = { NOT = { has_trait = cdol_dust_affliction } }
+					add_trait = cdol_dust_affliction
+					add_trait_xp = {
+						trait = cdol_dust_affliction
+						value = 100
+					} 
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}	
+}
+
+# 2614 - try to cure yourself of powder sniffing
+cdol_suspicion.2614 = {
+	type = character_event
+	title = cdol_suspicion.2614.t
+	desc = cdol_suspicion.2614.desc
+
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	artifact = {
+		target = scope:powder
+		position = lower_center_portrait
+	}
+	trigger = {
+		any_character_artifact = {
+			#limit = {
+				artifact_type = cdol_horn_powder
+			#}
+		}
+		has_trait = cdol_dust_affliction		
+	}
+
+	immediate = {
+		random_character_artifact = {
+			limit = {
+				artifact_type = cdol_horn_powder
+			}
+			save_scope_as = powder
+		}
+	}	
+
+	option = { # god no
+		name = cdol_suspicion.2614.a
+
+		ai_chance = {
+			base = 100
+		}
+	}	
+
+	option = { # Let's do it
+		name = cdol_suspicion.2614.b
+		duel = {
+			skills = { stewardship learning }
+			value = monumentally_high_skill_rating
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.5
+					min = -49
+				}
+				modifier = {
+					factor = 1.5
+					has_trait = lifestyle_herbalist
+				}
+				modifier = {
+					factor = 1.5
+					has_trait = lifestyle_mystic
+				}
+				modifier = {
+					factor = 1.5
+					has_trait = witch
+				}
+				min = 10
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = cdol_dust_affliction_cure_good.tt
+					left_icon = root
+					add_stress = minor_stress_loss
+					remove_trait = cdol_dust_affliction
+				}
+			}
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -3.5
+					min = -49
+				}
+				modifier = {
+					factor = 2
+					has_trait = lustful
+				}
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = cdol_dust_affliction_cure_bad.tt
+					left_icon = root
+					add_stress = minor_stress_gain
+				}
+				min = 10
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}	
+}
+
+# non cooldown ver of 2613 for events
+cdol_suspicion.2615 = {
+	type = character_event
+	title = cdol_suspicion.2613.t
+	desc = {
+		desc = cdol_suspicion.2613.desc
+		triggered_desc = {
+			trigger = { has_trait = cdol_dust_affliction }
+			desc = cdol_suspicion.2613.afflicted
+		}
+	}
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	artifact = {
+		target = scope:powder
+		position = lower_center_portrait
+	}
+	trigger = {
+		any_character_artifact = {
+			#limit = {
+				artifact_type = cdol_horn_powder
+			#}
+		}
+	}
+
+	immediate = {
+		random_character_artifact = {
+			limit = {
+				artifact_type = cdol_horn_powder
+			}
+			save_scope_as = powder
+		}
+	}	
+
+	option = { # god no
+		name = cdol_suspicion.2613.a
+
+		ai_chance = {
+			base = 100
+		}
+	}	
+
+	option = { # *sniff*
+		name = cdol_suspicion.2613.b
+		scope:powder = { add_durability = -10 }
+		custom_tooltip = cdol_dust_affliction_risk.tt
+		if = {
+			limit = { has_trait = cdol_dust_affliction }
+			add_trait_xp = {
+				trait = cdol_dust_affliction
+				value = 25
+			} 
+		}
+		ai_chance = {
+			base = 50
+		}
+	}	
+
+	option = { # consume conservatively
+		name = cdol_suspicion.2613.c
+		scope:powder = { add_durability = -5 }
+		custom_tooltip = cdol_dust_affliction_risk.tt
+		if = {
+			limit = { has_trait = cdol_dust_affliction }
+			add_trait_xp = {
+				trait = cdol_dust_affliction
+				value = 10
+			} 
+		}
+		ai_chance = {
+			base = 50
+		}
+	}	
+}
+
+# 2616 - Buy Dust
+cdol_suspicion.2616 = {
+	type = character_event
+	title = cdol_suspicion.2616.t
+	desc = cdol_suspicion.2616.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = {
+		NOT = {
+			any_character_artifact = {
+				#limit = {
+					artifact_type = cdol_horn_powder
+				#}
+			}
+		}
+	}
+
+	immediate = {
+	}	
+
+	option = { # buy (shoddy powder)
+		name = cdol_suspicion.2616.a
+		remove_short_term_gold = major_gold_value # scaled, but should cost a lot.
+		cdol_create_artifact_horn_powder_effect = { OWNER = root }
+		hidden_effect = {
+			scope:cdol_horn_powder = { add_durability = -20	}
+		}
+		ai_chance = {
+			base = 100
+		}
+	}	
+
+	option = { # 
+		name = cdol_suspicion.2616.b
+		ai_chance = {
+			base = 50
+		}
+	}	
+}
+
+# Apple
+cdol_suspicion.2617 = { # Tick for apple for real tree
+
+	hidden = yes
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+
+	override_background = {
+		reference = throne_room
+	}
+
+	trigger = {
+		any_held_county = {
+			any_county_province = {
+				has_holding = yes
+				num_buildings > 0
+				has_special_district = yes
+				province_has_district = cdol_tree_of_knowledge_01_district
+			}
+		}				
+	}	
+
+	immediate = {
+		create_artifact = {
+			name = eden_apple_of_knowledge_artifact
+			description = eden_apple_of_knowledge_artifact_desc
+			modifier = artifact_health_gain_3_modifier
+			modifier = cdol_artifact_learning_lifestyle_xp_1_modifier
+			type = cdol_miscellaneous
+			visuals = succubus_apple
+			rarity = common
+			max_durability = 5
+			save_scope_as = newly_created_artifact
+		}				
+		scope:newly_created_artifact = {
+			flag_as_trash_artifact = yes
+			set_variable = has_succubus_eden_apple_artifact		
+			save_scope_as = eden_apple_of_knowledge_artifact
+		}	
+		send_interface_message = {
+			type = cdol_apple_of_knowledge_01
+			title = cdol_suspicion.2617.t
+			desc = cdol_suspicion.2617.desc
+			left_icon = this
+			right_icon = scope:newly_created_artifact
+			add_prestige = 50
+			add_gold = minor_gold_value
+		}
+
+		random_list = { # Additional boons
+			100 = {}
+			50 = {
+				modifier = {
+					add = 50
+					any_held_county = {
+						any_county_province = {
+							has_holding = yes
+							num_buildings > 0
+							has_special_district = yes
+							has_building = cdol_tree_of_knowledge_02
+						}
+					}	
+				}
+				modifier = {
+					add = 150
+					any_held_county = {
+						any_county_province = {
+							has_holding = yes
+							num_buildings > 0
+							has_special_district = yes
+							has_building = cdol_tree_of_knowledge_03
+						}
+					}	
+				}
+				modifier = {
+					add = 150
+					any_held_county = {
+						any_county_province = {
+							has_holding = yes
+							num_buildings > 0
+							has_special_district = yes
+							has_building = cdol_tree_of_knowledge_04
+						}
+					}	
+				}
+				create_artifact = {
+					name = eden_apple_of_knowledge_artifact
+					description = eden_apple_of_knowledge_artifact_desc
+					modifier = artifact_health_gain_3_modifier
+					modifier = cdol_artifact_learning_lifestyle_xp_1_modifier
+					type = cdol_miscellaneous
+					visuals = succubus_apple
+					rarity = common
+					max_durability = 5
+					save_scope_as = newly_created_artifact
+				}				
+				scope:newly_created_artifact = {
+					flag_as_trash_artifact = yes
+					set_variable = has_succubus_eden_apple_artifact		
+					save_scope_as = eden_apple_of_knowledge_artifact
+				}	
+				send_interface_message = {
+					type = cdol_apple_of_knowledge_01
+					title = cdol_suspicion.2617.tt
+					desc = cdol_suspicion.2617.desca
+					left_icon = this
+					right_icon = scope:newly_created_artifact
+				}
+			}
+			50 = {
+				modifier = {
+					add = -50
+					any_held_county = {
+						any_county_province = {
+							has_holding = yes
+							num_buildings > 0
+							has_special_district = yes
+							OR = {
+								has_building = cdol_tree_of_knowledge_01
+								has_building = cdol_tree_of_knowledge_02
+							}
+						}
+					}	
+				}
+				modifier = {
+					add = 0
+					any_held_county = {
+						any_county_province = {
+							has_holding = yes
+							num_buildings > 0
+							has_special_district = yes
+							has_building = cdol_tree_of_knowledge_03
+						}
+					}	
+				}
+				modifier = {
+					add = 50
+					any_held_county = {
+						any_county_province = {
+							has_holding = yes
+							num_buildings > 0
+							has_special_district = yes
+							has_building = cdol_tree_of_knowledge_04
+						}
+					}	
+				}
+				create_artifact = {
+					name = eden_apple_of_knowledge_artifact
+					description = eden_apple_of_knowledge_artifact_desc.masterwork
+					modifier = artifact_health_gain_3_modifier
+					modifier = cdol_artifact_learning_lifestyle_xp_2_modifier
+					modifier = artifact_monthly_prestige_3_modifier
+					type = cdol_miscellaneous
+					visuals = succubus_apple
+					rarity = masterwork
+					max_durability = 5
+					save_scope_as = newly_created_artifact
+				}				
+				scope:newly_created_artifact = {
+					flag_as_trash_artifact = yes
+					set_variable = has_succubus_eden_apple_artifact_masterwork		
+					save_scope_as = eden_apple_of_knowledge_artifact
+				}	
+				send_interface_message = {
+					type = cdol_apple_of_knowledge_01
+					title = cdol_suspicion.2617.tt
+					desc = cdol_suspicion.2617.descb
+					left_icon = this
+					right_icon = scope:newly_created_artifact
+				}
+			}
+			20 = {
+				modifier = {
+					add = -20
+					any_held_county = {
+						any_county_province = {
+							has_holding = yes
+							num_buildings > 0
+							has_special_district = yes
+							OR = {
+								has_building = cdol_tree_of_knowledge_01
+								has_building = cdol_tree_of_knowledge_02
+								has_building = cdol_tree_of_knowledge_03
+							}
+						}
+					}	
+				}
+				modifier = {
+					add = 0
+					any_held_county = {
+						any_county_province = {
+							has_holding = yes
+							num_buildings > 0
+							has_special_district = yes
+							has_building = cdol_tree_of_knowledge_04
+						}
+					}	
+				}
+				create_artifact = {
+					name = eden_apple_of_knowledge_artifact
+					description = eden_apple_of_knowledge_artifact_desc.famed
+					modifier = artifact_health_gain_4_modifier
+					modifier = cdol_artifact_learning_lifestyle_xp_3_modifier
+					modifier = artifact_monthly_prestige_6_modifier
+					modifier = artifact_learning_2_modifier
+					type = cdol_miscellaneous
+					visuals = succubus_apple
+					rarity = famed
+					max_durability = 10
+					save_scope_as = newly_created_artifact
+				}				
+				scope:newly_created_artifact = {
+					flag_as_trash_artifact = yes
+					set_variable = has_succubus_eden_apple_artifact_famed
+					save_scope_as = eden_apple_of_knowledge_artifact
+				}	
+				send_interface_message = {
+					type = cdol_apple_of_knowledge_01
+					title = cdol_suspicion.2617.tt
+					desc = cdol_suspicion.2617.descb
+					left_icon = this
+					right_icon = scope:newly_created_artifact
+				}
+			}
+		}
+	}
+
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			add = 0.5
+			any_held_county = {
+				any_county_province = {
+					has_holding = yes
+					num_buildings > 0
+					has_special_district = yes
+					has_building = cdol_tree_of_knowledge_02
+				}
+			}	
+		}
+		modifier = {
+			add = 0.8
+			any_held_county = {
+				any_county_province = {
+					has_holding = yes
+					num_buildings > 0
+					has_special_district = yes
+					has_building = cdol_tree_of_knowledge_03
+				}
+			}	
+		}
+		modifier = {
+			add = 1.2
+			any_held_county = {
+				any_county_province = {
+					has_holding = yes
+					num_buildings > 0
+					has_special_district = yes
+					has_building = cdol_tree_of_knowledge_04
+				}
+			}	
+		}
+	}
+}
+
+cdol_suspicion.2618 = { # Tick for apple for fake tree
+
+	hidden = yes
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+
+	override_background = {
+		reference = throne_room
+	}
+
+	trigger = {
+		any_held_county = {
+			any_county_province = {
+				has_holding = yes
+				num_buildings > 0
+				has_special_district = yes
+				has_building = cdol_fake_tree_of_knowledge_01
+			}
+		}				
+	}	
+
+	immediate = {
+		create_artifact = {
+			name = eden_apple_of_knowledge_artifact
+			description = eden_apple_of_knowledge_artifact_desc_fake
+			modifier = artifact_health_gain_2_modifier
+			type = cdol_miscellaneous
+			visuals = succubus_apple
+			rarity = common
+			save_scope_as = newly_created_artifact
+			max_durability = 5
+		}				
+		scope:newly_created_artifact = {
+			flag_as_trash_artifact = yes
+			set_variable = has_succubus_fake_eden_apple_artifact		
+			save_scope_as = eden_fake_apple_of_knowledge_artifact
+		}	
+		send_interface_message = {
+			type = cdol_apple_of_knowledge_01
+			title = cdol_suspicion.2617.t
+			desc = cdol_suspicion.2617.desc
+			left_icon = this
+			right_icon = scope:newly_created_artifact
+			add_prestige = 25
+			add_gold = {
+				value = minor_gold_value
+				multiply = 0.5
+			}
+		}
+	}
+}
+
+# Consume real apple
+cdol_suspicion.2619 = {
+	type = character_event
+	title = cdol_suspicion.2619.t
+	desc = cdol_suspicion.2619.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	left_portrait = {
+		character = root
+		animation = ecstasy
+
+	}
+	artifact = {
+		target = scope:succubus_apple_artifact
+		position = lower_right_portrait
+		trigger = { exists = scope:succubus_apple_artifact }
+	}
+	artifact = {
+		target = scope:succubus_apple_artifact_2
+		position = lower_center_portrait
+		trigger = { exists = scope:succubus_apple_artifact_2 }
+	}
+	artifact = {
+		target = scope:succubus_apple_artifact_3
+		position = lower_left_portrait
+		trigger = { exists = scope:succubus_apple_artifact_3 }
+	}
+
+	trigger = {
+		any_character_artifact = {
+			OR = {
+				has_variable = has_succubus_eden_apple_artifact			
+				has_variable = has_succubus_fake_eden_apple_artifact
+			}
+		}
+	}
+
+	immediate = {
+		random_character_artifact = {
+			limit = {
+				OR = {
+					has_variable = has_succubus_eden_apple_artifact			
+					has_variable = has_succubus_fake_eden_apple_artifact
+				}
+			}
+			save_scope_as = succubus_apple_artifact
+		}
+		if = {
+			limit = {
+				any_character_artifact = {
+					OR = {
+						has_variable = has_succubus_eden_apple_artifact			
+						has_variable = has_succubus_fake_eden_apple_artifact
+					}
+					NOT = { this = scope:succubus_apple_artifact }
+				}			
+			}
+			random_character_artifact = {
+				limit = {
+					OR = {
+						has_variable = has_succubus_eden_apple_artifact			
+						has_variable = has_succubus_fake_eden_apple_artifact
+					}
+				}
+				save_scope_as = succubus_apple_artifact_2
+			}
+		}
+		if = {
+			limit = {
+				any_character_artifact = {
+					OR = {
+						has_variable = has_succubus_eden_apple_artifact			
+						has_variable = has_succubus_fake_eden_apple_artifact
+					}
+					NOT = { this = scope:succubus_apple_artifact }
+					NOT = { this = scope:succubus_apple_artifact_2 }
+				}			
+			}
+			random_character_artifact = {
+				limit = {
+					OR = {
+						has_variable = has_succubus_eden_apple_artifact			
+						has_variable = has_succubus_fake_eden_apple_artifact
+					}
+				}
+				save_scope_as = succubus_apple_artifact_3
+			}
+		}
+	}
+
+	option = {
+		name = cdol_suspicion.2619.a
+
+		destroy_artifact = scope:succubus_apple_artifact
+		if = {
+			limit = { cdol_is_succubus_trigger = yes }
+			caf_add_arousal = { VALUE = 30 }
+		}
+		else = {
+			caf_add_arousal = { VALUE = 60 }
+		}
+		hidden_effect = {
+			random_list = {
+				93 = {		
+					modifier = {
+						add = -23
+						scope:succubus_apple_artifact = { rarity = masterwork }
+					}
+					modifier = {
+						add = -43
+						scope:succubus_apple_artifact = { rarity = famed }
+					}
+				}
+				5 = {
+					add_learning_skill = 1
+				}
+				2 = {
+					add_learning_skill = 2
+				}
+			}
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = {
+		name = cdol_suspicion.2619.b
+		trigger = {
+			exists = scope:succubus_apple_artifact_3
+		}
+		destroy_artifact = scope:succubus_apple_artifact_3
+		if = {
+			limit = { cdol_is_succubus_trigger = yes }
+			caf_add_arousal = { VALUE = 30 }
+		}
+		else = {
+			caf_add_arousal = { VALUE = 60 }
+		}
+		hidden_effect = {
+			random_list = {
+				93 = {		
+					modifier = {
+						add = -23
+						scope:succubus_apple_artifact_3 = { rarity = masterwork }
+					}
+					modifier = {
+						add = -43
+						scope:succubus_apple_artifact_3 = { rarity = famed }
+					}
+				}
+				5 = {
+					add_learning_skill = 1
+				}
+				2 = {
+					add_learning_skill = 2
+				}
+			}
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = {
+		name = cdol_suspicion.2619.c
+		trigger = {
+			exists = scope:succubus_apple_artifact_2
+		}
+		destroy_artifact = scope:succubus_apple_artifact_2
+		if = {
+			limit = { cdol_is_succubus_trigger = yes }
+			caf_add_arousal = { VALUE = 30 }
+		}
+		else = {
+			caf_add_arousal = { VALUE = 60 }
+		}
+		hidden_effect = {
+			random_list = {
+				93 = {		
+					modifier = {
+						add = -23
+						scope:succubus_apple_artifact_2 = { rarity = masterwork }
+					}
+					modifier = {
+						add = -43
+						scope:succubus_apple_artifact_2 = { rarity = famed }
+					}
+				}
+				5 = {
+					add_learning_skill = 1
+				}
+				2 = {
+					add_learning_skill = 2
+				}
+			}
+		}
+		ai_chance = {
+			base = 100
+		}
+	}	
+
+	option = {
+		name = cdol_suspicion.2619.d
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+# 2620 - Use dust (and blood?) to cure lovers pox/great pox
+cdol_suspicion.2620  = {
+	type = character_event
+	title = cdol_suspicion.2620.t
+	desc = {
+		desc = cdol_suspicion.2620.desc
+		triggered_desc = {
+			trigger = { employs_court_position = court_physician_court_position }
+			desc = cdol_suspicion.2620.physician
+		}		
+		triggered_desc = {
+			trigger = { has_trait = cdol_dust_affliction }
+			desc = cdol_suspicion.2620.afflicted
+		}
+	}
+	content_source = dlc_CDOL
+	theme = cdol_succubus
+	cooldown = { years = 20 }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	artifact = {
+		target = scope:powder
+		position = lower_center_portrait
+	}
+	right_portrait = {
+		trigger = {
+			exists = scope:physician
+			NOT = {
+				scope:physician = root
+			}
+		}
+		character = scope:physician
+		animation = personality_zealous
+	}	
+	trigger = {
+		any_character_artifact = {
+			#limit = {
+				artifact_type = cdol_horn_powder
+			#}
+		}
+		OR = {
+			has_trait = lovers_pox
+			has_trait = early_great_pox
+			has_trait = great_pox		
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { employs_court_position = court_physician_court_position }
+			court_position:court_physician_court_position = { save_scope_as = physician }
+		}	
+		random_character_artifact = {
+			limit = {
+				artifact_type = cdol_horn_powder
+			}
+			save_scope_as = powder
+		}
+	}	
+
+	option = { # god no
+		name = cdol_suspicion.2620.a
+
+		ai_chance = {
+			base = 100
+		}
+	}	
+
+	option = { # Fuck it, worth a shot
+		name = cdol_suspicion.2620.b
+		scope:powder = { add_durability = -30 }
+		if = {
+			limit = { NOT = { has_trait = cdol_dust_affliction } } 
+			custom_tooltip = cdol_dust_affliction_risk.tt
+		}
+		if = {
+			limit = { has_trait = cdol_dust_affliction }
+			add_trait_xp = {
+				trait = cdol_dust_affliction
+				value = 50
+			} 
+		}
+		if = {
+			limit = { has_trait = lovers_pox }
+			remove_trait = lovers_pox
+		}
+		if = {
+			limit = { has_trait = early_great_pox }
+			remove_trait = early_great_pox
+		}
+		if = {
+			limit = { has_trait = great_pox	 }
+			remove_trait = great_pox	
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {}
+				60 = {
+					trigger = { NOT = { has_trait = cdol_dust_affliction } }
+					add_trait = cdol_dust_affliction
+					add_trait_xp = {
+						trait = cdol_dust_affliction
+						value = 100
+					} 
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}		
+}
+
+# Sex book stuff (200)
+cdol_suspicion.2700 = {
+	type = character_event
+	title = cdol_suspicion.2700.t
+	desc = cdol_suspicion.2700.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus	
+
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	artifact = {
+		target = scope:sensual_work
+		position = lower_center_portrait
+	}
+
+	immediate = {}
+
+	option = {
+		name = cdol_suspicion.2700.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+cdol_suspicion.2701 = {
+	type = character_event
+	title = cdol_suspicion.2701.t
+	desc = cdol_suspicion.2701.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus	
+
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	artifact = {
+		target = scope:cdol_sensual_memoir
+		position = lower_center_portrait
+	}
+
+	immediate = {
+		save_scope_as = owner
+		random_character_artifact = {
+			limit = {
+				has_artifact_modifier = sensual_memoir_modifier
+			}
+			save_scope_as = cdol_sensual_memoir
+		}
+	}	
+
+	option = {
+		name = cdol_suspicion.2701.a
+		scope:cdol_sensual_memoir = {
+			set_artifact_description = cdol_sensual_memoir_desc_good
+			cdol_get_sex_event_chronicle_effect = yes
+			custom_tooltip = {
+				text = cdol_sensual_memoir_gain_random_buff_tt 
+				cdol_sensual_memoir_artifact_modifier_add_effect = yes 
+			}
+		}
+		scope:recorded_memory = {
+			set_variable = {
+				name = sensual_recorded_memory
+			}
+		}
+		ai_chance = {
+			base = 10
+		}		
+	}
+
+	option = {
+		name = cdol_suspicion.2701.b
+		duel = {
+			skills = { diplomacy learning intrigue }
+			value = high_skill_rating
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.5
+					min = -49
+				}
+				min = 10
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = cdol_suspicion.2701.b.good
+					left_icon = root
+					right_icon = scope:cdol_sensual_memoir					
+				}
+				scope:cdol_sensual_memoir = {
+					set_artifact_description = cdol_sensual_memoir_desc_excellent
+					cdol_get_sex_event_chronicle_effect = yes
+					custom_tooltip = {
+						text = cdol_sensual_memoir_gain_random_buff_buffed_tt 
+						cdol_sensual_memoir_artifact_modifier_add_buffed_effect = yes 
+					}					
+				}
+				scope:recorded_memory = {
+					set_variable = {
+						name = sensual_recorded_memory
+					}
+				}
+			}
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -3.5
+					min = -49
+				}
+				min = 10
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = cdol_suspicion.2701.b.bad
+					left_icon = root
+					right_icon = scope:cdol_sensual_memoir
+				}
+				scope:cdol_sensual_memoir = {
+					set_artifact_description = cdol_sensual_memoir_desc_bad
+					cdol_get_sex_event_chronicle_effect	= yes
+					custom_tooltip = {
+						text = cdol_sensual_memoir_no_buffs_tt 
+					}							
+				}		
+				scope:recorded_memory = {
+					set_variable = {
+						name = sensual_recorded_memory
+					}
+				}		
+			}
+		}		
+		ai_chance = {
+			base = 10
+		}		
+	}
+
+	option = {
+		name = cdol_suspicion.2701.c
+		cdol_remove_sex_event_fallback_chronicle_effect = yes
+		ai_chance = {
+			base = 10
+		}		
+	}
+
+	after = {
+		if = {
+			limit = {
+            	AND = {
+                	has_character_flag = had_sex_giving_player_vaginal_cum_inside_consensual_written
+                	has_character_flag = had_sex_receiving_player_vaginal_cum_inside_consensual_written
+                	has_character_flag = had_sex_giving_player_vaginal_cum_outside_consensual_written
+                	has_character_flag = had_sex_receiving_player_vaginal_cum_outside_consensual_written
+                	has_character_flag = had_sex_giving_player_anal_consensual_written
+                	has_character_flag = had_sex_receiving_player_anal_consensual_written
+                	has_character_flag = had_sex_giving_player_oral_consensual_written
+                	has_character_flag = had_sex_receiving_player_oral_consensual_written
+            	}
+			}
+			trigger_event = cdol_suspicion.2702 # Finale.
+		}
+	}
+}
+
+cdol_suspicion.2702 = {
+	type = character_event
+	title = cdol_suspicion.2702.t
+	desc = cdol_suspicion.2702.desc
+	content_source = dlc_CDOL
+	theme = cdol_succubus	
+
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	artifact = {
+		target = scope:cdol_sensual_memoir
+		position = lower_center_portrait
+	}
+
+	immediate = {
+		save_scope_as = owner
+		random_character_artifact = {
+			limit = {
+				has_artifact_modifier = sensual_memoir_modifier
+			}
+			save_scope_as = cdol_sensual_memoir
+		}
+	}	
+
+	option = {
+		name = cdol_suspicion.2702.a
+		scope:cdol_sensual_memoir = {
+			set_artifact_description = cdol_sensual_memoir_final_end
+			hidden_effect = {
+				remove_artifact_modifier = sensual_memoir_modifier
+				add_artifact_modifier = sensual_memoir_finished_modifier
+			}		
+			custom_tooltip = {
+				text = cdol_sensual_memoir_finished_tt
+				cdol_sensual_memoir_artifact_modifier_add_effect = yes 
+			}
+		}	
+		ai_chance = {
+			base = 10
+		}		
+	}
+
+	option = {
+		name = cdol_suspicion.2702.b
+		flavor = cdol_suspicion.2702.b.tt
+		scope:cdol_sensual_memoir = {
+			set_artifact_description = cdol_sensual_memoir_final_sequel	
+			hidden_effect = {
+				remove_artifact_modifier = sensual_memoir_modifier
+				add_artifact_modifier = sensual_memoir_finished_modifier
+			}		
+			custom_tooltip = {
+				text = cdol_sensual_memoir_finished_tt
+				cdol_sensual_memoir_artifact_modifier_add_effect = yes 
+			}				
+		}	
+		ai_chance = {
+			base = 10
+		}		
+	}
+
+	option = {
+		name = cdol_suspicion.2702.c
+		scope:cdol_sensual_memoir = {
+			set_artifact_description = cdol_sensual_memoir_final_briefdesc
+			hidden_effect = {
+				remove_artifact_modifier = sensual_memoir_modifier
+				add_artifact_modifier = sensual_memoir_finished_modifier
+			}		
+			custom_tooltip = {
+				text = cdol_sensual_memoir_finished_tt
+				cdol_sensual_memoir_artifact_modifier_add_effect = yes 
+			}
+		}	
+		ai_chance = {
+			base = 10
+		}		
+	}
+
+	after = {
+        remove_character_flag = had_sex_giving_player_vaginal_cum_inside_consensual_written
+        remove_character_flag = had_sex_receiving_player_vaginal_cum_inside_consensual_written
+        remove_character_flag = had_sex_giving_player_vaginal_cum_outside_consensual_written
+        remove_character_flag = had_sex_receiving_player_vaginal_cum_outside_consensual_written
+        remove_character_flag = had_sex_giving_player_anal_consensual_written
+        remove_character_flag = had_sex_receiving_player_anal_consensual_written
+        remove_character_flag = had_sex_giving_player_oral_consensual_written
+        remove_character_flag = had_sex_receiving_player_oral_consensual_written
+	}
+}

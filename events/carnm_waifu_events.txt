@@ -1,0 +1,341 @@
+﻿namespace = carnm_waifu_events
+
+#
+# 0001. Servant Waifu
+# 0002. Debutante Waifu
+# 0003. Knight Waifu (TBD)
+# 0004. Merchant Waifu (TBD)
+# 0005. Thief Waifu (TBD)
+# 0006. Priest Waifu (TBD)
+#
+
+#
+# 0001. Servant Waifu
+#
+
+carnm_waifu_events.0001 = {
+	type = character_event
+	title = carnm_waifu_events.0001.t
+	desc = carnm_waifu_events.0001.desc
+
+	theme = seduction
+
+	override_background = {
+		reference = corridor_night
+	}
+
+	left_portrait = {
+		character = scope:waifu
+		animation = personality_content
+	}
+
+	right_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	trigger = {
+		is_available_adult = yes
+		NOT = { has_sexuality = asexual }
+	}
+
+	weight_multiplier = {
+		base = 1
+		modifier = { #Since it creates a GOOD character we don't want the ai to get it too often
+			add = -0.9
+			is_ai = yes
+		}
+		modifier = {
+			add = 0.5
+			is_ai = no
+			has_trait = lustful
+		}
+		compare_modifier = { #Less likely to happen the older you are
+			trigger = {
+				effective_age >= 30
+			}
+			value = effective_age
+			multiplier = -0.01
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { is_landed = yes }
+			random_sub_realm_county = {
+				save_scope_as = origin
+			}
+		}
+		else = {
+			location.county = { save_scope_as = origin }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					exists = capital_province
+				}
+				capital_province = { save_scope_as = target_location }
+			}
+			else = {
+				location = { save_scope_as = target_location }
+			}
+			create_character = {
+				template = carnm_waifu_template
+				location = scope:target_location
+				random_traits_list = {
+					count = 2
+					craven = {}
+					calm = {}
+					content = {}
+					diligent = {}
+					lazy = {}
+					forgiving = {}
+					gregarious = {}
+					shy = {}
+					honest = {}
+					humble = {}
+					patient = {}
+					temperate = {}
+					trusting = {}
+					compassionate = {}
+				}
+				random_traits_list = {
+					count = 1
+					education_diplomacy_1 = {}
+					education_diplomacy_2 = {}
+					education_diplomacy_3 = {}
+					education_stewardship_1 = {}
+					education_stewardship_2 = {}
+					education_stewardship_3 = {}
+					education_intrigue_1 = {}
+					education_intrigue_2 = {}
+					education_intrigue_3 = {}
+				}
+				dynasty = none
+				faith = scope:origin.faith
+				culture = scope:origin.culture
+				save_scope_as = waifu
+			}
+			scope:waifu = {
+				carnm_set_sexuality_compatible_with_root_effect = yes
+				carnm_seed_good_congenital_traits_effect = yes
+				carnm_seed_good_dt_traits_effect = yes
+				carnm_seed_interesting_waifu_traits_effect = yes
+			}
+			add_visiting_courtier = scope:waifu
+		}
+	}
+
+	option = { # Join me!
+		name = carnm_waifu_events.0001.a
+		add_courtier = scope:waifu
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = { # Let's fuck!
+		name = carnm_waifu_events.0001.b
+		add_courtier = scope:waifu
+
+		show_as_tooltip = {
+			carn_had_sex_with_effect = {
+				CHARACTER_1 = root
+				CHARACTER_2 = scope:waifu
+				C1_PREGNANCY_CHANCE = pregnancy_chance
+				C2_PREGNANCY_CHANCE = pregnancy_chance
+				STRESS_EFFECTS = yes
+				DRAMA = yes
+			}
+		}
+		
+		carn_sex_scene_request_consensual = yes
+		carn_sex_scene_effect = {
+			PLAYER = root
+			TARGET = scope:waifu
+			STRESS_EFFECTS = yes
+			DRAMA = yes
+		}
+
+		set_relation_lover = scope:waifu
+
+		ai_chance = {
+			base = 0
+		}
+	}
+
+	option = { # Good work servant
+		name = carnm_waifu_events.0001.c
+		add_prestige = minor_prestige_gain
+		hidden_effect = {
+			scope:waifu = {
+				select_and_move_to_pool_effect = yes
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+#
+# 0002. Debutante Waifu
+#
+
+carnm_waifu_events.0002 = {
+	type = character_event
+	title = carnm_waifu_events.0002.t
+	desc = carnm_waifu_events.0002.desc
+
+	theme = seduction
+
+	override_background = {
+		reference = throne_room
+	}
+
+	left_portrait = {
+		character = scope:waifu
+		animation = flirtation
+	}
+
+	right_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	trigger = {
+		is_available_adult = yes
+		NOT = { has_sexuality = asexual }
+	}
+
+	weight_multiplier = {
+		base = 1
+		modifier = { #Since it creates a GOOD character we don't want the ai to get it too often
+			add = -0.9
+			is_ai = yes
+		}
+		modifier = {
+			add = 0.5
+			is_ai = no
+			has_trait = lustful
+		}
+		compare_modifier = { #Less likely to happen the older you are
+			trigger = {
+				effective_age >= 30
+			}
+			value = effective_age
+			multiplier = -0.01
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { is_landed = yes }
+			random_sub_realm_county = {
+				save_scope_as = origin
+			}
+		}
+		else = {
+			location.county = { save_scope_as = origin }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					exists = capital_province
+				}
+				capital_province = { save_scope_as = target_location }
+			}
+			else = {
+				location = { save_scope_as = target_location }
+			}
+			create_character = {
+				template = carnm_waifu_template
+				location = scope:target_location
+				trait = education_diplomacy_4
+				random_traits_list = {
+					count = 2
+					calm = {}
+					diligent = {}
+					forgiving = {}
+					generous = {}
+					gregarious = {}
+					honest = {}
+					arrogant = {}
+					humble = {}
+					brave = {}
+					ambitious = {}
+					content = {}
+					patient = {}
+					temperate = {}
+					trusting = {}
+					compassionate = {}
+				}
+				faith = scope:origin.faith
+				culture = scope:origin.culture
+				save_scope_as = waifu
+			}
+			scope:waifu = {
+				carnm_set_sexuality_compatible_with_root_effect = yes
+				carnm_seed_good_congenital_traits_effect = yes
+				carnm_seed_good_dt_traits_effect = yes
+				carnm_seed_interesting_waifu_traits_effect = yes
+			}
+			add_visiting_courtier = scope:waifu
+		}
+	}
+
+	option = { # Join me!
+		name = carnm_waifu_events.0002.a
+		add_courtier = scope:waifu
+		set_relation_friend = scope:waifu
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = { # Let's fuck!
+		name = carnm_waifu_events.0002.b
+		add_courtier = scope:waifu
+
+		show_as_tooltip = {
+			carn_had_sex_with_effect = {
+				CHARACTER_1 = root
+				CHARACTER_2 = scope:waifu
+				C1_PREGNANCY_CHANCE = pregnancy_chance
+				C2_PREGNANCY_CHANCE = pregnancy_chance
+				STRESS_EFFECTS = yes
+				DRAMA = yes
+			}
+		}
+		
+		carn_sex_scene_request_consensual = yes
+		carn_sex_scene_effect = {
+			PLAYER = root
+			TARGET = scope:waifu
+			STRESS_EFFECTS = yes
+			DRAMA = yes
+		}
+
+		set_relation_lover = scope:waifu
+
+		ai_chance = {
+			base = 0
+		}
+	}
+
+	option = { # Great idea debutante
+		name = carnm_waifu_events.0002.c
+		add_character_modifier = {
+			modifier = carnm_talked_diplomacy_modifier
+			years = 2
+		}
+		hidden_effect = {
+			scope:waifu = {
+				select_and_move_to_pool_effect = yes
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}

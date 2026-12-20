@@ -1,0 +1,168 @@
+﻿# Required controller: decision_option_list_controller
+
+vbox = {
+	name = "decision_view_widget_cdol_gokturk_hegemony_decision"
+	layoutpolicy_horizontal = expanding
+	layoutpolicy_vertical = expanding
+	ignoreinvisible = yes
+
+	margin_top = 5
+	spacing = 5
+
+	text_label_center = {
+		text = "cdol_gokturk_decision_type_gui"
+	}
+
+	DOL_progressbars_gokturk = {}
+
+	fixedgridbox = {
+		name = "cdol_gokturk_hegemony_bellicose_options"
+		addcolumn = 250
+		addrow = 50
+		datamodel_wrap = 2
+		flipdirection = yes
+		# datamodel = "[DecisionViewWidgetOptionList.GetEntries]"
+		datamodel = "[GetGlobalList('dol_gokturk_options')]"
+		item = {
+			#cdol_gokturk_hegemony_decision = {}
+			cdol_gokturk_button = {
+				button_ignore = none
+				#enabled = "[GetScriptedGui('cdol_gokturk_hegemony_bellicose_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('option', MakeScopeFlag(Scope.GetFlagName)).End )]"
+				#onclick = "[GetScriptedGui('cdol_gokturk_hegemony_bellicose_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('option', MakeScopeFlag(Scope.GetFlagName)).End )]"
+				blockoverride "gokturk_option_name" { text = "[Localize(Concatenate('gokturk_',Scope.GetFlagName))]" }
+				tooltip = "[Localize(Concatenate(Scope.GetFlagName, '_tooltip'))]" 
+			}
+			expand = {}
+		}
+	}
+	hbox = {
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = expanding		
+
+		scrollbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+
+			blockoverride "scrollbox_content" {
+				vbox = {
+					#datamodel = "[DecisionViewWidgetOptionList.GetEntries]"
+					#spacing = 6
+
+					#item = {
+					#	cdol_gokturk_hegemony_decision = {}
+					#}
+					text_label_center = {
+						text = "DECISION_DETAIL_REQUIREMENTS"
+					}
+					text_multi = {
+						alwaystransparent = no
+						minimumsize = { 515 -1 }
+						maximumsize = { 515 -1 }
+						margin = { 15 15 }
+						autoresize = yes
+						text = "[DecisionDetailView.GetRequirementsDescription]"
+					}						
+					text_label_center = {
+						text = "DECISION_DETAIL_EFFECTS"
+					}
+					text_multi = {
+						layoutpolicy_horizontal = expanding
+						margin = { 15 15 }
+						max_width = 515
+						autoresize = yes
+						text = "[DecisionDetailView.GetEffectDescription]"
+					}
+				}
+			}
+
+			blockoverride "scrollbox_background_fade" {}
+		}
+	}
+}
+
+types cdol_gokturk_hegemony_decision
+{
+	type cdol_gokturk_hegemony_decision = button_standard {
+		size = { 250 50 }
+		margin = { 10 10 }
+		tintcolor = { 0.73 0.95 0.94 0.8 } # Ice blue
+		#tintcolor = "[TooltipInfo.GetTintColor]"
+
+		# onclick = "[DecisionViewWidgetOptionList.OnSelect(Entry.Self)]"
+		# enabled = "[Entry.IsEnabled]"
+		tooltip = "[Entry.GetTooltip]"
+		down = "[Entry.IsSelected]"
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			spacing = 10
+			margin_left = 10
+
+			icon = {
+				name = "cdol_icon"
+				size = { 30 30 }
+				texture = "[Entry.GetIcon]"
+			}
+
+			vbox = {
+				name = "cdol_gokturk_hegemony_decision_info"
+
+				layoutpolicy_vertical = expanding
+				margin_left = 15
+				margin_bottom = 5
+
+				text_single = {
+					name = "cdol_gokturk_hegemony_decision_type"
+					text = "[Localize(Concatenate(Concatenate('gokturk_', Scope.GetFlagName), '_desc'))]"
+					max_width = 400
+					align = left
+				}
+			}
+
+			expand = {}
+		}
+	}
+}
+
+types CDOLGokturkButton {
+	type cdol_gokturk_button = button_standard
+	{
+		# layoutpolicy_horizontal = expanding
+
+		size = { 240 45 }
+		margin = { 10 10 }
+		tintcolor = { 0.73 0.95 0.94 0.8 } # Ice blue
+		clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_advance"
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			spacing = 10
+			margin_left = 10
+			
+			vbox = {
+				name = "cdol_gokturk_info"
+				#margin_left = 5
+				margin_bottom = 10
+			
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				expand = {}
+				cdol_gokturk_option_name = {
+					block "gokturk_option_name" { text = "ACHIEVEMENT" }
+					default_format = "#clickable;V"
+				}
+			}
+		}
+	}
+	type cdol_gokturk_option_name = text_label_center
+	{
+		using = Font_Type_Script
+		max_width = 250
+		autoresize = yes
+		align = center
+
+		fontsize = 18
+	}
+}

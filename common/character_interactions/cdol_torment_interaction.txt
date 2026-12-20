@@ -1,0 +1,147 @@
+﻿cdol_torment_interaction = {
+    category = interaction_category_hostile
+	interface_priority = 8
+    common_interaction = yes
+
+    desc = cdol_torment_interaction_desc
+    use_diplomatic_range = yes
+	cooldown_against_recipient = { years = cdol_torment_cooldown_years }
+
+    is_shown = {
+        scope:actor = {
+		    cdol_has_succubus_powers_trigger = yes
+            cdol_has_succubus_mastery_trigger = {
+                VALUE = cdol_torment_succubus_mastery_level
+            }
+            NOT = { has_character_flag = concealing_succubus_identity }
+        }
+        scope:recipient = {
+		    cdol_has_succubus_powers_trigger = no
+        }
+    }
+
+    is_valid_showing_failures_only = {
+        cdol_recent_succubus_sex_partner_is_recipient_trigger = yes
+        scope:actor = {
+            cdol_has_sexual_power_trigger = {
+                VALUE = cdol_torment_sexual_power_cost
+            }
+        }
+        scope:recipient = {
+            stress_level < 3
+        }
+    }
+
+    on_accept = {
+        scope:actor = {
+            cdol_lose_sexual_power_effect = {
+                VALUE = cdol_torment_sexual_power_cost
+            }
+            send_interface_toast = {
+                title = cdol_torment_interaction_notification
+                left_icon = scope:actor
+                right_icon = scope:recipient
+                show_as_tooltip = {
+                    scope:recipient = {
+                        add_stress = massive_stress_gain
+                    }
+                }
+            }
+            cdol_manipulation_stress_impact_effect = {
+                VICTIM = scope:recipient
+            }
+            # cdol_add_suspicion_effect = yes
+            cdol_suspicion_counter_effect = {
+                VALUE = cdol_torment_succubus_suspicion
+            }
+            if = {
+                limit = { is_ai = no }
+                set_global_variable = cdol_achievements_08
+            }
+        }
+		hidden_effect = {
+			scope:recipient = {
+				trigger_event = { id = cdol_ability.0400 }
+			}
+		}
+    }
+
+    is_available = {
+        cdol_has_succubus_powers_trigger = yes
+        cdol_has_succubus_mastery_trigger = {
+            VALUE = cdol_torment_succubus_mastery_level
+        }
+    }
+
+    ai_will_do = {
+        # They shouldn't always do this.
+        base = -50
+
+        # Obvious factor.
+        opinion_modifier = {
+            opinion_target = scope:recipient
+            multiplier = -1
+        }
+        ai_value_modifier = { ai_honor = -1 }
+        # Traits.
+        ## Disloyal.
+        modifier = {
+            add = 100
+            has_trait = disloyal
+        }
+        ## Ambitious.
+        modifier = {
+            add = 75
+            has_trait = ambitious
+        }
+        ## Arrogant.
+        modifier = {
+            add = 25
+            has_trait = arrogant
+        }
+        ## Fickle.
+        modifier = {
+            add = 25
+            has_trait = fickle
+        }
+        ## Callous.
+        modifier = {
+            add = 25
+            has_trait = callous
+        }
+        ## Compassionate.
+        modifier = {
+            add = -50
+            has_trait = compassionate
+        }
+        ## Humble.
+        modifier = {
+            add = -50
+            has_trait = humble
+        }
+        ## Content.
+        modifier = {
+            add = -100
+            has_trait = content
+        }
+        ## Loyal.
+        modifier = {
+            add = -300
+            has_trait = loyal
+        }
+    }    
+    ai_targets = {
+        ai_recipients = liege
+        chance = 1
+    }
+    ai_targets = {
+        ai_recipients = vassals
+        ai_recipients = peer_vassals
+        chance = 1
+    }
+    ai_targets = {
+        ai_recipients = scripted_relations
+        chance = 0.8
+    }
+    ai_frequency = 70
+}

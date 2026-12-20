@@ -1,0 +1,1190 @@
+﻿cdol_pantheon_deity_apply_effect = {
+ 	if = { # Assign to first slot
+ 		limit = { NOT = { has_variable = pantheon_deity_01 } }
+ 		set_variable = {
+ 			name = pantheon_deity_01
+ 			value = flag:$DEITY$
+ 		}
+ 	}
+ 	else_if = { # Assign to second slot
+ 		limit = { 
+ 			has_variable = pantheon_deity_01
+ 			NOT = { has_variable = pantheon_deity_02 } 
+ 		}
+ 		set_variable = {
+ 			name = pantheon_deity_02
+ 			value = flag:$DEITY$
+ 		}
+ 	}
+ 	else_if = { # Assign to third slot
+ 		limit = { 
+ 			has_variable = pantheon_deity_01
+ 			has_variable = pantheon_deity_02
+ 			NOT = { has_variable = pantheon_deity_03 } 
+ 		}
+ 		set_variable = {
+ 			name = pantheon_deity_03
+ 			value = flag:$DEITY$
+ 		}
+ 	}
+ 	else_if = { # Assign to fourth slot
+ 		limit = { 
+ 			has_variable = pantheon_deity_01
+ 			has_variable = pantheon_deity_02
+ 			has_variable = pantheon_deity_03
+ 			NOT = { has_variable = pantheon_deity_04 } 
+ 		}
+ 		set_variable = {
+ 			name = pantheon_deity_04
+ 			value = flag:$DEITY$
+ 		}
+ 	}
+ 	hidden_effect = { add_character_modifier = cdol_pantheon_blessing_upkeep }
+ 	add_character_modifier = cdol_pantheon_blessing_$DEITY$	
+ 	custom_tooltip = cdol_pantheon_blessing_upkeep_warning
+
+ 	hidden_effect = {
+ 		if = { # 0.17 - make this more modular so that I can check other things with it too
+ 			limit = {
+ 				AND = {
+ 					has_variable = pantheon_deity_01
+					has_variable = pantheon_deity_02
+					has_variable = pantheon_deity_03
+					has_variable = pantheon_deity_04
+ 				}
+ 			}
+ 			if = {
+ 				limit = {
+ 					NOT = { has_global_variable = cdol_achievements_13 }
+ 					is_ai = no
+ 				}
+ 				set_global_variable = cdol_achievements_13
+ 			}
+
+ 			if = {
+ 				limit = {
+ 					calc_true_if = {
+ 						amount = 4
+						has_character_modifier = cdol_pantheon_blessing_lilith
+						has_character_modifier = cdol_pantheon_blessing_naamah
+						has_character_modifier = cdol_pantheon_blessing_argat_bat_mahlat
+						has_character_modifier = cdol_pantheon_blessing_eisheth_zenunim
+ 					}
+ 				}
+ 				add_character_modifier = cdol_pantheon_blessing_lustborne_synergy
+ 			}
+ 			else_if = {
+ 				limit = {
+ 					cdol_pantheon_have_gaelic_trigger = { AMOUNT = 4 }
+ 				}
+ 				add_character_modifier = cdol_pantheon_blessing_gaelic_synergy
+ 			}
+ 			else_if = {
+ 				limit = {
+ 					calc_true_if = {
+ 						amount = 4
+						cdol_pantheon_have_gaelic_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_gallic_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_prittanian_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_treverian_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_celtiberian_trigger = { AMOUNT = 1 }
+ 					}
+ 				}
+ 				add_character_modifier = cdol_pantheon_blessing_pangallic_synergy
+ 			}
+ 			else_if = {
+ 				limit = { cdol_pantheon_have_brythonic_trigger = { AMOUNT = 4 }	}
+ 				add_character_modifier = cdol_pantheon_blessing_brythonic_synergy
+ 			}
+			else_if = {
+				limit = { cdol_pantheon_have_hellenic_trigger = { AMOUNT = 4 } }
+				add_character_modifier = cdol_pantheon_blessing_hellenic_synergy
+			}
+			else_if = {
+				limit = { cdol_pantheon_have_roman_trigger = { AMOUNT = 4 } }
+				add_character_modifier = cdol_pantheon_blessing_roman_synergy
+			}
+			else_if = {
+				limit = {
+ 					calc_true_if = {
+ 						amount = 4
+						has_character_modifier = cdol_pantheon_blessing_thrud
+						has_character_modifier = cdol_pantheon_blessing_eir
+						has_character_modifier = cdol_pantheon_blessing_brynhildr
+						has_character_modifier = cdol_pantheon_blessing_hildr
+ 					}
+				}
+				add_character_modifier = cdol_pantheon_blessing_norse_synergy
+			}
+			else_if = {
+				limit = { cdol_pantheon_have_norse_trigger = { AMOUNT = 4 } }
+				add_character_modifier = cdol_pantheon_blessing_norse2_synergy
+			}
+			else_if = {
+				limit = { cdol_pantheon_have_finnic_trigger = { AMOUNT = 4 } }
+				add_character_modifier = cdol_pantheon_blessing_finnic_synergy
+			}
+			else_if = {
+				limit = { cdol_pantheon_have_slavic_all_trigger = { AMOUNT = 4 } }
+				add_character_modifier = cdol_pantheon_blessing_slavic_synergy
+			}
+			else_if = {
+				limit = { cdol_pantheon_have_baltic_trigger = { AMOUNT = 4 } }
+				add_character_modifier = cdol_pantheon_blessing_baltic_synergy
+			}
+			else_if = {
+				limit = {
+					has_character_modifier = cdol_pantheon_blessing_apostle_john_zebedee
+					has_character_modifier = cdol_pantheon_blessing_apostle_matthew
+					has_character_modifier = cdol_pantheon_blessing_saint_mark
+					has_character_modifier = cdol_pantheon_blessing_saint_luke
+				}
+				add_character_modifier = cdol_pantheon_blessing_four_evangelists_synergy
+			}
+			else_if = {
+				limit = { cdol_pantheon_have_christianity_trigger = { AMOUNT = 4 } }
+				add_character_modifier = cdol_pantheon_blessing_christianity_synergy
+			}
+			else_if = {
+				limit = { cdol_pantheon_have_judaism_trigger = { AMOUNT = 4 } }
+				add_character_modifier = cdol_pantheon_blessing_judaism_synergy
+			}
+			else_if = {
+				limit = { cdol_pantheon_have_zoroastrian_trigger = { AMOUNT = 4 } }
+				add_character_modifier = cdol_pantheon_blessing_zoroastrian_synergy
+			}
+			else_if = {
+				limit = { cdol_pantheon_have_jain_trigger = { AMOUNT = 4 } }
+				add_character_modifier = cdol_pantheon_blessing_jain_synergy
+			}
+			else_if = {
+				limit = { cdol_pantheon_have_tengri_trigger = { AMOUNT = 4 } }
+				add_character_modifier = cdol_pantheon_blessing_tengri_synergy
+			}
+			else_if = {
+				limit = { cdol_pantheon_have_hindu_trigger = { AMOUNT = 4 } }
+				add_character_modifier = cdol_pantheon_blessing_hinduism_synergy
+			}
+			else_if = {
+				limit = { cdol_pantheon_have_theravada_trigger = { AMOUNT = 4 } }
+				add_character_modifier = cdol_pantheon_blessing_theravada_synergy
+			}
+			else_if = {
+				limit = { cdol_pantheon_have_mahayana_vajrayana_trigger = { AMOUNT = 4 } }
+				add_character_modifier = cdol_pantheon_blessing_mahayana_synergy
+			}
+			else_if = {
+				limit = { cdol_pantheon_have_kushite_trigger = { AMOUNT = 4 } }
+				add_character_modifier = cdol_pantheon_blessing_kushite_synergy
+			}
+			else_if = {
+				limit = { cdol_pantheon_have_yoruba_trigger = { AMOUNT = 4 } }
+				add_character_modifier = cdol_pantheon_blessing_yoruba_synergy
+			}
+			else_if = {
+				limit = {
+					has_character_modifier = cdol_pantheon_blessing_egypt_hermanubis
+					has_character_modifier = cdol_pantheon_blessing_egypt_hermes_trismegistus
+					has_character_modifier = cdol_pantheon_blessing_egypt_harpokrates
+					has_character_modifier = cdol_pantheon_blessing_egypt_serapis
+				}
+				add_character_modifier = cdol_pantheon_blessing_ptolemy_synergy
+			}
+			else_if = {
+				limit = {
+					has_character_modifier = cdol_pantheon_blessing_egypt_nu
+					has_character_modifier = cdol_pantheon_blessing_egypt_amun
+					has_character_modifier = cdol_pantheon_blessing_egypt_heh
+					has_character_modifier = cdol_pantheon_blessing_egypt_kek
+				}
+				add_character_modifier = cdol_pantheon_blessing_khemenyu_synergy
+			}
+			else_if = {
+				limit = { 
+					calc_true_if = {
+						amount = 4
+						has_character_modifier = cdol_pantheon_blessing_egypt_atum
+						has_character_modifier = cdol_pantheon_blessing_egypt_shu
+						has_character_modifier = cdol_pantheon_blessing_egypt_tefnut
+						has_character_modifier = cdol_pantheon_blessing_egypt_geb
+						has_character_modifier = cdol_pantheon_blessing_egypt_nut
+						has_character_modifier = cdol_pantheon_blessing_egypt_osiris
+						has_character_modifier = cdol_pantheon_blessing_egypt_isis
+						has_character_modifier = cdol_pantheon_blessing_egypt_set
+						has_character_modifier = cdol_pantheon_blessing_egypt_nephthys
+					}
+				}
+				add_character_modifier = cdol_pantheon_blessing_pesedjet_synergy
+			}
+			else_if = {
+				limit = { cdol_pantheon_have_egyptian_trigger = { AMOUNT = 4 } }
+				add_character_modifier = cdol_pantheon_blessing_egypt_synergy
+			}
+			else_if = {
+				limit = {
+					has_character_modifier = cdol_pantheon_blessing_cn_jiutian_xuannu
+					has_character_modifier = cdol_pantheon_blessing_cn_sunu
+				}
+				add_character_modifier = cdol_pantheon_blessing_cn_bedchamber_arts
+			}
+			else_if = {
+				limit = { cdol_pantheon_have_chinese_trigger = { AMOUNT = 4 } }
+				add_character_modifier = cdol_pantheon_blessing_cn_synergy
+			}
+			else_if = {
+				limit = { cdol_pantheon_have_japanese_trigger = { AMOUNT = 4 } }
+				add_character_modifier = cdol_pantheon_blessing_jp_synergy
+			}
+			else_if = {
+				limit = { cdol_pantheon_have_arabic_trigger = { AMOUNT = 4 } }
+				add_character_modifier = cdol_pantheon_blessing_arabic_synergy
+			}
+			else_if = {
+				limit = { 
+					cdol_pantheon_have_koreanic_trigger = { AMOUNT = 4 } 
+					calc_true_if = {
+						amount = 4
+						has_character_modifier = cdol_pantheon_blessing_koreanic_seongju
+						has_character_modifier = cdol_pantheon_blessing_koreanic_teoju
+						has_character_modifier = cdol_pantheon_blessing_koreanic_jowang
+						has_character_modifier = cdol_pantheon_blessing_koreanic_samsin
+						has_character_modifier = cdol_pantheon_blessing_koreanic_daegam
+						has_character_modifier = cdol_pantheon_blessing_koreanic_chilseong
+						has_character_modifier = cdol_pantheon_blessing_koreanic_eop
+						has_character_modifier = cdol_pantheon_blessing_koreanic_yongwang
+						has_character_modifier = cdol_pantheon_blessing_koreanic_umasin
+						has_character_modifier = cdol_pantheon_blessing_koreanic_munsin
+						has_character_modifier = cdol_pantheon_blessing_koreanic_cheuksin
+						has_character_modifier = cdol_pantheon_blessing_koreanic_cheollyung
+						has_character_modifier = cdol_pantheon_blessing_koreanic_josang
+					}
+				}
+				add_character_modifier = cdol_pantheon_blessing_koreanic_synergy_2
+			}
+			else_if = {
+				limit = { cdol_pantheon_have_koreanic_trigger = { AMOUNT = 4 } }
+				add_character_modifier = cdol_pantheon_blessing_koreanic_synergy
+			}
+			else_if = { 	
+				limit = { 		
+					calc_true_if = { 			
+						amount = 4 				
+						cdol_pantheon_have_gaelic_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_gallic_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_prittanian_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_treverian_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_celtiberian_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_brythonic_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_hellenic_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_roman_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_norse_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_slavic_all_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_baltic_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_tengri_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_finnic_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_christianity_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_judaism_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_zoroastrian_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_jain_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_hindu_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_theravada_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_mahayana_vajrayana_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_kushite_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_yoruba_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_egyptian_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_chinese_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_japanese_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_arabic_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_koreanic_trigger = { AMOUNT = 1 }
+						cdol_pantheon_have_special_trigger = { AMOUNT = 1 }
+					}
+				}
+				add_character_modifier = cdol_pantheon_blessing_syncretic_synergy 			
+			}
+ 		}
+ 	}
+}
+
+cdol_clear_pantheon_deity_slot_effect = {
+	switch = {
+		trigger = root.var:pantheon_deity_$NUMBER$
+		flag:lilith = { remove_character_modifier = cdol_pantheon_blessing_lilith }
+		flag:cheri = { remove_character_modifier = cdol_pantheon_blessing_cheri }		
+		flag:danu = { remove_character_modifier = cdol_pantheon_blessing_danu }
+		flag:balor = { remove_character_modifier = cdol_pantheon_blessing_balor }
+		flag:eriu = { remove_character_modifier = cdol_pantheon_blessing_eriu }
+		flag:nuada = { remove_character_modifier = cdol_pantheon_blessing_nuada }
+		flag:brigid = { remove_character_modifier = cdol_pantheon_blessing_brigid }
+		flag:morrigan = { remove_character_modifier = cdol_pantheon_blessing_morrigan }
+		flag:lugh = { remove_character_modifier = cdol_pantheon_blessing_lugh }
+		flag:goibniu = { remove_character_modifier = cdol_pantheon_blessing_goibniu }
+		flag:dian_cecht = { remove_character_modifier = cdol_pantheon_blessing_dian_cecht }
+		flag:dagda = { remove_character_modifier = cdol_pantheon_blessing_dagda }
+		flag:aine = { remove_character_modifier = cdol_pantheon_blessing_aine }
+		flag:ogma = { remove_character_modifier = cdol_pantheon_blessing_ogma }
+		flag:mannannan = { remove_character_modifier = cdol_pantheon_blessing_mannannan }
+		flag:oengus = { remove_character_modifier = cdol_pantheon_blessing_oengus }
+		flag:cliodhna = { remove_character_modifier = cdol_pantheon_blessing_cliodhna }
+		flag:lir = { remove_character_modifier = cdol_pantheon_blessing_lir }
+		flag:lugus = { remove_character_modifier = cdol_pantheon_blessing_lugus }
+		flag:cicolluis = { remove_character_modifier = cdol_pantheon_blessing_cicolluis }
+		flag:taranis = { remove_character_modifier = cdol_pantheon_blessing_taranis }
+		flag:belinos = { remove_character_modifier = cdol_pantheon_blessing_belinos }
+		flag:belesama = { remove_character_modifier = cdol_pantheon_blessing_belesama }
+		flag:cernunnos = { remove_character_modifier = cdol_pantheon_blessing_cernunnos }
+		flag:nantosuelta = { remove_character_modifier = cdol_pantheon_blessing_nantosuelta }
+		flag:artio = { remove_character_modifier = cdol_pantheon_blessing_artio }
+		flag:icovellauna = { remove_character_modifier = cdol_pantheon_blessing_icovellauna }
+		flag:epona = { remove_character_modifier = cdol_pantheon_blessing_epona }
+		flag:cathubodua = { remove_character_modifier = cdol_pantheon_blessing_cathubodua }
+		flag:litaui = { remove_character_modifier = cdol_pantheon_blessing_litaui }
+		flag:rosmerta = { remove_character_modifier = cdol_pantheon_blessing_rosmerta }
+		flag:glanis = { remove_character_modifier = cdol_pantheon_blessing_glanis }
+		flag:arduinna = { remove_character_modifier = cdol_pantheon_blessing_arduinna }
+		flag:andraste = { remove_character_modifier = cdol_pantheon_blessing_andraste }
+		flag:coventina = { remove_character_modifier = cdol_pantheon_blessing_coventina }
+		flag:belatucadrus = { remove_character_modifier = cdol_pantheon_blessing_belatucadrus }
+		flag:sulis = { remove_character_modifier = cdol_pantheon_blessing_sulis }
+		flag:nodens = { remove_character_modifier = cdol_pantheon_blessing_nodens }
+		flag:camulus = { remove_character_modifier = cdol_pantheon_blessing_camulus }
+		flag:lenos = { remove_character_modifier = cdol_pantheon_blessing_lenos }
+		flag:intarabus = { remove_character_modifier = cdol_pantheon_blessing_intarabus }
+		flag:ancamna = { remove_character_modifier = cdol_pantheon_blessing_ancamna }
+		flag:nemetona = { remove_character_modifier = cdol_pantheon_blessing_nemetona }
+		flag:sirona = { remove_character_modifier = cdol_pantheon_blessing_sirona }
+		flag:vosego = { remove_character_modifier = cdol_pantheon_blessing_vosego }
+		flag:xulsigiae = { remove_character_modifier = cdol_pantheon_blessing_xulsigiae }
+		flag:nehalennia = { remove_character_modifier = cdol_pantheon_blessing_nehalennia }
+		flag:berobreo = { remove_character_modifier = cdol_pantheon_blessing_berobreo }
+		flag:bandua = { remove_character_modifier = cdol_pantheon_blessing_bandua }
+		flag:endovelicus = { remove_character_modifier = cdol_pantheon_blessing_endovelicus }
+		flag:navia = { remove_character_modifier = cdol_pantheon_blessing_navia }
+		flag:lleu_llaw_gyffes = { remove_character_modifier = cdol_pantheon_blessing_lleu_llaw_gyffes }
+		flag:efnysien = { remove_character_modifier = cdol_pantheon_blessing_efnysien }
+		flag:arawn = { remove_character_modifier = cdol_pantheon_blessing_arawn }
+		flag:pryderi = { remove_character_modifier = cdol_pantheon_blessing_pryderi }
+		flag:pwyll = { remove_character_modifier = cdol_pantheon_blessing_pwyll }
+		flag:branwen = { remove_character_modifier = cdol_pantheon_blessing_branwen }
+		flag:blodeuwedd = { remove_character_modifier = cdol_pantheon_blessing_blodeuwedd }
+		flag:condatis = { remove_character_modifier = cdol_pantheon_blessing_condatis }
+		flag:rhiannon = { remove_character_modifier = cdol_pantheon_blessing_rhiannon }
+		flag:dylan_ail_don = { remove_character_modifier = cdol_pantheon_blessing_dylan_ail_don }
+		flag:amaethon = { remove_character_modifier = cdol_pantheon_blessing_amaethon }
+		flag:gwydion = { remove_character_modifier = cdol_pantheon_blessing_gwydion }
+		flag:arianrhod = { remove_character_modifier = cdol_pantheon_blessing_arianrhod }
+		flag:nudd = { remove_character_modifier = cdol_pantheon_blessing_nudd }
+		flag:eros = { remove_character_modifier = cdol_pantheon_blessing_eros }
+		flag:gaia = { remove_character_modifier = cdol_pantheon_blessing_gaia }
+		flag:nyx = { remove_character_modifier = cdol_pantheon_blessing_nyx }
+		flag:aphrodite = { remove_character_modifier = cdol_pantheon_blessing_aphrodite }
+		flag:apollo = { remove_character_modifier = cdol_pantheon_blessing_apollo }
+		flag:ares = { remove_character_modifier = cdol_pantheon_blessing_ares }
+		flag:artemis = { remove_character_modifier = cdol_pantheon_blessing_artemis }
+		flag:athena = { remove_character_modifier = cdol_pantheon_blessing_athena }
+		flag:demeter = { remove_character_modifier = cdol_pantheon_blessing_demeter }
+		flag:dionysus = { remove_character_modifier = cdol_pantheon_blessing_dionysus }
+		flag:hephaestus = { remove_character_modifier = cdol_pantheon_blessing_hephaestus }
+		flag:hera = { remove_character_modifier = cdol_pantheon_blessing_hera }
+		flag:hermes = { remove_character_modifier = cdol_pantheon_blessing_hermes }
+		flag:hestia = { remove_character_modifier = cdol_pantheon_blessing_hestia }
+		flag:poseidon = { remove_character_modifier = cdol_pantheon_blessing_poseidon }
+		flag:zeus = { remove_character_modifier = cdol_pantheon_blessing_zeus }
+		flag:hades = { remove_character_modifier = cdol_pantheon_blessing_hades }
+		flag:persephone = { remove_character_modifier = cdol_pantheon_blessing_persephone }
+		flag:hecate = { remove_character_modifier = cdol_pantheon_blessing_hecate }
+		flag:asclepius = { remove_character_modifier = cdol_pantheon_blessing_asclepius }
+		flag:circe = { remove_character_modifier = cdol_pantheon_blessing_circe }
+		flag:cybele = { remove_character_modifier = cdol_pantheon_blessing_cybele }
+		flag:eos = { remove_character_modifier = cdol_pantheon_blessing_eos }
+		flag:enyo = { remove_character_modifier = cdol_pantheon_blessing_enyo }
+		flag:eris = { remove_character_modifier = cdol_pantheon_blessing_eris }
+		flag:helios = { remove_character_modifier = cdol_pantheon_blessing_helios }
+		flag:heracles = { remove_character_modifier = cdol_pantheon_blessing_heracles }
+		flag:nike = { remove_character_modifier = cdol_pantheon_blessing_nike }
+		flag:priapus = { remove_character_modifier = cdol_pantheon_blessing_priapus }
+		flag:rhea = { remove_character_modifier = cdol_pantheon_blessing_rhea }
+		flag:selene = { remove_character_modifier = cdol_pantheon_blessing_selene }
+		flag:thanatos = { remove_character_modifier = cdol_pantheon_blessing_thanatos }
+		flag:themis = { remove_character_modifier = cdol_pantheon_blessing_themis }
+		flag:triton = { remove_character_modifier = cdol_pantheon_blessing_triton }
+		flag:zephyrus = { remove_character_modifier = cdol_pantheon_blessing_zephyrus }
+		flag:kronos = { remove_character_modifier = cdol_pantheon_blessing_kronos }
+		flag:dioskouroi = { remove_character_modifier = cdol_pantheon_blessing_dioskouroi }
+		flag:psykhe = { remove_character_modifier = cdol_pantheon_blessing_psykhe }
+		flag:harmonia = { remove_character_modifier = cdol_pantheon_blessing_harmonia }
+		flag:hel_nemesis = { remove_character_modifier = cdol_pantheon_blessing_hel_nemesis }
+		flag:moirai = { remove_character_modifier = cdol_pantheon_blessing_moirai }
+		flag:alexander_the_great = { remove_character_modifier = cdol_pantheon_blessing_alexander_the_great }
+		flag:jupiter = { remove_character_modifier = cdol_pantheon_blessing_jupiter }
+		flag:juno = { remove_character_modifier = cdol_pantheon_blessing_juno }
+		flag:neptune = { remove_character_modifier = cdol_pantheon_blessing_neptune }
+		flag:minerva = { remove_character_modifier = cdol_pantheon_blessing_minerva }
+		flag:venus = { remove_character_modifier = cdol_pantheon_blessing_venus }
+		flag:mars = { remove_character_modifier = cdol_pantheon_blessing_mars }
+		flag:diana = { remove_character_modifier = cdol_pantheon_blessing_diana }
+		flag:vulcan = { remove_character_modifier = cdol_pantheon_blessing_vulcan }
+		flag:vesta = { remove_character_modifier = cdol_pantheon_blessing_vesta }
+		flag:mercury = { remove_character_modifier = cdol_pantheon_blessing_mercury }
+		flag:ceres = { remove_character_modifier = cdol_pantheon_blessing_ceres }
+		flag:liber_pater = { remove_character_modifier = cdol_pantheon_blessing_liber_pater }
+		flag:proserpina = { remove_character_modifier = cdol_pantheon_blessing_proserpina }
+		flag:cupid = { remove_character_modifier = cdol_pantheon_blessing_cupid }
+		flag:terra = { remove_character_modifier = cdol_pantheon_blessing_terra }
+		flag:dis_pater = { remove_character_modifier = cdol_pantheon_blessing_dis_pater }
+		flag:carmenta = { remove_character_modifier = cdol_pantheon_blessing_carmenta }
+		flag:aurora = { remove_character_modifier = cdol_pantheon_blessing_aurora }
+		flag:bellona = { remove_character_modifier = cdol_pantheon_blessing_bellona }
+		flag:concordia = { remove_character_modifier = cdol_pantheon_blessing_concordia }
+		flag:discordia = { remove_character_modifier = cdol_pantheon_blessing_discordia }
+		flag:sol = { remove_character_modifier = cdol_pantheon_blessing_sol }
+		flag:hercules = { remove_character_modifier = cdol_pantheon_blessing_hercules }
+		flag:victoria = { remove_character_modifier = cdol_pantheon_blessing_victoria }
+		flag:ops = { remove_character_modifier = cdol_pantheon_blessing_ops }
+		flag:luna = { remove_character_modifier = cdol_pantheon_blessing_luna }
+		flag:mors = { remove_character_modifier = cdol_pantheon_blessing_mors }
+		flag:saturn = { remove_character_modifier = cdol_pantheon_blessing_saturn }
+		flag:quirinus = { remove_character_modifier = cdol_pantheon_blessing_quirinus }
+		flag:janus = { remove_character_modifier = cdol_pantheon_blessing_janus }
+		flag:divus_iulius = { remove_character_modifier = cdol_pantheon_blessing_divus_iulius }
+		flag:flora = { remove_character_modifier = cdol_pantheon_blessing_flora }
+		flag:volturnus = { remove_character_modifier = cdol_pantheon_blessing_volturnus }
+		flag:odin = { remove_character_modifier = cdol_pantheon_blessing_odin }
+		flag:frigg = { remove_character_modifier = cdol_pantheon_blessing_frigg }
+		flag:ymir = { remove_character_modifier = cdol_pantheon_blessing_ymir }
+		flag:freyja = { remove_character_modifier = cdol_pantheon_blessing_freyja }
+		flag:freyr = { remove_character_modifier = cdol_pantheon_blessing_freyr }
+		flag:njordr = { remove_character_modifier = cdol_pantheon_blessing_njordr }
+		flag:gullveig = { remove_character_modifier = cdol_pantheon_blessing_gullveig }
+		flag:skadi = { remove_character_modifier = cdol_pantheon_blessing_skadi }
+		flag:heimdallr = { remove_character_modifier = cdol_pantheon_blessing_heimdallr }
+		flag:thor = { remove_character_modifier = cdol_pantheon_blessing_thor }
+		flag:sif = { remove_character_modifier = cdol_pantheon_blessing_sif }
+		flag:ullr = { remove_character_modifier = cdol_pantheon_blessing_ullr }
+		flag:magni_modi = { remove_character_modifier = cdol_pantheon_blessing_magni_modi }
+		flag:vidarr = { remove_character_modifier = cdol_pantheon_blessing_vidarr }
+		flag:baldr = { remove_character_modifier = cdol_pantheon_blessing_baldr }
+		flag:vali = { remove_character_modifier = cdol_pantheon_blessing_vali }
+		flag:hodr = { remove_character_modifier = cdol_pantheon_blessing_hodr }
+		flag:loki = { remove_character_modifier = cdol_pantheon_blessing_loki }
+		flag:bragi = { remove_character_modifier = cdol_pantheon_blessing_bragi }
+		flag:idunn = { remove_character_modifier = cdol_pantheon_blessing_idunn }
+		flag:forseti = { remove_character_modifier = cdol_pantheon_blessing_forseti }
+		flag:tyr = { remove_character_modifier = cdol_pantheon_blessing_tyr }
+		flag:hel = { remove_character_modifier = cdol_pantheon_blessing_hel }
+		flag:mani = { remove_character_modifier = cdol_pantheon_blessing_mani }
+		flag:sol_norse = { remove_character_modifier = cdol_pantheon_blessing_sol_norse }
+		flag:nornir = { remove_character_modifier = cdol_pantheon_blessing_nornir }
+		flag:snotra = { remove_character_modifier = cdol_pantheon_blessing_snotra }
+		flag:yngvi = { remove_character_modifier = cdol_pantheon_blessing_yngvi }
+		flag:kvasir = { remove_character_modifier = cdol_pantheon_blessing_kvasir }
+		flag:ger_saga = { remove_character_modifier = cdol_pantheon_blessing_ger_saga }
+		flag:aegir = { remove_character_modifier = cdol_pantheon_blessing_aegir }
+		flag:thrud = { remove_character_modifier = cdol_pantheon_blessing_thrud }
+		flag:eir = { remove_character_modifier = cdol_pantheon_blessing_eir }
+		flag:brynhildr = { remove_character_modifier = cdol_pantheon_blessing_brynhildr }
+		flag:hildr = { remove_character_modifier = cdol_pantheon_blessing_hildr }
+		flag:surtr = { remove_character_modifier = cdol_pantheon_blessing_surtr }
+		flag:perun = { remove_character_modifier = cdol_pantheon_blessing_perun }
+		flag:veles = { remove_character_modifier = cdol_pantheon_blessing_veles }
+		flag:dazhbog = { remove_character_modifier = cdol_pantheon_blessing_dazhbog }
+		flag:svarozhits = { remove_character_modifier = cdol_pantheon_blessing_svarozhits }
+		flag:zorya = { remove_character_modifier = cdol_pantheon_blessing_zorya }
+		flag:rod = { remove_character_modifier = cdol_pantheon_blessing_rod }
+		flag:rozhanitsa = { remove_character_modifier = cdol_pantheon_blessing_rozhanitsa }
+		flag:dennitsa = { remove_character_modifier = cdol_pantheon_blessing_dennitsa }
+		flag:mat_zemlya = { remove_character_modifier = cdol_pantheon_blessing_mat_zemlya }
+		flag:vila = { remove_character_modifier = cdol_pantheon_blessing_vila }
+		flag:moryana = { remove_character_modifier = cdol_pantheon_blessing_moryana }
+		flag:marzanna = { remove_character_modifier = cdol_pantheon_blessing_marzanna }
+		flag:svetovit = { remove_character_modifier = cdol_pantheon_blessing_svetovit }
+		flag:devana = { remove_character_modifier = cdol_pantheon_blessing_devana }
+		flag:podaga = { remove_character_modifier = cdol_pantheon_blessing_podaga }
+		flag:triglav = { remove_character_modifier = cdol_pantheon_blessing_triglav }
+		flag:radogost = { remove_character_modifier = cdol_pantheon_blessing_radogost }
+		flag:niya = { remove_character_modifier = cdol_pantheon_blessing_niya }
+		flag:zhiva = { remove_character_modifier = cdol_pantheon_blessing_zhiva }
+		flag:yarovit = { remove_character_modifier = cdol_pantheon_blessing_yarovit }
+		flag:yarilo = { remove_character_modifier = cdol_pantheon_blessing_yarilo }
+		flag:stribog = { remove_character_modifier = cdol_pantheon_blessing_stribog }
+		flag:khors = { remove_character_modifier = cdol_pantheon_blessing_khors }
+		flag:mokosh = { remove_character_modifier = cdol_pantheon_blessing_mokosh }
+		flag:svarog = { remove_character_modifier = cdol_pantheon_blessing_svarog }
+		flag:simargl = { remove_character_modifier = cdol_pantheon_blessing_simargl }
+		flag:perkunas = { remove_character_modifier = cdol_pantheon_blessing_perkunas }
+		flag:velnias = { remove_character_modifier = cdol_pantheon_blessing_velnias }
+		flag:dievas = { remove_character_modifier = cdol_pantheon_blessing_dievas }
+		flag:saule = { remove_character_modifier = cdol_pantheon_blessing_saule }
+		flag:usins = { remove_character_modifier = cdol_pantheon_blessing_usins }
+		flag:auseklis = { remove_character_modifier = cdol_pantheon_blessing_auseklis }
+		flag:laima = { remove_character_modifier = cdol_pantheon_blessing_laima }
+		flag:lauma = { remove_character_modifier = cdol_pantheon_blessing_lauma }
+		flag:mara = { remove_character_modifier = cdol_pantheon_blessing_mara }
+		flag:jumis = { remove_character_modifier = cdol_pantheon_blessing_jumis }
+		flag:gabija = { remove_character_modifier = cdol_pantheon_blessing_gabija }
+		flag:zemyna = { remove_character_modifier = cdol_pantheon_blessing_zemyna }
+		flag:medeina = { remove_character_modifier = cdol_pantheon_blessing_medeina }
+		flag:ausrine = { remove_character_modifier = cdol_pantheon_blessing_ausrine }
+		flag:tengri = { remove_character_modifier = cdol_pantheon_blessing_tengri }
+		flag:kayra = { remove_character_modifier = cdol_pantheon_blessing_kayra }
+		flag:ulgen = { remove_character_modifier = cdol_pantheon_blessing_ulgen }
+		flag:erlik = { remove_character_modifier = cdol_pantheon_blessing_erlik }
+		flag:umay = { remove_character_modifier = cdol_pantheon_blessing_umay }
+		flag:bai_baianai = { remove_character_modifier = cdol_pantheon_blessing_bai_baianai }
+		flag:ak_ana = { remove_character_modifier = cdol_pantheon_blessing_ak_ana }
+		flag:mergen = { remove_character_modifier = cdol_pantheon_blessing_mergen }
+		flag:ukko = { remove_character_modifier = cdol_pantheon_blessing_ukko }
+		flag:akras = { remove_character_modifier = cdol_pantheon_blessing_akras }
+		flag:ahti = { remove_character_modifier = cdol_pantheon_blessing_ahti }
+		flag:tapio = { remove_character_modifier = cdol_pantheon_blessing_tapio }
+		flag:antero_vipunen = { remove_character_modifier = cdol_pantheon_blessing_antero_vipunen }
+		flag:mielikki = { remove_character_modifier = cdol_pantheon_blessing_mielikki }
+		flag:kuutar = { remove_character_modifier = cdol_pantheon_blessing_kuutar }
+		flag:lempo = { remove_character_modifier = cdol_pantheon_blessing_lempo }
+		flag:vainamoinen = { remove_character_modifier = cdol_pantheon_blessing_vainamoinen }
+		flag:ilmarinen = { remove_character_modifier = cdol_pantheon_blessing_ilmarinen }
+		flag:kaleva = { remove_character_modifier = cdol_pantheon_blessing_kaleva }
+		flag:rahko = { remove_character_modifier = cdol_pantheon_blessing_rahko }
+		flag:liekkio = { remove_character_modifier = cdol_pantheon_blessing_liekkio }
+		flag:tursas = { remove_character_modifier = cdol_pantheon_blessing_tursas }
+		flag:vedenemo = { remove_character_modifier = cdol_pantheon_blessing_vedenemo }
+		flag:tonttu = { remove_character_modifier = cdol_pantheon_blessing_tonttu }
+		flag:kalevanpojat = { remove_character_modifier = cdol_pantheon_blessing_kalevanpojat }
+		flag:runkateira = { remove_character_modifier = cdol_pantheon_blessing_runkateira }
+		flag:kekri = { remove_character_modifier = cdol_pantheon_blessing_kekri }
+		flag:pekko = { remove_character_modifier = cdol_pantheon_blessing_pekko }
+		flag:nyyrikki = { remove_character_modifier = cdol_pantheon_blessing_nyyrikki }
+		flag:paivatar = { remove_character_modifier = cdol_pantheon_blessing_paivatar }
+		flag:pellervo = { remove_character_modifier = cdol_pantheon_blessing_pellervo }
+		flag:tuoni = { remove_character_modifier = cdol_pantheon_blessing_tuoni }
+		flag:tuulikki = { remove_character_modifier = cdol_pantheon_blessing_tuulikki }
+		flag:vellamo = { remove_character_modifier = cdol_pantheon_blessing_vellamo }
+		flag:ilmatar = { remove_character_modifier = cdol_pantheon_blessing_ilmatar }
+		flag:loviatar = { remove_character_modifier = cdol_pantheon_blessing_loviatar }
+		flag:otso = { remove_character_modifier = cdol_pantheon_blessing_otso }
+		flag:nakki = { remove_character_modifier = cdol_pantheon_blessing_nakki		 }
+		flag:apostle_peter = { remove_character_modifier = cdol_pantheon_blessing_apostle_peter }
+		flag:apostle_andrew = { remove_character_modifier = cdol_pantheon_blessing_apostle_andrew }
+		flag:apostle_james_zebedee = { remove_character_modifier = cdol_pantheon_blessing_apostle_james_zebedee }
+		flag:apostle_john_zebedee = { remove_character_modifier = cdol_pantheon_blessing_apostle_john_zebedee }
+		flag:saint_mark = { remove_character_modifier = cdol_pantheon_blessing_saint_mark }
+		flag:saint_luke = { remove_character_modifier = cdol_pantheon_blessing_saint_luke }
+		flag:apostle_philip = { remove_character_modifier = cdol_pantheon_blessing_apostle_philip }
+		flag:apostle_bartholomew = { remove_character_modifier = cdol_pantheon_blessing_apostle_bartholomew }
+		flag:apostle_thomas = { remove_character_modifier = cdol_pantheon_blessing_apostle_thomas }
+		flag:apostle_matthew = { remove_character_modifier = cdol_pantheon_blessing_apostle_matthew }
+		flag:apostle_james_alpheus = { remove_character_modifier = cdol_pantheon_blessing_apostle_james_alpheus }
+		flag:apostle_thaddeus = { remove_character_modifier = cdol_pantheon_blessing_apostle_thaddeus }
+		flag:apostle_simon_caananite = { remove_character_modifier = cdol_pantheon_blessing_apostle_simon_caananite }
+		flag:apostle_matthias = { remove_character_modifier = cdol_pantheon_blessing_apostle_matthias }
+		flag:barnabas = { remove_character_modifier = cdol_pantheon_blessing_barnabas }
+		flag:james_jesus_brother = { remove_character_modifier = cdol_pantheon_blessing_james_jesus_brother }
+		flag:apostle_paul = { remove_character_modifier = cdol_pantheon_blessing_apostle_paul }
+		flag:saint_stephen = { remove_character_modifier = cdol_pantheon_blessing_saint_stephen }
+		flag:virgin_mary = { remove_character_modifier = cdol_pantheon_blessing_virgin_mary }
+		flag:mary_magdelene = { remove_character_modifier = cdol_pantheon_blessing_mary_magdelene }
+		flag:mary_bethany = { remove_character_modifier = cdol_pantheon_blessing_mary_bethany }
+		flag:lazarus_bethany = { remove_character_modifier = cdol_pantheon_blessing_lazarus_bethany }
+		flag:martha_bethany = { remove_character_modifier = cdol_pantheon_blessing_martha_bethany }
+		flag:nicodemus = { remove_character_modifier = cdol_pantheon_blessing_nicodemus }
+		flag:pope_linus = { remove_character_modifier = cdol_pantheon_blessing_pope_linus }
+		flag:pope_clement = { remove_character_modifier = cdol_pantheon_blessing_pope_clement }
+		flag:polycarp = { remove_character_modifier = cdol_pantheon_blessing_polycarp }
+		flag:ambrose_of_milan = { remove_character_modifier = cdol_pantheon_blessing_ambrose_of_milan }
+		flag:elizabeth_john_baptist = { remove_character_modifier = cdol_pantheon_blessing_elizabeth_john_baptist }
+		flag:saint_marinus = { remove_character_modifier = cdol_pantheon_blessing_saint_marinus }
+		flag:john_baptist = { remove_character_modifier = cdol_pantheon_blessing_john_baptist }
+		flag:saint_timothy = { remove_character_modifier = cdol_pantheon_blessing_saint_timothy }
+		flag:saint_alban = { remove_character_modifier = cdol_pantheon_blessing_saint_alban }
+		flag:saint_george = { remove_character_modifier = cdol_pantheon_blessing_saint_george }
+		flag:saint_augustine = { remove_character_modifier = cdol_pantheon_blessing_saint_augustine }
+		flag:pope_gregory = { remove_character_modifier = cdol_pantheon_blessing_pope_gregory }
+		flag:moses_egyptian = { remove_character_modifier = cdol_pantheon_blessing_moses_egyptian }
+		flag:saint_cyprian = { remove_character_modifier = cdol_pantheon_blessing_saint_cyprian }
+		flag:archangel_michael_a = { remove_character_modifier = cdol_pantheon_blessing_archangel_michael_a }
+		flag:archangel_gabriel = { remove_character_modifier = cdol_pantheon_blessing_archangel_gabriel }
+		flag:archangel_raphael = { remove_character_modifier = cdol_pantheon_blessing_archangel_raphael }
+		flag:archangel_uriel = { remove_character_modifier = cdol_pantheon_blessing_archangel_uriel }
+		flag:judaism_abraham = { remove_character_modifier = cdol_pantheon_blessing_judaism_abraham }
+		flag:judaism_isaac = { remove_character_modifier = cdol_pantheon_blessing_judaism_isaac }
+		flag:judaism_jacob = { remove_character_modifier = cdol_pantheon_blessing_judaism_jacob }
+		flag:judaism_moses = { remove_character_modifier = cdol_pantheon_blessing_judaism_moses }
+		flag:judaism_aaron = { remove_character_modifier = cdol_pantheon_blessing_judaism_aaron }
+		flag:judaism_joshua = { remove_character_modifier = cdol_pantheon_blessing_judaism_joshua }
+		flag:judaism_phinehas = { remove_character_modifier = cdol_pantheon_blessing_judaism_phinehas }
+		flag:judaism_eli = { remove_character_modifier = cdol_pantheon_blessing_judaism_eli }
+		flag:judaism_samuel = { remove_character_modifier = cdol_pantheon_blessing_judaism_samuel }
+		flag:judaism_natan = { remove_character_modifier = cdol_pantheon_blessing_judaism_natan }
+		flag:judaism_david = { remove_character_modifier = cdol_pantheon_blessing_judaism_david }
+		flag:judaism_solomon = { remove_character_modifier = cdol_pantheon_blessing_judaism_solomon }
+		flag:judaism_jehu = { remove_character_modifier = cdol_pantheon_blessing_judaism_jehu }
+		flag:judaism_azariah = { remove_character_modifier = cdol_pantheon_blessing_judaism_azariah }
+		flag:judaism_jahaziel = { remove_character_modifier = cdol_pantheon_blessing_judaism_jahaziel }
+		flag:judaism_elijah = { remove_character_modifier = cdol_pantheon_blessing_judaism_elijah }
+		flag:judaism_elisha = { remove_character_modifier = cdol_pantheon_blessing_judaism_elisha }
+		flag:judaism_micaiah = { remove_character_modifier = cdol_pantheon_blessing_judaism_micaiah }
+		flag:judaism_jonah = { remove_character_modifier = cdol_pantheon_blessing_judaism_jonah }
+		flag:judaism_isaiah = { remove_character_modifier = cdol_pantheon_blessing_judaism_isaiah }
+		flag:judaism_micah = { remove_character_modifier = cdol_pantheon_blessing_judaism_micah }
+		flag:judaism_joel = { remove_character_modifier = cdol_pantheon_blessing_judaism_joel }
+		flag:judaism_nahum = { remove_character_modifier = cdol_pantheon_blessing_judaism_nahum }
+		flag:judaism_habakkuk = { remove_character_modifier = cdol_pantheon_blessing_judaism_habakkuk }
+		flag:judaism_jeremiah = { remove_character_modifier = cdol_pantheon_blessing_judaism_jeremiah }
+		flag:judaism_ezekiel = { remove_character_modifier = cdol_pantheon_blessing_judaism_ezekiel }
+		flag:judaism_daniel = { remove_character_modifier = cdol_pantheon_blessing_judaism_daniel }
+		flag:judaism_haggai = { remove_character_modifier = cdol_pantheon_blessing_judaism_haggai }
+		flag:judaism_zechariah = { remove_character_modifier = cdol_pantheon_blessing_judaism_zechariah }
+		flag:judaism_mordechai = { remove_character_modifier = cdol_pantheon_blessing_judaism_mordechai }
+		flag:judaism_malachi = { remove_character_modifier = cdol_pantheon_blessing_judaism_malachi }
+		flag:judaism_ezra = { remove_character_modifier = cdol_pantheon_blessing_judaism_ezra }
+		flag:judaism_miriam = { remove_character_modifier = cdol_pantheon_blessing_judaism_miriam }
+		flag:judaism_deborah = { remove_character_modifier = cdol_pantheon_blessing_judaism_deborah }
+		flag:judaism_huldah = { remove_character_modifier = cdol_pantheon_blessing_judaism_huldah }
+		flag:judaism_esther = { remove_character_modifier = cdol_pantheon_blessing_judaism_esther }
+		flag:yzt_ahura_mazda = { remove_character_modifier = cdol_pantheon_blessing_yzt_ahura_mazda }
+		flag:yzt_vohu_manah = { remove_character_modifier = cdol_pantheon_blessing_yzt_vohu_manah }
+		flag:yzt_asha_vahishta = { remove_character_modifier = cdol_pantheon_blessing_yzt_asha_vahishta }
+		flag:yzt_kshathra_vairya = { remove_character_modifier = cdol_pantheon_blessing_yzt_kshathra_vairya }
+		flag:yzt_spenta_armaiti = { remove_character_modifier = cdol_pantheon_blessing_yzt_spenta_armaiti }
+		flag:yzt_haurvatat = { remove_character_modifier = cdol_pantheon_blessing_yzt_haurvatat }
+		flag:yzt_ameretat = { remove_character_modifier = cdol_pantheon_blessing_yzt_ameretat }
+		flag:yzt_akhshti = { remove_character_modifier = cdol_pantheon_blessing_yzt_akhshti }
+		flag:yzt_anahita = { remove_character_modifier = cdol_pantheon_blessing_yzt_anahita }
+		flag:yzt_apam_natat = { remove_character_modifier = cdol_pantheon_blessing_yzt_apam_natat }
+		flag:yzt_asman = { remove_character_modifier = cdol_pantheon_blessing_yzt_asman }
+		flag:yzt_atar = { remove_character_modifier = cdol_pantheon_blessing_yzt_atar }
+		flag:yzt_ashi = { remove_character_modifier = cdol_pantheon_blessing_yzt_ashi }
+		flag:yzt_arshtat = { remove_character_modifier = cdol_pantheon_blessing_yzt_arshtat }
+		flag:yzt_chisti = { remove_character_modifier = cdol_pantheon_blessing_yzt_chisti }
+		flag:yzt_daena = { remove_character_modifier = cdol_pantheon_blessing_yzt_daena }
+		flag:yzt_dahman_afrin = { remove_character_modifier = cdol_pantheon_blessing_yzt_dahman_afrin }
+		flag:yzt_drvaspa = { remove_character_modifier = cdol_pantheon_blessing_yzt_drvaspa }
+		flag:yzt_fravashi = { remove_character_modifier = cdol_pantheon_blessing_yzt_fravashi }
+		flag:yzt_haoma = { remove_character_modifier = cdol_pantheon_blessing_yzt_haoma }
+		flag:yzt_hvare_khshaeta = { remove_character_modifier = cdol_pantheon_blessing_yzt_hvare_khshaeta }
+		flag:yzt_khwarenah = { remove_character_modifier = cdol_pantheon_blessing_yzt_khwarenah }
+		flag:yzt_manthra_spenta = { remove_character_modifier = cdol_pantheon_blessing_yzt_manthra_spenta }
+		flag:yzt_maonghah = { remove_character_modifier = cdol_pantheon_blessing_yzt_maonghah }
+		flag:yzt_nairyosangha = { remove_character_modifier = cdol_pantheon_blessing_yzt_nairyosangha }
+		flag:yzt_mithra = { remove_character_modifier = cdol_pantheon_blessing_yzt_mithra }
+		flag:yzt_rashnu = { remove_character_modifier = cdol_pantheon_blessing_yzt_rashnu }
+		flag:yzt_sraosha = { remove_character_modifier = cdol_pantheon_blessing_yzt_sraosha }
+		flag:yzt_tishtrya = { remove_character_modifier = cdol_pantheon_blessing_yzt_tishtrya }
+		flag:yzt_vayu = { remove_character_modifier = cdol_pantheon_blessing_yzt_vayu }
+		flag:yzt_verethraghna = { remove_character_modifier = cdol_pantheon_blessing_yzt_verethraghna }
+		flag:yzt_zamyad = { remove_character_modifier = cdol_pantheon_blessing_yzt_zamyad }
+		flag:jain_rishabhanatha = { remove_character_modifier = cdol_pantheon_blessing_jain_rishabhanatha }
+		flag:jain_ajitanatha = { remove_character_modifier = cdol_pantheon_blessing_jain_ajitanatha }
+		flag:jain_sambhavanatha = { remove_character_modifier = cdol_pantheon_blessing_jain_sambhavanatha }
+		flag:jain_abhinandananatha = { remove_character_modifier = cdol_pantheon_blessing_jain_abhinandananatha }
+		flag:jain_sumatinatha = { remove_character_modifier = cdol_pantheon_blessing_jain_sumatinatha }
+		flag:jain_padmaprabha = { remove_character_modifier = cdol_pantheon_blessing_jain_padmaprabha }
+		flag:jain_suparshvanatha = { remove_character_modifier = cdol_pantheon_blessing_jain_suparshvanatha }
+		flag:jain_chandraprabha = { remove_character_modifier = cdol_pantheon_blessing_jain_chandraprabha }
+		flag:jain_pushpadanta = { remove_character_modifier = cdol_pantheon_blessing_jain_pushpadanta }
+		flag:jain_shitalanatha = { remove_character_modifier = cdol_pantheon_blessing_jain_shitalanatha }
+		flag:jain_shreyanasanatha = { remove_character_modifier = cdol_pantheon_blessing_jain_shreyanasanatha }
+		flag:jain_vasupujya = { remove_character_modifier = cdol_pantheon_blessing_jain_vasupujya }
+		flag:jain_vimalanatha = { remove_character_modifier = cdol_pantheon_blessing_jain_vimalanatha }
+		flag:jain_anantanatha = { remove_character_modifier = cdol_pantheon_blessing_jain_anantanatha }
+		flag:jain_dharmanatha = { remove_character_modifier = cdol_pantheon_blessing_jain_dharmanatha }
+		flag:jain_shantinatha = { remove_character_modifier = cdol_pantheon_blessing_jain_shantinatha }
+		flag:jain_kunthunatha = { remove_character_modifier = cdol_pantheon_blessing_jain_kunthunatha }
+		flag:jain_aranatha = { remove_character_modifier = cdol_pantheon_blessing_jain_aranatha }
+		flag:jain_mallinatha = { remove_character_modifier = cdol_pantheon_blessing_jain_mallinatha }
+		flag:jain_munisuvrata = { remove_character_modifier = cdol_pantheon_blessing_jain_munisuvrata }
+		flag:jain_naminatha = { remove_character_modifier = cdol_pantheon_blessing_jain_naminatha }
+		flag:jain_neminatha = { remove_character_modifier = cdol_pantheon_blessing_jain_neminatha }
+		flag:jain_parshvanatha = { remove_character_modifier = cdol_pantheon_blessing_jain_parshvanatha }
+		flag:jain_mahavira = { remove_character_modifier = cdol_pantheon_blessing_jain_mahavira }
+		flag:hindu_brahma = { remove_character_modifier = cdol_pantheon_blessing_hindu_brahma }
+		flag:hindu_vishnu = { remove_character_modifier = cdol_pantheon_blessing_hindu_vishnu }
+		flag:hindu_shiva = { remove_character_modifier = cdol_pantheon_blessing_hindu_shiva }
+		flag:hindu_prajapati = { remove_character_modifier = cdol_pantheon_blessing_hindu_prajapati }
+		flag:hindu_agni = { remove_character_modifier = cdol_pantheon_blessing_hindu_agni }
+		flag:hindu_ashvins = { remove_character_modifier = cdol_pantheon_blessing_hindu_ashvins }
+		flag:hindu_chandra = { remove_character_modifier = cdol_pantheon_blessing_hindu_chandra }
+		flag:hindu_dattatreya = { remove_character_modifier = cdol_pantheon_blessing_hindu_dattatreya }
+		flag:hindu_ganesha = { remove_character_modifier = cdol_pantheon_blessing_hindu_ganesha }
+		flag:hindu_hanuman = { remove_character_modifier = cdol_pantheon_blessing_hindu_hanuman }
+		flag:hindu_indra = { remove_character_modifier = cdol_pantheon_blessing_hindu_indra }
+		flag:hindu_kama = { remove_character_modifier = cdol_pantheon_blessing_hindu_kama }
+		flag:hindu_kartikeya = { remove_character_modifier = cdol_pantheon_blessing_hindu_kartikeya }
+		flag:hindu_krishna = { remove_character_modifier = cdol_pantheon_blessing_hindu_krishna }
+		flag:hindu_kubera = { remove_character_modifier = cdol_pantheon_blessing_hindu_kubera }
+		flag:hindu_rama = { remove_character_modifier = cdol_pantheon_blessing_hindu_rama }
+		flag:hindu_shasta = { remove_character_modifier = cdol_pantheon_blessing_hindu_shasta }
+		flag:hindu_surya = { remove_character_modifier = cdol_pantheon_blessing_hindu_surya }
+		flag:hindu_varuna = { remove_character_modifier = cdol_pantheon_blessing_hindu_varuna }
+		flag:hindu_vayu = { remove_character_modifier = cdol_pantheon_blessing_hindu_vayu }
+		flag:hindu_vishvakarma = { remove_character_modifier = cdol_pantheon_blessing_hindu_vishvakarma }
+		flag:hindu_yama = { remove_character_modifier = cdol_pantheon_blessing_hindu_yama }
+		flag:hindu_daksha = { remove_character_modifier = cdol_pantheon_blessing_hindu_daksha }
+		flag:hindu_shani = { remove_character_modifier = cdol_pantheon_blessing_hindu_shani }
+		flag:hindu_mangala = { remove_character_modifier = cdol_pantheon_blessing_hindu_mangala }
+		flag:hindu_budha = { remove_character_modifier = cdol_pantheon_blessing_hindu_budha }
+		flag:hindu_brihaspati = { remove_character_modifier = cdol_pantheon_blessing_hindu_brihaspati }
+		flag:hindu_shukra = { remove_character_modifier = cdol_pantheon_blessing_hindu_shukra }
+		flag:hindu_saraswati = { remove_character_modifier = cdol_pantheon_blessing_hindu_saraswati }
+		flag:hindu_lakshmi = { remove_character_modifier = cdol_pantheon_blessing_hindu_lakshmi }
+		flag:hindu_parvati = { remove_character_modifier = cdol_pantheon_blessing_hindu_parvati }
+		flag:hindu_aditi = { remove_character_modifier = cdol_pantheon_blessing_hindu_aditi }
+		flag:hindu_anumati = { remove_character_modifier = cdol_pantheon_blessing_hindu_anumati }
+		flag:hindu_bhumi = { remove_character_modifier = cdol_pantheon_blessing_hindu_bhumi }
+		flag:hindu_chhaya = { remove_character_modifier = cdol_pantheon_blessing_hindu_chhaya }
+		flag:hindu_durga = { remove_character_modifier = cdol_pantheon_blessing_hindu_durga }
+		flag:hindu_ganga = { remove_character_modifier = cdol_pantheon_blessing_hindu_ganga }
+		flag:hindu_indrani = { remove_character_modifier = cdol_pantheon_blessing_hindu_indrani }
+		flag:hindu_kali = { remove_character_modifier = cdol_pantheon_blessing_hindu_kali }
+		flag:hindu_mara = { remove_character_modifier = cdol_pantheon_blessing_hindu_mara }
+		flag:hindu_mahadevi = { remove_character_modifier = cdol_pantheon_blessing_hindu_mahadevi }
+		flag:hindu_matrikas = { remove_character_modifier = cdol_pantheon_blessing_hindu_matrikas }
+		flag:hindu_mohini = { remove_character_modifier = cdol_pantheon_blessing_hindu_mohini }
+		flag:hindu_radha = { remove_character_modifier = cdol_pantheon_blessing_hindu_radha }
+		flag:hindu_rati = { remove_character_modifier = cdol_pantheon_blessing_hindu_rati }
+		flag:hindu_rohini = { remove_character_modifier = cdol_pantheon_blessing_hindu_rohini }
+		flag:hindu_rukmini = { remove_character_modifier = cdol_pantheon_blessing_hindu_rukmini }
+		flag:hindu_sanjna = { remove_character_modifier = cdol_pantheon_blessing_hindu_sanjna }
+		flag:hindu_sati = { remove_character_modifier = cdol_pantheon_blessing_hindu_sati }
+		flag:hindu_shakti = { remove_character_modifier = cdol_pantheon_blessing_hindu_shakti }
+		flag:hindu_shashthi = { remove_character_modifier = cdol_pantheon_blessing_hindu_shashthi }
+		flag:hindu_sita = { remove_character_modifier = cdol_pantheon_blessing_hindu_sita }
+		flag:hindu_devi_kumari = { remove_character_modifier = cdol_pantheon_blessing_hindu_devi_kumari }
+		flag:hindu_samudradeva = { remove_character_modifier = cdol_pantheon_blessing_hindu_samudradeva }
+		flag:hindu_garuda = { remove_character_modifier = cdol_pantheon_blessing_hindu_garuda }
+		flag:hindu_dakshinamurti = { remove_character_modifier = cdol_pantheon_blessing_hindu_dakshinamurti }
+		flag:hindu_munishwarar = { remove_character_modifier = cdol_pantheon_blessing_hindu_munishwarar }
+		flag:hindu_jagganath = { remove_character_modifier = cdol_pantheon_blessing_hindu_jagganath }
+		flag:hindu_ushas = { remove_character_modifier = cdol_pantheon_blessing_hindu_ushas }
+		flag:hindu_ratri = { remove_character_modifier = cdol_pantheon_blessing_hindu_ratri }
+		flag:theravada_tanhankara = { remove_character_modifier = cdol_pantheon_blessing_theravada_tanhankara }
+		flag:theravada_medhankara = { remove_character_modifier = cdol_pantheon_blessing_theravada_medhankara }
+		flag:theravada_saranankara = { remove_character_modifier = cdol_pantheon_blessing_theravada_saranankara }
+		flag:theravada_dipamkara = { remove_character_modifier = cdol_pantheon_blessing_theravada_dipamkara }
+		flag:theravada_kondanna = { remove_character_modifier = cdol_pantheon_blessing_theravada_kondanna }
+		flag:theravada_mangala = { remove_character_modifier = cdol_pantheon_blessing_theravada_mangala }
+		flag:theravada_sumana = { remove_character_modifier = cdol_pantheon_blessing_theravada_sumana }
+		flag:theravada_revata = { remove_character_modifier = cdol_pantheon_blessing_theravada_revata }
+		flag:theravada_sobhita = { remove_character_modifier = cdol_pantheon_blessing_theravada_sobhita }
+		flag:theravada_anomadassi = { remove_character_modifier = cdol_pantheon_blessing_theravada_anomadassi }
+		flag:theravada_paduma = { remove_character_modifier = cdol_pantheon_blessing_theravada_paduma }
+		flag:theravada_narada = { remove_character_modifier = cdol_pantheon_blessing_theravada_narada }
+		flag:theravada_padumuttara = { remove_character_modifier = cdol_pantheon_blessing_theravada_padumuttara }
+		flag:theravada_sumedha = { remove_character_modifier = cdol_pantheon_blessing_theravada_sumedha }
+		flag:theravada_sujata = { remove_character_modifier = cdol_pantheon_blessing_theravada_sujata }
+		flag:theravada_piyadassi = { remove_character_modifier = cdol_pantheon_blessing_theravada_piyadassi }
+		flag:theravada_atthadassi = { remove_character_modifier = cdol_pantheon_blessing_theravada_atthadassi }
+		flag:theravada_dhammadassi = { remove_character_modifier = cdol_pantheon_blessing_theravada_dhammadassi }
+		flag:theravada_siddhattha = { remove_character_modifier = cdol_pantheon_blessing_theravada_siddhattha }
+		flag:theravada_tissa = { remove_character_modifier = cdol_pantheon_blessing_theravada_tissa }
+		flag:theravada_phussa = { remove_character_modifier = cdol_pantheon_blessing_theravada_phussa }
+		flag:theravada_vipassi = { remove_character_modifier = cdol_pantheon_blessing_theravada_vipassi }
+		flag:theravada_sikhi = { remove_character_modifier = cdol_pantheon_blessing_theravada_sikhi }
+		flag:theravada_vessabhu = { remove_character_modifier = cdol_pantheon_blessing_theravada_vessabhu }
+		flag:theravada_kakusandha = { remove_character_modifier = cdol_pantheon_blessing_theravada_kakusandha }
+		flag:theravada_konagamana = { remove_character_modifier = cdol_pantheon_blessing_theravada_konagamana }
+		flag:theravada_kassapa = { remove_character_modifier = cdol_pantheon_blessing_theravada_kassapa }
+		flag:theravada_gotama = { remove_character_modifier = cdol_pantheon_blessing_theravada_gotama }
+		flag:theravada_metteyya = { remove_character_modifier = cdol_pantheon_blessing_theravada_metteyya }
+		flag:mahayana_gautama = { remove_character_modifier = cdol_pantheon_blessing_mahayana_gautama }
+		flag:mahayana_ratnasambhava = { remove_character_modifier = cdol_pantheon_blessing_mahayana_ratnasambhava }
+		flag:mahayana_amitabha = { remove_character_modifier = cdol_pantheon_blessing_mahayana_amitabha }
+		flag:mahayana_vairocana = { remove_character_modifier = cdol_pantheon_blessing_mahayana_vairocana }
+		flag:mahayana_akshobhya = { remove_character_modifier = cdol_pantheon_blessing_mahayana_akshobhya }
+		flag:mahayana_amoghasiddhi = { remove_character_modifier = cdol_pantheon_blessing_mahayana_amoghasiddhi }
+		flag:mahayana_bhaisajyaguru = { remove_character_modifier = cdol_pantheon_blessing_mahayana_bhaisajyaguru }
+		flag:mahayana_prabhutaratna = { remove_character_modifier = cdol_pantheon_blessing_mahayana_prabhutaratna }
+		flag:mahayana_samantabhadra = { remove_character_modifier = cdol_pantheon_blessing_mahayana_samantabhadra }
+		flag:mahayana_lokesvararaja = { remove_character_modifier = cdol_pantheon_blessing_mahayana_lokesvararaja }
+		flag:mahayana_nagarjuna = { remove_character_modifier = cdol_pantheon_blessing_mahayana_nagarjuna }
+		flag:mahayana_bhaisajyaraja = { remove_character_modifier = cdol_pantheon_blessing_mahayana_bhaisajyaraja }
+		flag:mahayana_candraprabha = { remove_character_modifier = cdol_pantheon_blessing_mahayana_candraprabha }
+		flag:mahayana_nio = { remove_character_modifier = cdol_pantheon_blessing_mahayana_nio }
+		flag:mahayana_supratisthitacaritra = { remove_character_modifier = cdol_pantheon_blessing_mahayana_supratisthitacaritra }
+		flag:mahayana_supuspacandra = { remove_character_modifier = cdol_pantheon_blessing_mahayana_supuspacandra }
+		flag:mahayana_suryaprabha = { remove_character_modifier = cdol_pantheon_blessing_mahayana_suryaprabha }
+		flag:mahayana_vasudhara = { remove_character_modifier = cdol_pantheon_blessing_mahayana_vasudhara }
+		flag:mahayana_visistacaritra = { remove_character_modifier = cdol_pantheon_blessing_mahayana_visistacaritra }
+		flag:mahayana_visuddhacaritra = { remove_character_modifier = cdol_pantheon_blessing_mahayana_visuddhacaritra }
+		flag:mahayana_vimalakirti = { remove_character_modifier = cdol_pantheon_blessing_mahayana_vimalakirti }
+		flag:mahayana_vajdrapani = { remove_character_modifier = cdol_pantheon_blessing_mahayana_vajdrapani }
+		flag:mahayana_avalokitesvara = { remove_character_modifier = cdol_pantheon_blessing_mahayana_avalokitesvara }
+		flag:mahayana_manjusri = { remove_character_modifier = cdol_pantheon_blessing_mahayana_manjusri }
+		flag:mahayana_ksitigarbha = { remove_character_modifier = cdol_pantheon_blessing_mahayana_ksitigarbha }
+		flag:mahayana_maitreya = { remove_character_modifier = cdol_pantheon_blessing_mahayana_maitreya }
+		flag:mahayana_mahasthamaprapta = { remove_character_modifier = cdol_pantheon_blessing_mahayana_mahasthamaprapta }
+		flag:mahayana_akasagarbha = { remove_character_modifier = cdol_pantheon_blessing_mahayana_akasagarbha }
+		flag:mahayana_skanda = { remove_character_modifier = cdol_pantheon_blessing_mahayana_skanda }
+		flag:mahayana_sangharama = { remove_character_modifier = cdol_pantheon_blessing_mahayana_sangharama }
+		flag:vajrayana_padmasambhava = { remove_character_modifier = cdol_pantheon_blessing_vajrayana_padmasambhava }
+		flag:vajrayana_mandarava = { remove_character_modifier = cdol_pantheon_blessing_vajrayana_mandarava }
+		flag:vajrayana_vajrasattva = { remove_character_modifier = cdol_pantheon_blessing_vajrayana_vajrasattva }
+		flag:vajrayana_sitatapatra = { remove_character_modifier = cdol_pantheon_blessing_vajrayana_sitatapatra }
+		flag:vajrayana_cundi = { remove_character_modifier = cdol_pantheon_blessing_vajrayana_cundi }
+		flag:vajrayana_mamaki = { remove_character_modifier = cdol_pantheon_blessing_vajrayana_mamaki }
+		flag:vajrayana_pandaravasini = { remove_character_modifier = cdol_pantheon_blessing_vajrayana_pandaravasini }
+		flag:vajrayana_akasadhatvisvari = { remove_character_modifier = cdol_pantheon_blessing_vajrayana_akasadhatvisvari }
+		flag:vajrayana_locana = { remove_character_modifier = cdol_pantheon_blessing_vajrayana_locana }
+		flag:vajrayana_tara = { remove_character_modifier = cdol_pantheon_blessing_vajrayana_tara }
+		flag:kushite_arensnuphis = { remove_character_modifier = cdol_pantheon_blessing_kushite_arensnuphis }
+		flag:kushite_anhur = { remove_character_modifier = cdol_pantheon_blessing_kushite_anhur }
+		flag:kushite_wusa = { remove_character_modifier = cdol_pantheon_blessing_kushite_wusa }
+		flag:kushite_bes = { remove_character_modifier = cdol_pantheon_blessing_kushite_bes }
+		flag:kushite_dedun = { remove_character_modifier = cdol_pantheon_blessing_kushite_dedun }
+		flag:kushite_merul = { remove_character_modifier = cdol_pantheon_blessing_kushite_merul }
+		flag:kushite_re = { remove_character_modifier = cdol_pantheon_blessing_kushite_re }
+		flag:kushite_sabomakal = { remove_character_modifier = cdol_pantheon_blessing_kushite_sabomakal }
+		flag:kushite_atari = { remove_character_modifier = cdol_pantheon_blessing_kushite_atari }
+		flag:kushite_bastet = { remove_character_modifier = cdol_pantheon_blessing_kushite_bastet }
+		flag:kushite_mehit = { remove_character_modifier = cdol_pantheon_blessing_kushite_mehit }
+		flag:kushite_menhit = { remove_character_modifier = cdol_pantheon_blessing_kushite_menhit }
+		flag:kushite_aman = { remove_character_modifier = cdol_pantheon_blessing_kushite_aman }
+		flag:kushite_amesemi = { remove_character_modifier = cdol_pantheon_blessing_kushite_amesemi }
+		flag:kushite_apedemak = { remove_character_modifier = cdol_pantheon_blessing_kushite_apedemak }
+		flag:yoruba_oduduwa = { remove_character_modifier = cdol_pantheon_blessing_yoruba_oduduwa }
+		flag:yoruba_obatala = { remove_character_modifier = cdol_pantheon_blessing_yoruba_obatala }
+		flag:yoruba_aganju = { remove_character_modifier = cdol_pantheon_blessing_yoruba_aganju }
+		flag:yoruba_agemo = { remove_character_modifier = cdol_pantheon_blessing_yoruba_agemo }
+		flag:yoruba_ajaka = { remove_character_modifier = cdol_pantheon_blessing_yoruba_ajaka }
+		flag:yoruba_ibeji = { remove_character_modifier = cdol_pantheon_blessing_yoruba_ibeji }
+		flag:yoruba_ayangalu = { remove_character_modifier = cdol_pantheon_blessing_yoruba_ayangalu }
+		flag:yoruba_ayelala = { remove_character_modifier = cdol_pantheon_blessing_yoruba_ayelala }
+		flag:yoruba_babalu_aye = { remove_character_modifier = cdol_pantheon_blessing_yoruba_babalu_aye }
+		flag:yoruba_elegua = { remove_character_modifier = cdol_pantheon_blessing_yoruba_elegua }
+		flag:yoruba_erinle = { remove_character_modifier = cdol_pantheon_blessing_yoruba_erinle }
+		flag:yoruba_esu = { remove_character_modifier = cdol_pantheon_blessing_yoruba_esu }
+		flag:yoruba_iya_nla = { remove_character_modifier = cdol_pantheon_blessing_yoruba_iya_nla }
+		flag:yoruba_ogun = { remove_character_modifier = cdol_pantheon_blessing_yoruba_ogun }
+		flag:yoruba_olokun = { remove_character_modifier = cdol_pantheon_blessing_yoruba_olokun }
+		flag:yoruba_ori = { remove_character_modifier = cdol_pantheon_blessing_yoruba_ori }
+		flag:yoruba_oko = { remove_character_modifier = cdol_pantheon_blessing_yoruba_oko }
+		flag:yoruba_osumare = { remove_character_modifier = cdol_pantheon_blessing_yoruba_osumare }
+		flag:yoruba_oba = { remove_character_modifier = cdol_pantheon_blessing_yoruba_oba }
+		flag:yoruba_orunmila = { remove_character_modifier = cdol_pantheon_blessing_yoruba_orunmila }
+		flag:yoruba_osanyin = { remove_character_modifier = cdol_pantheon_blessing_yoruba_osanyin }
+		flag:yoruba_osoosi = { remove_character_modifier = cdol_pantheon_blessing_yoruba_osoosi }
+		flag:yoruba_osun = { remove_character_modifier = cdol_pantheon_blessing_yoruba_osun }
+		flag:yoruba_oya = { remove_character_modifier = cdol_pantheon_blessing_yoruba_oya }
+		flag:yoruba_shango = { remove_character_modifier = cdol_pantheon_blessing_yoruba_shango }
+		flag:yoruba_yemoja = { remove_character_modifier = cdol_pantheon_blessing_yoruba_yemoja }
+		flag:egypt_nu = { remove_character_modifier = cdol_pantheon_blessing_egypt_nu }
+		flag:egypt_amun = { remove_character_modifier = cdol_pantheon_blessing_egypt_amun }
+		flag:egypt_heh = { remove_character_modifier = cdol_pantheon_blessing_egypt_heh }
+		flag:egypt_kek = { remove_character_modifier = cdol_pantheon_blessing_egypt_kek }
+		flag:egypt_atum = { remove_character_modifier = cdol_pantheon_blessing_egypt_atum }
+		flag:egypt_shu = { remove_character_modifier = cdol_pantheon_blessing_egypt_shu }
+		flag:egypt_tefnut = { remove_character_modifier = cdol_pantheon_blessing_egypt_tefnut }
+		flag:egypt_geb = { remove_character_modifier = cdol_pantheon_blessing_egypt_geb }
+		flag:egypt_nut = { remove_character_modifier = cdol_pantheon_blessing_egypt_nut }
+		flag:egypt_osiris = { remove_character_modifier = cdol_pantheon_blessing_egypt_osiris }
+		flag:egypt_isis = { remove_character_modifier = cdol_pantheon_blessing_egypt_isis }
+		flag:egypt_set = { remove_character_modifier = cdol_pantheon_blessing_egypt_set }
+		flag:egypt_nephthys = { remove_character_modifier = cdol_pantheon_blessing_egypt_nephthys }
+		flag:egypt_ra = { remove_character_modifier = cdol_pantheon_blessing_egypt_ra }
+		flag:egypt_mut = { remove_character_modifier = cdol_pantheon_blessing_egypt_mut }
+		flag:egypt_khonsu = { remove_character_modifier = cdol_pantheon_blessing_egypt_khonsu }
+		flag:egypt_khnum = { remove_character_modifier = cdol_pantheon_blessing_egypt_khnum }
+		flag:egypt_satis = { remove_character_modifier = cdol_pantheon_blessing_egypt_satis }
+		flag:egypt_anuket = { remove_character_modifier = cdol_pantheon_blessing_egypt_anuket }
+		flag:egypt_ptah = { remove_character_modifier = cdol_pantheon_blessing_egypt_ptah }
+		flag:egypt_horus = { remove_character_modifier = cdol_pantheon_blessing_egypt_horus }
+		flag:egypt_anubis = { remove_character_modifier = cdol_pantheon_blessing_egypt_anubis }
+		flag:egypt_bennu = { remove_character_modifier = cdol_pantheon_blessing_egypt_bennu }
+		flag:egypt_bes = { remove_character_modifier = cdol_pantheon_blessing_egypt_bes }
+		flag:egypt_thoth = { remove_character_modifier = cdol_pantheon_blessing_egypt_thoth }
+		flag:egypt_shai = { remove_character_modifier = cdol_pantheon_blessing_egypt_shai }
+		flag:egypt_sekhmet = { remove_character_modifier = cdol_pantheon_blessing_egypt_sekhmet }
+		flag:egypt_bastet = { remove_character_modifier = cdol_pantheon_blessing_egypt_bastet }
+		flag:egypt_hathor = { remove_character_modifier = cdol_pantheon_blessing_egypt_hathor }
+		flag:egypt_mafdet = { remove_character_modifier = cdol_pantheon_blessing_egypt_mafdet }
+		flag:egypt_khepri = { remove_character_modifier = cdol_pantheon_blessing_egypt_khepri }
+		flag:egypt_min = { remove_character_modifier = cdol_pantheon_blessing_egypt_min }
+		flag:egypt_montu = { remove_character_modifier = cdol_pantheon_blessing_egypt_montu }
+		flag:egypt_onuris = { remove_character_modifier = cdol_pantheon_blessing_egypt_onuris }
+		flag:egypt_sobek = { remove_character_modifier = cdol_pantheon_blessing_egypt_sobek }
+		flag:egypt_heqet = { remove_character_modifier = cdol_pantheon_blessing_egypt_heqet }
+		flag:egypt_maat = { remove_character_modifier = cdol_pantheon_blessing_egypt_maat }
+		flag:egypt_neith = { remove_character_modifier = cdol_pantheon_blessing_egypt_neith }
+		flag:egypt_nekhbet = { remove_character_modifier = cdol_pantheon_blessing_egypt_nekhbet }
+		flag:egypt_pakhet = { remove_character_modifier = cdol_pantheon_blessing_egypt_pakhet }
+		flag:egypt_renenutet = { remove_character_modifier = cdol_pantheon_blessing_egypt_renenutet }
+		flag:egypt_serket = { remove_character_modifier = cdol_pantheon_blessing_egypt_serket }
+		flag:egypt_wadjet = { remove_character_modifier = cdol_pantheon_blessing_egypt_wadjet }
+		flag:egypt_wosret = { remove_character_modifier = cdol_pantheon_blessing_egypt_wosret }
+		flag:egypt_sepdet = { remove_character_modifier = cdol_pantheon_blessing_egypt_sepdet }
+		flag:egypt_hapi = { remove_character_modifier = cdol_pantheon_blessing_egypt_hapi }
+		flag:egypt_werethekau = { remove_character_modifier = cdol_pantheon_blessing_egypt_werethekau }
+		flag:egypt_heka = { remove_character_modifier = cdol_pantheon_blessing_egypt_heka }
+		flag:egypt_hemen = { remove_character_modifier = cdol_pantheon_blessing_egypt_hemen }
+		flag:egypt_wepwawet = { remove_character_modifier = cdol_pantheon_blessing_egypt_wepwawet }
+		flag:egypt_mehetweret = { remove_character_modifier = cdol_pantheon_blessing_egypt_mehetweret }
+		flag:egypt_hedjhotep = { remove_character_modifier = cdol_pantheon_blessing_egypt_hedjhotep }
+		flag:egypt_imhotep = { remove_character_modifier = cdol_pantheon_blessing_egypt_imhotep }
+		flag:egypt_amenhotep = { remove_character_modifier = cdol_pantheon_blessing_egypt_amenhotep }
+		flag:egypt_hermanubis = { remove_character_modifier = cdol_pantheon_blessing_egypt_hermanubis }
+		flag:egypt_hermes_trismegistus = { remove_character_modifier = cdol_pantheon_blessing_egypt_hermes_trismegistus }
+		flag:egypt_harpokrates = { remove_character_modifier = cdol_pantheon_blessing_egypt_harpokrates }
+		flag:egypt_serapis = { remove_character_modifier = cdol_pantheon_blessing_egypt_serapis }
+		flag:naamah = { remove_character_modifier = cdol_pantheon_blessing_naamah }
+		flag:argat_bat_mahlat = { remove_character_modifier = cdol_pantheon_blessing_argat_bat_mahlat }
+		flag:eisheth_zenunim = { remove_character_modifier = cdol_pantheon_blessing_eisheth_zenunim }
+		flag:tanin_iver = { remove_character_modifier = cdol_pantheon_blessing_tanin_iver }
+		flag:lady_lyske = { remove_character_modifier = cdol_pantheon_blessing_lady_lyske }
+		flag:lustful_eve = { remove_character_modifier = cdol_pantheon_blessing_lustful_eve }
+		flag:cn_shangdi = { remove_character_modifier = cdol_pantheon_blessing_cn_shangdi }
+		flag:cn_taiyi = { remove_character_modifier = cdol_pantheon_blessing_cn_taiyi }
+		flag:cn_fuxi = { remove_character_modifier = cdol_pantheon_blessing_cn_fuxi }
+		flag:cn_nuwa = { remove_character_modifier = cdol_pantheon_blessing_cn_nuwa }
+		flag:cn_shennong = { remove_character_modifier = cdol_pantheon_blessing_cn_shennong }
+		flag:cn_huangdi = { remove_character_modifier = cdol_pantheon_blessing_cn_huangdi }
+		flag:cn_cangdi = { remove_character_modifier = cdol_pantheon_blessing_cn_cangdi }
+		flag:cn_heidi = { remove_character_modifier = cdol_pantheon_blessing_cn_heidi }
+		flag:cn_chidi = { remove_character_modifier = cdol_pantheon_blessing_cn_chidi }
+		flag:cn_baidi = { remove_character_modifier = cdol_pantheon_blessing_cn_baidi }
+		flag:cn_tianguan = { remove_character_modifier = cdol_pantheon_blessing_cn_tianguan }
+		flag:cn_diguan = { remove_character_modifier = cdol_pantheon_blessing_cn_diguan }
+		flag:cn_shuiguan = { remove_character_modifier = cdol_pantheon_blessing_cn_shuiguan }
+		flag:cn_yuanshi_tianzun = { remove_character_modifier = cdol_pantheon_blessing_cn_yuanshi_tianzun }
+		flag:cn_daode_tianzun = { remove_character_modifier = cdol_pantheon_blessing_cn_daode_tianzun }
+		flag:cn_lingbao_tianzun = { remove_character_modifier = cdol_pantheon_blessing_cn_lingbao_tianzun }
+		flag:cn_wenchang_wang = { remove_character_modifier = cdol_pantheon_blessing_cn_wenchang_wang }
+		flag:cn_guan_gong = { remove_character_modifier = cdol_pantheon_blessing_cn_guan_gong }
+		flag:cn_jiutian_xuannu = { remove_character_modifier = cdol_pantheon_blessing_cn_jiutian_xuannu }
+		flag:cn_sunu = { remove_character_modifier = cdol_pantheon_blessing_cn_sunu }
+		flag:cn_yuhuang = { remove_character_modifier = cdol_pantheon_blessing_cn_yuhuang }
+		flag:cn_doumu = { remove_character_modifier = cdol_pantheon_blessing_cn_doumu }
+		flag:cn_pangu = { remove_character_modifier = cdol_pantheon_blessing_cn_pangu }
+		flag:cn_xiwangmu = { remove_character_modifier = cdol_pantheon_blessing_cn_xiwangmu }
+		flag:cn_dongwanggong = { remove_character_modifier = cdol_pantheon_blessing_cn_dongwanggong }
+		flag:cn_hou_yi = { remove_character_modifier = cdol_pantheon_blessing_cn_hou_yi }
+		flag:cn_chang_e = { remove_character_modifier = cdol_pantheon_blessing_cn_chang_e }
+		flag:cn_yanluo_wang = { remove_character_modifier = cdol_pantheon_blessing_cn_yanluo_wang }
+		flag:cn_yinyanggong = { remove_character_modifier = cdol_pantheon_blessing_cn_yinyanggong }
+		flag:cn_houtu = { remove_character_modifier = cdol_pantheon_blessing_cn_houtu }
+		flag:cn_wufang_longwang = { remove_character_modifier = cdol_pantheon_blessing_cn_wufang_longwang }
+		flag:cn_sihai_longwang = { remove_character_modifier = cdol_pantheon_blessing_cn_sihai_longwang }
+		flag:cn_leishen = { remove_character_modifier = cdol_pantheon_blessing_cn_leishen }
+		flag:cn_dianmu = { remove_character_modifier = cdol_pantheon_blessing_cn_dianmu }
+		flag:cn_xihe = { remove_character_modifier = cdol_pantheon_blessing_cn_xihe }
+		flag:cn_changxi = { remove_character_modifier = cdol_pantheon_blessing_cn_changxi }
+		flag:cn_dijun = { remove_character_modifier = cdol_pantheon_blessing_cn_dijun }
+		flag:cn_fengbo = { remove_character_modifier = cdol_pantheon_blessing_cn_fengbo }
+		flag:cn_hebo = { remove_character_modifier = cdol_pantheon_blessing_cn_hebo }
+		flag:cn_canshen = { remove_character_modifier = cdol_pantheon_blessing_cn_canshen }
+		flag:cn_caishen = { remove_character_modifier = cdol_pantheon_blessing_cn_caishen }
+		flag:cn_yanshen = { remove_character_modifier = cdol_pantheon_blessing_cn_yanshen }
+		flag:cn_cangjie = { remove_character_modifier = cdol_pantheon_blessing_cn_cangjie }
+		flag:cn_chen_jinggu = { remove_character_modifier = cdol_pantheon_blessing_cn_chen_jinggu }
+		flag:cn_erlang_shen = { remove_character_modifier = cdol_pantheon_blessing_cn_erlang_shen }
+		flag:cn_guanyin = { remove_character_modifier = cdol_pantheon_blessing_cn_guanyin }
+		flag:cn_yidi = { remove_character_modifier = cdol_pantheon_blessing_cn_yidi }
+		flag:cn_longmu = { remove_character_modifier = cdol_pantheon_blessing_cn_longmu }
+		flag:cn_lu_ban = { remove_character_modifier = cdol_pantheon_blessing_cn_lu_ban }
+		flag:cn_mazu = { remove_character_modifier = cdol_pantheon_blessing_cn_mazu }
+		flag:cn_tuotali_tianwang = { remove_character_modifier = cdol_pantheon_blessing_cn_tuotali_tianwang }
+		flag:cn_muzha = { remove_character_modifier = cdol_pantheon_blessing_cn_muzha }
+		flag:cn_jinzha = { remove_character_modifier = cdol_pantheon_blessing_cn_jinzha }
+		flag:cn_nezha = { remove_character_modifier = cdol_pantheon_blessing_cn_nezha }
+		flag:cn_yuexia_laoren = { remove_character_modifier = cdol_pantheon_blessing_cn_yuexia_laoren }
+		flag:cn_zaoshen = { remove_character_modifier = cdol_pantheon_blessing_cn_zaoshen }
+		flag:cn_zhong_kui = { remove_character_modifier = cdol_pantheon_blessing_cn_zhong_kui }
+		flag:cn_fu_lu_sho = { remove_character_modifier = cdol_pantheon_blessing_cn_fu_lu_sho }
+		flag:cn_huxian = { remove_character_modifier = cdol_pantheon_blessing_cn_huxian }
+		flag:jp_izanagi = { remove_character_modifier = cdol_pantheon_blessing_jp_izanagi }
+		flag:jp_izanami = { remove_character_modifier = cdol_pantheon_blessing_jp_izanami }
+		flag:jp_kuninotokotachi = { remove_character_modifier = cdol_pantheon_blessing_jp_kuninotokotachi }
+		flag:jp_amaterasu = { remove_character_modifier = cdol_pantheon_blessing_jp_amaterasu }
+		flag:jp_amenouzume = { remove_character_modifier = cdol_pantheon_blessing_jp_amenouzume }
+		flag:jp_fujin = { remove_character_modifier = cdol_pantheon_blessing_jp_fujin }
+		flag:jp_hachiman = { remove_character_modifier = cdol_pantheon_blessing_jp_hachiman }
+		flag:jp_inari = { remove_character_modifier = cdol_pantheon_blessing_jp_inari }
+		flag:jp_niniginomikoto = { remove_character_modifier = cdol_pantheon_blessing_jp_niniginomikoto }
+		flag:jp_okuninushi = { remove_character_modifier = cdol_pantheon_blessing_jp_okuninushi }
+		flag:jp_omoikane = { remove_character_modifier = cdol_pantheon_blessing_jp_omoikane }
+		flag:jp_omononushi = { remove_character_modifier = cdol_pantheon_blessing_jp_omononushi }
+		flag:jp_raijin = { remove_character_modifier = cdol_pantheon_blessing_jp_raijin }
+		flag:jp_ryujin = { remove_character_modifier = cdol_pantheon_blessing_jp_ryujin }
+		flag:jp_suijin = { remove_character_modifier = cdol_pantheon_blessing_jp_suijin }
+		flag:jp_susanoonomikoto = { remove_character_modifier = cdol_pantheon_blessing_jp_susanoonomikoto }
+		flag:jp_takemikazuchi = { remove_character_modifier = cdol_pantheon_blessing_jp_takemikazuchi }
+		flag:jp_takeminakata = { remove_character_modifier = cdol_pantheon_blessing_jp_takeminakata }
+		flag:jp_toyotamahime = { remove_character_modifier = cdol_pantheon_blessing_jp_toyotamahime }
+		flag:jp_tsukuyominomikoto = { remove_character_modifier = cdol_pantheon_blessing_jp_tsukuyominomikoto }
+		flag:jp_yatagarasu = { remove_character_modifier = cdol_pantheon_blessing_jp_yatagarasu }
+		flag:jp_amenominakanushi = { remove_character_modifier = cdol_pantheon_blessing_jp_amenominakanushi }
+		flag:jp_takamimusubi = { remove_character_modifier = cdol_pantheon_blessing_jp_takamimusubi }
+		flag:jp_kamimusubi = { remove_character_modifier = cdol_pantheon_blessing_jp_kamimusubi }
+		flag:jp_amenokoyane = { remove_character_modifier = cdol_pantheon_blessing_jp_amenokoyane }
+		flag:jp_amenotajikarao = { remove_character_modifier = cdol_pantheon_blessing_jp_amenotajikarao }
+		flag:jp_kuebiko = { remove_character_modifier = cdol_pantheon_blessing_jp_kuebiko }
+		flag:jp_kojin = { remove_character_modifier = cdol_pantheon_blessing_jp_kojin }
+		flag:jp_hoderi = { remove_character_modifier = cdol_pantheon_blessing_jp_hoderi }
+		flag:jp_amenohoakari = { remove_character_modifier = cdol_pantheon_blessing_jp_amenohoakari }
+		flag:jp_amatsumikaboshi = { remove_character_modifier = cdol_pantheon_blessing_jp_amatsumikaboshi }
+		flag:jp_amatsumara = { remove_character_modifier = cdol_pantheon_blessing_jp_amatsumara }
+		flag:jp_kukurihime = { remove_character_modifier = cdol_pantheon_blessing_jp_kukurihime }
+		flag:jp_kuraokami = { remove_character_modifier = cdol_pantheon_blessing_jp_kuraokami }
+		flag:jp_kuzuryu = { remove_character_modifier = cdol_pantheon_blessing_jp_kuzuryu }
+		flag:jp_sarutahiko = { remove_character_modifier = cdol_pantheon_blessing_jp_sarutahiko }
+		flag:jp_wakahirume = { remove_character_modifier = cdol_pantheon_blessing_jp_wakahirume }
+		flag:jp_konohanasakuyahime = { remove_character_modifier = cdol_pantheon_blessing_jp_konohanasakuyahime }
+		flag:jp_oyamatsumi = { remove_character_modifier = cdol_pantheon_blessing_jp_oyamatsumi }
+		flag:jp_myoken = { remove_character_modifier = cdol_pantheon_blessing_jp_myoken }
+		flag:jp_aizen = { remove_character_modifier = cdol_pantheon_blessing_jp_aizen }
+		flag:jp_amida = { remove_character_modifier = cdol_pantheon_blessing_jp_amida }
+		flag:jp_daruma = { remove_character_modifier = cdol_pantheon_blessing_jp_daruma }
+		flag:jp_kannon = { remove_character_modifier = cdol_pantheon_blessing_jp_kannon }
+		flag:jp_jizo = { remove_character_modifier = cdol_pantheon_blessing_jp_jizo }
+		flag:jp_yakushi = { remove_character_modifier = cdol_pantheon_blessing_jp_yakushi }
+		flag:jp_benzaiten = { remove_character_modifier = cdol_pantheon_blessing_jp_benzaiten }
+		flag:jp_bishamonten = { remove_character_modifier = cdol_pantheon_blessing_jp_bishamonten }
+		flag:jp_daikokuten = { remove_character_modifier = cdol_pantheon_blessing_jp_daikokuten }
+		flag:jp_ebisu = { remove_character_modifier = cdol_pantheon_blessing_jp_ebisu }
+		flag:jp_fukurokuju = { remove_character_modifier = cdol_pantheon_blessing_jp_fukurokuju }
+		flag:jp_kichijoten = { remove_character_modifier = cdol_pantheon_blessing_jp_kichijoten }
+		flag:arabic_al_ilah = { remove_character_modifier = cdol_pantheon_blessing_arabic_al_ilah }
+		flag:arabic_al_uzza = { remove_character_modifier = cdol_pantheon_blessing_arabic_al_uzza }
+		flag:arabic_al_lat = { remove_character_modifier = cdol_pantheon_blessing_arabic_al_lat }
+		flag:arabic_manat = { remove_character_modifier = cdol_pantheon_blessing_arabic_manat }
+		flag:arabic_dushara = { remove_character_modifier = cdol_pantheon_blessing_arabic_dushara }
+		flag:arabic_manaf = { remove_character_modifier = cdol_pantheon_blessing_arabic_manaf }
+		flag:arabic_nuha = { remove_character_modifier = cdol_pantheon_blessing_arabic_nuha }
+		flag:arabic_al_kutbay = { remove_character_modifier = cdol_pantheon_blessing_arabic_al_kutbay }
+		flag:arabic_asira = { remove_character_modifier = cdol_pantheon_blessing_arabic_asira }
+		flag:arabic_awal = { remove_character_modifier = cdol_pantheon_blessing_arabic_awal }
+		flag:arabic_azizos = { remove_character_modifier = cdol_pantheon_blessing_arabic_azizos }
+		flag:arabic_quzah = { remove_character_modifier = cdol_pantheon_blessing_arabic_quzah }
+		flag:arabic_ara = { remove_character_modifier = cdol_pantheon_blessing_arabic_ara }
+		flag:arabic_abgal = { remove_character_modifier = cdol_pantheon_blessing_arabic_abgal }
+		flag:arabic_aglibol = { remove_character_modifier = cdol_pantheon_blessing_arabic_aglibol }
+		flag:arabic_al_qaum = { remove_character_modifier = cdol_pantheon_blessing_arabic_al_qaum }
+		flag:arabic_atarsamain = { remove_character_modifier = cdol_pantheon_blessing_arabic_atarsamain }
+		flag:arabic_baalshamin = { remove_character_modifier = cdol_pantheon_blessing_arabic_baalshamin }
+		flag:arabic_bel = { remove_character_modifier = cdol_pantheon_blessing_arabic_bel }
+		flag:arabic_hubal = { remove_character_modifier = cdol_pantheon_blessing_arabic_hubal }
+		flag:arabic_suwa = { remove_character_modifier = cdol_pantheon_blessing_arabic_suwa }
+		flag:arabic_theandrios = { remove_character_modifier = cdol_pantheon_blessing_arabic_theandrios }
+		flag:arabic_wadd = { remove_character_modifier = cdol_pantheon_blessing_arabic_wadd }
+		flag:arabic_malakbel = { remove_character_modifier = cdol_pantheon_blessing_arabic_malakbel }
+		flag:arabic_orotalt = { remove_character_modifier = cdol_pantheon_blessing_arabic_orotalt }
+		flag:arabic_ruda = { remove_character_modifier = cdol_pantheon_blessing_arabic_ruda }
+		flag:arabic_sad = { remove_character_modifier = cdol_pantheon_blessing_arabic_sad }
+		flag:arabic_yarhibol = { remove_character_modifier = cdol_pantheon_blessing_arabic_yarhibol }
+		flag:arabic_isaf_naila = { remove_character_modifier = cdol_pantheon_blessing_arabic_isaf_naila }
+		flag:arabic_kahl = { remove_character_modifier = cdol_pantheon_blessing_arabic_kahl }
+		flag:arabic_almaqah = { remove_character_modifier = cdol_pantheon_blessing_arabic_almaqah }
+		flag:arabic_amm = { remove_character_modifier = cdol_pantheon_blessing_arabic_amm }
+		flag:arabic_anbay = { remove_character_modifier = cdol_pantheon_blessing_arabic_anbay }
+		flag:arabic_athtar = { remove_character_modifier = cdol_pantheon_blessing_arabic_athtar }
+		flag:arabic_dhat_badan = { remove_character_modifier = cdol_pantheon_blessing_arabic_dhat_badan }
+		flag:arabic_haubas = { remove_character_modifier = cdol_pantheon_blessing_arabic_haubas }
+		flag:arabic_talab = { remove_character_modifier = cdol_pantheon_blessing_arabic_talab }
+		flag:arabic_qaynan = { remove_character_modifier = cdol_pantheon_blessing_arabic_qaynan }
+		flag:arabic_basamum = { remove_character_modifier = cdol_pantheon_blessing_arabic_basamum }
+		flag:arabic_dhul_khalasa = { remove_character_modifier = cdol_pantheon_blessing_arabic_dhul_khalasa }
+		flag:arabic_haukim = { remove_character_modifier = cdol_pantheon_blessing_arabic_haukim }
+		flag:arabic_nasr = { remove_character_modifier = cdol_pantheon_blessing_arabic_nasr }
+		flag:arabic_sin = { remove_character_modifier = cdol_pantheon_blessing_arabic_sin }
+		flag:arabic_yauq = { remove_character_modifier = cdol_pantheon_blessing_arabic_yauq }
+		flag:arabic_yaghuth = { remove_character_modifier = cdol_pantheon_blessing_arabic_yaghuth }
+		flag:arabic_yatha = { remove_character_modifier = cdol_pantheon_blessing_arabic_yatha }
+		flag:arabic_shams = { remove_character_modifier = cdol_pantheon_blessing_arabic_shams }
+		flag:arabic_dhu_samui = { remove_character_modifier = cdol_pantheon_blessing_arabic_dhu_samui }
+		flag:koreanic_haneunim = { remove_character_modifier = cdol_pantheon_blessing_koreanic_haneunim }
+		flag:koreanic_hwanung = { remove_character_modifier = cdol_pantheon_blessing_koreanic_hwanung }
+		flag:koreanic_dangun = { remove_character_modifier = cdol_pantheon_blessing_koreanic_dangun }
+		flag:koreanic_jumong = { remove_character_modifier = cdol_pantheon_blessing_koreanic_jumong }
+		flag:koreanic_magohalmi = { remove_character_modifier = cdol_pantheon_blessing_koreanic_magohalmi }
+		flag:koreanic_barigongju = { remove_character_modifier = cdol_pantheon_blessing_koreanic_barigongju }
+		flag:koreanic_gangnim = { remove_character_modifier = cdol_pantheon_blessing_koreanic_gangnim }
+		flag:koreanic_pungbaek = { remove_character_modifier = cdol_pantheon_blessing_koreanic_pungbaek }
+		flag:koreanic_yeongdeung_halmang = { remove_character_modifier = cdol_pantheon_blessing_koreanic_yeongdeung_halmang }
+		flag:koreanic_jacheongbi = { remove_character_modifier = cdol_pantheon_blessing_koreanic_jacheongbi }
+		flag:koreanic_onari = { remove_character_modifier = cdol_pantheon_blessing_koreanic_onari }
+		flag:koreanic_duduri = { remove_character_modifier = cdol_pantheon_blessing_koreanic_duduri }
+		flag:koreanic_gameunjang_ari = { remove_character_modifier = cdol_pantheon_blessing_koreanic_gameunjang_ari }
+		flag:koreanic_gunung = { remove_character_modifier = cdol_pantheon_blessing_koreanic_gunung }
+		flag:koreanic_golmaegi = { remove_character_modifier = cdol_pantheon_blessing_koreanic_golmaegi }
+		flag:koreanic_gamang = { remove_character_modifier = cdol_pantheon_blessing_koreanic_gamang }
+		flag:koreanic_hogubyeolseong = { remove_character_modifier = cdol_pantheon_blessing_koreanic_hogubyeolseong }
+		flag:koreanic_geollipsin = { remove_character_modifier = cdol_pantheon_blessing_koreanic_geollipsin }
+		flag:koreanic_jeseok = { remove_character_modifier = cdol_pantheon_blessing_koreanic_jeseok }
+		flag:koreanic_yeonma = { remove_character_modifier = cdol_pantheon_blessing_koreanic_yeonma }
+		flag:koreanic_dokkaebi = { remove_character_modifier = cdol_pantheon_blessing_koreanic_dokkaebi }
+		flag:koreanic_yeongdeung = { remove_character_modifier = cdol_pantheon_blessing_koreanic_yeongdeung }
+		flag:koreanic_mireuk = { remove_character_modifier = cdol_pantheon_blessing_koreanic_mireuk }
+		flag:koreanic_sejon = { remove_character_modifier = cdol_pantheon_blessing_koreanic_sejon }
+		flag:koreanic_sansin = { remove_character_modifier = cdol_pantheon_blessing_koreanic_sansin }
+		flag:koreanic_seonang = { remove_character_modifier = cdol_pantheon_blessing_koreanic_seonang }
+		flag:koreanic_sugumaegi = { remove_character_modifier = cdol_pantheon_blessing_koreanic_sugumaegi }
+		flag:koreanic_baeseonang = { remove_character_modifier = cdol_pantheon_blessing_koreanic_baeseonang }
+		flag:koreanic_bonhyang = { remove_character_modifier = cdol_pantheon_blessing_koreanic_bonhyang }
+		flag:koreanic_bugun = { remove_character_modifier = cdol_pantheon_blessing_koreanic_bugun }
+		flag:koreanic_bulsahalmeoni = { remove_character_modifier = cdol_pantheon_blessing_koreanic_bulsahalmeoni }
+		flag:koreanic_changbussi = { remove_character_modifier = cdol_pantheon_blessing_koreanic_changbussi }
+		flag:koreanic_seolmundaehalmang = { remove_character_modifier = cdol_pantheon_blessing_koreanic_seolmundaehalmang }
+		flag:koreanic_seongju = { remove_character_modifier = cdol_pantheon_blessing_koreanic_seongju }
+		flag:koreanic_teoju = { remove_character_modifier = cdol_pantheon_blessing_koreanic_teoju }
+		flag:koreanic_jowang = { remove_character_modifier = cdol_pantheon_blessing_koreanic_jowang }
+		flag:koreanic_samsin = { remove_character_modifier = cdol_pantheon_blessing_koreanic_samsin }
+		flag:koreanic_daegam = { remove_character_modifier = cdol_pantheon_blessing_koreanic_daegam }
+		flag:koreanic_chilseong = { remove_character_modifier = cdol_pantheon_blessing_koreanic_chilseong }
+		flag:koreanic_eop = { remove_character_modifier = cdol_pantheon_blessing_koreanic_eop }
+		flag:koreanic_yongwang = { remove_character_modifier = cdol_pantheon_blessing_koreanic_yongwang }
+		flag:koreanic_umasin = { remove_character_modifier = cdol_pantheon_blessing_koreanic_umasin }
+		flag:koreanic_munsin = { remove_character_modifier = cdol_pantheon_blessing_koreanic_munsin }
+		flag:koreanic_cheuksin = { remove_character_modifier = cdol_pantheon_blessing_koreanic_cheuksin }
+		flag:koreanic_cheollyung = { remove_character_modifier = cdol_pantheon_blessing_koreanic_cheollyung }
+		flag:koreanic_josang = { remove_character_modifier = cdol_pantheon_blessing_koreanic_josang }
+	}
+	# 0.17 
+	## Do this before remove variable so that it can check if you have all four "deities" before the effect was fired.
+	if = {
+ 		limit = {
+ 			AND = {
+ 				has_variable = pantheon_deity_01
+				has_variable = pantheon_deity_02
+				has_variable = pantheon_deity_03
+				has_variable = pantheon_deity_04
+ 			}
+ 		}
+		switch = { 
+			trigger = has_character_modifier 	
+			cdol_pantheon_blessing_lustborne_synergy = { remove_character_modifier = cdol_pantheon_blessing_lustborne_synergy }
+			cdol_pantheon_blessing_gaelic_synergy = { remove_character_modifier = cdol_pantheon_blessing_gaelic_synergy }
+			cdol_pantheon_blessing_pangallic_synergy = { remove_character_modifier = cdol_pantheon_blessing_pangallic_synergy }
+			cdol_pantheon_blessing_brythonic_synergy = { remove_character_modifier = cdol_pantheon_blessing_brythonic_synergy }
+			cdol_pantheon_blessing_hellenic_synergy = { remove_character_modifier = cdol_pantheon_blessing_hellenic_synergy }
+			cdol_pantheon_blessing_roman_synergy = { remove_character_modifier = cdol_pantheon_blessing_roman_synergy }
+			cdol_pantheon_blessing_norse_synergy = { remove_character_modifier = cdol_pantheon_blessing_norse_synergy }
+			cdol_pantheon_blessing_finnic_synergy = { remove_character_modifier = cdol_pantheon_blessing_finnic_synergy }
+			cdol_pantheon_blessing_slavic_synergy = { remove_character_modifier = cdol_pantheon_blessing_slavic_synergy }
+			cdol_pantheon_blessing_baltic_synergy = { remove_character_modifier = cdol_pantheon_blessing_baltic_synergy }
+			cdol_pantheon_blessing_christianity_synergy = { remove_character_modifier = cdol_pantheon_blessing_christianity_synergy }
+			cdol_pantheon_blessing_judaism_synergy = { remove_character_modifier = cdol_pantheon_blessing_judaism_synergy }
+			cdol_pantheon_blessing_zoroastrian_synergy = { remove_character_modifier = cdol_pantheon_blessing_zoroastrian_synergy }
+			cdol_pantheon_blessing_jain_synergy = { remove_character_modifier = cdol_pantheon_blessing_jain_synergy }
+			cdol_pantheon_blessing_hinduism_synergy = { remove_character_modifier = cdol_pantheon_blessing_hinduism_synergy }
+			cdol_pantheon_blessing_theravada_synergy = { remove_character_modifier = cdol_pantheon_blessing_theravada_synergy }
+			cdol_pantheon_blessing_mahayana_synergy = { remove_character_modifier = cdol_pantheon_blessing_mahayana_synergy }
+			cdol_pantheon_blessing_kushite_synergy = { remove_character_modifier = cdol_pantheon_blessing_kushite_synergy }
+			cdol_pantheon_blessing_yoruba_synergy = { remove_character_modifier = cdol_pantheon_blessing_yoruba_synergy }
+			cdol_pantheon_blessing_syncretic_synergy = { remove_character_modifier = cdol_pantheon_blessing_syncretic_synergy }
+			cdol_pantheon_blessing_four_evangelists_synergy = { remove_character_modifier = cdol_pantheon_blessing_four_evangelists_synergy }
+			cdol_pantheon_blessing_egypt_synergy = { remove_character_modifier = cdol_pantheon_blessing_egypt_synergy }
+			cdol_pantheon_blessing_khemenyu_synergy = { remove_character_modifier = cdol_pantheon_blessing_khemenyu_synergy }
+			cdol_pantheon_blessing_pesedjet_synergy = { remove_character_modifier = cdol_pantheon_blessing_pesedjet_synergy }
+			cdol_pantheon_blessing_norse2_synergy = { remove_character_modifier = cdol_pantheon_blessing_norse2_synergy }
+			cdol_pantheon_blessing_ptolemy_synergy = { remove_character_modifier = cdol_pantheon_blessing_ptolemy_synergy }
+			cdol_pantheon_blessing_cn_bedchamber_arts = { remove_character_modifier = cdol_pantheon_blessing_cn_bedchamber_arts }
+			cdol_pantheon_blessing_cn_synergy = { remove_character_modifier = cdol_pantheon_blessing_cn_synergy }
+			cdol_pantheon_blessing_jp_synergy = { remove_character_modifier = cdol_pantheon_blessing_jp_synergy }
+			cdol_pantheon_blessing_koreanic_synergy_2 = { remove_character_modifier = cdol_pantheon_blessing_koreanic_synergy_2 }
+			cdol_pantheon_blessing_koreanic_synergy = { remove_character_modifier = cdol_pantheon_blessing_koreanic_synergy }
+			cdol_pantheon_blessing_arabic_synergy = { remove_character_modifier = cdol_pantheon_blessing_arabic_synergy }
+		}
+	}
+
+	remove_variable = pantheon_deity_$NUMBER$
+	hidden_effect = { remove_character_modifier = cdol_pantheon_blessing_upkeep }
+	custom_tooltip = cdol_pantheon_blessing_upkeep_remove
+}

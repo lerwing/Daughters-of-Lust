@@ -1,0 +1,2673 @@
+﻿dol_reliquary_addremove_boxes_effect = {
+	if = {
+		limit = { NOT = { exists = var:current_reliquary_owned } }
+		custom_description = {
+			text = dol_reliquary_addremove_boxes_effect
+			value = $VALUE$
+			set_variable = {
+				name = current_reliquary_owned
+				value = $VALUE$
+			}
+		}
+	}
+	else = {
+		custom_description = {
+			text = dol_reliquary_addremove_boxes_effect
+			value = $VALUE$		
+			change_variable = {
+				name = current_reliquary_owned
+				add = $VALUE$
+			}
+		}
+	}
+}
+
+dol_reliquary_open_effect = { # 0.17 rebalance to make rare relics slightly more common. Technically it's doubly more common.
+	if = {
+		limit = { NOT = { exists = var:reliquary_opened_count } }
+		set_variable = {
+			name = reliquary_opened_count
+			value = 1
+		}
+	}
+	else = {
+		change_variable = {
+			name = reliquary_opened_count
+			add = 1
+		}
+	}
+	if = {
+		limit = { NOT = { exists = var:dol_reliquary_opened_current_cycle } }
+		set_variable = {
+			name = dol_reliquary_opened_current_cycle
+			value = 1
+		}
+	}
+	else = {
+		change_variable = {
+			name = dol_reliquary_opened_current_cycle
+			add = 1
+		}
+	}	
+	change_variable = {
+		name = current_reliquary_owned
+		subtract = 1
+	}
+	random_list = {
+		# 8/1500 (~0.53%): Rare Lustborne relic (once, requires reset)	
+		18 = {
+			trigger = { 
+				AND = {
+					NOT = { has_character_flag = reliquary_got_grand_prize } 
+					NAND = {
+						any_character_artifact = { has_variable = cdol_auterveltin_heart }
+						any_character_artifact = { has_variable = arcenciel_sword }
+						any_character_artifact = { has_variable = nordljoss_sword }	
+						any_character_artifact = { has_variable = cdol_serpent_venom }
+						any_character_artifact = { has_variable = cdol_testament_of_lilith }
+						any_character_artifact = { has_variable = dol_lustborne_seal }
+						any_character_artifact = { has_variable = dol_succubus_panoplia }	
+						any_character_artifact = { has_variable = dol_lovelust_medallion }
+						any_character_artifact = { has_variable = dol_sheba_crown }	
+						any_character_artifact = { has_variable = first_teardrop }
+						any_character_artifact = { has_variable = taniniver_fang }
+					}
+					NAND = {
+						is_target_in_global_variable_list = {
+							name = unavailable_unique_lustborne_artifacts
+							target = flag:cdol_auterveltin_heart
+						}
+						is_target_in_global_variable_list = {
+							name = unavailable_unique_lustborne_artifacts
+							target = flag:arcenciel_sword
+						}
+						is_target_in_global_variable_list = {
+							name = unavailable_unique_lustborne_artifacts
+							target = flag:nordljoss_sword
+						}
+						is_target_in_global_variable_list = {
+							name = unavailable_unique_lustborne_artifacts
+							target = flag:cdol_serpent_venom
+						}
+						is_target_in_global_variable_list = {
+							name = unavailable_unique_lustborne_artifacts
+							target = flag:cdol_testament_of_lilith
+						}
+						is_target_in_global_variable_list = {
+							name = unavailable_unique_lustborne_artifacts
+							target = flag:sheba_crown
+						}
+						is_target_in_global_variable_list = {
+							name = unavailable_unique_lustborne_artifacts
+							target = flag:lust_medallion
+						}
+						is_target_in_global_variable_list = {
+							name = unavailable_unique_lustborne_artifacts
+							target = flag:succubus_panoplia
+						}
+						is_target_in_global_variable_list = {
+							name = unavailable_unique_lustborne_artifacts
+							target = flag:succubus_waxseal
+						}
+						is_target_in_global_variable_list = {
+							name = unavailable_unique_lustborne_artifacts
+							target = flag:first_teardrop
+						}
+						is_target_in_global_variable_list = {
+							name = unavailable_unique_lustborne_artifacts
+							target = flag:taniniver_fang
+						}			
+					}
+				}
+				trigger_if = {
+					limit = { has_game_rule = dol_succubus_artifact_availability_succonly }
+					OR = {
+						cdol_is_succubus_trigger = yes
+						dol_ntls_is_fox_spirit_trigger = yes
+					}
+				}
+			}
+			show_chance = no
+			set_variable = {
+				name = last_box
+				value = flag:grand_prize
+			}
+			add_character_flag = reliquary_got_grand_prize
+			custom_tooltip = dol_reliquary_open_effect_grand_prize_tt
+			random_list = {
+				100 = { 
+					trigger = { 
+						NOT = { any_character_artifact = { has_variable = cdol_auterveltin_heart } } 
+						NOT = { 
+							is_target_in_global_variable_list = {
+								name = unavailable_unique_lustborne_artifacts
+								target = flag:cdol_auterveltin_heart
+							}					
+						}
+					}
+					cdol_create_artifact_auterveltin_heart_effect = { OWNER = root }
+				}
+				100 = {
+					trigger = { 
+						NOT = { any_character_artifact = { has_variable = arcenciel_sword } } 
+						NOT = { 
+							is_target_in_global_variable_list = {
+								name = unavailable_unique_lustborne_artifacts
+								target = flag:arcenciel_sword
+							}					
+						}
+					}
+					cdol_create_artifact_sword_light_effect = { OWNER = root }
+				}
+				100 = {
+					trigger = { 
+						NOT = { any_character_artifact = { has_variable = nordljoss_sword } } 
+						NOT = { 
+							is_target_in_global_variable_list = {
+								name = unavailable_unique_lustborne_artifacts
+								target = flag:nordljoss_sword
+							}					
+						}
+					}
+					cdol_create_artifact_sword_dark_effect = { OWNER = root }
+				}
+				100 = {
+					trigger = { 
+						NOT = { any_character_artifact = { has_variable = cdol_serpent_venom } } 
+						NOT = { 
+							is_target_in_global_variable_list = {
+								name = unavailable_unique_lustborne_artifacts
+								target = flag:cdol_serpent_venom
+							}					
+						}
+					}
+					cdol_create_artifact_serpentine_venom_effect = { OWNER = root }
+				}
+				100 = {
+					trigger = { 
+						NOT = { any_character_artifact = { has_variable = cdol_testament_of_lilith } } 
+						NOT = { 
+							is_target_in_global_variable_list = {
+								name = unavailable_unique_lustborne_artifacts
+								target = flag:cdol_testament_of_lilith
+							}					
+						}
+					}
+					cdol_create_testament_of_lilith_effect = { OWNER = root }
+				}
+				100 = {
+					trigger = { 
+						NOT = { any_character_artifact = { has_variable = dol_sheba_crown } } 
+						NOT = { 
+							is_target_in_global_variable_list = {
+								name = unavailable_unique_lustborne_artifacts
+								target = flag:sheba_crown
+							}					
+						}
+					}
+					create_artifact_sheba_crown_effect = { OWNER = root }
+				}
+				100 = {
+					trigger = { 
+						NOT = { any_character_artifact = { has_variable = dol_lovelust_medallion } } 
+						NOT = { 
+							is_target_in_global_variable_list = {
+								name = unavailable_unique_lustborne_artifacts
+								target = flag:lust_medallion
+							}					
+						}
+					}
+					create_artifact_lovelust_medallion_effect = { OWNER = root }
+				}
+				100 = {
+					trigger = { 
+						NOT = { any_character_artifact = { has_variable = dol_succubus_panoplia } } 
+						NOT = { 
+							is_target_in_global_variable_list = {
+								name = unavailable_unique_lustborne_artifacts
+								target = flag:succubus_panoplia
+							}					
+						}
+					}
+					create_artifact_dol_panoplia_effect = { OWNER = root }
+				}
+				100 = {
+					trigger = { 
+						NOT = { any_character_artifact = { has_variable = dol_lustborne_seal } } 
+						NOT = { 
+							is_target_in_global_variable_list = {
+								name = unavailable_unique_lustborne_artifacts
+								target = flag:succubus_waxseal
+							}					
+						}
+					}
+					create_artifact_lustborne_seal_effect = { OWNER = root }
+				}		
+				100 = {
+					trigger = { 
+						NOT = { any_character_artifact = { has_variable = first_teardrop } } 
+						NOT = { 
+							is_target_in_global_variable_list = {
+								name = unavailable_unique_lustborne_artifacts
+								target = flag:first_teardrop
+							}					
+						}
+					}
+					create_artifact_pedestal_first_teardrop_effect = { OWNER = root }
+				}
+				100 = {
+					trigger = { 
+						NOT = { any_character_artifact = { has_variable = taniniver_fang } } 
+						NOT = { 
+							is_target_in_global_variable_list = {
+								name = unavailable_unique_lustborne_artifacts
+								target = flag:taniniver_fang
+							}					
+						}
+					}
+					create_artifact_taniniver_fang_effect = { OWNER = root }
+				}
+			}	
+        	send_interface_toast = {
+            	type = event_toast_effect_good
+            	title = dol_reliquary_open_effect.grand_prize
+            	left_icon = root
+            	right_icon = scope:newly_created_artifact
+            	custom_tooltip = dol_reliquary_open_effect_grand_prize_tt
+            	custom_tooltip = dol_reliquary_open_effect_grand_prize_reset_tt
+        	}
+		}
+		# 442/1500 (~29.46%): Nothing (Do not trigger after previously opened empty box)		
+		440 = {
+			show_chance = no
+			modifier = {
+				add = 26 # 1/2
+				is_ai = yes
+			}
+			modifier = {
+				add = 15
+				is_ai = yes
+				any_character_artifact = {
+					count >= 12
+					artifact_type = dol_artifact_augment
+				}
+			}
+			trigger = {
+				has_variable = last_box
+				NOT = { var:last_box = flag:empty }
+				exists = var:dol_reliquary_opened_current_cycle
+				var:dol_reliquary_opened_current_cycle < { value = dol_reliquary_opened_current_cycle_max }
+			}
+			set_variable = {
+				name = last_box
+				value = flag:empty
+			}
+        	send_interface_toast = {
+            	type = event_toast_effect_bad
+            	title = dol_reliquary_open_effect.empty
+            	left_icon = root
+        	}
+		}
+		# Random Augment
+		52 = {
+			show_chance = no
+			trigger = {
+				exists = var:dol_reliquary_opened_current_cycle
+				var:dol_reliquary_opened_current_cycle < { value = dol_reliquary_opened_current_cycle_max }
+			}
+			modifier = {
+				add = -26 # 1/2
+				is_ai = yes
+			}
+			modifier = {
+				add = -15
+				is_ai = yes
+				any_character_artifact = {
+					count >= 12
+					artifact_type = dol_artifact_augment
+				}
+			}
+			set_variable = {
+				name = last_box
+				value = flag:augment
+			}
+			random_list = {
+				1 = { dol_create_augment_effect = { SKILL = diplomacy AUGTYPE = normal OWNER = root } }
+				1 = { dol_create_augment_effect = { SKILL = martial AUGTYPE = normal OWNER = root } }
+				1 = { dol_create_augment_effect = { SKILL = stewardship AUGTYPE = normal OWNER = root } }
+				1 = { dol_create_augment_effect = { SKILL = intrigue AUGTYPE = normal OWNER = root } }
+				1 = { dol_create_augment_effect = { SKILL = learning AUGTYPE = normal OWNER = root } }
+				1 = { dol_create_augment_effect = { SKILL = prowess AUGTYPE = normal OWNER = root } }
+			}
+        	send_interface_toast = {
+            	type = event_toast_effect_good
+            	title = dol_reliquary_open_effect.augment
+            	left_icon = root
+            	right_icon = scope:newly_created_artifact            	
+        	}
+		}
+		# 105/1500 (7%): 24 months' Gold income (min 500)		
+		100 = {
+			show_chance = no
+			trigger = {
+				exists = var:dol_reliquary_opened_current_cycle
+				var:dol_reliquary_opened_current_cycle < { value = dol_reliquary_opened_current_cycle_max }
+			}
+			set_variable = {
+				name = last_box
+				value = flag:gold
+			}
+        	send_interface_toast = {
+            	type = event_toast_effect_good
+            	title = dol_reliquary_open_effect.gold
+            	left_icon = root
+				add_gold = {
+					value = yearly_character_income
+					multiply = 2
+					min = 350
+					max = 1200
+				}            	
+        	}
+		}
+		# 105/1500 (7%): 24 months' Prestige income (min 500)		
+		100 = {
+			show_chance = no
+			trigger = {
+				exists = var:dol_reliquary_opened_current_cycle
+				var:dol_reliquary_opened_current_cycle < { value = dol_reliquary_opened_current_cycle_max }
+			}
+			set_variable = {
+				name = last_box
+				value = flag:prestige
+			}
+        	send_interface_toast = {
+            	type = event_toast_effect_good
+            	title = dol_reliquary_open_effect.prestige
+            	left_icon = root
+				add_prestige = {
+					value = major_prestige_value
+				}           	
+        	}
+		}
+		# 105/1500 (7%): 12 months' Renown income (min 100)		
+		100 = {
+			show_chance = no
+			trigger = {
+				exists = var:dol_reliquary_opened_current_cycle
+				var:dol_reliquary_opened_current_cycle < { value = dol_reliquary_opened_current_cycle_max }
+			}
+			set_variable = {
+				name = last_box
+				value = flag:renown
+			}
+        	send_interface_toast = {
+            	type = event_toast_effect_good
+            	title = dol_reliquary_open_effect.renown
+            	left_icon = root
+				dynasty = {
+					add_dynasty_prestige = {
+						value = minor_dynasty_prestige_value
+					}
+				}      	
+        	}					
+		}
+		# 105/1500 (7%): 24 months' Piety income (min 500)		
+		100 = {
+			show_chance = no
+			trigger = {
+				exists = var:dol_reliquary_opened_current_cycle
+				var:dol_reliquary_opened_current_cycle < { value = dol_reliquary_opened_current_cycle_max }
+			}
+			set_variable = {
+				name = last_box
+				value = flag:piety
+			}
+        	send_interface_toast = {
+            	type = event_toast_effect_good
+            	title = dol_reliquary_open_effect.piety
+            	left_icon = root
+				add_piety = {
+					value = major_piety_value
+				}         	
+        	}			
+		}
+		# 105/1500 (7%): Herd/Provisions  (convert to Gold if not applicable)		
+		100 = {
+			show_chance = no
+			trigger = {
+				exists = var:dol_reliquary_opened_current_cycle
+				var:dol_reliquary_opened_current_cycle < { value = dol_reliquary_opened_current_cycle_max }
+			}
+			set_variable = {
+				name = last_box
+				value = flag:domicile
+			}
+        	send_interface_toast = {
+            	type = event_toast_effect_good
+            	title = dol_reliquary_open_effect.domicile
+            	left_icon = root
+				if = {
+					limit = { exists = domicile }
+					if = {
+						limit = { government_has_flag = government_is_landless_adventurer }
+						root.domicile ?= {
+							change_provisions = medium_provisions_gain
+						}
+					}
+					else_if = {
+						limit = { government_has_flag = government_is_nomadic }
+						root.domicile ?= {
+							change_herd = medium_herd_gain
+						}
+					}
+					else_if = {
+						limit = { government_has_flag = government_has_influence }
+						root = {
+							change_influence = major_influence_value
+						}
+					}	
+				}
+				else = {
+					add_gold = {
+						value = yearly_character_income
+						min = 100
+					}				
+				}
+			}
+		}
+		# 105/1500 (7%): 12 months' Grace income (min 50)		
+		100 = {
+			show_chance = no
+			trigger = {
+				exists = var:dol_reliquary_opened_current_cycle
+				var:dol_reliquary_opened_current_cycle < { value = dol_reliquary_opened_current_cycle_max }
+			}
+			set_variable = {
+				name = last_box
+				value = flag:grace
+			}
+        	send_interface_toast = {
+            	type = event_toast_effect_good
+            	title = dol_reliquary_open_effect.grace			
+            	left_icon = root
+				if = {
+					limit = { exists = global_var:cdol_outerworld_phase }	
+					outerworld_increase_grace_effect = { VALUE = outerworld_passive_grace_value_reward }
+				}
+				else = {
+					add_prestige = {
+						value = major_prestige_value
+					}
+				}
+			}
+		}
+		# 105/1500 (7%): 42 prestige as a "sense of pride and accomplishment"		
+		100 = {
+			show_chance = no
+			trigger = {
+				exists = var:dol_reliquary_opened_current_cycle
+				var:dol_reliquary_opened_current_cycle < { value = dol_reliquary_opened_current_cycle_max }
+			}
+			set_variable = {
+				name = last_box
+				value = flag:pride
+			}
+        	send_interface_toast = {
+            	type = event_toast_effect_good
+            	title = dol_reliquary_open_effect.pride	
+            	left_icon = root
+				custom_tooltip = {
+					text = dol_reliquary_pride_accomplishment
+					add_prestige = {
+						value = 42
+					}			
+				}			
+			}
+		}
+		# 104/1500 (~6.93%): Random low-rarity succubus artifact		
+		100 = {
+			show_chance = no
+			trigger = {
+				exists = var:dol_reliquary_opened_current_cycle
+				var:dol_reliquary_opened_current_cycle < { value = dol_reliquary_opened_current_cycle_max }
+			}
+			set_variable = {
+				name = last_box
+				value = flag:artifact
+			}
+			random_list = {
+				100 = { # Cheese
+					create_artifact = {
+						name = succubus_cheese_artifact
+						description = succubus_cheese_artifact_desc
+						modifier = artifact_health_gain_2_modifier
+						modifier = artifact_attraction_opinion_1_modifier
+						type = cdol_miscellaneous
+						visuals = succubus_cheese		
+						save_scope_as = newly_created_artifact
+					}				
+					scope:newly_created_artifact = {
+						flag_as_trash_artifact = yes
+						set_variable = has_succubus_cheese_artifact		
+						save_scope_as = succubus_cheese_artifact
+					}	
+				}
+				50 = { # Dust
+					cdol_create_artifact_horn_powder_effect = { OWNER = root }
+				}
+				50 = { # Aeppel
+					create_artifact = {
+						name = eden_apple_of_knowledge_artifact
+						description = eden_apple_of_knowledge_artifact_desc
+						modifier = artifact_health_gain_3_modifier
+						modifier = cdol_artifact_learning_lifestyle_xp_1_modifier
+						type = cdol_miscellaneous
+						visuals = succubus_apple
+						rarity = common
+						max_durability = 5
+						save_scope_as = newly_created_artifact
+					}				
+					scope:newly_created_artifact = {
+						flag_as_trash_artifact = yes
+						set_variable = has_succubus_eden_apple_artifact		
+						save_scope_as = eden_apple_of_knowledge_artifact
+					}
+				}
+				100 = { # Dildo 
+					cdol_create_dildo_effect = { OWNER = root }
+				}
+				50 = { cdol_create_artifact_herbal_medicine_effect = { OWNER = root } }
+				50 = { cdol_create_artifact_sensual_statue_effect = { OWNER = root } }
+				40 = { cdol_create_artifact_succubus_earthenware_effect = { OWNER = root } }
+				40 = { dol_create_horn_effect = { OWNER = root } }
+				20 = { # random lowtier weapon
+					random_list = {
+						1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = axe VISUALS = axe } }
+						1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = mace VISUALS = mace } }
+						1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = spear VISUALS = spear } }
+						1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = hammer VISUALS = hammer } }
+						1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = dagger VISUALS = dagger } }
+						1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = sword VISUALS = sword } }
+						1 = { 
+							trigger = {
+								root.culture ?= {
+									has_unit_gfx = western_unit_gfx
+									has_cultural_era_or_later = culture_era_late_medieval
+								}								
+							}
+							create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = sword VISUALS = longsword } 
+						}
+						1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = bow VISUALS = bow } }
+						1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = longbow VISUALS = longbow } }
+						1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = composite VISUALS = composite } }
+						1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = crossbow VISUALS = crossbow } }
+					}
+				}
+				20 = {
+					random_list = {
+						1 = { create_artifact_dol_armor_generic_effect = { OWNER = root TYPE = plate VISUALS = armor } }
+						1 = { create_artifact_dol_armor_generic_effect = { OWNER = root TYPE = scale VISUALS = armor } }
+						1 = { create_artifact_dol_armor_generic_effect = { OWNER = root TYPE = lamellar VISUALS = armor } }
+						1 = { create_artifact_dol_armor_generic_effect = { OWNER = root TYPE = laminar VISUALS = armor } }
+						1 = { create_artifact_dol_armor_generic_effect = { OWNER = root TYPE = brigandine VISUALS = armor } }
+						1 = { create_artifact_dol_armor_generic_effect = { OWNER = root TYPE = mail VISUALS = armor } }
+					}
+				}				
+			}			
+        	send_interface_toast = {
+            	type = event_toast_effect_good
+            	title = dol_reliquary_open_effect.artifact				
+            	left_icon = root
+            	right_icon = scope:newly_created_artifact
+				custom_tooltip = {
+					text = dol_reliquary_lowrarity_artifact
+				}
+			}
+		}
+		# 105/1500 (7%): Sexual power			
+		100 = {
+			show_chance = no
+			trigger = {
+				exists = var:dol_reliquary_opened_current_cycle
+				var:dol_reliquary_opened_current_cycle < { value = dol_reliquary_opened_current_cycle_max }
+				cdol_is_succubus_trigger = yes
+			}
+			set_variable = {
+				name = last_box
+				value = flag:power
+			}
+        	send_interface_toast = {
+            	type = event_toast_effect_good
+            	title = dol_reliquary_open_effect.power				
+            	left_icon = root
+				cdol_gain_sexual_power_effect = { VALUE = 25 }
+			}
+		}
+		# 1/1500 (~0.07%): Trait for puller (once, requires reset, do not stack)		
+		1 = {
+			trigger = { NOT = { has_trait = reliquary_bonus_trait } }
+			show_chance = no
+			add_character_flag = reliquary_got_grand_prize
+			set_variable = {
+				name = last_box
+				value = flag:relickissed
+			}
+        	send_interface_toast = {
+            	type = event_toast_effect_good
+            	title = dol_reliquary_open_effect.trait				
+            	left_icon = root
+				add_trait = reliquary_bonus_trait
+				custom_tooltip = dol_reliquary_open_effect_grand_prize_reset_tt
+			}
+		}
+		# 105/1500 (7%): Capital county modifier (once, requires reset, do not stack)		
+		90 = {
+			trigger = { 
+				is_landed = yes 
+				NOT = { has_character_flag = reliquary_county_bonus }
+			}
+			add_character_flag = reliquary_got_grand_prize
+        	send_interface_toast = {
+            	type = event_toast_effect_good
+            	title = dol_reliquary_open_effect.county				
+            	left_icon = root
+				capital_county = { add_county_modifier = reliquary_site_modifier }
+				custom_tooltip = dol_reliquary_open_effect_grand_prize_reset_tt
+			}			
+			add_character_flag = reliquary_county_bonus
+			show_chance = no
+			set_variable = {
+				name = last_box
+				value = flag:capital
+			}
+		}
+	}
+	if = { # Error suppression
+		limit = { has_variable = last_box }
+	}
+}
+
+### Risk
+dol_expedition_change_risk_effect = {
+	if = {
+		limit = { NOT = { exists = var:dol_expedition_risk } }
+		custom_description = {
+			text = dol_expedition_change_risk_effect
+			value = $VALUE$
+			set_variable = {
+				name = dol_expedition_risk
+				value = $VALUE$
+			}
+		}
+	}
+	else = {
+		# Save previous value as variable for datatype mathing
+		set_variable = {
+			name = dol_expedition_risk_prev
+			value = var:dol_expedition_risk
+		}
+		# Continue on	
+		if = {
+			limit = { NOT = { exists = var:dol_expedition_risk_base } }
+			custom_description = {
+				text = dol_expedition_change_risk_effect
+				value = $VALUE$		
+				change_variable = {
+					name = dol_expedition_risk
+					add = $VALUE$
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					var:dol_expedition_risk_base >= {
+						value = var:dol_expedition_risk
+						add = $VALUE$
+					}
+				}
+				custom_description = {
+					text = dol_expedition_change_risk_with_base_effect
+					value = $VALUE$
+					set_variable = {
+						name = dol_expedition_risk
+						value = var:dol_expedition_risk_base
+					}
+				}				
+			}
+			else = {
+				custom_description = {
+					text = dol_expedition_change_risk_effect
+					value = $VALUE$		
+					change_variable = {
+						name = dol_expedition_risk
+						add = $VALUE$
+					}
+				}			
+			}			
+			if = {
+				limit = {
+					var:dol_expedition_risk_base < 0
+					0 > {
+						value = var:dol_expedition_risk
+						add = $VALUE$
+					}
+				}
+				custom_description = {
+					text = dol_expedition_change_risk_to_zero_effect
+					value = $VALUE$
+					set_variable = {
+						name = dol_expedition_risk
+						value = 0
+					}
+				}				
+			}			
+		}
+	}
+}
+
+dol_expedition_change_risk_range_effect = {
+	if = {
+		limit = { NOT = { exists = var:dol_expedition_risk } }
+		custom_description = {
+			text = dol_expedition_change_risk_range_effect
+			value = $VALUE$
+			set_variable = {
+				name = dol_expedition_risk
+				value = {
+					value = $VALUE$
+					add = {
+						integer_range = {
+							min = dol_random_risk_range_min
+							max = dol_random_risk_range_max
+						}
+						if = {
+							limit = { $VALUE$ < 0 }
+							multiply = -1
+						}
+					}
+				}
+			}
+		}
+	}
+	else = {
+		# Save previous value as variable for datatype mathing
+		set_variable = {
+			name = dol_expedition_risk_prev
+			value = var:dol_expedition_risk
+		}
+		# Continue on
+		if = {
+			limit = { NOT = { exists = var:dol_expedition_risk_base } }
+			custom_description = {
+				text = dol_expedition_change_risk_range_effect
+				value = $VALUE$
+				change_variable = {
+					name = dol_expedition_risk
+					add = {
+						value = $VALUE$
+						add = {
+							integer_range = {
+								min = dol_random_risk_range_min
+								max = dol_random_risk_range_max
+							}
+							if = {
+								limit = { $VALUE$ < 0 }
+								multiply = -1
+							}						
+						}					
+					}
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					$VALUE$ < 0
+					var:dol_expedition_risk_base > 0
+					var:dol_expedition_risk_base >= {
+						value = var:dol_expedition_risk
+						add = $VALUE$
+						add = dol_random_risk_range_max_neg
+					}
+				}
+				custom_description = {
+					text = dol_expedition_change_risk_range_with_base_effect
+					value = $VALUE$
+					set_variable = {
+						name = dol_expedition_risk
+						value = var:dol_expedition_risk_base
+					}
+				}				
+			}
+			else_if = {
+				limit = {
+					#var:dol_expedition_risk_base < 0
+					$VALUE$ < 0
+					0 > {
+						value = var:dol_expedition_risk
+						add = $VALUE$
+						add = dol_random_risk_range_max_neg
+					}
+				}
+				custom_description = {
+					text = dol_expedition_change_risk_range_to_zero_effect
+					value = $VALUE$
+					set_variable = {
+						name = dol_expedition_risk
+						value = 0
+					}
+				}				
+			}			
+			else = {
+				custom_description = {
+					text = dol_expedition_change_risk_range_effect
+					value = $VALUE$		
+					change_variable = {
+						name = dol_expedition_risk
+						add = {
+							value = $VALUE$
+							add = {
+								integer_range = {
+									min = dol_random_risk_range_min
+									max = dol_random_risk_range_max
+								}
+								if = {
+									limit = { $VALUE$ < 0 }
+									multiply = -1
+								}						
+							}					
+						}
+					}
+				}			
+			}			
+		}
+	}	
+	# Risk consequence warning
+	if = {
+		limit = {
+			50 <= var:dol_expedition_risk
+			# Stipulating that it has to be >0 so that they don't show up when you choose to wait out the risk
+			$VALUE$ > 0
+		}
+		custom_description_no_bullet = {
+			text = cdol_reliquary_0101_injury_risk
+		}
+	}
+	# Overcapping warning
+	if = {
+		limit = { # Should be 100, but 
+			100 <= {
+				value = var:dol_expedition_risk
+				add = $VALUE$
+				add = dol_random_risk_range_max
+			}
+			# Stipulating that it has to be >0 so that they don't show up when you choose to wait out the risk
+			$VALUE$ > 0
+		}
+		custom_description_no_bullet = {
+			text = cdol_expedition_high_risk_warning_tt
+		}
+	}
+}
+
+### Moves
+dol_expedition_change_moves_effect = {
+	if = {
+		limit = { NOT = { exists = var:dol_expedition_moves } }
+		custom_description = {
+			text = dol_expedition_change_moves_effect
+			value = $VALUE$
+			set_variable = {
+				name = dol_expedition_moves
+				value = $VALUE$
+			}
+		}
+	}
+	else = {
+		custom_description = {
+			text = dol_expedition_change_moves_effect
+			value = $VALUE$		
+			change_variable = {
+				name = dol_expedition_moves
+				add = $VALUE$
+			}
+		}
+	}
+}
+
+dol_expedition_setup_ruin_type_effect = {
+	random_list = {
+		# Save a random ruin type
+		35 = { # Diplo
+			set_variable = {
+				name = dol_ruins_type
+				value = flag:court
+			}
+		}
+		35 = { # Martial
+			set_variable = {
+				name = dol_ruins_type
+				value = flag:armory
+			}
+		}
+		35 = { # Stewardship
+			set_variable = {
+				name = dol_ruins_type
+				value = flag:urban
+			}
+		}
+		35 = { # Intrigue
+			set_variable = {
+				name = dol_ruins_type
+				value = flag:prison
+			}
+		}
+		35 = { # Learning
+			set_variable = {
+				name = dol_ruins_type
+				value = flag:archive
+			}
+		}
+		35 = { # Prowess
+			set_variable = {
+				name = dol_ruins_type
+				value = flag:outpost
+			}
+		}
+		70 = { # Generalist
+			set_variable = {
+				name = dol_ruins_type
+				value = flag:generic
+			}
+		}
+	}
+}
+
+#### Expedition site generation
+# Graciously borrowed from Finisher's Futa Ruins code with some of my adjustments
+
+# The effect to get the location for the ruin
+## TODO - make sure there is a valid site because unlike Finisher's implementation multiple sites can exist
+## TODO - also diversify locations for spawn
+dol_expedition_setup_effect = {
+	if = {
+		limit = { 
+			is_landed_or_landless_administrative = yes
+		}
+		# Every province of the player's...
+		every_realm_province = {
+			limit = {
+				exists = county
+				# Declutter and only makes it so that one site exist at a time on one county
+				NOT = { county = { any_county_province = { has_province_modifier = dol_expedition_site_modifier } } }
+				NOT = {
+					# Cannot be the a province which previously had a ruin 
+					is_target_in_global_variable_list = {
+						name = dol_exhausted_sites_list
+						target = this
+					}
+					has_province_modifier = dol_expedition_site_modifier
+				}
+			}
+			add_to_list = dol_expedition_sites_own_realm_list # Put every valid province into a list
+		}
+		# + Every neighbouring realms' provinces
+		every_neighboring_and_across_water_top_liege_realm_owner = {
+			every_realm_province = {
+				limit = {
+					exists = county
+					# Declutter and only makes it so that one site exist at a time on one county
+					NOT = { county = { any_county_province = { has_province_modifier = dol_expedition_site_modifier } }	}
+					NOT = {
+						# Cannot be the a province which previously had a ruin 
+						is_target_in_global_variable_list = {
+							name = dol_exhausted_sites_list
+							target = this
+						}
+						has_province_modifier = dol_expedition_site_modifier
+					}
+				}
+				add_to_list = dol_expedition_sites_neighbor_realm_list # Put every valid province into a list
+			}
+		}	
+		# DOL: sqroot distance from capital, for more provinces and more ruler-agnostic checks
+		every_province = {
+			limit = { 
+				save_temporary_scope_as = checked_province
+				squared_distance = { target = root.capital_province value < squared_distance_almost_massive }
+				#"capital_province.squared_distance(scope:checked_province)" <= squared_distance_almost_massive 
+				exists = county
+				# Declutter and only makes it so that one site exist at a time on one county
+				NOT = { county = { any_county_province = { has_province_modifier = dol_expedition_site_modifier } }	}
+				NOT = {
+					# Cannot be the a province which previously had a ruin 
+					is_target_in_global_variable_list = {
+						name = dol_exhausted_sites_list
+						target = this
+					}
+					has_province_modifier = dol_expedition_site_modifier
+				}				
+			}
+			add_to_list = dol_expedition_sites_range_list # Put every valid province into a list
+		}		
+	}
+	else = {
+		location.county.holder = {
+			if = {
+				limit = { 
+					is_independent_ruler = yes
+				}
+				# Every province of the ruler...
+				every_realm_province = {
+					limit = {
+						exists = county
+						# Declutter and only makes it so that one site exist at a time on one county
+						NOT = { county = { any_county_province = { has_province_modifier = dol_expedition_site_modifier } } }
+						NOT = {
+							# Cannot be the a province which previously had a ruin 
+							is_target_in_global_variable_list = {
+								name = dol_exhausted_sites_list
+								target = this
+							}
+							has_province_modifier = dol_expedition_site_modifier
+						}
+					}
+					add_to_list = dol_expedition_sites_own_realm_list # Put every valid province into a list
+				}
+				# + Every neighbouring realms' provinces
+				every_neighboring_and_across_water_top_liege_realm_owner = {
+					every_realm_province = {
+						limit = {
+							exists = county
+							# Declutter and only makes it so that one site exist at a time on one county
+							NOT = { county = { any_county_province = { has_province_modifier = dol_expedition_site_modifier } } }
+							NOT = {
+								# Cannot be the a province which previously had a ruin 
+								is_target_in_global_variable_list = {
+									name = dol_exhausted_sites_list
+									target = this
+								}
+								has_province_modifier = dol_expedition_site_modifier
+							}
+						}
+						add_to_list = dol_expedition_sites_neighbor_realm_list # Put every valid province into a list
+					}
+				}
+			}
+			else = {
+				top_liege = {
+					# Every province of the ruler...
+					every_realm_province = {
+						limit = {
+							exists = county
+							# Declutter and only makes it so that one site exist at a time on one county
+							NOT = { county = { any_county_province = { has_province_modifier = dol_expedition_site_modifier } } }
+							NOT = {
+								# Cannot be the a province which previously had a ruin 
+								is_target_in_global_variable_list = {
+									name = dol_exhausted_sites_list
+									target = this
+								}
+								has_province_modifier = dol_expedition_site_modifier
+							}
+						}
+						add_to_list = dol_expedition_sites_own_realm_list # Put every valid province into a list
+					}
+					# + Every neighbouring realms' provinces
+					every_neighboring_and_across_water_top_liege_realm_owner = {
+						every_realm_province = {
+							limit = {
+								exists = county
+								# Declutter and only makes it so that one site exist at a time on one county
+								NOT = { county = { any_county_province = { has_province_modifier = dol_expedition_site_modifier } } }
+								NOT = {
+									# Cannot be the a province which previously had a ruin 
+									is_target_in_global_variable_list = {
+										name = dol_exhausted_sites_list
+										target = this
+									}
+									has_province_modifier = dol_expedition_site_modifier
+								}
+							}
+							add_to_list = dol_expedition_sites_neighbor_realm_list # Put every valid province into a list
+						}
+					}			
+				}
+			}
+			# DOL: sqroot distance from capital, for more provinces and more ruler-agnostic checks
+			every_province = {
+				limit = { 
+					save_temporary_scope_as = checked_province
+					squared_distance = { target = root.location value < squared_distance_almost_massive }
+					exists = county
+					# Declutter and only makes it so that one site exist at a time on one county
+					NOT = { county = { any_county_province = { has_province_modifier = dol_expedition_site_modifier } } }
+					NOT = {
+						# Cannot be the a province which previously had a ruin 
+						is_target_in_global_variable_list = {
+							name = dol_exhausted_sites_list
+							target = this
+						}
+						has_province_modifier = dol_expedition_site_modifier
+					}				
+				}
+				add_to_list = dol_expedition_sites_range_list # Put every valid province into a list
+			}				
+		}
+	}
+	
+	random_list = {
+		# Prioritise empty baronies / provinces with no holdings
+		40 = {
+			trigger = {
+				any_realm_province = {
+					exists = county
+					has_holding = no
+				}
+				# Make sure there's actually *something* in the fucking list
+				any_in_list = {
+					list = dol_expedition_sites_own_realm_list
+					exists = this
+				}				
+			}
+			# Prioritise by development. Will always choose the lowest development province available.
+			random_in_list = {
+				list = dol_expedition_sites_own_realm_list
+				limit = { 
+					exists = county
+					has_holding = no
+				}
+				save_scope_as = dol_expedition_sites_location
+			}
+		}
+		# Prioritise empty baronies / provinces with no holdings
+		40 = {
+			trigger = {
+				any_neighboring_and_across_water_top_liege_realm_owner = {
+					any_realm_province = {
+						exists = county
+						has_holding = no
+					}
+				}
+				# Make sure there's actually *something* in the fucking list
+				any_in_list = {
+					list = dol_expedition_sites_neighbor_realm_list
+					exists = this
+				}				
+			}
+			# Prioritise by development. Will always choose the lowest development province available.
+			random_in_list = {
+				list = dol_expedition_sites_neighbor_realm_list
+				limit = { 
+					exists = county
+					has_holding = no
+				}
+				save_scope_as = dol_expedition_sites_location
+			}
+		}
+		# No limitations, every available province in your realm goes.
+		30 = {
+			trigger = {
+				# Make sure there's actually *something* in the fucking list
+				any_in_list = {
+					list = dol_expedition_sites_own_realm_list
+					exists = this
+				}			
+			}
+			random_in_list = {		#  Ordered by development.
+				list = dol_expedition_sites_own_realm_list
+				save_scope_as = dol_expedition_sites_location
+			}
+		}
+		# No limitations, every available province in neighbouring realms goes.
+		30 = {
+			trigger = {
+				# Make sure there's actually *something* in the fucking list
+				any_in_list = {
+					list = dol_expedition_sites_neighbor_realm_list
+					exists = this
+				}			
+			}
+			random_in_list = {		#  Ordered by development.
+				list = dol_expedition_sites_neighbor_realm_list
+				save_scope_as = dol_expedition_sites_location
+			}
+		}
+		# No limitations - for real
+		30 = {
+			trigger = {
+				any_in_list = {
+					list = dol_expedition_sites_range_list
+					exists = this
+				}
+			}
+			random_in_list = {		#  Ordered by development.
+				list = dol_expedition_sites_range_list
+				save_scope_as = dol_expedition_sites_location
+			}			
+		}
+	}				
+	scope:dol_expedition_sites_location ?= {
+		# I don't like relying on global variables, but I haven't found a better way of "saving" a scope indefinetely until no longer needed.
+		# Save the ruin province.
+		#set_global_variable = {
+		#	name = futa_ruins_location_var
+		#	value = scope:futa_ruins_location
+		#}
+		# Add a province modifier to also signal the location to the player, and use it for certain triggers and effects.
+		add_province_modifier = {
+			modifier = dol_expedition_site_modifier
+		}
+		set_variable = {		# Start the counter for the excavation amount
+			name = dol_expedition_amount
+			value = 0
+		}
+		dol_expedition_setup_ruin_type_effect = yes
+
+		# 0.18 - set PoI if appropriate
+		if = {
+			limit = { NOT = { has_game_rule = cdol_poi_expedition_disabled } }
+			add_travel_point_of_interest = poi_dol_expedition_site
+		}
+	}
+	debug_log = "New expedition site discovered."
+	change_global_variable = {
+		name = expedition_site_count
+		add = 1
+	}
+}
+
+# Lyskorie: 'lite' effects are meant to use in case of within a province scope - refer to `dol_reliquary_setup` in `cdol_on_actions.txt` for examples.
+dol_expedition_setup_lite_effect = {
+	# Add a province modifier to also signal the location to the player, and use it for certain triggers and effects.
+	if = {
+		limit = { is_sea_province = no }
+		add_province_modifier = {
+			modifier = dol_expedition_site_modifier
+		}
+		set_variable = {		# Start the counter for the excavation amount
+			name = dol_expedition_amount
+			value = 0
+		}
+		# Now increments this too so that it looks less weird on the manifest
+		change_global_variable = {
+			name = expedition_site_count
+			add = 1
+		}
+		# 0.17 - set random ruins style
+		dol_expedition_setup_ruin_type_effect = yes
+
+		# 0.18 - set PoI if appropriate
+		if = {
+			limit = { NOT = { has_game_rule = cdol_poi_expedition_disabled } }
+			add_travel_point_of_interest = poi_dol_expedition_site
+		}
+	}
+}
+
+dol_expedition_setup_permanent_lite_effect = {
+	# Add a province modifier to also signal the location to the player, and use it for certain triggers and effects.
+	if = {
+		limit = { is_sea_province = no }
+		add_province_modifier = {
+			modifier = dol_expedition_site_modifier
+		}
+		add_province_modifier = {
+			modifier = dol_permanent_relic_site
+		}
+		set_variable = {		# Start the counter for the excavation amount
+			name = dol_expedition_amount
+			value = 0
+		}
+		# Now increments this too so that it looks less weird on the manifest
+		change_global_variable = {
+			name = expedition_site_count
+			add = 1
+		}
+		dol_expedition_setup_ruin_type_effect = yes
+
+		# 0.18 - set PoI if appropriate
+		if = {
+			limit = { NOT = { has_game_rule = cdol_poi_expedition_disabled } }
+			add_travel_point_of_interest = poi_dol_expedition_site
+		}
+	}
+}
+
+# After exhaustion or not deciding to investigate. Clean up.
+dol_clear_expedition_site_effect = {
+	add_to_global_variable_list = {		# Add the location to a list to make it unavailable for further ruin spawns.
+		name = dol_exhausted_sites_list
+		target = $PROVINCE$
+	}
+	$PROVINCE$ = {
+		remove_province_modifier = dol_expedition_site_modifier
+		remove_province_modifier = dol_expedition_cooldown
+		if = {
+			limit = { 
+				has_variable = dol_expedition_amount
+			}
+			remove_variable = dol_expedition_amount
+		}
+		if = {
+			limit = { has_variable = dol_ruins_type }
+			remove_variable = dol_ruins_type
+		}
+
+		if = {
+			limit = { has_travel_point_of_interest = poi_dol_expedition_site }
+			remove_travel_point_of_interest = poi_dol_expedition_site
+		}
+	}
+	change_global_variable = {
+		name = expedition_site_count
+		subtract = 1
+	}		
+}
+
+dol_expedition_action_reward_effect = { 
+	random_list = {
+		30 = { # Reliquary
+			set_variable = {
+				name = last_reward
+				value = flag:reliquary
+			}
+			dol_reliquary_addremove_boxes_effect = { VALUE = 1 }
+			change_variable = {
+				name = dol_expedition_reliquaries
+				add = 1
+			}
+		}
+		290 = { # Nothing
+			modifier = {
+				add = 10
+				scope:current_location = { has_variable = rare_artifact_location }
+			}
+			modifier = {
+				add = 50
+				is_ai = yes
+			}
+			modifier = {
+				add = 15
+				is_ai = yes
+				any_character_artifact = {
+					count >= 12
+					artifact_type = dol_artifact_augment
+				}
+			}
+			modifier = {
+				add = {
+					value = var:dol_expedition_statcheck
+					divide = 2
+					round = yes
+					subtract = 5
+					min = -5
+					max = 15
+					multiply = -1
+				}
+			}
+			set_variable = {
+				name = last_reward
+				value = flag:nothing
+			}
+		}
+		10 = { # Rare artifact
+			modifier = {
+				add = {
+					value = var:dol_expedition_statcheck
+					divide = 2
+					round = yes
+					subtract = 5
+					min = -5
+					max = 15
+				}
+			}
+			trigger = { 
+				scope:current_location = { NOT = { has_variable = rare_artifact_location } } 
+				NAND = {
+					any_character_artifact = { has_variable = cdol_auterveltin_heart }
+					any_character_artifact = { has_variable = arcenciel_sword }
+					any_character_artifact = { has_variable = nordljoss_sword }	
+					any_character_artifact = { has_variable = cdol_serpent_venom }
+					any_character_artifact = { has_variable = cdol_testament_of_lilith }
+					any_character_artifact = { has_variable = dol_lustborne_seal }
+					any_character_artifact = { has_variable = dol_succubus_panoplia }	
+					any_character_artifact = { has_variable = dol_lovelust_medallion }
+					any_character_artifact = { has_variable = dol_sheba_crown }	
+					any_character_artifact = { has_variable = first_teardrop }
+					any_character_artifact = { has_variable = taniniver_fang }
+				}
+				NAND = {
+					is_target_in_global_variable_list = {
+						name = unavailable_unique_lustborne_artifacts
+						target = flag:cdol_auterveltin_heart
+					}
+					is_target_in_global_variable_list = {
+						name = unavailable_unique_lustborne_artifacts
+						target = flag:arcenciel_sword
+					}
+					is_target_in_global_variable_list = {
+						name = unavailable_unique_lustborne_artifacts
+						target = flag:nordljoss_sword
+					}
+					is_target_in_global_variable_list = {
+						name = unavailable_unique_lustborne_artifacts
+						target = flag:cdol_serpent_venom
+					}
+					is_target_in_global_variable_list = {
+						name = unavailable_unique_lustborne_artifacts
+						target = flag:cdol_testament_of_lilith
+					}
+					is_target_in_global_variable_list = {
+						name = unavailable_unique_lustborne_artifacts
+						target = flag:sheba_crown
+					}
+					is_target_in_global_variable_list = {
+						name = unavailable_unique_lustborne_artifacts
+						target = flag:lust_medallion
+					}
+					is_target_in_global_variable_list = {
+						name = unavailable_unique_lustborne_artifacts
+						target = flag:succubus_panoplia
+					}
+					is_target_in_global_variable_list = {
+						name = unavailable_unique_lustborne_artifacts
+						target = flag:succubus_waxseal
+					}
+					is_target_in_global_variable_list = {
+						name = unavailable_unique_lustborne_artifacts
+						target = flag:first_teardrop
+					}	
+					is_target_in_global_variable_list = {
+						name = unavailable_unique_lustborne_artifacts
+						target = flag:taniniver_fang
+					}	
+				}				
+				trigger_if = {
+					limit = { has_game_rule = dol_succubus_artifact_availability_succonly }
+					OR = {
+						cdol_is_succubus_trigger = yes
+						dol_ntls_is_fox_spirit_trigger = yes
+					}
+				}				
+			}
+			set_variable = {
+				name = last_reward
+				value = flag:rare_artifact
+			}
+			add_character_flag = reliquary_got_grand_prize
+			custom_tooltip = dol_reliquary_open_effect_grand_prize_tt
+			random_list = {
+				100 = { 
+					trigger = { 
+						NOT = { any_character_artifact = { has_variable = cdol_auterveltin_heart } } 
+						NOT = { 
+							is_target_in_global_variable_list = {
+								name = unavailable_unique_lustborne_artifacts
+								target = flag:cdol_auterveltin_heart
+							}					
+						}
+					}
+					cdol_create_artifact_auterveltin_heart_effect = { OWNER = root }
+					set_variable = { # For localization in artifact
+						name = discovered_artifact_name
+						value = 1
+					}						
+				}
+				100 = {
+					trigger = { 
+						NOT = { any_character_artifact = { has_variable = arcenciel_sword } } 
+						NOT = { 
+							is_target_in_global_variable_list = {
+								name = unavailable_unique_lustborne_artifacts
+								target = flag:arcenciel_sword
+							}					
+						}
+					}
+					cdol_create_artifact_sword_light_effect = { OWNER = root }
+					set_variable = { # For localization in artifact
+						name = discovered_artifact_name
+						value = 2
+					}						
+				}
+				100 = {
+					trigger = { 
+						NOT = { any_character_artifact = { has_variable = nordljoss_sword } } 
+						NOT = { 
+							is_target_in_global_variable_list = {
+								name = unavailable_unique_lustborne_artifacts
+								target = flag:nordljoss_sword
+							}					
+						}
+					}
+					cdol_create_artifact_sword_dark_effect = { OWNER = root }
+					set_variable = { # For localization in artifact
+						name = discovered_artifact_name
+						value = 3
+					}						
+				}
+				100 = {
+					trigger = { 
+						NOT = { any_character_artifact = { has_variable = cdol_serpent_venom } } 
+						NOT = { 
+							is_target_in_global_variable_list = {
+								name = unavailable_unique_lustborne_artifacts
+								target = flag:cdol_serpent_venom
+							}					
+						}
+					}
+					cdol_create_artifact_serpentine_venom_effect = { OWNER = root }
+					set_variable = { # For localization in artifact
+						name = discovered_artifact_name
+						value = 4
+					}						
+				}
+				100 = {
+					trigger = { 
+						NOT = { any_character_artifact = { has_variable = cdol_testament_of_lilith } } 
+						NOT = { 
+							is_target_in_global_variable_list = {
+								name = unavailable_unique_lustborne_artifacts
+								target = flag:cdol_testament_of_lilith
+							}					
+						}
+					}
+					cdol_create_testament_of_lilith_effect = { OWNER = root }
+					set_variable = { # For localization in artifact
+						name = discovered_artifact_name
+						value = 5
+					}						
+				}
+				100 = {
+					trigger = { 
+						NOT = { any_character_artifact = { has_variable = dol_sheba_crown } } 
+						NOT = { 
+							is_target_in_global_variable_list = {
+								name = unavailable_unique_lustborne_artifacts
+								target = flag:sheba_crown
+							}					
+						}
+					}
+					create_artifact_sheba_crown_effect = { OWNER = root }
+					set_variable = { # For localization in artifact
+						name = discovered_artifact_name
+						value = 6
+					}						
+				}
+				100 = {
+					trigger = { 
+						NOT = { any_character_artifact = { has_variable = dol_lovelust_medallion } } 
+						NOT = { 
+							is_target_in_global_variable_list = {
+								name = unavailable_unique_lustborne_artifacts
+								target = flag:lust_medallion
+							}					
+						}
+					}
+					create_artifact_lovelust_medallion_effect = { OWNER = root }
+					set_variable = { # For localization in artifact
+						name = discovered_artifact_name
+						value = 7
+					}						
+				}
+				100 = {
+					trigger = { 
+						NOT = { any_character_artifact = { has_variable = dol_succubus_panoplia } } 
+						NOT = { 
+							is_target_in_global_variable_list = {
+								name = unavailable_unique_lustborne_artifacts
+								target = flag:succubus_panoplia
+							}					
+						}
+					}
+					create_artifact_dol_panoplia_effect = { OWNER = root }
+					set_variable = { # For localization in artifact
+						name = discovered_artifact_name
+						value = 8
+					}						
+				}
+				100 = {
+					trigger = { 
+						NOT = { any_character_artifact = { has_variable = dol_lustborne_seal } } 
+						NOT = { 
+							is_target_in_global_variable_list = {
+								name = unavailable_unique_lustborne_artifacts
+								target = flag:succubus_waxseal
+							}					
+						}
+					}
+					create_artifact_lustborne_seal_effect = { OWNER = root }
+					set_variable = { # For localization in artifact
+						name = discovered_artifact_name
+						value = 9
+					}						
+				}
+				100 = {
+					trigger = { 
+						NOT = { any_character_artifact = { has_variable = first_teardrop } } 
+						NOT = { 
+							is_target_in_global_variable_list = {
+								name = unavailable_unique_lustborne_artifacts
+								target = flag:first_teardrop
+							}					
+						}
+					}
+					create_artifact_pedestal_first_teardrop_effect = { OWNER = root }
+					set_variable = { # For localization in artifact
+						name = discovered_artifact_name
+						value = 10
+					}						
+				}	
+				100 = {
+					trigger = { 
+						NOT = { any_character_artifact = { has_variable = taniniver_fang } } 
+						NOT = { 
+							is_target_in_global_variable_list = {
+								name = unavailable_unique_lustborne_artifacts
+								target = flag:taniniver_fang
+							}					
+						}
+					}
+					create_artifact_taniniver_fang_effect = { OWNER = root }
+					set_variable = { # For localization in artifact
+						name = discovered_artifact_name
+						value = 11
+					}						
+				}	
+			}
+			set_variable = {
+				name = discovered_great_artifact	
+				value = 1
+			}
+			scope:current_location = { set_variable = rare_artifact_location }
+		}
+		110 = { # Gold
+			set_variable = {
+				name = last_reward
+				value = flag:gold
+			}	
+			set_variable = { 
+				name = expedition_gold_tally_prev
+				value = var:expedition_gold_tally
+			}				
+			if = {
+				limit = { exists = var:expedition_gold_tally }
+				change_variable = { 
+					name = expedition_gold_tally
+					add = {
+						value = dol_expedition_currency_rewards
+						if = {
+							limit = { scope:current_location.var:dol_ruins_type ?= flag:urban }
+							multiply = { 1.1 1.3 }
+						}
+						round = yes
+					}
+				}
+			}
+			else = {
+				set_variable = { 
+					name = expedition_gold_tally
+					value = {
+						value = dol_expedition_currency_rewards
+						if = {
+							limit = { scope:current_location.var:dol_ruins_type ?= flag:urban }
+							multiply = { 1.1 1.3 }
+						}
+						round = yes
+					}
+				}
+			}
+		}
+		30 = { # Big Gold
+			set_variable = {
+				name = last_reward
+				value = flag:gold_big
+			}	
+			set_variable = { 
+				name = expedition_gold_tally_prev
+				value = var:expedition_gold_tally
+			}	
+			if = {
+				limit = { exists = var:expedition_gold_tally }
+				change_variable = { 
+					name = expedition_gold_tally
+					add = {
+						value = dol_expedition_currency_rewards
+						multiply = { 1.5 2.8 }
+						if = {
+							limit = { scope:current_location.var:dol_ruins_type ?= flag:urban }
+							multiply = { 1.1 1.3 }
+						}						
+						round = yes
+					}
+				}
+			}
+			else = {
+				set_variable = { 
+					name = expedition_gold_tally
+					value = {
+						value = dol_expedition_currency_rewards
+						multiply = { 1.5 2.8 }
+						if = {
+							limit = { scope:current_location.var:dol_ruins_type ?= flag:urban }
+							multiply = { 1.1 1.3 }
+						}						
+						round = yes
+					}
+				}
+			}
+		}		
+		110 = { # Prestige
+			set_variable = {
+				name = last_reward
+				value = flag:prestige
+			}	
+			set_variable = { 
+				name = expedition_prestige_tally_prev
+				value = var:expedition_prestige_tally
+			}	
+			if = {
+				limit = { exists = var:expedition_prestige_tally }
+				change_variable = { 
+					name = expedition_prestige_tally
+					add = {
+						value = dol_expedition_currency_rewards
+						if = {
+							limit = { scope:current_location.var:dol_ruins_type ?= flag:court }
+							multiply = { 1.1 1.3 }
+						}
+						round = yes
+					}
+				}
+			}
+			else = {
+				set_variable = { 
+					name = expedition_prestige_tally
+					value = {
+						value = dol_expedition_currency_rewards
+						if = {
+							limit = { scope:current_location.var:dol_ruins_type ?= flag:court }
+							multiply = { 1.1 1.3 }
+						}
+						round = yes
+					}
+				}
+			}
+		}
+		110 = { # Piety
+			set_variable = {
+				name = last_reward
+				value = flag:piety
+			}		
+			set_variable = { 
+				name = expedition_piety_tally_prev
+				value = var:expedition_piety_tally
+			}				
+			if = {
+				limit = { exists = var:expedition_piety_tally }
+				change_variable = { 
+					name = expedition_piety_tally
+					add = {
+						value = dol_expedition_currency_rewards
+						if = {
+							limit = { scope:current_location.var:dol_ruins_type ?= flag:archive }
+							multiply = { 1.1 1.3 }
+						}
+						round = yes
+					}
+				}
+			}
+			else = {
+				set_variable = { 
+					name = expedition_piety_tally
+					value = {
+						value = dol_expedition_currency_rewards
+						if = {
+							limit = { scope:current_location.var:dol_ruins_type ?= flag:archive }
+							multiply = { 1.1 1.3 }
+						}
+						round = yes
+					}
+				}
+			}
+		}	
+		110 = { # Renown
+			set_variable = {
+				name = last_reward
+				value = flag:renown
+			}		
+			set_variable = { 
+				name = expedition_renown_tally_prev
+				value = var:expedition_renown_tally
+			}				
+			if = {
+				limit = { exists = var:expedition_renown_tally }
+				change_variable = { 
+					name = expedition_renown_tally
+					add = {
+						value = dol_expedition_currency_rewards
+						divide = 5
+						if = {
+							limit = { scope:current_location.var:dol_ruins_type ?= flag:armory }
+							multiply = { 1.1 1.3 }
+						}
+						round = yes
+					}
+				}
+			}
+			else = {
+				set_variable = { 
+					name = expedition_renown_tally
+					value = {
+						value = dol_expedition_currency_rewards
+						divide = 5
+						if = {
+							limit = { scope:current_location.var:dol_ruins_type ?= flag:armory }
+							multiply = { 1.1 1.3 }
+						}
+						round = yes
+					}
+				}
+			}
+		}
+		100 = { # Grace
+			set_variable = {
+				name = last_reward
+				value = flag:grace
+			}		
+			if = {
+				limit = { exists = global_var:cdol_outerworld_phase }
+				set_variable = { 
+					name = expedition_grace_tally_prev
+					value = var:expedition_grace_tally
+				}					
+				if = {
+					limit = { exists = var:expedition_grace_tally }
+					change_variable = { 
+						name = expedition_grace_tally
+						add = {
+							value = dol_expedition_currency_rewards
+							divide = 5
+							round = yes
+							if = {
+								limit = { scope:current_location.var:dol_ruins_type ?= flag:prison }
+								multiply = { 1.1 1.3 }
+							}
+						}
+					}
+				}
+				else = {
+					set_variable = { 
+						name = expedition_grace_tally
+						value = {
+							value = dol_expedition_currency_rewards
+							divide = 5
+							round = yes
+							if = {
+								limit = { scope:current_location.var:dol_ruins_type ?= flag:prison }
+								multiply = { 1.1 1.3 }
+							}
+						}
+					}
+				}
+			}
+			else = {
+				set_variable = {
+					name = last_reward
+					value = flag:prestige
+				}	
+				set_variable = { 
+					name = expedition_prestige_tally_prev
+					value = var:expedition_prestige_tally
+				}				
+				if = {
+					limit = { exists = var:expedition_prestige_tally }
+					change_variable = { 
+						name = expedition_prestige_tally
+						add = {
+							value = dol_expedition_currency_rewards
+							if = {
+								limit = { scope:current_location.var:dol_ruins_type ?= flag:prison }
+								multiply = { 1.1 1.3 }
+							}
+							round = yes
+						}
+					}
+				}
+				else = {
+					set_variable = { 
+						name = expedition_prestige_tally
+						value = {
+							value = dol_expedition_currency_rewards
+							if = {
+								limit = { scope:current_location.var:dol_ruins_type ?= flag:prison }
+								multiply = { 1.1 1.3 }
+							}
+							round = yes
+						}
+					}
+				}			
+			}
+		}
+		50 = { # Artifact
+			modifier = {
+				add = -25 # 1/2
+				is_ai = yes
+			}
+			set_variable = {
+				name = last_reward
+				value = flag:artifact
+			}		
+			random_list = {
+				100 = { # Cheese
+					create_artifact = {
+						name = succubus_cheese_artifact
+						description = succubus_cheese_artifact_desc
+						modifier = artifact_health_gain_2_modifier
+						modifier = artifact_attraction_opinion_1_modifier
+						type = cdol_miscellaneous
+						visuals = succubus_cheese		
+						save_scope_as = newly_created_artifact
+					}				
+					scope:newly_created_artifact = {
+						flag_as_trash_artifact = yes
+						set_variable = has_succubus_cheese_artifact		
+						save_scope_as = succubus_cheese_artifact
+					}	
+				}
+				100 = { # Dust
+					cdol_create_artifact_horn_powder_effect = { OWNER = root }
+				}
+				50 = { cdol_create_artifact_herbal_medicine_effect = { OWNER = root } }
+				50 = { cdol_create_artifact_sensual_statue_effect = { OWNER = root } }				
+				40 = { cdol_create_artifact_succubus_earthenware_effect = { OWNER = root } }
+				40 = { dol_create_horn_effect = { OWNER = root } }
+				20 = { # Weapon
+					random_list = {
+						1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = axe VISUALS = axe } }
+						1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = mace VISUALS = mace } }
+						1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = spear VISUALS = spear } }
+						1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = hammer VISUALS = hammer } }
+						1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = dagger VISUALS = dagger } }
+						1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = sword VISUALS = sword } }
+						1 = { 
+							trigger = {
+								root.culture ?= {
+									has_unit_gfx = western_unit_gfx
+									has_cultural_era_or_later = culture_era_late_medieval
+								}								
+							}
+							create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = sword VISUALS = longsword } 
+						}
+						1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = bow VISUALS = bow } }
+						1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = longbow VISUALS = longbow } }
+						1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = composite VISUALS = composite } }
+						1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = crossbow VISUALS = crossbow } }
+					}				
+				}
+				20 = {
+					random_list = {
+						1 = { create_artifact_dol_armor_generic_effect = { OWNER = root TYPE = plate VISUALS = armor } }
+						1 = { create_artifact_dol_armor_generic_effect = { OWNER = root TYPE = scale VISUALS = armor } }
+						1 = { create_artifact_dol_armor_generic_effect = { OWNER = root TYPE = lamellar VISUALS = armor } }
+						1 = { create_artifact_dol_armor_generic_effect = { OWNER = root TYPE = laminar VISUALS = armor } }
+						1 = { create_artifact_dol_armor_generic_effect = { OWNER = root TYPE = brigandine VISUALS = armor } }
+						1 = { create_artifact_dol_armor_generic_effect = { OWNER = root TYPE = mail VISUALS = armor } }
+					}
+				}
+			}		
+			scope:newly_created_artifact = {
+				add_to_list = discovered_artifacts
+			}
+			if = {
+				limit = { exists = var:dol_expedition_artifacts }
+				change_variable = { 
+					name = dol_expedition_artifacts
+					add = 1
+				}
+			}
+			else = {
+				set_variable = { 
+					name = dol_expedition_artifacts
+					value = 1
+				}
+			}			
+		}
+		50 = { # Augment
+			modifier = {
+				add = -25 # 1/2
+				is_ai = yes
+			}
+			modifier = {
+				add = -15
+				is_ai = yes
+				any_character_artifact = {
+					count >= 12
+					artifact_type = dol_artifact_augment
+				}
+			}
+			set_variable = {
+				name = last_reward
+				value = flag:augment
+			}		
+			random_list = {
+				100 = {
+					modifier = {
+						add = 300
+						scope:current_location.var:dol_ruins_type ?= flag:court
+					}
+					dol_create_augment_effect = { SKILL = diplomacy AUGTYPE = normal OWNER = root }
+				}
+				100 = {
+					modifier = {
+						add = 300
+						scope:current_location.var:dol_ruins_type ?= flag:armory
+					}
+					dol_create_augment_effect = { SKILL = martial AUGTYPE = normal OWNER = root }
+				}
+				100 = {
+					modifier = {
+						add = 300
+						scope:current_location.var:dol_ruins_type ?= flag:urban
+					}
+					dol_create_augment_effect = { SKILL = stewardship AUGTYPE = normal OWNER = root }
+				}
+				100 = {
+					modifier = {
+						add = 300
+						scope:current_location.var:dol_ruins_type ?= flag:prison
+					}
+					dol_create_augment_effect = { SKILL = intrigue AUGTYPE = normal OWNER = root }
+				}
+				100 = {
+					modifier = {
+						add = 300
+						scope:current_location.var:dol_ruins_type ?= flag:archive
+					}
+					dol_create_augment_effect = { SKILL = learning AUGTYPE = normal OWNER = root }
+				}
+				100 = {
+					modifier = {
+						add = 300
+						scope:current_location.var:dol_ruins_type ?= flag:outpost
+					}
+					dol_create_augment_effect = { SKILL = prowess AUGTYPE = normal OWNER = root }
+				}
+			}		
+			scope:newly_created_artifact = {
+				add_to_list = discovered_augments
+			}
+			if = {
+				limit = { exists = var:dol_expedition_augments }
+				change_variable = { 
+					name = dol_expedition_augments
+					add = 1
+				}
+			}
+			else = {
+				set_variable = { 
+					name = dol_expedition_augments
+					value = 1
+				}
+			}			
+		}
+	}
+}
+
+# Split into a SE so that I don't go blind trying to debug
+## Plains, Farmlands and Oases have no effect because they're fairly "favourable" terrains
+dol_expedition_terrain_risk_set_effect = {
+	if = {
+		limit = {
+			OR = {
+				AND = { # Drylands and not desert culture
+					location = { terrain = drylands } 
+					root.culture = {  # Also Desert
+						NOR = { 
+							has_cultural_parameter = resistant_to_desert_privation
+							has_cultural_parameter = drylands_hunt_success_chance
+							has_cultural_parameter = can_recruit_dry_specialist
+							has_cultural_parameter = dry_trait_bonuses
+						} 
+					}
+				}
+ 				AND = {
+					location = { terrain = floodplains } 
+					root.culture = {  # Also Desert
+						NOR = { 
+							has_cultural_parameter = unlock_maa_archers_of_the_nile
+							# Agrarian doesn't have any "unique" params so I'd have to actually call the tradition
+							has_cultural_tradition = tradition_agrarian
+							# It's "wetlands" but it reduces Floodplains travel danger so passable
+							has_cultural_parameter = wetlands_hunt_success_chance
+						} 
+					}
+				}
+ 				AND = {
+					location = { terrain = forest } 
+					root.culture = {  # Also Taiga
+						NOR = { # You only really need the first one for Forest in vanilla but thought I should futureproof
+							has_cultural_parameter = can_recruit_forest_specialist
+							has_cultural_parameter = forest_fighter_trait_more_common
+							has_cultural_parameter = forest_hunt_success_chance
+						} 
+					}
+				}
+ 				AND = {
+					location = { terrain = taiga } 
+					root.culture = {  # Also Forest
+						NOR = { # You only really need the first one for Forest in vanilla but thought I should futureproof
+							has_cultural_parameter = can_recruit_forest_specialist
+							has_cultural_parameter = forest_fighter_trait_more_common
+							has_cultural_parameter = forest_hunt_success_chance
+						} 
+					}
+				}
+ 				AND = {
+					location = { terrain = steppe } 
+					root.culture = { 
+						NOR = { 
+							has_cultural_parameter = unlock_horse_pastures_building
+							has_cultural_parameter = steppe_hunt_success_chance
+							has_cultural_parameter = unlock_maa_mangudai # The KotS DLC one
+							has_cultural_parameter = better_herders_pasturalists # Also Plains, but those aren't dangerous
+						} 
+					}
+				}	 	
+				AND = {
+					location = { terrain = terraced_hills }
+					root.culture = {
+						NOR = {
+							has_cultural_parameter = rice_cultivators_next_level_paddy_fields
+							has_cultural_parameter = hard_working_traits_more_valued
+							has_cultural_parameter = rice_cultivators_can_construct_paddy_fields_in_hills_and_jungle
+						}
+					}
+				}				
+			}
+		}
+		set_variable = {
+			name = dol_terrain_risk
+			value = {
+				value = 1
+				add = {
+					integer_range = {
+						min = 8
+						max = 15
+					}
+				}
+			}
+		}				
+	}
+	if = {
+		limit = {
+			OR = {
+				AND = { # Wetlands
+					location = { terrain = wetlands } 
+					root.culture = { # It's literally just one tradition.
+						NOR = { 
+							has_cultural_parameter = wetlands_hunt_success_chance
+						} 
+					}
+				}	
+				AND = { # Hills
+					location = { terrain = hills } 
+					root.culture = {  # Also Desert
+						NOR = { 
+							has_cultural_parameter = hill_trait_bonuses
+							has_cultural_parameter = can_recruit_hill_specialist
+							has_cultural_parameter = hills_nomadic_cultrad_stationing_bonus
+							has_cultural_parameter = hill_farms_building_bonuses
+							has_cultural_parameter = hills_hunt_success_chance
+							has_cultural_parameter = windmills_hill_farms_unlock									
+						} 
+					}
+				}	
+				AND = { # Drylands and not desert culture
+					location = { terrain = jungle } 
+					root.culture = {  # Also Desert
+						NOR = { 
+							has_cultural_parameter = jungle_stalker_trait_more_common
+							has_cultural_parameter = jungle_trait_bonuses
+							has_cultural_parameter = can_recruit_jungle_specialist
+							has_cultural_parameter = jungle_hunt_success_chance
+							has_cultural_parameter = tribal_holding_fort_level_in_jungle_bonus
+							has_cultural_parameter = castle_holding_fort_level_in_jungle_bonus									
+						} 
+					}
+				}	
+				AND = { # Drylands and not desert culture
+					location = { terrain = desert } 
+					root.culture = {  # Also Desert
+						NOR = { 
+							has_cultural_parameter = resistant_to_desert_privation
+							has_cultural_parameter = drylands_hunt_success_chance
+							has_cultural_parameter = can_recruit_dry_specialist
+							has_cultural_parameter = dry_trait_bonuses
+							has_cultural_parameter = desert_warrior_trait_more_common
+							has_cultural_parameter = desert_nomadic_cultrad_stationing_bonus	
+							has_cultural_parameter = desert_hunt_success_chance		
+							has_cultural_parameter = desert_warrior_trait_is_better						
+						} 
+					}
+				}	
+				AND = { # Desert Mountains
+					location = { terrain = desert_mountains } 
+					root.culture = {  
+						AND = {
+							NOR = { 
+								has_cultural_parameter = resistant_to_desert_privation
+								has_cultural_parameter = drylands_hunt_success_chance
+								has_cultural_parameter = can_recruit_dry_specialist
+								has_cultural_parameter = dry_trait_bonuses
+								has_cultural_parameter = desert_warrior_trait_more_common
+								has_cultural_parameter = desert_nomadic_cultrad_stationing_bonus	
+								has_cultural_parameter = desert_hunt_success_chance		
+								has_cultural_parameter = desert_warrior_trait_is_better						
+							} 
+							NOR = { 
+								has_cultural_parameter = mountain_trait_bonuses
+								has_cultural_parameter = can_recruit_mountain_specialist
+								has_cultural_parameter = resistant_to_mountain_privation
+								has_cultural_parameter = mountains_nomadic_cultrad_stationing_bonus
+								has_cultural_parameter = mountains_hunt_success_chance
+								has_cultural_parameter = mountain_trait_bonuses
+							} 							
+						}
+					}
+				}	
+				AND = { # Drylands and not desert culture
+					location = { terrain = mountains } 
+					root.culture = {  # Also Desert
+						NOR = { 
+							has_cultural_parameter = mountain_trait_bonuses
+							has_cultural_parameter = can_recruit_mountain_specialist
+							has_cultural_parameter = resistant_to_mountain_privation
+							has_cultural_parameter = mountains_nomadic_cultrad_stationing_bonus
+							has_cultural_parameter = mountains_hunt_success_chance
+							has_cultural_parameter = mountain_trait_bonuses
+						} 
+					}
+				}	 					
+			}
+		}
+		set_variable = {
+			name = dol_terrain_risk
+			value = {
+				value = 3
+				add = {
+					integer_range = {
+						min = 12
+						max = 25
+					}
+				}
+			}
+		}				
+	}	
+	# Winter
+	if = {
+		limit = { 
+			location = { has_province_modifier = winter_mild_modifier } 
+		}
+		set_variable = { # For a loc
+			name = dol_winter_risk
+			value = {
+				value = 1
+				add = { 
+					integer_range = {
+						min = 4
+						max = 8
+					}
+				}
+			}
+		}
+	}
+	if = {
+		limit = { 
+			location = { has_province_modifier = winter_normal_modifier } 
+		}
+		set_variable = { # For a loc
+			name = dol_winter_risk
+			value = {
+				value = 2
+				add = { 
+					integer_range = {
+						min = 5
+						max = 10
+					}
+				}
+			}
+		}
+		set_variable = { # For a loc
+			name = dol_winter_moves
+			value = {
+				value = -1
+			}
+		}		
+	}
+	if = {
+		limit = { 
+			location = { has_province_modifier = winter_harsh_modifier } 
+		}
+		set_variable = { # For a loc
+			name = dol_winter_risk
+			value = {
+				value = 3
+				add = { 
+					integer_range = {
+						min = 6
+						max = 12
+					}
+				}
+			}
+		}
+		set_variable = { # For a loc
+			name = dol_winter_moves
+			value = {
+				value = -2
+			}
+		}		
+	}	
+	# Siberian permafrost overrides normal wintertime risk
+	if = {
+		limit = {
+			root.location.county = {
+				has_county_modifier = mpo_siberian_permafrost_modifier
+			}
+			root.culture ?= {
+				NOT = { has_cultural_tradition = tradition_mpo_northern_tribes }
+			}			
+		}
+		set_variable = { # For a loc
+			name = dol_winter_risk
+			value = {
+				value = 3
+				add = { 
+					integer_range = {
+						min = 8
+						max = 16
+					}
+				}
+			}
+		}
+		set_variable = { # For a loc
+			name = dol_winter_moves
+			value = {
+				value = -2
+			}
+		}
+	}
+	## Zud seasons in steppe overrides any other
+	if = {
+		limit = { 
+			has_zud_season_in_county_trigger = { COUNTY = root.location.county } 
+		}
+		set_variable = { # For a loc
+			name = dol_winter_risk
+			value = {
+				value = 3
+				add = { 
+					integer_range = {
+						min = 8
+						max = 16
+					}
+				}
+			}
+		}
+		set_variable = { # For a loc
+			name = dol_winter_moves
+			value = {
+				value = -2
+			}
+		}		
+	}	
+	## Havsarsan Zud takes precedent over other zuds since it should be worse.
+	if = {
+		limit = {
+			ROOT = {
+				any_character_situation = {
+					any_situation_sub_region = {
+						sub_region_current_phase = situation_steppe_havsarsan_zud_season
+						situation_sub_region_has_county = root.location.county
+					}
+				}
+			}
+		}
+		set_variable = { # For a loc
+			name = dol_winter_risk
+			value = {
+				value = 4
+				add = { 
+					integer_range = {
+						min = 10
+						max = 20
+					}
+				}
+			}
+		}
+		set_variable = { # For a loc
+			name = dol_winter_moves
+			value = {
+				value = -3
+			}
+		}				
+	}	
+	# Other situation-stuff (separate from Zuds, because I accidentally bundled it together with winter shit and can't be arsed to fragmentate)
+	## Droughts (Bad seasons, but not zuds)
+	set_variable = { # Set beforehand for no erroring out
+		name = dol_seasonal_risk
+		value = 0
+	}
+	set_variable = { # For a loc
+		name = dol_seasonal_moves
+		value = 0
+	}		
+	if = {
+		limit = { 
+			root.location.county = {
+				any_county_situation_sub_region = {
+					sub_region_current_phase = situation_steppe_severe_drought_season
+					situation_sub_region_has_county = root.location.county
+				}
+			}
+		}
+		set_variable = { # For a loc
+			name = dol_seasonal_risk
+			value = {
+				value = 2
+				add = { 
+					integer_range = {
+						min = 7
+						max = 14
+					}
+				}
+			}
+		}
+		set_variable = { # For a loc
+			name = dol_seasonal_moves
+			value = {
+				value = -1
+			}
+		}		
+	}
+	if = {
+		limit = { 
+			root.location.county = {
+				# has_good_season_in_county_trigger = { COUNTY = root.location.county }
+				has_good_season_in_county_trigger = yes
+			}
+		}
+		set_variable = { # For a loc
+			name = dol_seasonal_risk
+			value = {
+				value = 0
+				add = { 
+					integer_range = {
+						min = 7
+						max = 14
+					}
+				}
+				multiply = -1
+			}
+		}
+		set_variable = { # For a loc
+			name = dol_seasonal_moves
+			value = {
+				value = 1
+			}
+		}		
+	}	
+	## Saharan corridors (separate for loc)
+	set_variable = { # Set beforehand for no erroring out
+		name = dol_sahara_risk
+		value = 0
+	}	
+	if = {
+		limit = { 
+			location = { has_province_modifier = world_africa_sahara_provisions_usage_multiplier_modifier } 
+			culture ?= {
+				NOT = { has_cultural_tradition = tradition_saharan_nomads }
+			}				
+		}
+		if = {
+			limit = { NOT = { exists = var:dol_sahara_risk } }
+			set_variable = { # For a loc
+				name = dol_sahara_risk
+				value = {
+					value = 2
+					add = { 
+						integer_range = {
+							min = 7
+							max = 14
+						}
+					}
+				}
+			}			
+		}
+		else = {
+			change_variable = { # For a loc
+				name = dol_sahara_risk
+				add = {
+					value = 2
+					add = { 
+						integer_range = {
+							min = 7
+							max = 14
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { exists = var:dol_sahara_moves } }
+			set_variable = { # For a loc
+				name = dol_sahara_moves
+				value = -2
+			}			
+		}
+		else = {
+			change_variable = { # For a loc
+				name = dol_sahara_moves
+				subtract = 2
+			}
+		}			
+	}	
+	# Holding Control and Development	
+	if = {
+		limit = { root.location.barony.county.county_control <= 80 }
+		set_variable = {
+			name = dol_holding_risk
+			value = {
+				value = 100
+				subtract = root.location.barony.county.county_control
+				divide = 10
+				floor = yes
+				subtract = 2
+				max = 8
+			}
+		}
+	}	
+	if = {
+		limit = { root.location.barony.title_province.province_size_level < 1 }
+		set_variable = {
+			name = dol_holding_moves
+			value = -1
+		}
+	}
+	if = {
+		limit = { 
+			root.location.barony.title_province.province_size_level < 3 
+			root.location.barony.title_province.province_size_level >= 1
+		}
+		set_variable = {
+			name = dol_holding_moves
+			value = 0
+		}
+	}	
+	if = {
+		limit = { 
+			root.location.barony.title_province.province_size_level < 6 
+			root.location.barony.title_province.province_size_level >= 3
+		}
+		set_variable = {
+			name = dol_holding_moves
+			value = 1
+		}
+	}
+	if = {
+		limit = { root.location.barony.title_province.province_size_level >= 6 }
+		set_variable = {
+			name = dol_holding_moves
+			value = 2
+		}
+	}						
+	# Add them all together
+	set_variable = {
+		name = dol_expedition_risk
+		value = {
+			value = 0
+			add = var:dol_winter_risk
+			add = var:dol_terrain_risk
+			add = var:dol_seasonal_risk
+			add = var:dol_sahara_risk
+			add = var:dol_holding_risk
+			min = 0
+		}
+	}	
+	if = {
+		limit = {
+			NOT = { exists = var:dol_expedition_risk_base }
+		}
+		set_variable = {
+			name = dol_expedition_risk_base
+			value = var:dol_expedition_risk
+		}			
+	}
+
+	if = {
+		limit = { NOT = { exists = var:dol_expedition_moves } }
+		set_variable = {
+			name = dol_expedition_moves
+			value = {
+				value = dol_expedition_moves_max
+				add = var:dol_winter_moves
+				add = var:dol_seasonal_moves
+				add = var:dol_sahara_moves
+				add = var:dol_holding_moves
+			}
+		}
+	}		
+	# For GUI
+	if = { 
+		limit = { NOT = { exists = var:dol_expedition_moves_max } }
+		set_variable = {
+			name = dol_expedition_moves_max
+			value = var:dol_expedition_moves
+		}
+	}	
+}
+
+dol_expedition_sites_tooltip_effect = {
+	custom_tooltip = dol_expedition_sites_tooltip_effect_listing
+}

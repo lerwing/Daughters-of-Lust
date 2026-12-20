@@ -1,0 +1,1426 @@
+﻿CdolOuterworldPhaseName = {
+	type = character
+	text = {
+		localization_key = OUTERWORLD_PHASE_EPICUREAN
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:EPICUREAN
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_STABLE
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:STABLE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_DISCORD
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:DISCORD
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_STRIFE
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:STRIFE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_ECLIPSE
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:ECLIPSE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_DUSK
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:DUSK
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_DAWN
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:DAWN
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_BLISS
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:BLISS
+		}
+	}	
+	text = {
+		localization_key = OUTERWORLD_PHASE_FALLBACK
+		trigger = {
+			NOT = { exists = global_var:cdol_outerworld_phase }
+		}
+		fallback = yes 
+	}				
+}
+
+CdolOuterworldCurrentPhaseTooltip = {
+	type = character
+	text = {
+		localization_key = OUTERWORLD_PHASE_EPICUREAN_TOOLTIP
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:EPICUREAN
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_STABLE_TOOLTIP
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:STABLE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_DISCORD_TOOLTIP
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:DISCORD
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_STRIFE_TOOLTIP
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:STRIFE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_ECLIPSE_TOOLTIP
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:ECLIPSE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_DUSK_TOOLTIP
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:DUSK
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_DAWN_TOOLTIP
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:DAWN
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_BLISS_TOOLTIP
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:BLISS
+		}
+	}	
+	text = {
+		localization_key = OUTERWORLD_PHASE_FALLBACK_TOOLTIP
+		trigger = {
+			NOT = { exists = global_var:cdol_outerworld_phase }
+		}
+		fallback = yes 
+	}				
+}
+
+CdolOuterworldNextPhaseName = {
+	type = character
+	text = {
+		localization_key = OUTERWORLD_PHASE_STABLE
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:EPICUREAN
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_EPICUREAN
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:STABLE
+			global_var:outerworld_epicurean_phase_progress >= global_var:outerworld_discord_phase_progress
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_DISCORD
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:STABLE
+			global_var:outerworld_discord_phase_progress >= global_var:outerworld_epicurean_phase_progress
+		}
+	}		
+	text = {
+		localization_key = OUTERWORLD_PHASE_STABLE
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:DISCORD
+			global_var:outerworld_stable_phase_progress >= global_var:outerworld_strife_phase_progress
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_STRIFE
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:DISCORD
+			global_var:outerworld_strife_phase_progress >= global_var:outerworld_stable_phase_progress
+		}
+	}	
+	text = {
+		localization_key = OUTERWORLD_PHASE_DAWN_OR_DUSK
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:STRIFE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_DUSK
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:ECLIPSE
+			global_var:outerworld_dusk_phase_progress >= global_var:outerworld_dawn_phase_progress
+			global_var:outerworld_dusk_phase_progress >= global_var:outerworld_stable_phase_progress
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_DAWN
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:ECLIPSE
+			global_var:outerworld_dawn_phase_progress >= global_var:outerworld_dusk_phase_progress
+			global_var:outerworld_dawn_phase_progress >= global_var:outerworld_stable_phase_progress
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_STABLE
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:ECLIPSE
+			global_var:outerworld_stable_phase_progress >= global_var:outerworld_dusk_phase_progress
+			global_var:outerworld_stable_phase_progress >= global_var:outerworld_dawn_phase_progress
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_DAWN
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:DUSK
+			global_var:outerworld_dawn_phase_progress >= global_var:outerworld_eclipse_phase_progress
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_ECLIPSE
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:DUSK
+			global_var:outerworld_eclipse_phase_progress >= global_var:outerworld_dawn_phase_progress
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_STABLE
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:DAWN
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_STABLE
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:BLISS
+		}
+	}	
+	text = {
+		localization_key = OUTERWORLD_PHASE_FALLBACK
+		trigger = {
+			NOT = { exists = global_var:cdol_outerworld_phase }
+		}
+		fallback = yes 
+	}				
+}
+
+CdolOuterworldNextPhaseTooltip = {
+	type = character
+	text = {
+		localization_key = OUTERWORLD_PHASE_EPICUREAN_STABLE
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:EPICUREAN
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_STABLE_EPICUREAN
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:STABLE
+			global_var:outerworld_epicurean_phase_progress >= global_var:outerworld_discord_phase_progress
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_STABLE_DISCORD
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:STABLE
+			global_var:outerworld_discord_phase_progress >= global_var:outerworld_epicurean_phase_progress
+		}
+	}		
+	text = {
+		localization_key = OUTERWORLD_PHASE_DISCORD_STABLE
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:DISCORD
+			global_var:outerworld_stable_phase_progress >= global_var:outerworld_strife_phase_progress
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_DISCORD_STRIFE
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:DISCORD
+			global_var:outerworld_strife_phase_progress >= global_var:outerworld_stable_phase_progress
+		}
+	}	
+	text = {
+		localization_key = OUTERWORLD_PHASE_STRIFE_DAWN_OR_DUSK
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:STRIFE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_ECLIPSE_DUSK
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:ECLIPSE
+			global_var:outerworld_dusk_phase_progress >= global_var:outerworld_dawn_phase_progress
+			global_var:outerworld_dusk_phase_progress >= global_var:outerworld_stable_phase_progress
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_ECLIPSE_DAWN
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:ECLIPSE
+			global_var:outerworld_dawn_phase_progress >= global_var:outerworld_dusk_phase_progress
+			global_var:outerworld_dawn_phase_progress >= global_var:outerworld_stable_phase_progress
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_ECLIPSE_STABLE
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:ECLIPSE
+			global_var:outerworld_stable_phase_progress >= global_var:outerworld_dusk_phase_progress
+			global_var:outerworld_stable_phase_progress >= global_var:outerworld_dawn_phase_progress
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_DUSK_DAWN
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:DUSK
+			global_var:outerworld_dawn_phase_progress >= global_var:outerworld_eclipse_phase_progress
+			global_var:outerworld_dawn_phase_progress >= global_var:outerworld_stable_phase_progress
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_DUSK_STABLE
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:DUSK
+			global_var:outerworld_stable_phase_progress >= global_var:outerworld_eclipse_phase_progress
+			global_var:outerworld_stable_phase_progress >= global_var:outerworld_dawn_phase_progress
+		}
+	}	
+	text = {
+		localization_key = OUTERWORLD_PHASE_DUSK_ECLIPSE
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:DUSK
+			global_var:outerworld_eclipse_phase_progress >= global_var:outerworld_dawn_phase_progress
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_DAWN_STABLE
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:DAWN
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_PHASE_BLISS_STABLE
+		trigger = {
+			global_var:cdol_outerworld_phase ?= flag:BLISS
+		}
+	}	
+	text = {
+		localization_key = OUTERWORLD_PHASE_FALLBACK_TOOLTIP
+		trigger = {
+			NOT = { exists = global_var:cdol_outerworld_phase }
+		}
+		fallback = yes 
+	}				
+}
+
+CdolOuterworldRegentName = {
+	type = character
+	text = {
+		localization_key = OUTERWORLD_REGENT_LILITH
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:LILITH
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_MORGAN
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:MORGAN 
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_BRISVEILLE
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:BRISVEILLE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_SYLTHINE
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:SYLTHINE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_KELOVA
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:KELOVA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_ELINORIN
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:ELINORIN
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_FYRELESHE
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:FYRELESHE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_CATORIE
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:CATORIE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_LYSELLE
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:LYSELLE 
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_NESSEA
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:NESSEA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_HARELORA
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:HARELORA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_PHISTILA
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:PHISTILA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_LILEVERA
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:LILEVERA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_KATTYSE
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:KATTYSE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_VYSORIE
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:VYSORIE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_DRENVYRA
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:DRENVYRA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_HYRAYA
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:HYRAYA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_VYELLE
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:VYELLE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_INANNA
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:INANNA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_BRIZORA
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:BRIZORA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_PHISOTH
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:PHISOTH
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_THELYSS
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:THELYSS
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_ORIANA
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:ORIANA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_KARVIENE
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:KARVIENE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_GWYNEVERA
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:GWYNEVERA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_LILYNORE
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:LILYNORE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_ELRINESS
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:ELRINESS
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_VYLLYTH
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:VYLLYTH
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_DENAKI
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:DENAKI
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_HALVOL
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:HALVOL
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_AORNETH
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:AORNETH
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_REISILYN
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:REISILYN
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_RUKHAMIRS
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:RUKHAMIRS
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_LUNECLAIRE
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:LUNECLAIRE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_VENUS
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:VENUS
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_AOIFE
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:AOIFE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_UDELTH
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:UDELTH
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_VELDREDEI
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:VELDREDEI
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_NINSYANA
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:NINSYANA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_KYLYSTE
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:KYLYSTE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_ZELRITH
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:ZELRITH
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_ALVRANJA
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:ALVRANJA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_PRISAJA
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:PRISAJA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_MORRIGAN
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:MORRIGAN
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_XYLLYN
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:XYLLYN
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_VLORA
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:VLORA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_KELVIRA
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:KELVIRA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_YSUKEA
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:YSUKEA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_SOLEIVORN
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:SOLEIVORN
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_HINAVA
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:HINAVA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_QUINE
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:QUINE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_KRIVEIGE
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:KRIVEIGE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_TYRENA
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:TYRENA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_VOLQUEMANE
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:VOLQUEMANE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_VESPE
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:VESPE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_HESPE
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:HESPE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_KLOVANYA
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:KLOVANYA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_VUROMERZ
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:VUROMERZ
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_KRENOHISE
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:KRENOHISE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_AZTYSE
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:AZTYSE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_RHENIXI
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:RHENIXI
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_LILLENNE
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:LILLENNE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_ASTRAPHIRA
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:ASTRAPHIRA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_KASTORIHHI
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:KASTORIHHI
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_ABEKO
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:ABEKO
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_ABITO
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:ABITO
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_AMIZO
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:AMIZO
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_BATNA
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:BATNA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_EILO
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:EILO
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_IZORPO
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:IZORPO
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_PARTASAH
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:PARTASAH
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_PATROTA
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:PATROTA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_PODO
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:PODO
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_SATRINA
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:SATRINA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_TALTO
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:TALTO
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_ZEFONITH
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:ZEFONITH
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_ZAHRIEL
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:ZAHRIEL
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_THILTHO
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:THILTHO
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_KAKASH
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:KAKASH
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_GYLO	
+		trigger = {
+			global_var:outerworld_current_regent ?= flag:GYLO
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_FALLBACK
+		trigger = {
+			NOT = { exists = global_var:outerworld_current_regent }
+		}		
+		fallback = yes
+	}
+}
+
+CdolAspiringOuterworldRegentName = {
+	type = character
+	text = {
+		localization_key = OUTERWORLD_REGENT_LILITH
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:LILITH
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_MORGAN
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:MORGAN 
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_BRISVEILLE
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:BRISVEILLE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_SYLTHINE
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:SYLTHINE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_KELOVA
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:KELOVA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_ELINORIN
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:ELINORIN
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_FYRELESHE
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:FYRELESHE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_CATORIE
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:CATORIE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_LYSELLE
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:LYSELLE 
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_NESSEA
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:NESSEA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_HARELORA
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:HARELORA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_PHISTILA
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:PHISTILA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_LILEVERA
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:LILEVERA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_KATTYSE
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:KATTYSE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_VYSORIE
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:VYSORIE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_DRENVYRA
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:DRENVYRA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_HYRAYA
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:HYRAYA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_VYELLE
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:VYELLE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_INANNA
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:INANNA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_BRIZORA
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:BRIZORA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_PHISOTH
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:PHISOTH
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_THELYSS
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:THELYSS
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_ORIANA
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:ORIANA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_KARVIENE
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:KARVIENE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_GWYNEVERA
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:GWYNEVERA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_LILYNORE
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:LILYNORE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_ELRINESS
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:ELRINESS
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_VYLLYTH
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:VYLLYTH
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_DENAKI
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:DENAKI
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_HALVOL
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:HALVOL
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_AORNETH
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:AORNETH
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_REISILYN
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:REISILYN
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_RUKHAMIRS
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:RUKHAMIRS
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_LUNECLAIRE
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:LUNECLAIRE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_VENUS
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:VENUS
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_AOIFE
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:AOIFE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_UDELTH
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:UDELTH
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_VELDREDEI
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:VELDREDEI
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_NINSYANA
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:NINSYANA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_KYLYSTE
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:KYLYSTE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_ZELRITH
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:ZELRITH
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_ALVRANJA
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:ALVRANJA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_PRISAJA
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:PRISAJA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_MORRIGAN
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:MORRIGAN
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_XYLLYN
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:XYLLYN
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_VLORA
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:VLORA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_KELVIRA
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:KELVIRA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_YSUKEA
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:YSUKEA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_SOLEIVORN
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:SOLEIVORN
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_HINAVA
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:HINAVA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_QUINE
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:QUINE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_KRIVEIGE
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:KRIVEIGE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_TYRENA
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:TYRENA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_VOLQUEMANE
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:VOLQUEMANE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_VESPE
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:VESPE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_HESPE
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:HESPE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_KLOVANYA
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:KLOVANYA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_VUROMERZ
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:VUROMERZ
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_KRENOHISE
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:KRENOHISE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_AZTYSE
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:AZTYSE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_RHENIXI
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:RHENIXI
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_LILLENNE
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:LILLENNE
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_ASTRAPHIRA
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:ASTRAPHIRA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_KASTORIHHI
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:KASTORIHHI
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_ABEKO
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:ABEKO
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_ABITO
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:ABITO
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_AMIZO
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:AMIZO
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_BATNA
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:BATNA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_EILO
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:EILO
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_IZORPO
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:IZORPO
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_PARTASAH
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:PARTASAH
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_PATROTA
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:PATROTA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_PODO
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:PODO
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_SATRINA
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:SATRINA
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_TALTO
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:TALTO
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_ZEFONITH
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:ZEFONITH
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_ZAHRIEL
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:ZAHRIEL
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_THILTHO
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:THILTHO
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_KAKASH
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:KAKASH
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_GYLO	
+		trigger = {
+			global_var:outerworld_aspiring_regent ?= flag:GYLO
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_FALLBACK
+		trigger = {
+			NOT = { exists = global_var:outerworld_aspiring_regent }
+		}		
+		fallback = yes
+	}
+}
+
+CdolOuterworldRegentTooltip = {
+	type = character
+	text = {
+		localization_key = OUTERWORLD_REGENT_HAS_REGENT_TOOLTIP
+		trigger = {
+			exists = global_var:outerworld_current_regent
+		}
+	}
+	text = {
+		localization_key = OUTERWORLD_REGENT_NO_REGENT_TOOLTIP
+		trigger = {
+			NOT = { exists = global_var:outerworld_current_regent }
+		}		
+		fallback = yes
+	}
+}
+
+CdolResonanceType = {
+	type = character
+	text = {
+		localization_key = HUMOUR_RESONANCE_TYPE_CHOLERIC
+		trigger = {
+			OR = {
+				has_character_flag = choleric_resonance
+				var:humour_resonance ?= flag:choleric_resonance
+			}
+		}
+	}
+	text = {
+		localization_key = HUMOUR_RESONANCE_TYPE_MELANCHOLIC
+		trigger = {
+			OR = {
+				has_character_flag = melancholic_resonance
+				var:humour_resonance ?= flag:melancholic_resonance
+			}
+		}
+	}
+	text = {
+		localization_key = HUMOUR_RESONANCE_TYPE_PHLEGMATIC
+		trigger = {
+			OR = {
+				has_character_flag = phlegmatic_resonance
+				var:humour_resonance ?= flag:phlegmatic_resonance
+			}
+		}
+	}
+	text = {
+		localization_key = HUMOUR_RESONANCE_TYPE_SANGUINE
+		trigger = {
+			OR = {
+				has_character_flag = sanguine_resonance
+				var:humour_resonance ?= flag:sanguine_resonance
+			}
+		}
+	}			
+	text = {
+		localization_key = HUMOUR_RESONANCE_TYPE_NONE
+		fallback = yes
+	}
+}
+
+CdolPrecursorName = {
+	text = {
+		trigger = { var:autervelt_precursor ?= flag:autervelt_terra_dominica }
+		localization_key = georegion_autervelt_terra_dominica
+	}
+	text = {
+		trigger = { var:autervelt_precursor ?= flag:autervelt_edinnu }
+		localization_key = georegion_autervelt_edinnu
+	}
+	text = {
+		trigger = { var:autervelt_precursor ?= flag:autervelt_aryavij }
+		localization_key = georegion_autervelt_aryavij
+	}
+	text = {
+		trigger = { var:autervelt_precursor ?= flag:autervelt_archelys }
+		localization_key = georegion_autervelt_archelys
+	}
+	text = {
+		trigger = { var:autervelt_precursor ?= flag:autervelt_snjolilje }
+		localization_key = georegion_autervelt_snjolilje
+	}
+	text = {
+		trigger = { var:autervelt_precursor ?= flag:autervelt_rimalid }
+		localization_key = georegion_autervelt_rimalid
+	}
+	text = {
+		trigger = { var:autervelt_precursor ?= flag:autervelt_zoryushka }
+		localization_key = georegion_autervelt_zoryushka
+	}
+	text = {
+		trigger = { var:autervelt_precursor ?= flag:autervelt_sarikiz }
+		localization_key = georegion_autervelt_sarikiz
+	}
+	text = {
+		trigger = { var:autervelt_precursor ?= flag:autervelt_sibir }
+		localization_key = georegion_autervelt_sibir
+	}
+	text = {
+		trigger = { var:autervelt_precursor ?= flag:autervelt_baihezu }
+		localization_key = georegion_autervelt_baihezu
+	}
+	text = {
+		trigger = { var:autervelt_precursor ?= flag:autervelt_amanoyuri }
+		localization_key = georegion_autervelt_amanoyuri
+	}
+	text = {
+		trigger = { var:autervelt_precursor ?= flag:autervelt_chryse }
+		localization_key = georegion_autervelt_chryse
+	}
+	text = {
+		localization_key = HUMOUR_RESONANCE_TYPE_NONE
+		fallback = yes
+	}
+}

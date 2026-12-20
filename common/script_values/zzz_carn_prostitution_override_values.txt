@@ -1,0 +1,17 @@
+﻿carn_prostitution_age_cutoff = {
+	value = 45 # Base from Carnalitas
+	if = {
+		limit = {
+			OR = {
+				has_trait_with_flag = is_immortal # Immortal
+				has_trait_with_flag = splat # POD
+				has_trait_with_flag = life_expectancy_3 # Warcraft
+				has_trait_with_flag = life_expectancy_4 # Warcraft
+				cdol_is_succubus_trigger = yes
+				dol_ntls_is_fox_spirit_trigger = yes
+			}
+		}
+		# Big enough number that you'll never cross it, essentially
+		value = 99999
+	}
+}

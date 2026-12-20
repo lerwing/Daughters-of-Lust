@@ -1,0 +1,62 @@
+﻿pool_whore_theocratic_succession = {
+	valid_character = {
+		is_capable_adult = yes
+		scope:base.faith = { has_allowed_gender_for_clergy = root }
+		is_imprisoned = no
+		is_married = no
+		is_betrothed = no
+		NOT = { has_trait = excommunicated }
+		smdp_has_sex_blocking_trigger = no
+		age <= 35
+	}
+	
+	character_score = {
+		base = 1
+		
+		modifier = {
+			add = 100
+			has_same_culture_as = scope:base
+		}
+
+		modifier = {
+			add = 100
+			smdp_character_is_adroit_child = yes
+		}
+
+		modifier = {
+			add = 15
+			culture = { has_same_culture_heritage = scope:base.culture }
+		}
+		modifier = {
+			add = 10
+			culture = { has_same_culture_language = scope:base.culture }
+		}
+		modifier = {
+			add = 5
+			culture = { has_same_culture_ethos = scope:base.culture }
+		}
+
+		modifier = {
+			factor = 1.5
+			age < 30
+		}
+		modifier = {
+			factor = 2
+			age < 20
+		}
+		modifier = {
+			factor = 3
+			scope:base.faith = { has_preferred_gender_for_clergy = root }
+		}
+	}
+	
+	config = {
+		background = clergy
+		age = { 16 26 }
+	}
+	
+	selection_count = 25
+	
+	pool = faith
+	gender = clergy
+}

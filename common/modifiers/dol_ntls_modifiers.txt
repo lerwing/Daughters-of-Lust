@@ -1,0 +1,86 @@
+﻿dol_ntls_libidinist_diplo = {
+	icon = diplomacy_positive
+	diplomacy = 1
+	personal_scheme_phase_duration_add = -5
+	scale = {
+		value = dol_ntls_lover_count
+		desc = dol_ntls_lover_count_desc
+		display_mode = scaled
+	}
+}
+
+dol_ntls_scorched_earth = {
+	icon = county_modifier_development_negative
+	# stacking = yes
+	prosperity_growth_factor = -0.1
+	county_fertility_growth_mult = -0.1
+	build_speed = 0.10
+	build_gold_cost = 0.10
+	monthly_control_change_when_below_baseline_add = -0.1
+}
+
+dol_ntls_recently_devoured_soul = {
+	icon = health_negative
+	health = -2
+	fertility = -0.5
+	monthly_lifestyle_xp_gain_mult = -0.2
+}
+
+# "Shapeshift" buffs
+dol_ntls_4_3_shapeshift_buff_1 = {
+	icon = health_positive
+	personal_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value
+}
+
+dol_ntls_4_3_shapeshift_buff_2 = {
+	icon = health_positive
+	hostile_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value
+}
+
+dol_ntls_4_3_shapeshift_buff_3 = {
+	icon = health_positive
+	diplomacy = 1
+}
+
+dol_ntls_4_3_shapeshift_buff_4 = {
+	icon = health_positive
+	general_opinion = 10
+}
+
+dol_ntls_4_3_shapeshift_buff_5 = {
+	icon = health_positive
+	attraction_opinion = 20
+}
+
+# Copy appearance stuff
+dol_ntls_copy_appearance = {
+	icon = health_positive
+	hostile_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value
+	personal_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value
+}
+
+# Army Foxfire stuff
+ravaged_by_foxfire_modifier = {
+	icon = flame_negative
+	advantage = -8
+	embarkation_cost_mult = 3
+}
+
+assaulted_by_foxfire_modifier = {
+	icon = flame_negative
+	advantage = -4
+	embarkation_cost_mult = 1.5
+}
+
+# Enlightenment prep stuff
+dol_ntls_0300_a_modifier = {
+	icon = flame_positive
+}
+
+dol_ntls_0300_b_modifier = {
+	icon = flame_positive
+}
+
+dol_ntls_0300_c_modifier = {
+	icon = flame_positive
+}

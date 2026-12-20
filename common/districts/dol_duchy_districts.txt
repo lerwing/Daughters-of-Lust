@@ -1,0 +1,118 @@
+﻿cdol_aspasia_salon_district = {
+	primary_building = cdol_aspasia_salon
+	
+	#East Asia
+	background = {
+		trigger = {
+			culture ?= { has_graphical_east_asia_culture_group_trigger = yes }
+		}
+		reference = "gfx/interface/illustrations/event_scenes/tgp_relaxing_room_asia.dds"
+	}
+
+	#MENA
+	background = {
+		trigger = {
+			OR = {
+				culture ?= { has_graphical_mena_culture_group_trigger = yes }
+				culture ?= { has_graphical_iranian_culture_group_trigger = yes }
+				culture ?= { has_graphical_african_culture_group_trigger = yes }
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/bp1_relaxing_room_mena.dds"
+	}
+
+	#Iberian
+	background = {
+		trigger = {
+			culture ?= { has_graphical_iberian_culture_group_trigger = yes }
+		}
+		reference = "gfx/interface/illustrations/event_scenes/fp2_relaxing_room.dds"
+	}
+
+	#Western Fallback
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/ep3_relaxing_room.dds"
+	}
+
+	# triggered_name = {
+		# trigger = { county.holder ?= { highest_held_title_tier >= tier_kingdom } }
+		# reference = "royal_residence_district"
+	# }
+
+	type = duchy_capital
+	
+	can_be_replaced = yes
+
+	is_enabled = {
+		can_have_duchy_capital_building_trigger = yes
+	}
+
+	show_disabled = yes
+
+	buildings = {
+		leisure_palace_01
+		reception_rooms_1
+		aspasia_scriptorium_01
+		salon_herb_garden_01
+	}
+}
+
+cdol_grand_brothel_district = {
+	primary_building = cdol_grand_brothel
+	
+	#East Asia
+	background = {
+		trigger = {
+			culture ?= { has_graphical_east_asia_culture_group_trigger = yes }
+		}
+		reference = "gfx/interface/illustrations/event_scenes/tgp_relaxing_room_asia.dds"
+	}
+
+	#MENA
+	background = {
+		trigger = {
+			OR = {
+				culture ?= { has_graphical_mena_culture_group_trigger = yes }
+				culture ?= { has_graphical_iranian_culture_group_trigger = yes }
+				culture ?= { has_graphical_african_culture_group_trigger = yes }
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/bp1_relaxing_room_mena.dds"
+	}
+
+	#Iberian
+	background = {
+		trigger = {
+			culture ?= { has_graphical_iberian_culture_group_trigger = yes }
+		}
+		reference = "gfx/interface/illustrations/event_scenes/fp2_relaxing_room.dds"
+	}
+
+	#Western Fallback
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/ep3_relaxing_room.dds"
+	}
+
+	# triggered_name = {
+		# trigger = { county.holder ?= { highest_held_title_tier >= tier_kingdom } }
+		# reference = "royal_residence_district"
+	# }
+
+	type = duchy_capital
+	
+	can_be_replaced = yes
+
+	is_enabled = {
+		can_have_duchy_capital_building_trigger = yes
+	}
+
+	show_disabled = yes
+
+	buildings = {
+		leisure_palace_01
+		reception_rooms_1
+		pleasure_inns_01
+		pleasure_district_budgetary_01
+		specialized_apothecary_01
+	}
+}

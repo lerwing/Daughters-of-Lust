@@ -1,0 +1,328 @@
+﻿types DOL_progress_bar_types {
+	type DOL_progressbars_bellicose = widget {
+		size = { 500 50 }
+		vbox = {
+			spacing = 3
+			widget = {
+				size = { 500 35 }
+				# text_label_left = {
+					# text = "DOL_bellicose_header"
+				# }
+				DOL_progress_bar_bellicose = {
+					parentanchor = right|vcenter
+					text_single = {
+						parentanchor = vcenter
+						margin_left = 10
+						name = "piety_value"
+						text = "DOL_bellicose_header"
+						max_width = 480
+						default_format = "#high;bold"
+						using = Font_Size_Small
+					}
+				}
+			}
+		}
+	}
+
+	type DOL_progressbars_inward = widget {
+		size = { 500 50 }
+		vbox = {
+			spacing = 3
+			widget = {
+				size = { 500 35 }
+				# text_label_left = {
+					# text = "DOL_inward_header"
+				# }
+				DOL_progress_bar_inward = {
+					parentanchor = right|vcenter
+					text_single = {
+						parentanchor = vcenter
+						margin_left = 10
+						name = "piety_value"
+						text = "DOL_inward_header"
+						max_width = 480
+						default_format = "#high;bold"
+						using = Font_Size_Small
+					}
+				}
+			}
+		}
+	}
+
+	type DOL_progressbars_gokturk = widget {
+		size = { 500 50 }
+		vbox = {
+			spacing = 3
+			widget = {
+				size = { 500 35 }
+				# text_label_left = {
+					# text = "DOL_inward_header"
+				# }
+				DOL_progress_bar_gokturk = {
+					parentanchor = right|vcenter
+					text_single = {
+						parentanchor = vcenter
+						margin_left = 10
+						name = "piety_value"
+						text = "DOL_gokturk_header"
+						max_width = 480
+						default_format = "#high;bold"
+						using = Font_Size_Small
+					}
+				}
+			}
+		}
+	}
+
+	type DOL_progressbars_all = widget {
+		size = { 500 90 }
+		
+		vbox = {
+			spacing = 3
+			widget = {
+				size = { 500 35 }
+				# text_label_left = {
+					# text = "DOL_bellicose_header"
+				# }
+				DOL_progress_bar_bellicose = {
+					parentanchor = right|vcenter
+					text_single = {
+						parentanchor = vcenter
+						margin_left = 10
+						name = "piety_value"
+						text = "DOL_bellicose_header"
+						max_width = 480
+						default_format = "#high;bold"
+						using = Font_Size_Small
+					}
+				}
+			}
+			widget = {
+				size = { 500 35 }
+				# text_label_left = {
+					# text = "DOL_inward_header"
+				# }
+				DOL_progress_bar_inward = {
+					parentanchor = right|vcenter
+					text_single = {
+						parentanchor = vcenter
+						margin_left = 10
+						name = "piety_value"
+						text = "DOL_inward_header"
+						max_width = 480
+						default_format = "#high;bold"
+						using = Font_Size_Small
+					}
+				}
+			}
+		}
+	}
+
+	type DOL_progress_bar_bellicose = DOL_progress_bar {
+		tooltip = "DOL_bellicose_tooltip"
+		# tooltipwidget = {
+  			# datacontext = "[GuiScope.SetRoot( GetPlayer.MakeScope ).GetScriptValueDesc( 'DOL_bellicose_progressbar_progress' )]"
+  			# widget_value_breakdown_tooltip = {}
+		# }
+		blockoverride "base_texture" {
+			texture = "gfx/interface/colors/red.dds"
+		}
+		blockoverride "background_texture" {
+			texture = "gfx/interface/colors/red_darker.dds"
+		}
+		blockoverride "current_value" {
+			layoutstretchfactor_horizontal = "[FixedPointToInt(GetPlayer.MakeScope.ScriptValue('DOL_bellicose_progressbar_value'))]"
+		}
+		blockoverride "value_left_until_max" {
+			layoutstretchfactor_horizontal = "[FixedPointToInt(GetPlayer.MakeScope.ScriptValue('DOL_bellicose_progressbar_remainder_value'))]"
+		}
+	}
+
+	type DOL_progress_bar_inward = DOL_progress_bar {
+		tooltip = "DOL_inward_tooltip"
+		blockoverride "base_texture" {
+			texture = "gfx/interface/colors/blue.dds"
+		}
+		blockoverride "background_texture" {
+			texture = "gfx/interface/colors/blue_darker.dds"
+		}
+		blockoverride "current_value" {
+			layoutstretchfactor_horizontal = "[FixedPointToInt(GetPlayer.MakeScope.ScriptValue('DOL_inward_progressbar_value'))]"
+		}
+		blockoverride "value_left_until_max" {
+			layoutstretchfactor_horizontal = "[FixedPointToInt(GetPlayer.MakeScope.ScriptValue('DOL_inward_progressbar_remainder_value'))]"
+		}
+	}
+
+	type DOL_progress_bar_gokturk = DOL_progress_bar {
+		tooltip = "DOL_gokturk_tooltip"
+		blockoverride "base_texture" {
+			texture = "gfx/interface/colors/yellow.dds"
+		}
+		blockoverride "background_texture" {
+			texture = "gfx/interface/colors/yellow_dark.dds"
+		}
+		blockoverride "current_value" {
+			layoutstretchfactor_horizontal = "[FixedPointToInt(GetPlayer.MakeScope.ScriptValue('DOL_gokturk_progressbar_value'))]"
+		}
+		blockoverride "value_left_until_max" {
+			layoutstretchfactor_horizontal = "[FixedPointToInt(GetPlayer.MakeScope.ScriptValue('DOL_gokturk_progressbar_remainder_value'))]"
+		}
+	}
+
+	type DOL_progress_bar = widget {
+		size = { 500 35 }
+		parentanchor = center
+		hbox = {
+			layoutpolicy_horizontal = expanding
+		
+			widget = {
+				size = { 1 30 }
+				layoutpolicy_horizontal = expanding
+				block "current_value" {
+					layoutstretchfactor_horizontal = "[FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('DOL_bellicose_progressbar_value'))]"
+				}
+				DOL_progress_bar_icon = {
+				}
+			}
+			widget = {
+				size = { 1 30 }
+				layoutpolicy_horizontal = expanding
+				block "value_left_until_max" {
+					layoutstretchfactor_horizontal = "[FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('DOL_bellicose_progressbar_remainder_value'))]"
+				}
+				
+				icon = {
+					size = { 100% 100% }
+					block "background_texture" {
+						texture = "gfx/interface/colors/gold_darker.dds"
+					}
+					modify_texture = {
+						texture = "gfx/interface/component_masks/mask_fade_horizontal.dds"
+						blend_mode = alphamultiply
+						alpha = 0.3
+					}
+			
+					modify_texture = {
+						texture = "gfx/interface/component_masks/mask_scratches.dds"
+						blend_mode = alphamultiply
+						spriteType = corneredtiled
+						alpha = 0.3
+						texture_density = 3
+					}
+				}
+			}
+		}
+			
+		icon = {
+			name = "overlay"
+			texture = "gfx/interface/component_tiles/tile_dark_area_01.dds"
+			spriteType = Corneredtiled
+			spriteborder = { 5 5 }
+			alpha = 1.0
+			size = { 100% 100% }
+		}
+	}
+
+	type DOL_progress_bar_icon = icon {
+		size = { 100% 100% }
+		block "base_texture" {
+			texture = "gfx/interface/colors/gold.dds"
+		}
+		modify_texture = {
+			texture = "gfx/interface/component_masks/mask_fade_horizontal.dds"
+			blend_mode = alphamultiply
+			alpha = 0.3
+		}
+
+		modify_texture = {
+			texture = "gfx/interface/component_masks/mask_scratches.dds"
+			blend_mode = alphamultiply
+			spriteType = corneredtiled
+			alpha = 0.3
+			texture_density = 3
+		}
+		
+		modify_texture = {
+			name = "flash"
+			texture = "gfx/interface/colors/white.dds"
+			blend_mode = colordodge
+			alpha = 0
+		}
+
+		modify_texture = {
+			name = "lvl3_glow"
+			texture = "gfx/interface/colors/gold.dds"
+			blend_mode = colordodge
+			alpha = 0
+		}
+
+		modify_texture = {
+			name = "clouds"
+			texture = "gfx/interface/component_masks/mask_clouds_solid.dds"
+			blend_mode = mask
+			spriteType = corneredtiled
+			texture_density = 1
+		}
+
+		state = {
+			name = "lvl3_glow_a"
+			next = "lvl3_glow_b"
+			duration = 0.6
+			trigger_on_create = yes
+			using = Animation_Curve_Default
+
+			modify_texture = {
+				name = "lvl3_glow"
+				alpha = 0.5
+			}
+		}
+
+		state = {
+			name = "lvl3_glow_b"
+			next = "lvl3_glow_a"
+			duration = 1.5
+			using = Animation_Curve_Default
+
+			modify_texture = {
+				name = "lvl3_glow"
+				alpha = 0
+			}
+		}
+
+		state = {
+			name = "fade_out"
+
+			duration = 0.8
+			bezier = { 0 0.5 0.5 1 }
+
+
+			modify_texture = {
+				name = "flash"
+				alpha = 0
+			}
+		}
+
+		state = {
+			name = a
+			next = b
+			trigger_on_create = yes
+
+			modify_texture = {
+				name = "clouds"
+				translate_uv = { 1 0 }
+			}
+		}
+
+		state = {
+			name = b
+			next = a
+			duration = 15
+
+			modify_texture = {
+				name = "clouds"
+				translate_uv = { -1 0 }
+			}
+		}
+	}
+}

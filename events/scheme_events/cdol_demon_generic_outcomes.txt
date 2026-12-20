@@ -1,0 +1,621 @@
+﻿namespace = demon_generic_outcome
+# Prep event
+demon_generic_outcome.0001 = {
+	hidden = yes
+
+	immediate = {
+		add_character_flag = { #Only resolve one abduction in the same day
+			flag = is_in_event_demon_generic_outcome_0001
+			days = 1
+		}
+		trigger_event = demon_generic_outcome.1000
+	}	
+}
+
+# Outcome - Ready or not?
+demon_generic_outcome.1000 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = demon_generic_outcome.1000.title
+	desc = demon_generic_outcome.1000.desc
+	left_portrait = {
+		character = scope:target
+		animation = personality_zealous
+	}
+	theme = cdol_demonology
+
+	widget = {
+		gui = "event_window_widget_scheme"
+		container = "custom_widgets_container"
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	option = {
+		name = demon_generic_outcome.1000.a
+		remove_short_term_gold = minor_gold_value
+		demon_generic_outcome_roll_effect = yes
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = {
+		name = demon_generic_outcome.1000.b
+		custom_tooltip = do_not_execute_demon_generic_summon_tooltip
+
+		scope:scheme = {
+			reset_failed_scheme_effect = yes
+		}
+
+		ai_chance = {
+			base = 0
+		}
+		stress_impact = {
+			impatient = medium_stress_impact_gain
+			stubborn = medium_stress_impact_gain
+		}
+	}
+}
+
+# Successful conjuration
+demon_generic_outcome.1001 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = demon_generic_outcome.1001.title
+	desc = demon_generic_outcome.1001.desc
+
+	left_portrait = {
+		character = scope:target
+		animation = personality_zealous
+	}
+	right_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+	theme = cdol_demonology
+
+	immediate = {
+		scope:target = {
+			save_scope_as = demon_possessed
+			add_trait = cdol_demon_generic
+			custom_tooltip = {
+				text = cdol_demon_generic_summon_will_summon_demon_generic
+				# No random list demon names here 
+				random_list = {
+					100 = {	}
+					80 = {
+						add_trait_xp = {
+							trait = cdol_demon_generic
+							value = 20
+						}
+					}
+					60 = {
+						add_trait_xp = {
+							trait = cdol_demon_generic
+							value = 40
+						}
+					}
+					40 = {
+						add_trait_xp = {
+							trait = cdol_demon_generic
+							value = 60
+						}
+					}
+					20 = {
+						add_trait_xp = {
+							trait = cdol_demon_generic
+							value = 80
+						}
+					}
+					5 = {
+						add_trait_xp = {
+							trait = cdol_demon_generic
+							value = 100
+						}
+					}
+				}
+				add_character_modifier = ignores_gender_army_rules
+			}
+		}	
+		hidden_effect = { # Add xp for sorceress track
+			if = {
+				limit = { has_trait = cdol_succubus }
+				random_list = {
+					5 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 6
+						} 
+					}
+					65 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 4
+						} 
+					}
+					30 = { 
+						add_trait_xp = { 
+							trait = cdol_succubus 
+							track = cdol_sorceress 
+							value = 2
+						} 
+					}
+				}
+			}
+			if = { 
+				limit = { any_secret = { secret_type = cdol_secret_succubus } }
+				change_variable = { # Count, to increment track xp when trait is finally revealed
+					name = cdol_sorceress_count
+					add = 1
+				}
+			}
+		}	
+	}
+
+	option = {
+		name = demon_generic_outcome.1001.a
+		root = { add_courtier = scope:target }
+		# Reused the vanilla effect since it does the job.
+		successful_abduct_outcome_event_option_effect = yes 
+		set_global_variable = {
+			name = num_demon_generic_summoned
+			value = {
+				value = global_var:num_demon_generic_summoned
+				add = 1
+			}
+		}
+	}
+
+	after = {
+		trigger_event = { # The demon demands sacrifice. # Just reuse the one from Goetia since it's essentially the same thing
+			id = demon_generic_outcome.2100
+			years = 1
+			delayed = yes
+		}
+	}
+}
+
+# Failed conjuration
+demon_generic_outcome.1002 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = demon_generic_outcome.1002.title
+	desc = demon_generic_outcome.1002.desc
+
+	left_portrait = {
+		character = scope:target
+		animation = worry
+	}
+	right_portrait = {
+		character = root
+		animation = anger
+	}
+	theme = cdol_demonology
+
+
+	option = { # Abandon scheme
+		name = demon_generic_outcome.1002.a
+		scope:scheme = {
+			end_scheme = yes
+		}
+		stress_impact = {
+			stubborn = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = { # Try again!
+		name = demon_generic_outcome.1002.b
+		play_music_cue = "mx_cue_stress"
+		custom_tooltip = restart_scheme_tt
+
+		scope:scheme = {
+			reset_failed_scheme_effect = yes
+		}
+
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 200
+				has_trait = stubborn
+			}
+		}
+	}	
+}
+
+demon_generic_outcome.2000 = {
+	hidden = yes
+
+	trigger = {
+		has_trait = cdol_demon_generic
+	}
+	
+	immediate = {
+		send_interface_message = {
+			type = cdol_ars_goetia_demonic_paralysis
+			right_icon = this
+			add_stress = {
+				value = minor_stress_impact_loss 	
+				multiply = -1
+				if = {
+					limit = {
+						has_trait_xp = {
+							trait = cdol_demon_generic
+							value >= 20
+						}
+					}
+					multiply = 2
+				}
+				if = {
+					limit = {
+						has_trait_xp = {
+							trait = cdol_demon_generic
+							value >= 40
+						}
+					}
+					multiply = 1.6
+				}
+				if = {
+					limit = {
+						has_trait_xp = {
+							trait = cdol_demon_generic
+							value >= 60
+						}
+					}
+					multiply = 1.2
+				}
+				if = {
+					limit = {
+						has_trait_xp = {
+							trait = cdol_demon_generic
+							value >= 80
+						}
+					}
+					multiply = 0.8
+				}
+				if = {
+					limit = {
+						has_trait_xp = {
+							trait = cdol_demon_generic
+							value >= 100
+						}
+					}
+					multiply = 0.4
+				}
+			}
+		}
+	}	
+}
+
+# Demon connection is tenuous and demands sacrifice or it will fuck with the host - direct follow-up from summon ver
+demon_generic_outcome.2100 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = demon_generic_outcome.2100.title
+	desc = demon_generic_outcome.2100.desc
+
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	lower_center_portrait = scope:sacrifice
+	right_portrait = {
+		character = scope:demon_possessed
+		animation = personality_zealous
+	}	
+	theme = cdol_demonology
+
+	trigger = {
+		OR = {
+			any_vassal = {
+				has_trait = cdol_demon_generic
+				NOT = { has_character_flag = recently_appeased_demon }
+			}
+			any_courtier = {
+				has_trait = cdol_demon_generic
+				NOT = { has_character_flag = recently_appeased_demon }
+			}
+			any_knight = {
+				has_trait = cdol_demon_generic
+				NOT = { has_character_flag = recently_appeased_demon }
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { exists = scope:demon_possessed }
+			}
+			every_vassal = {
+				limit = { has_trait = cdol_demon_generic }
+				add_to_list = demon_list
+			}
+			every_courtier = {
+				limit = { has_trait = cdol_demon_generic }
+				add_to_list = demon_list
+			}
+			every_knight = {
+				limit = { has_trait = cdol_demon_generic }
+				add_to_list = demon_list
+			}
+			random_in_list = {
+				list = demon_list
+				save_scope_as = demon_possessed
+			}			
+		}
+		if = {
+			limit = {
+				any_courtier = { 
+					is_female = yes
+					sexyele_is_virgin_trigger = yes 
+					is_adult = yes
+				}
+			}
+			random_courtier = {
+				limit = {
+					is_female = yes
+					sexyele_is_virgin_trigger = yes 
+					is_adult = yes					
+				}
+				save_scope_as = sacrifice
+			}
+		}
+	}
+
+	option = { # Perform an animal sacrifice (by paying money)
+		name = ars_goetia_outcome.2100.a
+		trigger = { gold >= major_gold_value }
+		remove_short_term_gold = major_gold_value
+		scope:demon_possessed = {
+			add_character_flag = {
+				flag = recently_appeased_demon
+				years = 5
+			}
+		}
+	}
+
+	option = { # Sacrifice a virgin (if there is one)
+		name = ars_goetia_outcome.2100.b
+		trigger = { exists = scope:sacrifice }
+		scope:sacrifice = {
+			death = natural
+		}
+		scope:demon_possessed = {
+			add_character_flag = {
+				flag = recently_appeased_demon
+				years = 5
+			}
+		}
+	}
+
+	option = { # Infuse Sexual Power
+		name = ars_goetia_outcome.2100.c
+		trigger = { 
+			cdol_is_succubus_trigger = yes 
+            has_variable = cdol_sexual_power
+			var:cdol_sexual_power > 30
+		}
+		cdol_lose_sexual_power_effect = {
+            VALUE = cdol_inspire_sexual_power_cost
+        }
+        scope:demon_possessed = {
+        	add_character_flag = {
+        		flag = recently_appeased_demon
+        		years = 5
+        	}
+        }
+	}
+
+	option = { # Conduct a Goetic Ritual (lump sum of piety)
+		name = ars_goetia_outcome.2100.d
+		trigger = { piety >= 250 }
+		add_piety = major_piety_loss
+		scope:demon_possessed = {
+			add_character_flag = {
+				flag = recently_appeased_demon
+				years = 5
+			}
+		}
+	}	
+
+	option = { # Hecc no (may have random bad effects on host)
+		name = ars_goetia_outcome.2100.e
+		scope:demon_possessed = {
+			custom_tooltip = {
+				text = demon_generic_possessed_reprecussions
+				random_list = {
+					# Diseases
+					15 = {
+						contract_disease_effect = { DISEASE = great_pox TREATMENT_EVENT = no }
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:great_pox
+						}
+					}
+					15 = {
+						contract_disease_effect = { DISEASE = leper TREATMENT_EVENT = no }
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:leper
+						}
+					}
+					15 = {
+						contract_disease_effect = { DISEASE = bubonic_plague TREATMENT_EVENT = no }
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:bubonic_plague
+						}
+					}
+					# lol
+					15 = {
+						add_trait = infertile
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:infertile
+						}
+					}
+					# lmao, even
+					5 = {
+						scope:demon_possessed.location = {
+							create_epidemic_outbreak = { type = bubonic_plague intensity = minor }
+						}
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:bubonic_outbreak
+						}
+					}
+					5 = {
+						trigger = {
+							NOT = {
+								has_trait = dick_small_bad_3
+								has_trait = dick_small_good_3
+							}
+						}
+						carn_decrease_dick_size_one_step_effect = yes
+						carn_decrease_dick_size_one_step_effect = yes
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:dick_down
+						}
+					}		
+					5 = {
+						trigger = {
+							NOT = {
+								has_trait = tits_small_bad_3
+								has_trait = tits_small_good_3
+							}
+						}
+						carn_decrease_tits_size_one_step_effect = yes
+						carn_decrease_tits_size_one_step_effect = yes
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:tits_down
+						}
+					}		
+					3 = { 
+						trigger = {
+							NOT = {
+								has_trait = beauty_bad_3
+							}
+						}
+						carn_decrease_beauty_one_step_effect = yes
+						carn_decrease_beauty_one_step_effect = yes
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:beauty_down
+						}
+					}
+					3 = { 
+						trigger = {
+							NOT = {
+								has_trait = intellect_bad_3
+							}
+						}
+						carn_decrease_intellect_one_step_effect = yes
+						carn_decrease_intellect_one_step_effect = yes
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:intellect_down
+						}
+					}
+					3 = { 
+						trigger = {
+							NOT = {
+								has_trait = physique_bad_3
+							}
+						}
+						carn_decrease_physique_one_step_effect = yes
+						carn_decrease_physique_one_step_effect = yes
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:physique_down
+						}
+					}
+					5 = { # Kill after event so that we don't accidentally yeet the variable
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:death
+						}
+					}
+					3 = { # Demon leaves.
+						remove_trait = cdol_demon_generic
+						set_global_variable = {
+							name = num_demon_generic_summoned
+							value = {
+								value = global_var:num_demon_generic_summoned
+								subtract = 1
+							}
+						}	
+						add_trait = possessed_1
+						set_variable = {
+							name = possessed_reprecussions
+							value = flag:expelled_demon
+						}
+					}
+					5 = { # nothing, you're lucky. or the dawg in you are powerful enough. or lilith is there for you.
+						modifier = { 
+							add = 10
+							has_trait_xp = {
+								trait = cdol_demon_generic
+								value >= 20
+							}
+						}	
+						modifier = { 
+							add = 10
+							has_trait_xp = {
+								trait = cdol_demon_generic
+								value >= 40
+							}
+						}	
+						modifier = { 
+							add = 10
+							has_trait_xp = {
+								trait = cdol_demon_generic
+								value >= 60
+							}
+						}	
+						modifier = { 
+							add = 15
+							has_trait_xp = {
+								trait = cdol_demon_generic
+								value >= 80
+							}
+						}	
+						modifier = { 
+							add = 15
+							has_trait_xp = {
+								trait = cdol_demon_generic
+								value >= 100
+							}
+						}
+						modifier = {
+							add = 9999
+							is_female = yes
+							has_character_flag = cdol_possessed_demon_lilith
+						}						
+					}			
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					scope:demon_possessed = { has_variable = possessed_reprecussions }
+				}
+				trigger_event = { # Uses the same thing from AG since not loc dependant
+					id = ars_goetia_outcome.2101
+					days = 7 
+					delayed = yes
+				}
+			}
+		}
+	}
+}

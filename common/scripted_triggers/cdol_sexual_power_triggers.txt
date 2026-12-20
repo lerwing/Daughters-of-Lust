@@ -1,0 +1,17 @@
+﻿cdol_has_sexual_power_trigger = {
+	custom_description = {
+		text = "cdol_has_sexual_power_trigger_text"
+		value = $VALUE$
+		has_variable = cdol_sexual_power
+		var:cdol_sexual_power >= $VALUE$
+	}
+}
+
+cdol_has_outerworld_grace_trigger = {
+	custom_description = {
+		text = "cdol_has_outerworld_grace_trigger_text"
+		value = $VALUE$
+		has_variable = outerworld_grace_amount
+		var:outerworld_grace_amount >= $VALUE$
+	}
+}

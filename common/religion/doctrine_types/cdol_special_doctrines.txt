@@ -1,0 +1,393 @@
+﻿special_doctrine_cdol_steppe_tolerance = {
+	doctrine_group_type = cdol_special_tolerance
+	visible = no
+	index = 0
+	divergence = 0
+	special_parameters = {
+		hostility_level_override = {
+			special_doctrine_cdol_steppe_tolerance = astray
+		}
+	}
+	parameters = {
+		unreformed_syncretic_recipient
+		conquest_cb_enabled
+		faith_can_raid
+	}
+}
+
+special_doctrine_cdol_wasteland_tolerance = {
+	doctrine_group_type = cdol_wasteland_tolerance
+	visible = no
+	index = 0
+	divergence = 0
+	special_parameters = {
+		hostility_level_override = {
+			special_doctrine_cdol_wasteland_reverse_tolerance = righteous
+		}
+	}
+}
+
+special_doctrine_cdol_wasteland_reverse_tolerance = {
+	doctrine_group_type = cdol_wasteland_tolerance
+	visible = no
+	index = 1
+	divergence = 0
+	special_parameters = {
+		hostility_level_override = {
+			special_doctrine_cdol_wasteland_tolerance = righteous
+		}
+	}
+}
+
+special_doctrine_cdol_khadimist_tolerance = {
+	doctrine_group_type = cdol_special_tolerance
+	visible = no
+	index = 1
+	divergence = 0
+	special_parameters = {
+		hostility_level_override = {
+			special_doctrine_cdol_khadimist_tolerance = astray
+		}
+	}
+}
+special_doctrine_cdol_norse_tolerance = {
+	doctrine_group_type = cdol_special_tolerance
+	visible = no
+	index = 2
+	divergence = 0
+	special_parameters = {
+		hostility_level_override = {
+			special_doctrine_cdol_norse_tolerance = astray
+		}
+	}
+}
+
+cdol_inward_perfection_doctrine = {
+	doctrine_group_type = cdol_inward_perfection
+	visible = no
+	index = 0
+	divergence = 0
+	piety_cost = {
+		value = faith_doctrine_cost_low
+	}
+	parameters = {
+		mendicant_preachers_conversion_active
+		pilgrimage_decision_active
+		unlock_voluntary_laampdom_faith
+	}
+	traits = {
+		virtues = {
+			temperate = { weight = 30 scale = 1 }
+		}
+		sins = {
+			gluttonous = { weight = 30 scale = 1 }
+		}
+	}
+}
+
+cdol_succubus_opinion_doctrine_good = {
+	doctrine_group_type = cdol_succubus_opinion_doctrine
+	icon = "cdol_succubus_opinion_doctrine_good"
+	index = 0
+	divergence = 5
+	visible = yes
+	name = { # 0.15
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					OR = {
+						has_doctrine = special_doctrine_is_christian_faith
+						religion_tag = christianity_religion
+						this = faith:carnd_madeleinist
+						this = faith:dol_maromil
+					}
+				}
+				desc = cdol_succubus_opinion_doctrine_good_mary_magdelene
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						this = faith:cdol_khadimiyya
+					}
+				}
+				desc = cdol_succubus_opinion_doctrine_good_fatima
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						this = faith:cdol_siddiqa
+					}
+				}
+				desc = cdol_succubus_opinion_doctrine_good_aisha
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						this = faith:cdol_lilithachakra
+						this = faith:cdol_lilitya_shaktism
+					}
+				}
+				desc = cdol_succubus_opinion_doctrine_good_lilitya
+			}
+			desc = cdol_succubus_opinion_doctrine_good_name
+		}
+	}
+	can_pick = {
+		custom_tooltip = {
+			text = cdol_succubus_opinion_doctrine_static
+			doctrine:cdol_succubus_opinion_doctrine_good = { is_in_list = selected_doctrines }
+		}
+	}
+	piety_cost = {
+		value = faith_doctrine_cost_low
+	}
+	parameters = {	
+		cdol_succubus_accepted_in_faith		
+	}
+	traits = {
+		virtues = { 
+			cdol_succubus = { weight = 40 scale = 1 } 
+			cdol_succubus_child = { weight = 40 scale = 1 } 
+			lustful = { weight = 30 scale = 1 } 
+		}
+		# 0.15
+		sins = { 
+			chaste = { weight = 30 scale = 2 } 
+		}
+	}
+}	
+cdol_succubus_opinion_doctrine_bad = {
+	doctrine_group_type = cdol_succubus_opinion_doctrine
+	icon = "cdol_succubus_opinion_doctrine_bad"
+	index = 1
+	divergence = 5
+	visible = yes
+	can_pick = {
+		custom_tooltip = {
+			text = cdol_succubus_opinion_doctrine_static
+			doctrine:cdol_succubus_opinion_doctrine_bad = { is_in_list = selected_doctrines }
+		}
+		NOT = { religion_tag = carnd_lilith_religion }
+		NOT = { religion_tag = carnd_lilith_pagan_religion }
+		NOT = { religion_tag = dol_lilith_dharmic_religion }
+		#NOT = { religion_tag = carnd_lilith_sinitic_religion }
+	}
+	piety_cost = {
+		value = faith_doctrine_cost_low
+	}
+	parameters = {	
+		cdol_succubus_unaccepted_in_faith
+	}
+	traits = {
+		sins = { 
+			cdol_succubus = { weight = 30 scale = 2 } 
+			lustful = { weight = 30 scale = 1 }
+		}
+		# sins = { gluttonous }
+	}
+}
+cdol_succubus_opinion_leanan_sidhe = {
+	doctrine_group_type = cdol_succubus_opinion_doctrine
+	icon = "cdol_succubus_opinion_leanan_sidhe"
+	index = 2
+	divergence = 5
+	visible = yes
+	can_pick = {
+		custom_tooltip = {
+			text = cdol_succubus_opinion_doctrine_static
+			doctrine:cdol_succubus_opinion_leanan_sidhe = { is_in_list = selected_doctrines }
+		}
+	}
+	piety_cost = {
+		value = faith_doctrine_cost_high
+	}
+	parameters = { 
+		cdol_succubus_accepted_in_faith
+	}
+	traits = {
+		virtues = { 
+			cdol_succubus = { weight = 40 scale = 1 } 
+			lifestyle_poet = { weight = 30 scale = 1 } 
+			lunatic_1 = { weight = 30 scale = 1 } 
+			lunatic_genetic = { weight = 30 scale = 1 } 
+			lustful = { weight = 30 scale = 1 } 
+		}
+	}
+	character_modifier = {
+		learning = 2
+		health = -0.5
+	}
+}
+cdol_succubus_opinion_hermaphrodite = {
+	doctrine_group_type = cdol_succubus_opinion_doctrine
+	icon = "cdol_succubus_opinion_hermaphrodite"
+	index = 3
+	divergence = 5
+	visible = yes
+	can_pick = {
+		custom_tooltip = {
+			text = cdol_succubus_opinion_doctrine_static
+			doctrine:cdol_succubus_opinion_hermaphrodite = { is_in_list = selected_doctrines }
+		}
+	}
+	piety_cost = {
+		value = faith_doctrine_cost_high
+	}
+	parameters = {
+		cdol_succubus_accepted_in_faith
+	}
+	traits = {
+		virtues = { 
+			cdol_succubus = { weight = 40 scale = 1 } 
+			futa = { weight = 30 scale = 1 } 
+			futa_genetic = { weight = 30 scale = 1 } 
+			lustful = { weight = 30 scale = 1 } 
+		}
+	}
+	character_modifier = {
+		learning = 1
+		fertility = 0.1
+	}
+}	
+cdol_succubus_opinion_steppe = {
+	doctrine_group_type = cdol_succubus_opinion_doctrine
+	icon = "cdol_succubus_opinion_doctrine_good" # new standalone later
+	index = 4
+	divergence = 5
+	visible = yes
+	can_pick = {
+		custom_tooltip = {
+			text = cdol_succubus_opinion_doctrine_static
+			doctrine:cdol_succubus_opinion_steppe = { is_in_list = selected_doctrines }
+		}
+	}
+	piety_cost = {
+		value = faith_doctrine_cost_high
+	}
+	parameters = {
+		cdol_succubus_accepted_in_faith
+	}
+	traits = {
+		virtues = { 
+			cdol_succubus = { weight = 40 scale = 1 } 
+			golden_lineage = { weight = 30 scale = 1 } 
+			lustful = { weight = 30 scale = 1 } 
+			nomadic_philosophy = { weight = 10 scale = 1 } 
+		}
+	}
+	character_modifier = {
+		martial = 1
+		county_fertility_growth_mult = 0.1
+		herd_gain_mult = 0.1
+	}
+}	
+
+special_doctrine_cdol_dummy_doctrine = {
+	doctrine_group_type = cdol_dummy_doctrine
+	index = 0
+	divergence = 0
+	visible = no
+	parameters = {
+		homosexuality_indifferent
+		sd_homosexuality_embraced
+		sd_lesbian_marriage_parameter
+		witchcraft_virtuous
+		futa_doctrine_enables_marriages
+		futa_doctrine_futanari_equality_venerated
+		clergy_can_whore
+		carnd_piety_from_prostitution
+		carnd_tantric_sex_active
+		carnd_long_reign_penalty
+		mz_homosexuality_embraced
+		mz_lesbian_consorts_parameter
+		mz_lesbian_free_divorce
+		mz_lesbian_dlc2gw_parameter
+		mz_lesbian_devotion_parameter
+		mz_lesbian_synergy_parameter
+		mz_lesbian_marriage_parameter
+	}
+}
+
+# Dummy category that doesn't do anything, but if loaded with MM should give these faiths predefined doctrines
+## Will be overridden by MM's own
+mz_doctrine_no_lesbian_doctrine = {
+	doctrine_group_type = mz_doctrine_lesbian_category
+	index = 0
+	divergence = 0
+	visible = no
+}
+mz_doctrine_lesbian_marriage = {
+	doctrine_group_type = mz_doctrine_lesbian_category
+	index = 1
+	divergence = 0
+	visible = no
+}
+mz_doctrine_lesbian_divinity = {
+	doctrine_group_type = mz_doctrine_lesbian_category
+	index = 2
+	divergence = 0
+	visible = no
+}
+mz_doctrine_sapphic_exaltation = {
+	doctrine_group_type = mz_doctrine_lesbian_category
+	index = 3
+	divergence = 0
+	visible = no
+}
+
+special_doctrine_cdol_is_leananic_faith = {
+	doctrine_group_type = cdol_special_faith_type
+	index = 0
+	divergence = 0
+	visible = no
+}
+
+special_doctrine_cdol_is_umay_lilithist_faith = {
+	doctrine_group_type = cdol_special_faith_type
+	index = 1
+	divergence = 0
+	visible = no
+}
+
+special_doctrine_cdol_is_valfreya_faith = {
+	doctrine_group_type = cdol_special_faith_type
+	index = 2
+	divergence = 0
+	visible = no
+}
+
+special_doctrine_cdol_is_dol_lilityadharma_faith = {
+	doctrine_group_type = cdol_special_faith_type
+	index = 3
+	divergence = 0
+	visible = no
+}
+
+special_doctrine_cdol_is_lilithism_faith = {
+	doctrine_group_type = cdol_special_faith_type
+	index = 4
+	divergence = 0
+	visible = no
+}
+
+
+tenet_dummy_blocker = {
+	doctrine_group_type = cdol_dummy_doctrine
+	index = 1
+	divergence = 0
+	visible = no
+
+	piety_cost = {
+		value = 20000000 # Make sure nobody can convert to this religion
+
+		# Multiplier for keeping same tenet
+		if = {
+			limit = { has_tenet = tenet_dummy_blocker }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	character_modifier = {
+		knight_limit = 0
+	}
+}

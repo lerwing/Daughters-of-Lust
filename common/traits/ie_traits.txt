@@ -1,0 +1,32 @@
+﻿ie_masked = {
+	shown_in_ruler_designer = no
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_ie_masked_desc
+			}
+			desc = trait_ie_masked_character_desc
+		}
+	}
+}
+
+reliquary_bonus_trait = {
+	icon = reliquary_bonus_trait.dds
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = reliquary_bonus_trait_desc
+			}
+			desc = reliquary_bonus_trait_character_desc
+		}
+	}
+	flag = reliquary_bonus_trait
+	general_opinion = 10
+	learning = 1
+}

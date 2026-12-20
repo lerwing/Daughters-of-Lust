@@ -1,0 +1,18 @@
+﻿@msg_good_soundeffect = "event:/SFX/UI/Notifications/Messages/sfx_ui_message_theme_positive"
+@msg_bad_soundeffect = "event:/SFX/UI/Notifications/Messages/sfx_ui_message_theme_negative"
+
+cdol_suspicion_pulse = {
+	icon = "stress_loss"
+	title = event_message_title
+	desc = event_message_text
+	style = bad
+	soundeffect = @msg_bad_soundeffect
+}
+
+cdol_ars_goetia_demonic_paralysis = {
+	icon = "icon_stress_gain"
+	title = cdol_ars_goetia_possessed
+	desc = event_message_effect
+	style = bad
+	soundeffect = @msg_bad_soundeffect
+}

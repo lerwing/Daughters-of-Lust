@@ -1,0 +1,209 @@
+﻿cdol_inspire_interaction = {
+	category = interaction_category_friendly
+	interface_priority = 10
+	common_interaction = yes
+    
+    desc = cdol_inspire_interaction_desc
+
+    is_shown = {
+        scope:actor = {
+		    cdol_has_succubus_powers_trigger = yes
+            cdol_has_succubus_mastery_trigger = {
+                VALUE = cdol_inspire_succubus_mastery_level
+            }
+            NOT = { has_character_flag = concealing_succubus_identity }
+        }
+        scope:recipient = {
+		    cdol_has_succubus_powers_trigger = no
+        }
+    }
+
+    is_valid_showing_failures_only = {
+        cdol_recent_succubus_sex_partner_is_recipient_trigger = yes
+        scope:actor = {
+            cdol_has_sexual_power_trigger = {
+                VALUE = cdol_inspire_sexual_power_cost
+            }
+        }
+    }
+
+    on_accept = {
+        scope:actor = {
+            cdol_lose_sexual_power_effect = {
+                VALUE = cdol_inspire_sexual_power_cost
+            }
+            send_interface_toast = {
+                title = cdol_inspire_interaction_notification
+                left_icon = scope:actor
+                right_icon = scope:recipient
+            }
+            # cdol_add_suspicion_effect = yes
+            hidden_effect = {
+                cdol_suspicion_counter_effect = {
+                    VALUE = cdol_inspire_succubus_suspicion
+                }
+            }
+        }
+        hidden_effect = {
+            random_list = {
+                10 = { # opportunity to add diplomacy
+                    scope:recipient = {
+                    add_character_modifier = {
+                        modifier = cdol_diplomacy_inspired_modifier
+                        years = 2
+                        }
+                    }
+                }
+                10 = { # opportunity to add martial
+                    scope:recipient = {
+                    add_character_modifier = {
+                        modifier = cdol_martial_inspired_modifier
+                        years = 2
+                        }
+                    }
+                }
+                10 = { # opportunity to add stewardship
+                    scope:recipient = {
+                    add_character_modifier = {
+                        modifier = cdol_stewardship_inspired_modifier
+                        years = 2
+                        }
+                    }
+                }
+                10 = { # opportunity to add intrigue
+                    scope:recipient = {
+                    add_character_modifier = {
+                        modifier = cdol_intrigue_inspired_modifier
+                        years = 2
+                        }
+                    }
+                }
+                10 = { # opportunity to add learning
+                    scope:recipient = {
+                    add_character_modifier = {
+                        modifier = cdol_learning_inspired_modifier
+                        years = 2
+                        }
+                    }
+                }
+                10 = { # opportunity to add prowess
+                    scope:recipient = {
+                    add_character_modifier = {
+                        modifier = cdol_prowess_inspired_modifier
+                        years = 2
+                        }
+                    }
+                }
+                1 = {
+                    scope:recipient = {
+                        custom_tooltip = {
+                            text = cdol_artifact_inspired_tt
+                        }
+                    }
+                    hidden_effect = {
+                        scope:recipient = {
+                            grant_inspiration_to_character_effect = { CHARACTER = this }
+                        }
+                    }
+                }
+            }
+        }
+        if = {
+            limit = { scope:actor = { is_ai = no } }
+            set_global_variable = cdol_achievements_08
+        }
+    }
+    auto_accept = yes
+
+    is_available = {
+        cdol_has_succubus_powers_trigger = yes
+        trigger_if = {
+            limit = { is_ai = yes }
+            cdol_has_succubus_mastery_trigger = {
+                VALUE = cdol_inspire_succubus_mastery_level
+            }
+            NOT = { has_trait = sadistic }
+        }
+    }
+    
+
+    ai_will_do = {
+        base = 100
+        
+        modifier = { # Basic Filtering
+            factor = 0
+            scope:recipient = {
+                NOR = {
+                    AND = {
+                        OR = {
+                            scope:actor = {
+                                any_liege_or_above = {
+                                    this = scope:recipient
+                                }
+                            }
+                            has_secret_relation_lover = scope:actor
+                            has_relation_lover = scope:actor
+                            has_relation_soulmate = scope:actor
+                            has_relation_friend = scope:actor
+                            has_relation_best_friend = scope:actor
+                        }
+                    }
+                    AND = { # Powerful vassals should be considered
+                        is_powerful_vassal_of = scope:actor
+                        opinion = {
+                            target = scope:actor
+                            value < 0
+                        }
+                        NOT ={
+                            has_opinion_modifier = {
+                                target = scope:actor
+                                modifier = gift_opinion
+                            }
+                        }
+                    }
+                    AND = { # Factioneering vassals should be considered
+                        is_vassal_of = scope:actor
+                        is_a_faction_member = yes
+                    }
+                    AND = { # Realm Priests should be considered
+                        scope:actor = {
+                            rite = { rite_has_doctrine = doctrine_theocracy_temporal }
+                            exists = cp:councillor_court_chaplain
+                            cp:councillor_court_chaplain = scope:recipient
+                        }
+                        opinion = {
+                            target = scope:actor
+                            value <= 25
+                        }
+                    }
+                }
+            }
+        }
+    
+
+        modifier = {
+            factor = 0
+            scope:recipient = {
+                has_relation_rival = scope:actor
+            }
+        }
+    }
+
+    ai_targets = {
+        ai_recipients = liege
+    }
+    ai_targets = {
+        ai_recipients = vassals
+        ai_recipients = peer_vassals
+        chance = 0.2
+    }
+    ai_targets = {
+        ai_recipients = courtiers
+        ai_recipients = guests
+        # Friends, wards, etc.
+        ai_recipients = scripted_relations
+        chance = 1
+    }
+
+    ai_frequency = 55
+}

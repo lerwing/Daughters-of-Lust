@@ -1,0 +1,315 @@
+﻿CdolAspirationName = {
+	type = character
+	text = {
+		localization_key = cdol_aspiration_form_stronghold
+		trigger = {
+			has_character_modifier = cdol_aspiration_form_stronghold
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_conquer_ireland
+		trigger = {
+			has_character_modifier = cdol_aspiration_conquer_ireland
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_conquer_brittany
+		trigger = {
+			has_character_modifier = cdol_aspiration_conquer_brittany
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_reclaim_britannia
+		trigger = {
+			has_character_modifier = cdol_aspiration_reclaim_britannia
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_reclaim_gallia
+		trigger = {
+			has_character_modifier = cdol_aspiration_reclaim_gallia
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_proselytize_celtic
+		trigger = {
+			has_character_modifier = cdol_aspiration_proselytize_celtic
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_great_bard
+		trigger = {
+			has_character_modifier = cdol_aspiration_great_bard
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_laureate_developer
+		trigger = {
+			has_character_modifier = cdol_aspiration_laureate_developer
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_athens_regent
+		trigger = {
+			has_character_modifier = cdol_aspiration_athens_regent
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_athens_rule
+		trigger = {
+			has_character_modifier = cdol_aspiration_athens_rule
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_byzantine_regent
+		trigger = {
+			has_character_modifier = cdol_aspiration_byzantine_regent
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_reclaim_egypt
+		trigger = {
+			has_character_modifier = cdol_aspiration_reclaim_egypt
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_reclaim_macedonia
+		trigger = {
+			has_character_modifier = cdol_aspiration_reclaim_macedonia
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_conquer_latium
+		trigger = {
+			has_character_modifier = cdol_aspiration_conquer_latium
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_conquer_persia
+		trigger = {
+			has_character_modifier = cdol_aspiration_conquer_persia
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_restore_hermaphroditus
+		trigger = {
+			has_character_modifier = cdol_aspiration_restore_hermaphroditus
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_proselytise_christianity
+		trigger = {
+			has_character_modifier = cdol_aspiration_proselytise_christianity
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_claim_birthright_italy
+		trigger = {
+			has_character_modifier = cdol_aspiration_claim_birthright_italy
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_claim_birthright_hre
+		trigger = {
+			has_character_modifier = cdol_aspiration_claim_birthright_hre
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_outer_heaven
+		trigger = {
+			has_character_modifier = cdol_aspiration_outer_heaven
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_restore_gokturk_khanate
+		trigger = {
+			has_character_modifier = cdol_aspiration_restore_gokturk_khanate
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_proseltyse_lilit_steppe
+		trigger = {
+			has_character_modifier = cdol_aspiration_proseltyse_lilit_steppe
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_mother_of_succubus_steppe
+		trigger = {
+			has_character_modifier = cdol_aspiration_mother_of_succubus_steppe
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_build_up_bohemia
+		trigger = {
+			has_character_modifier = cdol_aspiration_build_up_bohemia
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_bohemian_imperial_ambitions
+		trigger = {
+			has_character_modifier = cdol_aspiration_bohemian_imperial_ambitions
+		}
+	}
+	text = {
+		localization_key = hunt_attendants_roco_tt_NO_ROCO_DLC
+		fallback = yes
+	}
+}
+
+CdolAspirationDesc = {
+	type = character
+	text = {
+		localization_key = cdol_aspiration_form_stronghold_desc
+		trigger = {
+			has_character_modifier = cdol_aspiration_form_stronghold
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_conquer_ireland_desc
+		trigger = {
+			has_character_modifier = cdol_aspiration_conquer_ireland
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_conquer_brittany_desc
+		trigger = {
+			has_character_modifier = cdol_aspiration_conquer_brittany
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_reclaim_britannia_desc
+		trigger = {
+			has_character_modifier = cdol_aspiration_reclaim_britannia
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_reclaim_gallia_desc
+		trigger = {
+			has_character_modifier = cdol_aspiration_reclaim_gallia
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_proselytize_celtic_desc
+		trigger = {
+			has_character_modifier = cdol_aspiration_proselytize_celtic
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_great_bard_desc
+		trigger = {
+			has_character_modifier = cdol_aspiration_great_bard
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_laureate_developer_desc
+		trigger = {
+			has_character_modifier = cdol_aspiration_laureate_developer
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_athens_regent_desc
+		trigger = {
+			has_character_modifier = cdol_aspiration_athens_regent
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_athens_rule_desc
+		trigger = {
+			has_character_modifier = cdol_aspiration_athens_rule
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_byzantine_regent_desc
+		trigger = {
+			has_character_modifier = cdol_aspiration_byzantine_regent
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_reclaim_egypt_desc
+		trigger = {
+			has_character_modifier = cdol_aspiration_reclaim_egypt
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_reclaim_macedonia_desc
+		trigger = {
+			has_character_modifier = cdol_aspiration_reclaim_macedonia
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_conquer_latium_desc
+		trigger = {
+			has_character_modifier = cdol_aspiration_conquer_latium
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_conquer_persia_desc
+		trigger = {
+			has_character_modifier = cdol_aspiration_conquer_persia
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_restore_hermaphroditus_desc
+		trigger = {
+			has_character_modifier = cdol_aspiration_restore_hermaphroditus
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_proselytise_christianity_desc
+		trigger = {
+			has_character_modifier = cdol_aspiration_proselytise_christianity
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_claim_birthright_italy_desc
+		trigger = {
+			has_character_modifier = cdol_aspiration_claim_birthright_italy
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_claim_birthright_hre_desc
+		trigger = {
+			has_character_modifier = cdol_aspiration_claim_birthright_hre
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_outer_heaven_desc
+		trigger = {
+			has_character_modifier = cdol_aspiration_outer_heaven
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_restore_gokturk_khanate_desc
+		trigger = {
+			has_character_modifier = cdol_aspiration_restore_gokturk_khanate
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_proseltyse_lilit_steppe_desc
+		trigger = {
+			has_character_modifier = cdol_aspiration_proseltyse_lilit_steppe
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_mother_of_succubus_steppe_desc
+		trigger = {
+			has_character_modifier = cdol_aspiration_mother_of_succubus_steppe
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_build_up_bohemia_desc
+		trigger = {
+			has_character_modifier = cdol_aspiration_build_up_bohemia
+		}
+	}
+	text = {
+		localization_key = cdol_aspiration_bohemian_imperial_ambitions_desc
+		trigger = {
+			has_character_modifier = cdol_aspiration_bohemian_imperial_ambitions
+		}
+	}
+	text = {
+		localization_key = hunt_attendants_roco_tt_NO_ROCO_DLC
+		fallback = yes
+	}
+}

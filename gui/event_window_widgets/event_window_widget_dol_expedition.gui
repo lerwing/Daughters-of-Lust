@@ -1,0 +1,323 @@
+﻿vbox = {
+	name = "event_window_widget_dol_expedition"
+	layoutpolicy_horizontal = expanding
+	margin = { 10 0 }
+	#parentanchor = left
+	datacontext = "[EventWindowWidget.GetScope.GetRootScope.Char]"
+	datacontext = "[Character.GetCurrentLocation]"
+	divider_light = {
+		layoutpolicy_horizontal = expanding
+	}
+
+	hbox = {
+		spacing = 5
+		margin_left = 10
+		layoutpolicy_horizontal = expanding
+		background = {
+			name = "gilded_bg"
+			texture = "gfx/interface/icons/goldframe.dds"
+			size = { 100% 100% }
+			parentanchor = center
+			alpha = 0.9	
+			#tintcolor = { 0.9 0.2 0.2 0.8 }		
+			visible = "[GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('discovered_great_artifact').GetValue,'(CFixedPoint)0')]"
+		} 	
+		tooltip = "gilded_rewards_bg_tooltip"		  						
+		button_normal = {
+			size = { 46 46 }
+			tooltip = "event_window_widget_dol_expedition_tooltip_widget"
+			using = tooltip_ws
+			highlight_icon = {
+    	   		texture = "gfx/interface/buttons/button_expedition_base.dds"
+   	     		size = { 100% 100% }
+   			}	
+			icon = {
+				name = "high_risk_bg"
+				texture = "gfx/interface/icons/map_coa/at_war_icon.dds"
+				size = { 100% 100% }
+				parentanchor = center
+				alpha = 0.9	
+				tintcolor = { 0.9 0.2 0.2 1.0 }		
+				visible = "[GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('dol_expedition_risk').GetValue,'(CFixedPoint)80')]"
+			}   					
+			icon = { # TODO - unique Risk icon
+				texture = "gfx/interface/icons/dice.dds"
+				size = { 65% 65% }
+				parentanchor = center
+			}
+			icon = {
+				name = "risk_frame"
+				texture = "gfx/interface/progressbars/action_progress_frame.dds"
+				size = { 100% 100% }
+				parentanchor = center
+				alpha = 0.5
+			}
+			progresspie = {
+				name = "risk"
+				size = { 46 46 }
+				texture = "gfx/interface/progressbars/progress_risk_thick.dds"
+				framesize = { 128 128 }
+				frame = 2
+				widgetanchor = center
+				parentanchor = center
+				min = 0
+				max = 100
+				value = "[GetPlayer.MakeScope.Var('dol_expedition_risk').GetValue]"
+			}
+		}	
+		button_normal = {
+			size = { 46 46 }
+			tooltip = "event_window_widget_dol_expedition_tooltip_2_widget"
+			using = tooltip_above	
+			highlight_icon = {
+    	   		texture = "gfx/interface/buttons/button_expedition_moves.dds"
+   	     		size = { 100% 100% }
+   			}				
+			icon = { # TODO - unique Moves icon
+				texture = "gfx/interface/icons/shoe.dds"
+				size = { 65% 65% }
+				parentanchor = center
+			}
+			icon = {
+				name = "risk_frame"
+				texture = "gfx/interface/progressbars/action_progress_frame.dds"
+				size = { 100% 100% }
+				parentanchor = center
+				alpha = 0.5
+			}					
+			progresspie = {
+				name = "moves"
+				size = { 46 46 }
+				texture = "gfx/interface/progressbars/progress_moves_thick.dds"
+				framesize = { 128 128 }
+				frame = 2
+				widgetanchor = center
+				parentanchor = center
+				layer = top
+				min = 0
+				max = "[GetPlayer.MakeScope.Var('dol_expedition_moves_max').GetValue]"
+				value = "[GetPlayer.MakeScope.Var('dol_expedition_moves').GetValue]"
+			}
+		}		
+		divider_light = {
+			layoutpolicy_vertical = expanding
+		}
+		coa_title_tiny = {
+			datacontext = "[Province.GetTitle]"
+			#visible = "[Title.HasHolder]"
+		}	
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 4
+				### Location Name
+				text_single = {
+					text = "event_window_widget_dol_expedition_location_base"
+					align = left|nobaseline
+				}				
+				# Holding type icon
+				icon = {
+					name = "holding_type_temple"
+					visible = "[GetScriptedGui('dol_expedition_holding_type_check').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('holding_check', MakeScopeFlag('church_holding')).End)]"
+					texture = "gfx/interface/icons/icon_holding_church.dds"
+					size = { 25 25 }
+					using = tooltip_above
+					tooltip = "expedition_temple_holding_tooltip_desc"
+				}
+				icon = {
+					name = "holding_type_city"
+					visible = "[GetScriptedGui('dol_expedition_holding_type_check').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('holding_check', MakeScopeFlag('city_holding')).End)]"
+					texture = "gfx/interface/icons/icon_holding_city.dds"
+					size = { 25 25 }
+					using = tooltip_above
+					tooltip = "expedition_city_holding_tooltip_desc"
+				}
+				icon = {
+					name = "holding_type_herder"
+					visible = "[GetScriptedGui('dol_expedition_holding_type_check').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('holding_check', MakeScopeFlag('herder_holding')).End)]"
+					texture = "gfx/interface/icons/government_types/herder_government.dds"
+					size = { 25 25 }
+					using = tooltip_above
+					tooltip = "expedition_herder_holding_tooltip_desc"
+				}
+				icon = {
+					name = "holding_type_nomadic"
+					visible = "[GetScriptedGui('dol_expedition_holding_type_check').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('holding_check', MakeScopeFlag('nomad_holding')).End)]"
+					texture = "gfx/interface/icons/map_icons/map_icon_yurt.dds"
+					size = { 25 25 }
+					using = tooltip_above
+					tooltip = "expedition_nomadic_holding_tooltip_desc"
+				}
+				icon = {
+					name = "holding_type_tribal"
+					visible = "[GetScriptedGui('dol_expedition_holding_type_check').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('holding_check', MakeScopeFlag('tribal_holding')).End)]"
+					texture = "gfx/interface/icons/government_types/tribal_government.dds"
+					size = { 25 25 }
+					using = tooltip_above
+					tooltip = "expedition_tribal_holding_tooltip_desc"
+				}
+				icon = {
+					name = "holding_type_castle"
+					visible = "[GetScriptedGui('dol_expedition_holding_type_check').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('holding_check', MakeScopeFlag('castle_holding')).End)]"
+					texture = "gfx/interface/icons/icon_holding_castle.dds"
+					size = { 25 25 }
+					using = tooltip_above
+					tooltip = "expedition_castle_holding_tooltip_desc"
+				}	
+				icon = {
+					name = "holding_type_temple_citadel"
+					visible = "[GetScriptedGui('dol_expedition_holding_type_check').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('holding_check', MakeScopeFlag('temple_citadel')).End)]"
+					texture = "gfx/interface/icons/icon_holding_temple_citadel.dds"
+					size = { 25 25 }
+					using = tooltip_above
+					tooltip = "expedition_temple_citadel_holding_tooltip_desc"
+				}	
+				icon = {
+					name = "holding_type_other"
+					visible = "[GetScriptedGui('dol_expedition_holding_type_check').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('holding_check', MakeScopeFlag('other')).End)]"
+					texture = "gfx/interface/icons/map_icons/onmap_holding_icon.dds"
+					size = { 25 25 }
+					using = tooltip_above
+					tooltip = "expedition_other_holding_tooltip_desc"
+				}												
+				text_single = {
+					text = "event_window_widget_dol_expedition"
+					visible = "[Or( ObjectsEqual( Province.GetTerrain.GetName,  GetTerrain( 'coastal_sea' ).GetName ), ObjectsEqual( Province.GetTerrain.GetName, GetTerrain( 'sea' ).GetName ) ) ]"
+					align = left|nobaseline
+				}
+				text_single = {
+					text = "event_window_widget_dol_expedition"
+					visible = "[Not( Or( ObjectsEqual( Province.GetTerrain.GetName,  GetTerrain( 'coastal_sea' ).GetName ), ObjectsEqual( Province.GetTerrain.GetName, GetTerrain( 'sea' ).GetName ) ) ) ]"
+					align = left|nobaseline
+				}
+				hbox = { # Space out the terrain icon a bit.
+					size = { 3 100% }
+				}
+				divider_light = {
+					layoutpolicy_vertical = expanding
+				}
+				# Holding ruins type
+				icon = {
+					name = "ruin_type_court"
+					visible = "[GetScriptedGui('dol_expedition_holding_type_check').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('holding_check', MakeScopeFlag('court')).End)]"
+					texture = "gfx/interface/icons/icon_skills.dds"
+					framesize = { 60 60 }
+					frame = 1
+					size = { 25 25 }
+					using = tooltip_above
+					tooltip = "expedition_type_court_tooltip_desc"
+				}
+				icon = {
+					name = "ruin_type_armory"
+					visible = "[GetScriptedGui('dol_expedition_holding_type_check').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('holding_check', MakeScopeFlag('armory')).End)]"
+					texture = "gfx/interface/icons/icon_skills.dds"
+					framesize = { 60 60 }
+					frame = 2
+					size = { 25 25 }
+					using = tooltip_above
+					tooltip = "expedition_type_armory_tooltip_desc"
+				}
+				icon = {
+					name = "ruin_type_urban"
+					visible = "[GetScriptedGui('dol_expedition_holding_type_check').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('holding_check', MakeScopeFlag('urban')).End)]"
+					texture = "gfx/interface/icons/icon_skills.dds"
+					framesize = { 60 60 }
+					frame = 3
+					size = { 25 25 }
+					using = tooltip_above
+					tooltip = "expedition_type_urban_tooltip_desc"
+				}
+				icon = {
+					name = "ruin_type_prison"
+					visible = "[GetScriptedGui('dol_expedition_holding_type_check').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('holding_check', MakeScopeFlag('prison')).End)]"
+					texture = "gfx/interface/icons/icon_skills.dds"
+					framesize = { 60 60 }
+					frame = 4
+					size = { 25 25 }
+					using = tooltip_above
+					tooltip = "expedition_type_prison_tooltip_desc"
+				}
+				icon = {
+					name = "ruin_type_archive"
+					visible = "[GetScriptedGui('dol_expedition_holding_type_check').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('holding_check', MakeScopeFlag('archive')).End)]"
+					texture = "gfx/interface/icons/icon_skills.dds"
+					framesize = { 60 60 }
+					frame = 5
+					size = { 25 25 }
+					using = tooltip_above
+					tooltip = "expedition_type_archive_tooltip_desc"
+				}
+				icon = {
+					name = "ruin_type_outpost"
+					visible = "[GetScriptedGui('dol_expedition_holding_type_check').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('holding_check', MakeScopeFlag('outpost')).End)]"
+					texture = "gfx/interface/icons/icon_skills.dds"
+					framesize = { 60 60 }
+					frame = 6
+					size = { 25 25 }
+					using = tooltip_above
+					tooltip = "expedition_type_outpost_tooltip_desc"
+				}	
+				icon = {
+					name = "ruin_type_generic"
+					visible = "[GetScriptedGui('dol_expedition_holding_type_check').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('holding_check', MakeScopeFlag('generic')).End)]"
+					texture = "gfx/interface/icons/icon_character.dds"
+					size = { 25 25 }
+					using = tooltip_above
+					tooltip = "expedition_type_generic_tooltip_desc"
+				}	
+				text_single = {
+					text = "dol_ruin_type_statcheck_number"
+					align = left|nobaseline
+					using = tooltip_above
+					tooltip = "dol_ruin_type_statcheck_number_desc"
+				}
+
+				hbox = { # Space out the terrain icon a bit.
+					size = { 3 100% }
+				}
+
+				divider_light = {
+					layoutpolicy_vertical = expanding
+				}
+
+				icon = {
+					name = "terrain"
+					visible = "[Province.HasTerrain]"
+					datacontext = "[Province.GetTerrain]"
+					texture = "[Terrain.GetIcon]"
+					size = { 25 25 }
+					tooltip = "HOLDING_TERRAIN_TOOLTIP"
+				}
+				hbox = { # Space out the terrain icon a bit.
+					size = { 3 100% }
+				}
+				expand = {}
+			}
+			divider_light = {
+				layoutpolicy_horizontal = expanding
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 2
+				hbox = {
+					size = { 1 1 }
+				}
+				text_single = {
+					text = "rare_artifact_indication"
+					align = left|nobaseline
+					visible = "[GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('discovered_great_artifact').GetValue,'(CFixedPoint)0')]"
+					using = tooltip_above
+					tooltip = "dol_greatreward_i_desc"
+				}						
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					text = "event_window_widget_dol_expedition_reward"
+					tooltip = "event_window_widget_dol_expedition_reward_tooltip"
+					using = tooltip_es
+					align = left|nobaseline		  					
+				}		
+			}	
+		}		
+	}
+}

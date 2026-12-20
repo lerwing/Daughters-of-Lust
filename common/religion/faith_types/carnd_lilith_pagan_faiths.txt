@@ -1,0 +1,1207 @@
+﻿cdol_tengri_umayism = { # Tengri, but instead of Tengri being the all important one it's Umay, the earth goddess
+	historical = yes
+	faith_details = {
+		religion = tengrism_religion
+		color = { 0.2 0.25 0.85 }
+		icon = cdol_tengri_umayism
+		reformed_icon = cdol_tengri_umayism_reformed
+	}
+	eminent_holy_sites = {
+		kara_khorum
+		cdol_burkhan_khaldun
+		cdol_khan_tengri
+	}
+	holy_sites = {
+		qayaliq
+		purang
+		tavan_bogd
+		balkh
+		kerch
+	}
+	tenets = {
+		tenet_esotericism
+		tenet_warmonger
+		tenet_ancestor_worship
+	}
+	doctrines = {
+		doctrine_gender_female_dominated
+		unreformed_faith_doctrine
+		doctrine_pluralism_pluralistic
+		doctrine_theocracy_temporal
+	#Crimes
+		doctrine_homosexuality_shunned
+		doctrine_adultery_men_shunned
+		doctrine_adultery_women_shunned
+		doctrine_deviancy_crime
+		doctrine_witchcraft_crime		
+	#Clerical Functions
+		doctrine_clerical_function_recruitment
+		doctrine_clerical_gender_either
+		doctrine_clerical_marriage_allowed
+		doctrine_clerical_succession_temporal_appointment		
+	#Allow pilgrimages
+		doctrine_pilgrimage_encouraged		
+	#Funeral tradition
+		doctrine_funeral_sky_burial
+	#Carnalitas Mundi
+		carnd_doctrine_lust_accepted
+	# Special tolerance doctrine
+		# special_doctrine_cdol_steppe_tolerance # Special doctrine for things w/ Tengri
+
+		doctrine_concubines
+		doctrine_divorce_allowed
+		doctrine_bastardry_none
+		doctrine_kinslaying_close_kin_crime
+		doctrine_consanguinity_unrestricted
+		doctrine_spiritual_head
+		doctrine_no_anointment
+		doctrine_polytheist
+		carn_doctrine_same_slavery_accepted
+		carn_doctrine_other_slavery_accepted
+		carn_doctrine_prostitution_accepted
+		carnd_doctrine_futa_accepted
+		carnd_doctrine_endowments_neutral
+
+		special_doctrine_cdol_is_umay_lilithist_faith
+	}
+	holy_order_names = {
+		{ name = "holy_order_lords_of_the_sky" }
+		{ name = "holy_order_guardians_of_divinerealm" }
+		{ name = "holy_order_faithful_of_highgod" }
+		{ name = "holy_order_warriors_of_the_symbol" }
+	}		
+	# Mostly from Tengri
+	localization = {
+		HighGodName = umayism_high_god_name
+		HighGodName2 = umayism_high_god_name_2
+		HighGodNamePossessive = umayism_high_god_name_possessive
+		HighGodNameSheHe = CHARACTER_SHEHE_SHE
+		HighGodHerselfHimself = CHARACTER_HERSELF
+		HighGodHerHis = CHARACTER_HERHIS_HER
+		HighGodNameAlternate = umayism_high_god_name_alternate
+		HighGodNameAlternatePossessive = umayism_high_god_name_alternate_possessive		
+		#Creator
+		CreatorName = tengrism_creator_god_name
+		CreatorNamePossessive = tengrism_creator_god_name_possessive
+		CreatorSheHe = CHARACTER_SHEHE_HE
+		CreatorHerHis = CHARACTER_HERHIS_HIS
+		CreatorHerHim = CHARACTER_HERHIM_HIM		
+		#HealthGod
+		HealthGodName = tengrism_health_god_name
+		HealthGodNamePossessive = tengrism_health_god_name_possessive
+		HealthGodSheHe = CHARACTER_SHEHE_HE
+		HealthGodHerHis = CHARACTER_HERHIS_HIS
+		HealthGodHerHim = CHARACTER_HERHIM_HIM				
+		#FertilityGod
+		FertilityGodName = tengrism_fertility_god_name
+		FertilityGodNamePossessive = tengrism_fertility_god_name_possessive
+		FertilityGodSheHe = CHARACTER_SHEHE_HE
+		FertilityGodHerHis = CHARACTER_HERHIS_HIS
+		FertilityGodHerHim = CHARACTER_HERHIM_HIM		
+		#WealthGod
+		WealthGodName = tengrism_wealth_god_name
+		WealthGodNamePossessive = tengrism_wealth_god_name_possessive
+		WealthGodSheHe = CHARACTER_SHEHE_HE
+		WealthGodHerHis = CHARACTER_HERHIS_HIS
+		WealthGodHerHim = CHARACTER_HERHIM_HIM		
+		#HouseholdGod
+		HouseholdGodName = tengrism_household_god_name
+		HouseholdGodNamePossessive = tengrism_household_god_name_possessive
+		HouseholdGodSheHe = CHARACTER_SHEHE_HE
+		HouseholdGodHerHis = CHARACTER_HERHIS_HIS
+		HouseholdGodHerHim = CHARACTER_HERHIM_HIM		
+		#FateGod
+		FateGodName = tengrism_fate_god_name
+		FateGodNamePossessive = tengrism_fate_god_name_possessive
+		FateGodSheHe = CHARACTER_SHEHE_IT
+		FateGodHerHis = CHARACTER_HERHIS_ITS
+		FateGodHerHim = CHARACTER_HERHIM_IT		
+		#KnowledgeGod
+		KnowledgeGodName = tengrism_knowledge_god_name
+		KnowledgeGodNamePossessive = tengrism_knowledge_god_name_possessive
+		KnowledgeGodSheHe = CHARACTER_SHEHE_HE
+		KnowledgeGodHerHis = CHARACTER_HERHIS_HIS
+		KnowledgeGodHerHim = CHARACTER_HERHIM_HIM		
+		#WarGod
+		WarGodName = tengrism_war_god_name
+		WarGodNamePossessive = tengrism_war_god_name_possessive
+		WarGodSheHe = CHARACTER_SHEHE_HE
+		WarGodHerHis = CHARACTER_HERHIS_HIS
+		WarGodHerHim = CHARACTER_HERHIM_HIM		
+		#TricksterGod
+		TricksterGodName = tengrism_trickster_god_name
+		TricksterGodNamePossessive = tengrism_trickster_god_name_possessive
+		TricksterGodSheHe = CHARACTER_SHEHE_HE
+		TricksterGodHerHis = CHARACTER_HERHIS_HIS
+		TricksterGodHerHim = CHARACTER_HERHIM_HIM		
+		#NightGod
+		NightGodName = tengrism_night_god_name
+		NightGodNamePossessive = tengrism_night_god_name_possessive
+		NightGodSheHe = CHARACTER_SHEHE_HE
+		NightGodHerHis = CHARACTER_HERHIS_HIS
+		NightGodHerHim = CHARACTER_HERHIM_HIM		
+		#WaterGod
+		WaterGodName = tengrism_water_god_name
+		WaterGodNamePossessive = tengrism_water_god_name_possessive
+		WaterGodSheHe = CHARACTER_SHEHE_HE
+		WaterGodHerHis = CHARACTER_HERHIS_HIS
+		WaterGodHerHim = CHARACTER_HERHIM_HIM						
+		PantheonTerm = tengrism_high_god_name
+		PantheonTerm2 = tengrism_high_god_name_2
+		PantheonTerm3 = tengrism_high_god_name_3
+		PantheonTermHasHave = pantheon_term_has
+		GoodGodNames = { tengrism_good_god_eje tengrism_good_god_ulgen tengrism_high_god_name }
+		DevilName = tengrism_devil_name
+		DevilNamePossessive = tengrism_devil_name_possessive
+		DevilSheHe = CHARACTER_SHEHE_HE
+		DevilHerHis = CHARACTER_HERHIS_HIS
+		DevilHerselfHimself = CHARACTER_HIMSELF		
+		EvilGodNames = { tengrism_evil_god_karash tengrism_evil_god_shyngay tengrism_evil_god_komur tengrism_evil_god_badysh tengrism_evil_god_yabash tengrism_evil_god_kerey }
+		HouseOfWorship = paganism_house_of_worship
+		HouseOfWorship2 = paganism_house_of_worship_2
+		HouseOfWorship3 = paganism_house_of_worship_3
+		HouseOfWorshipPlural = paganism_house_of_worship_plural
+		ReligiousSymbol = tengrism_religious_symbol
+		ReligiousSymbol2 = tengrism_religious_symbol_2
+		ReligiousSymbol3 = tengrism_religious_symbol_3
+		ReligiousText = tengrism_religious_text
+		ReligiousText2 = tengrism_religious_text_2
+		ReligiousText3 = tengrism_religious_text_3
+		ReligiousHeadName = paganism_religious_head_title
+		ReligiousHeadTitleName = paganism_religious_head_title_name
+		DevoteeMale = paganism_devotee
+		DevoteeMalePlural = paganism_devoteeplural
+		DevoteeFemale = paganism_devotee
+		DevoteeFemalePlural = paganism_devoteeplural
+		DevoteeNeuter = paganism_devotee
+		DevoteeNeuterPlural = paganism_devoteeplural
+		PriestMale = paganism_priest
+		PriestMalePlural = paganism_priest_plural
+		PriestFemale = paganism_priest
+		PriestFemalePlural = paganism_priest_plural
+		PriestNeuter = paganism_priest
+		PriestNeuterPlural = paganism_priest_plural
+		AltPriestTermPlural = paganism_priest_alternate_plural
+		BishopMale = paganism_priest
+		BishopMalePlural = paganism_priest_plural
+		BishopFemale = paganism_priest
+		BishopFemalePlural = paganism_priest_plural
+		BishopNeuter = paganism_priest
+		BishopNeuterPlural = paganism_priest_plural
+		DivineRealm = tengrism_divine_realm
+		DivineRealm2 = tengrism_divine_realm_2
+		DivineRealm3 = tengrism_divine_realm_3
+		PositiveAfterLife = tengrism_divine_realm
+		PositiveAfterLife2 = tengrism_divine_realm_2
+		PositiveAfterLife3 = tengrism_divine_realm_3
+		NegativeAfterLife = tengrism_afterlife_negative
+		NegativeAfterLife2 = tengrism_afterlife_negative_2
+		NegativeAfterLife3 = tengrism_afterlife_negative_3
+		DeathDeityName = tengrism_devil_name
+		DeathDeityNamePossessive = tengrism_devil_name_possessive
+		DeathDeitySheHe = CHARACTER_SHEHE_HE
+		DeathDeityHerHis = CHARACTER_HERSHIS_HIS
+		DeathDeityHerHim = CHARACTER_HERHIM_HIM
+		WitchGodName = witchgodname_tengrism_the_irshi
+		WitchGodNamePossessive = witchgodname_tengrism_the_irshi_possessive
+		WitchGodSheHe = CHARACTER_SHEHE_HE
+		WitchGodHerHim = CHARACTER_HERHIM_HER
+		WitchGodMistressMaster = mistress
+		WitchGodMotherFather = mother		
+		WitchGodHerHis = CHARACTER_HERHIS_HER		
+		GHWName = ghw_great_holy_war
+		GHWNamePlural = ghw_great_holy_wars
+	}
+}
+
+cdol_leananic = {	# alien space bats Celtic pagan faith with emphasis on leanan sidhe as muse of poets
+	historical = yes
+	faith_details = {
+		religion = paganism_religion
+		color = { 76 187 23 }
+		icon = cdol_leananic
+		reformed_icon = cdol_leananic_reformed	
+	}
+	eminent_holy_sites = {
+		clochan_an_aifir
+		dunscaith
+		cnoc_uisnigh
+	}
+	holy_sites = {
+		glastonbury_tor
+		ynys_mon
+		sliabh_coiltair
+		# inactive at start
+		dunino_dun
+		alise_sainte_reine
+		glauberg
+		viladonga
+		roquepertuse
+		trier
+	}
+
+	# Todo: Venerate Celtic God decision
+	# aquileia
+	tenets = {
+		tenet_sanctity_of_nature
+		# I took these two from TFE's Irish Druidism :shrug:
+		tenet_warmonger
+		tenet_ritual_hospitality
+	}
+
+	doctrines = {
+		doctrine_gender_equal
+		doctrine_no_head
+		doctrine_pluralism_pluralistic
+	
+		unreformed_faith_doctrine
+	
+		#Funeral
+		doctrine_funeral_bewailment # Keening
+	
+	
+		doctrine_bastardry_legitimization
+		doctrine_consanguinity_cousins
+	
+		#Crimes
+		doctrine_adultery_men_crime
+		doctrine_adultery_women_crime
+		doctrine_kinslaying_close_kin_crime
+		doctrine_deviancy_crime
+	
+		doctrine_clerical_function_recruitment
+		doctrine_clerical_gender_either
+	
+		# Dei
+		carnd_doctrine_lust_accepted
+		cdol_succubus_opinion_leanan_sidhe
+	
+		# Medieval Matriarchs
+		mz_doctrine_lesbian_marriage
+
+		doctrine_concubines
+		doctrine_divorce_allowed
+		doctrine_homosexuality_accepted
+		doctrine_witchcraft_accepted
+		doctrine_theocracy_temporal
+		doctrine_clerical_marriage_allowed
+		doctrine_clerical_succession_temporal_appointment
+		doctrine_pilgrimage_local_rites
+		doctrine_no_anointment
+		doctrine_polytheist
+		carn_doctrine_same_slavery_accepted
+		carn_doctrine_other_slavery_accepted
+		carn_doctrine_prostitution_accepted
+		carnd_doctrine_futa_accepted
+		carnd_doctrine_endowments_neutral
+
+		special_doctrine_cdol_is_leananic_faith
+	}
+	holy_order_names = {
+		{ name = "holy_order_tuatha_de_danann" }
+		{ name = "holy_order_vengeance_of_the_fomoire" }
+		{ name = "holy_order_brigids_fire" }
+		{ name = "holy_order_chosen_of_the_curadmir" }
+		{ name = "holy_order_wardens_of_cernunnos" }
+		{ name = "holy_order_retributors_of_vercingetorix" }
+		{ name = "holy_order_bear_riders_of_artio" }
+		{ name = "holy_order_damned_of_alessia" }
+		{ name = "holy_order_hounds_of_annwn" }
+		{ name = "holy_order_guardians_of_ynys_mon" }
+		{ name = "holy_order_heroes_of_emyrs_wledig" }
+		{ name = "holy_order_hengist_and_horsas_bane" }
+	}
+
+	localization = {
+		HighGodName = cdol_celtic_high_god_name
+		HighGodName2 = cdol_celtic_high_god_name_2
+		HighGodNamePossessive = cdol_celtic_high_god_name_possessive
+		HighGodNameSheHe = CHARACTER_SHEHE_SHE
+		HighGodHerselfHimself = CHARACTER_HERSELF
+		HighGodHerHis = CHARACTER_HERHIS_HER
+		HighGodNameAlternate = cdol_celtic_high_god_name_alternate
+		HighGodNameAlternatePossessive = cdol_celtic_high_god_name_alternate_possessive
+
+		#Creator
+		CreatorName = cdol_celtic_creator_god_name
+		CreatorNamePossessive = cdol_celtic_creator_god_name_possessive
+		CreatorSheHe = CHARACTER_SHEHE_HE
+		CreatorHerHis = CHARACTER_HERHIS_HIS
+		CreatorHerHim = CHARACTER_HERHIM_HIM
+
+		#HealthGod
+		HealthGodName = cdol_celtic_health_god_name
+		HealthGodNamePossessive = cdol_celtic_health_god_name_possessive
+		HealthGodSheHe = CHARACTER_SHEHE_SHE
+		HealthGodHerHis = CHARACTER_HERHIS_HER
+		HealthGodHerHim = CHARACTER_HERHIM_HER
+		
+		#FertilityGod
+		FertilityGodName = cdol_celtic_fertility_god_name
+		FertilityGodNamePossessive = cdol_celtic_fertility_god_name_possessive
+		FertilityGodSheHe = CHARACTER_SHEHE_SHE
+		FertilityGodHerHis = CHARACTER_HERHIS_HER
+		FertilityGodHerHim = CHARACTER_HERHIM_HER
+
+		#WealthGod
+		WealthGodName = cdol_celtic_wealth_god_name
+		WealthGodNamePossessive = cdol_celtic_wealth_god_name_possessive
+		WealthGodSheHe = CHARACTER_SHEHE_SHE
+		WealthGodHerHis = CHARACTER_HERHIS_HER
+		WealthGodHerHim = CHARACTER_HERHIM_HER
+
+		#HouseholdGod
+		HouseholdGodName = cdol_celtic_household_god_name
+		HouseholdGodNamePossessive = cdol_celtic_household_god_name_possessive
+		HouseholdGodSheHe = CHARACTER_SHEHE_SHE
+		HouseholdGodHerHis = CHARACTER_HERHIS_HER
+		HouseholdGodHerHim = CHARACTER_HERHIM_HER
+
+		#FateGod
+		FateGodName = cdol_celtic_fate_god_name
+		FateGodNamePossessive = cdol_celtic_fate_god_name_possessive
+		FateGodSheHe = CHARACTER_SHEHE_SHE
+		FateGodHerHis = CHARACTER_HERHIS_HER
+		FateGodHerHim = CHARACTER_HERHIM_HER
+
+		#KnowledgeGod
+		KnowledgeGodName = cdol_celtic_knowledge_god_name
+		KnowledgeGodNamePossessive = cdol_celtic_knowledge_god_name_possessive
+		KnowledgeGodSheHe = CHARACTER_SHEHE_HE
+		KnowledgeGodHerHis = CHARACTER_HERHIS_HIS
+		KnowledgeGodHerHim = CHARACTER_HERHIM_HIM
+
+		#WarGod
+		WarGodName = cdol_celtic_war_god_name
+		WarGodNamePossessive = cdol_celtic_war_god_name_possessive
+		WarGodSheHe = CHARACTER_SHEHE_HE
+		WarGodHerHis = CHARACTER_HERHIS_HIS
+		WarGodHerHim = CHARACTER_HERHIM_HIM
+
+		#TricksterGod
+		TricksterGodName = cdol_celtic_trickster_god_name
+		TricksterGodNamePossessive = cdol_celtic_trickster_god_name_possessive
+		TricksterGodSheHe = CHARACTER_SHEHE_HE
+		TricksterGodHerHis = CHARACTER_HERHIS_HIS
+		TricksterGodHerHim = CHARACTER_HERHIM_HIM
+
+		#NightGod
+		NightGodName = cdol_celtic_night_god_name
+		NightGodNamePossessive = cdol_celtic_night_god_name_possessive
+		NightGodSheHe = CHARACTER_SHEHE_SHE
+		NightGodHerHis = CHARACTER_HERHIS_HER
+		NightGodHerHim = CHARACTER_HERHIM_HER
+
+		#WaterGod
+		WaterGodName = cdol_celtic_water_god_name
+		WaterGodNamePossessive = cdol_celtic_water_god_name_possessive
+		WaterGodSheHe = CHARACTER_SHEHE_HE
+		WaterGodHerHis = CHARACTER_HERHIS_HIS
+		WaterGodHerHim = CHARACTER_HERHIM_HIM
+
+		PantheonTerm = religion_the_tuath_de
+		PantheonTerm2 = religion_the_tuath_de_2
+		PantheonTerm3 = religion_the_tuath_de_3
+		PantheonTermHasHave = pantheon_term_have
+		DevilName = cdol_celtic_devil_name
+		DevilNamePossessive = cdol_celtic_devil_name_possessive
+		DevilSheHe = CHARACTER_SHEHE_HE
+		DevilHerHis = CHARACTER_HERHIS_HIS
+		DevilHerselfHimself = CHARACTER_HIMSELF
+		HouseOfWorship = cdol_celtic_house_of_worship
+		HouseOfWorship2 = cdol_celtic_house_of_worship_2
+		HouseOfWorship3 = cdol_celtic_house_of_worship_3
+		HouseOfWorshipPlural = cdol_celtic_house_of_worship_plural
+		ReligiousSymbol = cdol_celtic_religious_symbol
+		ReligiousSymbol2 = cdol_celtic_religious_symbol_2
+		ReligiousSymbol3 = cdol_celtic_religious_symbol_3
+		ReligiousText = cdol_celtic_religious_text
+		ReligiousText2 = cdol_celtic_religious_text_2
+		ReligiousText3 = cdol_celtic_religious_text_3
+		ReligiousHeadName = cdol_celtic_religious_head_title
+		ReligiousHeadTitleName = cdol_celtic_religious_head_title_name
+		DevoteeMale = cdol_celtic_devotee_male
+		DevoteeMalePlural = cdol_celtic_devotee_male_plural
+		DevoteeFemale = cdol_celtic_devotee_female
+		DevoteeFemalePlural = cdol_celtic_devotee_female_plural
+		DevoteeNeuter = cdol_celtic_devotee_neuter
+		DevoteeNeuterPlural = cdol_celtic_devotee_neuter_plural
+		PriestMale = cdol_celtic_priest
+		PriestMalePlural = cdol_celtic_priest_plural
+		PriestFemale = cdol_celtic_priest_female
+		PriestFemalePlural = cdol_celtic_priest_female_plural
+		PriestNeuter = cdol_celtic_priest
+		PriestNeuterPlural = cdol_celtic_priest_plural
+		AltPriestTermPlural = cdol_celtic_priest_alternate_plural
+		BishopMale = cdol_celtic_bishop_male
+		BishopMalePlural = cdol_celtic_bishop_male_plural
+		BishopFemale = cdol_celtic_bishop_female
+		BishopFemalePlural = cdol_celtic_bishop_female_plural
+		BishopNeuter = cdol_celtic_bishop_neuter
+		BishopNeuterPlural = cdol_celtic_bishop_neuter_plural
+		DivineRealm = cdol_celtic_divine_realm
+		DivineRealm2 = cdol_celtic_divine_realm_2
+		DivineRealm3 = cdol_celtic_divine_realm_3
+		PositiveAfterLife = cdol_celtic_positive_afterlife
+		PositiveAfterLife2 = cdol_celtic_positive_afterlife_2
+		PositiveAfterLife3 = cdol_celtic_positive_afterlife_3
+		NegativeAfterLife = cdol_celtic_negative_afterlife
+		NegativeAfterLife2 = cdol_celtic_negative_afterlife_2
+		NegativeAfterLife3 = cdol_celtic_negative_afterlife_3
+		DeathDeityName = cdol_celtic_death_deity_name
+		DeathDeityNamePossessive = cdol_celtic_death_deity_name_possessive
+		DeathDeitySheHe = CHARACTER_SHEHE_HE
+		DeathDeityHerHis = CHARACTER_HERHIS_HIS
+		DeathDeityHerHim = CHARACTER_HERHIS_HIS
+		WitchGodName = cdol_celtic_evil_god_cailleach
+		WitchGodNamePossessive = cdol_celtic_evil_god_cailleach_possessive
+		WitchGodHerHis = CHARACTER_HERHIS_HER
+		WitchGodSheHe = CHARACTER_SHEHE_SHE
+		WitchGodHerHim = CHARACTER_HERHIM_HER
+		WitchGodMistressMaster = mistress
+		WitchGodMotherFather = mother
+		
+		GoodGodNames = { cdol_celtic_high_god_name cdol_celtic_high_god_name_alternate cdol_celtic_good_god_dagda cdol_celtic_good_god_manannan cdol_celtic_good_god_abcan cdol_celtic_good_god_brigid cdol_celtic_good_god_aine cdol_celtic_good_god_aed cdol_celtic_good_god_airmed cdol_celtic_good_god_banba cdol_celtic_good_god_eriu cdol_celtic_good_god_fodla cdol_celtic_good_god_lugh cdol_celtic_good_god_bec cdol_celtic_good_god_ecna cdol_celtic_good_god_nuada cdol_celtic_good_god_goibniu cdol_celtic_good_god_ogma cdol_celtic_good_god_cermait 		cdol_celtic_good_god_cliodhna cdol_celtic_good_god_ernmas cdol_celtic_good_god_dian_cecht }
+		EvilGodNames = { cdol_celtic_evil_god_balor cdol_celtic_evil_god_donn cdol_celtic_evil_god_cailleach cdol_celtic_evil_god_neit cdol_celtic_evil_god_morrigan cdol_celtic_evil_god_mongfind cdol_celtic_evil_god_li_ban cdol_celtic_evil_god_grian cdol_celtic_evil_god_fuamnach cdol_celtic_evil_god_findabair cdol_celtic_evil_god_fand cdol_celtic_evil_god_elatha cdol_celtic_evil_god_oengus 		cdol_celtic_evil_god_ethniu cdol_celtic_evil_god_cethlenn cdol_celtic_evil_god_mug_ruith cdol_celtic_evil_god_cromm_cruaich }
+		
+		GHWName = ghw_great_holy_war
+		GHWNamePlural = ghw_great_holy_wars
+	}
+}
+
+cdol_hermaphrodite = {
+	historical = yes
+	faith_details = {
+		religion = hellenism_religion
+		color = { 46 63 93 }
+		icon = cdol_hermaphroditus
+	}
+
+	eminent_holy_sites = {
+		olympus
+		cdol_nicosia
+		cdol_pessinus
+	}
+	holy_sites = {
+		athens
+		cdol_homs
+		cdol_mount_ida
+		cdol_babylonia # _hermaphrodite
+	}
+
+	holy_order_names = {
+		{ name = "cdol_holy_order_aphroditus_own" }
+		{ name = "cdol_holy_order_guardians_of_mount_ida" }
+		{ name = "cdol_holy_order_hermaphroditus_devoted" }
+		{ name = "cdol_holy_order_hermaphrodite_order" }
+		{ name = "cdol_holy_order_priests_of_agdistis" }
+	}
+
+	tenets = {
+		tenet_pentarchy
+		tenet_sacred_childbirth
+		tenet_esotericism
+	}
+
+	doctrines = {
+		doctrine_monogamy
+		doctrine_adultery_men_crime
+		# Dei
+		carnd_doctrine_lust_exalted
+		## 0.14.3 - Disabled due to same type doctrine below (cdol_succubus_opinion_hermaphrodite)
+		#cdol_succubus_opinion_doctrine_good
+		carnd_doctrine_futa_exalted
+		# Phaze's Futa Mod
+		futa_doctrine_futanari_equality_venerated
+		# Just in case you play with neither
+		cdol_succubus_opinion_hermaphrodite
+		doctrine_gender_equal
+	
+		# Medieval Matriarchs
+		mz_doctrine_lesbian_divinity
+
+		# Grandfathered
+		doctrine_divorce_allowed
+		doctrine_bastardry_none
+		doctrine_homosexuality_accepted
+		doctrine_deviancy_accepted
+		doctrine_adultery_women_accepted
+		doctrine_kinslaying_close_kin_crime
+		doctrine_witchcraft_accepted
+		doctrine_gender_female_dominated
+		doctrine_consanguinity_unrestricted
+		doctrine_pluralism_righteous
+		doctrine_theocracy_temporal
+		doctrine_spiritual_head
+		doctrine_clerical_function_taxation
+		doctrine_clerical_gender_female_only
+		doctrine_clerical_marriage_allowed
+		doctrine_clerical_succession_temporal_appointment
+		doctrine_pilgrimage_local_rites
+		doctrine_funeral_stoic
+		doctrine_no_anointment
+		doctrine_polytheist
+		carn_doctrine_same_slavery_accepted
+		carn_doctrine_other_slavery_accepted
+		carn_doctrine_prostitution_accepted
+		carnd_doctrine_endowments_neutral
+
+		special_doctrine_cdol_is_lilithism_faith
+	}
+	localization = { # Edit some of these to include thematically appropriate deities (Hermaphroditus, Aphroditus, Agdistis, etc.)
+		# ReligiousHeadName = carnd_lilith_ebonrose_religious_head_title
+		ReligiousSymbol = serpentine_religious_symbol
+		#High God Name
+		HighGodName = hellenism_high_god_name
+		HighGodName2 = hellenism_high_god_name_2
+		HighGodNamePossessive = hellenism_high_god_name_possessive
+		HighGodNameSheHe = CHARACTER_SHEHE_HE
+		HighGodHerselfHimself = CHARACTER_HIMSELF
+		HighGodHerHis = CHARACTER_HERHIS_HIS
+		HighGodNameAlternate = hellenism_high_god_name_alternate
+		HighGodNameAlternatePossessive = hellenism_high_god_name_alternate_possessive
+
+		#Creator
+		CreatorName = hellenism_creator_god_name
+		CreatorNamePossessive = hellenism_creator_god_name_possessive
+		CreatorSheHe = CHARACTER_SHEHE_SHE
+		CreatorHerHis = CHARACTER_HERHIS_HER
+		CreatorHerHim = CHARACTER_HERHIM_HER
+
+		#HealthGod
+		HealthGodName = hellenism_health_god_name
+		HealthGodNamePossessive = hellenism_health_god_name_possessive
+		HealthGodSheHe = CHARACTER_SHEHE_HE
+		HealthGodHerHis = CHARACTER_HERHIS_HIS
+		HealthGodHerHim = CHARACTER_HERHIM_HIM
+		
+		#FertilityGod
+		FertilityGodName = hellenism_fertility_god_name
+		FertilityGodNamePossessive = hellenism_fertility_god_name_possessive
+		FertilityGodSheHe = CHARACTER_SHEHE_SHE
+		FertilityGodHerHis = CHARACTER_HERHIS_HER
+		FertilityGodHerHim = CHARACTER_HERHIM_HER
+
+		#WealthGod
+		WealthGodName = hellenism_wealth_god_name
+		WealthGodNamePossessive = hellenism_wealth_god_name_possessive
+		WealthGodSheHe = CHARACTER_SHEHE_HE
+		WealthGodHerHis = CHARACTER_HERHIS_HIS
+		WealthGodHerHim = CHARACTER_HERHIM_HIM
+
+		#HouseholdGod
+		HouseholdGodName = hellenism_household_god_name
+		HouseholdGodNamePossessive = hellenism_household_god_name_possessive
+		HouseholdGodSheHe = CHARACTER_SHEHE_SHE
+		HouseholdGodHerHis = CHARACTER_HERHIS_HER
+		HouseholdGodHerHim = CHARACTER_HERHIM_HER
+
+		#FateGod
+		FateGodName = hellenism_fate_god_name
+		FateGodNamePossessive = hellenism_fate_god_name_possessive
+		FateGodSheHe = CHARACTER_SHEHE_THEY
+		FateGodHerHis = CHARACTER_HERHIS_THEIR
+		FateGodHerHim = CHARACTER_HERHIM_THEM
+
+		#KnowledgeGod
+		KnowledgeGodName = hellenism_knowledge_god_name
+		KnowledgeGodNamePossessive = hellenism_knowledge_god_name_possessive
+		KnowledgeGodSheHe = CHARACTER_SHEHE_SHE
+		KnowledgeGodHerHis = CHARACTER_HERHIS_HER
+		KnowledgeGodHerHim = CHARACTER_HERHIM_HER
+
+		#WarGod
+		WarGodName = hellenism_war_god_name
+		WarGodNamePossessive = hellenism_war_god_name_possessive
+		WarGodSheHe = CHARACTER_SHEHE_HE
+		WarGodHerHis = CHARACTER_HERHIS_HIS
+		WarGodHerHim = CHARACTER_HERHIM_HIM
+
+		#TricksterGod
+		TricksterGodName = hellenism_trickster_god_name
+		TricksterGodNamePossessive = hellenism_trickster_god_name_possessive
+		TricksterGodSheHe = CHARACTER_SHEHE_HE
+		TricksterGodHerHis = CHARACTER_HERHIS_HIS
+		TricksterGodHerHim = CHARACTER_HERHIM_HIM
+
+		#NightGod
+		NightGodName = hellenism_night_god_name
+		NightGodNamePossessive = hellenism_night_god_name_possessive
+		NightGodSheHe = CHARACTER_SHEHE_SHE
+		NightGodHerHis = CHARACTER_HERHIS_HER
+		NightGodHerHim = CHARACTER_HERHIM_HER
+
+		#WaterGod
+		WaterGodName = hellenism_water_god_name
+		WaterGodNamePossessive = hellenism_water_god_name_possessive
+		WaterGodSheHe = CHARACTER_SHEHE_HE
+		WaterGodHerHis = CHARACTER_HERHIS_HIS
+		WaterGodHerHim = CHARACTER_HERHIM_HIM
+
+		PantheonTerm = religion_the_gods
+		PantheonTerm2 = religion_the_gods_2
+		PantheonTerm3 = religion_the_gods_3
+		PantheonTermHasHave = pantheon_term_have
+		GoodGodNames = { hellenism_good_god_hermaphroditus hellenism_good_god_agdistis hellenism_good_god_aphroditus hellenism_good_god_poseidon hellenism_good_god_athena hellenism_good_god_ares hellenism_good_god_hera hellenism_good_god_apollo hellenism_good_god_artemis hellenism_good_god_hermes hellenism_good_god_aphrodite }
+		DevilName = hellenism_devil_name
+		DevilNamePossessive = hellenism_devil_name_possessive
+		DevilSheHe = CHARACTER_SHEHE_HE
+		DevilHerHis = CHARACTER_HERHIS_HIS
+		DevilHerselfHimself = CHARACTER_HIMSELF
+		EvilGodNames = { hellenism_evil_god_menoetius hellenism_evil_god_erinyes }
+		HouseOfWorship = paganism_house_of_worship
+		HouseOfWorship2 = paganism_house_of_worship_2
+		HouseOfWorship3 = paganism_house_of_worship_3
+		HouseOfWorshipPlural = paganism_house_of_worship_plural
+
+		ReligiousSymbol2 = hellenism_religious_symbol_2
+		ReligiousSymbol3 = hellenism_religious_symbol_3
+		ReligiousText = hellenism_religious_text
+		ReligiousText2 = hellenism_religious_text_2
+		ReligiousText3 = hellenism_religious_text_3
+		ReligiousHeadName = cdol_wandering_oracle_title
+		ReligiousHeadTitleName = dualism_religious_head_title_name
+		DevoteeMale = paganism_devotee
+		DevoteeMalePlural = paganism_devoteeplural
+		DevoteeFemale = paganism_devotee
+		DevoteeFemalePlural = paganism_devoteeplural
+		DevoteeNeuter = paganism_devotee
+		DevoteeNeuterPlural = paganism_devoteeplural
+		PriestMale = hellenism_priest_male
+		PriestMalePlural = hellenism_priest_male_plural
+		PriestFemale = hellenism_priest_female
+		PriestFemalePlural = hellenism_priest_female_plural
+		PriestNeuter = hellenism_priest_male
+		PriestNeuterPlural = hellenism_priest_male_plural
+		AltPriestTermPlural = christianity_priest_alternate_plural
+		BishopMale = hellenism_bishop_male
+		BishopMalePlural = hellenism_bishop_male_plural
+		BishopFemale = hellenism_priest_female
+		BishopFemalePlural = hellenism_priest_female_plural
+		BishopNeuter = hellenism_priest_male
+		BishopNeuterPlural = hellenism_priest_male_plural
+		DivineRealm = hellenism_divine_realm
+		DivineRealm2 = hellenism_divine_realm_2
+		DivineRealm3 = hellenism_divine_realm_3
+		PositiveAfterLife = hellenism_death_deity_name
+		PositiveAfterLife2 = hellenism_death_deity_name_2
+		PositiveAfterLife3 = hellenism_death_deity_name_3
+		NegativeAfterLife = hellenism_death_deity_name
+		NegativeAfterLife2 = hellenism_death_deity_name_2
+		NegativeAfterLife3 = hellenism_death_deity_name_3
+		DeathDeityName = hellenism_death_deity_name
+		DeathDeityNamePossessive = hellenism_death_deity_name_possessive
+		DeathDeitySheHe = CHARACTER_SHEHE_HE
+		DeathDeityHerHis = CHARACTER_HERHIS_HIS
+		DeathDeityHerHim = CHARACTER_HERHIM_HIM
+		WitchGodName = hellenism_witchgodname_hekate
+		WitchGodNamePossessive = hellenism_witchgodname_hekate_possessive
+		WitchGodHerHis = CHARACTER_HERHIS_HER
+		WitchGodSheHe = CHARACTER_SHEHE_HE
+		WitchGodHerHim = CHARACTER_HERHIM_HER
+		WitchGodMistressMaster = mistress
+		WitchGodMotherFather = mother
+
+		
+		GHWName = ghw_great_holy_war
+		GHWNamePlural = ghw_great_holy_wars	
+	}
+}	
+
+# Hime-do - syncretic Shinto(?) sect that worships female kami (and the supposed sacred relationships between them)
+## Generally Shugendo, but with influences from (Lilityadharma) Vajrayana and (Xuansu) Daoism
+## Insert Amaterasu/Ame-no-Uzume yuri here
+dol_himedo = {
+	historical = yes
+	faith_details = {
+		religion = shintoism_religion
+		color = { 110 35 50 }
+		icon = dol_himedo
+	}
+
+	eminent_holy_sites = {
+		fuji
+		ise_jingu
+	# The cave
+		dol_ama_no_iwato
+	}
+	holy_sites = {
+		# Some Shugendo sites
+		# Temp. replaced with shinto because paradox nuked them with bga
+		# haguro
+		# ishizuchi
+		kizuki
+		hachimangu
+		# Some Shinto sites, particularly the most important ones
+		kashima
+		itsukushima
+	} 
+	tenets = {
+		tenet_no_mind
+		tenet_ritual_celebrations
+		tenet_mountain_worship
+	}
+	#Clerical Functions
+	doctrines = {
+		doctrine_gender_female_dominated
+		doctrine_clerical_function_prostitution
+		doctrine_clerical_marriage_disallowed
+		doctrine_clerical_succession_spiritual_fixed_appointment
+	
+		# Doctrines
+		## Placeholder
+		doctrine_gender_female_dominated
+		special_doctrine_immaterial_harmony
+	
+		# Medieval Matriarchs
+		mz_doctrine_sapphic_exaltation
+
+		doctrine_concubines
+		doctrine_divorce_allowed
+		doctrine_bastardry_none
+		doctrine_homosexuality_accepted
+		doctrine_deviancy_accepted
+		doctrine_adultery_men_accepted
+		doctrine_adultery_women_accepted
+		doctrine_kinslaying_close_kin_crime
+		doctrine_witchcraft_accepted
+		doctrine_consanguinity_unrestricted
+		doctrine_pluralism_righteous
+		doctrine_theocracy_temporal
+		doctrine_spiritual_head
+		doctrine_clerical_gender_female_only
+		doctrine_pilgrimage_local_rites
+		doctrine_funeral_stoic
+		doctrine_no_anointment
+		doctrine_polytheist
+		carn_doctrine_same_slavery_accepted
+		carn_doctrine_other_slavery_accepted
+		carn_doctrine_prostitution_accepted
+		carnd_doctrine_lust_exalted
+		carnd_doctrine_futa_accepted
+		carnd_doctrine_endowments_neutral
+
+		special_doctrine_cdol_is_lilithism_faith
+	}
+	localization = {
+		HighGodName = shintoism_high_god_name
+		HighGodName2 = shintoism_high_god_name_2
+		HighGodNamePossessive = shintoism_high_god_name_possessive
+		HighGodNameSheHe = CHARACTER_SHEHE_SHE
+		HighGodHerselfHimself = CHARACTER_HERSELF
+		HighGodHerHis = CHARACTER_HERHIS_HER
+		HighGodNameAlternate = shintoism_high_god_name_alternate
+		HighGodNameAlternatePossessive = shintoism_high_god_name_alternate_possessive
+
+		#Creator
+		CreatorName = shintoism_creator_god_name
+		CreatorNamePossessive = shintoism_creator_god_name_possessive
+		CreatorSheHe = CHARACTER_SHEHE_SHE
+		CreatorHerHis = CHARACTER_HERHIS_HER
+		CreatorHerHim = CHARACTER_HERHIM_HER
+
+		#HealthGod
+		HealthGodName = shintoism_health_god_name
+		HealthGodNamePossessive = shintoism_health_god_name_possessive
+		HealthGodSheHe = CHARACTER_SHEHE_HE
+		HealthGodHerHis = CHARACTER_HERHIS_HIS
+		HealthGodHerHim = CHARACTER_HERHIM_HIM
+		
+		#FertilityGod
+		FertilityGodName = shintoism_fertility_god_name
+		FertilityGodNamePossessive = shintoism_fertility_god_name_possessive
+		FertilityGodSheHe = CHARACTER_SHEHE_THEY
+		FertilityGodHerHis = CHARACTER_HERHIS_THEIR
+		FertilityGodHerHim = CHARACTER_HERHIM_THEM
+
+		#WealthGod
+		WealthGodName = shintoism_wealth_god_name
+		WealthGodNamePossessive = shintoism_wealth_god_name_possessive
+		WealthGodSheHe = CHARACTER_SHEHE_HE
+		WealthGodHerHis = CHARACTER_HERHIS_HIS
+		WealthGodHerHim = CHARACTER_HERHIM_HIM
+
+		#HouseholdGod
+		HouseholdGodName = shintoism_household_god_name
+		HouseholdGodNamePossessive = shintoism_household_god_name_possessive
+		HouseholdGodSheHe = CHARACTER_SHEHE_HE
+		HouseholdGodHerHis = CHARACTER_HERHIS_HIS
+		HouseholdGodHerHim = CHARACTER_HERHIM_HIM
+
+		#FateGod
+		FateGodName = shintoism_fate_god_name
+		FateGodNamePossessive = shintoism_fate_god_name_possessive
+		FateGodSheHe = CHARACTER_SHEHE_HE
+		FateGodHerHis = CHARACTER_HERHIS_HIS
+		FateGodHerHim = CHARACTER_HERHIM_HIM
+
+		#KnowledgeGod
+		KnowledgeGodName = shintoism_knowledge_god_name
+		KnowledgeGodNamePossessive = shintoism_knowledge_god_name_possessive
+		KnowledgeGodSheHe = CHARACTER_SHEHE_HE
+		KnowledgeGodHerHis = CHARACTER_HERHIS_HIS
+		KnowledgeGodHerHim = CHARACTER_HERHIM_HIM
+
+		#WarGod
+		WarGodName = shintoism_war_god_name
+		WarGodNamePossessive = shintoism_war_god_name_possessive
+		WarGodSheHe = CHARACTER_SHEHE_HE
+		WarGodHerHis = CHARACTER_HERHIS_HIS
+		WarGodHerHim = CHARACTER_HERHIM_HIM
+
+		#TricksterGod
+		TricksterGodName = shintoism_trickster_god_name
+		TricksterGodNamePossessive = shintoism_trickster_god_name_possessive
+		TricksterGodSheHe = CHARACTER_SHEHE_HE
+		TricksterGodHerHis = CHARACTER_HERHIS_HIS
+		TricksterGodHerHim = CHARACTER_HERHIM_HIM
+
+		#NightGod
+		NightGodName = shintoism_night_god_name
+		NightGodNamePossessive = shintoism_night_god_name_possessive
+		NightGodSheHe = CHARACTER_SHEHE_THEY
+		NightGodHerHis = CHARACTER_HERHIS_THEIR
+		NightGodHerHim = CHARACTER_HERHIM_THEM
+
+		#WaterGod
+		WaterGodName = shintoism_water_god_name
+		WaterGodNamePossessive = shintoism_water_god_name_possessive
+		WaterGodSheHe = CHARACTER_SHEHE_HE
+		WaterGodHerHis = CHARACTER_HERHIS_HIS
+		WaterGodHerHim = CHARACTER_HERHIM_HIM
+
+		#Devil
+		DevilName = shintoism_devil_name
+		DevilNamePossessive = shintoism_devil_name_possessive
+		DevilSheHe = CHARACTER_SHEHE_HE
+		DevilHerHis = CHARACTER_HERHIS_HIS
+		DevilHerselfHimself = CHARACTER_HIMSELF
+
+		#Death
+		DeathDeityName = shintoism_death_deity_name
+		DeathDeityNamePossessive = shintoism_death_deity_name_possessive
+		DeathDeitySheHe = CHARACTER_SHEHE_SHE
+		DeathDeityHerHis = CHARACTER_HERHIS_HER
+		DeathDeityHerHim = CHARACTER_HERHIM_HER
+
+		#Witch
+		WitchGodName = shintoism_witch_god_name
+		WitchGodNamePossessive = shintoism_witch_god_name_possessive
+		WitchGodSheHe = CHARACTER_SHEHE_HE
+		WitchGodHerHim = CHARACTER_HERHIM_HIM
+		WitchGodMistressMaster = master
+		WitchGodMotherFather = father
+		WitchGodHerHis = CHARACTER_HERHIS_HIS
+
+		GoodGodNames = { shintoism_high_god_name }
+		EvilGodNames = { shintoism_evil_god_amatsu_mikaboshi }
+
+		PantheonTerm = religion_the_gods
+		PantheonTerm2 = religion_the_gods_2
+		PantheonTerm3 = religion_the_gods_3
+		PantheonTermHasHave = pantheon_term_have
+		
+		HouseOfWorship = shintoism_house_of_worship
+		HouseOfWorship2 = shintoism_house_of_worship_2
+		HouseOfWorship3 = shintoism_house_of_worship_3
+		HouseOfWorshipPlural = shintoism_house_of_worship_plural
+		ReligiousSymbol = shintoism_religious_symbol
+		ReligiousSymbol2 = shintoism_religious_symbol_2
+		ReligiousSymbol3 = shintoism_religious_symbol_3
+		ReligiousText = shintoism_religious_text
+		ReligiousText2 = shintoism_religious_text_2
+		ReligiousText3 = shintoism_religious_text_3
+		ReligiousHeadName = shintoism_religious_head_title
+		ReligiousHeadTitleName = shintoism_religious_head_title_name
+		PriestMale = shinto_priest_male
+		PriestMalePlural = shinto_priest_male_plural
+		PriestFemale = shinto_priest_female
+		PriestFemalePlural = shinto_priest_female_plural
+		PriestNeuter = shinto_priest_neuter
+		PriestNeuterPlural = shinto_priest_neuter_plural
+		AltPriestTermPlural = shintoism_priest_alternate_plural
+		BishopMale = shinto_priest_male
+		BishopMalePlural = shinto_priest_male_plural
+		BishopFemale = shinto_priest_female
+		BishopFemalePlural = shinto_priest_female_plural
+		BishopNeuter = shinto_priest_male
+		BishopNeuterPlural = shinto_priest_male_plural
+		DivineRealm = shintoism_divine_realm
+		DivineRealm2 = shintoism_divine_realm_2
+		DivineRealm3 = shintoism_divine_realm_3
+		PositiveAfterLife = shintoism_afterlife
+		PositiveAfterLife2 = shintoism_afterlife_2
+		PositiveAfterLife3 = shintoism_afterlife_3
+		NegativeAfterLife = shintoism_afterlife
+		NegativeAfterLife2 = shintoism_afterlife_2
+		NegativeAfterLife3 = shintoism_afterlife_3
+		
+		GHWName = ghw_great_holy_war
+		GHWNamePlural = ghw_great_holy_wars
+		DevoteeMale = himedo_devotee
+		DevoteeMalePlural = himedo_devoteeplural
+		DevoteeFemale = himedo_devotee
+		DevoteeFemalePlural = himedo_devoteeplural
+		DevoteeNeuter = himedo_devotee
+		DevoteeNeuterPlural = himedo_devoteeplural
+	}
+}
+
+# Freyu-kjorinn
+## Norse variant. Freyja is a goddess, but her name also just means "lady" so arguably it could also be a title
+## and with the introduction of Christianity some more radical sects take to that this "lady" is in fact Lilith
+## meaning either Freyja and Lilith is one, or distinct but somehow related divine figures, the former subordinate
+## to the latter. If you have been reading this, I hope you enjoyed my batshit Abrahamic fanfiction - Lyskorie.
+## P.S. in DOL lore the huldrer are children of Lilith. I didn't make up that lore, early modern Norwegians did.
+dol_valfreya = {
+	# Color of Vanadinite, a vanadium ore, the element named after Vanadis, another name of Freyja.
+	historical = yes
+	faith_details = {
+		religion = germanic_religion
+		color = { 0.6 0.12 0.05 }
+		icon = dol_valfreya
+		reformed_icon = dol_valfreya_reformed
+	}
+
+	eminent_holy_sites = {
+		uppsala
+		paderborn
+		ranaheim
+	}
+	holy_sites = {
+		jorvik
+		valfreya_thingvellir
+		valfreya_trelleborg
+	
+		valfreya_constantinople
+		cdol_babylonia # _valfreya
+		# Rome?
+	}
+
+	tenets = { tenet_warmonger }
+	# Sacred Murder, else Struggle & Submission
+	tenet_selection_pair = {
+		requires_dlc_flag = legacy_of_persia
+		tenet = tenet_fp3_fedayeen
+		fallback_tenet = tenet_struggle_submission
+	}
+
+	# Bhakti, else Ancestor Worship.
+	tenet_selection_pair = {
+		requires_dlc_flag = the_northern_lords
+		tenet = tenet_bhakti
+		fallback_tenet = tenet_ancestor_worship
+	}
+	doctrines = {
+		unreformed_faith_doctrine
+		# special_doctrine_cdol_norse_tolerance
+		doctrine_pluralism_pluralistic
+		doctrine_bastardry_legitimization
+		doctrine_consanguinity_cousins
+		doctrine_clerical_function_recruitment
+		doctrine_clerical_gender_either
+		doctrine_pilgrimage_encouraged
+		doctrine_funeral_cremation
+		doctrine_no_anointment
+		doctrine_gender_female_dominated
+		cdol_succubus_opinion_doctrine_good
+		# Medieval Matriarchs
+		mz_doctrine_lesbian_marriage
+
+		# Grandfathered
+		doctrine_concubines
+		doctrine_divorce_allowed
+		doctrine_homosexuality_accepted
+		doctrine_deviancy_accepted
+		doctrine_adultery_men_accepted
+		doctrine_adultery_women_accepted
+		doctrine_kinslaying_close_kin_crime
+		doctrine_witchcraft_accepted
+		doctrine_theocracy_temporal
+		doctrine_temporal_head
+		doctrine_clerical_marriage_allowed
+		doctrine_clerical_succession_temporal_appointment
+		carn_doctrine_same_slavery_accepted
+		carn_doctrine_other_slavery_accepted
+		carn_doctrine_prostitution_accepted
+		carnd_doctrine_lust_exalted
+		carnd_doctrine_futa_accepted
+		carnd_doctrine_endowments_neutral
+
+		special_doctrine_cdol_is_valfreya_faith
+	}
+
+	traits = {
+		virtues = { brave vengeful lifestyle_poet violet_poet one_eyed witch }
+		sins = { craven deceitful }
+	}
+	holy_order_names = {
+		{ name = "holy_order_valkyries" }
+		{ name = "holy_order_chosen_of_freyja" }
+		{ name = "holy_order_folkvangrs_finest" }
+		{ name = "holy_order_daughters_of_freyja" }
+		{ name = "holy_order_sessrumnirs_own" }
+		{ name = "holy_order_huldufolk" }
+		{ name = "holy_order_jomsvikings" }
+		{ name = "holy_order_faithful_of_tyr" }
+	}
+
+	# holy_order_maa = { jomsviking_pirates }
+	localization = {
+		#HighGodName
+		HighGodName = dol_valfreyja_freyja_switch # germanic_high_god_name
+		HighGodName2 = dol_valfreyja_the_lady # germanic_high_god_name_2
+		HighGodNamePossessive = dol_valfreyja_freyja_possessive # germanic_high_god_name_possessive
+		HighGodNameSheHe = CHARACTER_SHEHE_SHE
+		HighGodHerselfHimself = CHARACTER_HERSELF
+		HighGodHerHis = CHARACTER_HERHIS_HER
+		HighGodNameAlternate = dol_valfreyja_the_lady_of_the_slain
+		HighGodNameAlternatePossessive = dol_valfreyja_the_lady_of_the_slain_possessive
+
+		#Creator
+		CreatorName = germanic_creator_god_name
+		CreatorNamePossessive = germanic_creator_god_name_possessive
+		CreatorSheHe = CHARACTER_SHEHE_HE
+		CreatorHerHis = CHARACTER_HERHIS_HIS
+		CreatorHerHim = CHARACTER_HERHIM_HIM
+
+		#HealthGod
+		HealthGodName = germanic_health_god_name
+		HealthGodNamePossessive = germanic_health_god_name_possessive
+		HealthGodSheHe = CHARACTER_SHEHE_SHE
+		HealthGodHerHis = CHARACTER_HERHIS_HER
+		HealthGodHerHim = CHARACTER_HERHIM_HER
+		
+		#FertilityGod
+		FertilityGodName = germanic_fertility_god_name
+		FertilityGodNamePossessive = germanic_fertility_god_name_possessive
+		FertilityGodSheHe = CHARACTER_SHEHE_SHE
+		FertilityGodHerHis = CHARACTER_HERHIS_HER
+		FertilityGodHerHim = CHARACTER_HERHIM_HER
+
+		#WealthGod
+		WealthGodName = germanic_wealth_god_name
+		WealthGodNamePossessive = germanic_wealth_god_name_possessive
+		WealthGodSheHe = CHARACTER_SHEHE_HE
+		WealthGodHerHis = CHARACTER_HERHIS_HIS
+		WealthGodHerHim = CHARACTER_HERHIM_HIM
+
+		#HouseholdGod
+		HouseholdGodName = germanic_household_god_name
+		HouseholdGodNamePossessive = germanic_household_god_name_possessive
+		HouseholdGodSheHe = CHARACTER_SHEHE_SHE
+		HouseholdGodHerHis = CHARACTER_HERHIS_HER
+		HouseholdGodHerHim = CHARACTER_HERHIM_HER
+
+		#FateGod
+		FateGodName = germanic_fate_god_name
+		FateGodNamePossessive = germanic_fate_god_name_possessive
+		FateGodSheHe = CHARACTER_SHEHE_THEY
+		FateGodHerHis = CHARACTER_HERHIS_THEIR
+		FateGodHerHim = CHARACTER_HERHIM_THEM
+
+		#KnowledgeGod
+		KnowledgeGodName = germanic_knowledge_god_name
+		KnowledgeGodNamePossessive = germanic_knowledge_god_name_possessive
+		KnowledgeGodSheHe = CHARACTER_SHEHE_HE
+		KnowledgeGodHerHis = CHARACTER_HERHIS_HIS
+		KnowledgeGodHerHim = CHARACTER_HERHIM_HIM
+
+		#WarGod
+		WarGodName = germanic_war_god_name
+		WarGodNamePossessive = germanic_war_god_name_possessive
+		WarGodSheHe = CHARACTER_SHEHE_HE
+		WarGodHerHis = CHARACTER_HERHIS_HIS
+		WarGodHerHim = CHARACTER_HERHIM_HIM
+
+		#TricksterGod
+		TricksterGodName = germanic_trickster_god_name
+		TricksterGodNamePossessive = germanic_trickster_god_name_possessive
+		TricksterGodSheHe = CHARACTER_SHEHE_HE
+		TricksterGodHerHis = CHARACTER_HERHIS_HIS
+		TricksterGodHerHim = CHARACTER_HERHIM_HIM
+
+		#NightGod
+		NightGodName = germanic_night_god_name
+		NightGodNamePossessive = germanic_night_god_name_possessive
+		NightGodSheHe = CHARACTER_SHEHE_SHE
+		NightGodHerHis = CHARACTER_HERHIS_HER
+		NightGodHerHim = CHARACTER_HERHIM_HER
+
+		#WaterGod
+		WaterGodName = germanic_water_god_name
+		WaterGodNamePossessive = germanic_water_god_name_possessive
+		WaterGodSheHe = CHARACTER_SHEHE_HE
+		WaterGodHerHis = CHARACTER_HERHIS_HIS
+		WaterGodHerHim = CHARACTER_HERHIM_HIM
+
+
+		PantheonTerm = religion_the_gods
+		PantheonTerm2 = religion_the_gods_2
+		PantheonTerm3 = religion_the_gods_3
+		PantheonTermHasHave = pantheon_term_have
+		GoodGodNames = { germanic_good_god_thor germanic_good_god_baldr germanic_good_god_freyja germanic_good_god_tyr germanic_good_god_sif}
+		DevilName = germanic_devil_name
+		DevilNamePossessive = germanic_devil_name_possessive
+		DevilSheHe = CHARACTER_SHEHE_HE
+		DevilHerHis = CHARACTER_HERHIS_HIS
+		DevilHerselfHimself = CHARACTER_HIMSELF
+		EvilGodNames = { germanic_evil_god_surtr germanic_evil_god_ymir }
+		HouseOfWorship = paganism_house_of_worship
+		HouseOfWorship2 = paganism_house_of_worship_2
+		HouseOfWorship3 = paganism_house_of_worship_3
+		HouseOfWorshipPlural = paganism_house_of_worship_plural
+		ReligiousSymbol = germanic_religious_symbol
+		ReligiousSymbol2 = germanic_religious_symbol_2
+		ReligiousSymbol3 = germanic_religious_symbol_3
+		ReligiousText = germanic_religious_text
+		ReligiousText2 = germanic_religious_text_2
+		ReligiousText3 = germanic_religious_text_3
+		ReligiousHeadName = germanic_religious_head_title
+		ReligiousHeadTitleName = germanic_religious_head_title_name
+		DevoteeMale = valfreya_paganism_devotee
+		DevoteeMalePlural = valfreya_paganism_devoteeplural
+		DevoteeFemale = valfreya_female_paganism_devotee
+		DevoteeFemalePlural = valfreya_female_paganism_devoteeplural
+		DevoteeNeuter = valfreya_neutral_paganism_devotee
+		DevoteeNeuterPlural = valfreya_neutral_paganism_devoteeplural
+		PriestMale = germanic_priest_male
+		PriestMalePlural = germanic_priest_male_plural
+		PriestFemale = germanic_priest_female
+		PriestFemalePlural = germanic_priest_female_plural
+		PriestNeuter = germanic_priest_neuter
+		PriestNeuterPlural = germanic_priest_neuter_plural
+		AltPriestTermPlural = paganism_priest_alternate_plural
+		BishopMale = germanic_bishop_male
+		BishopMalePlural = germanic_bishop_male_plural
+		BishopFemale = germanic_bishop_female
+		BishopFemalePlural = germanic_bishop_female_plural
+		BishopNeuter = germanic_bishop_neuter
+		BishopNeuterPlural = germanic_bishop_neuter_plural
+		DivineRealm = germanic_divine_realm
+		DivineRealm2 = germanic_divine_realm_2
+		DivineRealm3 = germanic_divine_realm_3
+		PositiveAfterLife = germanic_positive_afterlife
+		PositiveAfterLife2 = germanic_positive_afterlife_2
+		PositiveAfterLife3 = germanic_positive_afterlife_3
+		NegativeAfterLife = germanic_death_deity_name
+		NegativeAfterLife2 = germanic_death_deity_name_2
+		NegativeAfterLife3 = germanic_death_deity_name_3
+		DeathDeityName = germanic_death_deity_name
+		DeathDeityNamePossessive = germanic_death_deity_name_possessive
+		DeathDeitySheHe = CHARACTER_SHEHE_SHE
+		DeathDeityHerHis = CHARACTER_HERHIS_HER
+		DeathDeityHerHim = CHARACTER_HERHIM_HER
+		WitchGodName = germanic_good_god_freyja
+		WitchGodNamePossessive = germanic_good_god_freyja_possessive
+		WitchGodHerHis = CHARACTER_HERHIS_HER
+		WitchGodSheHe = CHARACTER_SHEHE_HE
+		WitchGodHerHim = CHARACTER_HERHIM_HER
+		WitchGodMistressMaster = mistress
+		WitchGodMotherFather = mother
+
+
+		GHWName = ghw_great_holy_war
+		GHWNamePlural = ghw_great_holy_wars
+	}
+}

@@ -1,0 +1,176 @@
+﻿dol_ntls_bestow_plague = {
+	category = interaction_category_hostile
+	ignores_pending_interaction_block = yes
+    icon = dol_ntls_fox_interactions
+
+	interface_priority = -1
+    use_diplomatic_range = yes
+	cooldown = { years = 5 }
+	cooldown_against_recipient = { years = 10 }
+
+	is_shown = {
+		scope:actor = {
+			dol_ntls_is_fox_spirit_trigger = yes
+			has_perk = kitsune_right_6_perk
+		}
+		scope:recipient = {
+			is_landed = yes
+			NOT = { this = scope:actor }
+		}
+	}
+
+    is_valid_showing_failures_only = {
+        scope:actor = {
+            dol_ntls_has_essence_trigger = {
+                VALUE = dol_ntls_bestow_plague_req
+            }
+        }
+    }
+
+	send_option = {
+		flag = measles
+		localization = spawn_epidemic_interaction_measles
+	}
+	send_option = {
+		flag = consumption
+		localization = epidemic_consumption
+	}
+	send_option = {
+		flag = smallpox
+		localization = spawn_epidemic_interaction_smallpox
+	}
+	send_option = {
+		flag = ergotism
+		localization = spawn_epidemic_interaction_ergotism
+	}
+	send_option = {
+		flag = bubonic_plague
+		localization = spawn_epidemic_interaction_bubonic_plague
+	}
+	send_option = {
+		flag = typhus
+		localization = spawn_epidemic_interaction_typhus
+	}
+	send_option = {
+		flag = dysentery
+		localization = spawn_epidemic_interaction_dysentery
+	}
+
+	send_options_exclusive = yes
+
+	can_send = {
+		calc_true_if = {
+			amount >= 1
+			scope:measles = yes
+			scope:consumption = yes
+			scope:smallpox = yes
+			scope:ergotism = yes
+			scope:bubonic_plague = yes
+			scope:typhus = yes
+			scope:dysentery = yes
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			dol_ntls_change_essence_effect = { VALUE = dol_ntls_bestow_plague_cost }
+		}
+		scope:recipient.capital_province = {
+			switch = {
+				trigger = yes
+				scope:measles = { create_epidemic_outbreak = { type = measles intensity = minor } }
+				scope:consumption = { create_epidemic_outbreak = { type = consumption intensity = minor } }
+				scope:smallpox = { create_epidemic_outbreak = { type = smallpox intensity = minor } }
+				scope:dysentery = { create_epidemic_outbreak = { type = dysentery intensity = minor } }
+				scope:bubonic_plague = { create_epidemic_outbreak = { type = bubonic_plague intensity = minor } }
+				scope:ergotism = { create_epidemic_outbreak = { type = ergotism intensity = minor } }
+				scope:typhus = { create_epidemic_outbreak = { type = typhus intensity = minor } }
+			}
+		}
+		scope:recipient = {
+			trigger_event = {
+				id = dol_ntls_drain.0202
+				days = 1
+			}
+		}
+	}
+	auto_accept = yes
+
+    is_available = {
+        dol_ntls_is_fox_spirit_trigger = yes
+        # dol_ntls_has_essence_trigger = {
+            # VALUE = 100
+        # }
+    }
+    
+    ai_targets = {
+        ai_recipients = liege
+        chance = 1
+    }
+    ai_targets = {
+        ai_recipients = vassals
+        ai_recipients = peer_vassals
+        ai_recipients = scripted_relations
+        ai_recipients = neighboring_rulers
+        chance = 1
+    }
+
+    ai_will_do = {
+        # They shouldn't always do this.
+        base = 10
+
+        # Obvious factor.
+        opinion_modifier = {
+            opinion_target = scope:recipient
+            multiplier = -1
+        }
+        ai_value_modifier = { ai_honor = -1 }
+        # Traits.
+        ## Disloyal.
+        modifier = {
+            add = 100
+            has_trait = disloyal
+        }
+        ## Ambitious.
+        modifier = {
+            add = 75
+            has_trait = ambitious
+        }
+        ## Arrogant.
+        modifier = {
+            add = 25
+            has_trait = arrogant
+        }
+        ## Fickle.
+        modifier = {
+            add = 25
+            has_trait = fickle
+        }
+        ## Callous.
+        modifier = {
+            add = 25
+            has_trait = callous
+        }
+        ## Compassionate.
+        modifier = {
+            add = -50
+            has_trait = compassionate
+        }
+        ## Humble.
+        modifier = {
+            add = -50
+            has_trait = humble
+        }
+        ## Content.
+        modifier = {
+            add = -100
+            has_trait = content
+        }
+        ## Loyal.
+        modifier = {
+            add = -300
+            has_trait = loyal
+        }
+    }
+    ai_frequency = 40
+}

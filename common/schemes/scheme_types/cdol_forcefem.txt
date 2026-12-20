@@ -1,0 +1,264 @@
+﻿cdol_forcefem = {
+	skill = intrigue
+	desc = cdol_forcefem_scheme_desc
+	
+	icon = icon_scheme_cdol_forcefem
+	illustration = "gfx/interface/illustrations/event_scenes/corridor.dds" # placeholder
+	target_type = character
+	category = hostile
+	maximum_breaches = 3
+	cooldown = { years = 10 }
+	is_secret = yes
+
+	# Parameters
+	speed_per_skill_point = -0.2
+	speed_per_target_skill_point = 0.1
+	success_chance_growth_per_skill_point = 0.3
+	base_progress_goal = 3
+	maximum_secrecy = 85
+	base_maximum_success = 85
+	# Can't go negative
+	minimum_success = 0
+	minimum_secrecy = 20
+
+	spymaster_speed_per_skill_point = 0
+	target_spymaster_speed_per_skill_point = 0
+
+	allow = {
+		is_adult = yes
+		# is_landed = yes
+		is_imprisoned = no
+		is_female = yes
+		cdol_has_succubus_powers_trigger = yes
+		
+		scope:target = {
+			is_adult = yes
+			cdol_has_succubus_powers_trigger = no
+			OR = {
+				is_imprisoned = no
+				is_imprisoned_by = root # DTR: your own prisoners are fine
+			}
+			is_male = yes
+		}
+	}
+
+	
+	valid = {
+		is_incapable = no
+		
+		scope:target = {
+			OR = {
+				is_imprisoned = no
+				is_imprisoned_by = scope:owner # DTR: your own prisoners are fine
+			}
+			is_male = yes
+			cdol_has_succubus_powers_trigger = no
+		}
+		scope:target = {
+			exists = location
+		}
+	}
+
+	use_secrecy = {
+		#use_convert_to_witchcraft_secrecy_trigger = { OWNER = scope:owner }
+		always = yes
+	}
+
+
+	# Agents
+	agent_leave_threshold = -50
+	agent_join_chance = {
+		base = 0
+
+		ai_agent_join_chance_basic_suite_modifier = yes
+		# ai_agent_join_chance_hostile_grievous_modifier = yes
+	}
+	agent_groups_owner_perspective = { courtiers guests scripted_relations vassals }
+	agent_groups_target_character_perspective = { courtiers vassals }
+	valid_agent = { is_valid_agent_standard_trigger = yes }
+
+
+	odds_prediction = {
+		add = base_odds_prediction_target_is_char_value
+		add = odds_skill_contribution_learning_value
+		add = odds_sway_scheme_misc_value
+		if = {
+			limit = {
+				scope:owner = {
+					exists = house
+					house = { has_house_modifier = witch_coven }
+				}
+			}
+			add = 20
+		}
+		if = {
+			limit = {
+				scope:target.ai_zeal < 0
+			}
+			add = scope:target.ai_zeal
+			multiply = -1
+			max = 50
+		}
+		min = 0
+	}
+
+	on_start = {
+		set_variable = {
+			name = apply_countermeasures
+			value = flag:opportunistic
+		}
+		save_scope_as = scheme
+		scheme_owner = { save_scope_as = owner }
+		scheme_target_character = { save_scope_as = target }
+		save_scope_value_as = {
+			name = dol_forcefem_secrecy_reinforced_count
+			value = {
+				value = scope:owner.var:cdol_sexual_power
+				divide = 10
+				floor = yes
+				max = 10
+			}
+		}
+		while = {
+			count = scope:dol_forcefem_secrecy_reinforced_count
+			scope:scheme = {
+				add_scheme_modifier = {
+					type = cdol_succubus_reinforce_secrecy_bonus_modifier
+				}
+			}
+		}
+	}
+
+	on_phase_completed = {
+		scheme_target_character = { save_scope_as = target }
+		suppress_scheme_follow_up_event_till_input_given_effect = yes
+		forcefem_scheme_prep_effect = yes
+		cap_schemes_and_fire_reminders_effect = yes
+		scheme_owner = { save_scope_as = owner }
+		scope:owner = {
+			if = {
+				limit = {
+            		var:cdol_sexual_power >= 10
+				}
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = cdol_forcefem_scheme_phase_notif_good
+					left_icon = this
+					right_icon = scope:target
+					cdol_lose_sexual_power_effect = {
+                		VALUE = 10
+            		}
+				}
+			}
+			if = { # or lose scheme progress if you can't afford the maintenance cost. 
+				limit = {
+					var:cdol_sexual_power < 10
+				}
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = cdol_forcefem_scheme_phase_notif_bad
+					left_icon = this
+					right_icon = scope:target
+					scope:scheme = {
+						change_opportunities = {
+							value = -1
+						}
+					}
+				}		
+			}
+			if = {
+				limit = {
+					NOT = { exists = scope:discovery_event_happening }
+				}
+				trigger_event = {
+					on_action = cdol_forcefem_phase_end # Replace with scheme's own combination of events later?
+					days = { 10 30 }
+				}
+			}
+		}
+	}
+	on_hud_click  = { 
+		scheme_target_character = { save_scope_as = target }
+		forcefem_scheme_prep_effect = yes 
+	}
+	on_semiyearly = {
+		if = {
+			limit = {
+				scheme_owner = { is_ai = yes }
+			}
+			scheme_target_character = { save_scope_as = target }
+			forcefem_scheme_prep_effect = yes
+		}
+	}
+	
+	on_monthly = {
+		save_scope_as = scheme
+		scheme_owner = { save_scope_as = owner }
+		scheme_target_character = { save_scope_as = target }
+		scope:owner = { # Drain an amount of power every month to make players have sex more to maintain their power levels for scheme.
+			if = {
+				limit = {
+					NOT = { exists = scope:discovery_event_happening }
+				}
+				trigger_event = {
+					on_action = abduct_ongoing # Replace with scheme's own combination of events later?
+					days = { 1 30 }
+				}
+			}
+		}
+		hostile_scheme_monthly_discovery_chance_effect = yes
+	}
+
+	on_invalidated = {
+		scheme_target_character = {
+			save_scope_as = target
+		}
+		scheme_owner = {
+			save_scope_as = owner
+		}
+		if = {
+			limit = {
+				NOT = { has_variable = dtr_transition_done }
+				scope:target = { NOT = { has_character_flag = dtr_transition_done } }
+			}
+			if = {
+				limit = { scope:target = { is_alive = no } }
+				scope:owner = {
+					send_interface_toast = {
+						title = cdol_forcefem_scheme_invalidated_title
+						left_icon = scope:target
+						custom_description_no_bullet = {
+							object = scope:target
+							text = scheme_target_died
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					scope:target = {
+						is_imprisoned = yes
+						NOT = { is_imprisoned_by = scope:owner }
+					}
+				}
+				scope:target.imprisoner = { save_scope_as = other_imprisoner }
+				scope:owner = {
+					send_interface_toast = {
+						title = cdol_forcefem_scheme_invalidated_title
+						left_icon = scope:target
+						right_icon = scope:other_imprisoner
+						custom_description_no_bullet = {
+							subject = scope:other_imprisoner
+							object = scope:target
+							text = scheme_target_imprisoned_by_other
+						}
+					}
+				}
+			}
+		}
+	}
+
+	#success_desc = "You convert the target into a succubus!"
+	success_desc = cdol_forcefem_scheme_success_desc
+	discovery_desc = "The scheme is discovered!"
+}

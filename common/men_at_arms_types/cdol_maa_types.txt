@@ -1,0 +1,428 @@
+﻿@high_maint_mult = 3
+@cultural_maa_extra_ai_score = 50
+### Base Cost Values
+@succubus_lowtier_recruitment_cost = 50
+@succubus_lowtier_low_maint_cost = 0.25
+@succubus_lowtier_high_maint_cost = @[succubus_lowtier_low_maint_cost * high_maint_mult]
+
+@succubus_midtier_recruitment_cost = 90
+@succubus_midtier_low_maint_cost = 0.35
+@succubus_midtier_high_maint_cost = @[succubus_midtier_low_maint_cost * high_maint_mult]
+
+@succubus_hitier_recruitment_cost = 130
+@succubus_hitier_low_maint_cost = 0.45
+@succubus_hitier_high_maint_cost = @[succubus_hitier_low_maint_cost * high_maint_mult]
+
+@succubus_extier_recruitment_cost = 200
+@succubus_extier_low_maint_cost = 0.5
+@succubus_extier_high_maint_cost = @[succubus_extier_low_maint_cost * high_maint_mult]
+#
+@provisions_cost_succdemon_cheap = 7
+@provisions_cost_succdemon_moderate = 15
+@provisions_cost_succdemon_expensive = 21
+@provisions_cost_succdemon_bankrupting = 30
+
+cdol_common_lilin = {
+	type = skirmishers
+	icon = cdol_common_lilin
+
+	can_recruit = {
+		OR = {
+			AND = {
+				exists = dynasty
+				dynasty = {
+					has_dynasty_perk = cdol_lustborn_destiny_1
+				}
+			}
+			has_character_flag = cdol_lesser_maa_recruit_allowed
+		}
+		cdol_is_succubus_trigger = yes
+	}
+	
+	damage = 7
+	toughness = 8
+	pursuit = 28
+	screen = 9
+	
+	control_value = 1
+
+	terrain_bonus = {
+		forest = { damage = 8 toughness = 12 }
+		taiga = { damage = 8 toughness = 12 }
+		jungle = { damage = 8 toughness = 12 }
+	}
+
+	counters = {
+		heavy_infantry = 1
+	}
+
+
+	buy_cost = { gold = @succubus_lowtier_recruitment_cost }
+	low_maintenance_cost = { gold = @succubus_lowtier_low_maint_cost }
+	high_maintenance_cost = { gold = @succubus_lowtier_high_maint_cost }
+	provision_cost = @provisions_cost_succdemon_cheap
+	
+	stack = 200
+	ai_quality = {
+		value = culture_ai_weight_skirmishers
+		add = 50
+	}
+}
+
+cdol_greater_lilin = {
+	type = pikemen
+	
+	damage = 16
+	toughness = 20
+	pursuit = 5
+	screen = 0
+
+	control_value = 2
+
+	can_recruit = {
+		OR = {
+			AND = {
+				exists = dynasty
+				dynasty = {
+					has_dynasty_perk = cdol_lustborn_destiny_1
+				}
+			}
+			has_character_flag = cdol_lesser_maa_recruit_allowed
+		}
+		cdol_is_succubus_trigger = yes
+	}
+	
+	terrain_bonus = {
+		mountains = { toughness = 8 }
+		desert_mountains = { toughness = 8 }
+		hills = { toughness = 4 }
+		desert = { toughness = 4 }
+	}
+
+	counters = {
+		light_cavalry = 1
+		heavy_cavalry = 1
+		camel_cavalry = 1
+		elephant_cavalry = 1
+	}
+
+	buy_cost = { gold = @succubus_midtier_recruitment_cost }
+	low_maintenance_cost = { gold = @succubus_midtier_low_maint_cost }
+	high_maintenance_cost = { gold = @succubus_midtier_high_maint_cost }
+	provision_cost = @provisions_cost_succdemon_moderate
+
+	stack = 150
+	ai_quality = {
+		add = counter_synergy_ai_weight_pikemen
+	}
+	icon = cdol_greater_lilin
+}
+
+cdol_ardat_lili = {
+	type = heavy_infantry
+	
+	damage = 55
+	toughness = 25
+	pursuit = 17
+	screen = 0
+	
+	control_value = 2
+
+	can_recruit = {
+		cdol_is_succubus_trigger = yes
+		NOT = {
+			culture = { has_cultural_parameter = strength_in_numbers_heavy_maa_ban }
+		}		
+		any_sub_realm_county = {
+			title_province = { geographical_region = world_mesopotamia }
+		}
+		OR = {
+			AND = {
+				exists = dynasty
+				dynasty = {
+					has_dynasty_perk = cdol_lustborn_destiny_1
+				}
+			}
+			has_character_flag = cdol_lesser_maa_recruit_allowed
+		}
+	} 
+
+	terrain_bonus = {
+		farmlands = { damage = 6 toughness = 4 }
+		floodplains = { damage = 6 toughness = 4 }
+		plains = { damage = 6 toughness = 4 }
+		desert = { damage = 6 toughness = 4 }
+	}
+	
+	counters = {
+		pikemen = 0.75
+		heavy_cavalry = 0.75
+	}
+
+	winter_bonus = {
+		normal_winter = { toughness = -6 screen = -6 }
+		harsh_winter = { toughness = -6 screen = -6 }
+	}
+	
+	buy_cost = { gold = @succubus_hitier_recruitment_cost }
+	low_maintenance_cost = { gold = @succubus_hitier_low_maint_cost }
+	high_maintenance_cost = { gold = @succubus_hitier_high_maint_cost }
+	provision_cost = @provisions_cost_succdemon_expensive
+	
+	stack = 100
+	ai_quality = { value = @cultural_maa_extra_ai_score }
+	icon = cdol_ardat_lili
+}
+
+cdol_wild_huntress = { # TODO: Better over time
+	type = archers
+	can_recruit = {
+		cdol_is_succubus_trigger = yes
+		OR = {
+			AND = {
+				exists = dynasty
+				dynasty = {
+					has_dynasty_perk = cdol_lustborn_destiny_2
+				}
+			}
+			has_character_flag = cdol_greater_maa_recruit_allowed
+		}
+	}
+	
+	damage = 55
+	toughness = 23
+	pursuit = 0
+	screen = 0
+	
+	control_value = 4
+
+	terrain_bonus = {
+		hills = { damage = 12 toughness = 4 }
+		forest = { damage = 12 toughness = 4 }
+		jungle = { damage = 12 toughness = 4 }
+	}
+
+	counters = {
+		skirmishers = 1
+		heavy_cavalry = 1
+		pikemen = 0.5
+	}
+
+	buy_cost = { gold = @succubus_hitier_recruitment_cost }
+	low_maintenance_cost = { gold = @succubus_hitier_low_maint_cost }
+	high_maintenance_cost = { gold = @succubus_hitier_high_maint_cost }
+	provision_cost = @provisions_cost_succdemon_moderate
+	
+	stack = 50
+	ai_quality = { value = @cultural_maa_extra_ai_score }
+	icon = cdol_wild_huntress
+}
+
+cdol_common_yakshi = {
+	type = skirmishers
+	icon = cdol_common_yakshi
+	damage = 35
+	toughness = 11
+	pursuit = 13
+	screen = 9
+
+	control_value = 2
+
+	can_recruit = {
+		cdol_is_succubus_trigger = yes
+		any_sub_realm_county = {
+			title_province = { geographical_region = world_india }
+		}
+		OR = {
+			AND = {
+				exists = dynasty
+				dynasty = {
+					has_dynasty_perk = cdol_lustborn_destiny_1
+				}
+			}
+			has_character_flag = cdol_lesser_maa_recruit_allowed
+		}
+	} 
+	
+	terrain_bonus = {
+		jungle = { damage = 15 toughness = 15 pursuit = 10 screen = 10 }
+		forest = { damage = 15 pursuit = 5 screen = 5 }
+		hills = { damage = 10 toughness = 10 }
+	}
+
+	counters = {
+		elephant_cavalry = 1
+	}
+
+	buy_cost = { gold = @[succubus_lowtier_recruitment_cost * 1.2] }
+	low_maintenance_cost = { gold = @succubus_lowtier_low_maint_cost }
+	high_maintenance_cost = { gold = @succubus_lowtier_high_maint_cost }
+	provision_cost = @provisions_cost_succdemon_cheap
+	
+	stack = 100
+	ai_quality = {
+		value = culture_ai_weight_skirmishers
+		add = 50
+	}
+}
+
+# These are effectively Conrois numbers, scaled to 10 instead of 50, and slightly lower dmg per in exchange for pursuit.
+cdol_dragonewt = {
+	type = heavy_cavalry
+	icon = cdol_dragonewt
+	can_recruit = {
+		cdol_is_succubus_trigger = yes
+		OR = {
+			#AND = {
+				#exists = dynasty
+				#dynasty = {
+					#has_dynasty_perk = cdol_lustborn_destiny_2
+				#}
+			#}
+			has_character_flag = cdol_greater_maa_recruit_allowed
+			AND = {
+				has_character_modifier = cdol_pantheon_blessing_tanin_iver
+				cdol_pantheon_have_special_trigger = { AMOUNT = 4 }
+			}
+			any_character_artifact = { has_variable = taniniver_fang }
+		}
+	}
+	
+	damage = 440
+	toughness = 132
+	pursuit = 110
+	screen = 0
+
+	control_value = 8
+
+	siege_value = 0.1
+	
+	terrain_bonus = {
+		plains = { damage = 30 pursuit = 20 }
+		drylands = { damage = 30 pursuit = 20 }
+		farmlands = { damage = 30 pursuit = 20 }
+		jungle = { damage = -50 toughness = -40 pursuit = -80 }
+		forest = { damage = -50 toughness = -40 pursuit = -80 }
+	}
+
+	winter_bonus = {
+		normal_winter = { damage = -10 toughness = -5 }
+		harsh_winter = { damage = -20 toughness = -10 }
+	}
+
+	counters = {
+		archers = 1
+		light_cavalry = 1
+		heavy_cavalry = 1
+	}
+
+	buy_cost = { gold = @succubus_extier_recruitment_cost }
+	low_maintenance_cost = { gold = @succubus_extier_low_maint_cost }
+	high_maintenance_cost = { gold = @succubus_extier_high_maint_cost }
+	provision_cost = @provisions_cost_succdemon_expensive
+	
+	stack = 10
+	ai_quality = { value = @cultural_maa_extra_ai_score }
+}
+
+cdol_alukah = {
+	type = archers
+	icon = cdol_alukah
+	can_recruit = {
+		cdol_is_succubus_trigger = yes
+		OR = {
+			AND = {
+				exists = dynasty
+				dynasty = {
+					has_dynasty_perk = cdol_lustborn_destiny_1
+				}
+			}
+			has_character_flag = cdol_lesser_maa_recruit_allowed
+		}
+	}
+	
+	damage = 28
+	toughness = 18
+	pursuit = 0
+	screen = 35
+
+	control_value = 4
+	
+	terrain_bonus = {
+		farmlands = { damage = 10 toughness = 6 screen = 6 }
+		drylands = { damage = 10 toughness = 6 screen = 6 }
+		desert = { damage = 10 toughness = 6 screen = 6 }
+		floodplains = { damage = 6 toughness = 4 screen = 4 }
+		plains = { damage = 6 toughness = 4 screen = 4 }
+	}
+
+	counters = {
+		skirmishers = 1
+		heavy_cavalry = 1
+	}
+
+	buy_cost = { gold = @succubus_midtier_recruitment_cost }
+	low_maintenance_cost = { gold = @succubus_midtier_low_maint_cost }
+	high_maintenance_cost = { gold = @succubus_midtier_high_maint_cost }
+	provision_cost = @provisions_cost_succdemon_moderate
+	
+	stack = 100
+	ai_quality = { value = @cultural_maa_extra_ai_score }
+}
+
+# essentially stronger Bondi
+dol_huldufolk = {
+	type = pikemen
+	
+	damage = 20
+	toughness = 14
+	pursuit = 18
+	screen = 0
+	
+	control_value = 2
+
+	can_recruit = {
+		OR = {
+			cdol_is_succubus_trigger = yes
+			faith = { has_variable = is_valfreya_faith }
+		}
+		OR = {
+			AND = {
+				exists = dynasty
+				dynasty = {
+					has_dynasty_perk = cdol_lustborn_destiny_1
+				}
+			}
+			has_character_flag = cdol_lesser_maa_recruit_allowed
+		}
+		culture = { has_cultural_pillar = heritage_north_germanic }
+	}
+	
+	terrain_bonus = {
+		forest = { damage = 12 toughness = 8 pursuit = 12 }
+		jungle = { damage = 12 toughness = 8 pursuit = 12 }
+		taiga = { damage = 12 toughness = 8 pursuit = 12 }
+		hills = { damage = -4 pursuit = -6 }
+		mountains = { damage = -4 pursuit = -6 }
+		desert_mountains = { damage = -4 pursuit = -6 }
+	}
+
+	counters = {
+		light_cavalry = 1
+		archers = 1
+	}
+
+	winter_bonus = {
+		normal_winter = { damage = 6 pursuit = 10 }
+		harsh_winter = { damage = 6 pursuit = 10 }
+	}
+
+	buy_cost = { gold = @[succubus_lowtier_recruitment_cost * 1.2] }
+	low_maintenance_cost = { gold = @succubus_lowtier_low_maint_cost }
+	high_maintenance_cost = { gold = @succubus_lowtier_high_maint_cost }
+	provision_cost = @provisions_cost_succdemon_cheap
+	
+	stack = 100
+	ai_quality = { value = @cultural_maa_extra_ai_score }
+	# icon = bondi
+}

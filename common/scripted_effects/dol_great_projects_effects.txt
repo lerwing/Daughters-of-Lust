@@ -1,0 +1,157 @@
+﻿dol_gp_contributor_stone_foundations_reward_effect = {
+	add_character_modifier = {
+		modifier = dol_renowned_builder
+		years = 15
+	}
+}
+
+contributed_stone_foundations_effect = {
+	custom_description_no_bullet = { text = contributed_stone_foundations }	
+	dol_gp_contributor_stone_foundations_reward_effect = yes
+}
+
+dol_gp_contributor_brick_walls_reward_effect = {
+	add_character_modifier = {
+		modifier = dol_renowned_builder
+		years = 15
+	}
+}
+
+contributed_brick_walls_effect = {
+	custom_description_no_bullet = { text = contributed_brick_walls }	
+	dol_gp_contributor_brick_walls_reward_effect = yes
+}
+
+dol_gp_contributor_aqueducts_and_canals_reward_effect = {
+	add_legitimacy = {
+		value = {
+			add = minor_legitimacy_gain 
+			multiply = 2.25
+			#Rounds up to the closest number divisible by 5
+			divide = 5
+			ceiling = yes
+			multiply = 5
+		}
+	}
+}
+
+contributed_aqueducts_and_canals_effect = {
+	custom_description_no_bullet = { text = contributed_aqueducts_and_canals }	
+	dol_gp_contributor_aqueducts_and_canals_reward_effect = yes
+}
+
+dol_gp_contributor_walkways_and_pathways_reward_effect = {
+	add_character_modifier = {
+		modifier = dol_hanging_gardens_paved_roads
+		years = 15
+	}
+}
+
+contributed_walkways_and_pathways_effect = {
+	custom_description_no_bullet = { text = contributed_walkways_and_pathways }	
+	dol_gp_contributor_walkways_and_pathways_reward_effect = yes
+}
+
+dol_gp_contributor_fruit_trees_reward_effect = {
+	add_prestige = {
+		value = {
+			add = mandala_contribution_medium_prestige_reward
+			multiply = 1.75
+			#Rounds up to the closest number divisible by 5
+			divide = 5
+			ceiling = yes
+			multiply = 5
+		}
+	}
+	add_piety_experience = {
+		value = {
+			add = mandala_contribution_medium_dynasty_reward
+			multiply = 1.75
+			#Rounds up to the closest number divisible by 5
+			divide = 5
+			ceiling = yes
+			multiply = 5
+		}
+	}
+}
+
+contributed_fruit_trees_effect = {
+	custom_description_no_bullet = { text = contributed_fruit_trees }	
+	dol_gp_contributor_fruit_trees_reward_effect = yes
+}
+
+dol_gp_contributor_woody_trees_reward_effect = {
+	add_prestige = {
+		value = {
+			add = mandala_contribution_medium_prestige_reward
+			multiply = 1.75
+			#Rounds up to the closest number divisible by 5
+			divide = 5
+			ceiling = yes
+			multiply = 5
+		}
+	}
+	add_piety_experience = {
+		value = {
+			add = mandala_contribution_medium_dynasty_reward
+			multiply = 1.75
+			#Rounds up to the closest number divisible by 5
+			divide = 5
+			ceiling = yes
+			multiply = 5
+		}
+	}
+}
+
+contributed_woody_trees_effect = {
+	custom_description_no_bullet = { text = contributed_woody_trees }	
+	dol_gp_contributor_woody_trees_reward_effect = yes
+}
+
+dol_gp_contributor_floral_gardens_reward_effect = {
+	add_character_modifier = {
+		modifier = dol_floral_connoisseur
+		years = 15
+	}
+}
+
+contributed_floral_gardens_effect = {
+	custom_description_no_bullet = { text = contributed_floral_gardens }	
+	dol_gp_contributor_floral_gardens_reward_effect = yes
+}
+
+dol_gp_contributor_automatic_sluice_gates_reward_effect = {
+	dynasty ?= { add_dynasty_prestige = medium_dynasty_prestige_value }
+}
+
+contributed_automatic_sluice_gates_effect = {
+	custom_description_no_bullet = { text = contributed_automatic_sluice_gates }
+	dol_gp_contributor_automatic_sluice_gates_reward_effect = yes
+}
+
+dol_gp_contributor_bountiful_orchards_reward_effect = {
+	root ?= { add_prestige_experience = massive_prestige_value }
+}
+
+contributed_bountiful_orchards_effect = {
+	custom_description_no_bullet = { text = contributed_bountiful_orchards }
+	dol_gp_contributor_bountiful_orchards_reward_effect = yes
+}
+
+dol_gp_contributor_abundant_woody_trees_reward_effect = {
+	root ?= { add_prestige_experience = massive_prestige_value }
+}
+
+contributed_abundant_woody_trees_effect = {
+	custom_description_no_bullet = { text = contributed_abundant_woody_trees }
+	dol_gp_contributor_abundant_woody_trees_reward_effect = yes
+}
+
+dol_gp_contributor_exotic_flowers_reward_effect = {
+	root ?= { add_prestige_experience = massive_prestige_value }
+}
+
+contributed_exotic_flowers_effect = {
+	custom_description_no_bullet = { text = contributed_exotic_flowers }
+	dol_gp_contributor_exotic_flowers_reward_effect = yes
+}

@@ -1,0 +1,1931 @@
+﻿namespace = cdol_adventurers
+
+scripted_trigger valid_succubus_adventurer = {
+	is_available_ai_adult = yes
+	is_alive = yes
+	is_female = yes
+	is_ruler = no
+	OR = {
+		any_heir_title = { count = 0 }
+		AND = {
+			save_temporary_scope_as = potential
+			any_heir_title = {
+				place_in_line_of_succession = {
+					target = scope:potential
+					value >= 3
+				}
+			}
+		}
+	}
+}
+
+scripted_trigger valid_succubus_adventurer_target_trigger = {
+	holder = {
+		NOR = {
+			#Plus any places already being attacked.
+			top_liege = {
+				any_character_war = { using_cb = cdol_succubus_adventurer_conquest }
+			}
+			# Succubi shouldn't be allowed to adventure into fellow succubi domains.
+			top_liege = {
+				cdol_is_succubus_trigger = yes
+			}
+			cdol_is_succubus_trigger = yes
+			#Or which have already earnt a ceasefire with this particular adventurer. Or any of their liege
+			OR = {
+				any_truce_holder = { this = scope:succ_adventurer }
+				any_liege_or_above = { 
+					any_truce_holder = { this = scope:succ_adventurer }
+				}
+			}
+			#And finally anywhere that has earnt a little peace. Yeah sure why not
+			OR = {
+				has_character_modifier = fp1_reprieve_from_sa_modifier
+				any_liege_or_above = { has_character_modifier = fp1_reprieve_from_sa_modifier }
+			}
+		}
+		OR = {
+			is_ai = yes
+			#Filter out players, unless they're large enough to take the hit.
+			AND = {
+				is_ai = no
+				sub_realm_size >= 8
+			}
+		}
+	}
+}
+
+scripted_trigger valid_succubus_county_for_embark_trigger = {
+	is_coastal_county = yes
+	OR = {
+		holder ?= { cdol_is_succubus_trigger = yes }
+		holder.liege ?= { cdol_is_succubus_trigger = yes }
+		holder.top_liege ?= { cdol_is_succubus_trigger = yes }
+		# holder.liege.liege.liege = { cdol_is_succubus_trigger = yes }	
+	}
+}
+
+scripted_effect succubus_adventurer_start_war_effect = {
+	#Give the adventurer a dynamic title to tide them over.
+	create_dynamic_title = {
+		tier = duchy
+		name = {
+			first_valid = {
+				triggered_desc = {
+					trigger = {
+						OR = {
+							faith = { has_doctrine = doctrine_gender_female_dominated }
+							scope:succ_adventurer = { is_female = yes }
+						}
+					}
+					desc = SUCCUBUS_WARBAND_WOMEN_NAME
+				}
+				triggered_desc = { # Logically we should never need this but still.
+					trigger = {
+						AND = {
+							faith = { has_doctrine = doctrine_gender_male_dominated }
+							scope:succ_adventurer = { is_male = yes }
+						}
+					}
+					desc = SUCCUBUS_WARBAND_MEN_NAME
+				}
+				triggered_desc = {
+					trigger = {
+						faith = { has_doctrine = doctrine_gender_equal }
+					}
+					desc = SUCCUBUS_WARBAND_NEUTRAL_NAME
+				}
+				#Fallback, just in case.
+				desc = SUCCUBUS_WARBAND_NEUTRAL_NAME
+			}
+		}
+	}
+	create_title_and_vassal_change = {
+		type = created
+		save_scope_as = change
+		add_claim_on_loss = no
+	}
+	scope:new_title = {
+		set_capital_county = scope:adventurer_target
+		set_landless_title = yes
+		set_destroy_on_gain_same_tier = yes
+		set_no_automatic_claims = yes
+		set_can_be_named_after_dynasty = no
+		set_definitive_form = yes
+		change_title_holder = {
+			holder = scope:succ_adventurer
+			change = scope:change
+		}
+	}
+	resolve_title_and_vassal_change = scope:change
+	scope:new_title = {
+		generate_coa = cdol_succubus
+		set_variable = {
+			name = temporary_title
+			value = yes
+		}
+	}
+	#Declare the war.
+	scope:succ_adventurer = {
+		start_war = {
+			casus_belli = cdol_succubus_adventurer_conquest
+			target = scope:adventurer_target.holder.top_liege
+			target_title = scope:adventurer_target.duchy
+		}
+	}
+	# Setup event troops.
+	scope:succ_adventurer = {
+		# Set a random spawn location.
+		## Try to pick a good spot in Scandinavia.
+		if = {
+			limit = {
+				any_county = {
+					valid_succubus_county_for_embark_trigger = yes
+				}
+			}
+			random_county = {
+				limit = { valid_succubus_county_for_embark_trigger = yes }
+				# Weight up according to development, so armies tend to spawn in places where more randos would congregate.
+				weight = {
+					modifier = {
+						add = {
+							value = title_province.province_size
+							multiply = 10
+						}
+					}
+				}
+				save_temporary_scope_as = selected_county
+				scope:succ_adventurer = {
+					set_variable = {
+						name = random_location
+						value = scope:selected_county.title_province
+						days = 365
+					}
+				}
+			}
+		}
+		## Otherwise, we used our backup of Lister, the last Scandinavian province left alive, three million miles into deep space.
+		else = {
+			set_variable = {
+				name = random_location
+				value = title:b_lister.title_province
+				days = 365
+			}
+		}
+		# Work out how many event troops we should give the adventurer for a 60:40 fight.
+		spawn_army = {
+			levies = {
+				add = {
+					#Base of 400.
+					add = scope:adventurer_target.holder.top_liege.max_military_strength
+					#Multiply that by the realm size of the target's top_liege.
+					multiply = 1.25
+					#Account for allies, adding more without just nullifying them.
+					scope:adventurer_target.holder.top_liege = {
+						every_ally = { add = this.max_military_strength }
+					}
+					#Cut it off so things don't get too ridiculous.
+					max = 4000
+					#Make sure all adventurers have a moderately respectable force.
+					min = 1000
+				}
+			}
+			inheritable = no
+			location = scope:succ_adventurer.var:random_location
+			name = succ_adventurer_event_troops
+		}
+		spawn_army = {
+			men_at_arms = {
+				type = huscarl
+				stacks = {
+					value = 1
+					multiply = scope:adventurer_target.holder.top_liege.primary_title.tier
+				}
+			}
+			inheritable = yes
+			location = scope:succ_adventurer.var:random_location
+			name = succ_adventurer_event_troops
+		}
+		spawn_army = {
+			men_at_arms = {
+				type = light_footmen
+				stacks = {
+					value = 1
+					multiply = scope:adventurer_target.holder.top_liege.primary_title.tier
+				}
+			}
+			inheritable = yes
+			location = scope:succ_adventurer.var:random_location
+			name = succ_adventurer_event_troops
+		}
+		# Suppress startup error false-positive
+		if = {
+			limit = { has_variable = random_location }
+			# Do nothing.
+		}
+	}
+	# Loan a little gold in case they're in debt/to keep them going.
+	scope:succ_adventurer = { add_gold = scandinavian_adventurer_efficacy_loan_value }
+}
+
+#	Pre-filter event, check to see if we should keep sending out adventurers.
+cdol_adventurers.0001 = {
+	scope = none
+	hidden = yes
+
+	trigger = {
+		#DLC check.
+		#has_fp1_dlc_trigger = yes
+		#NOT = { has_game_rule = fp1_scandi_adventurers_off }
+		major_succubus_count > 0
+	}
+
+	immediate = {
+		#We prefer to use actual characters, but if there aren't any, we try to generate a fallback.
+		##Populate Western list backup.
+		if = {
+			limit = {
+				NOT = {
+					any_in_global_list = {
+						variable = succubus_adventurer_list
+						count >= 1
+						valid_succubus_adventurer = yes
+					}
+				}
+				any_county = {
+					valid_succubus_county_for_embark_trigger = yes
+				}
+			}
+			random_county = {
+				limit = { valid_succubus_county_for_embark_trigger = yes }
+				save_scope_as = succubus_county
+			}
+			create_character = {
+				location = scope:succubus_county.title_province
+				template = succubus_adventurer
+				dynasty = generate
+				save_scope_as = backup_succ_adventurer
+			}
+			# Give the generated succ adventurer a thematically appropriate CoA
+			scope:backup_succ_adventurer.dynasty = { generate_coa = cdol_succubus }
+			scope:backup_succ_adventurer.house = { set_coa = scope:backup_succ_adventurer.dynasty }
+			scope:backup_succ_adventurer = {
+				add_to_global_variable_list = {
+					name = succubus_adventurer_list
+					target = this
+				}
+			}
+		}
+		#Launch the adventurer spawning events.
+		trigger_event = {
+			id = cdol_adventurers.0002
+			days = { 0 120 }
+		}
+		#Trigger the next wave of events.
+		if = {
+			limit = { has_game_rule = cdol_succubus_adventurers_apocalyptic }
+			trigger_event = {
+				id = cdol_adventurers.0001
+				days = { 300 420 }
+			}
+		}
+		if = {
+			limit = { has_game_rule = cdol_succubus_adventurers_frequent }
+			trigger_event = {
+				id = cdol_adventurers.0001
+				days = { 1725 1910 }
+			}
+		}
+		if = {
+			limit = { has_game_rule = cdol_succubus_adventurers_occasional }
+			trigger_event = {
+				id = cdol_adventurers.0001
+				days = { 3540 3725 }
+			}
+		}
+		if = {
+			limit = { has_game_rule = cdol_succubus_adventurers_rare }
+			trigger_event = {
+				id = cdol_adventurers.0001
+				days = { 5350 5600 }
+			}
+		}
+		if = {
+			limit = { has_game_rule = cdol_succubus_adventurers_very_rare }
+			trigger_event = {
+				id = cdol_adventurers.0001
+				days = { 10700 11200 }
+			}
+		}
+		debug_log = "succ adventurer found"
+	}
+}
+
+#	General processing event
+cdol_adventurers.0002 = {
+	scope = none
+	hidden = yes
+
+	trigger = {
+		#At least one valid adventurer. Should always be the case, but just to be sure.
+		any_in_global_list = {
+			variable = succubus_adventurer_list
+			count >= 1
+			valid_succubus_adventurer = yes
+		}
+	}
+
+	immediate = {
+		#SORT ACTORS
+		##Grab the most eligible candidate from the list.
+		ordered_in_global_list = {
+			variable = succubus_adventurer_list
+			limit = { valid_succubus_adventurer = yes }
+			order_by = { value = succubus_adventurer_priority_value }
+			save_scope_as = succ_adventurer
+			add_character_modifier = succubus_adventurer_modifier
+			add_trait = adventurer
+			add_character_flag = cdol_succubus_adventurer
+		}
+		##Check through eligible regions - the ones with coasts
+		###
+		random_list = {
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_europe_west } }
+				every_county_in_region = {
+					region = world_europe_west_britannia
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			###Germania
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_europe_west } }
+				every_county_in_region = {
+					region = world_europe_west_germania
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			# Francia
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_europe_west } }
+				every_county_in_region = {
+					region = world_europe_west_francia
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_europe_west } }
+				every_county_in_region = {
+					region = world_europe_west_iberia
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_europe_north } }
+				every_county_in_region = {
+					region = world_europe_north
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_europe_south } }
+				every_county_in_region = {
+					region = world_europe_south_east
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_europe_south } }
+				every_county_in_region = {
+					region = world_europe_south_italy
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_india_rajastan } }
+				every_county_in_region = {
+					region = world_india_rajastan
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_india_bengal } }
+				every_county_in_region = {
+					region = world_india_bengal
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_india_deccan } }
+				every_county_in_region = {
+					region = world_india_deccan
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_burma } }
+				every_county_in_region = {
+					region = world_burma
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_africa_north } }
+				every_county_in_region = {
+					region = world_africa_north
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_africa_west } }
+				every_county_in_region = {
+					region = world_africa_west
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_africa_east } }
+				every_county_in_region = {
+					region = world_africa_east
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_asia_minor } }
+				every_county_in_region = {
+					region = world_asia_minor
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = { # yeah because apparently Crimea is a thing.
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_steppe_west } }
+				every_county_in_region = {
+					region = world_steppe_west
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_middle_east_persia } }
+				every_county_in_region = {
+					region = world_middle_east_persia
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_middle_east } }
+				every_county_in_region = {
+					region = world_middle_east_jerusalem
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_middle_east } }
+				every_county_in_region = {
+					region = world_middle_east_arabia
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			# 0.17 // 1.18 - AUH
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_asia } }
+				every_county_in_region = {
+					region = world_asia_north_east
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_asia } }
+				every_county_in_region = {
+					region = world_asia_korea
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_asia } }
+				every_county_in_region = {
+					region = world_asia_china
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_asia } }
+				every_county_in_region = {
+					region = world_asia_southeast
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_asia } }
+				every_county_in_region = {
+					region = world_asia_japan
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_asia } }
+				every_county_in_region = {
+					region = world_asia_sakhalin_hokkaido
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+		}
+		#SORT WAR
+		if = {
+			limit = { exists = scope:adventurer_target }
+			scope:succ_adventurer = { trigger_event = cdol_adventurers.0005 }
+		}
+		debug_log = "locked in"
+	}
+}
+
+#	General processing event (for interaction)
+cdol_adventurers.0003 = {
+	scope = none
+	hidden = yes
+
+	#trigger = { # Unnecessary. We call this directly from character interaction
+		#At least one valid adventurer. Should always be the case, but just to be sure.
+		#any_in_global_list = {
+		#	variable = succubus_adventurer_list
+		#	count >= 1
+		#	valid_succubus_adventurer = yes
+		#}
+	#}
+
+	immediate = {
+
+		if = { #from 0001
+			limit = {
+				any_county = {
+					valid_succubus_county_for_embark_trigger = yes
+				}
+			}
+			random_county = {
+				limit = { valid_succubus_county_for_embark_trigger = yes }
+				save_scope_as = succubus_county
+			}
+		}
+
+		scope:succ_adventurer = {
+			add_character_modifier = succubus_adventurer_modifier
+			add_trait = adventurer
+			add_character_flag = cdol_succubus_adventurer		
+		}
+		##Check through eligible regions - the ones with coasts
+		###
+		random_list = {
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_europe_west } }
+				every_county_in_region = {
+					region = world_europe_west_britannia
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			###Germania
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_europe_west } }
+				every_county_in_region = {
+					region = world_europe_west_germania
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			# Francia
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_europe_west } }
+				every_county_in_region = {
+					region = world_europe_west_francia
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_europe_west } }
+				every_county_in_region = {
+					region = world_europe_west_iberia
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_europe_north } }
+				every_county_in_region = {
+					region = world_europe_north
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_europe_south } }
+				every_county_in_region = {
+					region = world_europe_south_east
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_europe_south } }
+				every_county_in_region = {
+					region = world_europe_south_italy
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_india_rajastan } }
+				every_county_in_region = {
+					region = world_india_rajastan
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_india_bengal } }
+				every_county_in_region = {
+					region = world_india_bengal
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_india_deccan } }
+				every_county_in_region = {
+					region = world_india_deccan
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_burma } }
+				every_county_in_region = {
+					region = world_burma
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_africa_north } }
+				every_county_in_region = {
+					region = world_africa_north
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_africa_west } }
+				every_county_in_region = {
+					region = world_africa_west
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_africa_east } }
+				every_county_in_region = {
+					region = world_africa_east
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_asia_minor } }
+				every_county_in_region = {
+					region = world_asia_minor
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = { # yeah because apparently Crimea is a thing.
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_steppe_west } }
+				every_county_in_region = {
+					region = world_steppe_west
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_middle_east_persia } }
+				every_county_in_region = {
+					region = world_middle_east_persia
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_middle_east } }
+				every_county_in_region = {
+					region = world_middle_east_jerusalem
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_middle_east } }
+				every_county_in_region = {
+					region = world_middle_east_arabia
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			# 0.17 // 1.18 - AUH
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_asia } }
+				every_county_in_region = {
+					region = world_asia_north_east
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_asia } }
+				every_county_in_region = {
+					region = world_asia_korea
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_asia } }
+				every_county_in_region = {
+					region = world_asia_china
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_asia } }
+				every_county_in_region = {
+					region = world_asia_southeast
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_asia } }
+				every_county_in_region = {
+					region = world_asia_japan
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+			5 = {
+				trigger = { scope:succubus_county.title_province = { geographical_region = world_asia } }
+				every_county_in_region = {
+					region = world_asia_sakhalin_hokkaido
+					limit = {
+						NOT = {
+							holder = { is_in_list = succubus_adventurer_list }
+						}
+						valid_succubus_adventurer_target_trigger = yes
+					}
+					add_to_list = succ_targets_list
+				}
+				random_in_list = {
+					list = succ_targets_list
+					weight = {
+						modifier = { add = succubus_adventurer_target_title_priority_value }
+					}
+					save_scope_as = adventurer_target
+				}
+			}
+		}
+		#SORT WAR
+		if = {
+			limit = { exists = scope:adventurer_target }
+			scope:succ_adventurer = { trigger_event = cdol_adventurers.0005 }
+		}
+		debug_log = "locked in"
+	}
+}
+
+cdol_adventurers.0004 = { # Delay
+	scope = none
+	hidden = yes
+
+	immediate = {
+		trigger_event = {
+			id = cdol_adventurers.0001
+			years = 5
+		}
+		debug_log = "succ adventurer initialised"
+	}
+}
+
+cdol_adventurers.0005 = {
+	hidden = yes
+
+	immediate = {
+		succubus_adventurer_start_war_effect = yes 
+		debug_log = "time for war"
+	}
+}
+
+#	You buy off an SA's troops, or offer them a position under you.
+cdol_adventurers.0007 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_adventurers.0007.t
+	desc = cdol_adventurers.0007.desc
+	theme = war
+	left_portrait = {
+		character = scope:defender
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:attacker
+		animation = personality_greedy
+	}
+	override_background = { reference = fp1_beached_longships }
+
+	trigger = {
+		# DLC check.
+		#has_fp1_dlc_trigger = yes
+		# Make sure the war is still ongoing
+		any_character_war = {
+			using_cb = cdol_succubus_adventurer_conquest
+			primary_attacker = scope:attacker
+			primary_defender = scope:defender
+		}
+	}
+
+	immediate = {
+		# Grab the CB for general reference.
+		random_character_war = {
+			limit = {
+				using_cb = cdol_succubus_adventurer_conquest
+				primary_attacker = scope:attacker
+				primary_defender = scope:defender
+			}
+			save_scope_as = succadv_war
+		}
+	}
+
+	# Never! Back to your frozen hellscape of a home, scum!
+	option = {
+		name = cdol_adventurers.0007.a
+
+		# Gain a bit of prestige for your boasting.
+		add_prestige = medium_prestige_gain
+		# Stress gain trade-off handled in stress impact.
+		# Clarify that this is merely another trade-off option.
+		custom_tooltip = cdol_adventurers.0007.d.tt
+
+		stress_impact = {
+			base = medium_stress_gain
+			arrogant = minor_stress_impact_loss
+			ambitious = minor_stress_impact_loss
+			stubborn = minor_stress_impact_loss
+			vengeful = minor_stress_impact_loss
+			humble = medium_stress_impact_gain
+			content = medium_stress_impact_gain
+			fickle = medium_stress_impact_gain
+			forgiving = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_vengefulness = 0.5
+				ai_energy = 0.25
+			}
+			modifier = {	# Weight up for stress.
+				add = 10
+				has_trait = arrogant
+			}
+			modifier = {	# Weight up for stress.
+				add = 10
+				has_trait = ambitious
+			}
+			modifier = {	# Weight up for stress.
+				add = 10
+				has_trait = stubborn
+			}
+			modifier = {	# Weight up for stress.
+				add = 10
+				has_trait = vengeful
+			}
+			modifier = {	# Weight down for stress.
+				add = -20
+				has_trait = humble
+			}
+			modifier = {	# Weight down for stress.
+				add = -20
+				has_trait = content
+			}
+			modifier = {	# Weight down for stress.
+				add = -20
+				has_trait = fickle
+			}
+			modifier = {	# Weight down for stress.
+				add = -20
+				has_trait = forgiving
+			}
+		}
+	}
+	
+	# Well, if it's land they want...
+	option = {
+		name = cdol_adventurers.0007.b
+		trigger = {
+			# Must be able to vassalise a duke.
+			highest_held_title_tier >= tier_kingdom
+			# Target duchy doesn't contain a player that isn't scope:defender.
+			NOT = {
+				any_player = {
+					# First, see if they're a vassal of scope:defender.
+					any_liege_or_above = { this = scope:defender }
+					# And if they are, make sure they have no titles held within the appropriate lands.
+					save_temporary_scope_as = vassal_player
+					any_in_list = {
+						list = target_titles
+						holder = scope:vassal_player
+					}
+				}
+			}
+			# Scope:defender must control at least some lands outside of the target duchy.
+			any_held_title = {
+				NOT = { is_in_list = target_titles }
+			}
+		}
+
+		# You allow them to win the war...
+		scope:succadv_war = { end_war = attacker }
+		add_prestige = major_prestige_loss
+		# ... but then immediately vassalise them.
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = change
+		}
+		scope:attacker = {
+			change_liege = {
+				liege = scope:defender
+				change = scope:change
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
+		# This also gives a nice long truce so that they can't immediately usurp you.
+		hidden_effect = {
+			cancel_truce_both_ways = scope:attacker
+		}
+		add_truce_both_ways = {
+			character = scope:attacker
+			days = 7300
+			name = FP1_SCANDINAVIAN_ADVENTURER_VASSAL_TRUCE_NAME
+		}
+		# Plus we whack some opinion in there for good measure.
+		progress_towards_friend_effect = {
+			CHARACTER = scope:attacker
+			OPINION = 50
+			REASON = friend_fp1_renewed_trade_deal
+		}
+		# Finally, add a breather before the next SA.
+		fp1_add_realm_size_appropriate_sa_reprieve_effect = yes
+
+		stress_impact = {
+			generous = minor_stress_impact_loss
+			humble = minor_stress_impact_loss
+			content = minor_stress_impact_loss
+			fickle = minor_stress_impact_loss
+			forgiving = minor_stress_impact_loss
+			greedy = major_stress_impact_gain
+			arrogant = major_stress_impact_gain
+			ambitious = major_stress_impact_gain
+			stubborn = major_stress_impact_gain
+			vengeful = major_stress_impact_gain
+		}
+		ai_chance = {
+			# Base 0 so that only a particular kind of AI will go for this.
+			base = 0
+			ai_value_modifier = {
+				ai_rationality = 0.25
+				ai_greed = -0.5
+				ai_vengefulness = -0.75
+			}
+			modifier = {	# Weight up for stress.
+				add = 10
+				has_trait = generous
+			}
+			modifier = {	# Weight up for stress.
+				add = 10
+				has_trait = humble
+			}
+			modifier = {	# Weight up for stress.
+				add = 10
+				has_trait = content
+			}
+			modifier = {	# Weight up for stress.
+				add = 10
+				has_trait = fickle
+			}
+			modifier = {	# Weight up for stress.
+				add = 10
+				has_trait = forgiving
+			}
+			modifier = {	# Weight down for stress.
+				add = -30
+				has_trait = greedy
+			}
+			modifier = {	# Weight down for stress.
+				add = -30
+				has_trait = arrogant
+			}
+			modifier = {	# Weight down for stress.
+				add = -30
+				has_trait = ambitious
+			}
+			modifier = {	# Weight down for stress.
+				add = -30
+				has_trait = stubborn
+			}
+			modifier = {	# Weight down for stress.
+				add = -30
+				has_trait = vengeful
+			}
+		}
+	}
+	
+	# In my experience, soldiers prefer gold to glory.
+	option = {
+		name = cdol_adventurers.0007.c
+		trigger = {
+			can_make_expensive_purchase_trigger = { PRICE = monumental_gold_value }
+		}
+
+		# Pay scope:attacker's troops to sod off...
+		custom_tooltip = cdol_adventurers.0007.c.tt
+		remove_short_term_gold = monumental_gold_value
+		add_character_flag = {
+			flag = paid_off_succubus
+			days = 3
+		}
+		# ... thereby winning the war.
+		scope:succadv_war = { end_war = defender }
+		reverse_add_opinion = {
+			target = scope:attacker
+			modifier = humiliated_opinion
+			opinion = -50
+		}
+		# Add a breather before the next SA.
+		fp1_add_realm_size_appropriate_sa_reprieve_effect = yes
+
+		stress_impact = {
+			generous = minor_stress_impact_loss
+			humble = minor_stress_impact_loss
+			content = minor_stress_impact_loss
+			fickle = minor_stress_impact_loss
+			forgiving = minor_stress_impact_loss
+			greedy = major_stress_impact_gain
+			arrogant = major_stress_impact_gain
+			ambitious = major_stress_impact_gain
+			stubborn = major_stress_impact_gain
+			vengeful = major_stress_impact_gain
+		}
+		ai_chance = {
+			# Base allowed to stay high, since the fiscal purchase here is pretty high and the AI usually won't make it anyway.
+			base = 100
+			ai_value_modifier = {
+				ai_rationality = 0.25
+				ai_greed = -0.5
+				ai_vengefulness = -0.75
+			}
+			modifier = {	# Weight up for stress.
+				add = 10
+				has_trait = generous
+			}
+			modifier = {	# Weight up for stress.
+				add = 10
+				has_trait = humble
+			}
+			modifier = {	# Weight up for stress.
+				add = 10
+				has_trait = content
+			}
+			modifier = {	# Weight up for stress.
+				add = 10
+				has_trait = fickle
+			}
+			modifier = {	# Weight up for stress.
+				add = 10
+				has_trait = forgiving
+			}
+			modifier = {	# Weight down for stress.
+				add = -30
+				has_trait = greedy
+			}
+			modifier = {	# Weight down for stress.
+				add = -30
+				has_trait = arrogant
+			}
+			modifier = {	# Weight down for stress.
+				add = -30
+				has_trait = ambitious
+			}
+			modifier = {	# Weight down for stress.
+				add = -30
+				has_trait = stubborn
+			}
+			modifier = {	# Weight down for stress.
+				add = -30
+				has_trait = vengeful
+			}
+		}
+	}
+
+	# Then we'll banish these Nords to the sea.
+	option = {
+		name = cdol_adventurers.0007.d
+
+		# Opt-out.
+		custom_tooltip = cdol_adventurers.0007.d.tt
+
+		# No stress impact for the opt-out.
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_energy = -0.25
+				ai_vengefulness = -0.25
+			}
+		}
+	}
+}
+
+# Support a succubus adventurer?
+cdol_adventurers.0008 = {
+	type = character_event
+	content_source = dlc_CDOL
+	title = cdol_adventurers.0008.t
+	desc = cdol_adventurers.0008.desc
+	theme = cdol_succubus
+
+	left_portrait = root
+	right_portrait = scope:attacker
+
+	option = { # Join war - should only be available if you're publicly a succubus
+		trigger = { root = { has_trait = cdol_succubus } }
+		name = cdol_adventurers.0008.a
+		scope:war = {
+			add_attacker = root
+		}
+        if = { # Tracking for Benefactress track
+            limit = {
+                has_trait = cdol_succubus
+            }
+            random_list = {
+                5 = { 
+                    add_trait_xp = { 
+                        trait = cdol_succubus 
+                        track = cdol_fautress
+                        value = 3
+                    } 
+                }
+                70 = { 
+                    add_trait_xp = { 
+                        trait = cdol_succubus 
+                        track = cdol_fautress
+                        value = 2
+                    } 
+                }
+                25 = { 
+                    add_trait_xp = { 
+                        trait = cdol_succubus 
+                        track = cdol_fautress
+                        value = 0
+                    } 
+                }
+            }
+        }
+		ai_chance = {
+			base = 20
+		}        
+	}
+
+	option = { # Do not
+		name = cdol_adventurers.0008.b
+		ai_chance = {
+			base = 40
+		}		
+	}
+
+	option = { # Betray your fellow succ
+		name = cdol_adventurers.0008.c
+		trigger = {
+			OR = {
+				OR = { # has trait that can theoretically compel you to betray a succ
+					has_trait = ambitious
+					has_trait = cynical
+					has_trait = deceitful
+					has_trait = arbitrary
+					has_trait = callous
+					has_trait = disloyal
+				}
+				opinion = { # or hate the succ enough, for whatever reason
+					target = scope:attacker
+					value <= -30
+				}
+			}
+		}
+		scope:war = {
+			add_defender = root
+		}
+		reverse_add_opinion = {
+			target = scope:attacker
+			modifier = disappointed_opinion
+			opinion = -50
+		}
+        add_trait_xp = { 
+            trait = cdol_succubus 
+            track = cdol_fautress
+            value = -5
+        } 
+		ai_chance = {
+			base = 1
+			modifier = {
+				add = 5
+				has_trait = ambitious
+			}
+			modifier = {
+				add = 5
+				has_trait = cynical
+			}
+			modifier = {
+				add = 5
+				has_trait = deceitful
+			}
+			modifier = {
+				add = 5
+				has_trait = arbitrary
+			}
+			modifier = {
+				add = 5
+				has_trait = callous
+			}
+			modifier = {
+				add = 5
+				has_trait = disloyal
+			}
+			modifier = {
+				add = 5
+				opinion = { 
+					target = scope:attacker
+					value <= -30
+				}
+			}	
+			modifier = {
+				add = 5
+				opinion = { 
+					target = scope:attacker
+					value <= -50
+				}
+			}
+			modifier = {
+				add = 5
+				opinion = { 
+					target = scope:attacker
+					value <= -80
+				}
+			}			
+		}
+	}
+
+	option = { # Can't join war but you can put in some money
+		name = cdol_adventurers.0008.d
+		trigger = {
+			can_make_expensive_purchase_trigger = { PRICE = major_gold_value }
+		}
+		remove_short_term_gold = major_gold_value
+		scope:attacker = { add_short_term_gold = major_gold_value }
+		reverse_add_opinion = {
+			target = scope:attacker
+			modifier = happy_opinion
+			opinion = 20
+		}
+		ai_chance = {
+			base = 20
+		}		
+	}
+}
+
+# Maintenance events
+## Add succ succession to succ realm on victor to make it elect women
+cdol_adventurers.0100 = {
+	hidden = yes
+
+	immediate = {
+		scope:attacker.primary_title = {
+			add_title_law = cdol_succubus_elective_succession_law
+		}
+	}
+}

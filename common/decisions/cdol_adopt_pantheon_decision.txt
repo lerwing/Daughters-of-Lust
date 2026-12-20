@@ -1,0 +1,3235 @@
+﻿cdol_adopt_foreign_pantheon_decision = {
+	ai_check_interval = 180
+	decision_group_type = cdol_pantheon
+	picture = {
+		trigger = {
+			OR = {
+				culture = { has_cultural_pillar = heritage_frankish } 
+				AND = {
+					OR = {
+						rite = { dol_is_lilithist_faith_in_general = yes }
+						rite = { rite_has_parameter = unreformed } 
+						rite.religion = { is_in_family = rf_pagan }
+					}
+					capital_province = {
+						geographical_region = cdol_gallia_celtic_region
+					}
+				}
+			}
+		}
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_cernunnos.dds"
+	}
+	picture = {
+		trigger = {
+			OR = {
+				culture = { has_cultural_pillar = heritage_goidelic } 
+				AND = {
+					OR = {
+						rite = { dol_is_lilithist_faith_in_general = yes }
+						rite = { rite_has_parameter = unreformed } 
+						rite.religion = { is_in_family = rf_pagan }
+					}
+					capital_province = {
+						geographical_region = custom_ireland
+					}
+				}
+			}
+		}
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_sisters_eiru.dds"
+	}
+	picture = {
+		trigger = {
+			OR = {
+				culture = { has_cultural_pillar = heritage_north_germanic } 
+				culture = { has_cultural_pillar = language_norse } 
+				religion = religion:germanic_religion
+				AND = {
+					OR = {
+						rite = { dol_is_lilithist_faith_in_general = yes }
+						rite = { rite_has_parameter = unreformed } 
+						rite.religion = { is_in_family = rf_pagan }
+					}
+					capital_province = {
+						geographical_region = ghw_region_scandinavia
+					}
+				}
+			}
+		}
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_ullr_runestone.dds"
+	}
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_memento_mori.dds" 
+	}
+	desc = cdol_adopt_foreign_pantheon_decision_desc
+
+	selection_tooltip = cdol_adopt_foreign_pantheon_decision_tooltip
+
+	is_shown = {
+		is_adult = yes
+		NOT = { # 0.15 - changed the conditions slightly - now it blocks if you're "monotheistic"
+			OR = {
+				AND = { 
+					rite.religion = religion:christianity_religion
+					NOT = { rite = rite:insular_celtic }
+				}
+				rite.religion = religion:judaism_religion
+				# religion = religion:islam_religion # Islam is aniconic. - until I figure out a way to handle things otherwise
+			}
+		}
+		faith_is_aniconic_trigger = no # Rules out religion with aniconism tenets
+		has_game_rule = cdol_game_setting_vanilla
+		NAND = {
+			has_character_flag = cdol_gaelic_pantheon_enabled
+			has_character_flag = cdol_gallic_pantheon_enabled
+			has_character_flag = cdol_prittanian_pantheon_enabled
+			has_character_flag = cdol_brythonic_pantheon_enabled
+			has_character_flag = cdol_celtiberian_pantheon_enabled
+			has_character_flag = cdol_treverian_pantheon_enabled
+			has_character_flag = cdol_hellenic_pantheon_enabled
+			has_character_flag = cdol_roman_pantheon_enabled
+			has_character_flag = cdol_norse_pantheon_enabled
+			has_character_flag = cdol_slavic_west_pantheon_enabled
+			has_character_flag = cdol_slavic_east_pantheon_enabled
+			# 0.15 - add
+			has_character_flag = cdol_baltic_pantheon_enabled
+			has_character_flag = cdol_tengri_pantheon_enabled
+			has_character_flag = cdol_finnic_pantheon_enabled
+			has_character_flag = cdol_christianity_pantheon_enabled
+			has_character_flag = cdol_judaism_pantheon_enabled
+			has_character_flag = cdol_zoroastrian_pantheon_enabled
+			has_character_flag = cdol_jain_pantheon_enabled
+			has_character_flag = cdol_hindu_pantheon_enabled
+			has_character_flag = cdol_theravada_pantheon_enabled
+			has_character_flag = cdol_mahayana_pantheon_enabled
+			has_character_flag = cdol_vajrayana_pantheon_enabled
+			has_character_flag = cdol_kushite_pantheon_enabled
+			has_character_flag = cdol_yoruba_pantheon_enabled
+			has_character_flag = cdol_egyptian_pantheon_enabled
+			has_character_flag = cdol_chinese_pantheon_enabled
+			has_character_flag = cdol_japanese_pantheon_enabled
+			has_character_flag = cdol_arabic_pantheon_enabled
+		}
+	}	
+
+	is_valid = {
+		trigger_if = {
+			limit = {
+				has_trait = theologian
+			}	
+			piety_level >= 3
+		}
+		trigger_else = {
+			piety_level >= 4
+		}
+	}
+
+   widget = {
+    	gui = "decision_view_widget_narrow_multichoice_with_effects"
+		controller = decision_option_list_controller
+		show_from_start = yes   	
+		decision_to_second_step_button = "cdol_celtic_personal_pantheon_decision_confirm" 
+
+		item = {
+			is_shown = {
+				
+			}
+			is_valid = {
+				NOT = { has_character_flag = cdol_gaelic_pantheon_enabled }
+				OR = {
+					rite = rite:insular_celtic
+					rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+				}
+				NOT = { religion = religion:jainism_religion }
+				NOT = { religion = religion:buddhism_religion }
+				trigger_if = {
+					limit = { is_landed = yes }
+					custom_tooltip = {
+						text = cdol_gaelic_pantheon_req
+						OR = {
+							capital_province = {
+								geographical_region = custom_ireland
+							}	
+							any_sub_realm_county = {
+								title_province = {
+									geographical_region = custom_ireland
+								}
+								culture = { has_cultural_pillar = heritage_goidelic } 
+							}				
+						}
+					}
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+					}
+					custom_tooltip = {	
+						text = cdol_gaelic_pantheon_landless_req
+						OR = {
+							domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_goidelic } 
+							domicile.domicile_location.county ?= {
+								title_province = {
+									geographical_region = custom_ireland
+								}
+							}
+						}
+					}
+				}
+			}
+			value = adopt_gaelic_pantheon
+			current_description = cdol_gaelic_pantheon_adopt
+			localization = cdol_gaelic_pantheon_adopt
+			icon = "gfx/interface/icons/faith/cdol_triqueta_green.dds"
+		}
+
+		item = {
+			is_shown = {
+				
+			}
+			is_valid = {
+				NOT = { has_character_flag = cdol_gallic_pantheon_enabled }
+				OR = {
+					rite = rite:insular_celtic
+					rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+				}
+				NOT = { religion = religion:jainism_religion }
+				NOT = { religion = religion:buddhism_religion }
+				trigger_if = {
+					limit = { is_landed = yes }
+					custom_tooltip = {
+						text = cdol_gallic_pantheon_req
+						OR = {
+							capital_province = {
+								geographical_region = cdol_gallia_celtic_region
+							}	
+							any_sub_realm_county = {
+								title_province = {
+									geographical_region = cdol_gallia_celtic_region
+								}
+								culture = { has_cultural_pillar = heritage_frankish } 
+							}				
+						}
+					}
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+					}	
+					custom_tooltip = {
+						text = cdol_gallic_pantheon_landless_req
+						OR = {
+							domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_frankish } 
+							domicile.domicile_location.county ?= {
+								title_province = {
+									geographical_region = cdol_gallia_celtic_region
+								}
+							}
+						}
+					}
+				}
+			}
+			value = adopt_gallic_pantheon
+			current_description = cdol_gallic_pantheon_adopt
+			localization = cdol_gallic_pantheon_adopt
+			icon = "gfx/interface/icons/faith/cdol_triskelion_gaul.dds"
+		}
+
+		item = {
+			is_shown = {
+				
+			}
+			is_valid = {
+				NOT = { has_character_flag = cdol_prittanian_pantheon_enabled }
+				OR = {
+					rite = rite:insular_celtic
+					rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+				}
+				NOT = { religion = religion:jainism_religion }
+				NOT = { religion = religion:buddhism_religion }
+				trigger_if = {
+					limit = { is_landed = yes }
+					custom_tooltip = {
+						text = cdol_pretani_pantheon_req
+						OR = {
+							capital_province = {
+								geographical_region = custom_england
+							}	
+							any_sub_realm_county = {
+								title_province = {
+									geographical_region = custom_england
+								}
+								#culture = { has_cultural_pillar = heritage_brythonic } 
+							}				
+						}
+					}
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+					}	
+					custom_tooltip = {
+						text = cdol_pretani_pantheon_landless_req
+					#OR = {
+						#domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_brythonic } 
+						domicile.domicile_location.county ?= {
+							title_province = {
+								geographical_region = custom_england
+							}
+						}
+					}
+					#}
+				}
+			}
+			value = adopt_prittanian_pantheon
+			current_description = cdol_prittanian_pantheon_adopt
+			localization = cdol_prittanian_pantheon_adopt
+			icon = "gfx/interface/icons/faith/cdol_daffodil.dds"
+		}
+
+		item = {
+			is_shown = {
+				
+			}
+			is_valid = {
+				NOT = { has_character_flag = cdol_brythonic_pantheon_enabled }
+				OR = {
+					rite = rite:insular_celtic
+					rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+				}
+				NOT = { religion = religion:jainism_religion }
+				NOT = { religion = religion:buddhism_religion }
+				trigger_if = {
+					limit = { is_landed = yes }
+					custom_tooltip = {
+						text = cdol_brythonic_pantheon_req
+						OR = {
+							capital_province = {
+								geographical_region = custom_wales
+							}	
+							any_sub_realm_county = {
+								title_province = {
+									geographical_region = custom_wales
+								}
+								culture = { has_cultural_pillar = heritage_brythonic } 
+							}				
+						}
+					}
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+					}	
+					custom_tooltip = {
+						text = cdol_brythonic_pantheon_landless_req
+						OR = {
+							domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_brythonic } 
+							domicile.domicile_location.county ?= {
+								title_province = {
+									geographical_region = custom_wales
+								}
+							}
+						}
+					}
+				}
+			}
+			value = adopt_brythonic_pantheon
+			current_description = cdol_brythonic_pantheon_adopt
+			localization = cdol_brythonic_pantheon_adopt
+			icon = "gfx/interface/icons/faith/cdol_daffodil.dds"
+		}
+
+		item = {
+			is_shown = {
+				
+			}
+			is_valid = {
+				NOT = { has_character_flag = cdol_celtiberian_pantheon_enabled }
+				OR = {
+					rite = rite:insular_celtic
+					rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+				}
+				NOT = { religion = religion:jainism_religion }
+				NOT = { religion = religion:buddhism_religion }
+				trigger_if = {
+					limit = { is_landed = yes }
+					custom_tooltip = {
+						text = cdol_celtiberian_pantheon_req
+						OR = {
+							capital_province = {
+								duchy = title:d_galicia
+							}	
+							any_sub_realm_county = {
+								title_province = {
+									duchy = title:d_galicia
+								}
+								culture = culture:galician
+							}				
+						}
+					}
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+					}	
+					custom_tooltip = {
+						text = cdol_celtiberian_pantheon_landless_req
+						OR = {
+							domicile.domicile_location.county.culture = culture:galician
+							domicile.domicile_location.county ?= {
+								title_province = {
+									duchy = title:d_galicia
+								}
+							}
+						}
+					}
+				}
+			}
+			value = adopt_celtiberian_pantheon
+			current_description = cdol_celtiberian_pantheon_adopt
+			localization = cdol_celtiberian_pantheon_adopt
+			icon = "gfx/interface/icons/faith/cdol_celtiberian_fibula.dds"
+		}
+
+		item = {
+			is_shown = {
+				
+			}
+			is_valid = {
+				NOT = { has_character_flag = cdol_treverian_pantheon_enabled }
+				OR = {
+					rite = rite:insular_celtic
+					rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+				}
+				NOT = { religion = religion:jainism_religion }
+				NOT = { religion = religion:buddhism_religion }
+				trigger_if = {
+					limit = { is_landed = yes }
+					custom_tooltip = {
+						text = cdol_treverian_pantheon_req
+						OR = {
+							capital_province = {
+								geographical_region = cdol_germania_celtic_region
+							}	
+							any_sub_realm_county = {
+								title_province = {
+									geographical_region = cdol_germania_celtic_region
+								}
+								#culture = { has_cultural_pillar = heritage_brythonic } 
+							}				
+						}
+					}
+					completely_controls = title:c_trier
+					completely_controls = title:c_zeeland
+					completely_controls = title:c_bern
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+					}	
+					custom_tooltip = {
+						text = cdol_treverian_pantheon_landless_req
+						#domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_brythonic } 
+						domicile.domicile_location.county ?= {
+							title_province = {
+								geographical_region = cdol_germania_celtic_region
+							}
+						}
+					}
+				}
+			}
+			value = adopt_treverian_pantheon
+			current_description = cdol_treverian_pantheon_adopt
+			localization = cdol_treverian_pantheon_adopt
+			icon = "gfx/interface/icons/faith/cdol_boar_pink.dds"
+		}
+
+		item = {
+			is_shown = {
+				
+			}
+			is_valid = {
+				NOT = { has_character_flag = cdol_hellenic_pantheon_enabled }
+				OR = {
+				rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+				}
+				NOT = { religion = religion:jainism_religion }
+				NOT = { religion = religion:buddhism_religion }
+				trigger_if = {
+					limit = { is_landed = yes }
+					custom_tooltip = {
+						text = cdol_hellenic_pantheon_req
+						OR = {
+							capital_province = {
+								OR = {
+									geographical_region = ghw_region_greece
+									geographical_region = ghw_region_thessalonika
+									geographical_region = custom_k_epirus
+								}
+							}	
+							any_sub_realm_county = {
+								title_province = {
+									OR = {
+										geographical_region = ghw_region_greece
+										geographical_region = ghw_region_thessalonika
+										geographical_region = custom_k_epirus
+									}
+								}
+								OR = {
+									culture = culture:greek
+									culture = { has_cultural_pillar = heritage_ancient_greek }
+								}
+							}			
+						}
+					}
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+					}	
+					custom_tooltip = {
+						text = cdol_hellenic_pantheon_landless_req
+						OR = {
+							domicile.domicile_location.county.culture = culture:greek 
+							domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_ancient_greek }
+							domicile.domicile_location.county ?= {
+								title_province = {
+									OR = {
+										geographical_region = ghw_region_greece
+										geographical_region = ghw_region_thessalonika
+										geographical_region = custom_k_epirus
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			value = adopt_hellenic_pantheon
+			current_description = cdol_hellenic_pantheon_adopt
+			localization = cdol_hellenic_pantheon_adopt
+			icon = "gfx/interface/icons/faith/cdol_parthenon.dds"
+		}
+
+		item = {
+			is_shown = {
+				
+			}
+			is_valid = {
+				NOT = { has_character_flag = cdol_roman_pantheon_enabled }
+				OR = {
+				rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+				}
+				NOT = { religion = religion:jainism_religion }
+				NOT = { religion = religion:buddhism_religion }
+				trigger_if = {
+					limit = { is_landed = yes }
+					custom_tooltip = {
+						text = cdol_roman_pantheon_req
+						OR = {
+							capital_province = {
+								geographical_region = world_europe_south_italy
+							}	
+							any_sub_realm_county = {
+								title_province = {
+									geographical_region = world_europe_south_italy
+								}
+								OR = {
+									culture = { has_cultural_pillar = heritage_latin }
+									culture = { has_cultural_pillar = language_latin }
+								}
+							}			
+						}
+					}
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+					}	
+					custom_tooltip = {
+						text = cdol_roman_pantheon_landless_req
+						OR = {
+							domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_latin }
+							domicile.domicile_location.county.culture = { has_cultural_pillar = language_latin }
+							domicile.domicile_location.county ?= {
+								title_province = {
+									geographical_region = world_europe_south_italy
+								}
+							}
+						}
+					}
+				}
+			}
+			value = adopt_roman_pantheon
+			current_description = cdol_roman_pantheon_adopt
+			localization = cdol_roman_pantheon_adopt
+			icon = "gfx/interface/icons/faith/cdol_purple_laurel.dds"
+		}
+
+		item = {
+			is_shown = {
+				
+			}
+			is_valid = {
+				NOT = { has_character_flag = cdol_norse_pantheon_enabled }
+				OR = {
+				rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+					religion = religion:germanic_religion
+				}
+				NOT = { religion = religion:jainism_religion }
+				NOT = { religion = religion:buddhism_religion }
+				trigger_if = {
+					limit = { is_landed = yes }
+					custom_tooltip = {
+						text = cdol_norse_pantheon_req
+						OR = {
+							capital_province = {
+								OR = { 
+									geographical_region = ghw_region_scandinavia
+									geographical_region = dlc_fp1_region_western_adventure_targets_iceland_isles
+								}
+							}	
+							any_sub_realm_county = {
+								title_province = {
+									OR = { 
+										geographical_region = ghw_region_scandinavia
+										geographical_region = dlc_fp1_region_western_adventure_targets_iceland_isles
+									}
+								}
+								OR = {
+									culture = { has_cultural_pillar = heritage_north_germanic }
+									culture = { has_cultural_pillar = language_norse }
+								}
+							}			
+						}
+					}
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+					}	
+					custom_tooltip = {
+						text = cdol_norse_pantheon_landless_req
+						OR = {
+							domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_north_germanic }
+							domicile.domicile_location.county.culture = { has_cultural_pillar = language_norse }
+							domicile.domicile_location.county ?= {
+								title_province = {
+									OR = { 
+										geographical_region = ghw_region_scandinavia
+										geographical_region = dlc_fp1_region_western_adventure_targets_iceland_isles
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			value = adopt_norse_pantheon
+			current_description = cdol_norse_pantheon_adopt
+			localization = cdol_norse_pantheon_adopt
+			icon = "gfx/interface/icons/faith/cdol_norse_eagle.dds"
+		}	
+
+		item = {
+			is_shown = {
+				
+			}
+			is_valid = {
+				NOT = { has_character_flag = cdol_slavic_west_pantheon_enabled }
+				OR = {
+				rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+					religion = religion:slavic_religion
+				}
+				NOT = { religion = religion:jainism_religion }
+				NOT = { religion = religion:buddhism_religion }
+				trigger_if = {
+					limit = { is_landed = yes }
+					custom_tooltip = {
+						text = cdol_slavic_west_pantheon_req
+						OR = {
+							capital_province = {
+								geographical_region = custom_west_slavia
+							}	
+							any_sub_realm_county = {
+								title_province = {
+									geographical_region = custom_west_slavia
+								}
+								culture = { has_cultural_pillar = heritage_west_slavic }
+							}			
+						}
+					}
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+					}	
+					custom_tooltip = {
+						text = cdol_slavic_west_pantheon_landless_req
+						OR = {
+							domicile.domicile_location.county.culture = { 
+								has_cultural_pillar = heritage_west_slavic
+							}
+							domicile.domicile_location.county ?= {
+								title_province = {
+									geographical_region = custom_west_slavia
+								}
+							}
+						}
+					}
+				}
+			}
+			value = adopt_slavic_west_pantheon
+			current_description = cdol_slavic_west_pantheon_adopt
+			localization = cdol_slavic_west_pantheon_adopt
+			icon = "gfx/interface/icons/faith/cdol_gromoviti_znaci_west.dds"
+		}
+		item = {
+			is_shown = {
+				
+			}
+			is_valid = {
+				NOT = { has_character_flag = cdol_slavic_east_pantheon_enabled }
+				OR = {
+				rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+					religion = religion:slavic_religion
+				}
+				NOT = { religion = religion:jainism_religion }
+				NOT = { religion = religion:buddhism_religion }
+				trigger_if = {
+					limit = { is_landed = yes }
+					custom_tooltip = {
+						text = cdol_slavic_east_pantheon_req
+						OR = {
+							capital_province = {
+								OR = {
+									geographical_region = custom_south_slavia
+									geographical_region = ghw_region_russia
+								}
+							}	
+							any_sub_realm_county = {
+								title_province = {
+									OR = {
+										geographical_region = custom_south_slavia
+										geographical_region = ghw_region_russia
+									}
+								}
+								culture = {
+									OR = {
+										has_cultural_pillar = heritage_south_slavic
+										has_cultural_pillar = heritage_east_slavic
+									}		
+								}
+							}			
+						}
+					}
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+					}	
+					custom_tooltip = {
+						text = cdol_slavic_east_pantheon_landless_req
+						OR = {
+							domicile.domicile_location.county.culture = { 
+								OR = {
+									has_cultural_pillar = heritage_south_slavic
+									has_cultural_pillar = heritage_east_slavic
+								}								
+							}
+							domicile.domicile_location.county ?= {
+								title_province = {
+									OR = {
+										geographical_region = custom_south_slavia
+										geographical_region = ghw_region_russia
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			value = adopt_slavic_east_pantheon
+			current_description = cdol_slavic_east_pantheon_adopt
+			localization = cdol_slavic_east_pantheon_adopt
+			icon = "gfx/interface/icons/faith/cdol_gromoviti_znaci_eastsouth.dds"
+		}	
+
+		item = {
+			is_shown = {
+				
+			}
+			is_valid = {
+				NOT = { has_character_flag = cdol_baltic_pantheon_enabled }
+				OR = {
+				rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+				}
+				NOT = { religion = religion:jainism_religion }
+				NOT = { religion = religion:buddhism_religion }
+				trigger_if = {
+					limit = { is_landed = yes }
+					custom_tooltip = {
+						text = cdol_baltic_pantheon_req
+						OR = {
+							capital_province = {
+								geographical_region = ghw_region_baltic
+							}	
+							any_sub_realm_county = {
+								title_province = {
+									geographical_region = ghw_region_baltic
+								}
+								OR = {
+									culture = { has_cultural_pillar = heritage_baltic }
+									culture = { has_cultural_pillar = language_baltic }
+								}
+							}			
+						}
+					}
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+					}	
+					custom_tooltip = {
+						text = cdol_baltic_pantheon_landless_req
+						OR = {
+							domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_baltic }
+							domicile.domicile_location.county.culture = { has_cultural_pillar = language_baltic }
+							domicile.domicile_location.county ?= {
+								title_province = {
+									geographical_region = ghw_region_baltic
+								}
+							}
+						}
+					}
+				}
+			}
+			value = adopt_baltic_pantheon
+			current_description = cdol_baltic_pantheon_adopt
+			localization = cdol_baltic_pantheon_adopt
+			icon = "gfx/interface/icons/faith/cdol_baltic_world_tree.dds"
+		}
+
+		item = {
+			is_shown = {
+				
+			}
+			is_valid = {
+				NOT = { has_character_flag = cdol_tengri_pantheon_enabled }
+				OR = {
+				rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+				}
+				NOT = { religion = religion:jainism_religion }
+				NOT = { religion = religion:buddhism_religion }
+				trigger_if = {
+					limit = { is_landed = yes }
+					custom_tooltip = {
+						text = cdol_tengri_pantheon_req
+						OR = {
+							capital_province = {
+								geographical_region = world_steppe
+							}	
+							any_sub_realm_county = {
+								title_province = {
+									geographical_region = world_steppe
+								}
+								OR = {
+									culture = { has_cultural_pillar = heritage_turkic }
+									culture = { has_cultural_pillar = heritage_mongolic }
+								}
+							}			
+						}
+					}
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+					}	
+					custom_tooltip = {
+						text = cdol_tengri_pantheon_landless_req
+						OR = {
+							domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_turkic }
+							domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_mongolic }
+							domicile.domicile_location.county ?= {
+								title_province = {
+									geographical_region = world_steppe
+								}
+							}
+						}
+					}
+				}
+			}
+			value = adopt_tengri_pantheon
+			current_description = cdol_tengri_pantheon_adopt
+			localization = cdol_tengri_pantheon_adopt
+			icon = "gfx/interface/icons/faith/cdol_tengri_shangrak.dds"
+		}	
+
+		item = {
+			is_shown = {
+				
+			}
+			is_valid = {
+				NOT = { has_character_flag = cdol_finnic_pantheon_enabled }
+				OR = {
+				rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+				}
+				NOT = { religion = religion:jainism_religion }
+				NOT = { religion = religion:buddhism_religion }
+				trigger_if = {
+					limit = { is_landed = yes }
+					custom_tooltip = {
+						text = cdol_finnic_pantheon_req
+						OR = {
+							capital_province = {
+								geographical_region = ghw_region_finland_&_estonia
+							}	
+							any_sub_realm_county = {
+								title_province = {
+									geographical_region = ghw_region_finland_&_estonia
+								}
+								OR = {
+									culture = { has_cultural_pillar = heritage_balto_finnic }
+									culture = { has_cultural_pillar = heritage_ugro_permian }
+								}
+							}			
+						}
+					}
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+					}	
+					custom_tooltip = {
+						text = cdol_finnic_pantheon_landless_req
+						OR = {
+							domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_balto_finnic }
+							domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_ugro_permian }
+							domicile.domicile_location.county ?= {
+								title_province = {
+									geographical_region = ghw_region_finland_&_estonia
+								}
+							}
+						}
+					}
+				}
+			}
+			value = adopt_finnic_pantheon
+			current_description = cdol_finnic_pantheon_adopt
+			localization = cdol_finnic_pantheon_adopt
+			icon = "gfx/interface/icons/faith/cdol_finnic_elk.dds"
+		}	
+
+		item = {
+			is_shown = {
+				
+			}
+			is_valid = {
+				NOT = { has_character_flag = cdol_christianity_pantheon_enabled }
+				OR = {
+				rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+				}
+				NOT = { religion = religion:jainism_religion }
+				NOT = { religion = religion:buddhism_religion }
+				trigger_if = {
+					limit = { is_landed = yes }
+					custom_tooltip = {
+						text = cdol_christianity_pantheon_req
+						OR = {
+							capital_province = {
+								rite.religion = religion:christianity_religion
+							}	
+							any_sub_realm_county = {
+								rite.religion = religion:christianity_religion
+							}			
+						}
+					}
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+					}	
+					custom_tooltip = {
+						text = cdol_christianity_pantheon_landless_req
+						domicile.domicile_location.county.rite = { religion = religion:christianity_religion }
+					}
+				}
+			}
+			value = adopt_christianity_pantheon
+			current_description = cdol_christianity_pantheon_adopt
+			localization = cdol_christianity_pantheon_adopt
+			icon = "gfx/interface/icons/faith/custom_faith_chi_rho.dds"
+		}	
+
+		item = {
+			is_shown = {
+				
+			}
+			is_valid = {
+				NOT = { has_character_flag = cdol_judaism_pantheon_enabled }
+				OR = {
+				rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+				}
+				NOT = { religion = religion:jainism_religion }
+				NOT = { religion = religion:buddhism_religion }
+				trigger_if = {
+					limit = { is_landed = yes }
+					custom_tooltip = {
+						text = cdol_judaism_pantheon_req
+						OR = {
+							capital_province = {
+								rite.religion = religion:judaism_religion
+							}	
+							any_sub_realm_county = {
+								rite.religion = religion:judaism_religion
+							}			
+						}
+					}
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+					}	
+					custom_tooltip = {
+						text = cdol_judaism_pantheon_landless_req
+						domicile.domicile_location.county.rite = { religion = religion:judaism_religion }
+					}
+				}
+			}
+			value = adopt_judaism_pantheon
+			current_description = cdol_judaism_pantheon_adopt
+			localization = cdol_judaism_pantheon_adopt
+			icon = "gfx/interface/icons/faith/dol_custom_menorah.dds"
+		}	
+
+		item = {
+			is_shown = {
+				
+			}
+			is_valid = {
+				NOT = { has_character_flag = cdol_zoroastrian_pantheon_enabled }
+				OR = {
+				rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+				}
+				NOT = { religion = religion:jainism_religion }
+				NOT = { religion = religion:buddhism_religion }
+				trigger_if = {
+					limit = { is_landed = yes }
+					custom_tooltip = {
+						text = cdol_zoroastrian_pantheon_req
+						OR = {
+							capital_province = {
+								rite.religion = religion:zoroastrianism_religion
+							}	
+							any_sub_realm_county = {
+								rite.religion = religion:zoroastrianism_religion
+							}			
+						}
+					}
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+					}	
+					custom_tooltip = {
+						text = cdol_zoroastrian_pantheon_landless_req
+						domicile.domicile_location.county.rite = { religion = religion:zoroastrianism_religion }
+					}
+				}
+			}
+			value = adopt_zoroastrian_pantheon
+			current_description = cdol_zoroastrian_pantheon_adopt
+			localization = cdol_zoroastrian_pantheon_adopt
+			icon = "gfx/interface/icons/faith/zoroastrian_icon.dds"
+		}		
+
+		item = {
+			is_shown = {
+				
+			}
+			is_valid = {
+				NOT = { has_character_flag = cdol_jain_pantheon_enabled }
+				OR = {
+				rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+				}
+				trigger_if = {
+					limit = { is_landed = yes }
+					custom_tooltip = {
+						text = cdol_jain_pantheon_req
+						OR = {
+							capital_province = {
+								rite.religion = religion:jainism_religion
+							}	
+							any_sub_realm_county = {
+								rite.religion = religion:jainism_religion
+							}			
+						}
+					}
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+					}	
+					custom_tooltip = {
+						text = cdol_jain_pantheon_landless_req
+						domicile.domicile_location.county.rite = { religion = religion:jainism_religion }
+					}
+				}
+			}
+			value = adopt_jain_pantheon
+			current_description = cdol_jain_pantheon_adopt
+			localization = cdol_jain_pantheon_adopt
+			icon = "gfx/interface/icons/faith/dol_jain_icon.dds"
+		}		
+		item = {
+			is_shown = {
+				
+			}
+			is_valid = {
+				NOT = { has_character_flag = cdol_hindu_pantheon_enabled }
+				OR = {
+				rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+				}
+				trigger_if = {
+					limit = { is_landed = yes }
+					custom_tooltip = {
+						text = cdol_hindu_pantheon_req
+						OR = {
+							capital_province = {
+								rite.religion = religion:hinduism_religion
+							}	
+							any_sub_realm_county = {
+								rite.religion = religion:hinduism_religion
+							}			
+						}
+					}
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+					}	
+					custom_tooltip = {
+						text = cdol_hindu_pantheon_landless_req
+						domicile.domicile_location.county.rite = { religion = religion:hinduism_religion }
+					}
+				}
+			}
+			value = adopt_hindu_pantheon
+			current_description = cdol_hindu_pantheon_adopt
+			localization = cdol_hindu_pantheon_adopt
+			icon = "gfx/interface/icons/faith/dol_hinduism_om.dds"
+		}
+		item = {
+			is_shown = {
+				
+			}
+			is_valid = {
+				NOT = { has_character_flag = cdol_theravada_pantheon_enabled }
+				OR = {
+				rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+				}
+				trigger_if = {
+					limit = { is_landed = yes }
+					custom_tooltip = {
+						text = cdol_theravada_pantheon_req
+						OR = {
+							capital_province = {
+								rite = rite:theravada
+							}	
+							any_sub_realm_county = {
+								rite = rite:theravada
+							}			
+						}
+					}
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+					}	
+					custom_tooltip = {
+						text = cdol_theravada_pantheon_landless_req
+						domicile.domicile_location.county.rite = rite:theravada
+					}
+				}
+			}
+			value = adopt_theravada_pantheon
+			current_description = cdol_theravada_pantheon_adopt
+			localization = cdol_theravada_pantheon_adopt
+			icon = "gfx/interface/icons/faith/cdol_theravada.dds"
+		}
+		item = {
+			is_shown = {
+				
+			}
+			is_valid = {
+				NOT = { has_character_flag = cdol_mahayana_pantheon_enabled }
+				OR = {
+				rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+				}
+				trigger_if = {
+					limit = { is_landed = yes }
+					custom_tooltip = {
+						text = cdol_mahayana_pantheon_req
+						OR = {
+							capital_province = {
+								rite.religion = religion:buddhism_religion
+								NOT = { rite = rite:theravada }
+							}	
+							any_sub_realm_county = {
+								rite.religion = religion:buddhism_religion
+								NOT = { rite = rite:theravada }
+							}			
+						}
+					}
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+					}	
+					custom_tooltip = {
+						text = cdol_mahayana_pantheon_landless_req
+						domicile.domicile_location.county.rite = { 
+							religion = religion:buddhism_religion
+							NOT = { this = rite:theravada } 
+						}
+					}
+				}
+			}
+			value = adopt_mahayana_pantheon
+			current_description = cdol_mahayana_pantheon_adopt
+			localization = cdol_mahayana_pantheon_adopt
+			icon = "gfx/interface/icons/faith/cdol_mahayana.dds"
+		}		
+		item = {
+			is_shown = {
+				
+			}
+			is_valid = {
+				NOT = { has_character_flag = cdol_vajrayana_pantheon_enabled }
+				OR = {
+				rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+				}
+				trigger_if = {
+					limit = { is_landed = yes }
+					custom_tooltip = {
+						text = cdol_vajrayana_pantheon_req
+						OR = {
+							capital_province = {
+								rite.religion = religion:buddhism_religion
+								NOT = { rite = rite:theravada }
+								rite = { rite_has_tenet = tenet_esotericism }
+							}	
+							any_sub_realm_county = {
+								rite.religion = religion:buddhism_religion
+								NOT = { rite = rite:theravada }
+								rite = { rite_has_tenet = tenet_esotericism }
+							}			
+						}
+					}
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+					}	
+					custom_tooltip = {
+						text = cdol_vajrayana_pantheon_landless_req
+						domicile.domicile_location.county.rite = { 
+							religion = religion:buddhism_religion
+							NOT = { this = rite:theravada } 
+							rite_has_tenet = tenet_esotericism
+						}
+					}
+				}
+			}
+			value = adopt_vajrayana_pantheon
+			current_description = cdol_vajrayana_pantheon_adopt
+			localization = cdol_vajrayana_pantheon_adopt
+			icon = "gfx/interface/icons/faith/cdol_vajrayana.dds"
+		}		
+		item = {
+			is_shown = {
+				
+			}
+			is_valid = {
+				NOT = { has_character_flag = cdol_kushite_pantheon_enabled }
+				OR = {
+				rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+				}
+				trigger_if = {
+					limit = { is_landed = yes }
+					custom_tooltip = {
+						text = cdol_kushite_pantheon_req
+						OR = {
+							capital_province = {
+								rite.religion = religion:kushitism_religion
+								culture = { has_cultural_pillar = language_sudanic }
+							}	
+							any_sub_realm_county = {
+								rite.religion = religion:kushitism_religion
+								culture = { has_cultural_pillar = language_sudanic }
+							}			
+							any_sub_realm_county = { title_province = { geographical_region = cdol_nubia_area } }
+						}
+					}
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+					}	
+					custom_tooltip = {
+						text = cdol_kushite_pantheon_landless_req
+						domicile.domicile_location.county ?= { 
+							OR = {
+								culture = { has_cultural_pillar = language_sudanic }
+								rite.religion = religion:kushitism_religion
+								title_province = {
+									geographical_region = cdol_nubia_area
+								}
+							}
+						}
+					}
+				}
+			}
+			value = adopt_kushite_pantheon
+			current_description = cdol_kushite_pantheon_adopt
+			localization = cdol_kushite_pantheon_adopt
+			icon = "gfx/interface/icons/faith/cdol_kushitism_dog.dds"
+		}		
+		item = {
+			is_shown = {
+				
+			}
+			is_valid = {
+				NOT = { has_character_flag = cdol_yoruba_pantheon_enabled }
+				OR = {
+				rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+				}
+				trigger_if = {
+					limit = { is_landed = yes }
+					custom_tooltip = {
+						text = cdol_yoruba_pantheon_req
+						OR = {
+							capital_province = {
+								culture = { has_cultural_pillar = heritage_yoruba } 
+								culture = { has_cultural_pillar = language_yoruba }
+								religion = religion:west_african_orisha_religion
+							}	
+							any_sub_realm_county = {
+								culture = { has_cultural_pillar = heritage_yoruba } 
+								culture = { has_cultural_pillar = language_yoruba }
+								religion = religion:west_african_orisha_religion
+							}			
+							any_sub_realm_county = { title_province = { geographical_region = cdol_yoruba_area } }
+						}
+					}
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+					}	
+					custom_tooltip = {
+						text = cdol_yoruba_pantheon_landless_req
+						domicile.domicile_location.county ?= { 
+							OR = {
+								culture = { has_cultural_pillar = heritage_yoruba } 
+								culture = { has_cultural_pillar = language_yoruba }
+								rite.religion = religion:west_african_orisha_religion
+								title_province = {
+									geographical_region = cdol_yoruba_area
+								}
+							}
+						}
+					}
+				}
+			}
+			value = adopt_yoruba_pantheon
+			current_description = cdol_yoruba_pantheon_adopt
+			localization = cdol_yoruba_pantheon_adopt
+			icon = "gfx/interface/icons/faith/cdol_yoruba.dds"
+		}		
+		item = {
+			is_shown = {
+				
+			}
+			is_valid = {
+				NOT = { has_character_flag = cdol_egyptian_pantheon_enabled }
+				OR = {
+				rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+				}
+				trigger_if = {
+					limit = { is_landed = yes }
+					custom_tooltip = {
+						text = cdol_egyptian_pantheon_req
+						OR = {
+							capital_province = {
+								OR = {
+									culture = { has_cultural_pillar = heritage_egyptian }
+									culture = { has_cultural_pillar = language_egyptian }
+									geographical_region = ghw_region_egypt_et_al
+								}
+							}	
+							any_sub_realm_county = {
+								OR = {
+									culture = { has_cultural_pillar = heritage_egyptian }
+									culture = { has_cultural_pillar = language_egyptian }
+									title_province = { geographical_region = ghw_region_egypt_et_al }
+								}
+							}
+						}
+					}
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+					}	
+					custom_tooltip = {
+						text = cdol_egyptian_pantheon_landless_req
+						domicile.domicile_location.county ?= { 
+							OR = {
+								culture = { has_cultural_pillar = heritage_egyptian }
+								culture = { has_cultural_pillar = language_egyptian }
+								title_province = {
+									geographical_region = ghw_region_egypt_et_al
+								}
+							}
+						}
+					}
+				}
+			}
+			value = adopt_egyptian_pantheon
+			current_description = cdol_egyptian_pantheon_adopt
+			localization = cdol_egyptian_pantheon_adopt
+			icon = "gfx/interface/icons/faith/cdol_ankh.dds"
+		}		
+		item = {
+			is_shown = {
+				
+			}
+			is_valid = {
+				NOT = { has_character_flag = cdol_chinese_pantheon_enabled }
+				OR = {
+				rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+					rite.religion = religion:taoism_religion
+					rite.religion = { is_in_family = rf_eastern }
+					rite.religion = religion:confucianism_religion
+					# Other sinitic religions, if any
+					rite.religion = { is_in_family = rf_sinitic }
+				}
+				trigger_if = {
+					limit = { is_landed = yes }
+					custom_tooltip = {
+						text = cdol_chinese_pantheon_req
+						OR = {
+							capital_province = {
+								OR = {
+									culture = { has_cultural_pillar = heritage_chinese } 
+									culture = { has_cultural_pillar = language_chinese }
+									rite.religion = religion:taoism_religion
+									rite.religion = religion:confucianism_religion
+									rite.religion = { is_in_family = rf_sinitic }
+									culture = { has_cultural_tradition = tradition_sinophilic }
+									# Tibet for now - include rest of China later in AUH
+									geographical_region = tgp_china_tributary_region
+								}
+							}	
+							any_sub_realm_county = {
+								OR = {
+									culture = { has_cultural_pillar = heritage_chinese } 
+									culture = { has_cultural_pillar = language_chinese }
+									rite.religion = religion:taoism_religion
+									rite.religion = religion:confucianism_religion
+									rite.religion = { is_in_family = rf_sinitic }
+									culture = { has_cultural_tradition = tradition_sinophilic }
+									# Tibet for now - include rest of China later in AUH
+									title_province = { geographical_region = tgp_china_tributary_region }
+								}
+							}
+						}
+					}
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+					}	
+					custom_tooltip = {
+						text = cdol_chinese_pantheon_landless_req
+						domicile.domicile_location.county ?= { 
+							OR = {
+								culture = { has_cultural_pillar = heritage_chinese } 
+								culture = { has_cultural_pillar = language_chinese }
+								rite.religion = religion:taoism_religion
+								rite.religion = religion:confucianism_religion
+								rite.religion = { is_in_family = rf_sinitic }
+								culture = { has_cultural_tradition = tradition_sinophilic }
+								title_province = {
+									# Tibet for now - include rest of China later in AUH
+									geographical_region = tgp_china_tributary_region
+								}
+							}
+						}
+					}
+				}
+			}
+			value = adopt_chinese_pantheon
+			current_description = cdol_chinese_pantheon_adopt
+			localization = cdol_chinese_pantheon_adopt
+			icon = "gfx/interface/icons/faith/cdol_chinese.dds"
+		}		
+		item = {
+			is_shown = {
+				
+			}
+			is_valid = {
+				NOT = { has_character_flag = cdol_japanese_pantheon_enabled }
+				OR = {
+				rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+					rite.religion = { is_in_family = rf_eastern }
+					culture = { has_cultural_pillar = heritage_japonic } 
+					culture = { has_cultural_pillar = language_japonic }
+					rite.religion = religion:shintoism_religion
+					# Other sinitic religions, if any
+				}
+				trigger_if = {
+					limit = { is_landed = yes }
+					custom_tooltip = {
+						text = cdol_japanese_pantheon_req
+						OR = {
+							capital_province = {
+								OR = {
+									culture = { has_cultural_pillar = heritage_japonic } 
+									culture = { has_cultural_pillar = language_japonic }
+									rite = { rite_has_parameter = unreformed } 
+									rite.religion = { is_in_family = rf_pagan }
+									rite.religion = { is_in_family = rf_eastern }
+									rite.religion = { is_in_family = rf_sinitic }
+									rite = rite:pundarika
+									rite = rite:mantrayana
+									rite = rite:sukhavati		
+									# Tibet for now - include rest of China later in AUH
+									geographical_region = world_asia_japan
+								}
+							}	
+							any_sub_realm_county = {
+								OR = {
+									culture = { has_cultural_pillar = heritage_japonic } 
+									culture = { has_cultural_pillar = language_japonic }
+									rite = { rite_has_parameter = unreformed } 
+									rite.religion = { is_in_family = rf_pagan }
+									rite.religion = { is_in_family = rf_eastern }
+									rite.religion = { is_in_family = rf_sinitic }
+									rite = rite:pundarika
+									rite = rite:mantrayana
+									rite = rite:sukhavati		
+									# Tibet for now - include rest of China later in AUH
+									title_province = { geographical_region = world_asia_japan }
+								}
+							}
+						}
+					}
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+					}	
+					custom_tooltip = {
+						text = cdol_japanese_pantheon_landless_req
+						domicile.domicile_location.county ?= { 
+							OR = {
+								culture = { has_cultural_pillar = heritage_japonic } 
+								culture = { has_cultural_pillar = language_japonic }
+								rite = { rite_has_parameter = unreformed } 
+								rite.religion = { is_in_family = rf_pagan }
+								rite.religion = { is_in_family = rf_eastern }
+								rite.religion = { is_in_family = rf_sinitic }
+								rite = rite:pundarika
+								rite = rite:mantrayana
+								rite = rite:sukhavati		
+								title_province = {
+									# Tibet for now - include rest of China later in AUH
+									geographical_region = world_asia_japan
+								}
+							}
+						}
+					}
+				}
+			}
+			value = adopt_japanese_pantheon
+			current_description = cdol_japanese_pantheon_adopt
+			localization = cdol_japanese_pantheon_adopt
+			icon = "gfx/interface/icons/faith/dol_shinto.dds"
+		}		
+		item = {
+			is_shown = {}
+			is_valid = {
+				NOT = { has_character_flag = cdol_arabic_pantheon_enabled }
+				OR = {
+					rite = { dol_is_lilithist_faith_in_general = yes }
+					rite = { rite_has_parameter = unreformed } 
+					rite.religion = { is_in_family = rf_pagan }
+					rite.religion = { is_in_family = rf_eastern }
+					culture = { has_cultural_pillar = heritage_arabic } 
+					culture = { has_cultural_pillar = language_arabic }
+					rite.religion = religion:islam_religion
+					# Other sinitic religions, if any
+				}
+				trigger_if = {
+					limit = { faith_is_aniconic_trigger = yes }
+					OR = {
+						num_sinful_traits >= 2 # especially naughty bois
+						has_trait = decadent # decadent
+						has_trait = fp3_struggle_detractor # hates the Caliph
+						has_trait = lunatic # insane
+						has_trait = eccentric # weird
+						has_trait = cynical # doesn't give no hoofs about being pious
+						has_trait = heresiarch # leads a heretical sect themselves
+						piety_level <= 0 # Already very sinful
+						AND = {
+							root != faith.religious_head # how is a caliph going to be a naughty boy?
+							# Unless your rite is already considered naughty bois by the Muslim mainstream
+							NOT = { rite = { rite_has_doctrine = muhammad_succession_zandaqa_doctrine } }
+							NOT = { rite = rite:cdol_khadimiyya }
+							NOT = { rite = rite:cdol_siddiqa }
+						}
+					}
+					NOT = { has_trait = zealous }
+				}
+				OR = { 
+					culture = { has_cultural_pillar = heritage_arabic } 
+					trigger_if = {
+						limit = { is_landless_adventurer = yes }
+						#OR = {
+							root.domicile.domicile_location.county.culture = { has_cultural_pillar = heritage_arabic }
+							
+						#}
+					}
+					trigger_if = {
+						limit = { is_landless_adventurer = yes }
+						root.domicile.domicile_location.county = {
+							title_province = {
+								OR = {
+									geographical_region = world_middle_east_jerusalem
+									geographical_region = world_middle_east_arabia
+								}
+							}
+						}
+					}
+					AND = {
+						OR = {
+							rite = { rite_has_parameter = unreformed } 
+							rite.religion = { is_in_family = rf_pagan }		
+						}
+						capital_province = {
+							OR = {
+								geographical_region = world_middle_east_jerusalem
+								geographical_region = world_middle_east_arabia
+							}
+						}
+					}
+				}
+			}
+			value = adopt_arabic_pantheon
+			current_description = cdol_arabic_pantheon_adopt
+			localization = cdol_arabic_pantheon_adopt
+			icon = "gfx/interface/icons/faith/dol_arabic_pagan.dds"
+		}
+		item = {
+			is_shown = { debug_only = yes }
+			is_valid = {
+				NAND = {
+					has_character_flag = cdol_gaelic_pantheon_enabled
+					has_character_flag = cdol_gallic_pantheon_enabled
+					has_character_flag = cdol_prittanian_pantheon_enabled
+					has_character_flag = cdol_brythonic_pantheon_enabled
+					has_character_flag = cdol_celtiberian_pantheon_enabled
+					has_character_flag = cdol_treverian_pantheon_enabled
+					has_character_flag = cdol_hellenic_pantheon_enabled
+					has_character_flag = cdol_roman_pantheon_enabled
+					has_character_flag = cdol_norse_pantheon_enabled
+					has_character_flag = cdol_slavic_west_pantheon_enabled
+					has_character_flag = cdol_slavic_east_pantheon_enabled
+					# 0.15 - add
+					has_character_flag = cdol_baltic_pantheon_enabled
+					has_character_flag = cdol_tengri_pantheon_enabled
+					has_character_flag = cdol_finnic_pantheon_enabled
+					has_character_flag = cdol_christianity_pantheon_enabled
+					has_character_flag = cdol_judaism_pantheon_enabled
+					has_character_flag = cdol_zoroastrian_pantheon_enabled
+					has_character_flag = cdol_jain_pantheon_enabled
+					has_character_flag = cdol_hindu_pantheon_enabled
+					has_character_flag = cdol_theravada_pantheon_enabled
+					has_character_flag = cdol_mahayana_pantheon_enabled
+					has_character_flag = cdol_vajrayana_pantheon_enabled
+					has_character_flag = cdol_kushite_pantheon_enabled
+					has_character_flag = cdol_yoruba_pantheon_enabled
+					has_character_flag = cdol_egyptian_pantheon_enabled
+					has_character_flag = cdol_chinese_pantheon_enabled
+					has_character_flag = cdol_japanese_pantheon_enabled
+					has_character_flag = cdol_arabic_pantheon_enabled
+				}		
+			}
+			value = adopt_all_pantheon
+			current_description = cdol_all_pantheon_adopt
+			localization = cdol_all_pantheon_adopt
+			icon = "gfx/interface/icons/faith/carnd_lilith_1.dds"
+		}
+	}
+
+	effect = {
+		switch = {
+			trigger = yes
+			scope:adopt_gaelic_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect
+					add_character_flag = cdol_gaelic_pantheon_enabled
+				}
+			}
+			scope:adopt_gallic_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect
+					add_character_flag = cdol_gallic_pantheon_enabled
+				}
+			}
+			scope:adopt_brythonic_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect
+					add_character_flag = cdol_brythonic_pantheon_enabled
+				}
+			}
+			scope:adopt_prittanian_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect
+					add_character_flag = cdol_prittanian_pantheon_enabled
+				}
+			}
+			scope:adopt_celtiberian_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect
+					add_character_flag = cdol_celtiberian_pantheon_enabled
+				}
+			}
+			scope:adopt_treverian_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect
+					add_character_flag = cdol_treverian_pantheon_enabled
+				}
+			}
+			scope:adopt_hellenic_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect
+					add_character_flag = cdol_hellenic_pantheon_enabled
+				}
+			}
+			scope:adopt_roman_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect
+					add_character_flag = cdol_roman_pantheon_enabled
+				}
+			}
+			scope:adopt_norse_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect
+					add_character_flag = cdol_norse_pantheon_enabled
+				}
+			}	
+			scope:adopt_slavic_west_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect_slavic
+					add_character_flag = cdol_slavic_west_pantheon_enabled
+				}
+			}	
+			scope:adopt_slavic_east_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect_slavic
+					add_character_flag = cdol_slavic_east_pantheon_enabled
+				}
+			}	
+			scope:adopt_baltic_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect
+					add_character_flag = cdol_baltic_pantheon_enabled
+				}
+			}		
+			scope:adopt_tengri_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect
+					add_character_flag = cdol_tengri_pantheon_enabled
+				}
+			}	
+			scope:adopt_finnic_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect
+					add_character_flag = cdol_finnic_pantheon_enabled
+				}
+			}
+			scope:adopt_christianity_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect
+					add_character_flag = cdol_christianity_pantheon_enabled
+				}
+			}
+			scope:adopt_judaism_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect
+					add_character_flag = cdol_judaism_pantheon_enabled
+				}
+			}
+			scope:adopt_zoroastrian_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect
+					add_character_flag = cdol_zoroastrian_pantheon_enabled
+				}
+			}
+			scope:adopt_jain_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect
+					add_character_flag = cdol_jain_pantheon_enabled
+				}
+			}
+			scope:adopt_hindu_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect
+					add_character_flag = cdol_hindu_pantheon_enabled
+				}
+			}
+			scope:adopt_theravada_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect
+					add_character_flag = cdol_theravada_pantheon_enabled
+				}
+			}
+			scope:adopt_mahayana_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect
+					add_character_flag = cdol_mahayana_pantheon_enabled
+				}
+			}
+			scope:adopt_vajrayana_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect
+					add_character_flag = cdol_vajrayana_pantheon_enabled
+				}
+			}
+			scope:adopt_kushite_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect
+					add_character_flag = cdol_kushite_pantheon_enabled
+				}
+			}
+			scope:adopt_yoruba_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect
+					add_character_flag = cdol_yoruba_pantheon_enabled
+				}
+			}
+			scope:adopt_egyptian_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect
+					add_character_flag = cdol_egyptian_pantheon_enabled
+				}
+			}
+			scope:adopt_chinese_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect
+					add_character_flag = cdol_chinese_pantheon_enabled
+				}
+			}
+			scope:adopt_japanese_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect
+					add_character_flag = cdol_japanese_pantheon_enabled
+				}
+			}
+			scope:adopt_arabic_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect
+					add_character_flag = cdol_arabic_pantheon_enabled
+				}
+			}
+			scope:adopt_all_pantheon = {
+				custom_tooltip = {
+					text = cdol_pantheon_adopt_effect
+					add_character_flag = cdol_gaelic_pantheon_enabled
+					add_character_flag = cdol_gallic_pantheon_enabled
+					add_character_flag = cdol_prittanian_pantheon_enabled
+					add_character_flag = cdol_brythonic_pantheon_enabled
+					add_character_flag = cdol_celtiberian_pantheon_enabled
+					add_character_flag = cdol_treverian_pantheon_enabled
+					add_character_flag = cdol_hellenic_pantheon_enabled
+					add_character_flag = cdol_roman_pantheon_enabled
+					add_character_flag = cdol_norse_pantheon_enabled
+					add_character_flag = cdol_slavic_west_pantheon_enabled
+					add_character_flag = cdol_slavic_east_pantheon_enabled
+					add_character_flag = cdol_baltic_pantheon_enabled
+					add_character_flag = cdol_tengri_pantheon_enabled
+					add_character_flag = cdol_finnic_pantheon_enabled
+					add_character_flag = cdol_christianity_pantheon_enabled
+					add_character_flag = cdol_judaism_pantheon_enabled
+					add_character_flag = cdol_zoroastrian_pantheon_enabled
+					add_character_flag = cdol_jain_pantheon_enabled
+					add_character_flag = cdol_hindu_pantheon_enabled
+					add_character_flag = cdol_theravada_pantheon_enabled
+					add_character_flag = cdol_mahayana_pantheon_enabled
+					add_character_flag = cdol_vajrayana_pantheon_enabled
+					add_character_flag = cdol_kushite_pantheon_enabled
+					add_character_flag = cdol_yoruba_pantheon_enabled
+					add_character_flag = cdol_egyptian_pantheon_enabled
+					add_character_flag = cdol_chinese_pantheon_enabled
+					add_character_flag = cdol_japanese_pantheon_enabled
+					add_character_flag = cdol_arabic_pantheon_enabled
+				}
+			}
+		}
+	}
+
+	cost = {
+		piety = {
+			value = 2000
+			if = {
+				limit = {
+					has_trait = theologian
+				}
+				subtract = 500
+			}
+		}
+		gold = 200
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 1
+	}
+}
+
+cdol_reignite_celtic_worship_holysite_decision = {
+	ai_check_interval = 60
+	decision_group_type = cdol_pantheon
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_sisters_eiru.dds"
+	}
+	desc = cdol_reignite_celtic_worship_holysite_decision_desc
+
+	selection_tooltip = cdol_reignite_celtic_worship_holysite_decision_tooltip
+
+	is_shown = {
+		is_adult = yes
+		# 0.15 - add mechanism for a hypothetically reformed Creitem Leannan to still grab holy sites
+		OR = {
+			rite = rite:cdol_leananic
+			rite = { rite_has_doctrine = special_doctrine_cdol_is_leananic_faith }
+		}
+	}	
+
+	is_valid = {
+		piety_level >= 3
+	}
+
+   widget = {
+    	gui = "decision_view_widget_narrow_multichoice_with_effects"
+		controller = decision_option_list_controller
+ 		decision_to_second_step_button = "CDOL_SELECT"
+		show_from_start = yes   	
+
+		item = {
+			is_shown = { always = yes }
+			is_valid = { 
+				trigger_if = {
+					limit = { is_landed = yes }
+					completely_controls = title:c_fife
+					title:c_fife.rite = rite:cdol_leananic
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+						title:c_fife.rite = rite:cdol_leananic
+						domicile.domicile_location.county ?= title:c_fife
+					}
+				}
+			}
+			value = holysite_dunino_dun
+			current_description = cdol_leananic_reactivate_holysite_dunino_dun
+			localization = cdol_leananic_reactivate_holysite_dunino_dun
+			icon = "gfx/interface/icons/faith/cdol_leananic.dds"
+		}
+
+		item = {
+			is_shown = { always = yes }
+			is_valid = { 
+				trigger_if = {
+					limit = { is_landed = yes }
+					completely_controls = title:c_tonnerrois
+					title:c_tonnerrois.rite = rite:cdol_leananic
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+						title:c_tonnerrois.rite = rite:cdol_leananic
+						domicile.domicile_location.county ?= title:c_tonnerrois
+					}
+				}
+			}
+			value = holysite_alise_sainte_reine
+			current_description = cdol_leananic_reactivate_holysite_alise_sainte_reine
+			localization = cdol_leananic_reactivate_holysite_alise_sainte_reine
+			icon = "gfx/interface/icons/faith/cdol_leananic.dds"
+		}
+
+		item = {
+			is_shown = { always = yes }
+			is_valid = { 
+				trigger_if = {
+					limit = { is_landed = yes }
+					completely_controls = title:c_frankfurt
+					title:c_frankfurt.rite = rite:cdol_leananic
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+						title:c_frankfurt.rite = rite:cdol_leananic
+						domicile.domicile_location.county ?= title:c_frankfurt
+					}
+				}
+			}
+			value = holysite_glauberg
+			current_description = cdol_leananic_reactivate_holysite_glauberg
+			localization = cdol_leananic_reactivate_holysite_glauberg
+			icon = "gfx/interface/icons/faith/cdol_leananic.dds"
+		}
+
+		item = {
+			is_shown = { always = yes }
+			is_valid = { 
+				trigger_if = {
+					limit = { is_landed = yes }
+					completely_controls = title:c_astorga
+					title:c_astorga.rite = rite:cdol_leananic
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+						title:c_astorga.rite = rite:cdol_leananic
+						domicile.domicile_location.county ?= title:c_astorga
+					}
+				}
+			}
+			value = holysite_viladonga
+			current_description = cdol_leananic_reactivate_holysite_viladonga
+			localization = cdol_leananic_reactivate_holysite_viladonga
+			icon = "gfx/interface/icons/faith/cdol_leananic.dds"
+		}
+
+		item = {
+			is_shown = { always = yes }
+			is_valid = { 
+				trigger_if = {
+					limit = { is_landed = yes }
+					completely_controls = title:c_provence
+					title:c_provence.rite = rite:cdol_leananic
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+						title:c_provence.rite = rite:cdol_leananic
+						domicile.domicile_location.county ?= title:c_provence
+					}
+				}
+			}
+			value = holysite_roquepertuse
+			current_description = cdol_leananic_reactivate_holysite_roquepertuse
+			localization = cdol_leananic_reactivate_holysite_roquepertuse
+			icon = "gfx/interface/icons/faith/cdol_leananic.dds"
+		}
+
+		item = {
+			is_shown = { always = yes }
+			is_valid = { 
+				trigger_if = {
+					limit = { is_landed = yes }
+					completely_controls = title:c_trier
+					title:c_trier.rite = rite:cdol_leananic
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+						title:c_trier.rite = rite:cdol_leananic
+						domicile.domicile_location.county ?= title:c_trier
+					}
+				}
+			}
+			value = holysite_trier
+			current_description = cdol_leananic_reactivate_holysite_trier
+			localization = cdol_leananic_reactivate_holysite_trier
+			icon = "gfx/interface/icons/faith/cdol_leananic.dds"
+		}
+	}
+
+	effect = {
+		switch = {
+			trigger = yes
+			scope:holysite_dunino_dun = {
+				faith:cdol_leananic.religion = {
+					every_faith = {
+						limit = { has_doctrine = special_doctrine_cdol_is_leananic_faith }
+						add_holy_site = holy_site:dunino_dun
+					} 
+				}
+				add_prestige = 250
+			}
+			scope:holysite_alise_sainte_reine = {
+				faith:cdol_leananic.religion = {
+					every_faith = {
+						limit = { has_doctrine = special_doctrine_cdol_is_leananic_faith }
+						add_holy_site = holy_site:alise_sainte_reine
+					} 
+				}
+				add_prestige = 250
+			}
+			scope:holysite_glauberg = {
+				faith:cdol_leananic.religion = {
+					every_faith = {
+						limit = { has_doctrine = special_doctrine_cdol_is_leananic_faith }
+						add_holy_site = holy_site:glauberg
+					} 
+				}
+				add_prestige = 250
+			}
+			scope:holysite_viladonga = {
+				faith:cdol_leananic.religion = {
+					every_faith = {
+						limit = { has_doctrine = special_doctrine_cdol_is_leananic_faith }
+						add_holy_site = holy_site:viladonga
+					} 
+				}
+				add_prestige = 250
+			}
+			scope:holysite_roquepertuse = {
+				faith:cdol_leananic.religion = {
+					every_faith = {
+						limit = { has_doctrine = special_doctrine_cdol_is_leananic_faith }
+						add_holy_site = holy_site:roquepertuse
+					} 
+				}
+				add_prestige = 250
+			}
+			scope:holysite_trier = {
+				faith:cdol_leananic.religion = {
+					every_faith = {
+						limit = { has_doctrine = special_doctrine_cdol_is_leananic_faith }
+						add_holy_site = holy_site:trier
+					} 
+				}
+				add_prestige = 250
+			}
+		}
+		if = { # Deirdre management
+			limit = { this = character:cdol_deirdre }
+			if = { 
+				limit = { has_ep3_dlc_trigger = yes }
+				if = {
+            		limit = {
+                		exists = var:proselytised_counties
+            		}
+            		change_variable = {
+                		name = proselytised_counties
+                		add = 5
+            		}
+        		}
+        		else = {
+            		set_variable = {
+                		name = proselytised_counties
+                		value = 5
+            		}
+        		}
+			}
+			else_if = { # Buffed gain from no dlc so that you can complete Deirdre's religious aspiration if you have no RtP
+				limit = { has_ep3_dlc_trigger = no }
+				if = {
+            		limit = {
+                		exists = var:proselytised_counties
+            		}
+            		change_variable = {
+                		name = proselytised_counties
+                		add = 30
+            		}
+        		}
+        		else = {
+            		set_variable = {
+                		name = proselytised_counties
+                		value = 30
+            		}
+        		}
+			}
+
+			if = {
+				limit = {
+					exists = var:proselytised_counties
+					var:proselytised_counties >= 150
+					has_character_modifier = cdol_aspiration_proselytize_celtic
+				} 
+				trigger_event = cdol_start_scenario.1025
+			}
+		}
+	}
+
+	cost = {
+		piety = {
+			value = 1500
+			if = {
+				limit = {
+					has_trait = theologian
+				}
+				subtract = 500
+			}
+			if = {
+				limit = {
+					has_trait = saint
+				}
+				subtract = 500
+			}
+		}
+		gold = 200
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+cdol_proclaim_equal_to_lilith_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/fp3/fp3_decision_foundation.dds"
+	}
+	title = cdol_proclaim_equal_to_lilith_decision_title
+	sort_order = 200
+	decision_group_type = cdol_pantheon
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 
+					always = yes
+				}
+				desc = cdol_proclaim_equal_to_lilith_decision_desc
+			}
+			desc = cdol_proclaim_equal_to_lilith_decision_desc
+		}
+		desc = integrate_lilith_into_faith_visitor_decision_desc_debug
+	}
+	# desc = cdol_proclaim_equal_to_lilith_decision_desc
+	selection_tooltip = cdol_proclaim_equal_to_lilith_decision_tooltip
+
+	is_shown = {
+		# has_game_rule = cdol_game_setting_vanilla
+		highest_held_title_tier >= 3 # No one cares about you if you aren't at least *somebody*
+		NOT = {
+			has_character_flag = cdol_proclaim_equal_to_lilith_decision_taken
+		}
+		trigger_if = {
+			limit = { rite = { rite_has_doctrine = special_doctrine_cdol_is_umay_lilithist_faith } }
+			OR = {
+				rite = { rite_has_doctrine = cdol_succubus_opinion_doctrine_good } # Makes no sense for Umayism unless you already introduced Lilit.
+				rite = { rite_has_doctrine = cdol_succubus_opinion_steppe }
+			}
+		}
+		NOT = { rite = { has_variable = ineligible_for_equal_to_lilith } }
+		rite = { 
+			NOT = { exists = var:proclaimed_divinity_person }
+		}
+		cdol_has_succubus_mastery_trigger = {
+    		VALUE = 100
+		}		
+		is_female = yes
+	}
+
+	is_valid = {
+		is_female = yes
+		piety_level >= 5
+		prestige_level >= max_prestige_level
+		custom_description = {
+			text = cdol_must_be_public_succubus
+			has_trait = cdol_succubus
+		}		
+		cdol_has_succubus_mastery_trigger = {
+    		VALUE = 1000
+		}				
+		faith = { holy_sites_controlled >= 4 }
+		custom_tooltip = {
+			text = cdol_holy_site_tracker_not_enough_poi
+			has_variable = cdol_holy_sites_visited
+			var:cdol_holy_sites_visited >= 15 
+		}
+		custom_tooltip = {
+			text = cdol_introduce_lilith_control_two_holy_sites
+			faith = {
+				any_holy_site = {
+					count >= 2
+					holy_site_county = {
+						OR = {
+							county.holder = root
+							county.holder.top_liege = { this = root }
+						}
+					}
+				}
+			}				
+		}
+		has_trait = theologian
+		learning >= monumentally_high_skill_rating
+		OR = {
+			rite = { rite_has_doctrine = unreformed_faith_doctrine } # unreformed
+			rite = { rite_has_parameter = no_head_of_faith } # no HoF
+			custom_tooltip = {
+				text = cdol_faith_has_hof_doctrine_but_does_not_have_hof
+				NAND = {
+					exists = faith.religious_head # HoF does not currently exist
+					rite = { rite_has_parameter = no_head_of_faith } # has HoF doctrine
+				}
+			}
+			trigger_if = { #if one exists
+				limit = {
+					exists = faith.religious_head
+				}
+				OR = {
+					custom_tooltip = {
+						text = cdol_is_hof_of_own_faith 
+						root = root.faith.religious_head  # Temporal, and you are the HoF
+					}
+					faith.religious_head = { # the HoF likes you
+						opinion = {
+							target = root
+							value >= 80
+						}
+					}
+					has_strong_usable_hook = faith.religious_head # You have a strong hook on the HoF
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		NOT = {
+			has_trait = incapable
+		}
+	}
+
+	cost = {
+		piety = 20000
+		gold = 300
+	}
+
+	effect = {
+		add_trait = saint
+		custom_tooltip = {
+			text = "cdol_proclaim_equal_to_lilith_decision_reward_desc"
+		}	
+		custom_tooltip = {
+			text = "cdol_proclaim_equal_to_lilith_decision_reward_desc_2"
+		}			
+		root.rite = {
+			set_variable = {
+				name = proclaimed_divinity_person
+				value = root
+			}
+		}
+		character_bloodline_effect_divine_lilith = yes
+		trigger_event = cdol_transformation.0020
+	}
+
+	ai_check_interval = 1000 # The AI shouldn't track this often, if at all.
+	
+	ai_potential = {
+		always = yes
+	}
+	
+	ai_will_do = {
+		base = 100
+	}
+}
+
+cdol_reignite_hermaphroditus_worship_holysite_decision = {
+	ai_check_interval = 60
+	decision_group_type = cdol_pantheon
+	picture = { # Placeholder
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_babylon.dds"
+	}
+	desc = cdol_reignite_hermaphroditus_worship_holysite_decision_desc
+
+	selection_tooltip = cdol_reignite_hermaphroditus_worship_holysite_decision_tooltip
+
+	is_shown = {
+		is_adult = yes
+		rite = rite:cdol_hermaphrodite
+		# Not deactivated otherwise if you aren't playing as this character
+		has_character_flag = cdol_lysandra_char
+		faith = {
+			NAND = {
+				has_variable = holysite_activated_cdol_nicosia
+				has_variable = holysite_activated_athens
+				has_variable = holysite_activated_olympus
+				has_variable = holysite_activated_cdol_mount_ida
+				has_variable = holysite_activated_cdol_homs
+				has_variable = holysite_activated_cdol_pessinus			
+			}
+		}
+	}	
+
+	is_valid = {
+		piety_level >= 3
+	}
+
+   widget = {
+    	gui = "decision_view_widget_narrow_multichoice_with_effects"
+		controller = decision_option_list_controller
+ 		decision_to_second_step_button = "CDOL_SELECT"
+		show_from_start = yes   	
+
+		item = {
+			is_shown = { always = yes }
+			is_valid = { 
+				trigger_if = {
+					limit = { is_landed = yes }
+					completely_controls = title:c_nicosia
+					title:c_nicosia.rite = rite:cdol_hermaphrodite
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+						title:c_nicosia.rite = rite:cdol_hermaphrodite
+						domicile.domicile_location.county ?= title:c_nicosia
+						title:c_nicosia.holder.rite = rite:cdol_hermaphrodite
+					}
+				}
+			}
+			value = holysite_nicosia
+			current_description = cdol_hermaphrodite_reactivate_holysite_nicosia
+			localization = cdol_hermaphrodite_reactivate_holysite_nicosia
+			icon = "gfx/interface/icons/faith/cdol_hermaphroditus.dds"
+		}
+
+		item = {
+			is_shown = { always = yes }
+			is_valid = { 
+				trigger_if = {
+					limit = { is_landed = yes }
+					completely_controls = title:c_attica
+					title:c_attica.rite = rite:cdol_hermaphrodite
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+						title:c_attica.rite = rite:cdol_hermaphrodite
+						domicile.domicile_location.county ?= title:c_attica
+						title:c_attica.holder.rite = rite:cdol_hermaphrodite
+					}
+				}
+			}
+			value = holysite_attica
+			current_description = cdol_hermaphrodite_reactivate_holysite_attica
+			localization = cdol_hermaphrodite_reactivate_holysite_attica
+			icon = "gfx/interface/icons/faith/cdol_hermaphroditus.dds"
+		}
+
+		item = {
+			is_shown = { always = yes }
+			is_valid = { 
+				trigger_if = {
+					limit = { is_landed = yes }
+					completely_controls = title:c_thessalia
+					title:c_thessalia.rite = rite:cdol_hermaphrodite
+					title:c_thessalia.holder.rite = rite:cdol_hermaphrodite
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+						title:c_thessalia.rite = rite:cdol_hermaphrodite
+						domicile.domicile_location.county ?= title:c_thessalia
+					}
+				}
+			}
+			value = holysite_thessalia
+			current_description = cdol_hermaphrodite_reactivate_holysite_thessalia
+			localization = cdol_hermaphrodite_reactivate_holysite_thessalia
+			icon = "gfx/interface/icons/faith/cdol_hermaphroditus.dds"
+		}
+
+		item = {
+			is_shown = { always = yes }
+			is_valid = { 
+				trigger_if = {
+					limit = { is_landed = yes }
+					completely_controls = title:c_abydos
+					title:c_abydos.rite = rite:cdol_hermaphrodite
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+						title:c_abydos.rite = rite:cdol_hermaphrodite
+						domicile.domicile_location.county ?= title:c_abydos
+						title:c_abydos.holder.rite = rite:cdol_hermaphrodite
+					}
+				}
+			}
+			value = holysite_abydos
+			current_description = cdol_hermaphrodite_reactivate_holysite_abydos
+			localization = cdol_hermaphrodite_reactivate_holysite_abydos
+			icon = "gfx/interface/icons/faith/cdol_hermaphroditus.dds"
+		}
+
+		item = {
+			is_shown = { always = yes }
+			is_valid = { 
+				trigger_if = {
+					limit = { is_landed = yes }
+					completely_controls = title:c_homs
+					title:c_homs.rite = rite:cdol_hermaphrodite
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+						title:c_homs.rite = rite:cdol_hermaphrodite
+						domicile.domicile_location.county ?= title:c_homs
+						title:c_homs.holder.rite = rite:cdol_hermaphrodite
+					}
+				}
+			}
+			value = holysite_homs
+			current_description = cdol_hermaphrodite_reactivate_holysite_homs
+			localization = cdol_hermaphrodite_reactivate_holysite_homs
+			icon = "gfx/interface/icons/faith/cdol_hermaphroditus.dds"
+		}
+
+		item = {
+			is_shown = { always = yes }
+			is_valid = { 
+				trigger_if = {
+					limit = { is_landed = yes }
+					completely_controls = title:c_phrygia
+					title:c_phrygia.rite = rite:cdol_hermaphrodite
+					title:c_phrygia.holder.rite = rite:cdol_hermaphrodite
+				}
+				trigger_else = {
+					trigger_if = {
+						limit = { is_landless_ruler = yes }
+						title:c_phrygia.rite = rite:cdol_hermaphrodite
+						domicile.domicile_location.county ?= title:c_phrygia
+					}
+				}
+			}
+			value = holysite_phrygia
+			current_description = cdol_hermaphrodite_reactivate_holysite_phrygia
+			localization = cdol_hermaphrodite_reactivate_holysite_phrygia
+			icon = "gfx/interface/icons/faith/cdol_hermaphroditus.dds"
+		}
+	}
+	
+	effect = {
+		switch = {
+			trigger = yes
+			scope:holysite_nicosia = {
+				faith:cdol_hermaphrodite = {
+					add_holy_site = holy_site:cdol_nicosia
+					set_variable = { name = holysite_activated_cdol_nicosia }
+				}
+				add_prestige = 250
+			}
+			scope:holysite_attica = {
+				faith:cdol_hermaphrodite = {
+					add_holy_site = holy_site:athens
+					set_variable = { name = holysite_activated_athens }					
+				}
+				add_prestige = 250
+			}
+			scope:holysite_thessalia = {
+				faith:cdol_hermaphrodite = {
+					add_holy_site = holy_site:olympus
+					set_variable = { name = holysite_activated_olympus }					
+				}
+				add_prestige = 250
+			}
+			scope:holysite_abydos = {
+				faith:cdol_hermaphrodite = {
+					add_holy_site = holy_site:cdol_mount_ida
+					set_variable = { name = holysite_activated_cdol_mount_ida }					
+				}
+				add_prestige = 250
+			}
+			scope:holysite_homs = {
+				faith:cdol_hermaphrodite = {
+					add_holy_site = holy_site:cdol_homs
+					set_variable = { name = holysite_activated_cdol_homs }					
+				}
+				add_prestige = 250
+			}
+			scope:holysite_phrygia = {
+				faith:cdol_hermaphrodite = {
+					add_holy_site = holy_site:cdol_pessinus
+					set_variable = { name = holysite_activated_cdol_pessinus }					
+				}
+				add_prestige = 250
+			}
+		}
+		if = { # Deirdre management
+			limit = { has_character_flag = cdol_lysandra_char }
+			if = { 
+				limit = { has_ep3_dlc_trigger = yes }
+				if = {
+            		limit = {
+                		exists = var:hermaphroditus_holysite_revived
+            		}
+            		change_variable = {
+                		name = hermaphroditus_holysite_revived
+                		add = 1
+            		}
+        		}
+        		else = {
+            		set_variable = {
+                		name = hermaphroditus_holysite_revived
+                		value = 1
+            		}
+        		}
+			}
+
+			if = {
+				limit = {
+					exists = var:hermaphroditus_holysite_revived
+					var:hermaphroditus_holysite_revived >= 6
+					has_character_modifier = cdol_aspiration_restore_hermaphroditus
+				} 
+				trigger_event = cdol_start_scenario.1169
+			}
+		}		
+	}
+
+	cost = {
+		piety = {
+			value = 1000
+			if = {
+				limit = {
+					has_trait = theologian
+				}
+				subtract = 500
+			}
+			if = {
+				limit = {
+					has_trait = saint
+				}
+				subtract = 500
+			}
+		}
+		gold = 200
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+cdol_restore_hermaphroditus_oracle_decision = {
+	ai_check_interval = 60
+	decision_group_type = cdol_pantheon
+	picture = { # Placeholder
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_babylon.dds"
+	}
+	desc = cdol_restore_hermaphroditus_oracle_decision_desc
+
+	selection_tooltip = cdol_restore_hermaphroditus_oracle_decision_tooltip
+
+	is_shown = {
+		is_adult = yes
+		is_playable_character = yes
+		NOT = { 
+			exists = faith.religious_head
+		}		
+		faith = faith:cdol_hermaphrodite
+		# Not deactivated otherwise if you aren't playing as this character
+		has_character_modifier = cdol_aspiration_restore_hermaphroditus
+		faith:cdol_hermaphrodite = {
+			has_variable = holysite_activated_cdol_nicosia
+			has_variable = holysite_activated_athens
+			has_variable = holysite_activated_olympus
+			has_variable = holysite_activated_cdol_mount_ida
+			has_variable = holysite_activated_cdol_homs
+			has_variable = holysite_activated_cdol_pessinus
+		}		
+	}	
+
+	is_valid = {
+		piety_level >= 5
+		custom_tooltip = {
+			text = cdol_restore_hermaphroditus_oracle_decision_prov_count
+			any_county = {
+				count >= 200
+				faith = faith:cdol_hermaphrodite
+			}
+		}
+		custom_tooltip = {
+			text = cdol_restore_hermaphroditus_oracle_decision_ruler_count		
+			any_ruler = {
+				count >= 5
+				highest_held_title_tier >= tier_duchy
+				faith = faith:cdol_hermaphrodite
+				NOT = { this = prev }
+			}
+		}
+		OR = {
+			has_trait = theologian
+			has_trait = saint
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_capable_adult = yes
+		is_imprisoned = no
+		is_independent_ruler = yes
+		is_at_war = no
+	}
+	
+	effect = {
+		custom_tooltip = {
+			text = cdol_restore_hermaphroditus_oracle_decision_tooltip
+			trigger_event = cdol_start_scenario.1181
+		}
+	}
+
+	cost = {
+		piety = {
+			value = 2000
+			if = {
+				limit = {
+					has_trait = theologian
+				}
+				subtract = 500
+			}
+			if = {
+				limit = {
+					has_trait = saint
+				}
+				subtract = 500
+			}
+		}
+		gold = 500
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+select_personal_deity_hermaphroditus_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/fp1_decisons_hold_bolt.dds"
+	}
+	# 0.14.3 - fix proper desc
+	desc = select_personal_deity_hermaphroditus_decision_desc
+	selection_tooltip = select_personal_deity_hermaphroditus_decision_tooltip
+
+	is_shown = {
+		# Following a valid religion & rite.
+		rite = rite:cdol_hermaphrodite
+		rite = { rite_has_parameter = select_personal_god_active }
+	}
+
+	is_valid = {
+	}
+
+	is_valid_showing_failures_only = {
+		# Have to at _least_ not be in piety debt.
+		piety >= 0
+	}
+
+	cooldown = { years = 2 }
+
+	effect = {
+		# Show the possible options.
+		show_as_tooltip = {
+			random_list = {
+				desc = select_personal_deity_hermaphroditus_decision_tt_tt
+				100 = {
+					show_chance = no
+					desc = select_personal_deity_hermaphroditus_decision.select_hermaphroditus
+					add_character_modifier = bhakti_hermaphroditus_hermaphroditus
+				}
+				100 = {
+					show_chance = no
+					desc = select_personal_deity_hermaphroditus_decision.select_aphroditus
+					add_character_modifier = bhakti_hermaphroditus_aphroditus
+				}
+				100 = {
+					show_chance = no
+					desc = select_personal_deity_hermaphroditus_decision.select_agdistis
+					add_character_modifier = bhakti_hermaphroditus_agdistis
+				}
+			}
+		}
+		# And the actual effect.
+		trigger_event = cdol_start_scenario.1190
+	}
+
+	ai_check_interval = 96
+	
+	ai_potential = {
+		piety >= minor_piety_value
+		NOR = {
+			has_character_modifier = bhakti_hermaphroditus_hermaphroditus
+			has_character_modifier = bhakti_hermaphroditus_aphroditus
+			has_character_modifier = bhakti_hermaphroditus_agdistis
+		}
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+# 0.15 - don't port this to TC - makes no sense.
+# Probably not needed with BGA
+# dol_mend_the_great_schism_decision = {
+	# picture = {
+		# reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds"
+	# }
+	# desc = dol_mend_the_great_schism_decision_desc
+	# selection_tooltip = dol_mend_the_great_schism_decision_tooltip
+	# decision_group_type = major
+# 
+	# ai_check_interval_by_tier = {
+		# barony = 0
+		# county = 0
+		# duchy = 300
+		# kingdom = 120
+		# empire = 120
+		# hegemony = 120
+	# }
+# 
+	# is_shown = {
+		# is_ruler = yes
+		# is_playable_character = yes
+		# rite.religion = religion:carnd_lilith_religion
+		# NOT = {  #Can only do it once.
+			# is_target_in_global_variable_list = {
+				# name = unavailable_unique_decisions
+				# target = flag:flag_mended_great_schism
+			# }
+		# }
+		# highest_held_title_tier > 4 #Only Emperors
+	# }
+# 
+	# is_valid = {
+		# piety_level >= max_piety_level
+		# completely_controls = title:c_byzantion
+		# completely_controls = title:c_antiocheia
+		# completely_controls = title:c_jerusalem
+		# completely_controls = title:c_alexandria
+		# completely_controls = title:c_roma
+		# custom_description = {
+			# text = "mend_schism_byzantion_bishop"
+			# title:c_byzantion.holder.rite = root.rite  #Either own County directly, or have a vassal of same religion.
+		# }
+		# custom_description = {
+			# text = "mend_schism_antiocheia_bishop"
+			# title:c_antiocheia.holder.rite = root.rite #Either own County directly, or have a vassal of same religion.
+		# }
+		# custom_description = {
+			# text = "mend_schism_jerusalem_bishop"
+			# title:c_jerusalem.holder.rite = root.rite #Either own County directly, or have a vassal of same religion.
+		# }
+		# custom_description = {
+			# text = "mend_schism_alexandria_bishop"
+			# title:c_alexandria.holder.rite = root.rite #Either own County directly, or have a vassal of same religion.
+		# }
+		# custom_description = {
+			# text = "mend_schism_roma_bishop"
+			# title:c_roma.holder.rite = root.rite #Either own County directly, or have a vassal of same religion.
+		# }
+		# custom_description = {
+			# text = "mend_schism_no_rite"
+			# root.rite = { NOT = { rite_parameter = maintains_head_of_faith_on_creation } }
+		# }
+	# }
+# 
+	# is_valid_showing_failures_only = {
+		# is_landed = yes
+		# is_capable_adult = yes
+		# is_imprisoned = no
+		# is_independent_ruler = yes
+	# }
+# 
+	# effect = {
+		# gain_holy_legend_seed_tooltip_effect = yes
+		# custom_tooltip = mend_the_great_schism_decision_effect_tooltip
+		# show_as_tooltip = {
+			# dol_special_bogomil_mend_great_schism_scripted_effect = yes
+		# }
+		# trigger_event = cdol_religion_events.0100
+		# hidden_effect = {
+			# add_to_global_variable_list = {
+				# name = unavailable_unique_decisions
+				# target = flag:flag_mended_great_schism
+			# }
+		# }
+	# }
+# 	
+	# ai_potential = {
+		# always = yes
+	# }
+# 
+	# ai_will_do = {
+		# base = 100
+	# }
+# }
+
+dol_adopt_lilitya_shaktism_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds"
+	}
+	desc = dol_adopt_lilitya_shaktism_desc
+	selection_tooltip = dol_adopt_lilitya_shaktism_tooltip
+	# decision_group_type = major
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 60
+		duchy = 90
+		kingdom = 120
+		empire = 120
+		hegemony = 120
+	}
+
+	is_shown = {
+		is_ruler = yes
+		is_playable_character = yes
+		rite.religion = religion:hinduism_religion
+		NOT = {
+			custom_tooltip = {
+				text = cdol_is_hof_of_own_faith 
+				root = root.faith.religious_head  # Temporal, and you are the HoF
+			}
+		}
+		OR = {
+			cdol_is_succubus_trigger = yes
+			culture = { has_cultural_parameter = cdol_succubus_lords_sexual_tributary }
+			house ?= { has_house_aspiration_parameter = aspect_of_lust }
+			liege ?= { house ?= { has_house_aspiration_parameter = aspect_of_lust } }
+			suzerain ?= { house ?= { has_house_aspiration_parameter = aspect_of_lust } }
+			trigger_if = {
+				limit = { is_ai = yes }
+				house ?= { has_house_aspiration_parameter = aspect_of_creation }
+			}
+			trigger_if = {
+				limit = { is_ai = yes }
+				liege ?= { house ?= { has_house_aspiration_parameter = aspect_of_creation } }
+			}
+			trigger_if = {
+				limit = { is_ai = yes }
+				suzerain ?= { house ?= { has_house_aspiration_parameter = aspect_of_creation } }
+			}			
+		}
+		trigger_if = {
+			limit = { is_ai = yes }
+			OR = {
+				government_has_flag = government_is_mandala
+				government_has_flag = government_is_wanua
+			}
+		}
+		highest_held_title_tier > tier_barony
+	}
+
+	is_valid = {
+		NOT = { piety_level >= max_piety_level }
+		custom_tooltip = {
+			text = proximity_to_cdol_lilitya_shaktism_holy_site_req 
+			faith:cdol_lilitya_shaktism = {
+				any_holy_site = {
+					holy_site_county = {
+						OR = {
+							county.holder = root
+							county.holder = root.top_liege
+							county.holder = root.suzerain
+							county.holder = root.overlord
+						}
+					}
+				}
+			}	
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_landed = yes
+		is_capable_adult = yes
+		is_imprisoned = no
+	}
+
+	effect = {
+		set_character_rite_with_conversion = rite:cdol_lilitya_shaktism
+		debug_log = "[ROOT.Char.GetName] converted to Lilitya Shaktism"
+	}
+	
+	cost = {
+		piety = {
+			value = 500
+			if = {
+				limit = { has_trait = theologian }
+				multiply = 0.5
+			}
+		}
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 10
+		modifier = {
+			add = -30
+			has_trait = zealous
+		}
+		modifier = {
+			add = 10
+			has_trait = cynical
+		}
+		modifier = {
+			add = 50
+			is_female = yes
+		}
+		modifier = {
+			add = {
+				value = legitimacy_level
+				multiply = -20
+				add = 60
+			}
+		}
+		modifier = {
+			add = {
+				value = ai_zeal
+				multiply = -0.5
+			}
+		}
+		modifier = {
+			add = 25
+			OR = {
+				rite = rite:kalikula_shaktism
+				rite = rite:srikula_shaktism
+			}
+		}
+		modifier = {
+			overlord ?= { house ?= { has_house_aspiration_parameter = aspect_of_lust } }
+			add = 25
+		}
+		modifier = {
+			overlord ?= { terrible_devaraja_quality_trigger = yes }
+			add = -50
+		}
+		modifier = {
+			overlord ?= { poor_devaraja_quality_trigger = yes }
+			add = -25
+		}
+		modifier = {
+			overlord ?= { middling_devaraja_quality_trigger = yes }
+			add = 25
+		}
+		modifier = {
+			overlord ?= { good_devaraja_quality_trigger = yes }
+			add = 25
+		}
+		modifier = {
+			overlord ?= { great_devaraja_quality_trigger = yes }
+			add = 50
+		}
+		modifier = {
+			overlord ?= { exalted_devaraja_quality_trigger = yes }
+			add = 100
+		}
+		opinion_modifier = {
+			# root.overlord != root
+			who = root
+			opinion_target = overlord
+			multiplier = 1
+		}
+	}
+}
+
+# I also just realised I misspelt "aberrance"
+# cdol_consecration_of_abberance_decision = {
+	# picture = {
+		# reference = "gfx/interface/illustrations/decisions/fp3/fp3_decision_foundation.dds"
+	# }
+	# title = cdol_consecration_of_abberance_decision_title
+	# sort_order = 200
+	# decision_group_type = cdol_pantheon
+	# desc = cdol_consecration_of_abberance_decision_desc
+	# selection_tooltip = cdol_consecration_of_abberance_decision_tooltip
+# 
+	# is_shown = {
+		# # has_game_rule = cdol_game_setting_vanilla
+		# highest_held_title_tier >= 3 # No one cares about you if you aren't at least *somebody*
+		# # Mutually exclusive to proclaiming yourself equal to Lilith.
+		# NOT = {
+			# has_character_flag = cdol_proclaim_equal_to_lilith_decision_taken
+		# }
+		# # OR = {
+			# # dol_is_lilithist_faith_in_general = yes
+			# # AND = {
+				# # OR = {
+					# # rite = { trait_is_virtue = cdol_succubus }
+					# # rite = { rite_has_parameter = witchcraft_accepted }
+				# # }
+				# # OR = {
+					# # NOT = { exists = faith.religious_head }
+					# # faith.religious_head = root
+				# # }
+			# # }
+		# # }
+		# rite = { 
+			# NOT = { exists = var:abberant_deity }
+		# }	
+		# is_female = yes
+	# }
+# 
+	# is_valid = {
+		# is_female = yes
+		# piety_level >= 5
+		# prestige_level >= max_prestige_level
+		# custom_tooltip = {
+			# text = dominion_of_lust_must_exist
+			# exists = global_var:dominion_of_lust_country
+			# primary_title = global_var:dominion_of_lust_country
+		# }
+		# custom_description = {
+			# text = cdol_must_be_public_succubus
+			# has_trait = cdol_succubus
+		# }		
+		# cdol_has_succubus_mastery_trigger = {
+    		# VALUE = 200
+		# }				
+		# OR = {
+			# dol_is_lilithist_faith_in_general = yes
+			# AND = {
+				# custom_tooltip = {
+					# text = faith_sees_succubus_as_virtue_req
+					# rite = { trait_is_virtue = cdol_succubus }
+				# }
+				# custom_tooltip = {
+					# text = faith_accepts_witchcraft_req
+					# rite = { rite_has_parameter = witchcraft_accepted }
+				# }
+				# OR = {
+					# NOT = { exists = faith.religious_head }
+					# faith.religious_head = root
+				# }
+			# }
+		# }
+		# rite = { holy_sites_controlled >= 5 }
+		# custom_tooltip = {
+			# text = cdol_holy_site_tracker_not_enough_poi
+			# has_variable = cdol_holy_sites_visited
+			# var:cdol_holy_sites_visited >= 15 
+		# }
+		# custom_tooltip = {
+			# text = cdol_introduce_lilith_control_three_holy_sites
+			# rite = {
+				# any_holy_site = {
+					# OR = {
+						# county.holder = root
+						# county.holder.top_liege = { this = root }
+					# }
+					# count >= 3
+				# }
+			# }				
+		# }
+		# has_trait = theologian
+		# learning >= monumentally_high_skill_rating
+	# }
+# 
+	# is_valid_showing_failures_only = {
+		# NOT = {
+			# has_trait = incapable
+		# }
+	# }
+# 
+	# cost = {
+		# piety = 2500
+		# gold = 2500
+	# }
+# 
+	# effect = {
+		# add_trait = saint
+		# custom_tooltip = {
+			# text = "cdol_consecration_of_abberance_decision_desc"
+		# }				
+		# trigger_event = cdol_transformation.0026
+	# }
+# 
+	# ai_check_interval = 1000 # The AI shouldn't track this often, if at all.
+# 	
+	# ai_potential = {
+		# always = yes
+	# }
+# 	
+	# ai_will_do = {
+		# base = 100
+	# }
+# }

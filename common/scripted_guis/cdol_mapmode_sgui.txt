@@ -1,0 +1,1315 @@
+﻿cdol_mapmode = {
+	effect = {
+		cdol_mapmode_coloring = yes
+	}
+}
+
+cdol_expeditions_mapmode = {
+	effect = {
+		cdol_expeditions_mapmode_coloring = yes
+	}
+}
+
+cdol_expeditions_ruintype_mapmode = {
+	effect = {
+		cdol_expeditions_ruintype_mapmode_coloring = yes
+	}
+}
+
+
+cdol_debug_test = {
+	scope = character
+	is_valid = {
+		debug_only = yes
+	}
+}
+
+outerworld_has_strife = {
+	scope = character
+	is_valid = {
+		global_var:cdol_outerworld_phase ?= flag:STRIFE
+		exists = global_var:outerworld_aspiring_regent
+	}
+}
+
+outerworld_backed_strife_character = {
+	scope = character
+	is_valid = {
+		OR = {
+			has_character_flag = outerworld_strife_supported_incumbent
+			has_character_flag = outerworld_strife_supported_aspirant
+		}
+	}
+}
+
+outerworld_not_allowed_request_tributary = {
+	scope = character
+	is_valid = {
+		OR = {
+			global_var:cdol_outerworld_phase ?= flag:ECLIPSE
+			global_var:cdol_outerworld_phase ?= flag:DUSK
+			global_var:cdol_outerworld_phase ?= flag:DISCORD
+			global_var:cdol_outerworld_phase ?= flag:STRIFE
+		}
+	}
+}
+
+outerworld_duskdawn_phase_check = {
+	scope = character
+	is_valid = {
+		OR = {
+			global_var:cdol_outerworld_phase ?= flag:DUSK
+			global_var:cdol_outerworld_phase ?= flag:DAWN
+		}
+	}
+}
+
+outerworld_eclipse_phase_check = {
+	scope = character
+	is_valid = {
+		global_var:cdol_outerworld_phase ?= flag:ECLIPSE
+	}
+}
+
+outerworld_allowed_request_invasion = {
+	scope = character
+	is_valid = {
+		OR = {
+			global_var:cdol_outerworld_phase ?= flag:STABLE
+			global_var:cdol_outerworld_phase ?= flag:EPICUREAN
+			global_var:cdol_outerworld_phase ?= flag:BLISS
+		}
+	}
+}
+
+outerworld_send_artifact_open = {
+	scope = character
+	effect = {
+		open_interaction_window = {
+			interaction = cdol_send_artifact_interaction
+			actor = root
+			recipient = root
+		}
+	}
+}
+
+outerworld_send_artifact_req = {
+	scope = character
+	is_valid = {
+		any_character_artifact = { 
+			exists = this 
+			NOR = {
+				this = { rarity = common }
+				this = { rarity = masterwork }
+			}
+		}	
+	}
+}
+
+outerworld_send_artifact_action_tooltip_cooldown = {
+	scope = character
+	is_valid = {
+		has_character_flag = recently_sent_artifact_to_outerworld
+	}
+}
+
+outerworld_send_gold_open = {
+	scope = character
+	effect = {
+		open_interaction_window = {
+			interaction = cdol_send_gift_interaction
+			actor = root
+			recipient = root
+		}
+	}
+}
+
+outerworld_send_gift_req = {
+	scope = character
+	is_valid = {
+		AND = {
+			gold >= outerworld_gold_value_gift	
+			outerworld_gold_value_gift >= outerworld_gold_value_gift_baseline
+		}
+	}
+}
+
+outerworld_send_gold_action_tooltip_cooldown = {
+	scope = character
+	is_valid = {
+		has_character_flag = recently_sent_gold_to_outerworld
+	}
+}
+
+outerworld_send_debutante_open = {
+	scope = character
+	effect = {
+		open_interaction_window = {
+			interaction = cdol_send_debutante_interaction
+			actor = root
+			recipient = root
+		}
+	}
+}
+
+outerworld_send_debutante_req = {
+	scope = character
+	is_valid = {
+		OR = {
+			any_courtier = {
+				count >= 1
+				is_adult = yes
+				is_female = yes
+				age <= 45 
+				is_married = no
+				has_any_illness = no
+				has_permanent_physical_injury = no
+				has_interesting_portrait_altering_trait_trigger = no
+				NOT = { has_character_flag = outerworld_origin_courtier }
+			}
+			any_courtier_away = {
+				count >= 1
+				is_adult = yes
+				is_female = yes
+				age <= 45 
+				is_married = no
+				has_any_illness = no
+				has_permanent_physical_injury = no
+				has_interesting_portrait_altering_trait_trigger = no
+				NOT = { has_character_flag = outerworld_origin_courtier }
+			}	
+		}
+	}
+}
+
+outerworld_send_debutante_action_tooltip_cooldown = {
+	scope = character
+	is_valid = {
+		has_character_flag = recently_sent_debutante_to_outerworld
+	}
+}
+
+outerworld_send_strategist_open = {
+	scope = character
+	effect = {
+		open_interaction_window = {
+			interaction = cdol_send_strategist_interaction
+			actor = root
+			recipient = root
+		}
+	}
+}
+
+outerworld_send_strategist_req = {
+	scope = character
+	is_valid = {
+		OR = {
+			any_courtier = {
+				count >= 1
+				is_adult = yes
+				can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = root }
+				age <= 45 
+				is_married = no
+				has_any_illness = no
+				has_permanent_physical_injury = no
+				has_interesting_portrait_altering_trait_trigger = no
+				NOT = { has_character_flag = outerworld_origin_courtier }
+			}
+			any_courtier_away = {
+				count >= 1
+				is_adult = yes
+				can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = root }
+				age <= 45 
+				is_married = no
+				has_any_illness = no
+				has_permanent_physical_injury = no
+				has_interesting_portrait_altering_trait_trigger = no
+				NOT = { has_character_flag = outerworld_origin_courtier }
+			}	
+		}
+	}
+}
+
+outerworld_send_strategist_action_tooltip_cooldown = {
+	scope = character
+	is_valid = {
+		has_character_flag = recently_sent_strategist_to_outerworld
+	}
+}
+
+
+outerworld_become_tributary_open = {
+	scope = character
+	effect = {
+		open_interaction_window = {
+			interaction = cdol_become_tributary_interaction
+			actor = root
+			recipient = root
+		}
+	}
+}
+
+outerworld_become_tributary_req = {
+	scope = character
+	is_valid = {
+		NOT = { has_character_modifier = outerworld_tributary_price }
+	}
+}
+
+outerworld_become_tributary_action_tooltip_cooldown = {
+	scope = character
+	is_valid = {
+		has_character_flag = recently_submitted_to_outerworld
+	}
+}
+
+outerworld_revoke_tributary_open = {
+	scope = character
+	effect = {
+		open_interaction_window = {
+			interaction = cdol_revoke_tributary_interaction
+			actor = root
+			recipient = root
+		}
+	}
+}
+
+outerworld_revoke_tributary_landed_req = {
+	scope = character
+	is_valid = {
+		is_landed = yes
+		is_independent_ruler = yes
+	}
+}
+
+outerworld_punished_for_failed_revoke_tributary = {
+	scope = character
+	is_valid = {
+		has_character_flag = outerworld_recently_failed_revoke_tributary
+	}
+}
+
+outerworld_pay_respects_open = {
+	scope = character
+	effect = {
+		open_interaction_window = {
+			interaction = cdol_pay_respects_interaction
+			actor = root
+			recipient = root
+		}
+	}
+}
+
+outerworld_pay_respects_req = {
+	scope = character
+	is_valid = {
+		NOR = {
+			has_character_modifier = outerworld_respects_paid 
+			has_character_modifier = outerworld_respects_paid_3 
+			has_character_modifier = outerworld_respects_paid_5 		
+		}
+	}
+}
+
+outerworld_pay_respects_action_tooltip_cooldown = {
+	scope = character
+	is_valid = {
+		has_character_flag = recently_paid_respects
+	}
+}
+
+outerworld_recovery_actions_req = {
+	scope = character
+	is_valid = {
+		OR = {
+			global_var:cdol_outerworld_phase ?= flag:ECLIPSE
+			global_var:cdol_outerworld_phase ?= flag:DUSK
+			global_var:cdol_outerworld_phase ?= flag:DAWN
+		}
+	}
+}
+
+outerworld_not_strife_actions_req = {
+	scope = character
+	is_valid = {
+		NOT = {
+			global_var:cdol_outerworld_phase ?= flag:STRIFE
+		}
+	}
+}
+
+outerworld_send_doctor_open = {
+	scope = character
+	effect = {
+		open_interaction_window = {
+			interaction = cdol_send_doctor_interaction
+			actor = root
+			recipient = root
+		}
+	}
+}
+
+outerworld_send_doctor_req = {
+	scope = character
+	is_valid = {
+		OR = {
+			any_courtier = {
+				is_adult = yes
+				OR = {
+					learning >= very_high_skill_rating
+					has_trait = lifestyle_herbalist
+					has_trait = lifestyle_mystic
+					has_trait = lifestyle_physician
+					has_trait = erudite
+					has_court_position = court_physician_court_position						
+				}
+				age <= 55 
+				is_married = no
+				has_any_illness = no
+				has_permanent_physical_injury = no
+				has_interesting_portrait_altering_trait_trigger = no
+				NOT = { has_character_flag = outerworld_origin_courtier }
+			}
+			any_courtier_away = {
+				is_adult = yes
+				OR = {
+					learning >= very_high_skill_rating
+					has_trait = lifestyle_herbalist
+					has_trait = lifestyle_mystic
+					has_trait = lifestyle_physician
+					has_trait = erudite
+					has_court_position = court_physician_court_position
+				}
+				age <= 55 
+				is_married = no
+				has_any_illness = no
+				has_permanent_physical_injury = no
+				has_interesting_portrait_altering_trait_trigger = no
+				NOT = { has_character_flag = outerworld_origin_courtier }
+			}
+		}
+	}
+}
+
+outerworld_send_doctor_tooltip_cooldown = {
+	scope = character
+	is_valid = {
+		has_character_flag = recently_sent_doctor_to_outerworld
+	}
+}
+
+
+outerworld_carnal_sacrifice_open = {
+	scope = character
+	effect = {
+		open_interaction_window = {
+			interaction = cdol_carnal_sacrifice_interaction
+			actor = root
+			recipient = root
+		}
+	}
+}
+
+outerworld_carnal_sacrifice_req = {
+	scope = character
+	is_valid = {
+		NOR = {
+			has_character_modifier = outerworld_carnal_subject 
+			has_character_modifier = outerworld_carnal_subject_2 
+		}		
+	}
+}
+
+outerworld_carnal_sacrifice_tooltip_cooldown = {
+	scope = character
+	is_valid = {
+		has_character_flag = recently_offered_carnally
+	}
+}
+
+outerworld_leylines_sacrifice_open = {
+	scope = character
+	effect = {
+		open_interaction_window = {
+			interaction = cdol_leyline_sacrifice_interaction
+			actor = root
+			recipient = root
+		}
+	}
+}
+
+outerworld_leylines_sacrifice_req = {
+	scope = character
+	is_valid = {
+		NOR = {
+			has_character_modifier = outerworld_leylines_gimped 
+			has_character_modifier = outerworld_leylines_gimped_3 
+			has_character_modifier = outerworld_leylines_gimped_5 		
+		}
+	}
+}
+
+outerworld_leylines_sacrifice_action_tooltip_cooldown = {
+	scope = character
+	is_valid = {
+		has_character_flag = recently_offered_leyline
+	}
+}
+
+outerworld_send_convoys_open = {
+	scope = character
+	effect = {
+		open_interaction_window = {
+			interaction = cdol_send_relief_interaction
+			actor = root
+			recipient = root
+		}
+	}
+}
+
+outerworld_send_convoys_req = {
+	scope = character
+	is_valid = {
+		NOT = {
+			has_character_modifier = outerworld_sending_relief 
+		}
+	}
+}
+
+outerworld_send_convoys_action_tooltip_cooldown = {
+	scope = character
+	is_valid = {
+		has_character_flag = recently_sent_relief_to_outerworld
+	}
+}
+
+outerworld_strife_backing_open = {
+	scope = character
+	effect = {
+		open_interaction_window = {
+			interaction = outerworld_strife_backing_interaction
+			actor = root
+			recipient = root
+		}
+	}
+}
+
+outerworld_asked_for_strategist_action_tooltip_cooldown = {
+	scope = character
+	is_valid = {
+		has_character_flag = recently_requested_strategist_from_outerworld
+	}
+}
+
+outerworld_asked_for_strategist_action_open = {
+	scope = character
+	confirm_title = "outerworld_asked_for_strategist_action_open_title"
+	confirm_text = "outerworld_asked_for_strategist_action_open_text"	
+	effect = {
+		create_character = {
+			location = root.location
+			culture = culture:primeval_lilithic
+			faith = root.faith
+			dynasty = none
+			template = outerworld_succubus_strategist_character
+			save_scope_as = requested_succ_commander
+		}
+		scope:requested_succ_commander = {
+			add_character_flag = outerworld_origin_courtier
+			set_employer = root
+			trigger_event = cdol_transformation.0001
+			if = {
+				limit = { has_trait = cdol_succubus }
+				remove_trait = cdol_succubus
+				add_secret = {
+					type = cdol_secret_succubus
+				}				
+			}
+		}
+		ROOT = { 
+			outerworld_increase_grace_effect = { 
+				VALUE = outerworld_request_strategist_cost 
+			} 
+			add_character_flag = {
+				flag = recently_requested_strategist_from_outerworld
+				years = outerworld_action_cooldown
+			}
+			trigger_event = cdol_outerworld.0050
+		}
+	}
+}
+
+outerworld_asked_for_apothecary_action_tooltip_cooldown = {
+	scope = character
+	is_valid = {
+		has_character_flag = recently_requested_apothecary_from_outerworld
+	}
+}
+
+outerworld_asked_for_apothecary_action_open = {
+	scope = character
+	confirm_title = "outerworld_asked_for_apothecary_action_open_title"
+	confirm_text = "outerworld_asked_for_apothecary_action_open_text"	
+	effect = {
+		create_character = {
+			location = root.location
+			culture = culture:primeval_lilithic
+			faith = root.faith
+			dynasty = none
+			template = outerworld_succubus_apothecary_character
+			save_scope_as = requested_succ_doctor
+		}
+		scope:requested_succ_doctor = {
+			add_character_flag = outerworld_origin_courtier
+			set_employer = root
+			trigger_event = cdol_transformation.0001
+			if = {
+				limit = { has_trait = cdol_succubus }
+				remove_trait = cdol_succubus
+				add_secret = {
+					type = cdol_secret_succubus
+				}				
+			}
+		}
+		ROOT = { 
+			outerworld_increase_grace_effect = { 
+				VALUE = outerworld_request_apothecary_cost 
+			} 
+			add_character_flag = {
+				flag = recently_requested_apothecary_from_outerworld
+				years = outerworld_action_cooldown
+			}
+			trigger_event = cdol_outerworld.0051
+		}
+	}
+}
+
+
+outerworld_asked_for_leyline_boon_action_tooltip_cooldown = {
+	scope = character
+	is_valid = {
+		has_character_flag = recently_requested_leyline_boon_from_outerworld
+	}
+}
+
+outerworld_asked_for_leyline_boon_action_open = {
+	scope = character
+	confirm_title = "outerworld_asked_for_leyline_boon_action_open_title"
+	confirm_text = "outerworld_asked_for_leyline_boon_action_open_text"	
+	effect = {
+		ROOT = { 
+			outerworld_increase_grace_effect = { 
+				VALUE = outerworld_request_leyline_boon_cost 
+			} 
+			add_character_modifier = {
+				modifier = outerworld_leylines_boon
+				years = 5
+			}
+			add_character_flag = {
+				flag = recently_requested_leyline_boon_from_outerworld
+				years = outerworld_action_cooldown
+			}
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = outerworld_asked_for_leyline_boon_accepted
+				custom_tooltip = outerworld_asked_for_leyline_boon_accepted_desc
+			}
+		}
+	}
+}
+
+outerworld_request_marriage_req = {
+	scope = character
+	is_valid = {
+		OR = {
+			any_courtier = {
+				is_adult = yes
+				OR = {
+					is_male = yes
+					AND = {
+						is_female = yes
+						allowed_to_marry_same_sex_trigger = yes
+					}					
+				}
+				age <= 35 
+				is_married = no
+				NOT = { has_character_flag = outerworld_origin_courtier }
+				dynasty = root.dynasty
+				is_ruler = no
+			}
+			any_courtier_away = {
+				is_adult = yes
+				OR = {
+					is_male = yes
+					AND = {
+						is_female = yes
+						allowed_to_marry_same_sex_trigger = yes
+					}
+				}
+				age <= 35 
+				is_married = no
+				NOT = { has_character_flag = outerworld_origin_courtier }
+				dynasty = root.dynasty
+				is_ruler = no
+			}
+			# For you, specifically
+			AND = {
+				OR = {
+					is_male = yes
+					AND = {
+						is_female = yes
+						allowed_to_marry_same_sex_trigger = yes
+					}
+				}
+				is_adult = yes
+				is_married = no
+			}				
+		}
+	}
+}
+
+outerworld_asked_for_marriage_action_tooltip_cooldown = {
+	scope = character
+	is_valid = {
+		OR = { 
+			has_character_flag = recently_requested_marriage_from_outerworld
+			has_character_modifier = outerworld_wedding
+		}
+	}
+}
+
+outerworld_asked_for_marriage_action_open = {
+	scope = character
+	#confirm_title = "outerworld_asked_for_marriage_action_open_title"
+	#confirm_text = "outerworld_asked_for_marriage_action_open_text"	
+	effect = {
+		open_interaction_window = {
+			interaction = outerworld_asked_for_marriage_interaction
+			actor = root
+			recipient = root
+		}
+	}
+}
+
+outerworld_asked_for_reinforcements_action_tooltip_cooldown = {
+	scope = character
+	is_valid = {
+		has_character_flag = recently_requested_reinforcements_from_outerworld
+	}
+}
+
+outerworld_asked_for_reinforcements_action_open = {
+	scope = character
+	confirm_title = "outerworld_asked_for_reinforcements_action_open_title"
+	confirm_text = "outerworld_asked_for_reinforcements_action_open_text"	
+	effect = {
+		ROOT = { 
+			outerworld_increase_grace_effect = { 
+				VALUE = outerworld_request_reinforcements_cost 
+			} 
+			random_list = {
+				100 = { 
+					spawn_army = {
+						men_at_arms = {
+							type = cdol_common_lilin
+							stacks = outerworld_request_reinforcements_troop_count
+						}	
+						location = root.location
+						uses_supply = no
+						inheritable = no
+						name = outerworld_reinforcement_retinue
+					}
+				}					
+				100 = { 
+					spawn_army = {
+						men_at_arms = {
+							type = cdol_greater_lilin
+							stacks = outerworld_request_reinforcements_troop_count
+						}	
+						location = root.location
+						uses_supply = no
+						inheritable = no
+						name = outerworld_reinforcement_retinue
+					}
+				}					
+				100 = { 
+					spawn_army = {
+						men_at_arms = {
+							type = cdol_ardat_lili
+							stacks = outerworld_request_reinforcements_troop_count
+						}	
+						location = root.location
+						uses_supply = no
+						inheritable = no
+						name = outerworld_reinforcement_retinue
+					}
+				}					
+				10 = { 
+					spawn_army = {
+						men_at_arms = {
+							type = cdol_wild_huntress
+							stacks = outerworld_request_reinforcements_troop_count
+						}	
+						location = root.location
+						uses_supply = no
+						inheritable = no
+						name = outerworld_reinforcement_retinue
+					}
+				}					
+				100 = { 
+					spawn_army = {
+						men_at_arms = {
+							type = cdol_common_yakshi
+							stacks = outerworld_request_reinforcements_troop_count
+						}				
+						location = root.location
+						uses_supply = no
+						inheritable = no
+						name = outerworld_reinforcement_retinue
+					}
+				}					
+			}
+			add_character_flag = {
+				flag = recently_requested_reinforcements_from_outerworld
+				years = outerworld_action_cooldown
+			}
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = outerworld_asked_for_reinforcements_accepted
+				custom_tooltip = outerworld_asked_for_reinforcements_accepted_desc
+			}
+		}
+	}
+}
+
+outerworld_asked_for_relations_action_tooltip_cooldown = {
+	scope = character
+	is_valid = {
+		has_character_flag = recently_requested_relations_from_outerworld
+	}
+}
+
+outerworld_asked_for_relations_action_open = {
+	scope = character
+	confirm_title = "outerworld_asked_for_relations_action_open_title"
+	confirm_text = "outerworld_asked_for_relations_action_open_text"	
+	effect = {
+		ROOT = { 
+			outerworld_increase_grace_effect = { 
+				VALUE = outerworld_request_carnal_relations_cost 
+			}
+			hidden_effect = {
+				create_character = {
+					location = root.location
+					template = cambion_witch_character
+					dynasty = none
+					culture = culture:primeval_lilithic
+					faith = root.faith
+					save_scope_as = regent_avatar
+				}			
+				# if = {
+					# limit = { NOT = { exists = global_var:outerworld_succubus_house } }
+					# scope:regent_avatar.house = { 
+						# generate_coa = cdol_succubus 
+						# set_house_name = "succubus_spouse_house_name"
+					# }				
+					# scope:regent_avatar.dynasty = { 
+						# generate_coa = cdol_succubus 
+						# set_dynasty_name = "succubus_spouse_house_name"
+					# }				
+					# set_global_variable = {
+						# name = outerworld_succubus_house
+						# value = scope:regent_avatar.house
+					# }
+				# }
+				# else = {
+					# scope:regent_avatar = { set_house = global_var:outerworld_succubus_house }
+				# }
+				scope:regent_avatar = {
+					# set_house = character:dynamic_autervelt_autia.house
+					change_first_name = "outerworld_current_regent_name"
+				}					
+			}			 
+			add_character_flag = {
+				flag = recently_requested_relations_from_outerworld
+				years = outerworld_action_cooldown
+			}
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = outerworld_asked_for_relations_accepted
+				left_icon = root
+				right_icon = scope:regent_avatar
+				custom_tooltip = outerworld_asked_for_relations_accepted_desc
+				add_character_modifier = outerworld_carnal_subject_positive
+			}
+			scope:regent_avatar = {	
+				death = { death_reason = death_outerworld_returned }
+			}
+		}
+	}
+}
+
+outerworld_asked_for_invasion_action_tooltip_cooldown = {
+	scope = character
+	is_valid = {
+		has_character_flag = recently_requested_invasion_from_outerworld
+	}
+}
+
+outerworld_asked_for_invasion_action_open = {
+	scope = character
+	#confirm_title = "outerworld_asked_for_invasion_action_open_title"
+	#confirm_text = "outerworld_asked_for_invasion_action_open_text"	
+	effect = {
+		open_interaction_window = {
+			interaction = outerworld_asked_for_invasion_interaction
+			actor = root
+			recipient = root
+		}
+	}
+}
+
+outerworld_asked_for_artifact_action_tooltip_cooldown = {
+	scope = character
+	is_valid = {
+		has_character_flag = recently_requested_artifact_from_outerworld
+	}
+}
+
+outerworld_asked_for_artifact_action_open = {
+	scope = character
+	confirm_title = "outerworld_asked_for_artifact_action_open_title"
+	confirm_text = "outerworld_asked_for_artifact_action_open_text"	
+	effect = {
+		outerworld_increase_grace_effect = { 
+			VALUE = outerworld_request_outerworld_artifact_cost 
+		}	
+		random_list = {
+			100 = { # Cheese
+				create_artifact = {
+					name = succubus_cheese_artifact
+					description = succubus_cheese_artifact_desc
+					modifier = artifact_health_gain_2_modifier
+					modifier = artifact_attraction_opinion_1_modifier
+					type = cdol_miscellaneous
+					visuals = succubus_cheese		
+					save_scope_as = newly_created_artifact
+				}				
+				scope:newly_created_artifact = {
+					flag_as_trash_artifact = yes
+					set_variable = has_succubus_cheese_artifact		
+					save_scope_as = succubus_cheese_artifact
+				}	
+			}
+			50 = { # Dust
+				cdol_create_artifact_horn_powder_effect = { OWNER = root }
+			}
+			50 = { # Aeppel
+				create_artifact = {
+					name = eden_apple_of_knowledge_artifact
+					description = eden_apple_of_knowledge_artifact_desc
+					modifier = artifact_health_gain_3_modifier
+					modifier = cdol_artifact_learning_lifestyle_xp_1_modifier
+					type = cdol_miscellaneous
+					visuals = succubus_apple
+					rarity = common
+					max_durability = 5
+					save_scope_as = newly_created_artifact
+				}				
+				scope:newly_created_artifact = {
+					flag_as_trash_artifact = yes
+					set_variable = has_succubus_eden_apple_artifact		
+					save_scope_as = eden_apple_of_knowledge_artifact
+				}
+			}
+			100 = { # Dildo 
+				cdol_create_dildo_effect = { OWNER = root }
+			}
+			40 = { dol_create_horn_effect = { OWNER = root } }
+			20 = { # random lowtier weapon
+				random_list = {
+					1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = axe VISUALS = axe } }
+					1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = mace VISUALS = mace } }
+					1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = spear VISUALS = spear } }
+					1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = hammer VISUALS = hammer } }
+					1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = dagger VISUALS = dagger } }
+					1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = sword VISUALS = sword } }
+					1 = { 
+						trigger = {
+							root.culture ?= {
+								has_unit_gfx = western_unit_gfx
+								has_cultural_era_or_later = culture_era_late_medieval
+							}								
+						}
+						create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = sword VISUALS = longsword } 
+					}
+					1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = bow VISUALS = bow } }
+					1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = longbow VISUALS = longbow } }
+					1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = composite VISUALS = composite } }
+					1 = { create_artifact_dol_weapon_generic_effect = { OWNER = root WEAPON = crossbow VISUALS = crossbow } }
+				}
+			}
+			20 = {
+				random_list = {
+					1 = { create_artifact_dol_armor_generic_effect = { OWNER = root TYPE = plate VISUALS = armor } }
+					1 = { create_artifact_dol_armor_generic_effect = { OWNER = root TYPE = scale VISUALS = armor } }
+					1 = { create_artifact_dol_armor_generic_effect = { OWNER = root TYPE = lamellar VISUALS = armor } }
+					1 = { create_artifact_dol_armor_generic_effect = { OWNER = root TYPE = laminar VISUALS = armor } }
+					1 = { create_artifact_dol_armor_generic_effect = { OWNER = root TYPE = brigandine VISUALS = armor } }
+					1 = { create_artifact_dol_armor_generic_effect = { OWNER = root TYPE = mail VISUALS = armor } }
+				}
+			}				
+		}			
+        send_interface_toast = {
+            type = event_toast_effect_good
+            title = dol_outerworld_artifact_request_result
+            left_icon = root
+            right_icon = scope:newly_created_artifact
+			add_character_flag = {
+				flag = recently_requested_artifact_from_outerworld
+				years = outerworld_action_cooldown
+			}            
+            # add_character_flag = recently_requested_artifact_from_outerworld
+		}	
+	}
+}
+
+outerworld_asked_for_heir_action_tooltip_cooldown = {
+	scope = character
+	is_valid = {
+		has_character_flag = recently_requested_heir_from_outerworld
+	}
+}
+
+outerworld_ask_for_heir_fertility_req = {
+	scope = character
+	is_valid = {
+		ROOT = { fertility > 0 }
+	}
+}
+
+outerworld_asked_for_heir_action_open = {
+	scope = character
+	confirm_title = "outerworld_asked_for_heir_action_open_title"
+	confirm_text = "outerworld_asked_for_heir_action_open_text"	
+	effect = {
+		ROOT = { 
+			outerworld_increase_grace_effect = { 
+				VALUE = outerworld_request_outerworld_heir_cost 
+			}
+			hidden_effect = {
+				create_character = {
+					location = root.location
+					template = cambion_witch_character
+					dynasty = none
+					culture = culture:primeval_lilithic
+					faith = root.faith
+					save_scope_as = regent_avatar
+				}			
+				# if = {
+					# limit = { NOT = { exists = global_var:outerworld_succubus_house } }
+					# scope:regent_avatar.house = { 
+						# generate_coa = cdol_succubus 
+						# set_house_name = "succubus_spouse_house_name"
+					# }				
+					# scope:regent_avatar.dynasty = { 
+						# generate_coa = cdol_succubus 
+						# set_dynasty_name = "succubus_spouse_house_name"
+					# }				
+					# set_global_variable = {
+						# name = outerworld_succubus_house
+						# value = scope:regent_avatar.house
+					# }
+				# }
+				# else = {
+					# scope:regent_avatar = { set_house = global_var:outerworld_succubus_house }
+				# }
+				scope:regent_avatar = {
+					# set_house = character:dynamic_autervelt_autia.house
+					change_first_name = "outerworld_current_regent_name"
+					add_character_flag = auterveltin_father_surrendering_custody
+				}					
+			}			 
+			add_character_flag = {
+				flag = recently_requested_heir_from_outerworld
+				years = outerworld_action_cooldown
+			}
+			# send_interface_toast = {
+				# type = event_toast_effect_good
+				# title = outerworld_asked_for_relations_accepted
+				# left_icon = root
+				# right_icon = scope:regent_avatar
+				# custom_tooltip = outerworld_asked_for_relations_accepted_desc
+			# }
+			root = { 
+				save_scope_as = succubus_receiver 
+				#save_scope_as = carn_sex_partner
+			}
+			scope:regent_avatar = {	
+				save_scope_as = succubus
+				cdol_gain_sexual_power_effect = { VALUE = 100 }	
+				trigger_event = cdol_pregnancy.0001
+				trigger_event = {
+					id = cdol_outerworld.0053
+					days = { 1 2 }
+				}
+			}
+		}	
+	}
+}
+
+
+outerworld_asked_for_augment_action_tooltip_cooldown = {
+	scope = character
+	is_valid = {
+		has_character_flag = recently_requested_augment_from_outerworld
+	}
+}
+
+outerworld_asked_for_augment_action_open = {
+	scope = character
+	confirm_title = "outerworld_asked_for_augment_action_open_title"
+	confirm_text = "outerworld_asked_for_augment_action_open_text"	
+	effect = {
+		outerworld_increase_grace_effect = { 
+			VALUE = outerworld_request_augment_cost 
+		}			
+		hidden_effect = {
+			random = {
+				chance = 25
+				dol_create_random_augment_effect = yes
+			}
+		}
+		dol_create_random_augment_effect = yes
+        send_interface_toast = {
+            type = event_toast_effect_good
+            title = dol_outerworld_augment_request_result
+            left_icon = root
+            right_icon = scope:newly_created_artifact
+            # The effect's custom tooltip is type-agnostic so it's fine.
+            show_as_tooltip = { dol_create_random_augment_effect = yes }
+			add_character_flag = {
+				flag = recently_requested_augment_from_outerworld
+				years = 2
+			}         
+            # add_character_flag = recently_requested_artifact_from_outerworld
+		}	
+	}
+}
+
+outerworld_grace_requirement = {
+	scope = character
+	saved_scopes = {
+		grace_amount
+	}	
+	is_valid = {
+		exists = var:outerworld_grace_amount 
+		switch = {
+			trigger = scope:grace_amount
+			flag:outerworld_request_strategist_cost_base = {
+				cdol_has_outerworld_grace_trigger = { VALUE = outerworld_request_strategist_cost_base }
+			}
+			flag:outerworld_request_apothecary_cost_base = {
+				cdol_has_outerworld_grace_trigger = { VALUE = outerworld_request_apothecary_cost_base }
+			}
+			flag:outerworld_request_leyline_boon_cost_base = {
+				cdol_has_outerworld_grace_trigger = { VALUE = outerworld_request_leyline_boon_cost_base }
+			}				
+			flag:outerworld_request_marriage_cost_base = {
+				cdol_has_outerworld_grace_trigger = { VALUE = outerworld_request_marriage_cost_base }
+			}	
+			flag:outerworld_request_reinforcements_cost_base = {
+				cdol_has_outerworld_grace_trigger = { VALUE = outerworld_request_reinforcements_cost_base }
+			}			
+			flag:outerworld_request_carnal_relations_cost_base = {
+				cdol_has_outerworld_grace_trigger = { VALUE = outerworld_request_carnal_relations_cost_base }
+			}		
+			flag:outerworld_request_invasion_cost_base = {
+				cdol_has_outerworld_grace_trigger = { VALUE = outerworld_request_invasion_cost_base }
+			}
+			flag:outerworld_request_outerworld_artifact_cost_base = {
+				cdol_has_outerworld_grace_trigger = { VALUE = outerworld_request_outerworld_artifact_cost_base }
+			}
+			flag:outerworld_request_outerworld_heir_cost_base = {
+				cdol_has_outerworld_grace_trigger = { VALUE = outerworld_request_outerworld_heir_cost_base }
+			}
+			flag:outerworld_request_augment_cost_base = {
+				cdol_has_outerworld_grace_trigger = { VALUE = outerworld_request_augment_cost_base }
+			}
+		}
+	}
+}
+
+# Autervelt Grace Gain reasons
+outerworld_grace_gain_outerworld_carnal_subject = {
+	scope = character
+	is_valid = {		
+		has_character_modifier = outerworld_carnal_subject 
+	}
+}	
+outerworld_grace_gain_outerworld_carnal_subject_2 = {
+	scope = character
+	is_valid = {		
+		has_character_modifier = outerworld_carnal_subject_2 
+	}	
+}	
+outerworld_grace_gain_outerworld_respects_paid = {
+	scope = character
+	is_valid = {		
+		has_character_modifier = outerworld_respects_paid 
+	}
+}	
+outerworld_grace_gain_outerworld_respects_paid_3 = {
+	scope = character
+	is_valid = {		
+		has_character_modifier = outerworld_respects_paid_3 
+	}	
+}	
+outerworld_grace_gain_outerworld_respects_paid_5 = {
+	scope = character
+	is_valid = {		
+		has_character_modifier = outerworld_respects_paid_5 
+	}
+}	
+outerworld_grace_gain_outerworld_leylines_gimped = {
+	scope = character
+	is_valid = {		
+		has_character_modifier = outerworld_leylines_gimped 
+	}
+}	
+outerworld_grace_gain_outerworld_leylines_gimped_3 = {
+	scope = character
+	is_valid = {		
+		has_character_modifier = outerworld_leylines_gimped_3 
+	}	
+}	
+outerworld_grace_gain_outerworld_leylines_gimped_5 = {
+	scope = character
+	is_valid = {		
+		has_character_modifier = outerworld_leylines_gimped_5 
+	}
+}	
+outerworld_grace_gain_victorious_auterveltin = {
+	scope = character
+	is_valid = {
+		has_character_modifier = outerworld_victorious_auterveltin
+	}
+}
+outerworld_grace_gain_succubus_dynasty = {
+	scope = character
+	is_valid = {
+		dynasty ?= { has_dynasty_modifier = cdol_succubus_dynasty } 
+	}
+}
+outerworld_grace_gain_auterveltin_heart = {
+	scope = character
+	is_valid = {
+		any_character_artifact ?= {
+			has_variable = cdol_auterveltin_heart
+		}
+	}
+}
+
+outerworld_grace_gain_auterveltin_heir = {
+	scope = character
+	is_valid = {
+		any_child = {
+			has_character_flag = auterveltin_heir_requested
+		}
+	}	
+}
+
+outerworld_grace_gain_ius_carnalis = {
+	scope = character
+	is_valid = {
+		has_realm_law = ius_carnalis
+	}	
+}
+
+outerworld_grace_gain_emissary_aptitude_check = {
+	scope = character
+	saved_scopes = {
+		aptitude_check
+	}
+	is_valid = {
+		employs_court_position = autervelt_emissary_court_position
+		switch = {
+			trigger = scope:aptitude_check
+			flag:five = {
+				court_position:autervelt_emissary_court_position = { aptitude = { court_position = autervelt_emissary_court_position value = 4 } }
+			}
+			flag:four = {
+				court_position:autervelt_emissary_court_position = { aptitude = { court_position = autervelt_emissary_court_position value = 3 } }
+			}
+			flag:three = {
+				court_position:autervelt_emissary_court_position = { aptitude = { court_position = autervelt_emissary_court_position value = 2 } }
+			}
+			flag:two = {
+				court_position:autervelt_emissary_court_position = { aptitude = { court_position = autervelt_emissary_court_position value = 1 } }
+			}
+			flag:one = {
+				court_position:autervelt_emissary_court_position = { aptitude = { court_position = autervelt_emissary_court_position value = 0 } }
+			}
+		}
+	}
+}
+
+outerworld_enabled_check = {
+	scope = character
+	is_valid = {
+		exists = global_var:cdol_outerworld_phase
+	}
+}
+
+cdol_hermaphroditus_holy_site_tooltip_check = {
+	scope = character
+	saved_scopes = {
+		holy_site_variable
+	}	
+	is_valid = {
+		faith:cdol_hermaphrodite = { has_doctrine_parameter = unreformed }
+		switch = {
+			trigger = scope:holy_site_variable
+			flag:holysite_activated_cdol_nicosia = {
+				faith:cdol_hermaphrodite = { has_variable = holysite_activated_cdol_nicosia }
+			}
+			flag:holysite_activated_athens = {
+				faith:cdol_hermaphrodite = { has_variable = holysite_activated_athens }
+			}
+			flag:holysite_activated_olympus = {
+				faith:cdol_hermaphrodite = { has_variable = holysite_activated_olympus }
+			}				
+			flag:holysite_activated_cdol_mount_ida = {
+				faith:cdol_hermaphrodite = { has_variable = holysite_activated_cdol_mount_ida }
+			}	
+			flag:holysite_activated_cdol_homs = {
+				faith:cdol_hermaphrodite = { has_variable = holysite_activated_cdol_homs }
+			}			
+			flag:holysite_activated_cdol_pessinus = {
+				faith:cdol_hermaphrodite = { has_variable = holysite_activated_cdol_pessinus }
+			}		
+		}
+	}
+}
+
+dol_expedition_site_notif_toggle = {
+	scope = character
+	is_shown = {
+		has_character_flag = suppress_expedition_loc_notif
+	}
+	effect = {
+		if = {
+			limit = { NOT = { has_character_flag = suppress_expedition_loc_notif } }
+			add_character_flag = suppress_expedition_loc_notif
+		}
+		else = {
+			remove_character_flag = suppress_expedition_loc_notif
+		}
+	}
+}
+
+dol_outerworld_current_regent_exists = {
+	is_valid = {
+		exists = global_var:outerworld_current_regent
+	}
+}

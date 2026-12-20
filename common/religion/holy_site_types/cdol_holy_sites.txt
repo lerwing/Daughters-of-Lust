@@ -1,0 +1,1148 @@
+﻿smyrna = { 
+	county = c_ionia
+
+	county_holder_character_modifier = {
+		stewardship = 1
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		prosperity_growth_factor = 0.015
+	}
+
+	faith_character_modifier = {
+		name = holy_site_smyrna_effect_name
+		stewardship_per_piety_level = 1
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		embarkation_cost_mult = -0.01
+		naval_movement_speed_mult = 0.01
+	}
+}
+
+dilmun = { 
+	county = c_uwal
+
+	county_holder_character_modifier = {
+		monthly_piety_gain_mult = 0.05
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		prosperity_growth_factor = 0.01
+		epidemic_resistance = 1
+	}
+
+	faith_character_modifier = {
+		name = holy_site_dilmun_effect_name
+		stewardship_per_piety_level = 1
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		men_at_arms_maintenance = -0.005
+		monthly_income_mult = 0.005
+	}
+}
+
+syracusa = {
+	county = c_siracusa
+
+	county_holder_character_modifier = {
+		knight_effectiveness_mult = 0.05
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		build_speed = -0.01
+		defender_holding_advantage = 0.5
+	}
+
+	faith_character_modifier = {
+		name = holy_site_syracusa_effect_name
+		martial_per_piety_level = 1
+		knight_effectiveness_mult = 0.1
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		embarkation_cost_mult = -0.01
+		naval_movement_speed_mult = 0.01
+	}
+}
+
+# Apparently a vanilla Ibadi site now
+# basra = {
+	# county = c_basra
+# 
+	# faith_character_modifier = {
+		# name = holy_site_basra_effect_name
+		# fertility = 0.20
+		# diplomacy_per_piety_level = 1
+	# }
+# }
+
+belukha = { # Mount Belukha, one of the purported entrances to Shambhala
+	county = c_terektai
+
+	county_holder_character_modifier = {
+		prowess = 1
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		levy_size = 0.025
+	}
+
+	faith_character_modifier = {
+		name = holy_site_belukha_effect_name
+		prowess_per_piety_level = 1
+		negate_prowess_penalty_add = 5
+		mountains_prosperity_growth_factor = 0.20
+		knight_effectiveness_mult = 0.1
+	}	
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		knight_effectiveness_mult = 0.02
+	}
+}
+
+cdol_gilgit = { # Different from base game Gilgit
+	county = c_gilgit
+
+	county_holder_character_modifier = {
+		martial = 1
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		build_speed = -0.01
+		levy_size = 0.02
+	}
+
+	faith_character_modifier = {
+		name = holy_site_gilgit_effect_name
+		martial = 1
+		stewardship = 1
+		hills_prosperity_growth_factor = 0.20
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		mountains_advantage = 0.5
+		levy_size = 0.005
+	}
+}
+
+cdol_babylonia = { # The actual barony of Babylon (Hila), rather than just lazily place it at Baghdad
+	county = c_kufa
+	barony = b_al-hila
+
+	county_holder_character_modifier = {
+		learning = 1
+		prosperity_growth_factor = 0.05
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		prosperity_growth_factor = 0.01
+		popular_opinion_add = 1
+	}
+
+	faith_character_modifier = {
+		name = holy_site_cdol_babylonia_effect_name
+		fertility = 0.20
+		learning_per_piety_level = 2
+		domain_tax_same_faith_mult = 0.10
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		prosperity_growth_factor = 0.01
+	}	
+}
+
+cdol_burkhan_khaldun = { # Burkhan Khaldun, sacred mountain in Tengri and Mongol belief, where Genghis supposedly was born and buried
+	county = c_khentii
+	barony = b_burkal # Bit more north, reserve for UBP mountain
+
+	county_holder_character_modifier = {
+		prowess = 1
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		garrison_size = 0.02
+	}
+
+	faith_character_modifier = {
+		name = holy_site_burkhan_khaldun_effect_name
+		martial_per_piety_level = 1
+		negate_prowess_penalty_add = 5
+	}	
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		knight_effectiveness_mult = 0.02
+	}	
+}
+
+cdol_khan_tengri = { # Khan Tengri, part of the Tian Shan mountains, a sacred Tengri site
+	county = c_aksu
+	barony = b_aksu_mongolia # The actual mountain (As is most of Tian Shan) is a wasteland province - picking the nearest town there 
+
+	county_holder_character_modifier = {
+		prowess = 1
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		hostile_raid_time = 0.02
+	}
+
+	faith_character_modifier = {
+		name = holy_site_khan_tengri_effect_name
+		martial = 2
+		cultural_head_fascination_mult = 0.05
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		knight_effectiveness_mult = 0.02
+	}	
+}
+
+cdol_jebel_aqra = { # Jebel Aqra
+	county = c_antiocheia
+	barony = b_antiocheia
+
+	county_holder_character_modifier = {
+		diplomatic_range_mult = 0.05
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		build_gold_cost = -0.01
+	}
+
+	faith_character_modifier = {
+		name = holy_site_jebel_aqra_effect_name
+		stewardship = 2
+		monthly_piety_gain_mult = 0.2
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		monthly_prestige_gain_mult = 0.02
+	}
+}
+
+# Leannanic
+clochan_an_aifir = { # Giant's Causeway
+	county = c_ulster
+	barony = b_slemish
+	
+	county_holder_character_modifier = {
+		stewardship = 1
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		build_gold_cost = -0.01
+	}
+
+	faith_character_modifier = {
+		name = holy_site_clochan_an_aifir_effect_name
+		stewardship = 2
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		monthly_prestige_gain_mult = 0.02
+	}
+}
+
+glastonbury_tor = { # Glastonbury Tor
+	county = c_somerset
+	barony = b_winterstoke
+	
+	county_holder_character_modifier = {
+		same_faith_opinion = 5
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		prosperity_growth_factor = 0.01
+		travel_danger = -1
+	}
+
+	faith_character_modifier = {
+		name = holy_site_glastonbury_tor_effect_name
+		same_faith_opinion = 5
+		stress_loss_mult = 0.05
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		same_faith_opinion = 0.5
+		monthly_piety_gain_mult = 0.01
+	}
+}
+
+cnoc_uisnigh = { # Hill of Uisneach
+	county = c_athlone
+	barony = b_uisneach
+	
+	county_holder_character_modifier = {
+		same_culture_opinion = 5
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		build_speed = -0.01
+		defender_holding_advantage = 0.5
+	}
+
+	faith_character_modifier = {
+		name = holy_site_cnoc_uisnigh_effect_name
+		diplomacy = 2
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		monthly_dynasty_prestige_mult = 0.005
+	}
+}
+
+dunscaith = { # Dun Scaith, Scathach's castle
+	county = c_outer_hebrides
+	barony = b_skye
+
+	county_holder_character_modifier = {
+		prowess = 1
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		additional_fort_level = 0.5
+		garrison_size = 0.025
+	}
+
+	faith_character_modifier = {
+		name = holy_site_dunscaith_effect_name
+		prowess = 2
+		knight_effectiveness_mult = 0.1
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		knight_effectiveness_mult = 0.01
+	}
+}
+
+sliabh_coiltair = { # That hill in Wexford relevant to Irish lore that I forgot the name of
+	county = c_leinster
+	barony = b_wexford
+
+	county_holder_character_modifier = {
+		knight_effectiveness_mult = 0.05
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		plains_prosperity_growth_factor = 0.01
+		levy_size = 0.02
+	}
+
+	faith_character_modifier = {
+		name = holy_site_sliabh_coiltair_effect_name
+		intrigue = 2
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		coastal_advantage = 0.5
+		supply_duration = 0.01
+	}
+}
+
+ynys_mon = { # 
+	county = c_anglesey
+
+	county_holder_character_modifier = {
+		naval_movement_speed_mult = 0.1
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		supply_limit_mult = 0.02
+	}
+
+	faith_character_modifier = {
+		name = holy_site_ynys_mon_effect_name
+		martial = 2
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		naval_movement_speed_mult = 0.01
+		embarkation_cost_mult = -0.01
+	}
+}
+
+dunino_dun = { # 
+	county = c_fife
+	barony = b_st_andrews
+
+	county_holder_character_modifier = {
+		powerful_vassal_opinion = 3
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		plains_prosperity_growth_factor = 0.02
+	}
+
+	faith_character_modifier = {
+		name = holy_site_dunino_dun_effect_name
+		councillor_opinion = 5
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		plains_advantage = 0.25
+		hills_advantage = 0.25
+	}
+}
+
+alise_sainte_reine = { # Alesia
+	county = c_tonnerrois
+	barony = b_montbard
+
+	county_holder_character_modifier = {
+		prowess = 1
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		garrison_size = 0.04
+	}
+
+	faith_character_modifier = {
+		name = holy_site_alise_sainte_reine_effect_name
+		prowess_per_piety_level = 1
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		knight_effectiveness_mult = 0.01
+	}
+}
+
+glauberg = { # 
+	county = c_frankfurt
+
+	county_holder_character_modifier = {
+		learning = 1
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		all_tax_mult = 0.01
+		hostile_raid_time = 0.02
+	}
+
+	faith_character_modifier = {
+		name = holy_site_glauberg_effect_name
+		monthly_piety_gain_mult = 0.1
+		sway_scheme_phase_duration_add = minor_scheme_phase_duration_bonus_value
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		monthly_prestige_gain_mult = 0.01
+		prestige_level_impact_mult = 0.01
+	}
+}
+
+viladonga = { # 
+	county = c_astorga
+	barony = b_lugo
+
+	county_holder_character_modifier = {
+		hills_prosperity_growth_factor = 0.1
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		hills_prosperity_growth_factor = 0.01
+		supply_limit_mult = 0.02
+	}
+
+	faith_character_modifier = {
+		name = holy_site_viladonga_effect_name
+		monthly_piety_gain_mult = 0.1
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		prosperity_growth_factor = 0.01
+		monthly_income_mult = 0.005
+	}
+}
+
+roquepertuse = { # 
+	county = c_provence
+	barony = b_aix
+
+	county_holder_character_modifier = {
+		stewardship = 1
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		build_speed = -0.01
+		defender_holding_advantage = 0.5
+	}
+
+	faith_character_modifier = {
+		name = holy_site_roquepertuse_effect_name
+		supply_duration = 0.2
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		knight_effectiveness_mult = 0.02
+	}
+}
+
+# aquileia = { # 
+	# county = c_aquileia
+# 
+	# county_holder_character_modifier = {
+	# }
+# 
+	# county_modifier_scaled = {
+		# scale = holy_site_total_artifact_rarity
+	# }# 
+# 
+	# faith_character_modifier = {
+		# # name = holy_site_aquileia_effect_name
+		# # monthly_control_change_mult = 0.05
+	# # }
+# # }
+
+trier = {
+	county = c_trier
+
+	county_holder_character_modifier = {
+		learning = 1
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		prosperity_growth_factor = 0.01
+		epidemic_travel_danger = -1
+	}
+
+	faith_character_modifier = {
+		name = holy_site_trier_effect_name
+		prosperity_growth_factor = 0.05
+		build_speed = -0.05
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		stress_loss_mult = 0.01
+	}
+}
+
+# Cyprus - notable Aphroditus / androgynous Aphrodite cult
+cdol_nicosia = {
+	county = c_nicosia
+	county_holder_character_modifier = {
+		stewardship = 1
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		hostile_raid_time = 0.025
+	}
+
+	faith_character_modifier = {
+		name = holy_site_cdol_nicosia_effect_name
+		fertility = 0.2
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		dread_baseline_add = 0.5
+		monthly_income_mult = 0.005
+	}	
+}
+
+# Pessinus - Worship of Agdistis
+cdol_pessinus = {
+	county = c_phrygia
+	barony = b_pessinus
+	county_holder_character_modifier = {
+		different_faith_opinion = 10
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		supply_limit_mult = 0.025
+	}
+
+	faith_character_modifier = {
+		name = holy_site_cdol_pessinus_effect_name
+		different_culture_opinion = 10
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		attraction_opinion = 1
+	}
+}
+
+# Homs/Edesa - Elagabalus' birthplace
+cdol_homs = {
+	county = c_homs
+	county_holder_character_modifier = {
+		monthly_intrigue_lifestyle_xp_gain_mult = 0.1
+	}
+	
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		all_tax_mult = 0.01
+		monthly_control_change_mult = 0.01
+	}
+
+	faith_character_modifier = {
+		name = holy_site_cdol_homs_effect_name
+		prosperity_growth_factor = 0.1
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		cultural_head_acceptance_gain_mult = 0.015
+		monthly_piety_gain_mult = 0.01
+	}
+}
+
+# Mount Ida - where Hermaphroditus resided
+cdol_mount_ida = {
+	county = c_abydos
+	barony = b_ilion
+	county_holder_character_modifier = {
+		monthly_stewardship_lifestyle_xp_gain_mult = 0.1
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		plains_prosperity_growth_factor = 0.01
+		supply_limit_mult = 0.02
+	}
+
+	faith_character_modifier = {
+		name = holy_site_cdol_mount_ida_effect_name
+		personal_scheme_phase_duration_add = miniscule_scheme_phase_duration_bonus_value
+		men_at_arms_maintenance = -0.05
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		plains_advantage = 0.5
+		supply_duration = 0.01
+	}
+}
+
+## 0.15
+# Mount Babuna in Veles.
+cdol_veles = { 
+	county = c_skopje
+	barony = b_veles
+
+	county_holder_character_modifier = {
+		monthly_control_change_mult = 0.05
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		mountains_prosperity_growth_factor = 0.01
+		defender_holding_advantage = 0.5
+	}
+
+	faith_character_modifier = {
+		name = holy_site_cdol_veles_effect_name
+		general_opinion = 5
+		tolerance_advantage_mod = 10
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		controlled_province_advantage = 0.5
+		mountains_advantage = 0.5
+	}
+}
+
+## 0.18
+# SEA Hinduish
+phi_laguna = {
+	county = c_PHI_kalilayan
+	barony = b_PHI_Pilila
+	county_holder_character_modifier = {
+		temple_citadel_holding_build_gold_cost = -0.1
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		prosperity_growth_factor = 0.01
+		epidemic_resistance = 1
+	}
+
+	faith_character_modifier = {
+		name = holy_site_phi_laguna_effect_name
+		jungle_tax_mult = 0.1
+		general_opinion = 5
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		monthly_piety_gain_mult = 0.01
+	}
+}
+
+thai_chaiya = {
+	county = c_THAI_takua_pa
+	barony = b_THAI_Chaiya
+	county_holder_character_modifier = {
+		popular_opinion_add = 3
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		build_gold_cost = -0.01
+		popular_opinion_add = 1
+	}
+
+	faith_character_modifier = {
+		name = holy_site_thai_chaiya_effect_name
+		seduce_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		monthly_piety_gain_mult = 0.01
+		monthly_income_mult = 0.005
+	}
+}
+
+besakih = {
+	county = c_IDO_bali
+	barony = b_IDO_Bedulu
+	county_holder_character_modifier = {
+		tributary_opinion = 3
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		build_gold_cost = -0.01
+		popular_opinion_add = 1
+	}
+	faith_character_modifier = {
+		name = holy_site_besakih_effect_name
+		knight_effectiveness_mult = 0.1
+		temple_citadel_holding_build_gold_cost = -0.1
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		knight_effectiveness_mult = 0.01
+		monthly_piety_gain_mult = 0.01
+	}
+}
+
+cdol_kairouan = {
+	county = c_kairwan
+	# WIP
+	county_holder_character_modifier = {
+		knight_effectiveness_mult = 0.05
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		build_speed = -0.01
+		defender_holding_advantage = 0.5
+	}
+	faith_character_modifier = {
+		name = holy_site_cdol_kairouan_effect_name
+		knight_effectiveness_mult = 0.1
+		tolerance_advantage_mod = 10
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		monthly_prestige_gain_mult = 0.01
+		prosperity_growth_factor = 0.01
+	}
+}
+
+### 0.19
+# Babylon variants, so that reactivating it doesn't reactivate the site for *all* of them
+# cdol_babylonia_redrose = { # The actual barony of Babylon (Hila), rather than just lazily place it at Baghdad
+	# county = c_kufa
+	# barony = b_al-hila
+# 
+	# county_holder_character_modifier = {
+		# learning = 1
+		# prosperity_growth_factor = 0.05
+	# }
+# 
+	# county_modifier_scaled = {
+		# scale = holy_site_total_artifact_rarity
+		# prosperity_growth_factor = 0.01
+		# popular_opinion_add = 1
+	# }
+# 
+	# faith_character_modifier = {
+		# name = holy_site_cdol_babylonia_effect_name
+		# fertility = 0.20
+		# learning_per_piety_level = 2
+		# domain_tax_same_faith_mult = 0.10
+	# }
+# 
+	# faith_character_modifier_scaled = {
+		# scale = holy_site_total_artifact_rarity
+		# prosperity_growth_factor = 0.01
+	# }	
+# }
+# 
+# cdol_babylonia_ebonrose = { # The actual barony of Babylon (Hila), rather than just lazily place it at Baghdad
+	# county = c_kufa
+	# barony = b_al-hila
+# 
+	# county_holder_character_modifier = {
+		# learning = 1
+		# prosperity_growth_factor = 0.05
+	# }
+# 
+	# county_modifier_scaled = {
+		# scale = holy_site_total_artifact_rarity
+		# prosperity_growth_factor = 0.01
+		# popular_opinion_add = 1
+	# }
+# 
+	# faith_character_modifier = {
+		# name = holy_site_cdol_babylonia_effect_name
+		# fertility = 0.20
+		# learning_per_piety_level = 2
+		# domain_tax_same_faith_mult = 0.10
+	# }
+# 
+	# faith_character_modifier_scaled = {
+		# scale = holy_site_total_artifact_rarity
+		# prosperity_growth_factor = 0.01
+	# }	
+# }
+# 
+# cdol_babylonia_eosphoros = { # The actual barony of Babylon (Hila), rather than just lazily place it at Baghdad
+	# county = c_kufa
+	# barony = b_al-hila
+# 
+	# county_holder_character_modifier = {
+		# learning = 1
+		# prosperity_growth_factor = 0.05
+	# }
+# 
+	# county_modifier_scaled = {
+		# scale = holy_site_total_artifact_rarity
+		# prosperity_growth_factor = 0.01
+		# popular_opinion_add = 1
+	# }
+# 
+	# faith_character_modifier = {
+		# name = holy_site_cdol_babylonia_effect_name
+		# fertility = 0.20
+		# learning_per_piety_level = 2
+		# domain_tax_same_faith_mult = 0.10
+	# }
+# 
+	# faith_character_modifier_scaled = {
+		# scale = holy_site_total_artifact_rarity
+		# prosperity_growth_factor = 0.01
+	# }	
+# }
+# 
+# cdol_babylonia_serpentine = { # The actual barony of Babylon (Hila), rather than just lazily place it at Baghdad
+	# county = c_kufa
+	# barony = b_al-hila
+# 
+	# county_holder_character_modifier = {
+		# learning = 1
+		# prosperity_growth_factor = 0.05
+	# }
+# 
+	# county_modifier_scaled = {
+		# scale = holy_site_total_artifact_rarity
+		# prosperity_growth_factor = 0.01
+		# popular_opinion_add = 1
+	# }
+# 
+	# faith_character_modifier = {
+		# name = holy_site_cdol_babylonia_effect_name
+		# fertility = 0.20
+		# learning_per_piety_level = 2
+		# domain_tax_same_faith_mult = 0.10
+	# }
+# 
+	# faith_character_modifier_scaled = {
+		# scale = holy_site_total_artifact_rarity
+		# prosperity_growth_factor = 0.01
+	# }	
+# }
+# 
+# cdol_babylonia_khadimiyya = { # The actual barony of Babylon (Hila), rather than just lazily place it at Baghdad
+	# county = c_kufa
+	# barony = b_al-hila
+# 
+	# county_holder_character_modifier = {
+		# learning = 1
+		# prosperity_growth_factor = 0.05
+	# }
+# 
+	# county_modifier_scaled = {
+		# scale = holy_site_total_artifact_rarity
+		# prosperity_growth_factor = 0.01
+		# popular_opinion_add = 1
+	# }
+# 
+	# faith_character_modifier = {
+		# name = holy_site_cdol_babylonia_effect_name
+		# fertility = 0.20
+		# learning_per_piety_level = 2
+		# domain_tax_same_faith_mult = 0.10
+	# }
+# 
+	# faith_character_modifier_scaled = {
+		# scale = holy_site_total_artifact_rarity
+		# prosperity_growth_factor = 0.01
+	# }	
+# }
+# 
+# cdol_babylonia_siddiqa = { # The actual barony of Babylon (Hila), rather than just lazily place it at Baghdad
+	# county = c_kufa
+	# barony = b_al-hila
+# 
+	# county_holder_character_modifier = {
+		# learning = 1
+		# prosperity_growth_factor = 0.05
+	# }
+# 
+	# county_modifier_scaled = {
+		# scale = holy_site_total_artifact_rarity
+		# prosperity_growth_factor = 0.01
+		# popular_opinion_add = 1
+	# }
+# 
+	# faith_character_modifier = {
+		# name = holy_site_cdol_babylonia_effect_name
+		# fertility = 0.20
+		# learning_per_piety_level = 2
+		# domain_tax_same_faith_mult = 0.10
+	# }
+# 
+	# faith_character_modifier_scaled = {
+		# scale = holy_site_total_artifact_rarity
+		# prosperity_growth_factor = 0.01
+	# }	
+# }
+# 
+# cdol_babylonia_madeleinist = { # The actual barony of Babylon (Hila), rather than just lazily place it at Baghdad
+	# county = c_kufa
+	# barony = b_al-hila
+# 
+	# county_holder_character_modifier = {
+		# learning = 1
+		# prosperity_growth_factor = 0.05
+	# }
+# 
+	# county_modifier_scaled = {
+		# scale = holy_site_total_artifact_rarity
+		# prosperity_growth_factor = 0.01
+		# popular_opinion_add = 1
+	# }
+# 
+	# faith_character_modifier = {
+		# name = holy_site_cdol_babylonia_effect_name
+		# fertility = 0.20
+		# learning_per_piety_level = 2
+		# domain_tax_same_faith_mult = 0.10
+	# }
+# 
+	# faith_character_modifier_scaled = {
+		# scale = holy_site_total_artifact_rarity
+		# prosperity_growth_factor = 0.01
+	# }	
+# }
+# 
+# cdol_babylonia_maromil = { # The actual barony of Babylon (Hila), rather than just lazily place it at Baghdad
+	# county = c_kufa
+	# barony = b_al-hila
+# 
+	# county_holder_character_modifier = {
+		# learning = 1
+		# prosperity_growth_factor = 0.05
+	# }
+# 
+	# county_modifier_scaled = {
+		# scale = holy_site_total_artifact_rarity
+		# prosperity_growth_factor = 0.01
+		# popular_opinion_add = 1
+	# }
+# 
+	# faith_character_modifier = {
+		# name = holy_site_cdol_babylonia_effect_name
+		# fertility = 0.20
+		# learning_per_piety_level = 2
+		# domain_tax_same_faith_mult = 0.10
+	# }
+# 
+	# faith_character_modifier_scaled = {
+		# scale = holy_site_total_artifact_rarity
+		# prosperity_growth_factor = 0.01
+	# }	
+# }
+# 
+# cdol_babylonia_hermaphrodite = { # The actual barony of Babylon (Hila), rather than just lazily place it at Baghdad
+	# county = c_kufa
+	# barony = b_al-hila
+# 
+	# county_holder_character_modifier = {
+		# learning = 1
+		# prosperity_growth_factor = 0.05
+	# }
+# 
+	# county_modifier_scaled = {
+		# scale = holy_site_total_artifact_rarity
+		# prosperity_growth_factor = 0.01
+		# popular_opinion_add = 1
+	# }
+# 
+	# faith_character_modifier = {
+		# name = holy_site_cdol_babylonia_effect_name
+		# fertility = 0.20
+		# learning_per_piety_level = 2
+		# domain_tax_same_faith_mult = 0.10
+	# }
+# 
+	# faith_character_modifier_scaled = {
+		# scale = holy_site_total_artifact_rarity
+		# prosperity_growth_factor = 0.01
+	# }	
+# }
+# 
+# cdol_babylonia_valfreya = { # The actual barony of Babylon (Hila), rather than just lazily place it at Baghdad
+	# county = c_kufa
+	# barony = b_al-hila
+# 
+	# county_holder_character_modifier = {
+		# learning = 1
+		# prosperity_growth_factor = 0.05
+	# }
+# 
+	# county_modifier_scaled = {
+		# scale = holy_site_total_artifact_rarity
+		# prosperity_growth_factor = 0.01
+		# popular_opinion_add = 1
+	# }
+# 
+	# faith_character_modifier = {
+		# name = holy_site_cdol_babylonia_effect_name
+		# fertility = 0.20
+		# learning_per_piety_level = 2
+		# domain_tax_same_faith_mult = 0.10
+	# }
+# 
+	# faith_character_modifier_scaled = {
+		# scale = holy_site_total_artifact_rarity
+		# prosperity_growth_factor = 0.01
+	# }	
+# }
+
+# Thingvellir, held great importance in Norse culture. It was the site of the Alþingi, the national assembly of Iceland. It was also a gathering place for religious and cultural events.
+valfreya_thingvellir = {
+	county = c_sudurland
+
+	county_holder_character_modifier = {
+		all_tax_mult = 0.025
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		popular_opinion_add = 1
+		prosperity_growth_factor = 0.01
+	}
+
+	faith_character_modifier = {
+		name = holy_site_valfreya_thingvellir_effect_name
+		stewardship_per_piety_level = 2
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		defender_advantage = 1
+	}
+}
+
+valfreya_constantinople = {
+	county = c_byzantion
+
+	county_holder_character_modifier = {
+		learning = 1
+		courtier_and_guest_opinion = 5
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		all_tax_mult = 0.01
+		popular_opinion_add = 1
+	}
+
+	faith_character_modifier = {
+		name = holy_site_valfreya_constantinople_effect_name
+		cultural_head_fascination_mult = 0.15
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		cultural_head_fascination_mult = 0.01
+	}
+}
+
+valfreya_trelleborg = {
+	county = c_skane
+	barony = b_trelleborg
+
+	county_holder_character_modifier = {
+		stewardship = 1
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		popular_opinion_add = 2
+	}
+
+	faith_character_modifier = {
+		name = holy_site_valfreya_trelleborg_effect_name
+		diplomacy_per_prestige_level = 2
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		build_speed = -0.015
+	}
+}

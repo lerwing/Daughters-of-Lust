@@ -1,0 +1,702 @@
+﻿ntls_essence_max = {
+	value = 20
+	multiply = {
+		value = 1
+		if = {
+			limit = {
+				OR = {
+					AND = {	
+						has_trait = dol_ntls_fox_spirit
+						has_trait_xp = {
+							trait = dol_ntls_fox_spirit
+							value >= dol_ntls_2_tail_level 
+						}
+					}
+					AND = {
+						has_variable = fox_tail_xp
+						var:fox_tail_xp >= dol_ntls_2_tail_level
+					}
+				}
+			}
+			add = 1
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {	
+						has_trait = dol_ntls_fox_spirit
+						has_trait_xp = {
+							trait = dol_ntls_fox_spirit
+							value >= dol_ntls_3_tail_level 
+						}
+					}
+					AND = {
+						has_variable = fox_tail_xp
+						var:fox_tail_xp >= dol_ntls_3_tail_level
+					}
+				}
+			}
+			add = 0.5
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {	
+						has_trait = dol_ntls_fox_spirit
+						has_trait_xp = {
+							trait = dol_ntls_fox_spirit
+							value >= dol_ntls_4_tail_level 
+						}
+					}
+					AND = {
+						has_variable = fox_tail_xp
+						var:fox_tail_xp >= dol_ntls_4_tail_level
+					}
+				}
+			}
+			add = 0.5
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {	
+						has_trait = dol_ntls_fox_spirit
+						has_trait_xp = {
+							trait = dol_ntls_fox_spirit
+							value >= dol_ntls_5_tail_level 
+						}
+					}
+					AND = {
+						has_variable = fox_tail_xp
+						var:fox_tail_xp >= dol_ntls_5_tail_level
+					}
+				}
+			}
+			add = 0.5
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {	
+						has_trait = dol_ntls_fox_spirit
+						has_trait_xp = {
+							trait = dol_ntls_fox_spirit
+							value >= dol_ntls_6_tail_level 
+						}
+					}
+					AND = {
+						has_variable = fox_tail_xp
+						var:fox_tail_xp >= dol_ntls_6_tail_level
+					}
+				}
+			}
+			add = 0.5
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {	
+						has_trait = dol_ntls_fox_spirit
+						has_trait_xp = {
+							trait = dol_ntls_fox_spirit
+							value >= dol_ntls_7_tail_level 
+						}
+					}
+					AND = {
+						has_variable = fox_tail_xp
+						var:fox_tail_xp >= dol_ntls_7_tail_level
+					}
+				}
+			}
+			add = 0.5
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {	
+						has_trait = dol_ntls_fox_spirit
+						has_trait_xp = {
+							trait = dol_ntls_fox_spirit
+							value >= dol_ntls_8_tail_level 
+						}
+					}
+					AND = {
+						has_variable = fox_tail_xp
+						var:fox_tail_xp >= dol_ntls_8_tail_level
+					}
+				}
+			}
+			add = 0.5
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {	
+						has_trait = dol_ntls_fox_spirit
+						has_trait_xp = {
+							trait = dol_ntls_fox_spirit
+							value >= dol_ntls_9_tail_level 
+						}
+					}
+					AND = {
+						has_variable = fox_tail_xp
+						var:fox_tail_xp >= dol_ntls_9_tail_level
+					}
+				}
+			}
+			add = 1
+		}
+	}
+	if = {
+		limit = { has_variable = kitsune_centre_centre_perk }
+		add = {
+			value = 10
+			multiply = var:kitsune_centre_centre_perk
+			max = 50
+		}
+	}
+	if = {
+		limit = { any_equipped_character_artifact = { has_variable = essence_cap_flat } }
+		every_equipped_character_artifact = {
+			limit = { has_variable = essence_cap_flat }
+			add = {
+				value = var:essence_cap_flat
+				multiply = 2
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = essence_cap_flat }
+		add = {
+			value = var:essence_cap_flat
+			multiply = 2
+		}
+	}
+	if = {
+		limit = {
+			any_sub_realm_county = {
+				OR = {
+					has_county_modifier = dol_wasteland_lust_embers
+					has_county_modifier = dol_wasteland_lust_embers_2
+				}
+			}
+		}
+		every_sub_realm_county = {
+			limit = { has_county_modifier = dol_wasteland_lust_embers }
+			add = 2
+		}
+		every_sub_realm_county = {
+			limit = { has_county_modifier = dol_wasteland_lust_embers_2 }
+			add = 4
+		}
+	}
+	multiply = {
+		value = ntls_essence_max_mult
+	}
+	round = yes
+}
+
+ntls_essence_max_mult = {
+	value = 1
+	if = {
+		limit = { any_equipped_character_artifact = { has_variable = essence_cap_percent } }
+		every_equipped_character_artifact = {
+			limit = { has_variable = essence_cap_percent }
+			add = {
+				value = var:essence_cap_percent
+				multiply = 0.05
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = essence_cap_percent }
+		add = {
+			value = var:essence_cap_percent
+			multiply = 0.05
+		}
+	}
+	if = {
+		limit = {
+			any_sub_realm_county = {
+				OR = {
+					has_county_modifier = dol_wasteland_lust_embers_percent
+					has_county_modifier = dol_wasteland_lust_embers_percent_2
+				}
+			}
+		}
+		every_sub_realm_county = {
+			limit = { has_county_modifier = dol_wasteland_lust_embers_percent }
+			add = 0.05
+		}
+		every_sub_realm_county = {
+			limit = { has_county_modifier = dol_wasteland_lust_embers_percent_2 }
+			add = 0.1
+		}
+	}
+}
+
+cdol_gui_ntls_essence = {
+	value = 0
+	add = var:dol_ntls_essence
+}
+
+# Essence regen
+## In original ToNT design this triggers every six months, scaled on learning.
+dol_ntls_essence_regen = {
+	value = 2
+	multiply = {
+		value = 1
+		add = {
+			# Scales every five learning levels, rounded down
+			value = learning
+			divide = 5
+			floor = yes
+		}
+	}
+	if = {
+		limit = { any_equipped_character_artifact = { has_variable = essence_gain_flat } }
+		every_equipped_character_artifact = {
+			limit = { has_variable = essence_gain_flat }
+			add = {
+				value = var:essence_gain_flat
+				multiply = 0.5
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = essence_gain_flat }
+		add = {
+			value = var:essence_gain_flat
+			multiply = 0.5
+		}
+	}
+	if = {
+		limit = { any_equipped_character_artifact = { has_variable = essence_gain_percent } }
+		every_equipped_character_artifact = {
+			limit = { has_variable = essence_gain_percent }
+			add = {
+				value = var:essence_gain_percent
+				multiply = 0.05
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = essence_gain_percent }
+		add = {
+			value = var:essence_gain_percent
+			multiply = 0.05
+		}
+	}
+}
+
+dol_ntls_essence_sex_regen = {
+	value = 1
+	add = {
+		value = 0
+		add = {
+			# Scales every eight learning levels, rounded down
+			value = learning
+			divide = 8
+			floor = yes
+			max = 5
+		}
+	}
+	if = {
+		limit = { any_equipped_character_artifact = { has_variable = essence_gain_flat } }
+		every_equipped_character_artifact = {
+			limit = { has_variable = essence_gain_flat }
+			add = {
+				value = var:essence_gain_flat
+				multiply = 0.5
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = essence_gain_flat }
+		add = {
+			value = var:essence_gain_flat
+			multiply = 0.5
+		}
+	}
+	if = {
+		limit = { any_equipped_character_artifact = { has_variable = essence_gain_percent } }
+		every_equipped_character_artifact = {
+			limit = { has_variable = essence_gain_percent }
+			add = {
+				value = var:essence_gain_percent
+				multiply = 0.05
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = essence_gain_percent }
+		add = {
+			value = var:essence_gain_percent
+			multiply = 0.05
+		}
+	}
+}
+
+dol_ntls_essence_sex_regen_cd = {
+	# In days
+	value = 180
+	if = {
+		limit = { has_perk = kitsune_centre_left_1_perk }
+		divide = 2
+		# Don't need it, but just in case
+		round = yes
+	}
+}
+
+# Tail levels
+## Need to be updated in concordance with the trait's level because inserting the svalue as track levels doesn't work for some reason.
+### This one is mostly for debug - the trait panel doesn't show decimals, but it is there.
+dol_ntls_current_tail_xp = {
+	value = "has_trait_xp(dol_ntls_fox_spirit)"
+}	
+	
+dol_ntls_1_tail_level = {
+	value = 0
+}
+
+dol_ntls_2_tail_level = {
+	value = 12.5
+}
+
+dol_ntls_2_tail_level_nearby = {
+	value = dol_ntls_2_tail_level
+	subtract = dol_ntls_annual_tail_xp_gain
+}
+
+dol_ntls_3_tail_level = {
+	value = 25
+}
+
+dol_ntls_3_tail_level_nearby = {
+	value = dol_ntls_3_tail_level
+	subtract = dol_ntls_annual_tail_xp_gain
+}
+
+dol_ntls_4_tail_level = {
+	value = 37.5
+}
+
+dol_ntls_4_tail_level_nearby = {
+	value = dol_ntls_4_tail_level
+	subtract = dol_ntls_annual_tail_xp_gain
+}
+
+dol_ntls_5_tail_level = {
+	value = 50
+}
+
+dol_ntls_5_tail_level_nearby = {
+	value = dol_ntls_5_tail_level
+	subtract = dol_ntls_annual_tail_xp_gain
+}
+
+dol_ntls_6_tail_level = {
+	value = 62.5
+}
+
+dol_ntls_6_tail_level_nearby = {
+	value = dol_ntls_6_tail_level
+	subtract = dol_ntls_annual_tail_xp_gain
+}
+
+dol_ntls_7_tail_level = {
+	value = 75
+}
+
+dol_ntls_7_tail_level_nearby = {
+	value = dol_ntls_7_tail_level
+	subtract = dol_ntls_annual_tail_xp_gain
+}
+
+dol_ntls_8_tail_level = {
+	value = 87.5
+}
+
+dol_ntls_8_tail_level_nearby = {
+	value = dol_ntls_8_tail_level
+	subtract = dol_ntls_annual_tail_xp_gain
+}
+
+dol_ntls_9_tail_level = {
+	value = 100
+}
+
+dol_ntls_9_tail_level_nearby = {
+	value = dol_ntls_9_tail_level
+	subtract = dol_ntls_annual_tail_xp_gain
+}
+
+dol_ntls_years_to_tail_asc = {
+	value = 10
+	if = {
+		limit = { has_game_rule = dol_ntls_years_to_tail_asc_halved }
+		divide = 2
+	}
+	if = {
+		limit = { has_game_rule = dol_ntls_years_to_tail_asc_doubled }
+		multiply = 2
+	}
+}
+
+dol_ntls_annual_tail_xp_gain = {
+	value = 12.5
+	divide = dol_ntls_years_to_tail_asc
+}
+
+dol_ntls_on_seduce_xp = {
+	value = dol_ntls_annual_tail_xp_gain
+	divide = 50
+	multiply = dol_ntls_on_seduce_xp_mult
+}
+
+dol_ntls_on_seduce_xp_mult = {
+	value = {
+		integer_range = { 
+			min = 2
+			max = 10
+		}
+	}
+}
+
+dol_ntls_on_seduce_lifestyle_xp_mult = {
+	value = {
+		integer_range = { 
+			min = 10
+			max = 40
+		}
+	}
+}
+
+dol_ntls_on_eat_soul_xp = {
+	value = dol_ntls_annual_tail_xp_gain
+	divide = 50
+	multiply = dol_ntls_on_eat_soul_xp_mult
+}
+
+dol_ntls_on_eat_soul_xp_mult = {
+	value = {
+		fixed_range = {
+			min = 10
+			max = 50
+		}
+	}
+}
+
+dol_ntls_on_eat_soul_lifestyle_xp_mult = {
+	value = {
+		integer_range = { 
+			min = 100
+			max = 200
+		}
+	}
+}
+
+dol_ntls_tail_xp_allowed = {
+	value = 12.5
+	if = {
+		limit = {
+			has_variable = dol_ntls_fox_tails_unlocked
+		}
+		multiply = var:dol_ntls_fox_tails_unlocked
+	}
+	else = {
+		multiply = 1
+	}
+	subtract = dol_ntls_annual_tail_xp_gain
+	max = 100
+}
+# Ability cost
+dol_ntls_shapeshift_decision_req = {
+	value = 40
+	if = {
+		limit = { has_perk = kitsune_left_4_3_perk }
+		multiply = 0.6
+	}
+	round = yes
+}
+
+dol_ntls_shapeshift_decision_cost = {
+	value = dol_ntls_shapeshift_decision_req
+	multiply = -1
+}
+
+dol_ntls_possession_secret_req = {
+	value = 50
+}
+
+dol_ntls_possession_secret_cost = {
+	value = dol_ntls_possession_secret_req
+	multiply = -1
+}
+
+dol_ntls_bestow_plague_req = {
+	value = 80
+}
+
+dol_ntls_bestow_plague_cost = {
+	value = dol_ntls_bestow_plague_req
+	multiply = -1
+}
+
+dol_ntls_charm_req = {
+	value = 20
+}
+
+dol_ntls_charm_cost = {
+	value = 20
+	multiply = -1
+}
+
+dol_ntls_foxfire_light_req = {
+	value = 30
+}
+
+dol_ntls_foxfire_light_cost = {
+	value = dol_ntls_foxfire_light_req
+	multiply = -1
+}
+
+dol_ntls_foxfire_heavy_req = {
+	value = 75
+}
+
+dol_ntls_foxfire_heavy_cost = {
+	value = dol_ntls_foxfire_heavy_req
+	multiply = -1
+}
+
+dol_ntls_foxfire_army_req = {
+	value = 90
+}
+
+dol_ntls_foxfire_army_cost = {
+	value = dol_ntls_foxfire_army_req
+	multiply = -1
+}
+
+# Libidinist
+dol_ntls_lover_count = {
+	value = 0
+	every_relation = {
+		type = lover
+		add = 1
+	}
+	max = 10
+	#desc = dol_ntls_lover_count_desc
+}
+
+dol_ntls_enlightenment_statcheck = {
+	value = 0
+	add = {
+		value = diplomacy
+		multiply = 22
+	}
+	add = {
+		value = martial
+		multiply = 10
+	}
+	add = {
+		value = stewardship
+		multiply = 14
+	}
+	add = {
+		value = intrigue
+		multiply = 24
+	}
+	add = {
+		value = learning
+		multiply = 30
+	}
+	divide = 100
+	add = 10
+	if = {
+		limit = { 
+			OR = {
+				has_character_flag = dol_ntls_0300_a_modifier 
+				has_character_modifier = dol_ntls_0300_a_modifier
+			}
+		}
+		add = 5
+	}
+	if = {
+		limit = { 
+			OR = {
+				has_character_flag = dol_ntls_0300_b_modifier 
+				has_character_modifier = dol_ntls_0300_b_modifier
+			}
+		}
+		add = 10
+	}
+	if = {
+		limit = { 
+			OR = {
+				has_character_flag = dol_ntls_0300_c_modifier 
+				has_character_modifier = dol_ntls_0300_c_modifier
+			}
+		}
+		add = 15
+	}
+	add = {
+		value = piety_level
+		multiply = 5
+		max = 25
+	}
+	round = yes
+}
+
+dol_ntls_enlightenment_duel_statcheck = {
+	value = mediocre_skill_rating
+	if = {
+		limit = {
+			has_variable = dol_ntls_fox_tails_unlocked
+		}
+		add = {
+			value = var:dol_ntls_fox_tails_unlocked
+			multiply = 1.5
+		}
+	}
+	floor = yes
+}
+
+dol_ntls_0300_b_req = { 
+	value = 7
+	if = {
+		limit = {
+			has_variable = dol_ntls_fox_tails_unlocked
+		}
+		add = {
+			value = var:dol_ntls_fox_tails_unlocked
+			multiply = 1.25
+		}
+	}
+	round = yes
+}
+
+dol_ntls_0300_b_cost = {
+	value = dol_ntls_0300_b_req
+	multiply = -1
+}
+
+dol_ntls_0300_c_req = { 
+	value = 15
+	if = {
+		limit = {
+			has_variable = dol_ntls_fox_tails_unlocked
+		}
+		add = {
+			value = var:dol_ntls_fox_tails_unlocked
+			multiply = 2.25
+		}
+	}
+	round = yes
+}
+
+dol_ntls_0300_c_cost = {
+	value = dol_ntls_0300_c_req
+	multiply = -1
+}

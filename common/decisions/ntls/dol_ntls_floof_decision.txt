@@ -1,0 +1,149 @@
+﻿# Lyskorie: What good is a tail if you can't hug it?
+
+dol_ntls_floof_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_dol_ntls_gumiho.dds" 
+	}
+	desc = dol_ntls_floof_decision_desc
+	selection_tooltip = dol_ntls_floof_decision_tooltip
+
+	#decision_group_type = dol_ntls
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 120
+		duchy = 120
+		kingdom = 120
+		empire = 120
+		hegemony = 120
+	}
+
+	cooldown = { days = 1825 }
+
+	is_shown = {
+		OR = {
+			# Either be a floof yourself
+			dol_ntls_is_fox_spirit_trigger = yes
+			# Or someone close enough to you is
+			any_relation = { type = soulmate this = { dol_ntls_is_fox_spirit_trigger = yes } }
+			any_relation = { type = best_friend this = { dol_ntls_is_fox_spirit_trigger = yes } }
+			any_relation = { type = lover this = { dol_ntls_is_fox_spirit_trigger = yes } }
+			any_relation = { type = friend this = { dol_ntls_is_fox_spirit_trigger = yes } }
+			any_relation = { type = potential_lover this = { dol_ntls_is_fox_spirit_trigger = yes } }
+			any_spouse = { dol_ntls_is_fox_spirit_trigger = yes }
+			any_close_family_member = { dol_ntls_is_fox_spirit_trigger = yes }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available = yes
+	}
+
+	effect = {
+		custom_tooltip = pet_decision_effect_tooltip
+		hidden_effect = {
+			random_list = {
+				1 = {
+					trigger = { dol_ntls_is_fox_spirit_trigger = yes }
+					root = { save_scope_as = floofer }
+				}
+				1 = {
+					trigger = {
+						OR = {
+							any_relation = { type = soulmate this = { dol_ntls_is_fox_spirit_trigger = yes } }
+							any_relation = { type = best_friend this = { dol_ntls_is_fox_spirit_trigger = yes } }
+							any_relation = { type = lover this = { dol_ntls_is_fox_spirit_trigger = yes } }
+							any_relation = { type = friend this = { dol_ntls_is_fox_spirit_trigger = yes } }
+							any_relation = { type = potential_lover this = { dol_ntls_is_fox_spirit_trigger = yes } }
+							any_spouse = { dol_ntls_is_fox_spirit_trigger = yes }
+							any_close_family_member = { dol_ntls_is_fox_spirit_trigger = yes }
+						}
+					}
+					every_relation ?= { 
+						type = soulmate
+						limit = { dol_ntls_is_fox_spirit_trigger = yes }
+						add_to_list = floofer_list
+					}
+					every_relation ?= { 
+						type = best_friend
+						limit = { dol_ntls_is_fox_spirit_trigger = yes }
+						add_to_list = floofer_list
+					}
+					every_relation ?= { 
+						type = lover
+						limit = { dol_ntls_is_fox_spirit_trigger = yes }
+						add_to_list = floofer_list
+					}
+					every_relation ?= { 
+						type = friend
+						limit = { dol_ntls_is_fox_spirit_trigger = yes }
+						add_to_list = floofer_list
+					}
+					every_relation ?= { 
+						type = potential_lover
+						limit = { dol_ntls_is_fox_spirit_trigger = yes }
+						add_to_list = floofer_list
+					}
+					every_spouse ?= { 
+						limit = { dol_ntls_is_fox_spirit_trigger = yes }
+						add_to_list = floofer_list
+					}
+					every_close_family_member ?= { 
+						limit = { dol_ntls_is_fox_spirit_trigger = yes }
+						add_to_list = floofer_list
+					}
+					random_in_list = {
+						list = floofer_list
+						save_scope_as = floofer
+					}
+				}
+			}
+			# The odds are rigged from the start buddy
+			random_list = {
+				70 = {
+					desc = dol_ntls.0211.b.normal
+					save_scope_value_as = {
+						name = dol_ntls_0212_outcome
+						value = flag:outcome_normal
+					}
+				}
+				29 = {
+					desc = dol_ntls.0211.b.relaxed
+					save_scope_value_as = {
+						name = dol_ntls_0212_outcome
+						value = flag:outcome_relaxed
+					}
+				}
+				1 = {
+					trigger = { dol_ntls_is_fox_spirit_trigger = no }
+					desc = dol_ntls.0211.b.death
+					save_scope_value_as = {
+						name = dol_ntls_0212_outcome
+						value = flag:outcome_death
+					}
+				}
+			}
+		}
+		trigger_event = {
+			id = dol_ntls.0211
+		}
+	}
+	
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 0
+
+		modifier = {
+			add = 100
+			stress > 10
+		}
+
+		modifier = {
+			add = 100
+			stress > 50
+		}
+	}
+}

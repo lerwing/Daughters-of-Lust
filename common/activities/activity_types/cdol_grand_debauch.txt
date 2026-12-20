@@ -1,0 +1,3589 @@
+﻿@weight_up_ai_select_province_small = 10
+@weight_up_ai_select_province_medium = 50
+@weight_up_ai_select_province_large = 250
+@weight_up_ai_select_province_massive = 500
+
+@feast_cost_gold_low = tiny_gold_value
+@feast_cost_gold_medium = medium_gold_value
+@feast_cost_gold_high = major_gold_value
+
+activity_cdol_grand_debauch = {
+	is_shown = {
+		is_landed_or_landless_administrative = yes
+		highest_held_title_tier > tier_barony
+		trigger_if = {
+			limit = {
+				is_ai = yes
+				NOT = { has_character_flag = feast_ai_override }
+			}
+			years_from_game_start >= 3
+			ai_should_focus_on_building_in_their_capital = no
+			is_at_war = no
+			OR = {
+				has_character_flag = feasts_a_lot
+				short_term_gold >= feast_activity_cost
+				AND = {
+					house ?= { has_house_aspiration_parameter = orgies_costs_treasury }
+					short_term_treasury >= feast_activity_cost
+				}
+			}
+			trigger_if = { # Throttle Counts
+				limit = {
+					highest_held_title_tier = tier_county
+					NOR = {
+						has_government = japan_administrative_government
+						has_government = japan_feudal_government
+					}
+				}
+				ai_sociability >= 100
+			}
+		}
+		age >= 16
+
+		trigger_if = {
+			limit = {
+				is_ai = yes
+			}
+			NOT = {
+				has_realm_law = uncrowned
+			}
+		}
+	}
+
+	can_start_showing_failures_only = {
+		NOT = { is_activity_type_on_cooldown = activity_cdol_grand_debauch }
+		trigger_if = {
+			limit = {
+				OR = {
+					is_ai = no
+					NOT = { has_character_flag = feast_ai_override }
+				}
+			}
+			is_available_adult = yes
+		}
+	}
+
+	is_valid = {
+		NOT = {
+			has_variable = activity_invalidated
+		}
+		scope:host = {
+			is_alive = yes
+			is_capable_adult = yes
+			is_imprisoned = no
+			is_landed_or_landless_administrative = yes
+			NOT = { is_incapable = yes }
+			age >= 16
+		}
+		# If no one shows up
+		trigger_if = {
+			limit = {
+				is_current_phase_active = yes
+			}
+			has_attending_activity_guests = yes
+		}
+	}
+	
+	on_invalidated = {
+		# Host becomes unlanded
+		if = {
+			limit = {
+				scope:host = { is_landed = no }
+			}
+			scope:activity = {
+				activity_type = { save_scope_as = activity_type }
+			}
+			every_attending_character = {
+				trigger_event = activity_system.0320
+			}
+		}
+		if = {
+			limit = {
+				scope:host = { is_incapable = yes }
+			}
+			scope:activity = {
+				activity_type = { save_scope_as = activity_type }
+			}
+			scope:host = {
+				trigger_event = activity_system.0330
+			}
+			every_attending_character = {
+				limit = { NOT = { this = scope:host } }
+				trigger_event = activity_system.0331
+			}
+		}
+		if = { # No one shows up
+			limit = {
+				has_attending_activity_guests = no
+			}
+			scope:activity = {
+				activity_type = { save_scope_as = activity_type }
+				activity_location = { save_scope_as = location }
+			}
+			scope:host = { trigger_event = activity_system.0100 }
+		}
+	}
+
+	on_host_death = {
+		scope:activity = {
+			set_variable = {
+				name = activity_invalidated
+			}
+		}
+	}
+
+
+	###################
+	# PARAMETERS
+	###################
+
+	#is_grand_activity = no
+	is_single_location = yes
+
+	province_filter = domicile_domain
+	ai_province_filter = capital
+
+	max_route_deviation_mult = 3.0
+
+	is_location_valid = {
+		has_holding = yes
+	}
+
+	province_description = {
+		desc = activity_feast_province_desc
+		# +++ / triple plus good
+		triggered_desc = {
+			trigger = { has_building_or_higher = citadel_of_aleppo_01 }
+			desc = activity_feast_province_desc_citadel_of_aleppo
+		}
+		triggered_desc = {
+			trigger = { has_building_or_higher = palace_of_aachen_01 }
+			desc = activity_feast_province_desc_palace_of_aachen
+		}
+		triggered_desc = {
+			trigger = { has_building_or_higher = doges_palace_01 }
+			desc = activity_feast_province_desc_doges_palace
+		}
+		triggered_desc = {
+			trigger = { has_building_or_higher = leisure_palace_01 }
+			desc = activity_feast_province_desc_leisure_palace
+		}
+		triggered_desc = {
+			trigger = { has_building_or_higher = kyz_kala_01 }
+			desc = activity_feast_province_desc_kyz_kala_01
+		}
+		triggered_desc = {
+			trigger = { has_building_or_higher = alhambra_01 }
+			desc = activity_feast_province_desc_alhambra
+		}
+		triggered_desc = {
+			trigger = { has_building_or_higher = cdol_hanging_gardens_great_project }
+			desc = cdol_activity_feast_province_desc_hanging_gardens
+		}
+		# ++ / double plus good
+		triggered_desc = {
+			trigger = { has_building_or_higher = royal_great_hall_1 }
+			desc = activity_feast_province_desc_royal_great_hall
+		}
+
+		# + / plus good
+		triggered_desc = {
+			trigger = { has_building_or_higher = pleasure_dome }
+			desc = activity_feast_province_desc_pleasure_dome
+		}
+	}
+
+	max_province_icons = 5
+
+	province_score = {
+		value = 0
+		# BUILDINGS
+		# Triple good / +++
+		if = {
+			limit = { has_building_or_higher = citadel_of_aleppo_01 }
+			add = 100
+		}
+		if = {
+			limit = { has_building_or_higher = palace_of_aachen_01 }
+			add = 100
+		}
+		if = {
+			limit = { has_building_or_higher = doges_palace_01 }
+			add = 100
+		}
+		if = {
+			limit = { has_building_or_higher = ghana_palace_01 }
+			add = 100
+		}
+		if = {
+			limit = { has_building_or_higher = kyz_kala_01 }
+			add = 100
+		}
+		if = {
+			limit = { has_building_or_higher = leisure_palace_01 }
+			add = 100
+		}
+		if = {
+			limit = { has_building_or_higher = alhambra_01 }
+			add = 100
+		}
+		if = {
+			limit = { has_building_or_higher = pleasure_dome }
+			add = 100
+		}
+		# Double good / ++
+		if = {
+			limit = { has_building_or_higher = royal_great_hall_1 }
+			add = 50
+		}
+		if = {
+			limit = { has_building_or_higher = cdol_grand_brothel_03 }
+			add = 50
+		}
+		if = {
+			limit = { has_building_or_higher = cdol_grand_brothel }
+			add = 25
+		}
+	}
+
+	cooldown = { years = standard_feast_cooldown_time }
+
+	# desc is only shown in debug AI watch window
+	ai_will_do = {
+		add = {
+			value = 30
+			desc = "Base"
+		}
+		add = {
+            value = ai_greed
+            multiply = -0.25
+            desc = "ai_greed"
+        }
+        add = {
+        	value = ai_sociability
+        	# 0.16
+        	multiply = 0.8
+        	desc = "ai_sociability"
+        }
+		if = {
+			limit = {
+				ai_energy < 0
+			}
+			add = {
+				add = ai_energy
+				desc = "ai_energy"
+			}
+		}
+		if = {
+			limit = { has_trait = lustful }
+			add = { # 0.16
+				value = 100
+				desc = "Is lustful"
+			}
+		}
+		if = {
+			limit = { has_trait = cdol_succubus }
+			add = {
+				value = 200
+				desc = "Will not forsake opportunity to feast"
+			}
+		}
+		if = {
+			limit = { has_trait = gregarious }
+			add = {
+				value = 25
+				desc = "Is gregarious"
+			}
+		}
+		if = {
+			limit = { has_trait = shy }
+			add = {
+				value = -100
+				desc = "Is shy"
+			}
+		}
+		if = {
+			limit = { has_trait = reclusive }
+			add = {
+				value = -30
+				desc = "Is reclusive"
+			}
+		}
+		if = {
+			limit = {
+				short_term_gold >= feast_activity_cost
+				short_term_gold >= major_gold_value
+			}
+			add = {
+				value = 30
+				desc = "Got gold to burn"
+			}
+		}
+		if = {
+			limit = { has_trait = lifestyle_reveler }
+			add = {
+				value = 50
+				desc = "Is Reveler"
+			}
+		}
+		if = {
+			limit = {
+				has_royal_court = yes 
+				has_court_type = court_intrigue
+			}
+			add = {
+				value = 10
+				desc = "Intrigue court trait"
+			}
+		}
+		# Stress
+		if = { # Low Stress
+            limit = {
+				stress >= lower_than_baseline_stress
+				NOT = { has_trait = shy }
+			}
+            add = {
+            	value = 20
+            	desc = "lower_than_baseline_stress"
+            }
+        }
+        if = { # High Stress
+        	limit = {
+				stress >= higher_than_baseline_stress
+				NOT = { has_trait = shy }
+			}
+        	add = {
+        		value = 20
+        		desc = "higher_than_baseline_stress"
+        	}
+        }
+        if = { # Very High Stress
+        	limit = {
+				stress >= high_stress
+				NOT = { has_trait = shy }
+			}
+        	add = {
+        		value = 20
+        		desc = "high_stress"
+        	}
+        }
+		if = {
+			limit = {
+				rite = { rite_has_tenet = tenet_ritual_celebrations }
+			}
+			add = {
+				value = 50
+				desc = "Host culture has Ritual Celebrations Cultural Tradition"
+			}
+		}
+		if = {
+			limit = {
+				rite = { rite_has_tenet = tenet_hedonistic }
+			}
+			add = {
+				value = 100
+				desc = "Host rite has Hedonistic Tenet"
+			}
+		}
+		if = {
+			limit = {
+				host.rite = { rite_has_tenet = tenet_asceticism	}
+			}
+			add = {
+				value = -100
+				desc = "Host rite has Asceticism tenet"
+			}
+		}
+		if = {
+			limit = {
+				is_independent_ruler = no
+				has_vassal_stance = courtly
+			}
+			add = {
+				value = -20
+				desc = courtly
+			}
+		}
+        if = {
+        	limit = { ai_has_warlike_personality = yes }
+        	add = {
+            	value = -50
+            	desc = "Warlike"
+            }
+        }
+		# Struggles.
+		if = {
+			limit = {
+				any_character_struggle = {
+					involvement = involved
+					phase_has_catalyst = catalyst_invite_diff_faith_culture_to_feast
+				}
+			}
+			# Escalating.
+			if = {
+				limit = { has_character_flag = agenda_towards_escalation }
+				add = {
+					value = -25
+					desc = debug_gui.activity_weight.struggle.wants_to_escalate
+				}
+			}
+			# Deescalating.
+			if = {
+				limit = { has_character_flag = agenda_towards_deescalation }
+				add = {
+					value = 50
+					desc = debug_gui.activity_weight.struggle.wants_to_deescalate
+				}
+			}
+		}
+        if = {
+        	limit = {
+				ai_has_warlike_personality = yes
+				war_chest_gold < war_chest_gold_maximum
+			}
+        	multiply = {
+            	value = 0.25
+            	desc = "Warlike"
+            }
+        }
+        # Economic Archetype
+		if = { # Too busy booming the economy
+            limit = {
+                OR = {
+                    ai_has_economical_boom_personality = yes
+                    has_character_flag = ai_boom
+                }
+            }
+            add = {
+            	value = -200
+            	desc = "Builder"
+            }
+        }
+        if = {
+        	limit = {
+				ai_has_conqueror_personality = yes
+				OR = {
+					AND = {
+						prestige_level < 4
+						can_use_conquest_cbs_trigger = yes
+					}
+					prestige < 1000
+				}
+			}
+        	add = {
+            	value = 1000
+            	desc = "conqueror looking for prestige"
+            }
+        }
+		if = {
+			limit = {
+				ai_has_conqueror_personality = yes
+				trigger_if = {
+					limit = {
+						prestige_level >= 4
+						can_use_conquest_cbs_trigger = yes
+					}
+					prestige_level >= 4
+				}
+				prestige >= 1000
+			}
+        	add = {
+            	value = -5000
+            	desc = "conqueror sated for prestige"
+            }
+		}
+		# Legitimacy
+		if = {
+			limit = {
+				is_valid_for_legitimacy_change = yes
+			}
+			if = { # Low Legitimacy
+				limit = {
+					OR = {
+						legitimacy_level = 1
+						legitimacy_level = 2
+					}
+				}
+				add = {
+					value = -10
+					desc = "low_legitimacy"
+				}
+			}
+			if = { # Very Low Legitimacy
+				limit = {
+					legitimacy_level = 0
+				}
+				add = {
+					value = -20
+					desc = "low_legitimacy"
+				}
+			}
+		}
+		# Plague
+		if = {
+        	limit = {
+        	    any_held_title = {
+					tier = tier_county
+        	        any_county_province = {
+        	            any_province_epidemic = {
+        	                count >= 1
+        	                outbreak_intensity < apocalyptic
+        	            }
+        	        }
+        	    }
+        	    would_follow_social_distancing_value >= -1
+        	}
+        	add = {
+        	    value = -60
+        	    desc = "Plague in Domain"
+        	}
+    	}
+    	else_if = {
+    	    limit = {
+    	        any_realm_county = {
+    	            any_county_province = {
+    	                any_province_epidemic = {
+    	                    count >= 1
+    	                    outbreak_intensity < apocalyptic
+    	                }
+    	            }
+    	        }
+    	        would_follow_social_distancing_value >= -1
+    	    }
+    	    add = {
+    	        value = -20
+    	        desc = "Plague in Top Realm"
+    	    }
+    	}
+    	if = {
+    	    limit = {
+    	        any_held_title = {
+					tier = tier_county
+    	            any_county_province = {
+    	                any_province_epidemic = {
+    	                    count >= 1
+    	                    outbreak_intensity = apocalyptic
+    	                }
+    	            }
+    	        }
+    	    }
+    	    add = {
+    	        value = -200
+    	        desc = "Apocalyptic Plague in Domain"
+    	    }
+    	}
+    	else_if = {
+    	    limit = {
+    	        any_held_title = {
+					tier = tier_county
+    	            any_county_province = {
+    	                any_province_epidemic = {
+    	                    count >= 1
+    	                    outbreak_intensity = apocalyptic
+    	                }
+    	            }
+    	        }
+    	    }
+    	    add = {
+    	        value = -40
+    	        desc = "Apocalyptic Plague in Top Realm"
+    	    }
+    	}
+		if = {
+			limit = {
+				is_ai = yes
+				has_character_flag = feast_ai_override
+			}
+			add = 10000
+		}
+		if = {
+			limit = {
+				is_ai = yes
+				has_character_flag = orgy_ai_override
+			}
+			add = 10000
+		}
+	}
+
+	###################
+	# GUEST HANDLING
+	###################
+
+	max_guests = 40
+
+	guest_invite_rules = {
+		rules = {
+			1 = activity_invite_rule_friends
+			1 = activity_invite_rule_close_family		
+			9 = activity_invite_rule_extended_family		
+			9 = activity_invite_spouses	
+			2 = activity_invite_rule_courtiers
+			2 = activity_invite_rule_guests
+			2 = activity_invite_rule_vassals
+			9 = activity_invite_rule_vassal_spouses			
+			2 = activity_invite_rule_lovers
+			4 = activity_invite_neighbouring_rulers
+			9 = activity_invite_rule_rulers_spouses
+			5 = activity_invite_rule_knights
+			6 = activity_invite_rule_liege
+			6 = activity_invite_rule_fellow_vassals
+			9 = activity_invite_rule_fellow_vassals_spouses
+			9 = activity_invite_rule_landless_adventurers_restricted_range_opinion
+			9 = activity_invite_rule_prostitutes
+		}
+	}
+
+	can_be_activity_guest = {
+		is_adult = yes
+		is_healthy = yes
+		in_diplomatic_range = scope:host
+		age >= 16
+	}
+
+	host_intents = {
+		intents = { cdol_revel_intent }
+		default = cdol_revel_intent
+	}
+
+	guest_intents = {
+		intents = { cdol_revel_intent }
+		default = cdol_revel_intent
+	}
+
+	guest_join_chance = {
+		base = -50
+		base_activity_modifier = yes
+
+		modifier = {
+			has_trait = lustful
+			add = 100
+    	}
+		modifier = {
+			has_trait = seducer
+			add = 100
+    	}
+		modifier = {
+			has_trait = sadistic
+			add = 50
+    	}
+		modifier = {
+			has_trait = chaste
+			add = -100
+    	}
+		modifier = {
+			has_trait = shy
+			add = -50
+    	}
+		modifier = {
+			has_trait = craven
+			add = -20
+    	}
+		modifier = {
+			has_trait = lifestyle_reveler
+			add = 20
+    	}
+		modifier = {
+			has_trait = lifestyle_prostitute
+			add = 20
+    	}    	
+		modifier = {
+			has_trait = deviant
+			add = 100
+    	}
+		modifier = { # Make it less of a sausage party
+			is_female = yes
+			add = 50
+    	}
+		modifier = {
+			rite = {
+				rite_has_tenet = tenet_carnal_exaltation
+			}
+			add = 50
+    	}
+		modifier = {
+			rite = {
+				rite_has_tenet = tenet_hedonistic
+			}
+			add = 50
+    	}
+		modifier = {
+			rite = {
+				rite_has_tenet = tenet_polyamory
+			}
+			add = 20
+    	}
+		modifier = {
+			rite = {
+				rite_has_tenet = tenet_natural_primitivism
+			}
+			add = 20
+    	}
+    	modifier = {
+    		culture = { has_cultural_tradition = tradition_polygamous }
+    		add = 20
+    	}
+		modifier = {
+			rite = {
+				rite_has_doctrine = doctrine_adultery_women_accepted
+			}
+			add = 20
+    	}
+		modifier = {
+			rite = {
+				rite_has_doctrine = doctrine_adultery_men_accepted
+			}
+			add = 20
+    	}
+		modifier = {
+			rite = {
+				trait_is_virtue_rite = lustful
+			}
+			add = 25
+    	}
+		# modifier = {
+			# faith.religion = religion:carnd_lilith_religion
+			# add = 100
+    	# }
+    	# # 0.15 - Splitting the pagans
+		# modifier = {
+			# faith.religion = religion:carnd_lilith_pagan_religion
+			# add = 100
+    	# }
+    	#
+    	# 0.17 - Incorporating CDEI's Xuansu
+		#modifier = {
+			#faith.religion = religion:carnd_lilith_sinitic_religion
+			#add = 100
+    	#}
+    	# 0.18 - 
+		modifier = {
+			rite = { dol_is_lilithist_faith_in_general = yes }
+			add = 100
+		}
+		modifier = {
+			cdol_is_succubus_trigger = yes
+			add = 100
+    	}
+    	modifier = {
+			dol_ntls_is_fox_spirit_trigger = yes
+			add = 100
+    	}
+    	modifier = { # Much more likely if you have a prestigious court
+			scope:host = { court_grandeur_current_level >= 6 }
+			add = 25
+		}
+  	 	modifier = { # Much more likely if you have a prestigious court
+			scope:host = { court_grandeur_current_level >= 10 }
+			add = 50
+		}
+
+		modifier = {
+			scope:grand_debauch_option_guest_gender ?= flag:grand_debauch_option_guest_gender_only_men
+			is_female = yes 
+			add = -100000
+			desc = GRAND_DEBAUCH_FORBIDDEN_FROM_COMING
+		}
+
+		modifier = {
+			scope:grand_debauch_option_guest_gender ?= flag:grand_debauch_option_guest_gender_only_women
+			is_male = yes 
+			add = -100000
+			desc = GRAND_DEBAUCH_FORBIDDEN_FROM_COMING
+		}
+		# Scripted Modifiers
+		activity_guest_shared_ai_accept_modifier = yes
+	}
+
+	travel_entourage_selection = {
+		weight = {
+			value = standard_travel_entourage_additions
+			if = {
+				limit = {
+					OR = {
+						has_weak_physical_health_traits_trigger = yes
+						has_easily_mocked_physical_attribute_trigger = yes
+					}
+				}
+				add = -1000
+			}
+		}
+		max = 5
+		invite_rule_order = 2
+	}
+
+	cost = {
+		gold = {
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							is_ai = yes
+							has_character_flag = feast_ai_override
+						}
+						government_has_flag = government_is_mandala
+						AND = {
+							house ?= { has_house_aspiration_parameter = orgies_costs_treasury }
+							has_treasury = yes
+						}
+						government_allows = barter
+					}	
+				}
+				value = 0
+			}
+			else = {
+				add = {
+					add = {
+						value = feast_activity_cost
+						desc = feast_activity_cost_desc
+					}
+					add = {
+						value = feast_activity_cost
+						multiply = activity_cost_scale_by_era
+						subtract = feast_activity_cost
+						desc = activity_cost_scale_by_era_desc
+					}
+					if = {
+						limit = {
+							scope:province ?= { has_building_or_higher = citadel_of_aleppo_01 }
+						}
+						add = {
+							value = 0
+							add = {
+								value = feast_activity_cost
+								add = {
+									value = feast_activity_cost
+									multiply = activity_cost_scale_by_era
+									subtract = feast_activity_cost
+								}
+							}
+							multiply = feast_activity_cost_discount_max_value
+							desc = feast_cost_discount_citadel_of_aleppo
+						}
+					}
+					if = {
+						limit = {
+							scope:province ?= { has_building_or_higher = cdol_hanging_gardens_great_project }
+						}
+						add = {
+							value = 0
+							add = {
+								value = feast_activity_cost
+								add = {
+									value = feast_activity_cost
+									multiply = activity_cost_scale_by_era
+									subtract = feast_activity_cost
+								}
+							}
+							multiply = feast_activity_cost_discount_max_value
+							desc = cdol_feast_cost_discount_hanging_gardens
+						}
+					}
+					if = {
+						limit = {
+							scope:province ?= { has_building_or_higher = palace_of_aachen_01 }
+						}
+						add = {
+							value = 0
+							add = {
+								value = feast_activity_cost
+								add = {
+									value = feast_activity_cost
+									multiply = activity_cost_scale_by_era
+									subtract = feast_activity_cost
+								}
+							}
+							multiply = feast_activity_cost_discount_max_value
+							desc = feast_cost_discount_palace_of_aachen
+						}
+					}
+					if = {
+						limit = {
+							scope:province ?= { has_building_or_higher = doges_palace_01 }
+						}
+						add = {
+							value = 0
+							add = {
+								value = feast_activity_cost
+								add = {
+									value = feast_activity_cost
+									multiply = activity_cost_scale_by_era
+									subtract = feast_activity_cost
+								}
+							}
+							multiply = feast_activity_cost_discount_max_value
+							desc = feast_cost_discount_doges_palace
+						}
+					}
+					if = {
+						limit = {
+							scope:province ?= { has_building_or_higher = leisure_palace_01 }
+						}
+						add = {
+							value = 0
+							add = {
+								value = feast_activity_cost
+								add = {
+									value = feast_activity_cost
+									multiply = activity_cost_scale_by_era
+									subtract = feast_activity_cost
+								}
+							}
+							multiply = feast_activity_cost_discount_max_value
+							desc = feast_cost_discount_leisure_palaces
+						}
+					}
+					if = {
+						limit = {
+							scope:province ?= { has_building_or_higher = alhambra_01 }
+						}
+						add = {
+							value = 0
+							add = {
+								value = feast_activity_cost
+								add = {
+									value = feast_activity_cost
+									multiply = activity_cost_scale_by_era
+									subtract = feast_activity_cost
+								}
+							}
+							multiply = feast_activity_cost_discount_max_value
+							desc = feast_cost_discount_alhambra
+						}
+					}
+					if = {
+						limit = {
+							domicile ?= { has_domicile_parameter = estate_cheaper_feast_cost }
+						}
+						subtract = {
+							value = 0
+							add = {
+								value = feast_activity_cost
+								add = {
+									value = feast_activity_cost
+									multiply = activity_cost_scale_by_era
+									subtract = feast_activity_cost
+								}
+							}
+							multiply = estate_cheaper_feast_cost_value
+							desc = estate_cheaper_feast_cost_desc
+						}
+					}
+					if = {
+						limit = {
+							dynasty ?= {
+								has_dynasty_perk = law_legacy_1
+							}
+						}
+						subtract = {
+							value = 0
+							add = {
+								value = feast_activity_cost
+								add = {
+									value = feast_activity_cost
+									multiply = activity_cost_scale_by_era
+									subtract = feast_activity_cost
+								}
+							}
+							multiply = law_legacy_cost_reduction_mult
+							desc = law_legacy_1_name
+						}
+					}
+					if = {
+						limit = {
+							has_character_modifier = more_work_less_fun_modifier
+						}
+						multiply = {
+							value = 1.25
+							desc = court_event_discount_desc
+						}
+					}
+					# Court Position
+					if = {
+						limit = {
+							any_court_position_holder = {
+								type = court_brewmaster_court_position
+								aptitude = {
+									court_position = court_brewmaster_court_position
+									value >= 4
+								}
+							}
+						}
+						multiply = { 
+							value = 0.75 
+							desc = court_brewmaster_explanation
+						}
+					}
+					else_if = {
+						limit = {
+							any_court_position_holder = {
+								type = court_brewmaster_court_position
+								aptitude = {
+									court_position = court_brewmaster_court_position
+									value >= 3
+								}
+							}
+						}
+						multiply = {
+							value = 0.8
+							desc = court_brewmaster_explanation
+						}
+					}
+					else_if = {
+						limit = {
+							any_court_position_holder = {
+								type = court_brewmaster_court_position
+								aptitude = {
+									court_position = court_brewmaster_court_position
+									value >= 2
+								}
+							}
+						}
+						multiply = {
+							value = 0.85
+							desc = court_brewmaster_explanation
+						}
+					}
+					else_if = {
+						limit = {
+							any_court_position_holder = {
+								type = court_brewmaster_court_position
+								aptitude = {
+									court_position = court_brewmaster_court_position
+									value >= 1
+								}
+							}
+						}
+						multiply = {
+							value = 0.9
+							desc = court_brewmaster_explanation
+						}
+					}
+					else_if = {
+						limit = {
+							any_court_position_holder = {
+								type = court_brewmaster_court_position
+							}
+						}
+						multiply = {
+							value = 0.95
+							desc = court_brewmaster_explanation
+						}
+					}
+					min = 0
+				}
+			}
+			if = {
+				limit = {
+					has_title = title:e_minister_of_revenue
+				}
+				multiply = 0.85
+			}	
+		}
+		treasury = {
+			if = {
+				limit = {
+					OR = {
+						NAND = {
+							house ?= { has_house_aspiration_parameter = orgies_costs_treasury }
+							has_treasury = yes
+						}
+						AND = {
+							is_ai = yes
+							has_character_flag = feast_ai_override
+						}
+					}
+				}
+				value = 0
+			}
+			else = {
+				add = {
+					add = {
+						value = feast_activity_cost
+						desc = feast_activity_cost_desc
+					}
+					add = {
+						value = feast_activity_cost
+						multiply = activity_cost_scale_by_era
+						subtract = feast_activity_cost
+						desc = activity_cost_scale_by_era_desc
+					}
+					if = {
+						limit = {
+							scope:province ?= { has_building_or_higher = citadel_of_aleppo_01 }
+						}
+						add = {
+							value = 0
+							add = {
+								value = feast_activity_cost
+								add = {
+									value = feast_activity_cost
+									multiply = activity_cost_scale_by_era
+									subtract = feast_activity_cost
+								}
+							}
+							multiply = feast_activity_cost_discount_max_value
+							desc = feast_cost_discount_citadel_of_aleppo
+						}
+					}
+					if = {
+						limit = {
+							scope:province ?= { has_building_or_higher = cdol_hanging_gardens_great_project }
+						}
+						add = {
+							value = 0
+							add = {
+								value = feast_activity_cost
+								add = {
+									value = feast_activity_cost
+									multiply = activity_cost_scale_by_era
+									subtract = feast_activity_cost
+								}
+							}
+							multiply = feast_activity_cost_discount_max_value
+							desc = cdol_feast_cost_discount_hanging_gardens
+						}
+					}
+					if = {
+						limit = {
+							scope:province ?= { has_building_or_higher = palace_of_aachen_01 }
+						}
+						add = {
+							value = 0
+							add = {
+								value = feast_activity_cost
+								add = {
+									value = feast_activity_cost
+									multiply = activity_cost_scale_by_era
+									subtract = feast_activity_cost
+								}
+							}
+							multiply = feast_activity_cost_discount_max_value
+							desc = feast_cost_discount_palace_of_aachen
+						}
+					}
+					if = {
+						limit = {
+							scope:province ?= { has_building_or_higher = doges_palace_01 }
+						}
+						add = {
+							value = 0
+							add = {
+								value = feast_activity_cost
+								add = {
+									value = feast_activity_cost
+									multiply = activity_cost_scale_by_era
+									subtract = feast_activity_cost
+								}
+							}
+							multiply = feast_activity_cost_discount_max_value
+							desc = feast_cost_discount_doges_palace
+						}
+					}
+					if = {
+						limit = {
+							scope:province ?= { has_building_or_higher = leisure_palace_01 }
+						}
+						add = {
+							value = 0
+							add = {
+								value = feast_activity_cost
+								add = {
+									value = feast_activity_cost
+									multiply = activity_cost_scale_by_era
+									subtract = feast_activity_cost
+								}
+							}
+							multiply = feast_activity_cost_discount_max_value
+							desc = feast_cost_discount_leisure_palaces
+						}
+					}
+					if = {
+						limit = {
+							scope:province ?= { has_building_or_higher = alhambra_01 }
+						}
+						add = {
+							value = 0
+							add = {
+								value = feast_activity_cost
+								add = {
+									value = feast_activity_cost
+									multiply = activity_cost_scale_by_era
+									subtract = feast_activity_cost
+								}
+							}
+							multiply = feast_activity_cost_discount_max_value
+							desc = feast_cost_discount_alhambra
+						}
+					}
+					if = {
+						limit = {
+							domicile ?= { has_domicile_parameter = estate_cheaper_feast_cost }
+						}
+						subtract = {
+							value = 0
+							add = {
+								value = feast_activity_cost
+								add = {
+									value = feast_activity_cost
+									multiply = activity_cost_scale_by_era
+									subtract = feast_activity_cost
+								}
+							}
+							multiply = estate_cheaper_feast_cost_value
+							desc = estate_cheaper_feast_cost_desc
+						}
+					}
+					if = {
+						limit = {
+							dynasty ?= {
+								has_dynasty_perk = law_legacy_1
+							}
+						}
+						subtract = {
+							value = 0
+							add = {
+								value = feast_activity_cost
+								add = {
+									value = feast_activity_cost
+									multiply = activity_cost_scale_by_era
+									subtract = feast_activity_cost
+								}
+							}
+							multiply = law_legacy_cost_reduction_mult
+							desc = law_legacy_1_name
+						}
+					}
+					if = {
+						limit = {
+							has_character_modifier = more_work_less_fun_modifier
+						}
+						multiply = {
+							value = 1.25
+							desc = court_event_discount_desc
+						}
+					}
+					# Court Position
+					if = {
+						limit = {
+							any_court_position_holder = {
+								type = court_brewmaster_court_position
+								aptitude = {
+									court_position = court_brewmaster_court_position
+									value >= 4
+								}
+							}
+						}
+						multiply = { 
+							value = 0.75 
+							desc = court_brewmaster_explanation
+						}
+					}
+					else_if = {
+						limit = {
+							any_court_position_holder = {
+								type = court_brewmaster_court_position
+								aptitude = {
+									court_position = court_brewmaster_court_position
+									value >= 3
+								}
+							}
+						}
+						multiply = {
+							value = 0.8
+							desc = court_brewmaster_explanation
+						}
+					}
+					else_if = {
+						limit = {
+							any_court_position_holder = {
+								type = court_brewmaster_court_position
+								aptitude = {
+									court_position = court_brewmaster_court_position
+									value >= 2
+								}
+							}
+						}
+						multiply = {
+							value = 0.85
+							desc = court_brewmaster_explanation
+						}
+					}
+					else_if = {
+						limit = {
+							any_court_position_holder = {
+								type = court_brewmaster_court_position
+								aptitude = {
+									court_position = court_brewmaster_court_position
+									value >= 1
+								}
+							}
+						}
+						multiply = {
+							value = 0.9
+							desc = court_brewmaster_explanation
+						}
+					}
+					else_if = {
+						limit = {
+							any_court_position_holder = {
+								type = court_brewmaster_court_position
+							}
+						}
+						multiply = {
+							value = 0.95
+							desc = court_brewmaster_explanation
+						}
+					}
+					min = 0
+				}
+				if = {
+					limit = {
+						has_title = title:e_minister_of_revenue
+					}
+					multiply = 0.85
+				}
+			}
+		}
+		piety = {
+			if = {
+				limit = {
+					OR = {
+						NOT = { government_has_flag = government_is_mandala }
+						AND = {
+							is_ai = yes
+							has_character_flag = feast_ai_override
+						}
+					}
+				}
+				value = 0
+			}
+			else = {
+				add = base_feast_cost_value
+			}
+		}
+		barter_goods = {
+			if = {
+				limit = {
+					NOT = { government_allows = barter }	
+				}
+				value = 0
+			}
+			else = {
+				add = base_feast_cost_value
+			}
+		}
+	}
+
+	ui_predicted_cost = {
+		# All costs are balanced on County/Early Era starting point
+		gold = {
+			if = {
+				limit = {
+					OR = {
+						government_has_flag = government_is_mandala
+						AND = {
+							house ?= { has_house_aspiration_parameter = orgies_costs_treasury }
+							has_treasury = yes
+						}
+						government_allows = barter
+					}
+				}
+				value = 0
+			}
+			else = {
+				value = base_feast_ui_cost_value
+			}
+
+			if = {
+				limit = { has_variable = mpo_nerge_1060_free_feast }
+				multiply = {
+					value =  0 # Free
+					desc = mpo_nerge_1060_free_feast_desc
+				}
+			}
+		}
+		treasury = { # Make sure this matches the gold cost above
+			if = {
+				limit = {
+					NAND = {
+						house ?= { has_house_aspiration_parameter = orgies_costs_treasury }
+						has_treasury = yes
+					}
+				}
+				value = 0
+			}
+			else = {
+				value = base_feast_cost_value
+			}
+
+			if = {
+				limit = { has_variable = mpo_nerge_1060_free_feast }
+				multiply = {
+					value =  0 # Free
+					desc = mpo_nerge_1060_free_feast_desc
+				}
+			}
+		}
+
+		piety = {
+			if = {
+				limit = {
+					NOT = { government_has_flag = government_is_mandala }
+				}
+				value = 0
+			}
+			else = {
+				value = base_feast_ui_cost_value
+			}
+
+			if = {
+				limit = { has_variable = mpo_nerge_1060_free_feast }
+				multiply = {
+					value =  0 # Free
+					desc = mpo_nerge_1060_free_feast_desc
+				}
+			}
+		}
+
+		barter_goods = {
+			if = {
+				limit = {
+					NOT = { government_allows = barter }
+				}
+				value = 0
+			}
+			else = {
+				value = base_feast_ui_cost_value
+			}
+
+			if = {
+				limit = { has_variable = mpo_nerge_1060_free_feast }
+				multiply = {
+					value =  0 # Free
+					desc = mpo_nerge_1060_free_feast_desc
+				}
+			}
+		}
+	}
+	###################
+	# GRAPHICS
+	###################
+
+	map_entity = {
+		trigger = {
+			activity_location.culture = {
+				OR = {
+					has_graphical_iranian_culture_group_trigger = yes
+					has_graphical_mena_culture_group_trigger = yes
+					has_graphical_steppe_culture_group_trigger = yes
+					has_graphical_african_culture_group_trigger = yes
+				}
+			}
+		}
+		reference = "building_mena_feast_01_entity"
+	}
+
+	map_entity = {
+		trigger = {
+			activity_location.culture = {
+				has_graphical_india_culture_group_trigger = yes
+			}
+		}
+		reference = "building_indian_feast_01_entity"
+	}
+	
+	map_entity = "building_western_feast_01_entity"
+
+	window_characters = {
+		
+		guest = {
+			camera = camera_body_right
+
+			effect = {
+				if = {
+					limit = {
+						scope:host.location = scope:activity.activity_location
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest }
+							scope:activity.special_guest:honorary_guest.location ?= scope:activity.activity_location
+						}
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest_regular }
+							scope:activity.special_guest:honorary_guest_regular.location ?= scope:activity.activity_location
+						}
+						exists = scope:player
+						scope:player = {
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+						}
+					}
+					scope:player ?= { add_to_list = characters }
+				}
+				else_if = {
+					limit = {
+						scope:host.location = scope:activity.activity_location
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest }
+							scope:activity.special_guest:honorary_guest.location ?= scope:activity.activity_location
+						}
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest_regular }
+							scope:activity.special_guest:honorary_guest_regular.location ?= scope:activity.activity_location
+						}
+						exists = scope:host.intent_target
+						any_attending_character = {
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							this = scope:host.intent_target
+						}
+					}
+					every_attending_character = {
+						limit = {
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							this = scope:host.intent_target
+						}
+						add_to_list = characters
+					}
+				}
+				else_if = {
+					limit = {
+						scope:host.location = scope:activity.activity_location
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest }
+							scope:activity.special_guest:honorary_guest.location ?= scope:activity.activity_location
+						}
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest_regular }
+							scope:activity.special_guest:honorary_guest_regular.location ?= scope:activity.activity_location
+						}
+						any_attending_character = {
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							OR = {
+								has_relation_lover = scope:host
+								has_relation_friend = scope:host
+							}
+						}
+					}
+					every_attending_character = {
+						limit = {
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							OR = {
+								has_relation_lover = scope:host
+								has_relation_friend = scope:host
+							}
+						}
+						add_to_list = characters
+					}
+				}
+				else_if = {
+					limit = {
+						scope:host.location = scope:activity.activity_location
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest }
+							scope:activity.special_guest:honorary_guest.location ?= scope:activity.activity_location
+						}
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest_regular }
+							scope:activity.special_guest:honorary_guest_regular.location ?= scope:activity.activity_location
+						}
+						any_attending_character = {
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							is_consort_of = scope:host
+						}
+					}
+					every_attending_character = {
+						limit = {
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							is_consort_of = scope:host
+						}
+						add_to_list = characters
+					}
+				}
+				else_if = {
+					limit = {
+						scope:host.location = scope:activity.activity_location
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest }
+							scope:activity.special_guest:honorary_guest.location ?= scope:activity.activity_location
+						}
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest_regular }
+							scope:activity.special_guest:honorary_guest_regular.location ?= scope:activity.activity_location
+						}
+						any_attending_character = {
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							is_councillor_of = scope:host
+						}
+					}
+					every_attending_character = {
+						limit = {
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							is_councillor_of = scope:host
+						}
+						add_to_list = characters
+					}
+				}
+				else_if = {
+					limit = {
+						scope:host.location = scope:activity.activity_location
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest }
+							scope:activity.special_guest:honorary_guest.location ?= scope:activity.activity_location
+						}
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest_regular }
+							scope:activity.special_guest:honorary_guest_regular.location ?= scope:activity.activity_location
+						}
+						any_attending_character = {
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							highest_held_title_tier >= tier_duchy
+						}
+					}
+					every_attending_character = {
+						limit = {
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							highest_held_title_tier >= tier_duchy
+						}
+						add_to_list = characters
+					}
+				}
+				else_if = {
+					limit = {
+						scope:host.location = scope:activity.activity_location
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest }
+							scope:activity.special_guest:honorary_guest.location ?= scope:activity.activity_location
+						}
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest_regular }
+							scope:activity.special_guest:honorary_guest_regular.location ?= scope:activity.activity_location
+						}
+						any_attending_character = {
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							highest_held_title_tier >= tier_county
+						}
+					}
+					every_attending_character = {
+						limit = {
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							highest_held_title_tier >= tier_county
+						}
+						add_to_list = characters
+					}
+				}
+				else_if = {
+					limit = {
+						scope:host.location = scope:activity.activity_location
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest }
+							scope:activity.special_guest:honorary_guest.location ?= scope:activity.activity_location
+						}
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest_regular }
+							scope:activity.special_guest:honorary_guest_regular.location ?= scope:activity.activity_location
+						}
+						any_attending_character = {
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							OR = {
+								is_parent_of = scope:host
+								is_close_or_extended_family_of = scope:host
+							}
+						}
+					}
+					every_attending_character = {
+						limit = {
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							OR = {
+								is_parent_of = scope:host
+								is_close_or_extended_family_of = scope:host
+							}
+						}
+						add_to_list = characters
+					}
+				}
+				else_if = {
+					limit = {
+						scope:host.location = scope:activity.activity_location
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest }
+							scope:activity.special_guest:honorary_guest.location ?= scope:activity.activity_location
+						}
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest_regular }
+							scope:activity.special_guest:honorary_guest_regular.location ?= scope:activity.activity_location
+						}
+					}
+					every_attending_character = {
+						limit = {
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+						}
+						add_to_list = characters
+					}
+				}
+			}
+
+			scripted_animation = {
+				# triggered_animation = {
+					# trigger = {
+						# scope:activity = { is_murder_feast = yes }
+					# }
+					# animation = { worry stress boredom fear disbelief lunatic paranoia eyeroll drink drink_goblet }
+				# }
+				triggered_animation = {
+					trigger = {
+						exists = scope:host.intent_target
+						scope:host = {
+							has_activity_intent = woo_attendee_intent
+						}
+						scope:character = scope:host.intent_target
+					}
+					animation = { love flirtation }
+				}
+				triggered_animation = {
+					trigger = {
+						exists = scope:host.intent_target
+						scope:host = {
+							has_activity_intent = murder_attendee_intent
+						}
+						scope:character = scope:host.intent_target
+					}
+					animation = { dismissal worry paranoia }
+				}
+				triggered_animation = {
+					trigger = {
+						#scope:activity = { is_murder_feast = no }
+						scope:character = { has_trait = shy }
+					}
+					animation = { sadness worry }
+				}
+				triggered_animation = {
+					trigger = {
+						#scope:activity = { is_murder_feast = no }
+					}
+					animation = { drink_goblet happiness flirtation throne_room_conversation_3 throne_room_conversation_1 }
+				}
+				#Fallback
+				animation = toast
+			}
+		}
+		
+		host = {
+			camera = camera_body
+			
+			effect = {
+				if = {
+					limit = {
+						OR = {
+							scope:host.location = scope:activity.activity_location
+							scope:host.location = { is_sea_province = yes }
+						}
+					}
+					scope:host = {
+						add_to_list = characters
+					}
+				}
+			}
+
+			scripted_animation = {
+				triggered_animation = {
+					trigger = {
+						scope:host.location = { is_sea_province = yes }
+					}
+					animation = { survey }
+				}
+				triggered_animation = {
+					trigger = {
+						OR = {
+		
+						}
+					}
+					animation = { boredom }
+				}
+				# triggered_animation = {
+					# trigger = {
+						# scope:activity = { is_murder_feast = yes }
+					# }
+					# animation = { schadenfreude personality_vengeful }
+				# }
+				triggered_animation = {
+					trigger = {
+						exists = scope:host.intent_target
+						scope:host = {
+							is_male = yes
+							has_activity_intent = befriend_attendee_intent
+						}
+						scope:host.intent_target.location = scope:activity.activity_location
+					}
+					animation = { personality_forgiving personality_compassionate }
+				}
+				triggered_animation = {
+					trigger = {
+						exists = scope:host.intent_target
+						scope:host = {
+							is_male = yes
+							has_activity_intent = murder_attendee_intent
+						}
+						scope:host.intent_target.location = scope:activity.activity_location
+					}
+					animation = { hunting_knife_start }
+				}
+				triggered_animation = {
+					trigger = {
+						exists = scope:host.intent_target
+						scope:host = {
+							is_male = yes
+							has_activity_intent = woo_attendee_intent
+						}
+						scope:host.intent_target.location = scope:activity.activity_location
+					}
+					animation = { wedding_groom_right }
+				}
+				triggered_animation = {
+					trigger = {
+						exists = scope:host.intent_target
+						scope:host = {
+							is_female = yes
+							has_activity_intent = woo_attendee_intent
+						}
+						scope:host.intent_target.location = scope:activity.activity_location
+					}
+					animation = { reception_bride_right }
+				}
+				triggered_animation = {
+					trigger = {
+						# scope:activity = { is_murder_feast = no }
+					}
+					animation = { toast_goblet }
+				}
+			}
+		}
+
+		guest = {
+			camera = camera_body
+			
+			effect = {
+				if = {
+					limit = {
+						scope:host.location = scope:activity.activity_location
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest }
+							scope:activity.special_guest:honorary_guest.location ?= scope:activity.activity_location
+						}
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest_regular }
+							scope:activity.special_guest:honorary_guest_regular.location ?= scope:activity.activity_location
+						}
+						any_attending_character = {
+							count >= 2
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							is_councillor_of = scope:host
+						}
+					}
+					every_attending_character = {
+						limit = {
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							is_councillor_of = scope:host
+						}
+						add_to_list = characters
+					}
+				}
+				else_if = {
+					limit = {
+						scope:host.location = scope:activity.activity_location
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest }
+							scope:activity.special_guest:honorary_guest.location ?= scope:activity.activity_location
+						}
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest_regular }
+							scope:activity.special_guest:honorary_guest_regular.location ?= scope:activity.activity_location
+						}
+						any_attending_character = {
+							count >= 2
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							highest_held_title_tier >= tier_duchy
+						}
+					}
+					every_attending_character = {
+						limit = {
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							highest_held_title_tier >= tier_duchy
+						}
+						add_to_list = characters
+					}
+				}
+				else_if = {
+					limit = {
+						scope:host.location = scope:activity.activity_location
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest }
+							scope:activity.special_guest:honorary_guest.location ?= scope:activity.activity_location
+						}
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest_regular }
+							scope:activity.special_guest:honorary_guest_regular.location ?= scope:activity.activity_location
+						}
+						any_attending_character = {
+							count >= 2
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							highest_held_title_tier >= tier_county
+						}
+					}
+					every_attending_character = {
+						limit = {
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							highest_held_title_tier >= tier_county
+						}
+						add_to_list = characters
+					}
+				}
+				else_if = {
+					limit = {
+						scope:host.location = scope:activity.activity_location
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest }
+							scope:activity.special_guest:honorary_guest.location ?= scope:activity.activity_location
+						}
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest_regular }
+							scope:activity.special_guest:honorary_guest_regular.location ?= scope:activity.activity_location
+						}
+						any_attending_character = {
+							count >= 2
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							OR = {
+								is_parent_of = scope:host
+								is_close_or_extended_family_of = scope:host
+							}
+						}
+					}
+					every_attending_character = {
+						limit = {
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							OR = {
+								is_parent_of = scope:host
+								is_close_or_extended_family_of = scope:host
+							}
+						}
+						add_to_list = characters
+					}
+				}
+				else_if = {
+					limit = {
+						scope:host.location = scope:activity.activity_location
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest }
+							scope:activity.special_guest:honorary_guest.location ?= scope:activity.activity_location
+						}
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest_regular }
+							scope:activity.special_guest:honorary_guest_regular.location ?= scope:activity.activity_location
+						}
+					}
+					every_attending_character = {
+						limit = {
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+						}
+						add_to_list = characters
+					}
+				}
+			}
+
+			scripted_animation = {
+				triggered_animation = {
+					trigger = {
+						#scope:activity = { is_murder_feast = no }
+						scope:character = { has_trait = shy }
+					}
+					animation = { stress }
+				}
+				triggered_animation = {
+					# trigger = {
+						# scope:activity = { is_murder_feast = no }
+					# }
+					animation = { dancing laugh toast flirtation_left throne_room_conversation_2 }
+				}
+				#Fallback
+				animation = toast
+			}
+		}
+		
+		guest = {
+			camera = camera_body_left
+			
+			effect = {
+				if = {
+					limit = {
+						scope:host.location = scope:activity.activity_location
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest }
+							scope:activity.special_guest:honorary_guest.location ?= scope:activity.activity_location
+						}
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest_regular }
+							scope:activity.special_guest:honorary_guest_regular.location ?= scope:activity.activity_location
+						}
+						any_attending_character = {
+							count >= 3
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							is_councillor_of = scope:host
+						}
+					}
+					every_attending_character = {
+						limit = {
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							is_councillor_of = scope:host
+						}
+						add_to_list = characters
+					}
+				}
+				else_if = {
+					limit = {
+						scope:host.location = scope:activity.activity_location
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest }
+							scope:activity.special_guest:honorary_guest.location ?= scope:activity.activity_location
+						}
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest_regular }
+							scope:activity.special_guest:honorary_guest_regular.location ?= scope:activity.activity_location
+						}
+						any_attending_character = {
+							count >= 3
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							highest_held_title_tier >= tier_duchy
+						}
+					}
+					every_attending_character = {
+						limit = {
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							highest_held_title_tier >= tier_duchy
+						}
+						add_to_list = characters
+					}
+				}
+				else_if = {
+					limit = {
+						scope:host.location = scope:activity.activity_location
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest }
+							scope:activity.special_guest:honorary_guest.location ?= scope:activity.activity_location
+						}
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest_regular }
+							scope:activity.special_guest:honorary_guest_regular.location ?= scope:activity.activity_location
+						}
+						any_attending_character = {
+							count >= 3
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							highest_held_title_tier >= tier_county
+						}
+					}
+					every_attending_character = {
+						limit = {
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							highest_held_title_tier >= tier_county
+						}
+						add_to_list = characters
+					}
+				}
+				else_if = {
+					limit = {
+						scope:host.location = scope:activity.activity_location
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest }
+							scope:activity.special_guest:honorary_guest.location ?= scope:activity.activity_location
+						}
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest_regular }
+							scope:activity.special_guest:honorary_guest_regular.location ?= scope:activity.activity_location
+						}
+						any_attending_character = {
+							count >= 3
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							OR = {
+								is_parent_of = scope:host
+								is_close_or_extended_family_of = scope:host
+							}
+						}
+					}
+					every_attending_character = {
+						limit = {
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+							OR = {
+								is_parent_of = scope:host
+								is_close_or_extended_family_of = scope:host
+							}
+						}
+						add_to_list = characters
+					}
+				}
+				else_if = {
+					limit = {
+						scope:host.location = scope:activity.activity_location
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest }
+							scope:activity.special_guest:honorary_guest.location ?= scope:activity.activity_location
+						}
+						OR = {
+							NOT = { exists = scope:activity.special_guest:honorary_guest_regular }
+							scope:activity.special_guest:honorary_guest_regular.location ?= scope:activity.activity_location
+						}
+					}
+					every_attending_character = {
+						limit = {
+							location = scope:activity.activity_location
+							NOR = {
+								this = scope:host
+								scope:activity.special_guest:honorary_guest ?= this
+								scope:activity.special_guest:honorary_guest_regular ?= this
+							}
+						}
+						add_to_list = characters
+					}
+				}
+			}
+
+			scripted_animation = {
+				triggered_animation = {
+					trigger = {
+						#scope:activity = { is_murder_feast = yes }
+					}
+					animation = { worry stress boredom fear disbelief personality_irrational paranoia eyeroll drink drink_goblet dancing }
+				}
+				triggered_animation = {
+					trigger = {
+						#scope:activity = { is_murder_feast = no }
+						scope:character = { has_trait = shy }
+					}
+					animation = { paranoia }
+				}
+				triggered_animation = {
+					trigger = {
+						#scope:activity = { is_murder_feast = no }
+					}
+					animation = { drink eavesdrop wedding_drunk dancing }
+				}
+				#Fallback
+				animation = toast
+			}
+		}
+	}
+
+	###################
+	# OPTIONS
+	###################
+
+	options = {
+		#Debauch types
+		special_type = {
+			# Good old regular orgy
+			## 
+			grand_debauch_type_generic = {
+				default = yes
+
+				ai_will_do = {
+					value = 50
+					if = {
+						limit = {
+							OR = {
+								has_trait = gregarious
+								has_trait = arrogant
+								has_trait = arbitrary
+								has_trait = brave
+								has_trait = just
+							}
+						}
+						add = 50
+					}
+					if = {
+						limit = {
+							OR = {
+								has_trait = shy
+								has_trait = humble
+								has_trait = callous
+								has_trait = sadistic
+							}
+						}
+						subtract = 50
+					}
+				}
+			}
+			# Masked orgy
+			## 
+			grand_debauch_type_masked = {
+
+				ai_will_do = {
+					value = 50
+					if = {
+						limit = {
+							OR = {
+								has_trait = gregarious
+								has_trait = arrogant
+								has_trait = arbitrary
+								has_trait = brave
+								has_trait = just
+							}
+						}
+						subtract = 50
+					}
+					if = {
+						limit = {
+							OR = {
+								has_trait = shy
+								has_trait = humble
+							}
+						}
+						add = 50
+					}
+				}
+			}
+		}
+
+		# How fancy / numerous do you want other goods? (Lubricants, dildos, etc.)
+		## These don't do anything - I haven't thought of a proper effect for it.
+		grand_debauch_option_goods = {
+			grand_debauch_goods_scant = {
+				is_shown = { has_dlc_feature = advanced_activities }
+				
+				ai_will_do = {
+					value = 0
+					# Financial preference.
+					add = activity_option_likes_cheap_expense_value
+					# Fanciness preference.
+					add = activity_option_likes_functional_food_option_value
+				}
+			}
+			# 0.18.4 - fix treasury stuff, thanks SuccinctScrivener
+			grand_debauch_goods_adequate = {
+				default = yes
+				cost = {
+					gold = {
+						if = {
+							limit = {
+								house ?= { has_house_aspiration_parameter = orgies_costs_treasury }
+								has_treasury = yes
+							}
+							value = 0
+						}
+						else = {
+							add = {
+								desc = grand_debauch_goods_adequate_desc
+								add = {
+									value = 10
+									desc = grand_debauch_goods_adequate_desc
+								}
+								add = {
+									value = 10
+									multiply = activity_cost_scale_by_tier
+									subtract = 10
+									desc = activity_cost_scale_by_tier_desc
+								}
+								add = {
+									value = 10
+									multiply = activity_cost_scale_by_era
+									subtract = 10
+									desc = activity_cost_scale_by_era_desc
+								}
+								if = {
+									limit = {
+										dynasty ?= {
+											has_dynasty_perk = law_legacy_1
+										}
+									}
+									subtract = {
+										value = 10
+										add = {
+											value = 10
+											multiply = activity_cost_scale_by_tier
+											subtract = 10
+										}
+										add = {
+											value = 10
+											multiply = activity_cost_scale_by_era
+											subtract = 10
+										}
+										multiply = law_legacy_cost_reduction_mult
+										desc = law_legacy_1_name
+									}
+								}
+								if = {
+									limit = {
+										has_perk = journey_planner_perk
+									}
+									multiply = {
+										value = voyager_journey_planner_value
+										desc = journey_planner_perk_name
+									}
+								}
+								min = 0
+							}
+							if = {
+								limit = {
+									is_ai = yes
+									has_character_flag = feast_ai_override
+								}
+								multiply = 0
+							}
+						}
+					}
+					
+					treasury = {
+						if = {
+							limit = {
+								NAND = {
+									house ?= { has_house_aspiration_parameter = orgies_costs_treasury }
+									has_treasury = yes
+								}
+							}
+							value = 0
+						}
+						else = {
+							add = {
+								desc = grand_debauch_goods_adequate_desc
+								add = {
+									value = 10
+									desc = grand_debauch_goods_adequate_desc
+								}
+								add = {
+									value = 10
+									multiply = activity_cost_scale_by_tier
+									subtract = 10
+									desc = activity_cost_scale_by_tier_desc
+								}
+								add = {
+									value = 10
+									multiply = activity_cost_scale_by_era
+									subtract = 10
+									desc = activity_cost_scale_by_era_desc
+								}
+								if = {
+									limit = {
+										dynasty ?= {
+											has_dynasty_perk = law_legacy_1
+										}
+									}
+									subtract = {
+										value = 10
+										add = {
+											value = 10
+											multiply = activity_cost_scale_by_tier
+											subtract = 10
+										}
+										add = {
+											value = 10
+											multiply = activity_cost_scale_by_era
+											subtract = 10
+										}
+										multiply = law_legacy_cost_reduction_mult
+										desc = law_legacy_1_name
+									}
+								}
+								if = {
+									limit = {
+										has_perk = journey_planner_perk
+									}
+									multiply = {
+										value = voyager_journey_planner_value
+										desc = journey_planner_perk_name
+									}
+								}
+								min = 0
+							}
+							if = {
+								limit = {
+									is_ai = yes
+									has_character_flag = feast_ai_override
+								}
+								multiply = 0
+							}
+						}
+					}
+				}
+
+				ai_will_do = {
+					value = 0
+					# Financial preference.
+					add = activity_option_likes_middling_expense_value
+					# Fanciness preference.
+					## We just use slightly reduced fanciness prefs here.
+					add = {
+						value = activity_option_likes_ostentatious_food_option_value
+						multiply = 0.5
+					}
+				}
+			}
+
+			grand_debauch_goods_extravagant = {
+				is_shown = { has_dlc_feature = advanced_activities }
+
+				cost = {
+					gold = {
+						if = {
+							limit = {
+								house ?= { has_house_aspiration_parameter = orgies_costs_treasury }
+								has_treasury = yes
+							}
+							value = 0
+						}
+						else = {
+							add = {
+								desc = grand_debauch_goods_extravagant_desc
+								add = {
+									value = 35
+									desc = grand_debauch_goods_extravagant_desc
+								}
+								add = {
+									value = 35
+									multiply = activity_cost_scale_by_tier
+									subtract = 35
+									desc = activity_cost_scale_by_tier_desc
+								}
+								add = {
+									value = 35
+									multiply = activity_cost_scale_by_era
+									subtract = 35
+									desc = activity_cost_scale_by_era_desc
+								}
+								if = {
+									limit = {
+										dynasty ?= {
+											has_dynasty_perk = law_legacy_1
+										}
+									}
+									subtract = {
+										value = 35
+										add = {
+											value = 35
+											multiply = activity_cost_scale_by_tier
+											subtract = 35
+										}
+										add = {
+											value = 35
+											multiply = activity_cost_scale_by_era
+											subtract = 35
+										}
+										multiply = law_legacy_cost_reduction_mult
+										desc = law_legacy_1_name
+									}
+								}
+								if = {
+									limit = {
+										has_perk = journey_planner_perk
+									}
+									multiply = {
+										value = voyager_journey_planner_value
+										desc = journey_planner_perk_name
+									}
+								}
+								min = 0
+							}
+							if = {
+								limit = {
+									is_ai = yes
+									has_character_flag = feast_ai_override
+								}
+								multiply = 0
+							}
+						}
+					}
+					
+					treasury = {
+						if = {
+							limit = {
+								NAND = {
+									house ?= { has_house_aspiration_parameter = orgies_costs_treasury }
+									has_treasury = yes
+								}
+							}
+							value = 0
+						}
+						else = {
+							add = {
+								desc = grand_debauch_goods_extravagant_desc
+								add = {
+									value = 35
+									desc = grand_debauch_goods_extravagant_desc
+								}
+								add = {
+									value = 35
+									multiply = activity_cost_scale_by_tier
+									subtract = 35
+									desc = activity_cost_scale_by_tier_desc
+								}
+								add = {
+									value = 35
+									multiply = activity_cost_scale_by_era
+									subtract = 35
+									desc = activity_cost_scale_by_era_desc
+								}
+								if = {
+									limit = {
+										dynasty ?= {
+											has_dynasty_perk = law_legacy_1
+										}
+									}
+									subtract = {
+										value = 35
+										add = {
+											value = 35
+											multiply = activity_cost_scale_by_tier
+											subtract = 35
+										}
+										add = {
+											value = 35
+											multiply = activity_cost_scale_by_era
+											subtract = 35
+										}
+										multiply = law_legacy_cost_reduction_mult
+										desc = law_legacy_1_name
+									}
+								}
+								if = {
+									limit = {
+										has_perk = journey_planner_perk
+									}
+									multiply = {
+										value = voyager_journey_planner_value
+										desc = journey_planner_perk_name
+									}
+								}
+								min = 0
+							}
+							if = {
+								limit = {
+									is_ai = yes
+									has_character_flag = feast_ai_override
+								}
+								multiply = 0
+							}
+						}
+					}
+				}
+
+				ai_will_do = {
+					value = 0
+					# Financial preference.
+					add = activity_option_likes_heavy_expense_value
+					# Fanciness preference.
+					add = activity_option_likes_ostentatious_food_option_value
+				}
+			}
+		}
+
+		# Gender filters
+		grand_debauch_option_guest_gender = {
+			grand_debauch_option_guest_gender_only_men = {
+				ai_will_do = { value = 0 }
+			}
+
+			# This is for the players - AI will never do this
+			grand_debauch_option_guest_gender_all = {
+				default = yes
+
+				ai_will_do = {
+					value = 100
+				}
+			}
+			
+			grand_debauch_option_guest_gender_only_women = {
+				ai_will_do = { value = 0 }
+			}
+		}
+	}
+
+	special_option_category = special_type
+
+	###################
+	# PHASES
+	###################
+
+	max_guest_arrival_delay_time = { months = 6 }
+
+	phases = {
+		# 
+		cdol_grand_debauch_phase_socialize = { # Schmoozing, entertaining, maybe a few hookups here and there
+			order = 1
+			is_predefined = yes
+
+			is_shown = { always = yes }
+			# is_valid = {
+			# }
+
+			on_phase_active = { # From Deviant's Mask
+				if = {
+					limit = { this = scope:host }
+					scope:activity = { progress_activity_phase_after = { weeks = 2 } }
+					# Check that there is a female guest apart from the host.
+					if = {
+						limit = {
+							scope:activity = {
+								any_attending_character = {
+									NOT = {	this = scope:host }
+									count < 4
+								}
+							}
+						}
+						# If there are no enough guests, throw this event.
+						trigger_event = cdol_grand_debauch.1002
+					}
+					# If there are guests present
+					else = {
+						play_music_cue = "mx_cue_sacredrite"
+						if = {
+							limit = { scope:activity = { NOT = { has_activity_option = { category = grand_debauch_option_guest_gender option = grand_debauch_option_guest_gender_only_men } } } }
+							#chance for the whore being brought
+							random = {
+								chance = 50
+								trigger_event = {
+									id = cdol_grand_debauch.1003
+									days = 1
+								}
+							}
+						}
+						trigger_event = {
+							id = cdol_grand_debauch.1007
+						}
+					}
+				}
+				else = {
+					trigger_event = {
+						id = cdol_grand_debauch.1004
+					}
+				}	
+			}
+
+			on_weekly_pulse = {
+				if = { #host
+					limit = {
+						this = scope:host
+					}
+					trigger_event = { on_action = cdol_feast_new_event_selection } # Slimmed down version of the feast ones, only appropriate events
+				}
+				else_if = { #guest
+					limit = {
+						NOT = { this = scope:host }
+					}
+					trigger_event = { on_action = cdol_slimmed_feast_default_event_selection } # TODO: actual orgy on action
+				}
+			}
+
+			on_end = {
+				scope:activity = {
+					every_attending_character = { # Strip them naked, for the actual orgy
+						add_character_flag = is_naked
+					}
+				}
+				if = {
+					limit = {
+						scope:activity = { has_activity_option = { category = special_type option = grand_debauch_type_masked } }
+					}
+					scope:activity = {
+						every_attending_character = { # Masked
+							add_character_flag = is_naked
+							add_trait = ie_masked
+						}
+					}
+				}
+			}
+		}
+
+		# The actual orgy - may choose to just spend time with one person, MM style
+		cdol_grand_debauch_phase_orgy = {
+			order = 2
+			is_predefined = yes
+
+			on_enter_phase = { # Todo: Primer event so that you can be in private and sit out of the orgy entirely if you feel like it
+				if = {
+					limit = { this = scope:host }
+
+					# No passive state for the toast, just jump right into it
+					scope:activity = { progress_activity_phase_after = { days = 1 } }
+				}
+				if = {
+					limit = { this = { is_ai = no } }
+					trigger_event = cdol_grand_debauch.1008
+				}
+			}
+
+			on_phase_active = {
+				if = {
+					limit = { this = scope:host }
+
+					# if = { # Regular feast
+						# limit = {
+							# scope:activity = {
+								# has_activity_option = {
+									# category = special_type
+									# option = feast_type_generic
+								# }
+							# }
+						# }
+ 
+						# # Save the GoH for the sake of my sanity.
+						# scope:activity.special_guest:honorary_guest_regular ?= { save_scope_as = goh }
+ 
+						# # EP3 Dynasty Legacy Domicile Building Buff
+						# ep3_dynasty_legacy_add_legitimacy_effect = yes
+ 						
+						# # Trigger summary event, also handles guest events
+						# trigger_event = feast.7201
+					# }
+					# else_if = { # Legendary feast
+						# limit = {
+							# scope:activity = {
+								# has_activity_option = {
+									# category = special_type
+									# option = feast_type_legendary
+								# }
+							# }
+						# }
+						# # Trigger summary event, also handles guest events
+						# trigger_event = feast.7204
+					# }
+					# else_if = { # Murder feast
+						# limit = {
+							# scope:activity = {
+								# has_activity_option = {
+									# category = special_type
+									# option = feast_type_murder
+								# }
+							# }
+							# scope:host = { NOT = { has_variable = murder_feast_murder_back_down } }
+						# }
+ 
+						# trigger_event = { on_action = feast_murder_feast_event_selection } #KILL event, also handles the guest events
+					# }
+					
+					scope:activity = { progress_activity_phase_after = { weeks = 4 } }
+				}
+			}
+
+			on_weekly_pulse = {
+				if = { 
+					limit = {
+						scope:activity = { has_activity_option = { category = special_type option = grand_debauch_type_masked } }
+					}
+					trigger_event = { on_action = ie_orgy_event_selection } # TODO: actual orgy on action
+					scope:activity = {
+						every_attending_character = { # Strip them naked, for the actual orgy
+							add_character_flag = is_naked
+						}
+					}
+				}
+				else_if = { 
+					limit = {
+						#NOT = { this = scope:host } 
+						scope:activity = { has_activity_option = { category = special_type option = grand_debauch_type_generic } }
+					}
+					trigger_event = { on_action = dag_cdo_orgy_event_selection } # TODO: actual orgy on action
+				}
+			}
+
+			on_end = {
+
+			}
+		}
+	}
+
+	ai_check_interval = 36
+
+	ai_will_select_province = {
+		# Base
+		value = 1
+		# Buildings
+		## Tribal
+		### Gathering Halls
+		## Duchy
+		### Leisure Palaces
+		if = {
+			limit = { has_building_or_higher = leisure_palace_01 }
+			add = {
+				value = @weight_up_ai_select_province_large
+				desc = activity_feast_province_desc_leisure_palace
+			}
+		}
+		## Special
+		### Doge's Palace
+		if = {
+			limit = { has_building_or_higher = doges_palace_01 }
+			add = {
+				value = @weight_up_ai_select_province_massive
+				desc = activity_feast_province_desc_doges_palace
+			}
+		}
+		### Palace of Aachen
+		if = {
+			limit = { has_building_or_higher = palace_of_aachen_01 }
+			add = {
+				value = @weight_up_ai_select_province_large
+				desc = activity_feast_province_desc_palace_of_aachen
+			}
+		}
+		### Royal Palace of Alhambra
+		if = {
+			limit = { has_building_or_higher = alhambra_01 }
+			add = {
+				value = @weight_up_ai_select_province_massive
+				desc = activity_feast_province_desc_alhambra
+			}
+		}
+		### Citadel of Aleppo
+		if = {
+			limit = { has_building_or_higher = citadel_of_aleppo_01 }
+			add = {
+				value = @weight_up_ai_select_province_massive
+				desc = activity_feast_province_desc_citadel_of_aleppo
+			}
+		}
+		### Theodosian Walls
+		#### Standing in for "Constantinople's guts" because otherwise we'd use the Hagia Sophia, and that would be weird.
+		if = {
+			limit = { has_building_or_higher = theodosian_walls_01 }
+			add = {
+				value = @weight_up_ai_select_province_massive
+				desc = activity_feast_province_desc_theodosian_walls
+			}
+		}
+		### Hall of Heroes
+		if = {
+			limit = { has_building_or_higher = hall_of_heroes_01 }
+			add = {
+				value = @weight_up_ai_select_province_medium
+				desc = activity_feast_province_desc_hall_of_heroes
+			}
+		}
+		### Carn Dei
+		if = {
+			limit = { has_building_or_higher = carnd_special_palace_of_sodom_and_gomorrah_01 }
+			add = {
+				value = @weight_up_ai_select_province_massive
+				desc = activity_feast_province_desc_palace_of_the_five_kings
+			}
+		}
+		if = {
+			limit = { has_building_or_higher = cdol_dar_al_izz }
+			add = {
+				value = @weight_up_ai_select_province_massive
+				desc = activity_feast_province_desc_dar_al_izz
+			}
+		}
+	}
+
+	###################
+	# ACTIVITY-SPECIFIC PULSES
+	###################
+	
+	pulse_actions = {
+		entries = { # Add orgy stuff in pulse action 			relation_gains_friend hook_trusting_guest guest_tells_fantastic_joke guest_impressed_by_court_artifact friend_lauds_efforts guest_brawl host_gains_diplo_xp host_gains_steward_xp host_gains_intrigue_xp good_kitty good_puppy antiquarian_admires_artifact jester_entertained_guests apa_executioner
+		}
+		chance_of_no_event = 100
+	}
+	
+	on_start = {
+		set_variable = {
+			name = host_var
+			value = scope:host
+		}
+		add_activity_log_entry = {
+			key = cdol_excited_to_start
+			character = scope:host
+			scope:host = {
+				stress_impact = {
+					base = minor_stress_gain
+					lustful = major_stress_loss
+					shy = medium_stress_gain
+					chaste = medium_stress_gain
+					lazy = minor_stress_gain
+				}
+			}
+		}
+	}
+	
+	on_enter_passive_state = {
+		trigger_event = cdol_grand_debauch.1001 # feast.7002
+	}
+
+	on_enter_active_state = {
+		surveyor_no_stone_unturned_perk_effect = yes
+	}
+
+	# Effects run when the activity completes after its last phase
+	# root = character in this phase
+	# scope:activity = the activity
+	# scope:host = host of the activity
+	on_complete = {
+		# Run conclusion stuff here
+		# if = {
+			# limit = { this = scope:host }
+			# location = { save_scope_as = activity_location }
+			# if = {
+				# limit = { 
+					# is_murder_feast = yes
+					# scope:host = { NOT = { has_variable = murder_feast_murder_back_down } }
+				# }
+				# scope:activity.var:murder_guest_var = { save_scope_as = murder_guest }
+				# scope:host = {
+					# save_scope_as = root_scope
+					# trigger_event = feast.7110
+					# disburse_murder_feast_activity_rewards = yes
+				# }
+			# }
+		if = { #
+			limit = { this = scope:host }
+			scope:host = {
+				save_scope_as = root_scope
+				trigger_event = cdol_grand_debauch.1006
+				disburse_cdol_grand_debauch_host_rewards_effect = yes
+			}
+		}
+
+			# # Various post-feast effects.
+			# if = {
+				# limit = {
+					# has_character_flag = murdered_someone_during_feast
+				# }
+				# remove_character_flag = murdered_someone_during_feast
+			# }
+			# ## A vassal was promised a feast (vassal.2101)
+			# if = {
+				# limit = {
+					# exists = var:was_promised_a_feast
+					# var:was_promised_a_feast = { is_alive = yes }
+				# }
+				# trigger_event = {
+					# id = vassal.2110
+					# days = { 7 14 }
+				# }
+			# }
+			# ## Hold Court: A vassal sponsored a feast (vassal.2101)
+			# if = { 
+				# limit = {
+					# exists = var:hold_court_sponsored_a_feast
+					# has_royal_court = yes
+					# has_dlc_feature = royal_court
+				# }
+				# trigger_event = {
+					# id = hold_court.3001
+					# days = { 15 20 }
+				# }
+			# }
+			# ## Remove strife variable.
+			# if = {
+				# limit = { has_variable = strife_loss_total }
+				# remove_variable = strife_loss_total
+			# }
+			# # Accolade stuff
+			# if = {
+				# limit = {
+					# has_character_modifier = accolade_charmer_party_modifier
+				# }
+				# remove_character_modifier = accolade_charmer_party_modifier
+			# }
+			# if = {
+				# limit = {
+					# has_character_modifier = accolade_charmer_party_high_modifier
+				# }
+				# remove_character_modifier = accolade_charmer_party_high_modifier
+			# }
+		# }
+		# # Conclusion event for guests
+		else = {
+			if = {
+				limit = {
+					is_alive = yes
+					NOT = { this = scope:host }
+					is_imprisoned = no
+				}
+				# disburse_feast_reveler_rewards = yes
+				trigger_event = cdol_grand_debauch.1005
+			}
+		}
+		# # Achievements.
+		# scope:host = {
+			# if = {
+				# limit = {
+					# exists = global_var:started_black_dinner_achievement
+					# is_ai = no
+					# scope:activity = {
+						# has_activity_option = {
+							# category = special_type
+							# option = feast_type_murder
+						# }
+					# }
+					# NOR = {
+						# has_variable = murder_feast_murder_failure_var
+						# has_variable = murder_feast_murder_back_down
+					# }
+				# }
+				# set_global_variable = {
+					# name = finished_black_dinner_achievement
+					# value = yes
+				# }
+			# }
+		# }
+
+		# Struggle Catalysts
+		fp3_struggle_catalysts_for_activities_effect = yes
+		scope:activity = {
+			every_attending_character = {
+				remove_character_flag = is_naked
+				remove_trait = ie_masked
+			}
+		}
+	}
+
+	# Travel
+	background = { # Bridge
+		trigger = {
+			OR = {
+				NOT = {
+					scope:host.location = scope:activity.activity_location
+				}
+			}
+			scope:host.location = {
+				is_riverside_province = yes
+				geographical_region = world_europe
+				OR = {
+					terrain = farmlands
+					terrain = plains
+					terrain = mountains
+					terrain = hills
+				}
+			}
+		}
+		texture = "gfx/interface/illustrations/event_scenes/ep2_travel_bridge.dds"
+		environment = "environment_travel_bridge"
+		ambience = "event:/SFX/Events/Backgrounds/mountains_day"
+	}
+	
+	background = { # Farmland, settled
+		trigger = {
+			OR = {
+				NOT = {
+					scope:host.location = scope:activity.activity_location
+				}
+			}
+			scope:host.location = {
+				terrain = farmlands
+				exists = province_owner
+			}
+		}
+		texture = "gfx/interface/illustrations/event_scenes/ep2_travel_farm.dds"
+		environment = "environment_travel_farmlands"
+		ambience = "event:/SFX/Events/Backgrounds/fields_farms_day"
+	}
+	background = { # Farmland, unsettled
+		trigger = {
+			OR = {
+				NOT = {
+					scope:host.location = scope:activity.activity_location
+				}
+			}
+			scope:host.location = {
+				terrain = farmlands
+				NOT = { exists = province_owner }
+			}
+		}
+		texture = "gfx/interface/illustrations/event_scenes/farms.dds"
+		environment = "environment_event_farms"
+		ambience = "event:/SFX/Events/Backgrounds/fields_farms_day"
+	}
+
+	background = { #Desert, settled
+		trigger = {
+			OR = {
+				NOT = {
+					scope:host.location = scope:activity.activity_location
+				}
+			}
+			scope:host.location = {
+				graphical_wilderness_desert_trigger = yes
+				exists = province_owner
+			}
+		}
+		texture = "gfx/interface/illustrations/event_scenes/ep2_travel_desert.dds"
+		environment = "environment_travel_desert"
+		ambience = "event:/SFX/Events/Backgrounds/desert_day"
+	}
+	background = { #Desert, unsettled
+		trigger = {
+			OR = {
+				NOT = {
+					scope:host.location = scope:activity.activity_location
+				}
+			}
+			scope:host.location = {
+				graphical_wilderness_desert_trigger = yes
+				NOT = { exists = province_owner }
+			}
+		}
+		texture = "gfx/interface/illustrations/event_scenes/desert.dds"
+		environment = "environment_event_bp1_desert"
+		ambience = "event:/SFX/Events/Backgrounds/desert_day"
+	}
+
+	background = { #forest snowy
+		trigger = {
+			OR = {
+				NOT = {
+					scope:host.location = scope:activity.activity_location
+				}
+			}
+			scope:host.location ?= { hunt_snowy_forest_trigger = yes }
+		}
+		texture = "gfx/interface/illustrations/event_scenes/ep2_hunt_snowy_forest.dds"
+		environment = "environment_hunt_snowy_forest"
+		ambience = "event:/SFX/Events/Backgrounds/mountains_day"
+	}
+
+	background = { #forest_pine
+		trigger = {
+			OR = {
+				NOT = {
+					scope:host.location = scope:activity.activity_location
+				}
+			}
+			scope:host.location = {
+				graphical_wilderness_forest_pine_trigger = yes
+			}
+		}
+		texture = "gfx/interface/illustrations/event_scenes/forest_pine.dds"
+		environment = "environment_event_forest_pine"
+		ambience = "event:/SFX/Events/Backgrounds/coniferous_forest_day"
+	}
+
+	background = { #forest
+		trigger = {
+			OR = {
+				NOT = {
+					scope:host.location = scope:activity.activity_location
+				}
+			}
+			scope:host.location = {
+				graphical_wilderness_forest_trigger = yes
+			}
+		}
+		texture = "gfx/interface/illustrations/event_scenes/forest.dds"
+		environment = "environment_event_forest"
+		ambience = "event:/SFX/Events/Backgrounds/deciduous_forest_day"
+	}
+
+	background = { #mountains, settled
+		trigger = {
+			OR = {
+				NOT = {
+					scope:host.location = scope:activity.activity_location
+				}
+			}
+			scope:host.location = {
+				graphical_wilderness_mountains_trigger = yes
+				exists = province_owner
+			}
+		}
+		texture = "gfx/interface/illustrations/event_scenes/ep2_travel_mountains.dds"
+		environment = "environment_travel_mountain_settlement"
+		ambience = "event:/SFX/Events/Backgrounds/mountains_day"
+	}
+	background = { #mountains, unsettled
+		trigger = {
+			OR = {
+				NOT = {
+					scope:host.location = scope:activity.activity_location
+				}
+			}
+			scope:host.location = {
+				graphical_wilderness_mountains_trigger = yes
+				NOT = { exists = province_owner }
+			}
+		}
+		texture = "gfx/interface/illustrations/event_scenes/mountains.dds"
+		environment = "environment_event_mountains"
+		ambience = "event:/SFX/Events/Backgrounds/mountains_day"
+	}
+
+	background = { #steppe, settled
+		trigger = {
+			OR = {
+				NOT = {
+					scope:host.location = scope:activity.activity_location
+				}
+			}
+			scope:host.location = {
+				graphical_wilderness_steppe_trigger = yes
+				exists = province_owner
+			}
+		}
+		texture = "gfx/interface/illustrations/event_scenes/ep2_travel_steppe.dds"
+		environment = "environment_travel_steppe_settlement"
+		ambience = "event:/SFX/Events/Backgrounds/steppe_day"
+	}
+	background = { #steppe, unsettled
+		trigger = {
+			OR = {
+				NOT = {
+					scope:host.location = scope:activity.activity_location
+				}
+			}
+			scope:host.location = {
+				graphical_wilderness_steppe_trigger = yes
+				NOT = { exists = province_owner }
+			}
+		}
+		texture = "gfx/interface/illustrations/event_scenes/steppe.dds"
+		environment = "environment_event_steppe"
+		ambience = "event:/SFX/Events/Backgrounds/steppe_day"
+	}
+
+	background = { #drylands (formerly desert)
+		trigger = {
+			OR = {
+				NOT = {
+					scope:host.location = scope:activity.activity_location
+				}
+			}
+			scope:host.location = {
+				graphical_drylands_trigger = yes
+			}
+		}
+		texture = "gfx/interface/illustrations/event_scenes/drylands.dds"
+		environment = "environment_event_desert"
+		ambience = "event:/SFX/Events/Backgrounds/desert_day"
+	}
+
+	background = { #wetlands
+		trigger = {
+			OR = {
+				NOT = {
+					scope:host.location = scope:activity.activity_location
+				}
+			}
+			scope:host.location = {
+				graphical_wilderness_wetlands_trigger = yes
+			}
+		}
+		texture = "gfx/interface/illustrations/event_scenes/bp1_wetlands.dds"
+		environment = "environment_event_bp1_wetlands" 
+		ambience = "event:/SFX/Events/Backgrounds/deciduous_forest_day"
+	}
+
+	background = { #jungle
+		trigger = {
+			OR = {
+				NOT = {
+					scope:host.location = scope:activity.activity_location
+				}
+			}
+			scope:host.location = {
+				graphical_wilderness_jungle_trigger = yes
+			}
+		}
+		texture = "gfx/interface/illustrations/event_scenes/bp1_jungle.dds"
+		environment = "environment_event_bp1_jungle"
+		ambience = "event:/SFX/Events/Backgrounds/deciduous_forest_day"
+	}
+
+	background = { #plains, settled
+		trigger = {
+			OR = {
+				NOT = {
+					scope:host.location = scope:activity.activity_location
+				}
+			}
+			scope:host.location = {
+				graphical_plains_trigger = yes
+				exists = province_owner
+			}
+		}
+		texture = "gfx/interface/illustrations/event_scenes/ep2_travel_hills.dds"
+		environment = "environment_travel_hills_settlement"
+		ambience = "event:/SFX/Events/Backgrounds/fields_farms_day"
+	}
+	background = { #plains, unsettled
+		trigger = {
+			OR = {
+				NOT = {
+					scope:host.location = scope:activity.activity_location
+				}
+			}
+			scope:host.location = {
+				graphical_plains_trigger = yes
+				NOT = { exists = province_owner }
+			}
+		}
+		texture = "gfx/interface/illustrations/event_scenes/bp1_plains.dds"
+		environment = "environment_event_bp1_plains"
+		ambience = "event:/SFX/Events/Backgrounds/fields_farms_day"
+	}
+
+	background = { #hills, settled
+		trigger = {
+			OR = {
+				NOT = {
+					scope:host.location = scope:activity.activity_location
+				}
+			}
+			scope:host.location = {
+				graphical_hills_trigger = yes
+				exists = province_owner
+			}
+		}
+		texture = "gfx/interface/illustrations/event_scenes/ep2_travel_hills.dds"
+		environment = "environment_travel_hills_settlement"
+		ambience = "event:/SFX/Events/Backgrounds/fields_farms_day"
+	}
+	background = { #hills, unsettled
+		trigger = {
+			OR = {
+				NOT = {
+					scope:host.location = scope:activity.activity_location
+				}
+			}
+			scope:host.location = {
+				graphical_hills_trigger = yes
+				NOT = { exists = province_owner }
+			}
+		}
+		texture = "gfx/interface/illustrations/event_scenes/bp1_hills.dds"
+		environment = "environment_event_bp1_hills"
+		ambience = "event:/SFX/Events/Backgrounds/fields_farms_day"
+	}
+
+	background = { #sea
+		trigger = {
+			OR = {
+				NOT = {
+					scope:host.location = scope:activity.activity_location
+				}
+			}
+			scope:host.location = {
+				is_sea_province = yes
+			}
+		}
+		texture = "gfx/interface/illustrations/event_scenes/fp1_ocean.dds"
+		environment = "environment_event_fp1_ocean"
+		ambience = "event:/DLC/FP1/SFX/Events/event_ocean_longship"
+	}
+	# End Travel
+
+	background = {	# EP3
+		trigger = {
+			activity_location.culture = { has_building_gfx = byzantine_building_gfx }
+		}
+		texture = "gfx/interface/illustrations/event_scenes/ep3_feast_byzantine.dds"
+		environment = "environment_ep3_byzantine_feast"
+		ambience = "event:/SFX/Events/Backgrounds/corner_of_tavern"
+	}
+	background = {	# FP1
+		trigger = {
+			activity_location.culture = { has_building_gfx = norse_building_gfx }
+		}
+		texture = "gfx/interface/illustrations/event_scenes/fp1_viking_feast.dds"
+		environment = "environment_event_fp1_viking_feast"
+		ambience = "event:/DLC/FP1/SFX/Events/event_viking_feast"
+	}
+	background = {
+		trigger = {
+			activity_location.culture = { has_building_gfx = indian_building_gfx }
+		}
+		texture = "gfx/interface/illustrations/event_scenes/ep2_feast_indian.dds"
+		environment = "environment_indian_feast"
+		ambience = "event:/SFX/Events/Backgrounds/feasthall"
+	}
+	background = {
+		trigger = {
+			OR = {
+				activity_location.culture = { has_building_gfx = arabic_group_building_gfx }
+				activity_location.culture = { has_building_gfx = berber_group_building_gfx }
+				activity_location.culture = { has_building_gfx = iberian_building_gfx }
+			}
+		}
+		texture = "gfx/interface/illustrations/event_scenes/ep2_feast_mena.dds"
+		environment = "environment_mena_feast"
+		ambience = "event:/SFX/Events/Backgrounds/feasthall"
+	}
+	background = {
+		trigger = {
+			activity_location.culture = { has_building_gfx = steppe_building_gfx }
+		}
+		texture = "gfx/interface/illustrations/event_scenes/ep2_feast_steppe.dds"
+		environment = "environment_steppe_feast"
+		ambience = "event:/SFX/Events/Backgrounds/feasthall"
+	}
+	background = {
+		trigger = {
+			activity_location.culture = { has_building_gfx = african_building_gfx }
+		}
+		texture = "gfx/interface/illustrations/event_scenes/ep2_feast_sub_saharan.dds"
+		environment = "environment_sub-saharan_feast"
+		ambience = "event:/SFX/Events/Backgrounds/feasthall"
+	}
+	background = {
+		texture = "gfx/interface/illustrations/event_scenes/activity_cdol_grand_debauch.dds"
+		environment = "environment_event_bp1_bonfire" 
+		ambience = "event:/DLC/FP1/SFX/Events/event_viking_feast"
+	}
+}

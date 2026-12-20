@@ -1,0 +1,210 @@
+﻿cdol_incite_rivalry_interaction = {
+	category = interaction_category_diplomacy
+	common_interaction = yes
+ 
+	desc = cdol_incite_rivalry_interaction_desc
+	cooldown_against_recipient = {
+		years = cdol_incite_rivalry_cooldown_years
+	}
+
+	is_shown = {
+		scope:actor = {
+			cdol_has_succubus_powers_trigger = yes
+			cdol_has_succubus_mastery_trigger = {
+				VALUE = cdol_incite_rivalry_succubus_mastery_level
+			}
+			NOT = { has_character_flag = concealing_succubus_identity }
+		}
+		scope:recipient = {
+			NOT = {
+				this = scope:actor
+			}
+		}
+	}
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			cdol_has_sexual_power_trigger = {
+				VALUE = cdol_incite_rivalry_sexual_power_cost
+			}
+		}
+		scope:recipient = {
+			OR = {
+				has_relation_lover = scope:actor
+				is_spouse_of = scope:actor
+				is_concubine_of = scope:actor
+			}
+			is_imprisoned = no
+			is_available = yes
+		}
+	}
+
+	populate_actor_list = {
+		scope:actor = {
+			every_relation = {
+				type = lover
+				limit = {
+					NOT = {
+						this = scope:recipient
+					}
+				}
+				add_to_list = characters
+			}
+			
+			every_spouse = {
+				limit = {
+					NOT = {
+						this = scope:recipient
+					}
+				}
+				add_to_list = characters
+			}
+			every_concubine = {
+				limit = {
+					NOT = {
+						this = scope:recipient
+					}
+				}
+				add_to_list = characters
+			}
+		}
+	}
+	prompt = cdol_incite_rivalry_interaction_prompt
+
+	on_accept = {
+		scope:actor = {
+			cdol_lose_sexual_power_effect = {
+				VALUE = cdol_incite_rivalry_sexual_power_cost
+			}
+
+			send_interface_toast = {
+				title = cdol_incite_rivalry_interaction_notification
+				left_icon = scope:actor
+				right_icon = scope:recipient
+				scope:recipient = {
+					scope:secondary_actor = {
+						if = {
+							limit = {
+								OR = {
+									has_relation_rival = scope:recipient
+									scope:cdol_incite_rivalry_interaction_set_relation_nemesis = yes
+								}
+							}
+							set_relation_nemesis = scope:recipient
+						}
+						else = {
+							set_relation_rival = scope:recipient
+						}
+					}
+				}
+			}
+			cdol_manipulation_stress_impact_effect = {
+				VICTIM = scope:recipient
+			}
+			# cdol_add_suspicion_effect = yes
+			hidden_effect = {
+            	cdol_suspicion_counter_effect = {
+                	VALUE = cdol_incite_rivalry_succubus_suspicion
+            	}
+			}
+			if = {
+                limit = { is_ai = no }
+                set_global_variable = cdol_achievements_08
+            }
+		}
+	}
+	auto_accept = yes
+	
+	send_option = {
+		is_shown = {
+			exists = scope:secondary_actor
+			scope:secondary_actor = {
+				NOT = {
+					has_relation_rival = scope:recipient
+				}
+			}
+		}
+		flag = cdol_incite_rivalry_interaction_set_relation_nemesis
+		localization = cdol_incite_rivalry_interaction_set_relation_nemesis
+		current_description = cdol_incite_rivalry_interaction_set_relation_nemesis_desc
+	}
+	send_options_exclusive = no
+    is_available = {
+        cdol_has_succubus_powers_trigger = yes
+        cdol_has_succubus_mastery_trigger = {
+            VALUE = cdol_incite_rivalry_succubus_mastery_level
+        }
+    }
+    
+
+    ai_will_do = {
+        base = 10
+        
+        modifier = { # Basic Filtering
+            factor = 0
+            scope:recipient = {
+                NOR = {
+                    AND = {
+                        OR = {
+                            scope:actor = {
+                                any_liege_or_above = {
+                                    this = scope:recipient
+                                }
+                            }
+                            has_secret_relation_lover = scope:actor
+                            has_relation_lover = scope:actor
+                            has_relation_soulmate = scope:actor
+                            has_relation_friend = scope:actor
+                            has_relation_best_friend = scope:actor
+                        }
+                    }
+                    AND = { # Powerful vassals should be considered
+                        is_powerful_vassal_of = scope:actor
+                        opinion = {
+                            target = scope:actor
+                            value < 0
+                        }
+                        NOT ={
+                            has_opinion_modifier = {
+                                target = scope:actor
+                                modifier = gift_opinion
+                            }
+                        }
+                    }
+                    AND = { # Factioneering vassals should be considered
+                        is_vassal_of = scope:actor
+                        is_a_faction_member = yes
+                    }
+                    AND = { # Realm Priests should be considered
+                        scope:actor = {
+                            rite = { rite_has_doctrine = doctrine_theocracy_temporal }
+                            exists = cp:councillor_court_chaplain
+                            cp:councillor_court_chaplain = scope:recipient
+                        }
+                        opinion = {
+                            target = scope:actor
+                            value <= 25
+                        }
+                    }
+                }
+            }
+        }
+    
+
+        modifier = {
+            factor = 10
+            scope:recipient = {
+                has_relation_rival = scope:actor
+            }
+        }
+    }
+    ai_targets = {
+        ai_recipients = liege
+        ai_recipients = known_secrets
+    }
+    ai_targets = {
+        ai_recipients = vassals
+        ai_recipients = peer_vassals
+        chance = 0.6
+    }
+    ai_frequency = 10
+}

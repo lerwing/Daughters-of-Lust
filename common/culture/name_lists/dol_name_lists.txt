@@ -1,0 +1,392 @@
+﻿name_list_lustborne = {
+
+	cadet_dynasty_names = {
+		"dynn_Auterveltin"
+		"dynn_Archelys"
+		"dynn_Lilithid"
+		"dynn_Naamahid"
+		"dynn_Argatid"
+		"dynn_Eishethid"
+		"dynn_Taninir"
+		"dynn_Kurgani"
+		"dynn_Tetrada"
+		"dynn_Ansrand"
+		"dynn_Lilusaras"
+		# Greek/Latin tail
+		"dynn_Brisveillid"
+		"dynn_Sylthinid"
+		"dynn_Kelovid"
+		"dynn_Elinorinid"
+		"dynn_Fyreleshid"
+		"dynn_Catoriid"
+		"dynn_Lysellid"
+		"dynn_Nesseid"
+		"dynn_Harelorid"
+		"dynn_Phistilid"
+		"dynn_Lileverid"
+		"dynn_Kattysid"
+		"dynn_Vysoriid"
+		"dynn_Drenvyrid"
+		"dynn_Hyrayid"
+		"dynn_Vyellid"
+		"dynn_Inannid"
+		"dynn_Brizorid"
+		"dynn_Phisothid"
+		"dynn_Thelyssid"
+		"dynn_Orianid"
+		"dynn_Karvienid"
+		"dynn_Gwyneverid"
+		"dynn_Lilynorid"
+		"dynn_Elrinessid"
+		"dynn_Vyllythid"
+		"dynn_Denakid"
+		"dynn_Halvolid"
+		"dynn_Aornethid"
+		"dynn_Reisilynid"
+		"dynn_Rukhamird"
+		"dynn_Luneclairid"
+		"dynn_Venusid"
+		"dynn_Aoifid"
+		"dynn_Udelthid"
+		"dynn_Veldredeid"
+		"dynn_Ninsyanid"
+		"dynn_Kylystid"
+		"dynn_Zelrithid"
+		"dynn_Alvranjid"
+		"dynn_Prisajid"
+		"dynn_Morriganid"
+		"dynn_Xyllynid"
+		"dynn_Vlorid"
+		"dynn_Kelvirid"
+		"dynn_Ysukeid"
+		"dynn_Soleivornid"
+		"dynn_Hinavid"
+		"dynn_Quinid"
+		"dynn_Kriveigid"
+		"dynn_Tyrenid"
+		"dynn_Volquemanid"
+		"dynn_Vespid"
+		"dynn_Hespid"
+		"dynn_Klovanyid"
+		"dynn_Vuromerzid"
+		"dynn_Krenohisid"
+		"dynn_Aztysid"
+		"dynn_Rhenixid"
+		"dynn_Lillennid"
+		"dynn_Astraphirid"
+		"dynn_Kastorihhid"
+		"dynn_Abekid"
+		"dynn_Abitid"
+		"dynn_Amizid"
+		"dynn_Batnid"
+		"dynn_Eilid"
+		"dynn_Izorpid"
+		"dynn_Partasahid"
+		"dynn_Patrotid"
+		"dynn_Podid"
+		"dynn_Satrinid"
+		"dynn_Taltid"
+		"dynn_Zefonithid"
+		"dynn_Zahrielid"
+		"dynn_Thilthid"
+		"dynn_Kakashid"
+		"dynn_Gylid"
+		"dynn_Lyskid"
+		"dynn_Koriid"
+		"dynn_Arhid"
+		"dynn_Clionid"
+		"dynn_Ririd"
+		"dynn_Lemuelid"
+		"dynn_Lemuenid"
+		"dynn_Lireceid"
+		"dynn_Loviennid"
+		"dynn_Lasiellid"
+		"dynn_Lyssiethid"
+		"dynn_Lunettid"
+		"dynn_Lyxiasid"
+		"dynn_Lisophid"
+	}
+
+	dynasty_names = {
+		"dynn_Auterveltin"
+		"dynn_Archelys"
+		"dynn_Lilithid"
+		"dynn_Naamahid"
+		"dynn_Argatid"
+		"dynn_Eishethid"
+		"dynn_Taninir"
+		"dynn_Kurgani"
+		"dynn_Tetrada"
+		"dynn_Ansrand"
+		"dynn_Lilusaras"
+		# Greek/Latin tail
+		"dynn_Brisveillid"
+		"dynn_Sylthinid"
+		"dynn_Kelovid"
+		"dynn_Elinorinid"
+		"dynn_Fyreleshid"
+		"dynn_Catoriid"
+		"dynn_Lysellid"
+		"dynn_Nesseid"
+		"dynn_Harelorid"
+		"dynn_Phistilid"
+		"dynn_Lileverid"
+		"dynn_Kattysid"
+		"dynn_Vysoriid"
+		"dynn_Drenvyrid"
+		"dynn_Hyrayid"
+		"dynn_Vyellid"
+		"dynn_Inannid"
+		"dynn_Brizorid"
+		"dynn_Phisothid"
+		"dynn_Thelyssid"
+		"dynn_Orianid"
+		"dynn_Karvienid"
+		"dynn_Gwyneverid"
+		"dynn_Lilynorid"
+		"dynn_Elrinessid"
+		"dynn_Vyllythid"
+		"dynn_Denakid"
+		"dynn_Halvolid"
+		"dynn_Aornethid"
+		"dynn_Reisilynid"
+		"dynn_Rukhamird"
+		"dynn_Luneclairid"
+		"dynn_Venusid"
+		"dynn_Aoifid"
+		"dynn_Udelthid"
+		"dynn_Veldredeid"
+		"dynn_Ninsyanid"
+		"dynn_Kylystid"
+		"dynn_Zelrithid"
+		"dynn_Alvranjid"
+		"dynn_Prisajid"
+		"dynn_Morriganid"
+		"dynn_Xyllynid"
+		"dynn_Vlorid"
+		"dynn_Kelvirid"
+		"dynn_Ysukeid"
+		"dynn_Soleivornid"
+		"dynn_Hinavid"
+		"dynn_Quinid"
+		"dynn_Kriveigid"
+		"dynn_Tyrenid"
+		"dynn_Volquemanid"
+		"dynn_Vespid"
+		"dynn_Hespid"
+		"dynn_Klovanyid"
+		"dynn_Vuromerzid"
+		"dynn_Krenohisid"
+		"dynn_Aztysid"
+		"dynn_Rhenixid"
+		"dynn_Lillennid"
+		"dynn_Astraphirid"
+		"dynn_Kastorihhid"
+		"dynn_Abekid"
+		"dynn_Abitid"
+		"dynn_Amizid"
+		"dynn_Batnid"
+		"dynn_Eilid"
+		"dynn_Izorpid"
+		"dynn_Partasahid"
+		"dynn_Patrotid"
+		"dynn_Podid"
+		"dynn_Satrinid"
+		"dynn_Taltid"
+		"dynn_Zefonithid"
+		"dynn_Zahrielid"
+		"dynn_Thilthid"
+		"dynn_Kakashid"
+		"dynn_Gylid"
+		"dynn_Lyskid"
+		"dynn_Koriid"
+		"dynn_Arhid"
+		"dynn_Clionid"
+		"dynn_Ririd"
+		"dynn_Lemuelid"
+		"dynn_Lemuenid"
+		"dynn_Lireceid"
+		"dynn_Loviennid"
+		"dynn_Lasiellid"
+		"dynn_Lyssiethid"
+		"dynn_Lunettid"
+		"dynn_Lyxiasid"
+		"dynn_Lisophid"
+	}
+
+	male_names = {
+		# some Jewish names
+		Lemuel Haran Levi Nimrod Reuven Shalmaneser Tovi Yuri Sodom Dawid Golyat Ezra Hiram 
+		# new
+		Colnihr Dynorad Voxtar Farenixar Charviraz Grulox Inortaran Naharon Qrinovan Najolan Jhorenar Xakuus Keiloicus Aidalmo Earintur Arriov Otirl Aidlas Hinndil Faihle Vuvniras Ruvman Namrac Vaatir Gedymon Nhaohryzer Gykir Avnor 
+	}
+	female_names = {
+		# previous Autervelt regent names
+		Lilith Morgan Brisveille Sylthine Kelova Elinorin Fyreleshe Catorie Lyselle Nessea Harelora Phistila Lilevera Kattyse Vysorie Drenvyra Hyraya Vyelle Inanna Brizora Phisoth Thelyss Oriana Karviene Gwynevera Lilynore Elriness Vyllyth Denaki Halvol Aorneth Reisilyn Rukhamirs Luneclaire Venus Aoife Udelth Veldredei Ninsyana Kylyste Zelrith Alvranja Prisaja Morrigan Xyllyn Vlora Kelvira Ysukea Soleivorn Hinava Quine Kriveige Tyrena Volquemane Vespe Hespe Klovanya Vuromerz Krenohise Aztyse Rhenixi Lillenne Astraphira Kastorihhi Abeko Abito Amizo Batna Eilo Izorpo Partasah Patrota Podo Satrina Talto Zefonith Zahriel Thiltho Kakash Gylo
+		# new
+		Lyske Korie Arhi Cliona Riri 
+		# hehe
+		Lemuel Lemuen
+		# lilith's throne 
+		Lirecea Lovienne Lasielle Lyssieth Lunette Lyxias Lisophia Lilaya
+	}
+	
+	dynasty_of_location_prefix = "dynnp_of"
+	bastard_dynasty_prefix = "dynnp_bat"
+
+	patronym_suffix_male = "dynnpat_suf_s"
+	patronym_suffix_female = "dynnpat_suf_s"
+	
+	# Chance of male children being named after their paternal or maternal grandfather, or their father. Sum must not exceed 100.
+	pat_grf_name_chance = 1
+	mat_grf_name_chance = 1
+	father_name_chance = 10
+	
+	# Chance of female children being named after their paternal or maternal grandmother, or their mother. Sum must not exceed 100.
+	pat_grm_name_chance = 30
+	mat_grm_name_chance = 30
+	mother_name_chance = 5	
+
+	mercenary_names = {
+		# { name = "mercenary_company_white_company" coat_of_arms = "mc_white_company" }
+		{ name = "mercenary_company_auterveltin_band" }
+		{ name = "mercenary_company_lustful_company" }
+		{ name = "mercenary_company_sworn_daughters_of_lilith" }
+		{ name = "mercenary_company_lilim_brigade" }
+	}
+}
+
+name_list_wastes = {
+	
+	dynasty_names = {
+		"WasteBlank"
+		"WasteBlank1"
+		"WasteBlank2"
+		"WasteBlank3"
+		"WasteBlank4"
+		"WasteBlank5"
+		"WasteBlank6"
+		"WasteBlank7"
+		"WasteBlank8"
+		"WasteBlank9"
+		"WasteBlank10"
+		"WasteBlank11"
+		"WasteBlank12"
+		"WasteBlank13"
+		"WasteBlank14"
+		"WasteBlank15"
+		"WasteBlank16"
+		"WasteBlank17"
+		"WasteBlank18"
+		"WasteBlank19"
+		"WasteBlank20"
+		"WasteBlank21"
+		"WasteBlank22"
+		"WasteBlank23"
+		"WasteBlank24"
+		"WasteBlank25"
+		"WasteBlank26"
+		"WasteBlank27"
+		"WasteBlank28"
+		"WasteBlank29"
+		"WasteBlank30"
+		"WasteBlank31"
+		"WasteBlank32"
+		"WasteBlank33"
+		"WasteBlank34"
+		"WasteBlank35"
+		"WasteBlank36"
+		"WasteBlank37"
+		"WasteBlank38"
+		"WasteBlank39"
+		"WasteBlank40"
+	}
+
+	male_names = {
+		WasteBlank
+		WasteBlank1
+		WasteBlank2
+		WasteBlank3
+		WasteBlank4
+		WasteBlank5
+		WasteBlank6
+		WasteBlank7
+		WasteBlank8
+		WasteBlank9
+		WasteBlank10
+		WasteBlank11
+		WasteBlank12
+		WasteBlank13
+		WasteBlank14
+		WasteBlank15
+		WasteBlank16
+		WasteBlank17
+		WasteBlank18
+		WasteBlank19
+		WasteBlank20
+		WasteBlank21
+		WasteBlank22
+		WasteBlank23
+		WasteBlank24
+		WasteBlank25
+		WasteBlank26
+		WasteBlank27
+		WasteBlank28
+		WasteBlank29
+		WasteBlank30
+		WasteBlank31
+		WasteBlank32
+		WasteBlank33
+		WasteBlank34
+		WasteBlank35
+		WasteBlank36
+		WasteBlank37
+		WasteBlank38
+		WasteBlank39
+		WasteBlank40
+	}
+
+	female_names = {
+		WasteBlank
+		WasteBlank1
+		WasteBlank2
+		WasteBlank3
+		WasteBlank4
+		WasteBlank5
+		WasteBlank6
+		WasteBlank7
+		WasteBlank8
+		WasteBlank9
+		WasteBlank10
+		WasteBlank11
+		WasteBlank12
+		WasteBlank13
+		WasteBlank14
+		WasteBlank15
+		WasteBlank16
+		WasteBlank17
+		WasteBlank18
+		WasteBlank19
+		WasteBlank20
+		WasteBlank21
+		WasteBlank22
+		WasteBlank23
+		WasteBlank24
+		WasteBlank25
+		WasteBlank26
+		WasteBlank27
+		WasteBlank28
+		WasteBlank29
+		WasteBlank30
+		WasteBlank31
+		WasteBlank32
+		WasteBlank33
+		WasteBlank34
+		WasteBlank35
+		WasteBlank36
+		WasteBlank37
+		WasteBlank38
+		WasteBlank39
+		WasteBlank40
+	}
+}

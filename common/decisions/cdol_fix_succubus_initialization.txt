@@ -1,0 +1,38 @@
+﻿cdol_fix_succubus_initialization_decision = {
+	ai_check_interval = 0
+	decision_group_type = cdol
+	picture = { 
+		reference = "gfx/interface/illustrations/decisions/decision_cdol_become_succubus.dds" 
+	}
+	desc = cdol_fix_succubus_initialization_decision_desc
+
+	selection_tooltip = cdol_fix_succubus_initialization_decision_tooltip
+
+	is_shown = {
+		has_trait = cdol_succubus
+		OR = {
+			NOT = { has_variable = cdol_sexual_power }
+			NOT = { has_variable = cdol_succubus_mastery_level }
+		}
+	}
+	
+	effect = {
+		set_variable = {
+			name = cdol_sexual_power
+			value = 0
+		}
+
+		set_variable = {
+			name = cdol_succubus_mastery_level
+			value = 0
+		}
+	}
+	
+	ai_potential = {
+		always = no
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}

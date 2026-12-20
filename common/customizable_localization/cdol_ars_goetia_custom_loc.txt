@@ -1,0 +1,1149 @@
+﻿CdolArsGoetiaName = {
+	type = character
+
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_bael }
+		localization_key = cdol_ars_01_bael
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_agares }
+		localization_key = cdol_ars_02_agares
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_vassago }
+		localization_key = cdol_ars_03_vassago
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_samigina }
+		localization_key = cdol_ars_04_samigina
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_marbas }
+		localization_key = cdol_ars_05_marbas
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_valefor }
+		localization_key = cdol_ars_06_valefor
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_amon }
+		localization_key = cdol_ars_07_amon
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_barbatos }
+		localization_key = cdol_ars_08_barbatos
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_paimon }
+		localization_key = cdol_ars_09_paimon
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_buer }
+		localization_key = cdol_ars_10_buer
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_gusion }
+		localization_key = cdol_ars_11_gusion
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_sitri }
+		localization_key = cdol_ars_12_sitri
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_byleth }
+		localization_key = cdol_ars_13_byleth
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_leraie }
+		localization_key = cdol_ars_14_leraie
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_eligos }
+		localization_key = cdol_ars_15_eligos
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_zepar }
+		localization_key = cdol_ars_16_zepar
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_botis }
+		localization_key = cdol_ars_17_botis
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_bathin }
+		localization_key = cdol_ars_18_bathin
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_sallos }
+		localization_key = cdol_ars_19_sallos
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_purson }
+		localization_key = cdol_ars_20_purson
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_marax }
+		localization_key = cdol_ars_21_marax
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_ipos }
+		localization_key = cdol_ars_22_ipos
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_aim }
+		localization_key = cdol_ars_23_aim
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_naberius }
+		localization_key = cdol_ars_24_naberius
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_glasya_labolas }
+		localization_key = cdol_ars_25_glasya_labolas
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_bune }
+		localization_key = cdol_ars_26_bune
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_ronove }
+		localization_key = cdol_ars_27_ronove
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_berith }
+		localization_key = cdol_ars_28_berith
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_astaroth }
+		localization_key = cdol_ars_29_astaroth
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_forneus }
+		localization_key = cdol_ars_30_forneus
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_foras }
+		localization_key = cdol_ars_31_foras
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_asmodeus }
+		localization_key = cdol_ars_32_asmodeus
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_gaap }
+		localization_key = cdol_ars_33_gaap
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_furfur }
+		localization_key = cdol_ars_34_furfur
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_marchosias }
+		localization_key = cdol_ars_35_marchosias
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_stolas }
+		localization_key = cdol_ars_36_stolas
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_phenex }
+		localization_key = cdol_ars_37_phenex
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_halphas }
+		localization_key = cdol_ars_38_halphas
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_malphas }
+		localization_key = cdol_ars_39_malphas
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_raum }
+		localization_key = cdol_ars_40_raum
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_focalor }
+		localization_key = cdol_ars_41_focalor
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_vepar }
+		localization_key = cdol_ars_42_vepar
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_sabnac }
+		localization_key = cdol_ars_43_sabnac
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_shax }
+		localization_key = cdol_ars_44_shax
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_vine }
+		localization_key = cdol_ars_45_vine
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_bifrons }
+		localization_key = cdol_ars_46_bifrons
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_vual }
+		localization_key = cdol_ars_47_vual
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_haagenti }
+		localization_key = cdol_ars_48_haagenti
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_crocell }
+		localization_key = cdol_ars_49_crocell
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_furcas }
+		localization_key = cdol_ars_50_furcas
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_balam }
+		localization_key = cdol_ars_51_balam
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_alloces }
+		localization_key = cdol_ars_52_alloces
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_camio }
+		localization_key = cdol_ars_53_camio
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_murmur }
+		localization_key = cdol_ars_54_murmur
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_orobas }
+		localization_key = cdol_ars_55_orobas
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_gremory }
+		localization_key = cdol_ars_56_gremory
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_ose }
+		localization_key = cdol_ars_57_ose
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_amy }
+		localization_key = cdol_ars_58_amy
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_orias }
+		localization_key = cdol_ars_59_orias
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_vapula }
+		localization_key = cdol_ars_60_vapula
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_zagan }
+		localization_key = cdol_ars_61_zagan
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_valac }
+		localization_key = cdol_ars_62_valac
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_andras }
+		localization_key = cdol_ars_63_andras
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_haures }
+		localization_key = cdol_ars_64_haures
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_andrealphus }
+		localization_key = cdol_ars_65_andrealphus
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_cimeies }
+		localization_key = cdol_ars_66_cimeies
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_amdusias }
+		localization_key = cdol_ars_67_amdusias
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_belial }
+		localization_key = cdol_ars_68_belial
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_decarabia }
+		localization_key = cdol_ars_69_decarabia
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_seir }
+		localization_key = cdol_ars_70_seir
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_dantalion }
+		localization_key = cdol_ars_71_dantalion
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_andromalius }
+		localization_key = cdol_ars_72_andromalius
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_demon_lilith }
+		localization_key = cdol_ars_99_lilith
+	}
+	text = { # Not like an actual demon named 'Goetia' or something we just need a placeholder for fallback
+		localization_key = cdol_ars_00_goetia
+		fallback = yes
+	}
+}
+
+CdolArsGoetiaRank = {
+	type = character
+	text = {
+		trigger = {
+			OR = {
+				has_character_flag = cdol_possessed_demon_bael 
+				has_character_flag = cdol_possessed_demon_paimon 
+				has_character_flag = cdol_possessed_demon_byleth 
+				has_character_flag = cdol_possessed_demon_purson 
+				has_character_flag = cdol_possessed_demon_asmodeus 
+				has_character_flag = cdol_possessed_demon_vine 
+				has_character_flag = cdol_possessed_demon_balam 
+				has_character_flag = cdol_possessed_demon_zagan 
+				has_character_flag = cdol_possessed_demon_belial 
+			}
+		}	
+		localization_key = cdol_ars_king_title
+	}
+	text = {
+		trigger = {
+			OR = {
+				has_character_flag = cdol_possessed_demon_agares 
+				has_character_flag = cdol_possessed_demon_valefor 
+				has_character_flag = cdol_possessed_demon_barbatos 
+				has_character_flag = cdol_possessed_demon_gusion 
+				has_character_flag = cdol_possessed_demon_eligos 
+				has_character_flag = cdol_possessed_demon_zepar 
+				has_character_flag = cdol_possessed_demon_bathin 
+				has_character_flag = cdol_possessed_demon_sallos 
+				has_character_flag = cdol_possessed_demon_aim 
+				has_character_flag = cdol_possessed_demon_bune 
+				has_character_flag = cdol_possessed_demon_berith 
+				has_character_flag = cdol_possessed_demon_astaroth 
+				has_character_flag = cdol_possessed_demon_focalor 
+				has_character_flag = cdol_possessed_demon_vepar 
+				has_character_flag = cdol_possessed_demon_vual 
+				has_character_flag = cdol_possessed_demon_crocell 
+				has_character_flag = cdol_possessed_demon_alloces 
+				has_character_flag = cdol_possessed_demon_murmur 
+				has_character_flag = cdol_possessed_demon_gremory 
+				has_character_flag = cdol_possessed_demon_vapula 
+				has_character_flag = cdol_possessed_demon_haures 
+				has_character_flag = cdol_possessed_demon_amdusias 
+				has_character_flag = cdol_possessed_demon_dantalion 
+			}
+		}	
+		localization_key = cdol_ars_duke_title
+	}
+	text = {
+		trigger = {
+			OR = {
+				has_character_flag = cdol_possessed_demon_vassago 
+				has_character_flag = cdol_possessed_demon_sitri 
+				has_character_flag = cdol_possessed_demon_ipos 
+				has_character_flag = cdol_possessed_demon_gaap 
+				has_character_flag = cdol_possessed_demon_stolas 
+				has_character_flag = cdol_possessed_demon_orobas 
+				has_character_flag = cdol_possessed_demon_seir 
+			}
+		}	
+		localization_key = cdol_ars_prince_title
+	}
+	text = {
+		trigger = {
+			OR = {
+				has_character_flag = cdol_possessed_demon_samigina 
+				has_character_flag = cdol_possessed_demon_amon 
+				has_character_flag = cdol_possessed_demon_leraie 
+				has_character_flag = cdol_possessed_demon_naberius 
+				has_character_flag = cdol_possessed_demon_ronove 
+				has_character_flag = cdol_possessed_demon_forneus 
+				has_character_flag = cdol_possessed_demon_marchosias 
+				has_character_flag = cdol_possessed_demon_phenex 
+				has_character_flag = cdol_possessed_demon_sabnac 
+				has_character_flag = cdol_possessed_demon_shax 
+				has_character_flag = cdol_possessed_demon_orias 
+				has_character_flag = cdol_possessed_demon_andras 
+				has_character_flag = cdol_possessed_demon_andrealphus 
+				has_character_flag = cdol_possessed_demon_cimeies 
+				has_character_flag = cdol_possessed_demon_decarabia 
+			}
+		}	
+		localization_key = cdol_ars_marquis_title
+	}
+	text = {
+		trigger = {
+			OR = {
+				has_character_flag = cdol_possessed_demon_furfur 
+				has_character_flag = cdol_possessed_demon_halphas 
+				has_character_flag = cdol_possessed_demon_raum 
+				has_character_flag = cdol_possessed_demon_bifrons 
+				has_character_flag = cdol_possessed_demon_andromalius 
+			}
+		}	
+		localization_key = cdol_ars_earl_title
+	}
+	text = {
+		trigger = {
+			has_character_flag = cdol_possessed_demon_furcas 
+		}	
+		localization_key = cdol_ars_knight_title
+	}
+	text = {
+		trigger = {
+			OR = {
+				has_character_flag = cdol_possessed_demon_marbas 
+				has_character_flag = cdol_possessed_demon_buer 
+				has_character_flag = cdol_possessed_demon_botis 
+				has_character_flag = cdol_possessed_demon_marax 
+				has_character_flag = cdol_possessed_demon_glasya_labolas 
+				has_character_flag = cdol_possessed_demon_foras 
+				has_character_flag = cdol_possessed_demon_malphas 
+				has_character_flag = cdol_possessed_demon_haagenti 
+				has_character_flag = cdol_possessed_demon_camio 
+				has_character_flag = cdol_possessed_demon_ose 
+				has_character_flag = cdol_possessed_demon_amy 
+				has_character_flag = cdol_possessed_demon_valac 
+			}
+		}	
+		localization_key = cdol_ars_president_title
+	}
+	text = {
+		trigger = {
+			has_character_flag = cdol_possessed_demon_lilith
+		}
+		localization_key = cdol_ars_queen_title
+	}
+	text = {
+		localization_key = cdol_ars_demon_title
+		fallback = yes
+	}
+}
+
+# a/an, because earls exist.
+CdolArsGoetiaArticle = { 
+	type = character
+	text = {
+		trigger = {
+			OR = {
+				has_character_flag = cdol_possessed_demon_furfur 
+				has_character_flag = cdol_possessed_demon_halphas 
+				has_character_flag = cdol_possessed_demon_raum 
+				has_character_flag = cdol_possessed_demon_bifrons 
+				has_character_flag = cdol_possessed_demon_andromalius 
+			}
+		}	
+		localization_key = cdol_ars_article_an
+	}
+	text = {
+		localization_key = cdol_ars_article_a
+		fallback = yes
+	}
+}
+
+# Djinn
+CdolDjinnName = {
+	type = character
+
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_mahmas }
+		localization_key = cdol_djinn_mahmas
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_munis }
+		localization_key = cdol_djinn_munis
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_naqiq }
+		localization_key = cdol_djinn_naqiq
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_majid }
+		localization_key = cdol_djinn_majid
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_jadhbah }
+		localization_key = cdol_djinn_jadhbah
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_aqel }
+		localization_key = cdol_djinn_aqel
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_al-ghul }
+		localization_key = cdol_djinn_al-ghul
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_sajiz }
+		localization_key = cdol_djinn_sajiz
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_ar-rawah }
+		localization_key = cdol_djinn_ar-rawah
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_amdyan }
+		localization_key = cdol_djinn_amdyan
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_latush }
+		localization_key = cdol_djinn_latush
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_ad-dulat }
+		localization_key = cdol_djinn_ad-dulat
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_al-uq }
+		localization_key = cdol_djinn_al-uq
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_danhash }
+		localization_key = cdol_djinn_danhash
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_nazjush }
+		localization_key = cdol_djinn_nazjush
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_ad-dabah }
+		localization_key = cdol_djinn_ad-dabah
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_al-musrif }
+		localization_key = cdol_djinn_al-musrif
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_zubaghah }
+		localization_key = cdol_djinn_zubaghah
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_al-haja }
+		localization_key = cdol_djinn_al-haja
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_al-auiah }
+		localization_key = cdol_djinn_al-auiah
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_abqar_dhat }
+		localization_key = cdol_djinn_abqar_dhat
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_az-zubdah }
+		localization_key = cdol_djinn_az-zubdah
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_al-quah }
+		localization_key = cdol_djinn_al-quah
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_as-sisan }
+		localization_key = cdol_djinn_as-sisan
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_qelnematah }
+		localization_key = cdol_djinn_qelnematah
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_fajyan }
+		localization_key = cdol_djinn_fajyan
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_saih }
+		localization_key = cdol_djinn_saih
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_ar-ruah }
+		localization_key = cdol_djinn_ar-ruah
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_al-qarsa }
+		localization_key = cdol_djinn_al-qarsa
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_ruimnah }
+		localization_key = cdol_djinn_ruimnah
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_al-khnamen }
+		localization_key = cdol_djinn_al-khnamen
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_habshahesh }
+		localization_key = cdol_djinn_habshahesh
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_lahif }
+		localization_key = cdol_djinn_lahif
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_smahel }
+		localization_key = cdol_djinn_smahel
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_beqasmin }
+		localization_key = cdol_djinn_beqasmin
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_al-junda }
+		localization_key = cdol_djinn_al-junda
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_talyaba }
+		localization_key = cdol_djinn_talyaba
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_sefir }
+		localization_key = cdol_djinn_sefir
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_hamudi }
+		localization_key = cdol_djinn_hamudi
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_an-nefis }
+		localization_key = cdol_djinn_an-nefis
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_hurta }
+		localization_key = cdol_djinn_hurta
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_ar-rahiah }
+		localization_key = cdol_djinn_ar-rahiah
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_ad-darban }
+		localization_key = cdol_djinn_ad-darban
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_al-khataf }
+		localization_key = cdol_djinn_al-khataf
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_al-wiswas }
+		localization_key = cdol_djinn_al-wiswas
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_yed_um_meldem }
+		localization_key = cdol_djinn_yed_um_meldem
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_az-zuah }
+		localization_key = cdol_djinn_az-zuah
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_an-nabah }
+		localization_key = cdol_djinn_an-nabah
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_al-mula }
+		localization_key = cdol_djinn_al-mula
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_al-wiswas_al-akbar }
+		localization_key = cdol_djinn_al-wiswas_al-akbar
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_al-khanas }
+		localization_key = cdol_djinn_al-khanas
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_al-hamqa }
+		localization_key = cdol_djinn_al-hamqa
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_hasen }
+		localization_key = cdol_djinn_hasen
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_al-masur }
+		localization_key = cdol_djinn_al-masur
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_balem }
+		localization_key = cdol_djinn_balem
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_shakhya }
+		localization_key = cdol_djinn_shakhya
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_bardun }
+		localization_key = cdol_djinn_bardun
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_bezid }
+		localization_key = cdol_djinn_bezid
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_maruz }
+		localization_key = cdol_djinn_maruz
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_al-mliah }
+		localization_key = cdol_djinn_al-mliah
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_marweya }
+		localization_key = cdol_djinn_marweya
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_al-falija }
+		localization_key = cdol_djinn_al-falija
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_al-watheq }
+		localization_key = cdol_djinn_al-watheq
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_al-asari }
+		localization_key = cdol_djinn_al-asari
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_luq }
+		localization_key = cdol_djinn_luq
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_al-marikh }
+		localization_key = cdol_djinn_al-marikh
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_amer_abu }
+		localization_key = cdol_djinn_amer_abu
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_al-hilyah }
+		localization_key = cdol_djinn_al-hilyah
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_qodsa }
+		localization_key = cdol_djinn_qodsa
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_shrahi }
+		localization_key = cdol_djinn_shrahi
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_maghshaghas }
+		localization_key = cdol_djinn_maghshaghas
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_ashara }
+		localization_key = cdol_djinn_ashara
+	}
+	text = {
+		trigger = { has_character_flag = cdol_possessed_djinn_sakhr }
+		localization_key = cdol_djinn_sakhr
+	}
+	text = { 
+		localization_key = trait_cdol_djinn
+		fallback = yes
+	}
+}
+
+CdolYakshiName = {
+	type = character
+
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_hariti } 
+		localization_key = cdol_yakshi_hariti
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_alika } 
+		localization_key = cdol_yakshi_alika
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_venda } 
+		localization_key = cdol_yakshi_venda
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_anopama } 
+		localization_key = cdol_yakshi_anopama
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_vimalaprabha } 
+		localization_key = cdol_yakshi_vimalaprabha
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_sri } 
+		localization_key = cdol_yakshi_sri
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_sankhini } 
+		localization_key = cdol_yakshi_sankhini
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_megha } 
+		localization_key = cdol_yakshi_megha
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_timisika } 
+		localization_key = cdol_yakshi_timisika
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_prabhavati } 
+		localization_key = cdol_yakshi_prabhavati
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_bhima } 
+		localization_key = cdol_yakshi_bhima
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_harita } 
+		localization_key = cdol_yakshi_harita
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_mahadevi } 
+		localization_key = cdol_yakshi_mahadevi
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_nali } 
+		localization_key = cdol_yakshi_nali
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_udarya } 
+		localization_key = cdol_yakshi_udarya
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_kunti } 
+		localization_key = cdol_yakshi_kunti
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_sulocana } 
+		localization_key = cdol_yakshi_sulocana
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_subhru } 
+		localization_key = cdol_yakshi_subhru
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_susvara } 
+		localization_key = cdol_yakshi_susvara
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_sumati } 
+		localization_key = cdol_yakshi_sumati
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_vasumati } 
+		localization_key = cdol_yakshi_vasumati
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_citraksi } 
+		localization_key = cdol_yakshi_citraksi
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_purnasnisa } 
+		localization_key = cdol_yakshi_purnasnisa
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_guhyka } 
+		localization_key = cdol_yakshi_guhyka
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_suguhyaka } 
+		localization_key = cdol_yakshi_suguhyaka
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_mekhala } 
+		localization_key = cdol_yakshi_mekhala
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_sumekhala } 
+		localization_key = cdol_yakshi_sumekhala
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_padmoccha } 
+		localization_key = cdol_yakshi_padmoccha
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_abhaya } 
+		localization_key = cdol_yakshi_abhaya
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_jaya } 
+		localization_key = cdol_yakshi_jaya
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_vijaya } 
+		localization_key = cdol_yakshi_vijaya
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_revatika } 
+		localization_key = cdol_yakshi_revatika
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_kesini } 
+		localization_key = cdol_yakshi_kesini
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_kesanta } 
+		localization_key = cdol_yakshi_kesanta
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_anila } 
+		localization_key = cdol_yakshi_anila
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_manohara } 
+		localization_key = cdol_yakshi_manohara
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_manovati } 
+		localization_key = cdol_yakshi_manovati
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_kusumavati } 
+		localization_key = cdol_yakshi_kusumavati
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_kusumapuravasini } 
+		localization_key = cdol_yakshi_kusumapuravasini
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_pingala } 
+		localization_key = cdol_yakshi_pingala
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_viramati } 
+		localization_key = cdol_yakshi_viramati
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_vira } 
+		localization_key = cdol_yakshi_vira
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_suvira } 
+		localization_key = cdol_yakshi_suvira
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_sughora } 
+		localization_key = cdol_yakshi_sughora
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_ghora } 
+		localization_key = cdol_yakshi_ghora
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_ghoravati } 
+		localization_key = cdol_yakshi_ghoravati
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_surasundari } 
+		localization_key = cdol_yakshi_surasundari
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_surasa } 
+		localization_key = cdol_yakshi_surasa
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_guhyottamari } 
+		localization_key = cdol_yakshi_guhyottamari
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_vatavasini } 
+		localization_key = cdol_yakshi_vatavasini
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_asoka } 
+		localization_key = cdol_yakshi_asoka
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_andharasunari } 
+		localization_key = cdol_yakshi_andharasunari
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_alokasunari } 
+		localization_key = cdol_yakshi_alokasunari
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_prabhavati } 
+		localization_key = cdol_yakshi_prabhavati
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_atisayavati } 
+		localization_key = cdol_yakshi_atisayavati
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_rupavati } 
+		localization_key = cdol_yakshi_rupavati
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_surupa } 
+		localization_key = cdol_yakshi_surupa
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_asita } 
+		localization_key = cdol_yakshi_asita
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_saumya } 
+		localization_key = cdol_yakshi_saumya
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_kana } 
+		localization_key = cdol_yakshi_kana
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_mena } 
+		localization_key = cdol_yakshi_mena
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_nandini } 
+		localization_key = cdol_yakshi_nandini
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_upanandini } 
+		localization_key = cdol_yakshi_upanandini
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_lokantara } 
+		localization_key = cdol_yakshi_lokantara
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_kuvanna } 
+		localization_key = cdol_yakshi_kuvanna
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_cetiya } 
+		localization_key = cdol_yakshi_cetiya
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_piyankaramata } 
+		localization_key = cdol_yakshi_piyankaramata
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_punabbasumata } 
+		localization_key = cdol_yakshi_punabbasumata
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_bhesakala } 
+		localization_key = cdol_yakshi_bhesakala
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_kuveni } 
+		localization_key = cdol_yakshi_kuveni
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_tataka } 
+		localization_key = cdol_yakshi_tataka
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_cakresvari } 
+		localization_key = cdol_yakshi_cakresvari
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_ajita } 
+		localization_key = cdol_yakshi_ajita
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_duritari } 
+		localization_key = cdol_yakshi_duritari
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_kalika } 
+		localization_key = cdol_yakshi_kalika
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_mahakali } 
+		localization_key = cdol_yakshi_mahakali
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_acyuta } 
+		localization_key = cdol_yakshi_acyuta
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_santa } 
+		localization_key = cdol_yakshi_santa
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_bhrkuti } 
+		localization_key = cdol_yakshi_bhrkuti
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_sutara } 
+		localization_key = cdol_yakshi_sutara
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_asoka } 
+		localization_key = cdol_yakshi_asoka
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_manavi } 
+		localization_key = cdol_yakshi_manavi
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_candra } 
+		localization_key = cdol_yakshi_candra
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_vidita } 
+		localization_key = cdol_yakshi_vidita
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_ankusa } 
+		localization_key = cdol_yakshi_ankusa
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_kandarpa } 
+		localization_key = cdol_yakshi_kandarpa
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_nirvani } 
+		localization_key = cdol_yakshi_nirvani
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_bala } 
+		localization_key = cdol_yakshi_bala
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_dharini } 
+		localization_key = cdol_yakshi_dharini
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_vairotya } 
+		localization_key = cdol_yakshi_vairotya
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_naradatta } 
+		localization_key = cdol_yakshi_naradatta
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_gandhari } 
+		localization_key = cdol_yakshi_gandhari
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_ambika } 
+		localization_key = cdol_yakshi_ambika
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_padmavati } 
+		localization_key = cdol_yakshi_padmavati
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_siddhayika } 
+		localization_key = cdol_yakshi_siddhayika
+	}
+	text = { 
+		trigger = { has_character_flag = cdol_possessed_yakshi_vaisravana } 
+		localization_key = cdol_yakshi_vaisravana
+	}
+	text = { 
+		localization_key = trait_cdol_yakshi
+		fallback = yes
+	}
+}

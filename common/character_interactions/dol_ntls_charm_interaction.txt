@@ -1,0 +1,178 @@
+﻿dol_ntls_charm_interaction = {
+	category = interaction_category_friendly
+	interface_priority = 10
+	common_interaction = yes
+    
+    icon = dol_ntls_charm_interaction
+
+    cooldown_against_recipient = { years = cdol_sense_secrets_cooldown_years }
+
+    desc = {
+        desc = dol_ntls_charm_interaction_desc
+        triggered_desc = {
+            trigger = {
+                scope:actor = {
+                    has_perk = kitsune_left_5_perk
+                }
+            }
+            desc = dol_ntls_charm_interaction_desc.addon
+        }
+    }
+
+    is_shown = {
+        scope:actor = {
+            dol_ntls_is_fox_spirit_trigger = yes
+            has_perk = kitsune_left_3_perk
+        }
+        scope:recipient = {
+            dol_ntls_is_fox_spirit_trigger = no
+            is_adult = yes
+        }
+    }
+
+    is_valid_showing_failures_only = {
+        cdol_recent_succubus_sex_partner_is_recipient_trigger = yes
+        scope:actor = {
+            dol_ntls_has_essence_trigger = {
+                VALUE = dol_ntls_charm_req
+            }
+        }
+    }
+
+    on_accept = {
+        scope:actor = {
+            dol_ntls_change_essence_effect = { VALUE = dol_ntls_charm_cost }
+            send_interface_toast = {
+                title = cdol_fascinate_interaction_notification
+                left_icon = scope:actor
+                right_icon = scope:recipient
+                reverse_add_opinion = {
+                    modifier = cdol_fascinated_opinion
+                    target = scope:recipient
+                }
+                random = {
+                    chance = 50
+                    progress_towards_lover_effect = {
+                        REASON = dol_ntls_fox_charmed_reason
+                        CHARACTER = scope:recipient
+                        OPINION = 0
+                    }
+                }
+                if = {
+                    limit = { 
+                        scope:actor = { has_perk = kitsune_left_5_perk }
+                        OR = {
+                            AND = {
+                                scope:recipient = { save_temporary_opinion_value_as = { name = target_opinion target = scope:actor } }
+                                scope:target_opinion >= 100
+                            }
+                            scope:recipient = { has_relation_lover = scope:actor }
+                            scope:recipient = { has_relation_soulmate = scope:actor }
+                        }
+                    }
+                    add_hook = {
+                        target = scope:recipient
+                        # Replace with actual hook later
+                        type = dol_ntls_charm_hook
+                    }
+                }
+            }
+            cdol_manipulation_stress_impact_effect = {
+                VICTIM = scope:recipient
+            }
+            # cdol_add_suspicion_effect = yes
+            if = {
+                limit = { is_ai = no }
+                set_global_variable = cdol_achievements_08
+            }      
+        }
+    }
+
+    auto_accept = yes
+
+    is_available = {
+        dol_ntls_is_fox_spirit_trigger = yes
+        has_perk = kitsune_left_3_perk
+    }
+    
+
+    ai_will_do = {
+        base = 100
+        
+        modifier = { # Basic Filtering
+            factor = 0
+            scope:recipient = {
+                NOR = {
+                    AND = {
+                        OR = {
+                            scope:actor = {
+                                any_liege_or_above = {
+                                    this = scope:recipient
+                                }
+                            }
+                            has_secret_relation_lover = scope:actor
+                            has_relation_lover = scope:actor
+                            has_relation_soulmate = scope:actor
+                            has_relation_friend = scope:actor
+                            has_relation_best_friend = scope:actor
+                        }
+                    }
+                    AND = { # Powerful vassals should be considered
+                        is_powerful_vassal_of = scope:actor
+                        opinion = {
+                            target = scope:actor
+                            value < 0
+                        }
+                        NOT ={
+                            has_opinion_modifier = {
+                                target = scope:actor
+                                modifier = gift_opinion
+                            }
+                        }
+                    }
+                    AND = { # Factioneering vassals should be considered
+                        is_vassal_of = scope:actor
+                        is_a_faction_member = yes
+                    }
+                    AND = { # Realm Priests should be considered
+                        scope:actor = {
+                            rite = { rite_has_doctrine = doctrine_theocracy_temporal }
+                            exists = cp:councillor_court_chaplain
+                            cp:councillor_court_chaplain = scope:recipient
+                        }
+                        opinion = {
+                            target = scope:actor
+                            value <= 25
+                        }
+                    }
+                }
+            }
+        }
+    
+
+        modifier = {
+            factor = 0
+            scope:recipient = {
+                has_relation_rival = scope:actor
+            }
+        }
+    }
+
+    ai_targets = {
+        ai_recipients = liege
+    }
+    ai_targets = {
+        ai_recipients = vassals
+        ai_recipients = peer_vassals
+        chance = 0.8
+    }
+    ai_targets = {
+        ai_recipients = courtiers
+        ai_recipients = guests
+        # Friends, wards, etc.
+        ai_recipients = scripted_relations
+        chance = 0.6
+    }
+
+    ai_frequency = 75
+}

@@ -1,0 +1,17 @@
+﻿dol_ntls_has_essence_trigger_text = {
+	first = dol_ntls_you_have_essence
+	first_not = dol_ntls_you_do_not_have_essence
+	third = dol_ntls_they_has_essence
+	third_not = dol_ntls_they_do_not_have_essence
+	global = dol_ntls_has_essence
+	global_not = dol_ntls_does_not_have_essence
+}
+
+dol_ntls_has_tails_level_trigger_text = {
+	first = dol_ntls_you_have_tails
+	first_not = dol_ntls_you_do_not_have_tails
+	third = dol_ntls_they_has_tails
+	third_not = dol_ntls_they_do_not_have_tails
+	global = dol_ntls_has_tails
+	global_not = dol_ntls_does_not_have_tails
+}

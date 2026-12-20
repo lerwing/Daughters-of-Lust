@@ -1,0 +1,213 @@
+﻿accessory_genes = {
+	sd_horns = {
+		group = horn_group
+		
+		no_horns = {
+			index = 0
+			male = {
+				1 = empty
+			}
+			female = male
+			boy = male
+			girl = male
+		}
+		sd_horns_1 = {
+			index = 1
+			male = {
+				1 = empty
+			}
+			female = {
+				1 = female_horns_0
+			}
+			boy = male
+			girl = female
+		}
+		sd_horns_2 = {
+			index = 2
+			male = {
+				1 = empty
+			}
+			female = {
+				1 = female_horns_1
+			}
+			boy = male
+			girl = female
+		}
+		sd_horns_3 = {
+			index = 3
+			male = {
+				1 = empty
+			}
+			female = {
+				1 = female_horns_2
+			}
+			boy = male
+			girl = female
+		}
+		sd_horns_4 = {
+			index = 4
+			male = {
+				1 = empty
+			}
+			female = {
+				1 = female_horns_3
+			}
+			boy = male
+			girl = female
+		}
+		sd_horns_5 = {
+			index = 5
+			male = {
+				1 = empty
+			}
+			female = {
+				1 = female_horns_4
+			}
+			boy = male
+			girl = female
+		}
+		sd_horns_6 = {
+			index = 6
+			male = {
+				1 = empty
+			}
+			female = {
+				1 = female_horns_5
+			}
+			boy = male
+			girl = female
+		}
+		sd_horns_7 = {
+			index = 7
+			male = {
+				1 = empty
+			}
+			female = {
+				1 = female_horns_6
+			}
+			boy = male
+			girl = female
+		}
+		sd_horns_8 = {
+			index = 8
+			male = {
+				1 = empty
+			}
+			female = {
+				1 = female_horns_7
+			}
+			boy = male
+			girl = female
+		}
+		sd_horns_9 = {
+			index = 9
+			male = {
+				1 = empty
+			}
+			female = {
+				1 = female_horns_8
+			}
+			boy = male
+			girl = female
+		}
+		sd_horns_10 = {
+			index = 10
+			male = {
+				1 = empty
+			}
+			female = {
+				1 = female_horns_0i
+			}
+			boy = male
+			girl = female
+		}
+		sd_horns_11 = {
+			index = 11
+			male = {
+				1 = empty
+			}
+			female = {
+				1 = female_horns_1i
+			}
+			boy = male
+			girl = female
+		}
+		sd_horns_12 = {
+			index = 12
+			male = {
+				1 = empty
+			}
+			female = {
+				1 = female_horns_2i
+			}
+			boy = male
+			girl = female
+		}
+		sd_horns_13 = {
+			index = 13
+			male = {
+				1 = empty
+			}
+			female = {
+				1 = female_horns_3i
+			}
+			boy = male
+			girl = female
+		}
+		sd_horns_14 = {
+			index = 14
+			male = {
+				1 = empty
+			}
+			female = {
+				1 = female_horns_4i
+			}
+			boy = male
+			girl = female
+		}
+		sd_horns_15 = {
+			index = 15
+			male = {
+				1 = empty
+			}
+			female = {
+				1 = female_horns_5i
+			}
+			boy = male
+			girl = female
+		}
+		sd_horns_16 = {
+			index = 16
+			male = {
+				1 = empty
+			}
+			female = {
+				1 = female_horns_6i
+			}
+			boy = male
+			girl = female
+		}
+		sd_horns_17 = {
+			index = 17
+			male = {
+				1 = empty
+			}
+			female = {
+				1 = female_horns_7i
+			}
+			boy = male
+			girl = female
+		}
+		sd_horns_18 = {
+			index = 18
+			male = {
+				1 = empty
+			}
+			female = {
+				1 = female_horns_8i
+			}
+			boy = male
+			girl = female
+		}
+	}
+}

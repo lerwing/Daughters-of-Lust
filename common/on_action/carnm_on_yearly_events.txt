@@ -1,0 +1,24 @@
+﻿on_yearly_events = {
+	on_actions = {
+		carnm_on_yearly_events
+	}
+}
+
+carnm_on_yearly_events = {
+	random_events = {
+		100 = carnm_waifu_events.0001 # Servant Waifu
+		100 = carnm_waifu_events.0002 # Debutante Waifu
+	}	
+}
+
+yearly_playable_pulse = {
+	on_actions = {
+		carnm_yearly_playable_pulse
+	}
+}
+
+carnm_yearly_playable_pulse = {
+	events = {
+		carnm_court_type_events.0001 # add decadent courtier trait
+	}
+}
