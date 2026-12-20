@@ -32,5 +32,6 @@
   "outerworld_aspiring_regent_name": "#bold;D [GetPlayer.Custom('CdolAspiringOuterworldRegentName')]#!",
   "sensual_seducers_house_power_level_01": "$sensual_seducers_house_power$ I",
   "sensual_seducers_house_power_level_02": "$sensual_seducers_house_power$ II",
-  "sensual_seducers_house_power_level_03": "$sensual_seducers_house_power$ III"
+  "sensual_seducers_house_power_level_03": "$sensual_seducers_house_power$ III",
+  "outerworld_current_regent_name": "#bold;D [Localize(Concatenate('OUTERWORLD_REGENT_',GetGlobalVariable('outerworld_current_regent').GetFlagName))]#!"
 }

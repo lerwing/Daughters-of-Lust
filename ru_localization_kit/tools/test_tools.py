@@ -26,6 +26,18 @@ class KitTest(unittest.TestCase):
                                 cwd=self.root, capture_output=True)
         self.assertEqual(result.returncode != 0, fail, result.stderr + result.stdout)
 
+    def test_dusk_forecast(self):
+        sys.path.insert(0, str(TOOLS))
+        self.addCleanup(sys.path.pop, 0)
+        from common import expected_tokens, toks
+        key = 'OUTERWORLD_PHASE_DUSK_STABLE'
+        original = '$OUTERWORLD_PHASE_DUSK$ complete return to a #bold $OUTERWORLD_PHASE_DAWN$#! state.'
+        fixed = original.replace('_DAWN$', '_STABLE$')
+        self.assertEqual(expected_tokens(key, original), toks(fixed))
+        self.assertEqual(expected_tokens(key, fixed), toks(fixed))
+        self.assertEqual(expected_tokens('OUTERWORLD_PHASE_DUSK_DAWN', original), toks(original))
+        self.assertEqual(expected_tokens(key, '$OUTERWORLD_PHASE_DAWN$'), toks('$OUTERWORLD_PHASE_DAWN$'))
+
     def test_roundtrip(self):
         self.tool('rebuild')
         self.assertTrue(self.old.exists())

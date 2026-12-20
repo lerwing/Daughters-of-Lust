@@ -101,6 +101,10 @@ def expected_tokens(key, english):
     """Derive required Russian tokens from the English baseline."""
     if key == 'cdol_major_decisions.0063.opening' and english == 'cdol_major_decisions.0083.opening':
         return toks('$cdol_major_decisions.0083.opening$')
+    # cdol_outerworld_custom_loc.txt selects this forecast for stable progress.
+    if key == 'OUTERWORLD_PHASE_DUSK_STABLE':
+        english = english.replace('complete return to a #bold $OUTERWORLD_PHASE_DAWN$#! state.',
+                                  'complete return to a #bold $OUTERWORLD_PHASE_STABLE$#! state.')
     english = localize_labels(english)
     if key in {
         'dol_ntls_fox_spirit_patron_article', 'dol_ntls_awaken_fox_ancestry_decision_desc',
