@@ -1,0 +1,58 @@
+"""Small end-to-end tests, with no writes to the mod."""
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+TOOLS = Path(__file__).resolve().parent
+
+
+class KitTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.en = self.root / 'localization/english/events/test_l_english.yml'
+        self.ru = self.root / 'localization/russian/events/test_l_russian.yml'
+        self.old = self.root / 'localization/russian/old_l_russian.yml'
+        self.en.parent.mkdir(parents=True)
+        self.old.parent.mkdir(parents=True)
+        self.en.write_text('l_english:\n  name: "One"\n  new: "$X$ test"\n', encoding='utf-8-sig')
+        self.old.write_text('l_russian:\n  name: "Один"\n  extra: "Два"\n', encoding='utf-8-sig')
+
+    def tool(self, name, *args, fail=False):
+        result = subprocess.run([sys.executable, '-I', TOOLS / (name + '.py'), *args],
+                                cwd=self.root, capture_output=True)
+        self.assertEqual(result.returncode != 0, fail, result.stderr + result.stdout)
+
+    def test_roundtrip(self):
+        self.tool('rebuild')
+        self.assertTrue(self.old.exists())
+        self.tool('rebuild', '--write')
+        self.assertFalse(self.old.exists())
+        original = self.ru.read_bytes()
+        self.assertIn('Один', original.decode('utf-8-sig'))
+        self.assertIn('Два', (self.ru.parents[1] / 'dol_legacy_l_russian.yml').read_text(encoding='utf8'))
+        self.tool('rebuild', '--write')
+        self.assertEqual(original, self.ru.read_bytes())
+        self.tool('make_chunks')
+        tr = self.root / 'work/tr00.txt'
+        tr.write_text('0 Проверка\n', encoding='utf8')
+        self.tool('apply', '--write', fail=True)
+        self.assertEqual(original, self.ru.read_bytes())
+        tr.write_text('0 $X$ проверка\n', encoding='utf8')
+        self.tool('apply', '--write')
+        self.assertIn('$X$ проверка', self.ru.read_text(encoding='utf8'))
+        self.tool('check', '--strict')
+
+    def test_format(self):
+        self.tool('rebuild', '--write')
+        original = self.ru.read_bytes()
+        for bad in [original[3:], original + b'  name: "repeat"\n', original + b'  broken\n']:
+            self.ru.write_bytes(bad)
+            self.tool('check', fail=True)
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,57 @@
+"""Structural checks fail by default. Use --strict to fail on tags too."""
+import argparse
+import sys
+import re
+from collections import Counter
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import CYR, EXTRA, TOK, files, parse, source, target, toks
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--strict', action='store_true')
+    ap.add_argument('--summary', action='store_true')
+    args = ap.parse_args()
+    en, ru = source(), parse('russian')
+    hits = Counter()
+
+    def report(code, *info):
+        hits[code] += 1
+        if not args.summary:
+            print(code, *info)
+
+    expected = {target(p) for p in files('english')}
+    for p in expected - set(files('russian')):
+        report('FILE', p)
+    for k in sorted(en.keys() - ru.keys()):
+        report('MISSING', k)
+    for k, rows in ru.items():
+        p, n, v = rows[0]
+        where = f'{p}:{n}'
+        if len(rows) > 1:
+            report('DUP', where, k)
+        if p != (target(en[k][0]) if k in en else EXTRA):
+            report('PATH', where, k)
+        if k not in en:
+            continue
+        e = en[k][2]
+        if toks(v) != toks(e):
+            report('TAGS', where, k)
+        s = TOK.sub(' ', v)
+        if re.search('[a-zA-Z]{3,}', s):
+            report('LATIN' if CYR.search(s) else 'ENGLISH', where, k)
+        if re.search(r'[а-яё][a-z]|[a-z][а-яё]', s, re.I):
+            report('MIXED', where, k)
+        if re.search('[\u3040-\u30ff\u4e00-\u9fff\u0900-\u097f]', s) and v != e:
+            report('SCRIPT', where, k)
+        if re.search('опечатк|поправляю|перевод:|примечание переводчика', s, re.I):
+            report('NOTE', where, k)
+    print(len(en), 'source keys,', len(ru), 'Russian keys,', dict(hits))
+    if any(hits[x] for x in ('FILE', 'MISSING', 'DUP', 'PATH')) or (args.strict and hits['TAGS']):
+        raise SystemExit(1)
+
+
+if __name__ == '__main__':
+    main()
