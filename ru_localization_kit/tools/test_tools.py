@@ -67,6 +67,25 @@ class KitTest(unittest.TestCase):
             self.assertEqual(expected_tokens(key, changed), toks(changed))
             self.assertNotEqual(expected_tokens(key, original), toks(localized.replace(selector, 'other')))
 
+    def test_event_labels(self):
+        import re
+        sys.path.insert(0, str(TOOLS))
+        self.addCleanup(sys.path.pop, 0)
+        from common import EVENT_LABELS, expected_tokens, toks
+        for key, calls in EVENT_LABELS.items():
+            for source, translated in calls.items():
+                with self.subTest(key=key, source=source):
+                    self.assertEqual(expected_tokens(key, source), toks(translated))
+                    self.assertEqual(expected_tokens('other', source), toks(source))
+                    # Only quoted display strings may change, never script names.
+                    static = lambda s: re.sub(r"(?<!Custom\()'[^']*'", "''", s)
+                    self.assertEqual(static(source), static(translated))
+                    if source.startswith('[Glossary('):
+                        self.assertEqual(source.split(',', 1)[1], translated.split(',', 1)[1])
+                    changed = source.replace('IsFemale', 'IsMale').replace('GEHENNA_GLOSS', 'OTHER')
+                    self.assertNotEqual(changed, source)
+                    self.assertEqual(expected_tokens(key, changed), toks(changed))
+
     def test_roundtrip(self):
         self.tool('rebuild')
         self.assertTrue(self.old.exists())

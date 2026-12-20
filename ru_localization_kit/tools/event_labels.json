@@ -1,0 +1,52 @@
+{
+  "ars_goetia_outcome.1001.desc": {
+    "[Glossary( 'Gehenna', 'GEHENNA_GLOSS' )]": "[Glossary( 'Геенна', 'GEHENNA_GLOSS' )]"
+  },
+  "ie_consensual_sex_scene.missionary.second_2_giving": {
+    "[Select_CString( second.IsFemale, '', 'rear ' )]": "[Select_CString( second.IsFemale, '', 'задний ' )]",
+    "[Select_CString( ROOT.Char.IsFemale, '', ' with my cockhead' )]": "[Select_CString( ROOT.Char.IsFemale, '', ' головкой члена' )]",
+    "[Select_CString( second.IsFemale, ', wetting my ', '')]": "[Select_CString( second.IsFemale, ', увлажняя свой ', '')]"
+  },
+  "ie_consensual_sex_scene.missionary.second_3_giving": {
+    "[Select_CString( ROOT.Char.IsFemale, 'lower lips', 'cheeks' )]": "[Select_CString( ROOT.Char.IsFemale, 'половые губы', 'ягодицы' )]"
+  },
+  "ie_consensual_sex_scene.missionary.second_3_giving_fem": {
+    "[Select_CString( ROOT.Char.IsFemale, 'lower lips', 'cheeks' )]": "[Select_CString( ROOT.Char.IsFemale, 'половые губы', 'ягодицы' )]"
+  },
+  "ie_consensual_sex_scene.missionary.second_4_giving": {
+    "[Select_CString( ROOT.Char.IsFemale, 'push', 'guide' )]": "[Select_CString( ROOT.Char.IsFemale, 'проталкиваю', 'направляю' )]",
+    "[Select_CString( second.IsFemale, 'sighing', 'groaning' )]": "[Select_CString( second.IsFemale, 'вздыхает', 'стонет' )]"
+  },
+  "ie_consensual_sex_scene.missionary.escalation_3_giving": {
+    "[Select_CString( ROOT.Char.IsFemale, 'making her moan', 'grunting' )]": "[Select_CString( ROOT.Char.IsFemale, 'заставляя её стонать', 'постанывая' )]"
+  },
+  "ie_consensual_sex_scene.missionary.escalation_3_receiving": {
+    "[Select_CString( second.IsFemale, 'making me moan', 'grunting' )]": "[Select_CString( second.IsFemale, 'заставляя меня стонать', 'постанывая' )]"
+  },
+  "cdol_grand_debauch_masked.2000.desc.threesome": {
+    "[Select_CString(ObjectsEqual(orgy_character.IsFemale, orgy_character2.IsFemale), 'another', 'a' )]": "[Select_CString(ObjectsEqual(orgy_character.IsFemale, orgy_character2.IsFemale), 'ещё одна фигура в маске —', 'фигура в маске —' )]",
+    "[Select_CString(ObjectsEqual(orgy_character.IsFemale, orgy_character2.IsFemale), 'other ', '' )]": "[Select_CString(ObjectsEqual(orgy_character.IsFemale, orgy_character2.IsFemale), 'другая фигура в маске — ', '' )]"
+  },
+  "cdol_grand_debauch_masked.2001.desc": {
+    "[Select_CString(orgy_character.IsFemale, ',', ' — or another stallion in this case —')]": "[Select_CString(orgy_character.IsFemale, ',', ' — в данном случае другого жеребца —')]"
+  },
+  "cdol_grand_debauch_masked.2003.desc": {
+    "[Select_CString(orgy_character.IsFemale, 'womb — consequences be damned', orgy_character.Custom('GetAnusName'))]": "[Select_CString(orgy_character.IsFemale, 'матку — будь что будет', orgy_character.Custom('GetAnusName'))]",
+    "[Select_CString(orgy_character.IsFemale, ' and the woman’s own juices', '')]": "[Select_CString(orgy_character.IsFemale, ' и женской смазкой', '')]"
+  },
+  "cdol_grand_debauch_masked.2011.desc": {
+    "[Select_CString(ROOT.Char.IsFemale, ',', ' — or another stallion in this case —')]": "[Select_CString(ROOT.Char.IsFemale, ',', ' — в данном случае другого жеребца —')]"
+  },
+  "cdol_grand_debauch_masked.2012.desc.masked": {
+    "[Select_CString(ROOT.Char.IsFemale, 'womb — consequences be damned', ROOT.Char.Custom('GetAnusName'))]": "[Select_CString(ROOT.Char.IsFemale, 'матку — будь что будет', ROOT.Char.Custom('GetAnusName'))]"
+  },
+  "cdol_grand_debauch_masked.2012.desc.unmasked.continue": {
+    "[Select_CString(ROOT.Char.IsFemale, 'womb — consequences be damned', ROOT.Char.Custom('GetAnusName'))]": "[Select_CString(ROOT.Char.IsFemale, 'матку — будь что будет', ROOT.Char.Custom('GetAnusName'))]"
+  },
+  "ie_consensual_sex_scene.missionary.second_2_receiving": {
+    "[Select_CString( ROOT.Char.IsFemale, '', 'rear ' )]": "[Select_CString( ROOT.Char.IsFemale, '', 'задний ' )]"
+  },
+  "ie_consensual_sex_scene.missionary.second_4_receiving": {
+    "[Select_CString( ROOT.Char.IsFemale, 'sigh', 'groan' )]": "[Select_CString( ROOT.Char.IsFemale, 'вздох', 'стон' )]"
+  }
+}

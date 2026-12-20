@@ -119,6 +119,10 @@ PHASE_CAPTIONS = {
 }
 
 
+# Keys and calls are matched exactly, including scopes and conditions.
+EVENT_LABELS = json.loads(Path(__file__).with_name('event_labels.json').read_text(encoding='utf-8'))
+
+
 def display_labels(key, text):
     """Translate literal display text only in recognized calls."""
     if key == 'CURRENT_SORT':
@@ -130,6 +134,8 @@ def display_labels(key, text):
             tooltip = f'OUTERWORLD_PHASE_{name.upper()}_TOOLTIP'
             text = text.replace(f"[Glossary('{name}','{tooltip}')]",
                                 f"[Glossary('{label}','{tooltip}')]")
+    for original, translated in EVENT_LABELS.get(key, {}).items():
+        text = text.replace(original, translated)
     return localize_labels(text)
 
 

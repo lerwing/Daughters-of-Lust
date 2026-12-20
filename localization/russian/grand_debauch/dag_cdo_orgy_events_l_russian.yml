@@ -1,16 +1,16 @@
 ﻿l_russian:
   #~Regular sex event
   cdol_grand_debauch_regular.1001.t: "Приятное время"
-  cdol_grand_debauch_regular.1001.start.desc: "Когда я вхожу в пиршественный зал,меня встречает хор вздохов и стонов — я не единственный, кто жаждет общества сегоднявечером."
+  cdol_grand_debauch_regular.1001.start.desc: "В пиршественном зале меня встречает хор вздохов и стонов. Похоже, сегодня многим хочется компании.\n\n"
   cdol_grand_debauch_regular.1001.new_guest.desc: "Я натыкаюсь на своего нового знакомого,[sex_partner.GetFirstName]."
-  cdol_grand_debauch_regular.1001.regular.desc: "Я нахожу [sex_partner.Custom2('MyCharacterIntroduction',ROOT.Char)]."
+  cdol_grand_debauch_regular.1001.regular.desc: "Мне встречается [sex_partner.Custom2('MyCharacterIntroduction', ROOT.Char)]."
   cdol_grand_debauch_regular.1001.end.desc: "Когда я смотрю в [sex_partner.GetHerHis] глаза, всё встаёт на свои места. [sex_partner.GetSheHe|U] манит меня ближе..."
   cdol_grand_debauch_regular.1001.a: "Давай трахаться как животные."
   cdol_grand_debauch_regular.1001.b: "Я... искал кого-то другого."
   cdol_grand_debauch_regular.1001.b.tt: "Вы проводите ночь в одиночестве"
   #~Lover/spouse sex event
   cdol_grand_debauch_regular.1002.t: "Звёзды сошлись"
-  cdol_grand_debauch_regular.1002.end.desc: "Когда я вхожу в пиршественный зал, знакомыйголос окликает меня — это [sex_partner.Custom2('MyCharacterIntroductionNoComma',ROOT.Char)]. Когда я оборачиваюсь и встречаю [sex_partner.GetHerHis] взгляд, всевстает на свои места. Мы вдвоем... нам суждено быть вместе."
+  cdol_grand_debauch_regular.1002.end.desc: "Едва я вхожу в пиршественный зал, меня окликает знакомый голос. Это [sex_partner.Custom2('MyCharacterIntroductionNoComma', ROOT.Char)]. Я оборачиваюсь, встречаю [sex_partner.GetHerHis] взгляд, и всё становится ясно. Нам суждено быть вместе."
   cdol_grand_debauch_regular.1002.a: "Навсегда."
   cdol_grand_debauch_regular.1002.b: "Я... я не готов к этому."
   cdol_grand_debauch_regular.1002.b.tt: "Вы проводите ночь в одиночестве"
@@ -21,7 +21,7 @@
   cdol_grand_debauch_regular.1003.b.tt: "Вы проводите ночь в одиночестве"
   #~Threesome
   cdol_grand_debauch_regular.1006.t: "Тройничок"
-  cdol_grand_debauch_regular.1006.desc: "Когда я иду по залу в поисках сегодняшнегопокорения, как [primary_seducee.Custom2('MyCharacterIntroduction', ROOT.Char)],так и [secondary_seducee.Custom2('MyCharacterIntroduction', ROOT.Char)] зовутменя по имени."
+  cdol_grand_debauch_regular.1006.desc: "Я иду по залу, высматривая, с кем бы провести эту ночь, и вдруг слышу своё имя. Меня одновременно окликают [primary_seducee.Custom2('MyCharacterIntroduction', ROOT.Char)] и [secondary_seducee.Custom2('MyCharacterIntroduction', ROOT.Char)].\n\n"
   cdol_grand_debauch_regular.1006.a: "Я выбираю [primary_seducee.GetShortUINameNoTooltip]"
   cdol_grand_debauch_regular.1006.b: "Я выбираю [secondary_seducee.GetShortUINameNoTooltip]"
   cdol_grand_debauch_regular.1006.c: "Зачем мне выбирать, когда я могу иметь и то,и другое?"
@@ -29,10 +29,10 @@
   cdol_grand_debauch_regular.1006.b.tt: "Вы проводите ночь в одиночестве"
   #~Blowjob Competition
   cdol_grand_debauch_regular.2001.t: "Соревнование по минету"
-  cdol_grand_debauch_regular.2001.start.desc: "Сидя на своём троне и наблюдая за плотскимиутехами, происходящими по всему большому залу, ко мне подходит"
+  cdol_grand_debauch_regular.2001.start.desc: "Сижу на троне и наблюдаю за плотскими утехами в большом зале. Ко мне подходят"
   cdol_grand_debauch_regular.2001.vassals.desc: "мои вассалы [sex_partner_one.GetTitledFirstName] и [sex_partner_two.GetTitledFirstName]"
   cdol_grand_debauch_regular.2001.vassalandcourtier.desc: "мой вассал [sex_partner_one.GetTitledFirstName] и [sex_partner_two.Custom2('MyCharacterIntroduction', ROOT.Char)]"
-  cdol_grand_debauch_regular.2001.end.desc: ". Похоже, они бросили друг другу вызовв состязании их оральных навыков и хотят, чтобы я рассудил. Я мог бы либо рассмотретьситуацию как упражнение в посредничестве, либо просто излить свою ношу в податливыйрот одной из них..."
+  cdol_grand_debauch_regular.2001.end.desc: ". Похоже, эти двое решили состязаться в искусстве оральных ласк, а меня выбрали судьёй.\n\nМожно потренироваться в улаживании споров. А можно просто выбрать один из двух услужливо раскрытых ртов и кончить в него…"
   cdol_grand_debauch_regular.2001.a: "Я попытаюсь осыпать их обоих своим семенем..."
   cdol_grand_debauch_regular.2001.a.success.tt: "Я успешно покрываю их обоих, в результатечего они слизывают мою сперму с лиц друг друга."
   cdol_grand_debauch_regular.2001.a.failure.tt: "Я только пол покрываю"
@@ -41,13 +41,13 @@
   cdol_grand_debauch_regular_2001_mediation_success.tt: "[sex_partner_one.GetShortUIName|U] и [sex_partner_two.GetShortUIName] получают [opinion|e] друг о друге"
   #~A Disobedient Slave
   cdol_grand_debauch_regular.2002.t: "Непослушный раб"
-  cdol_grand_debauch_regular.2002.desc: "Мое внимание привлекает мой [ROOT.Char.Custom2('RelationToMe',SCOPE.sC('powerful_guest'))] [powerful_guest.GetTitledFirstName], который пыталсяразвлечь [powerful_guest.GetHerselfHimself] с моим рабом [disobedient_slave.GetFirstName].[disobedient_slave.GetFirstNameNoTooltip] однако, отказал в притязаниях [powerful_guest.GetFirstNameNoTooltip],оставив [powerful_guest.GetHerHim] весьма раздосадованным."
+  cdol_grand_debauch_regular.2002.desc: "Моего внимания добивается [ROOT.Char.Custom2('RelationToMe', SCOPE.sC('powerful_guest'))] по имени [powerful_guest.GetTitledFirstName]. Цель визита — развлечь [powerful_guest.GetHerselfHimself] в обществе кого-нибудь из моих рабов. Выбор пал на [disobedient_slave.GetFirstName].\n\nОднако [disobedient_slave.GetFirstNameNoTooltip] отвергает ухаживания гостя по имени [powerful_guest.GetFirstNameNoTooltip], и это ужасно [powerful_guest.GetHerHim] злит."
   cdol_grand_debauch_regular.2002.a: "Вкус плети научит [disobedient_slave.GetFirstNameNoTooltip] вести себя."
   cdol_grand_debauch_regular.2002.b: "[disobedient_slave.GetFirstNameNoTooltip] согласитсяна все, что будет от [disobedient_slave.GetHerHim] потребовано."
   cdol_grand_debauch_regular.2002.d: "[disobedient_slave.GetFirstNameNoTooltip] явноне подходит для этого места и отпускается"
   #~Demanding Service
   cdol_grand_debauch_regular.2008.t: "Требовательная служба"
-  cdol_grand_debauch_regular.2008.desc: "Поглощенный муками похоти, [rapist_character.Custom2('MyCharacterIntroduction',ROOT.Char )] подходит ко мне, сердито жалуясь, что мой обслуживающий персоналотказывается полностью участвовать в оргии..."
+  cdol_grand_debauch_regular.2008.desc: "Ко мне решительно направляется [rapist_character.Custom2('MyCharacterIntroduction', ROOT.Char )]. Страсть кипит, а тут ещё эта досада — моя прислуга отказывается участвовать в оргии наравне со всеми! В мой адрес сыплются гневные жалобы…\n\n"
   cdol_grand_debauch_regular.2008.a: "Очевидно, моим подчинённым нужно указать наих место..."
   cdol_grand_debauch_regular.2008.a.tt: "Ты переспал со слугами."
   cdol_grand_debauch_regular.2008.b: "Мой персонал будет служить вам любым угоднымвам способом."
@@ -57,8 +57,8 @@
   cdol_grand_debauch_regular.2008.d.tt: "[rapist_character.GetFirstNameNoTooltip] покидает $activity_cdol_grand_debauch$."
   #~Three is a crowd
   cdol_grand_debauch_regular.2009.t: "Трое — не компания"
-  cdol_grand_debauch_regular.2009.start.desc: "Большой зал едва освещен, и [sex_partner.GetTitledFirstName] и я прижались друг к другу, наши губы почти соприкасаются. Ночной воздух прохладен,но [sex_partner.GetSheHe] кажется расплавленным на ощупь, и [sex_partner.GetHerHis] дыхание прерывистое, сбивчивое."
-  cdol_grand_debauch_regular.2009.regular.desc: "В самый неподходящий момент, [sex_gate_crasher.Custom2('MyCharacterIntroduction',ROOT.Char)] шагает к нам, [sex_gate_crasher.GetHerHis] лицо полно похоти."
+  cdol_grand_debauch_regular.2009.start.desc: "В большом зале царит полумрак. Мы с [sex_partner.GetTitledFirstName] прижимаемся друг к другу, наши губы почти соприкасаются. Ночной воздух прохладен, но [sex_partner.GetSheHe] словно пылает, а [sex_partner.GetHerHis] дыхание становится частым и прерывистым.\n\n"
+  cdol_grand_debauch_regular.2009.regular.desc: "И в самый неподходящий момент к нам направляется [sex_gate_crasher.Custom2('MyCharacterIntroduction', ROOT.Char)]. На [sex_gate_crasher.GetHerHis] лице написана неприкрытая похоть.\n\n"
   cdol_grand_debauch_regular.2009.end.desc: "Ах, [actor.GetFirstNameNoTooltip] ...есть место для еще одного?"
   cdol_grand_debauch_regular.2009.a: "... Полагаю, это нормально..."
   cdol_grand_debauch_regular.2009.b: "Ах, мы как раз уходили. В более #EMP уединённое#!место."
@@ -69,10 +69,10 @@
   cdol_grand_debauch_regular.2009.d.tt: "Вы проводите ночь в одиночестве"
   #~Marital Troubles — getting involved in a married couple rowing at an orgy, you mad bastard
   cdol_grand_debauch_regular.2010.t: "Семейные проблемы"
-  cdol_grand_debauch_regular.2010.start.desc: "Хотя большинство участников оргии прекраснопровели время, постоянные препирательства"
+  cdol_grand_debauch_regular.2010.start.desc: "Почти все на оргии прекрасно проводят время. Только и слышно, как без конца препираются"
   cdol_grand_debauch_regular.2010.vassals.desc: "мои вассалы [sex_partner.GetTitledFirstName] и [sex_partner_spouse.GetTitledFirstName]"
   cdol_grand_debauch_regular.2010.vassalandcourtier.desc: "мой вассал [sex_partner.GetTitledFirstName] и [sex_partner.GetHerHis] [sex_partner_spouse.Custom('WifeHusband')], [sex_partner_spouse.GetShortUIName]"
-  cdol_grand_debauch_regular.2010.end.desc: "достаточно, чтобы свести с ума любого [ROOT.Char.GetWomanMan] — что-то нужно делать! Если бы только я мог(ла) решить,что делать..."
+  cdol_grand_debauch_regular.2010.end.desc: ". Какие бы ни были у человека нервы, будь то [ROOT.Char.GetWomanMan] или кто-то ещё, от такого можно сойти с ума! Надо что-то делать!\n\nЗнать бы ещё, что именно…"
   cdol_grand_debauch_regular.2010.a: "Может быть, тройничок поможет..."
   cdol_grand_debauch_regular.2010.a.success.tt: "Моё посредничество успешно"
   cdol_grand_debauch_regular.2010.a.tt_success.lovers: "[sex_partner.GetShortUIName|U] и [sex_partner_spouse.GetShortUIName] получают [opinion|e] друг к другу" #~pretty sure this is a lie
@@ -83,8 +83,8 @@
   cdol_grand_debauch_regular.2010.d.tt: "Вы проводите ночь в одиночестве"
   #~generic event for a guest wanting to fuck the player:
   cdol_grand_debauch_regular.3001.t: "[sex_partner.GetTitledFirstNameNoTooltip]"
-  cdol_grand_debauch_regular.3001.start.desc: "Когда я вхожу в пиршественный зал,меня встречает хор вздохов и стонов — я не единственный, кто жаждет компании сегоднявечером."
-  cdol_grand_debauch_regular.3001.middle.desc: "Я вижу [sex_partner.Custom2('MyCharacterIntroduction',ROOT.Char)], который улыбается мне, направляясь в мою сторону."
+  cdol_grand_debauch_regular.3001.start.desc: "В пиршественном зале меня встречает хор вздохов и стонов. Похоже, сегодня многим хочется компании.\n\n"
+  cdol_grand_debauch_regular.3001.middle.desc: "Вижу, как ко мне с улыбкой направляется [sex_partner.Custom2('MyCharacterIntroduction', ROOT.Char)].\n\n"
   cdol_grand_debauch_regular.3001.end.desc: "Я хочу, чтобы ты меня трахнул, [orgy_player.GetFirstNameNoTooltip]"
   cdol_grand_debauch_regular.3001.a: "Конечно."
   cdol_grand_debauch_regular.3001.b: "Я... искал кого-то другого."
