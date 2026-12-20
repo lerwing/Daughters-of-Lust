@@ -97,6 +97,20 @@ def keep_original(key, text, protected):
                                 and text == 'Cheri - Carnalitas Dei')
 
 
+# Only the English noun ending is redundant after a fixed Russian counter label.
+_VALUE_TEST = "GreaterThanOrEqualTo_CFixedPoint('(CFixedPoint)$VALUE|q$', '(CFixedPoint)2')"
+_BOX_END = f"[SelectLocalization({_VALUE_TEST},'ies','y')]"
+_MOVE_END = f"[SelectLocalization({_VALUE_TEST},'s','')]"
+_ORDER_END = ("[SelectLocalization(GreaterThanOrEqualTo_CFixedPoint("
+              "GetPlayer.MakeScope.Var('current_reliquary_order').GetValue, '(CFixedPoint)2'),'ies','y')]")
+_COUNTER_ENDINGS = {
+    **{f'{action}_{kind}{past}': ending
+       for kind, ending in [('MOVE', _MOVE_END), ('RELIQUARY_BOX', _BOX_END)]
+       for action in ['GAIN', 'LOSE'] for past in ['', '_PAST']},
+    'dol_reliquary_open_reliquary_effect_mult': _ORDER_END,
+}
+
+
 def expected_tokens(key, english):
     """Derive required Russian tokens from the English baseline."""
     if key == 'cdol_major_decisions.0063.opening' and english == 'cdol_major_decisions.0083.opening':
@@ -105,6 +119,11 @@ def expected_tokens(key, english):
     if key == 'OUTERWORLD_PHASE_DUSK_STABLE':
         english = english.replace('complete return to a #bold $OUTERWORLD_PHASE_DAWN$#! state.',
                                   'complete return to a #bold $OUTERWORLD_PHASE_STABLE$#! state.')
+    if key in _COUNTER_ENDINGS:
+        english = english.replace(_COUNTER_ENDINGS[key], '', 1)
+    if key == 'cdol_reliquary.0001.desc.havsarsan_zud':
+        english = english.replace("[Glossary('Havsarsan Zud','situation_steppe_havsarsan_zud_season_desc')]",
+                                  "[Glossary('Хавсарсан Зуд','situation_steppe_havsarsan_zud_season_desc')]")
     english = localize_labels(english)
     if key in {
         'dol_ntls_fox_spirit_patron_article', 'dol_ntls_awaken_fox_ancestry_decision_desc',
@@ -122,6 +141,7 @@ def expected_tokens(key, english):
 
 # Literal display text only. Keep the concept ID, scope and formatting intact.
 CONCEPT_LABELS = {
+    ('cdol_succubus_mastery_level', 'Succubus Mastery'): 'Уровень мастерства суккуба',
     ('dol_colonization', 'Colony'): 'Колония',
     ('dol_colonization_success', 'Success'): 'Успех',
     ('dol_colonization_failure', 'Failure'): 'Провал',

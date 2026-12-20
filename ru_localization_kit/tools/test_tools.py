@@ -38,6 +38,19 @@ class KitTest(unittest.TestCase):
         self.assertEqual(expected_tokens('OUTERWORLD_PHASE_DUSK_DAWN', original), toks(original))
         self.assertEqual(expected_tokens(key, '$OUTERWORLD_PHASE_DAWN$'), toks('$OUTERWORLD_PHASE_DAWN$'))
 
+    def test_counter_endings(self):
+        sys.path.insert(0, str(TOOLS))
+        self.addCleanup(sys.path.pop, 0)
+        from common import expected_tokens, toks
+        suffix = "[SelectLocalization(GreaterThanOrEqualTo_CFixedPoint('(CFixedPoint)$VALUE|q$', '(CFixedPoint)2'),'s','')]"
+        en = 'Gain $VALUE|+0$ [dol_expedition_turn_i] #E Turn' + suffix + '#!'
+        ru = '#E Получено ходов#! [dol_expedition_turn_i] $VALUE|+0$'
+        self.assertEqual(expected_tokens('GAIN_MOVE', en), toks(ru))
+        self.assertEqual(expected_tokens('OTHER', en), toks(en))
+        changed = en.replace("'s'", "'new_key'")
+        self.assertEqual(expected_tokens('GAIN_MOVE', changed), toks(changed))
+        self.assertNotEqual(expected_tokens('GAIN_MOVE', en), toks(ru.replace('$VALUE|+0$', '')))
+
     def test_roundtrip(self):
         self.tool('rebuild')
         self.assertTrue(self.old.exists())
