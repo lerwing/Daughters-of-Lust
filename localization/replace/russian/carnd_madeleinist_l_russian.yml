@@ -1,10 +1,10 @@
 ﻿l_russian:
   # 0.15 - these are edited because it'll be in DOL with a different implementation
-  carnd_madeleinist: "Мадленизм"
-  carnd_madeleinist_adj: "Мадленист"
-  carnd_madeleinist_adherent: "Мадленист"
-  carnd_madeleinist_adherent_plural: "Мадленцы"
-  carnd_madeleinist_desc: "Мадленцы верят, что Мария Магдалина была возлюбленной Иисуса и единственной ученицей, которая по-настоящему поняла Его божественную истину. Отвергая писания апостолов как ошибочные, мадленцы стремятся приблизиться к Богу, подражая мудрости и чувственности своей святой покровительницы."
+  carnd_madeleinist: "Магдалинск"
+  carnd_madeleinist_adj: "Магдалинизм"
+  carnd_madeleinist_adherent: "Магдалинец"
+  carnd_madeleinist_adherent_plural: "Магдалинцы"
+  carnd_madeleinist_desc: "Магдалинцы верят, что Мария Магдалина была возлюбленной Иисуса и единственной из его учеников, кто постиг божественную истину. Считая, что апостолы исказили в своих писаниях учение Христа, магдалинцы стремятся приблизиться к Богу, подражая мудрости и чувственности своей святой покровительницы."
   # \n\n@alert_icon! #color_porple As Daughters of Lust is loaded, usage of the mod's implementation of the [GetFaithByKey('carnd_madeleinist').GetName] [faith|E] in the [GetReligionByKey('carnd_lilith_religion').GetName] [religion|E] is recommended.#!
 
   #carnd_mary_magdalene: "Mary Magdalene"

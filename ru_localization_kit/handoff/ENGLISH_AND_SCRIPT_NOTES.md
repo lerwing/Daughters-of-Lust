@@ -24,3 +24,17 @@ There are 12 repeated English keys across the regular and replace directories. T
 ## Script proposal
 
 See LILITHISM_HEAD_TITLES.md for a small change that would let translators distinguish male and female holders. The Russian package currently uses the feminine form for the shared title. A male head after reform may receive the wrong form. No behavior changes are included.
+
+## Maromil holy orders
+
+The three names in `common/religion/faith_types/carnd_lilith_faiths.txt` (lines 720–722) have no matching definitions in the supplied mod localization. The Russian maintainer also searched the installed CK3 localization without finding them. External mods might supply these keys. Please check the intended load order by founding a Maromil holy order and inspecting its name.
+
+If no dependency provides them, add these suggested entries under the existing English header in `localization/english/religion/cdol_religion_l_english.yml`.
+
+```yaml
+  holy_order_sisterhood_of_the_holy_sepulchre: "Sisterhood of the Holy Sepulchre"
+  holy_order_knights_of_the_first_matrirchate: "Knights of the First Matriarchate"
+  holy_order_order_of_the_magdelene: "Order of Mary Magdalene"
+```
+
+The identifiers deliberately retain the script spellings `matrirchate` and `magdelene`. Correcting only the localization identifiers would break the lookup. If you rename them, update all references and language files together. The Russian package supplies fallback entries in dol_legacy_l_russian.yml. The order names are inferred from the identifiers and need author confirmation.

@@ -211,6 +211,8 @@ _CLASSICAL_FAITH_LABELS = {
 }
 
 _FAITH_LABELS = {
+    'cdol_religion_events.0001.desc': 'dol_maromil',
+    'cdol_religion_events.0002.desc': 'carnd_madeleinist',
     'cdol_religion_events.0003.desc': 'cdol_khadimiyya',
     'cdol_serpentine_faith_reason': 'cdol_serpentine',
     'cdol_UMAYIST_COUNTIES_COUNTER_reason': 'cdol_tengri_umayism',
