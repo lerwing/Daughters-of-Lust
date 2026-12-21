@@ -38,6 +38,15 @@ class KitTest(unittest.TestCase):
         ru['a'], ru['a_adj'] = ru['a_adj'], ru['a']
         self.assertEqual(list(faith_warnings(en, ru)), [('a', 'Избранники Фрейи', 'Фрейянск')])
 
+    def test_religion_opinion_label(self):
+        sys.path.insert(0, str(TOOLS))
+        self.addCleanup(sys.path.pop, 0)
+        from common import expected_tokens, toks
+        original = '$dol_lilith_dharmic_religion$ [opinion|E]'
+        label = '[opinion|E] последователей религии «$dol_lilith_dharmic_religion_adj$»'
+        self.assertEqual(expected_tokens('dol_lilith_dharmic_religion_opinion', original), toks(label))
+        self.assertEqual(expected_tokens('other', original), toks(original))
+
     def test_faith_label_scope(self):
         sys.path.insert(0, str(TOOLS))
         self.addCleanup(sys.path.pop, 0)

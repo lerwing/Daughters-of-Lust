@@ -26,9 +26,9 @@
 
 [Дхарма Лилит и Лилитский шактизм](../common/religion/faith_types/dol_lilith_dharmic_faiths.txt) относятся соответственно к буддизму и индуизму. Для имени богини в cdol_lilitya используем «Лилит» по [пояснению автора](../changelog.md#L493). Не заменять часть Lilitya во всех составных терминах автоматически.
 
-### Raticarya — на обсуждении
+### Raticarya — Путь наслаждения
 
-В [журнале изменений](../changelog.md#L463) автор выделял Дхарму Лилит в отдельную семью Raticarya. В текущем наборе скриптов отдельного определения dol_lilith_dharmic_religion нет. В [ограничении доктрины](../common/religion/doctrine_types/cdol_special_doctrines.txt#L172) осталась проверка тега. Сохранить ключи. При смене основы проверить также dol_lilith_dharmic_religion_opinion в локализации родословных.
+В [журнале изменений](../changelog.md#L463) автор выделял Дхарму Лилит в отдельную семью Raticarya. В текущем наборе скриптов отдельного определения dol_lilith_dharmic_religion нет. В [ограничении доктрины](../common/religion/doctrine_types/cdol_special_doctrines.txt#L172) осталась проверка тега. Сохранить ключи. В строке dol_lilith_dharmic_religion_opinion используем полное название через $dol_lilith_dharmic_religion_adj$, поскольку основной ключ содержит только основу «Гедонистическ».
 
 ## Freyjukjǫrinn
 

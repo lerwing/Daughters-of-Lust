@@ -216,6 +216,8 @@ _FAITH_LABELS = {
 
 def expected_tokens(key, english):
     """Derive required Russian tokens from the English baseline."""
+    if key == 'dol_lilith_dharmic_religion_opinion':
+        english = english.replace('$dol_lilith_dharmic_religion$', '$dol_lilith_dharmic_religion_adj$', 1)
     if key in _FAITH_LABELS:
         scope = f"[GetFaithByKey('{_FAITH_LABELS[key]}')."
         for suffix in ('', 'NoTooltip'):
