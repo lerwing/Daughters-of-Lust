@@ -203,6 +203,9 @@ _EXTRA_CLOSERS = {
 
 # Only these labels use the standalone faith name in Russian.
 _FAITH_LABELS = {
+    'cdol_UMAYIST_COUNTIES_COUNTER_reason': 'cdol_tengri_umayism',
+    'cdol_tengri_umayism_proclaimed_lilith': 'cdol_tengri_umayism',
+    'doctrine_parameter_hostility_override_special_doctrine_cdol_steppe_tolerance': 'cdol_tengri_umayism',
     'dol_adopt_lilitya_shaktism_tooltip': 'cdol_lilitya_shaktism',
     'proximity_to_cdol_lilitya_shaktism_holy_site_req': 'cdol_lilitya_shaktism',
     'dol_is_liliyadharma_faith_or_offshoot': 'cdol_lilithachakra',
@@ -218,6 +221,10 @@ def expected_tokens(key, english):
     """Derive required Russian tokens from the English baseline."""
     if key == 'dol_lilith_dharmic_religion_opinion':
         english = english.replace('$dol_lilith_dharmic_religion$', '$dol_lilith_dharmic_religion_adj$', 1)
+    if key == 'cdol_aspiration_proseltyse_lilit_steppe_desc':
+        for faith, count in (('cdol_tengri_umayism', 3), ('tengri_pagan', 1)):
+            scope = f"[GetFaithByKey('{faith}')."
+            english = english.replace(scope + 'GetName]', scope + 'GetAdjective]', count)
     if key in _FAITH_LABELS:
         scope = f"[GetFaithByKey('{_FAITH_LABELS[key]}')."
         for suffix in ('', 'NoTooltip'):
