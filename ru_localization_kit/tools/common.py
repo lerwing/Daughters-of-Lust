@@ -234,6 +234,12 @@ def expected_tokens(key, english):
         for faith, count in (('cdol_tengri_umayism', 3), ('tengri_pagan', 1)):
             scope = f"[GetFaithByKey('{faith}')."
             english = english.replace(scope + 'GetName]', scope + 'GetAdjective]', count)
+    if key in {'cdol_holy_site_tracker_not_enough_poi', 'cdol_holy_site_tracker_not_enough_poi_advanced'}:
+        scope = "[GetReligionByKey('carnd_lilith_religion')."
+        english = english.replace(scope + 'GetName]', scope + 'GetName|l]', 1)
+    if key == 'cdol_must_be_succubus_or_lilithist_for_tree':
+        scope = "[GetReligionByKey('carnd_lilith_religion')."
+        english = english.replace(scope + 'GetName]', scope + 'GetAdjective]', 1)
     if key in _CLASSICAL_FAITH_LABELS:
         for faith in ('cdol_eosphoros', 'hellenic_pagan', 'cdol_serpentine'):
             if faith == 'cdol_serpentine' and key == 'cdol_eosphoros_or_hellenism_reason':

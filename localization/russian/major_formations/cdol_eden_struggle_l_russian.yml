@@ -165,8 +165,8 @@
   integrate_lilith_into_faith_visitor_decision_confirm: "К новому аспекту веры!"
   cdol_culture_or_faith_allows_female_rights_tooltip: "Ваша [faith|E] или [culture|E] должны иметь равные или предпочитающие женщин законы о наследовании или воинские традиции."
 # 0.12 CHANGE
-  cdol_holy_site_tracker_not_enough_poi: "Вы проехали через #color_white 15#! уникальных [GetReligionByKey('carnd_lilith_religion').GetName] [holy_sites|E] #weak (Текущий: [THIS.Var('cdol_holy_sites_visited').GetValue|V0])#!"
-  cdol_holy_site_tracker_not_enough_poi_advanced: "Вы проехали через #color_white 15#! уникальных [GetReligionByKey('carnd_lilith_religion').GetName] [holy_sites|E] #weak (Текущий: [THIS.Var('cdol_holy_sites_visited').GetValue|V0])#!"
+  cdol_holy_site_tracker_not_enough_poi: "Посетить #color_white 15#! разных [GetReligionByKey('carnd_lilith_religion').GetName|l]их [holy_sites|E] #weak (Посещено: [THIS.Var('cdol_holy_sites_visited').GetValue|V0])#!"
+  cdol_holy_site_tracker_not_enough_poi_advanced: "Посетить #color_white 30#! разных [GetReligionByKey('carnd_lilith_religion').GetName|l]их [holy_sites|E] #weak (Посещено: [THIS.Var('cdol_holy_sites_visited').GetValue|V0])#!"
   # 0.12 CHANGE END
   integrate_lilith_into_faith_visitor_decision_reward_desc: "Верования среди последователей вашей [faith|E], касающиеся [GetPlayer.Custom('CdolSuccubusPatron')] и [GetPlayer.Custom('CdolSuccubusNamePlural')], становятся более принятыми."
   cdol_tengri_umayism_proclaimed_lilith: "#color_white $d_lilit_name$#! становится верховной богиней [faith|E] «[GetFaithByKey('cdol_tengri_umayism').GetAdjective]»."
@@ -210,7 +210,7 @@
   building_type_cdol_tree_of_knowledge_01_desc: "Древо Познания. Древо Жизни. Древо Добра и Зла. Так много имен было приписано этому дереву, которое, как говорили, стало причиной изгнания Адама и Евы из Эдемского сада. Авраамический бог был жесток, отказывая Своим творениям в божественных плодах и несказанных силах, но теперь, когда этот сад был возвращен его законным владельцам, пришло время восстановить этот богопротивный монумент и собрать плоды его ветвей для всеобщего блага."
   building_type_cdol_fake_tree_of_knowledge_01: "Потомок Древа Познания"
   building_type_cdol_fake_tree_of_knowledge_01_desc: "Древо Познания. Древо Жизни. Древо Добра и Зла. Столько имён было приписано этому дереву, которое, как говорили, стало причиной изгнания Адама и Евы из Эдемского сада. Хотя это не оригинальное древо Сада, его дары слишком велики, чтобы быть ограниченными одним местом."
-  cdol_must_be_succubus_or_lilithist_for_tree: "У вас должно быть свойство «[GetTrait('cdol_succubus').GetName( GetNullCharacter )]» либо вы должны исповедовать одну из конфессий религии «[GetReligionByKey('carnd_lilith_religion').GetName]»."
+  cdol_must_be_succubus_or_lilithist_for_tree: "У вас должно быть свойство «[GetTrait('cdol_succubus').GetName( GetNullCharacter )]» либо вы должны исповедовать одну из конфессий религии «[GetReligionByKey('carnd_lilith_religion').GetAdjective]»."
   cdol_tree_of_knowledge_01: "$building_type_cdol_tree_of_knowledge_01$"
   cdol_tree_of_knowledge_01_desc: "$building_type_cdol_tree_of_knowledge_01_desc$"
   cdol_tree_of_knowledge_02: "$building_type_cdol_tree_of_knowledge_01$"
