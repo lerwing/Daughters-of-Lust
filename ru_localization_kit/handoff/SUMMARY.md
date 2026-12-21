@@ -8,7 +8,7 @@ The comparison covers the original import 152fd9e through the packaged revision.
 - Repaired dynamic names, conditional text, links, formatting, spacing and Russian grammatical endings. Standardized recurring terms and distinguished faith names, followers and titles.
 - Checked selected descriptions against game logic. For example, the advanced holy-site requirement now says 30, while the ordinary one remains 15.
 
-The snapshot has 18,465 distinct English keys and 18,551 Russian keys. All English keys are represented. Of those, 2,147 were absent from the imported Russian key set and 4,175 existing keys now have values different from every imported Russian variant. These are key comparisons, not counts of newly translated sentences. The 86 extra keys in dol_legacy_l_russian.yml include three Russian fallback names for Maromil holy orders referenced only in scripts.
+The snapshot has 18,465 distinct English keys and 18,551 Russian keys. All English keys are represented. Of those, 2,147 were absent from the imported Russian key set and 4,174 existing keys now have values different from every imported Russian variant. These are key comparisons, not counts of newly translated sentences. The 86 extra keys in dol_legacy_l_russian.yml include three Russian fallback names for Maromil holy orders referenced only in scripts.
 
 ## Integration
 
