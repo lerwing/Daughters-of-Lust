@@ -19,7 +19,9 @@ There are 12 repeated English keys across the regular and replace directories. T
 
 - `cdol_restore_hermaphroditus_oracle_decision_tooltip` in cdol_bookmarks_l_english.yml, lines 420 and 513. One describes restoration, the other an event chain. Check the intended caller and split the key if both meanings are needed.
 - `artifact_cdol_horn_powder` in event_localization/cdol_artifact_events_l_english.yml, lines 56 and 252. Check whether the shorter “Dust” belongs to a different artifact.
-- `carnd_xuansu_desc` in religion/carnd_dol_taoism_xuansu_l_english.yml, line 7, and localization/replace/english/carnd_madeleinist_l_english.yml, line 19. Confirm the override is intentional before removing either entry.
+- `max_seduce_schemes_add` in carnm_modifiers_l_english.yml, line 3, and dol_ntls_l_english.yml, line 427. Only the second definition uses `GetTypeName|E`. Check the link formatting in the modifier tooltip and keep one definition.
+
+Both copies of `carnd_xuansu_desc` currently match exactly. If you edit the description, keep religion/carnd_dol_taoism_xuansu_l_english.yml (line 7) and localization/replace/english/carnd_madeleinist_l_english.yml (line 19) in sync.
 
 ## Script proposal
 
