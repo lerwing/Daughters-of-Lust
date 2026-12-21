@@ -231,8 +231,9 @@ _FAITH_LABELS = {
 
 def expected_tokens(key, english):
     """Derive required Russian tokens from the English baseline."""
-    if key == 'dol_lilith_dharmic_religion_opinion':
-        english = english.replace('$dol_lilith_dharmic_religion$', '$dol_lilith_dharmic_religion_adj$', 1)
+    if key in {'dol_lilith_dharmic_religion_opinion', 'carnd_lilith_sinitic_religion_opinion'}:
+        religion = key.removesuffix('_opinion')
+        english = english.replace(f'${religion}$', f'${religion}_adj$', 1)
     if key == 'cdol_aspiration_proseltyse_lilit_steppe_desc':
         for faith, count in (('cdol_tengri_umayism', 3), ('tengri_pagan', 1)):
             scope = f"[GetFaithByKey('{faith}')."

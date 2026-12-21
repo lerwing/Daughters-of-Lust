@@ -42,10 +42,11 @@ class KitTest(unittest.TestCase):
         sys.path.insert(0, str(TOOLS))
         self.addCleanup(sys.path.pop, 0)
         from common import expected_tokens, toks
-        original = '$dol_lilith_dharmic_religion$ [opinion|E]'
-        label = '[opinion|E] последователей религии «$dol_lilith_dharmic_religion_adj$»'
-        self.assertEqual(expected_tokens('dol_lilith_dharmic_religion_opinion', original), toks(label))
-        self.assertEqual(expected_tokens('other', original), toks(original))
+        for religion in ('dol_lilith_dharmic_religion', 'carnd_lilith_sinitic_religion'):
+            original = f'${religion}$ [opinion|E]'
+            label = f'[opinion|E] последователей религии «${religion}_adj$»'
+            self.assertEqual(expected_tokens(religion + '_opinion', original), toks(label))
+            self.assertEqual(expected_tokens('other', original), toks(original))
 
     def test_faith_label_scope(self):
         sys.path.insert(0, str(TOOLS))
