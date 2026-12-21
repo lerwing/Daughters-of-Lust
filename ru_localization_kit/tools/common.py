@@ -229,6 +229,31 @@ _FAITH_LABELS = {
 }
 
 
+_FUTANARI_LABELS = {
+    'cdol_aspiration_restore_hermaphroditus_desc': 3,
+    'cdol_reignite_hermaphroditus_worship_holysite_decision_desc': 1,
+    'cdol_reignite_hermaphroditus_worship_holysite_decision_tooltip': 1,
+    'cdol_restore_hermaphroditus_oracle_decision_prov_count': 1,
+    'cdol_restore_hermaphroditus_oracle_decision_ruler_count': 1,
+    'cdol_children_of_hermaphrodite_wandering_oracle_scenario_config': 1,
+    'cdol_start_scenario.1153.desc': 1,
+    'cdol_start_scenario.1161.desc': 1,
+    'cdol_start_scenario.1162.desc.salmakis': 1,
+    'cdol_start_scenario.1169.desc': 2,
+    'cdol_start_scenario.1169.a.tt': 1,
+    'cdol_start_scenario.1172.desc': 2,
+    'hermaphroditus_new_state_faith': 1,
+    'cdol_start_scenario.1173.desc': 1,
+    'cdol_start_scenario.1181.desc': 1,
+    'cdol_start_scenario.1182.desc': 1,
+    'cdol_start_scenario.1184.desc': 1,
+    'cdol_start_scenario.1185.desc': 1,
+    'cdol_start_scenario.1189.desc': 1,
+    'cdol_attempt_conversion_of_local_ruler_interaction_desc': 2,
+    'LilithHSPoi.2638.desc': 1,
+}
+
+
 def expected_tokens(key, english):
     """Derive required Russian tokens from the English baseline."""
     # Russian pagan forms need independent agreement and wording.
@@ -260,6 +285,9 @@ def expected_tokens(key, english):
         for faith in ('cdol_khadimiyya', 'cdol_siddiqa'):
             scope = f"[GetFaithByKey('{faith}')."
             english = english.replace(scope + 'GetName]', scope + 'GetAdjective]', 1)
+    if key in _FUTANARI_LABELS:
+        scope = "[GetFaithByKey('cdol_hermaphrodite')."
+        english = english.replace(scope + 'GetName', scope + 'GetAdjective', _FUTANARI_LABELS[key])
     if key in _FAITH_LABELS:
         scope = f"[GetFaithByKey('{_FAITH_LABELS[key]}')."
         for suffix in ('', 'NoTooltip'):

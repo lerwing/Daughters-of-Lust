@@ -38,6 +38,16 @@ class KitTest(unittest.TestCase):
         ru['a'], ru['a_adj'] = ru['a_adj'], ru['a']
         self.assertEqual(list(faith_warnings(en, ru)), [('a', 'Избранники Фрейи', 'Фрейянск')])
 
+    def test_futanari_labels(self):
+        sys.path.insert(0, str(TOOLS))
+        self.addCleanup(sys.path.pop, 0)
+        from common import expected_tokens, toks
+        label = "[GetFaithByKey('cdol_hermaphrodite').GetNameNoTooltip]"
+        original = label + label
+        self.assertEqual(expected_tokens('cdol_start_scenario.1169.desc', original),
+                         toks(original.replace('GetName', 'GetAdjective')))
+        self.assertEqual(expected_tokens('other', original), toks(original))
+
     def test_pagan_forms(self):
         sys.path.insert(0, str(TOOLS))
         self.addCleanup(sys.path.pop, 0)

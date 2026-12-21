@@ -102,7 +102,7 @@
   cdol_succubus_dynasty_desc: "Этой династией правят Порождения Похоти. В её домах славят любовь и вожделение.\n\n[cdol_sexual_power_i][cdol_sexual_power|E] — прирост: #P +20%#!\n[cdol_sexual_power_i][cdol_sexual_power|E] — максимум: #P +20%#![SelectLocalization( GetScriptedGui('outerworld_enabled_check').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'cdol_succubus_dynasty_grace_bonus' , '')]"
   cdol_succubus_dynasty_grace_bonus: "\n[dol_outerworld_grace|E] в месяц: [dol_grace_i] #P +2#!"
   cdol_nymph_of_salmakis: "#emp;I;medium_glow Нимфа Салмакис#!"
-  cdol_nymph_of_salmakis_desc: "Водяная нимфа, старый враг Детей Гермофродита, и неожиданный союзник в эти неспокойные времена."
+  cdol_nymph_of_salmakis_desc: "Водяная нимфа, давняя противница Поклонников Футы и неожиданная союзница в эти неспокойные времена."
   # 0.14
   dol_capital_of_lust: "Столица Похоти"
   dol_capital_of_lust_desc: "Центр Доминиона Похоти, и управляемый его совершенно гедонистическим демоническим правителем — это место — город великого гедонизма и декаданса."
