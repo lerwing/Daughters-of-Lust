@@ -1,0 +1,15 @@
+Subject: Daughters of Lust 0.21.1 — Russian localization update and source notes
+
+Hi Lyskorie,
+
+I've prepared an updated Russian localization for Daughters of Lust 0.21.1. It covers the English localization keys in my copy of the mod and fixes missing text, broken references, formatting and terminology across events, decisions, faiths and tooltips.
+
+DOL-Russian.zip contains only the Russian localization files. Please unpack it into a clean staging copy of the mod, keeping both localization/russian and localization/replace/russian. If updating an existing copy, check obsolete-paths.txt first. A simple overlay can leave old files defining the same keys.
+
+DOL-Notes.zip contains the change summary, obsolete paths and a short list of English source issues with suggested fixes. It also includes a proposal for gender-specific head-of-faith titles. I haven't changed the English files, game scripts or gameplay.
+
+Automated checks passed on the reviewed snapshot. In-game verification is still pending, particularly after faith reform. Please let me know if you would prefer different terminology or if you have a newer source build to compare against.
+
+Thanks for your work on the mod!
+
+Lerwing
