@@ -40,3 +40,7 @@ If no dependency provides them, add these suggested entries under the existing E
 ```
 
 The identifiers deliberately retain the script spellings `matrirchate` and `magdelene`. Correcting only the localization identifiers would break the lookup. If you rename them, update all references and language files together. The Russian package supplies fallback entries in dol_legacy_l_russian.yml. The order names are inferred from the identifiers and need author confirmation.
+
+## Doctrine review for Children of Hermaphroditus
+
+In `common/religion/faith_types/carnd_lilith_pagan_faiths.txt`, the same `cdol_hermaphrodite` block lists both `doctrine_gender_equal` (line 518) and `doctrine_gender_female_dominated` (line 531). The rite in `common/religion/rite_types/carnd_lilith_pagan_rites.txt` uses female dominance. Please confirm the intended doctrine and check the faith screen in a new game before removing either entry. The effective value has not been verified in game. No scripts were edited.
