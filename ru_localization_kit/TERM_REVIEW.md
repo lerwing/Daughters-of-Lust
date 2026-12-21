@@ -28,7 +28,7 @@
 
 ### Raticarya — Путь наслаждения
 
-В [журнале изменений](../changelog.md#L463) автор выделял Дхарму Лилит в отдельную семью Raticarya. В текущем наборе скриптов отдельного определения dol_lilith_dharmic_religion нет. В [ограничении доктрины](../common/religion/doctrine_types/cdol_special_doctrines.txt#L172) осталась проверка тега. Сохранить ключи. В строке dol_lilith_dharmic_religion_opinion используем полное название через $dol_lilith_dharmic_religion_adj$, поскольку основной ключ содержит только основу «Гедонистическ».
+В [журнале изменений](../changelog.md#L463) автор выделял Дхарму Лилит в отдельную семью Raticarya. В текущем наборе скриптов отдельного определения dol_lilith_dharmic_religion нет. В [ограничении доктрины](../common/religion/doctrine_types/cdol_special_doctrines.txt#L172) осталась проверка тега. Сохранить ключи. В строке dol_lilith_dharmic_religion_opinion используем полное название через $dol_lilith_dharmic_religion_adj$, поскольку основной ключ содержит только основу «Ратийск».
 
 ## Freyjukjǫrinn
 
