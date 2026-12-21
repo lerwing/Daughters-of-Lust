@@ -202,11 +202,15 @@ _EXTRA_CLOSERS = {
 
 
 # Only these labels use the standalone faith name in Russian.
+_CLASSICAL_FAITH_LABELS = {
+    'cdol_aspiration_reclaim_egypt_desc',
+    'cdol_aspiration_reclaim_macedonia_desc',
+    'cdol_aspiration_conquer_latium_desc',
+    'cdol_aspiration_conquer_persia_desc',
+    'cdol_eosphoros_or_hellenism_reason',
+}
+
 _FAITH_LABELS = {
-    'cdol_aspiration_reclaim_egypt_desc': 'cdol_serpentine',
-    'cdol_aspiration_reclaim_macedonia_desc': 'cdol_serpentine',
-    'cdol_aspiration_conquer_latium_desc': 'cdol_serpentine',
-    'cdol_aspiration_conquer_persia_desc': 'cdol_serpentine',
     'cdol_serpentine_faith_reason': 'cdol_serpentine',
     'cdol_UMAYIST_COUNTIES_COUNTER_reason': 'cdol_tengri_umayism',
     'cdol_tengri_umayism_proclaimed_lilith': 'cdol_tengri_umayism',
@@ -230,6 +234,12 @@ def expected_tokens(key, english):
         for faith, count in (('cdol_tengri_umayism', 3), ('tengri_pagan', 1)):
             scope = f"[GetFaithByKey('{faith}')."
             english = english.replace(scope + 'GetName]', scope + 'GetAdjective]', count)
+    if key in _CLASSICAL_FAITH_LABELS:
+        for faith in ('cdol_eosphoros', 'hellenic_pagan', 'cdol_serpentine'):
+            if faith == 'cdol_serpentine' and key == 'cdol_eosphoros_or_hellenism_reason':
+                continue
+            scope = f"[GetFaithByKey('{faith}')."
+            english = english.replace(scope + 'GetName]', scope + 'GetAdjective]', 1)
     if key in _FAITH_LABELS:
         scope = f"[GetFaithByKey('{_FAITH_LABELS[key]}')."
         for suffix in ('', 'NoTooltip'):
