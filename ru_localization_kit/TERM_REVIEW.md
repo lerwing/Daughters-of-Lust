@@ -22,6 +22,14 @@
 
 В nuke_opp_effect_tt стоимость сверена с [расчётом цены](../common/script_values/dol_colonise_svalues.txt#L540) и [списанием ресурсов](../common/decisions/dol_spatioquake_decisions.txt#L188). Каждый шаг удорожания добавляет 20 единиц сексуальной энергии или 12 единиц эссенции. Счётчик для цены ограничен четырьмя шагами. В английском тексте указано 4 вместо 12. При обновлении перепроверить.
 
+## Индийские конфессии
+
+[Дхарма Лилит и Лилитский шактизм](../common/religion/faith_types/dol_lilith_dharmic_faiths.txt) относятся соответственно к буддизму и индуизму. Для имени богини в cdol_lilitya используем «Лилит» по [пояснению автора](../changelog.md#L493). Не заменять часть Lilitya во всех составных терминах автоматически.
+
+### Raticarya — на обсуждении
+
+В [журнале изменений](../changelog.md#L463) автор выделял Дхарму Лилит в отдельную семью Raticarya. В текущем наборе скриптов отдельного определения dol_lilith_dharmic_religion нет. В [ограничении доктрины](../common/religion/doctrine_types/cdol_special_doctrines.txt#L172) осталась проверка тега. Сохранить ключи. При смене основы проверить также dol_lilith_dharmic_religion_opinion в локализации родословных.
+
 ## Freyjukjǫrinn
 
 Утверждено название «Избранники Фрейи». В [описании веры](../localization/english/religion/cdol_religion_l_english.yml#L430) автор называет общину Chosen of Freyja, в [названии решения](../localization/english/religion/cdol_religion_l_english.yml#L465) — Freyja’s Chosen. Обе формулировки позволяют передать смысл без транслитерации. Не считать авторское сложное слово засвидетельствованным историческим названием.

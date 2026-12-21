@@ -203,6 +203,8 @@ _EXTRA_CLOSERS = {
 
 # Only these labels use the standalone faith name in Russian.
 _FAITH_LABELS = {
+    'dol_adopt_lilitya_shaktism_tooltip': 'cdol_lilitya_shaktism',
+    'proximity_to_cdol_lilitya_shaktism_holy_site_req': 'cdol_lilitya_shaktism',
     'dol_is_liliyadharma_faith_or_offshoot': 'cdol_lilithachakra',
     'doctrine_parameter_hostility_override_special_doctrine_cdol_norse_tolerance': 'dol_valfreya',
     'dol_valfreya_religious_req_tt': 'dol_valfreya',

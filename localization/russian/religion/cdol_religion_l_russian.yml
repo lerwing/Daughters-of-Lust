@@ -27,7 +27,7 @@
   cdol_holy_order_wheel_of_lust: "Колесо Похоти"
   # 0.12 CHANGES
   # cdol_lilithachakra_religion_high_god_name: "Lilit"
-  cdol_lilitya: "Лилитья"
+  cdol_lilitya: "Лилит"
   cdol_lilithachakra_religion_high_god_name_earthly: "[Concatenate(Localize('cdol_lilitya'),Concatenate(' ',Localize('carnd_lilith_name_proclaimed_divinity_person')))]"
   cdol_lilithachakra_religion_high_god_name: "[SelectLocalization( GetScriptedGui('cdol_proclaimed_divinity_check_gui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'cdol_lilithachakra_religion_high_god_name_earthly' , 'cdol_lilitya')]"
   # 0.12 CHANGES
@@ -361,11 +361,11 @@
   dol_lilith_dharmic_religion_adherent_plural: "Ратичариньи"
   cdol_lilithachakra_religion_high_god_name_possessive: "принадлежащий сущности $cdol_lilithachakra_religion_high_god_name$"
   dol_lilith_dharmic_religion_desc: "Отдаленные ответвления разнообразных индийских религиозных традиций, где потакание сексуальным удовольствиям и просветление не просто принимаются, но и поощряются как единственно верный путь вперед."
-  cdol_lilitya_shaktism: "Лилитья-сампрадая"
-  cdol_lilitya_shaktism_adj: "Лилитья-сампрадайнский"
-  cdol_lilitya_shaktism_adherent: "Лилитьячарини"
-  cdol_lilitya_shaktism_adherent_plural: "Лилитьячариньи"
-  cdol_lilitya_shaktism_desc: "Шактизм верит в Великую Богиню как Высшее Существо, из которого проистекает все сущее. В отличие от более известных ветвей Шактизма вроде Шрикула и Каликула, последователи Лилитьи поклоняются изначальной богине Лилит как наивысшему аспекту Богини, переняв мудрость Ее божественности от мудрых женщин из далеких земель на западе, и как источнику всей Шакти — энергии вселенной. Таким образом, они стремятся подражать ее плотским и чувственным путям, посвящая свою любовь Великой Богине Лилит — и своим единоверцам — в качестве высшей формы поклонения."
+  cdol_lilitya_shaktism: "Лилит-шактистск"
+  cdol_lilitya_shaktism_adj: "Лилитский шактизм"
+  cdol_lilitya_shaktism_adherent: "Шактист Лилит"
+  cdol_lilitya_shaktism_adherent_plural: "Шактисты Лилит"
+  cdol_lilitya_shaktism_desc: "В шактизме Великую Богиню почитают как высшее божество, породившее всё сущее. В отличие от последователей более распространённых направлений Шри-кула и Кали-кула, лилитские шактисты считают прародительницу Лилит высшим воплощением Великой Богини и источником Шакти — энергии мироздания. Согласно преданию, знания о божественной природе Лилит им передали мудрые женщины из далёких западных земель. Подражая чувственной природе своей богини, её последователи считают плотскую любовь к Великой Богине и друг к другу высшей формой поклонения."
 
   cdol_succubus_opinion_steppe_name: "Лилит, Лоно Земли"
   cdol_succubus_opinion_steppe_desc: ""
@@ -385,10 +385,10 @@
   cdol_religion_events.0005.d: "$cdol_religion_events.0001.d$"
 
   dol_adopt_lilitya_shaktism_decision: "Принять свет Лилит"
-  dol_adopt_lilitya_shaktism_desc: "В результате широкого культурного обмена возникло маргинальное ответвление шактизма, провозглашающее веру в изначальное божество по имени Лилит как истинную Великую Богиню, из которой исходит вся вселенская энергия. Благодаря этим верованиям и своим чувственным практикам в подражание Великой Богине они создали небольшие общины среди индианизированных королевств востока."
-  dol_adopt_lilitya_shaktism_tooltip: "Поразмыслить над принятием веры [GetFaithByKey('cdol_lilitya_shaktism').GetName] и провозглашением Лилит Великой Богиней и источником всей вселенской энергии."
+  dol_adopt_lilitya_shaktism_desc: "Благодаря тесным связям между народами возникла небольшая ветвь шактизма. Её последователи верят, что изначальная богиня Лилит и есть Великая Богиня, источник всей энергии мироздания. Говорят, что в своих чувственных обрядах они подражают самой Лилит. Небольшие общины её почитателей появились в восточных королевствах, перенявших индийские обычаи."
+  dol_adopt_lilitya_shaktism_tooltip: "Обдумать переход в конфессию «[GetFaithByKey('cdol_lilitya_shaktism').GetAdjective]» и признание Лилит Великой Богиней и источником всей энергии мироздания."
   dol_adopt_lilitya_shaktism_decision_confirm: "Лилит укажет путь."
-  proximity_to_cdol_lilitya_shaktism_holy_site_req: "Вы, ваш сюзерен ([liege|e]) или ваш верховный сюзерен ([suzerain|e]) удерживаете как минимум одно святое место ([holy_site|E]) веры [GetFaithByKey('cdol_lilitya_shaktism').GetName]"
+  proximity_to_cdol_lilitya_shaktism_holy_site_req: "Вы, ваш сюзерен ([liege|e]) или ваш верховный сюзерен ([suzerain|e]) контролируете хотя бы одно святое место ([holy_site|E]) конфессии «[GetFaithByKey('cdol_lilitya_shaktism').GetAdjective]»."
 
   # 0.18.4.1
   d_khadimist_hof: "Хадимистский Имамат"
