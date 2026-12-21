@@ -203,6 +203,11 @@ _EXTRA_CLOSERS = {
 
 # Only these labels use the standalone faith name in Russian.
 _FAITH_LABELS = {
+    'cdol_aspiration_reclaim_egypt_desc': 'cdol_serpentine',
+    'cdol_aspiration_reclaim_macedonia_desc': 'cdol_serpentine',
+    'cdol_aspiration_conquer_latium_desc': 'cdol_serpentine',
+    'cdol_aspiration_conquer_persia_desc': 'cdol_serpentine',
+    'cdol_serpentine_faith_reason': 'cdol_serpentine',
     'cdol_UMAYIST_COUNTIES_COUNTER_reason': 'cdol_tengri_umayism',
     'cdol_tengri_umayism_proclaimed_lilith': 'cdol_tengri_umayism',
     'doctrine_parameter_hostility_override_special_doctrine_cdol_steppe_tolerance': 'cdol_tengri_umayism',

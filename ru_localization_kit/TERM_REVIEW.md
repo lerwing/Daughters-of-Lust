@@ -30,6 +30,10 @@
 
 В [журнале изменений](../changelog.md#L463) автор выделял Дхарму Лилит в отдельную семью Raticarya. В текущем наборе скриптов отдельного определения dol_lilith_dharmic_religion нет. В [ограничении доктрины](../common/religion/doctrine_types/cdol_special_doctrines.txt#L172) осталась проверка тега. Сохранить ключи. В строке dol_lilith_dharmic_religion_opinion используем полное название через $dol_lilith_dharmic_religion_adj$, поскольку основной ключ содержит только основу «Ратийск».
 
+## Культ Змея-искусителя
+
+В [описании веры](../localization/english/religion/cdol_religion_l_english.yml#L12-L21) змей в Эдеме — сама Лилит или её воплощение. Имя артефакта «Яд Первой Змеи» сохраняем. В [скрипте](../common/religion/faith_types/carnd_lilith_faiths.txt#L209) титул d_serpentine_order и военный орден cdol_holy_order_order_of_the_serpent используют разные ключи. Для обоих согласовано название «Орден Змеи».
+
 ## Умаизм
 
 [Решение о провозглашении Лилит](../common/decisions/cdol_major_formation_decisions.txt#L1118-L1128) меняет имя верховной богини через d_umay. В описании конфессии используем «Мать-Земля», в событии знакомства сохраняем $umayism_high_god_name$. В устремлении о распространении веры полные названия обеих конфессий выводятся через GetAdjective.
