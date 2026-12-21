@@ -256,6 +256,10 @@ _FUTANARI_LABELS = {
 
 # Reviewed Russian sentences omit English auxiliaries. Keep scope and count checks.
 _RU_GRAMMAR = {
+    'dol_ntls.0004.desc.standard': (['[CharYourHerHis(cdol_fox_public)]'], []),
+    'dol_ntls.0004.t.exposed': (['[cdol_fox_public.GetShortUINamePossessive|U]'], ['[cdol_fox_public.GetShortUIName|U]']),
+    'cdol_revelation.0001.desc.standard': (['[CharYourHerHis(cdol_succubus_public)]'], []),
+    'cdol_revelation.0001.t.exposed': (['[cdol_succubus_public.GetShortUINamePossessive|U]'], ['[cdol_succubus_public.GetShortUIName|U]']),
     'cdol_revelation.0001.desc.start': (['[CharHaveHas(cdol_succubus_public)]', '[CharYouSheHe(cdol_succubus_public)]', '[CharAreIs(cdol_succubus_public)]'], []),
     'cdol_revelation.0001.desc.start.exposed': (['[CharHaveHas(secret_exposer)]'], []),
     'cdol_revelation.0001.desc.succubus': (['[CharHaveHas(cdol_succubus_public)]', '[CharYouSheHe(cdol_succubus_public)]', '[CharWereWas(cdol_succubus_public)]'], []),
