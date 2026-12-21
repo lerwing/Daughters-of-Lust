@@ -38,6 +38,18 @@ class KitTest(unittest.TestCase):
         ru['a'], ru['a_adj'] = ru['a_adj'], ru['a']
         self.assertEqual(list(faith_warnings(en, ru)), [('a', 'Избранники Фрейи', 'Фрейянск')])
 
+    def test_pagan_forms(self):
+        sys.path.insert(0, str(TOOLS))
+        self.addCleanup(sys.path.pop, 0)
+        from common import expected_tokens, toks
+        for suffix in ('', '_adj', '_adherent', '_adherent_plural', '_desc'):
+            key = 'carnd_lilith_pagan_religion' + suffix
+            original = 'Pagan $carnd_lilith_religion' + suffix + '$'
+            self.assertEqual(expected_tokens(key, original), toks(''))
+            self.assertEqual(expected_tokens('other', original), toks(original))
+            changed = original + ' [faith|E]'
+            self.assertEqual(expected_tokens(key, changed), toks(changed))
+
     def test_religion_opinion_label(self):
         sys.path.insert(0, str(TOOLS))
         self.addCleanup(sys.path.pop, 0)

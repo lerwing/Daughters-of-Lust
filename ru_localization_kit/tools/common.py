@@ -231,6 +231,12 @@ _FAITH_LABELS = {
 
 def expected_tokens(key, english):
     """Derive required Russian tokens from the English baseline."""
+    # Russian pagan forms need independent agreement and wording.
+    pagan = 'carnd_lilith_pagan_religion'
+    if key in {pagan + suffix for suffix in ('', '_adj', '_adherent', '_adherent_plural', '_desc')}:
+        ref = key.replace('_pagan_', '_')
+        if english == 'Pagan $' + ref + '$':
+            return toks('')
     if key in {'dol_lilith_dharmic_religion_opinion', 'carnd_lilith_sinitic_religion_opinion'}:
         religion = key.removesuffix('_opinion')
         english = english.replace(f'${religion}$', f'${religion}_adj$', 1)
