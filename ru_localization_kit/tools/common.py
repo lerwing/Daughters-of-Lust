@@ -254,6 +254,29 @@ _FUTANARI_LABELS = {
 }
 
 
+# Reviewed Russian sentences omit English auxiliaries. Keep scope and count checks.
+_RU_GRAMMAR = {
+    'cdol_revelation.0001.desc.start': (['[CharHaveHas(cdol_succubus_public)]', '[CharYouSheHe(cdol_succubus_public)]', '[CharAreIs(cdol_succubus_public)]'], []),
+    'cdol_revelation.0001.desc.start.exposed': (['[CharHaveHas(secret_exposer)]'], []),
+    'cdol_revelation.0001.desc.succubus': (['[CharHaveHas(cdol_succubus_public)]', '[CharYouSheHe(cdol_succubus_public)]', '[CharWereWas(cdol_succubus_public)]'], []),
+    'cdol_revelation.0002.desc.start.neg': (['[CharHaveHas(cdol_succubus_public)]'], []),
+    'cdol_revelation.0002.desc.start.pos': (['[CharHaveHas(cdol_succubus_public)]'], []),
+    'cdol_revelation.0002.desc.succubus': (['[CharHaveHas(cdol_succubus_public)]'], []),
+    'cdol_suspicion.0702.desc': (['[CharAreIs(ROOT)]'], []),
+    'dol_ntls.0004.desc.start': (['[CharHaveHas(cdol_fox_public)]', '[CharYouSheHe(cdol_fox_public)]', '[CharAreIs(cdol_fox_public)]'], []),
+    'dol_ntls.0004.desc.start.exposed': (['[CharHaveHas(secret_exposer)]'], []),
+    'dol_ntls.0004.desc.succubus': (['[CharHaveHas(cdol_fox_public)]', '[CharYouSheHe(cdol_fox_public)]', '[CharWereWas(cdol_fox_public)]'], []),
+    'nick_cdol_the_changeling_desc': (['[CharAreIs(CHARACTER)]', '[CHARACTER.GetHerHis]'], []),
+    'nick_cdol_the_daughter_of_patron_desc': (['[CHARACTER.GetShortUINamePossessiveNoTooltipNoFormat]', '[CharAreIs(CHARACTER)]'], ["[CHARACTER.Custom('GetDaughterSon')|U]"]),
+    'nick_cdol_the_queen_of_succubi_desc': (['[CharAreIs(CHARACTER)]'], []),
+    'nick_cdol_the_reincarnation_of_patron_desc': (['[CHARACTER.GetShortUINamePossessiveNoTooltipNoFormat]', '[CHARACTER.GetSheHe]', '[CharAreIs(CHARACTER)]'], ['[CHARACTER.GetShortUINameNoTooltipNoFormat|U]']),
+    'nick_cdol_the_succubus_desc': (['[CharAreIs(CHARACTER)]'], []),
+    'nick_cdol_the_succubus_of_location_desc': (['[CharAreIs(CHARACTER)]'], []),
+    'nick_cdol_the_yakshirani_desc': (['[CharAreIs(CHARACTER)]'], []),
+    'nick_mother_of_demons_desc': (['[CHARACTER.GetShortUINameNoTooltipNoFormat]', '[CharAreIs(CHARACTER)]'], ['[CHARACTER.GetShortUINameNoTooltipNoFormat|U]']),
+}
+
+
 def expected_tokens(key, english):
     """Derive required Russian tokens from the English baseline."""
     # Russian pagan forms need independent agreement and wording.
@@ -330,6 +353,11 @@ def expected_tokens(key, english):
                 return token.replace(",'the ')]", ",'')]")
             return token
         english = re.sub(r"\[AddLocalizationIf\([^\]]+,'the '\)\]", localize_article, english)
+    if key in _RU_GRAMMAR:
+        removed, added = _RU_GRAMMAR[key]
+        required = toks(english)
+        if not (Counter(removed) - required):
+            return required - Counter(removed) + Counter(added)
     return toks(english)
 
 

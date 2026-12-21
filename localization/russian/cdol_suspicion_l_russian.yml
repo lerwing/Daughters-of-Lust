@@ -104,7 +104,7 @@
   cdol_suspicion.0701.d: "[scapegoat.GetFirstName] — ведьма!"
   cdol_suspicion.0701.e: "Бежать из [ROOT.Char.GetCurrentLocation.GetTitle.GetNameNoTierNoTooltip] на рассвете"
   cdol_suspicion.0702.t: "Народный бунт"
-  cdol_suspicion.0702.desc: "«[ROOT.Char.GetFirstName] — отродье дьявола!»\n\n«[ROOT.Char.GetFirstName] [CharAreIs(ROOT)] демоническая шлюха! Спит с нашими мужчинами и соблазняет наших женщин!»\n\n«Демоница, убирайся из наших земель!»\n\nВ последнее время народ меня невзлюбил. А тут ещё все заговорили о том, какую угрозу представляют [ROOT.Char.Custom('CdolSuccubusNamePlural')]. В итоге в местности [ROOT.Char.GetCurrentLocation.GetTitle.GetNameNoTierNoTooltip] вспыхнуло восстание. Меня обвиняют во всех мыслимых злодеяниях — в сговоре с демонами, колдовстве и разрушении семей. Куда ни повернись, отовсюду слышно одно и то же. Ведьма! Демон похоти! Что мне делать?"
+  cdol_suspicion.0702.desc: "«[ROOT.Char.GetFirstName] — отродье дьявола!»\n\n«[ROOT.Char.GetFirstName] — демоническая шлюха! Спит с нашими мужчинами и соблазняет наших женщин!»\n\n«Демоница, убирайся из наших земель!»\n\nВ последнее время народ меня невзлюбил. А тут ещё все заговорили о том, какую угрозу представляют [ROOT.Char.Custom('CdolSuccubusNamePlural')]. В итоге в местности [ROOT.Char.GetCurrentLocation.GetTitle.GetNameNoTierNoTooltip] вспыхнуло восстание. Меня обвиняют во всех мыслимых злодеяниях — в сговоре с демонами, колдовстве и разрушении семей. Куда ни повернись, отовсюду слышно одно и то же. Ведьма! Демон похоти! Что мне делать?"
   cdol_suspicion.0702.a: "Попытаться мирно разогнать их"
   cdol_suspicion.0702.b: "Налоговое обременение достаточно скоро их успокоит."
   cdol_suspicion.0702.c: "Заключить их под стражу!"

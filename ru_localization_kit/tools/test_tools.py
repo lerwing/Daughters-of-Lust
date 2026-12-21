@@ -48,6 +48,22 @@ class KitTest(unittest.TestCase):
                          toks(original.replace('GetName', 'GetAdjective')))
         self.assertEqual(expected_tokens('other', original), toks(original))
 
+    def test_patron_nickname_grammar(self):
+        sys.path.insert(0, str(TOOLS))
+        self.addCleanup(sys.path.pop, 0)
+        from common import expected_tokens, toks
+        key = 'nick_cdol_the_daughter_of_patron_desc'
+        name = '[CHARACTER.GetShortUINameNoTooltipNoFormat|U]'
+        patron = "[CHARACTER.Custom('CdolSuccubusPatron')|U]"
+        child = "[CHARACTER.Custom('GetDaughterSon')|U]"
+        verb = '[CharAreIs(CHARACTER)]'
+        source = '[CHARACTER.GetShortUINamePossessiveNoTooltipNoFormat]' + name + verb + patron
+        required = expected_tokens(key, source)
+        self.assertEqual(required, toks(name + child + patron))
+        self.assertNotEqual(required, toks(name + child + patron + verb))
+        self.assertNotEqual(required, toks(name + child))
+        self.assertEqual(expected_tokens('other', source), toks(source))
+
     def test_pagan_forms(self):
         sys.path.insert(0, str(TOOLS))
         self.addCleanup(sys.path.pop, 0)
