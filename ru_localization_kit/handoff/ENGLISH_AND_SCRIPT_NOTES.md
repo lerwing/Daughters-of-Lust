@@ -11,7 +11,7 @@ These are suggestions for the author. The delivered patch changes zero English f
 | cdol_game_concepts_l_english.yml, line 124 | game_concept_dol_expedition_desc | The fixed five-year interval disagrees with dol_expedition_cooldown_months in common/script_values/dol_reliquary_values.txt. Suggested wording: “By default, you can revisit the same site after 30 months. The cooldown depends on your game rules.” Also change “explore and Expedition Site” to “explore an Expedition Site”. |
 | religion/cdol_religion_l_english.yml, lines 281 and 416 | cdol_khadimiyya_desc and cdol_siddiqa_desc | The Khadimiyya comparison names the Siddiqiyy on both sides. Suggested text: “The Khadimists share some beliefs with their Sunni counterparts, the Siddiqs, but the two traditions are distinct.” In the Siddiqa entry, use “Khadimists” for the counterpart. Its alignment is configurable, so avoid implying it is always Shi'a. Check the three options in common/game_rules/cdol_game_rules.txt and common/on_action/dol_timed_on_action.txt, lines 102–113. |
 
-The Russian texts already account for the greeting, forecast and cooldown. The two religious descriptions distinguish the groups. Their terminology is still under review.
+The Russian texts already account for the greeting, forecast and cooldown. The two religious descriptions distinguish the groups. Russian terminology is now consistent across the faiths, the travel event and the three alignment options.
 
 ## Duplicate definitions to confirm
 

@@ -1,6 +1,6 @@
 # Russian localization for Daughters of Lust 0.21.1
 
-Reviewed snapshot a8943f7, compared with the original import 152fd9e. The mod descriptor targets CK3 1.21.*. See BUILD.txt in the notes archive for the packaged revision.
+The comparison covers the original import 152fd9e through the packaged revision. The mod descriptor targets CK3 1.21.*. See BUILD.txt in the notes archive for the packaged revision.
 
 ## Russian changes
 
@@ -8,7 +8,7 @@ Reviewed snapshot a8943f7, compared with the original import 152fd9e. The mod de
 - Repaired dynamic names, conditional text, links, formatting, spacing and Russian grammatical endings. Standardized recurring terms and distinguished faith names, followers and titles.
 - Checked selected descriptions against game logic. For example, the advanced holy-site requirement now says 30, while the ordinary one remains 15.
 
-The snapshot has 18,465 distinct English keys and 18,548 Russian keys. All English keys are represented. Of those, 2,147 were absent from the imported Russian key set and 4,133 existing keys now have values different from every imported Russian variant. These are key comparisons, not counts of newly translated sentences. The 83 extra keys are in dol_legacy_l_russian.yml.
+The snapshot has 18,465 distinct English keys and 18,548 Russian keys. All English keys are represented. Of those, 2,147 were absent from the imported Russian key set and 4,153 existing keys now have values different from every imported Russian variant. These are key comparisons, not counts of newly translated sentences. The 83 extra keys are in dol_legacy_l_russian.yml.
 
 ## Integration
 
@@ -18,6 +18,6 @@ No English localization, gameplay files, other languages or assets were changed.
 
 ## Validation and remaining work
 
-19 automated tests passed. Strict structural, token, markup balance and spacing checks passed. The review queue contains 9 faith-name pairs, 163 Latin-script notices and 2 script notices. Some foreign spellings are intentional. Key coverage does not guarantee every branch renders correctly.
+19 automated tests passed. Strict structural, token, markup balance and spacing checks passed. The review queue contains 7 faith-name pairs, 163 Latin-script notices and 2 script notices. Some foreign spellings are intentional. Key coverage does not guarantee every branch renders correctly.
 
 In-game checks pending: try both genders after changing clergy rules, compare the two holy-site requirements, open conditional event text and check faith headings and adjective endings. Confirm the intended English variants listed in ENGLISH_AND_SCRIPT_NOTES.md before updating any source files.

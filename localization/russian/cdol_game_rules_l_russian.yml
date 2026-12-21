@@ -196,13 +196,13 @@
   setting_cdol_expedition_site_expedition_cooldown_muchmuch_more: "Значительно увеличено"
   setting_cdol_expedition_site_expedition_cooldown_muchmuch_more_desc: "Экспедиция [dol_expedition|E] не может быть проведена на том же месте #V 60 месяцев#! после последней экспедиции."
 
-  rule_cdol_khadimiyya_alignment: "@cdol_icon! #D Daughters of Lust:#! Выравнивание веры Хадимистов"
+  rule_cdol_khadimiyya_alignment: "@cdol_icon! #D Daughters of Lust:#! Положение конфессии «Аль-Хадимийя» в исламе"
   setting_cdol_khadimiyya_alignment_default: "По умолчанию"
-  setting_cdol_khadimiyya_alignment_default_desc: "Хадимизм/аль-Хадимийя будет считаться шиитской верой и использовать Шиитский халифат в качестве религиозного главы."
-  setting_cdol_khadimiyya_alignment_own_hof: "Шииты с собственным религиозным главой"
-  setting_cdol_khadimiyya_alignment_own_hof_desc: "Хадимизм/аль-Хадимийя будет считаться шиитской верой, но будет использовать свой собственный титул религиозного главы."
+  setting_cdol_khadimiyya_alignment_default_desc: "Аль-Хадимийя считается шиитской конфессией. Хадимиты признают своим духовным главой шиитского халифа."
+  setting_cdol_khadimiyya_alignment_own_hof: "Шиизм с собственным имамом"
+  setting_cdol_khadimiyya_alignment_own_hof_desc: "Аль-Хадимийя остаётся шиитской конфессией, но её возглавляет собственный имам."
   setting_cdol_khadimiyya_alignment_zandaqa: "Зандака"
-  setting_cdol_khadimiyya_alignment_zandaqa_desc: "Хадимизм/аль-Хадимийя будет считаться верой Зандака."
+  setting_cdol_khadimiyya_alignment_zandaqa_desc: "Аль-Хадимийя относится к течению «Зандака». Хадимитов возглавляет собственный имам."
 
   rule_cdol_ic: "@cdol_icon! #D Дочери похоти:#! [GetTrait('cdol_succubus_child').GetName( GetNullCharacter )]"
   setting_cdol_ic_disabled: "Отключено"

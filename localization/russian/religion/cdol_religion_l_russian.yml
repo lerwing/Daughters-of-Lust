@@ -60,7 +60,7 @@
   doctrine_parameter_hostility_override_special_doctrine_cdol_steppe_tolerance: "Считает конфессию «[GetFaithByKey('cdol_tengri_umayism').GetAdjective]» $hostility_astray_tooltippable$"
   special_doctrine_cdol_khadimist_tolerance_name: "Дар аль-Лилит"
   special_doctrine_cdol_khadimist_tolerance_desc: ""
-  doctrine_parameter_hostility_override_special_doctrine_cdol_khadimist_tolerance: "[GetFaithByKey('cdol_khadimiyya').GetName] и [GetFaithByKey('cdol_siddiqa').GetName] считают друг друга $hostility_astray_tooltippable$"
+  doctrine_parameter_hostility_override_special_doctrine_cdol_khadimist_tolerance: "Конфессии «[GetFaithByKey('cdol_khadimiyya').GetAdjective]» и «[GetFaithByKey('cdol_siddiqa').GetAdjective]» считают друг друга $hostility_astray_tooltippable$"
   special_doctrine_cdol_norse_tolerance_name: "Путь в Вальхаллу"
   special_doctrine_cdol_norse_tolerance_desc: ""
   doctrine_parameter_hostility_override_special_doctrine_cdol_norse_tolerance: "Конфессия «[GetFaithByKey('dol_valfreya').GetAdjective]» и скандинавские конфессии считают друг друга $hostility_astray_tooltippable$"
@@ -274,12 +274,12 @@
   # 0.15
   doctrine_parameter_cdol_succubus_unaccepted_in_faith: "[cdol_succubi|E] не принимаются в этой вере"
 
-  cdol_khadimiyya: "аль-Кадимийя"
-  cdol_khadimiyya_adj: "Хадимий"
-  cdol_khadimiyya_adherent: "Хадимия"
-  cdol_khadimiyya_adherent_plural: "Хадимийюн"
-  cdol_khadimiyya_desc: "Последователи этого тайного течения ислама верят, что Лилит избрала Фатиму, дочь пророка Мухаммеда, своей служительницей (#emp хадим#!), а власть над халифатом по праву принадлежит Фатиме и её потомкам. На основе #emp откровений#!, якобы ниспосланных служительнице, сложились обычаи, которые большинство мусульман считает еретическими. Самые радикальные приверженцы учения полагают, что Абу Бакр устроил гибель Фатимы, дабы скрыть эти откровения.\n\nУ хадимитов много общего с их суннитскими собратьями, сиддиками, хотя это разные течения. Приверженцы основных направлений ислама считают оба учения святотатством, поэтому их последователи собираются тайно или живут на окраинах Дар аль-Ислама."
-  cdol_khadimiyya_the_handmaiden: "служанка"
+  cdol_khadimiyya: "Хадимитск"
+  cdol_khadimiyya_adj: "Аль-Хадимийя"
+  cdol_khadimiyya_adherent: "Хадимит"
+  cdol_khadimiyya_adherent_plural: "Хадимиты"
+  cdol_khadimiyya_desc: "Последователи этого тайного течения ислама верят, что Лилит избрала Фатиму, дочь пророка Мухаммеда, своей Служительницей (#emp хадим#!), а власть над халифатом по праву принадлежит Фатиме и её потомкам. На основе #emp откровений#!, якобы ниспосланных Служительнице, сложились обычаи, которые большинство мусульман считает еретическими. Самые радикальные приверженцы учения полагают, что Абу Бакр устроил гибель Фатимы, дабы скрыть эти откровения.\n\nУ хадимитов много общего с их суннитскими собратьями, сиддиками, хотя это разные течения. Приверженцы основных направлений ислама считают оба учения святотатством, поэтому их последователи собираются тайно или живут на окраинах Дар аль-Ислама."
+  cdol_khadimiyya_the_handmaiden: "Служительница"
   cdol_khadimiyya_fatima_al_zahra: "Фатима аз-Захра"
 
   dol_maromil: "Маромильство" # Plotskoslavije
@@ -342,7 +342,7 @@
   cdol_religion_events.0002.c: "$cdol_religion_events.0001.c$"
   cdol_religion_events.0002.d: "$cdol_religion_events.0001.d$"
   cdol_religion_events.0003.t: "Служанка"
-  cdol_religion_events.0003.desc: "Во время моих странствий по земле [location.GetName], однажды ночью, когда я расположился лагерем, я столкнулся с весьма необычной встречей. [heresiarch.GetFirstName], самопровозглашенный миссионер, изложил мне добродетели и верования [heresiarch.GetHerHis] малоизвестной секты шиитского ислама - если это вообще можно так назвать - называемой [GetFaithByKey('cdol_khadimiyya').GetName]. Подпольная секта, отвергавшая преемственность Абу Бакра, вместо этого утверждала дочь Пророка Фатиму как источник легитимности, [GetFaithByKey('cdol_khadimiyya').GetAdherentNamePlural] дополнительно приписывали ей избрание в качестве служанки или горничной своей Госпожи, которую они прозвали 'Лилит'. Это звучит весьма еретически, но идеи довольно интересны..."
+  cdol_religion_events.0003.desc: "Однажды ночью во время странствий по землям [location.GetName] меня ждала необычная встреча. В моём лагере объявился человек по имени [heresiarch.GetFirstName]. По [heresiarch.GetHerHis] словам, цель визита — проповедовать учение тайной общины «[GetFaithByKey('cdol_khadimiyya').GetAdjective]». Это учение принято связывать с шиизмом, хотя с этим можно поспорить. [GetFaithByKey('cdol_khadimiyya').GetAdherentNamePlural] не признают права Абу Бакра на преемство и считают, что законная власть принадлежит Фатиме, дочери Пророка. Они верят, что их госпожа Лилит избрала Фатиму своей Служительницей. Звучит как отъявленная ересь, но в этих мыслях есть что-то притягательное…"
   cdol_religion_events.0003.a: "Я всем сердцем приму Служанку и её Госпожу!"
   cdol_religion_events.0003.b: "Хотя мое сердце следует вере, я не могу позволить, чтобы это стало известно."
   cdol_religion_events.0003.c: "$cdol_religion_events.0001.c$"
@@ -391,7 +391,7 @@
   proximity_to_cdol_lilitya_shaktism_holy_site_req: "Вы, ваш сюзерен ([liege|e]) или ваш верховный сюзерен ([suzerain|e]) контролируете хотя бы одно святое место ([holy_site|E]) конфессии «[GetFaithByKey('cdol_lilitya_shaktism').GetAdjective]»."
 
   # 0.18.4.1
-  d_khadimist_hof: "Хадимистский Имамат"
+  d_khadimist_hof: "Хадимитский имамат"
   d_khadimist_hof_adj: "$cdol_khadimiyya_adj$"
 
   # 0.18.5
@@ -404,12 +404,12 @@
   himedo_devotee: "химэбуси" #姫伏
   himedo_devoteeplural: "химэбуси"
 
-  cdol_siddiqa: "Аль-Сиддика"
-  cdol_siddiqa_adj: "Сиддикский"
-  cdol_siddiqa_adherent: "Сиддика"
-  cdol_siddiqa_adherent_plural: "Сиддикийюн"
-  cdol_siddiqa_desc: "Последователи этого тайного течения ислама видят в выдающемся уме Аиши, жены пророка Мухаммеда, дар переменчивой богини Лилит. Взгляды на её природу у них различаются, но, в отличие от большинства мусульман, все они считают Лилит благой богиней и не осуждают её почитание. Сиддики утверждают, что разгадали скрытый смысл хадисов Аиши и изучили сочинения, якобы утаённые халифами. По их словам, благословение Лилит доступно каждому, кто живёт в согласии с её природой.\n\nУ сиддиков много общего с их шиитскими собратьями, хадимитами, хотя это разные течения. Приверженцы основных направлений ислама считают оба учения святотатством, поэтому их последователи собираются тайно или живут на окраинах Дар аль-Ислама."
-  cdol_siddiqa_the_truthful_woman: "Правдивая женщина"
+  cdol_siddiqa: "Сиддикск"
+  cdol_siddiqa_adj: "Аль-Сиддика"
+  cdol_siddiqa_adherent: "Сиддик"
+  cdol_siddiqa_adherent_plural: "Сиддики"
+  cdol_siddiqa_desc: "Последователи этого тайного течения ислама видят в выдающемся уме Аиши, жены пророка Мухаммеда, дар переменчивой богини Лилит. Взгляды на её природу у них различаются, но, в отличие от большинства мусульман, все они считают Лилит благой богиней и не осуждают её почитание. Сиддики утверждают, что разгадали скрытый смысл хадисов Аиши и изучили сочинения, якобы утаённые халифами. По их словам, благословение Лилит доступно каждому, кто живёт в согласии с её природой.\n\nУчение сиддиков во многом сходно с верованиями хадимитов, хотя это разные течения. Приверженцы основных направлений ислама считают оба учения святотатством, поэтому их последователи собираются тайно или живут на окраинах Дар аль-Ислама."
+  cdol_siddiqa_the_truthful_woman: "Правдивая"
   special_doctrine_cdol_khadimist_tolerance: "Вдохновленные Лилит хадисы"
   special_doctrine_cdol_norse_tolerance: ""
 

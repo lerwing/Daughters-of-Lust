@@ -211,6 +211,7 @@ _CLASSICAL_FAITH_LABELS = {
 }
 
 _FAITH_LABELS = {
+    'cdol_religion_events.0003.desc': 'cdol_khadimiyya',
     'cdol_serpentine_faith_reason': 'cdol_serpentine',
     'cdol_UMAYIST_COUNTIES_COUNTER_reason': 'cdol_tengri_umayism',
     'cdol_tengri_umayism_proclaimed_lilith': 'cdol_tengri_umayism',
@@ -244,6 +245,10 @@ def expected_tokens(key, english):
         for faith in ('cdol_eosphoros', 'hellenic_pagan', 'cdol_serpentine'):
             if faith == 'cdol_serpentine' and key == 'cdol_eosphoros_or_hellenism_reason':
                 continue
+            scope = f"[GetFaithByKey('{faith}')."
+            english = english.replace(scope + 'GetName]', scope + 'GetAdjective]', 1)
+    if key == 'doctrine_parameter_hostility_override_special_doctrine_cdol_khadimist_tolerance':
+        for faith in ('cdol_khadimiyya', 'cdol_siddiqa'):
             scope = f"[GetFaithByKey('{faith}')."
             english = english.replace(scope + 'GetName]', scope + 'GetAdjective]', 1)
     if key in _FAITH_LABELS:
