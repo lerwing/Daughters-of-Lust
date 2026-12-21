@@ -1,7 +1,7 @@
 ﻿l_russian:
 
- carnm_court_decadent: "Декадентский двор"
- carnm_court_decadent_desc: "#low Окружить себя красотой и чувственными наслаждениями — вот истинное воплощение жизни. \n\nПридворные получают свойства «[GetTrait('carnm_decadent_court_1').GetName( GetNullCharacter )]».#!"
- carnm_court_decadent_tooltip_desc: "При типе двора «$carnm_court_decadent$» ценятся красота, изящество и гедонизм."
+ carnm_court_decadent: "Распутный двор"
+ carnm_court_decadent_desc: "#low Окружить себя красотой и предаться чувственным наслаждениям — вот высшее искусство жизни.\n\nПридворные получают свойство «[GetTrait('carnm_decadent_court_1').GetName( GetNullCharacter )]».#!"
+ carnm_court_decadent_tooltip_desc: "$carnm_court_decadent$ превыше всего ценит красоту, изящество и чувственные удовольствия."
 
  carnm_unlocks_invite_waifus_decision_desc: "Позволяет принять [decision|E] «$carnm_invite_waifus_decision$»"
