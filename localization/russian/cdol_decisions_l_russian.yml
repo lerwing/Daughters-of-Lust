@@ -157,7 +157,7 @@
   tgp_dol_mandala_devotion_decision_proclaimed_divinity: "Вы уже провозгласили себя божеством, равным Лилит."
   tgp_dol_mandala_devotion_decision_lovers_three: "Иметь не менее 3 возлюбленных ([lovers|E])"
   tgp_dol_mandala_devotion_decision_lovers_seven: "Иметь не менее 7 возлюбленных ([lovers|E])"
-  dol_is_liliyadharma_faith_or_offshoot: "Принадлежит к конфессии [GetFaithByKey('cdol_lilithachakra').GetName] или её ответвлению."
+  dol_is_liliyadharma_faith_or_offshoot: "Исповедует веру «[GetFaithByKey('cdol_lilithachakra').GetAdjective]» или одно из её ответвлений."
 
   # 0.18
   dol_drain_all_prisoners_decision: "Вытянуть силы из всех пленников"

@@ -9,6 +9,22 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import expected_tokens, keep_original, protected_names, CYR, EXTRA, TOK, files, parse, source, target, toks, style_errors
 
 
+def faith_warnings(en, ru):
+    """Review candidates only. Titles and cultures lack the adherent family."""
+    for key in sorted(en):
+        if not key.endswith('_adherent'):
+            continue
+        base = key.removesuffix('_adherent')
+        adj = base + '_adj'
+        if base not in en or adj not in en or base not in ru or adj not in ru:
+            continue
+        stem, name = ru[base][0][2], ru[adj][0][2]
+        if not stem and not name and not en[base][2] and not en[adj][2]:
+            continue
+        if not stem.endswith(('ск', 'цк')) or not name or name.endswith(('ск', 'цк')):
+            yield base, stem, name
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--strict', action='store_true')
@@ -24,6 +40,8 @@ def main():
         if not args.summary:
             print(code, *info)
 
+    for base, stem, name in faith_warnings(en, ru):
+        report('FAITH_REVIEW', base, repr(stem), repr(name))
     expected = {target(p) for p in files('english')}
     for p in expected - set(files('russian')):
         report('FILE', p)

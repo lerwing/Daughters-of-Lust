@@ -201,8 +201,24 @@ _EXTRA_CLOSERS = {
 }
 
 
+# Only these labels use the standalone faith name in Russian.
+_FAITH_LABELS = {
+    'dol_is_liliyadharma_faith_or_offshoot': 'cdol_lilithachakra',
+    'doctrine_parameter_hostility_override_special_doctrine_cdol_norse_tolerance': 'dol_valfreya',
+    'dol_valfreya_religious_req_tt': 'dol_valfreya',
+    'dol_valfreya_unite_freyja_and_lilith_decision_desc': 'dol_valfreya',
+    'dol_valfreya_unite_freyja_and_lilith_decision_tooltip': 'dol_valfreya',
+    'dol_valfreya_unite_freyja_and_lilith_decision_result_tt': 'dol_valfreya',
+}
+
+
 def expected_tokens(key, english):
     """Derive required Russian tokens from the English baseline."""
+    if key in _FAITH_LABELS:
+        scope = f"[GetFaithByKey('{_FAITH_LABELS[key]}')."
+        for suffix in ('', 'NoTooltip'):
+            english = english.replace(scope + 'GetName' + suffix + ']',
+                                      scope + 'GetAdjective' + suffix + ']', 1)
     if key == 'cdol_major_decisions.0063.opening' and english == 'cdol_major_decisions.0083.opening':
         return toks('$cdol_major_decisions.0083.opening$')
     # cdol_outerworld_custom_loc.txt selects this forecast for stable progress.

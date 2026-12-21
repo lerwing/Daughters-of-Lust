@@ -26,6 +26,29 @@ class KitTest(unittest.TestCase):
                                 cwd=self.root, capture_output=True)
         self.assertEqual(result.returncode != 0, fail, result.stderr + result.stdout)
 
+    def test_faith_forms(self):
+        sys.path.insert(0, str(TOOLS))
+        self.addCleanup(sys.path.pop, 0)
+        from check import faith_warnings
+        en = {k: (None, 1, k) for k in ('a', 'a_adj', 'a_adherent', 'd_x', 'd_x_adj')}
+        ru = {k: [row] for k, row in en.items()}
+        ru['a'][0] = (None, 1, 'Фрейянск')
+        ru['a_adj'][0] = (None, 1, 'Избранники Фрейи')
+        self.assertEqual(list(faith_warnings(en, ru)), [])
+        ru['a'], ru['a_adj'] = ru['a_adj'], ru['a']
+        self.assertEqual(list(faith_warnings(en, ru)), [('a', 'Избранники Фрейи', 'Фрейянск')])
+
+    def test_faith_label_scope(self):
+        sys.path.insert(0, str(TOOLS))
+        self.addCleanup(sys.path.pop, 0)
+        from common import expected_tokens, toks
+        key = 'dol_valfreya_unite_freyja_and_lilith_decision_desc'
+        label = "[GetFaithByKey('dol_valfreya').GetNameNoTooltip]"
+        other = "[GetFaithByKey('other').GetName]"
+        self.assertEqual(expected_tokens(key, label + other),
+                         toks(label.replace('GetName', 'GetAdjective') + other))
+        self.assertEqual(expected_tokens('other', label), toks(label))
+
     def test_dusk_forecast(self):
         sys.path.insert(0, str(TOOLS))
         self.addCleanup(sys.path.pop, 0)
