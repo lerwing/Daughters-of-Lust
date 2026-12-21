@@ -262,7 +262,7 @@ CONCEPT_LABELS = {
     ('dol_augment', 'Augmented'): 'усилить',
     ('dol_augment_refactoring', 'Refactoring'): 'Переработка',
     ('dol_kokbori_upgrades', 'Feats'): 'Подвиги',
-    ('cdol_cambion', 'Cambions'): 'Камбионы',
+    ('cdol_cambion', 'Cambions'): 'Дети скверны',
 }
 
 

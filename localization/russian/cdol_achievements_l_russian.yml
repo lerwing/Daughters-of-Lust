@@ -21,8 +21,8 @@
   cdol_achievements_08_desc: "Использовать [cdol_sexual_power_i][cdol_sexual_power|E] способность."
   cdol_achievements_08_option_tooltip: "Эта сила - так опьяняюще.."
   cdol_achievements_02: "#P;bold Мать Демонов#!"
-  cdol_achievements_02_desc: "Породить камбиона."
-  cdol_achievements_02_option_tooltip: "Сначала займитесь любовью с мужским персонажем, затем с женским персонажем в течение месяца друг от друга. Женский персонаж будет оплодотворен испорченной спермой и родит [GetPlayer.Custom('CdolCambionName')|U]"
+  cdol_achievements_02_desc: "Добиться рождения ребёнка со свойством «Дитя скверны»."
+  cdol_achievements_02_option_tooltip: "Сначала разделите ложе с мужчиной, а затем в течение 30 дней — с женщиной. Она зачнёт от осквернённого семени. На свет появится [GetPlayer.Custom('CdolCambionName')|U]."
   cdol_achievements_09: "#P;bold Непорочное Зачатие#!" # Reference to the Virgin Mary
   cdol_achievements_09_desc: "С помощью сексуальной силы зачните ребёнка с любовницей. У ребёнка должно быть свойство «[GetTrait('cdol_succubus_child').GetName( GetNullCharacter )]»."
   cdol_achievements_09_option_tooltip: "Преображаться так, действовать так было новым оружием Иешуа." # Reference to DNA by Kendrick Lamar
