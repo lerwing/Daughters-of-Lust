@@ -5734,9 +5734,9 @@
   koreanic_pantheon_glossary: "#size:24;samhanic;bold Корейский #!\nЭто божество является частью корейского пантеона @koreanic_pantheon_icon!, представляющего божеств, богов и деятелей корейского шаманизма (Мусок), народной религии, а также деятелей под влиянием буддийской и даосской традиций."
   # 0.19 ADDITION END
   special_pantheon_icon_key: "@lustmark_clean_icon!"
-  cdol_pantheon_category_special: "$special_pantheon_icon_gloss$ #lustborne;bold Рождённые в похоти#!"
+  cdol_pantheon_category_special: "$special_pantheon_icon_gloss$ #lustborne;bold Порождения Похоти#!"
   special_pantheon_icon_gloss: "[Glossary('$special_pantheon_icon_key|q$','special_pantheon_glossary')]"
-  special_pantheon_glossary: "#size:24;lustborne;bold Рождённые в похоти#!\nЭто божество входит в пантеон @lustmark_clean_icon! рождённых в похоти. Он доступен суккубам и последователям конфессий, для которых природа суккуба — [virtue|E]."
+  special_pantheon_glossary: "#size:24;lustborne;bold Порождения Похоти#!\nЭто божество входит в пантеон @lustmark_clean_icon! Порождений Похоти. Пантеон доступен суккубам и последователям конфессий, для которых природа суккуба — [virtue|E]."
   cdol_pantheon_none: "#color_white;emp Никто#!"
   cdol_deityname_cdol_pantheon_none: "$remove_pantheon_deity_01$"
   remove_pantheon_deity_01: "#color:{0.8,0.3,0.3};bold; Удалить главного божества#!"
@@ -7433,7 +7433,7 @@
   ### These can have descs - since they're not displayed in the boxes
   cdol_pantheon_blessing_lustborne_synergy: "#lustborne Согласие четверицы Лилит#!"
   cdol_pantheon_blessing_lustborne_synergy_highlight: "[GetModifier('cdol_pantheon_blessing_lustborne_synergy').GetNameWithTooltip]"
-  cdol_pantheon_blessing_lustborne_synergy_desc: "Тёмная Мать $cdol_special_pantheon_lilith_desc$ и три её спутницы — $cdol_special_pantheon_naamah_desc$, $cdol_special_pantheon_argat_bat_mahlat_desc$ и $cdol_special_pantheon_eisheth_zenunim_desc$ — составляют четверицу. Почитая их, рождённая в похоти обретает более тесную связь со своим родом и лучше понимает собственную природу."
+  cdol_pantheon_blessing_lustborne_synergy_desc: "Тёмная Мать $cdol_special_pantheon_lilith_desc$ и три её спутницы — $cdol_special_pantheon_naamah_desc$, $cdol_special_pantheon_argat_bat_mahlat_desc$ и $cdol_special_pantheon_eisheth_zenunim_desc$ — составляют четверицу. Почитая их, Порождения Похоти укрепляют связь со своим родом и лучше понимают собственную природу."
   cdol_pantheon_blessing_gaelic_synergy: "#color_green Племена богини Дану#!"
   cdol_pantheon_blessing_gaelic_synergy_highlight: "[GetModifier('cdol_pantheon_blessing_gaelic_synergy').GetNameWithTooltip]"
   cdol_pantheon_blessing_gaelic_synergy_desc: "Племена богини $cdol_celtic_pantheon_danu_desc$ — божественный народ, которому поклоняются на Изумрудных островах. Если мы воздадим им должные почести, Дану щедро одарит нас своими благословениями."

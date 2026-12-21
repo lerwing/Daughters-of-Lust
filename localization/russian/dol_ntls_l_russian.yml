@@ -12,7 +12,7 @@
   setting_dol_ntls_start_scenario_none_desc: "$setting_cdol_start_scenario_none_desc$"
   setting_dol_ntls_start_scenario_fox: "Сон о девяти хвостах"
   setting_dol_ntls_start_scenario_fox_desc: "Вскоре после начала игры играбельные женские персонажи, не являющиеся духами-лисами, обнаружат свои лисьи корни."
-  rule_dol_ntls_succubus_exclusivity: "@cdol_icon! #D DOL:#! #ninetails Девятихвостые лисы:#! Исключительность Похотливых"
+  rule_dol_ntls_succubus_exclusivity: "@cdol_icon! #D DOL:#! #ninetails Девятихвостые лисы:#! несовместимость с Порождениями Похоти"
   setting_dol_ntls_succubus_exclusivity_enabled: "Включено (по умолчанию)"
   setting_dol_ntls_succubus_exclusivity_enabled_desc: "Статус [cdol_succubus|E] и [dol_ntls_fox_spirit|E] будут взаимоисключающими."
   setting_dol_ntls_succubus_exclusivity_disabled: "Выключено"

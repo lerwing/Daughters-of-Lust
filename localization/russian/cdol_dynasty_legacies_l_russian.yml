@@ -1,5 +1,5 @@
 ﻿l_russian:
-  cdol_lustborn_progeny_track_name: "Порождение похоти"
+  cdol_lustborn_progeny_track_name: "Потомство Порождений Похоти"
   cdol_lustborn_progeny_track_desc: "У истоков нашего рода — [GetPlayer.Custom('CdolSuccubusPatron')]. Мы упиваемся похотью.\n\n@warning_icon! #warning Чтобы открыть [dynasty_perks|E] этой ветви, необходимо иметь свойство «[GetTrait('cdol_succubus').GetName( GetPlayer )]».#!"
   cdol_lustborn_progeny_1_name: "Манящее потомство"
   cdol_lustborn_progeny_1_effect: "Вы можете принудительно призвать к своему двору персонажей со свойством «[GetTrait('cdol_cambion').GetName( CHARACTER.Self )]» или «[GetTrait('cdol_succubus_child').GetName( CHARACTER.Self )]», если они не являются правителями и у вас есть рычаг влияния «Демоническое дитя» на них."
@@ -11,7 +11,7 @@
   cdol_lustborn_progeny_4_effect: "Вы можете по своей воле зачать с другим персонажем ребёнка со свойством «[GetTrait('cdol_succubus_child').GetName( CHARACTER.Self )]». Затраты на зачатие ребёнка со свойством «[GetTrait('cdol_succubus_child').GetName( CHARACTER.Self )]» снижены на #P 20%#!."
   cdol_lustborn_progeny_5_name: "Дочери Похоти"
   cdol_lustborn_progeny_5_effect: "Если во главе рода стоит [GetPlayer.Custom('CdolSuccubusName')], то в 16 лет каждая девушка из этого рода решает, принять ли ей наследие предков.\nВаша [dynasty|E] может пополняться и за счёт людей незнатного происхождения. Если они [GetPlayer.Custom('CdolSuccubusNamePlural')], глава рода вправе принять их в семью."
-  cdol_lustborn_destiny_track_name: "Судьба рожденных похотью"
+  cdol_lustborn_destiny_track_name: "Судьба Порождений Похоти"
   cdol_lustborn_destiny_track_desc: "Мы берём судьбу в свои руки. Да славится [GetPlayer.Custom('CdolSuccubusPatron')]!\n\n@warning_icon! #warning Чтобы открыть [dynasty_perks|E] этой ветви, необходимо иметь свойство «[GetTrait('cdol_succubus').GetName( GetPlayer )]».#!"
   cdol_lustborn_destiny_1_name: "Благоприятная Аура"
   cdol_lustborn_destiny_1_effect: "Может нанимать Меньших демонических [men_at_arms|E]."
@@ -25,7 +25,7 @@
   cdol_lustborn_destiny_5_effect: "Открывается новый [casus_belli|E]. Теперь [GetPlayer.Custom('CdolSuccubusNamePlural')], владеющие землями, могут завоёвывать титулы других правителей, если те не [GetPlayer.Custom('CdolSuccubusNamePlural')].\n\n@warning_icon! #warning Чтобы открыть [dynasty_perk|E], вы должны быть независимым правителем ([independent|E] [ruler|E]). Необходимый [rank|E] — король или выше.#!"
 
   # 0.18.5
-  cdol_lustborn_divinity_track_name: "Божественность рожденных похотью"
+  cdol_lustborn_divinity_track_name: "Божественность Порождений Похоти"
   cdol_lustborn_divinity_track_desc: "По праву крови мы притязаем на божественность.\n\n@warning_icon! #warning Чтобы открыть [dynasty_perks|E] этой ветви, необходимо иметь свойство «[GetTrait('cdol_succubus').GetName( GetPlayer )]».#!"
   cdol_lustborn_divinity_1_name: "Зарождающееся божество"
   cdol_lustborn_divinity_1_effect: ""
