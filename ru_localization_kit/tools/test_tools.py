@@ -64,6 +64,18 @@ class KitTest(unittest.TestCase):
         self.assertNotEqual(required, toks(name + child))
         self.assertEqual(expected_tokens('other', source), toks(source))
 
+    def test_mastery_tooltip_links(self):
+        sys.path.insert(0, str(TOOLS))
+        self.addCleanup(sys.path.pop, 0)
+        from common import expected_tokens, toks
+        key = 'game_concept_cdol_succubus_conversion_interaction_desc'
+        level = "[EmptyScope.ScriptValue('cdol_succubus_conversion_succubus_mastery_level')|0]"
+        original = '[cdol_succubus|E] [character|E] ' + level
+        translated = "[Concept('cdol_succubus','суккубу')|E] [Concept('character','женщину')|E] " + level
+        self.assertEqual(expected_tokens(key, original), toks(translated))
+        self.assertNotEqual(expected_tokens(key, original), toks(translated.replace(level, '100')))
+        self.assertEqual(expected_tokens('other', original), toks(original))
+
     def test_pagan_forms(self):
         sys.path.insert(0, str(TOOLS))
         self.addCleanup(sys.path.pop, 0)

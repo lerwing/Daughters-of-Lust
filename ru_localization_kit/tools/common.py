@@ -277,6 +277,32 @@ _RU_GRAMMAR = {
 }
 
 
+# CK3 Concept captions inflect the displayed Russian label while retaining the link.
+_MASTERY_CAPTIONS = {
+    'cdol_succubus': 'суккубу',
+    'cdol_succubus_mastery_level': 'уровень мастерства',
+    'character_interaction': 'взаимодействие',
+}
+_MASTERY_ACTIONS = {
+    'game_concept_cdol_alter_sexuality_interaction_desc': {'sexuality': 'сексуальную ориентацию', 'character_possessive': 'персонажа'},
+    'game_concept_cdol_drain_life_interaction_desc': {'health': 'здоровье', 'character': 'персонажа'},
+    'game_concept_cdol_fascinate_interaction_desc': {'opinion': 'мнение', 'character_possessive': 'персонажа'},
+    'game_concept_cdol_mesmerize_interaction_desc': {'weak_hook': 'слабое влияние', 'character': 'персонажа'},
+    'game_concept_cdol_regenerate_decision_desc': {'decision': 'решение', 'illness': 'болезни'},
+    'game_concept_cdol_drain_prisoner_interaction_desc': {'cdol_sexual_power': 'сексуальную силу'},
+    'game_concept_cdol_turn_into_lover_interaction_desc': {'character': 'персонажа'},
+    'game_concept_cdol_succubus_conversion_interaction_desc': {'character': 'женщину'},
+    'game_concept_cdol_torment_interaction_desc': {'character': 'персонажа', 'stress': 'стресс'},
+    'game_concept_cdol_incite_rivalry_interaction_desc': {'characters': 'персонажей', 'rivals': 'соперниками', 'nemeses': 'заклятыми врагами'},
+    'game_concept_cdol_incite_lust_interaction_desc': {'characters': 'персонажей', 'lovers': 'любовниками'},
+    'game_concept_cdol_inspire_interaction_desc': {'character': 'персонажа'},
+    'game_concept_cdol_alter_personality_interaction_desc': {'character': 'персонажа'},
+    'game_concept_cdol_mindbreak_interaction_desc': {'character': 'персонажа'},
+    'game_concept_cdol_sense_secrets_interaction_desc': {'character': 'персонажа'},
+    'game_concept_cdol_forcefem_interaction_desc': {'character': 'мужчину'},
+}
+
+
 def expected_tokens(key, english):
     """Derive required Russian tokens from the English baseline."""
     # Russian pagan forms need independent agreement and wording.
@@ -353,6 +379,9 @@ def expected_tokens(key, english):
                 return token.replace(",'the ')]", ",'')]")
             return token
         english = re.sub(r"\[AddLocalizationIf\([^\]]+,'the '\)\]", localize_article, english)
+    if key in _MASTERY_ACTIONS:
+        for concept, caption in {**_MASTERY_CAPTIONS, **_MASTERY_ACTIONS[key]}.items():
+            english = english.replace(f"[{concept}|E]", f"[Concept('{concept}','{caption}')|E]", 1)
     if key in _RU_GRAMMAR:
         removed, added = _RU_GRAMMAR[key]
         required = toks(english)
