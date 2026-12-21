@@ -30,6 +30,10 @@
 
 В [журнале изменений](../changelog.md#L463) автор выделял Дхарму Лилит в отдельную семью Raticarya. В текущем наборе скриптов отдельного определения dol_lilith_dharmic_religion нет. В [ограничении доктрины](../common/religion/doctrine_types/cdol_special_doctrines.txt#L172) осталась проверка тега. Сохранить ключи. В строке dol_lilith_dharmic_religion_opinion используем полное название через $dol_lilith_dharmic_religion_adj$, поскольку основной ключ содержит только основу «Ратийск».
 
+## Культ леаннан-ши
+
+В [описании конфессии](../localization/english/religion/cdol_religion_l_english.yml#L81) леаннан-ши даруют вдохновение творцам. В [скрипте веры](../common/religion/faith_types/carnd_lilith_pagan_faiths.txt#L217) верховная богиня — Дану. Леаннан-ши обозначает существо, «Избранник фей» — последователя культа. Для старой ветви сохраняем те же названия последователей. В сюжетах о любовных отношениях слово «возлюбленный» сохраняет обычный смысл.
+
 ## Freyjukjǫrinn
 
 Утверждено название «Избранники Фрейи». В [описании веры](../localization/english/religion/cdol_religion_l_english.yml#L430) автор называет общину Chosen of Freyja, в [названии решения](../localization/english/religion/cdol_religion_l_english.yml#L465) — Freyja’s Chosen. Обе формулировки позволяют передать смысл без транслитерации. Не считать авторское сложное слово засвидетельствованным историческим названием.
